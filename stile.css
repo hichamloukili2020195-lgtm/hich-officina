@@ -770,3 +770,17 @@ body.cad-pieno #schermo.pieno.con-foglio .barra-vista{bottom:calc(58vh + 8px)}
 body.cad-pieno #schermo.pieno .dd-profilo .pf-tela{max-height:calc(100vh - 140px)}
 .pf-tela{display:block;width:100%;height:160px;cursor:crosshair;touch-action:none}
 
+/* 2.51.0: codici G e M */
+.cod{background:var(--pannello);border:1px solid var(--bordo);border-radius:14px;margin:8px 0;overflow:hidden}
+.cod.aperta{border-color:var(--accento)}
+.cod-riga{display:flex;align-items:center;gap:4px;padding-right:4px}
+.cod-testa{flex:1;min-width:0;display:flex;align-items:center;gap:12px;background:none;border:0;color:var(--testo);text-align:left;padding:10px 12px;min-height:56px;cursor:pointer}
+.cod-c{font-family:var(--mono);font-size:20px;min-width:64px;color:var(--accento2)}
+.cod-t{display:flex;flex-direction:column;min-width:0}
+.cod-t small{color:var(--tenue);font-size:12.5px;margin-top:2px}
+.cod-stella.attiva{color:var(--avviso)}
+.cod-det{padding:0 12px 12px}
+.cod-det p{margin:4px 0 8px}
+.cod-f{white-space:pre-wrap;margin:0;padding:8px 10px}
+.cod-es{max-height:none}
+.cod-filtri{margin:8px 0}

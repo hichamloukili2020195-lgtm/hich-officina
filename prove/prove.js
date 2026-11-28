@@ -14,6 +14,7 @@ require('../qr.js');
 require('../pdf.js');
 require('../lavoro.js');
 require('../profilo_foto.js');
+require('../codici.js');
 require('../ciclo.js');
 require('../disegno_foto.js');
 require('../iso.js'); require('../spiega.js'); require('../materiale.js');
@@ -968,6 +969,39 @@ prova('profilo dalla foto: fresa, contorno chiuso con angolo raggiato', () => {
   const arco = r.punti.find(p => p.tratto);
   assert.ok(arco && arco.r === 10 && arco.tratto === 'ccw' && arco.x === 70 && arco.y === 50, 'arco: ' + JSON.stringify(arco));
   assert.strictEqual(r.punti.length, 5);
+});
+prova('codici G e M: schede complete, fresa e tornio separati, esempi che si simulano senza errori', () => {
+  const G = O.GRUPPI_CODICI.map(g => g[0]);
+  assert.ok(O.CODICI_GM.length >= 70, 'codici: ' + O.CODICI_GM.length);
+  const visti = new Set();
+  O.CODICI_GM.forEach(k => {
+    assert.ok(/^[GM]\d{1,3}(\.\d)?$/.test(k.c), 'codice: ' + k.c);
+    assert.ok(['f', 't', 'ft'].includes(k.m) && G.includes(k.g), k.c + ': macchina o gruppo');
+    assert.ok(k.t && k.s && k.s.length > 20 && k.f && Array.isArray(k.es) && k.es.length && typeof k.modale === 'boolean', k.c + ': scheda incompleta');
+    k.m.split('').forEach(m => { assert.ok(!visti.has(k.c + m), 'ripetuto ' + k.c + ' ' + m); visti.add(k.c + m); });
+    if (!k.sim) return;
+    const testo = O.programmaEsempio(k);
+    const r = O.eseguiISO(testo, { modo: k.m === 't' ? 'tornio' : 'fresa' });
+    assert.ok(!r.errore && !r.messaggi.some(x => /non|errore|sconosciut/i.test(x.testo)), k.c + ' ' + k.m + ': esempio non simulabile: ' + (r.errore || JSON.stringify(r.messaggi)));
+    const c = O.controllaISO(testo, { modo: k.m === 't' ? 'tornio' : 'fresa' });
+    const err = (c.segnalazioni || []).filter(x => x.livello === 'errore');
+    assert.ok(!err.length, k.c + ' ' + k.m + ': errori nel controllo: ' + JSON.stringify(err.map(x => x.testo)));
+  });
+  // i codici che cambiano significato tra fresa e tornio hanno due schede
+  ['G73', 'G74', 'G76', 'G90', 'G92', 'G94', 'G98', 'G99'].forEach(c => assert.ok(visti.has(c + 'f') && visti.has(c + 't'), c + ': manca una delle due schede'));
+  // ricerca: per codice (anche con lo zero o lo spazio), per parola, per macchina
+  assert.deepStrictEqual(O.cercaCodici('G83').map(k => k.c), ['G83']);
+  assert.deepStrictEqual(O.cercaCodici('g 01').map(k => k.c), ['G1']);
+  assert.deepStrictEqual(O.cercaCodici('G56').map(k => k.c), ['G54']);
+  assert.deepStrictEqual(O.cercaCodici('G76', 't').map(k => k.t), ['Filettatura a piu passate']);
+  assert.ok(O.cercaCodici('foratura').length >= 5 && O.cercaCodici('foratura')[0].t.toLowerCase().includes('foratura'));
+  assert.ok(O.cercaCodici('', 't').every(k => k.m.includes('t')) && O.cercaCodici('', 't').some(k => k.c === 'G71'));
+  assert.ok(O.LETTERE_ISO.length >= 15);
+  // la spiegazione riga per riga usa le schede per i codici che prima non conosceva
+  const sp = JSON.stringify(O.spiegaRighe('%\nO0001\nG21 G17 G90\nG68 X0 Y0 R30\nG16\nM19\nM30\n%', 'fresa').righe);
+  assert.ok(/Rotazione delle coordinate/.test(sp) && /Coordinate polari/.test(sp) && /Orienta il mandrino/.test(sp), 'spiegazione: ' + sp);
+  // in G68, G52 e G10 le quote X Y sono dati (centro, spostamento, valori), non un movimento
+  ['G68 X0 Y0 R30', 'G52 X100 Y0', 'G10 L2 P1 X-250 Y-180 Z-300'].forEach(r => assert.ok(!/Si sposta|Rapido|Taglia/.test(JSON.stringify(O.spiegaRighe('G21 G17 G90\n' + r, 'fresa').righe[1])), r));
 });
 prova('dal disegno al pezzo: quote con la posizione, tornio e fresa', () => {
   const mt = O.MATERIALI.find(m => m.n === 'C40');

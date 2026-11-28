@@ -2,6 +2,14 @@
 
 Hich-Officina: una voce per versione, la piu recente in alto.
 
+## 2.51.0 - Codici G e M: una scheda per ogni codice
+- **Codici G e M** (Controlla): oltre 70 codici, ognuno con cosa fa, se resta attivo o vale solo in quella riga, come si scrive, le lettere e cosa vogliono dire, un esempio e l'attenzione da avere. Fresa e tornio separati: i codici che cambiano significato (G73, G74, G76, G90, G92, G94, G98, G99) hanno due schede.
+- Ricerca per codice (G83, g 01, G56 porta alle origini G54...G59) o per parola (foratura, raggio); filtro Fresa / Tornio; elenco a gruppi (movimenti, compensazioni, origini, cicli della fresa e del tornio, giri e avanzamenti, macro e sottoprogrammi, mandrino, funzioni speciali); preferiti con la stella; scheda delle lettere (X, U, I J K, R, Q, P, #...).
+- **Simula l'esempio**: l'esempio di ogni codice si apre nel simulatore con l'inizio e la fine del programma per la macchina giusta; oppure si copia.
+- La ricerca della home porta alla scheda del codice (con fresa e tornio, se cambia significato); la tabella dei codici in Tabelle viene dalla stessa lista.
+- La spiegazione riga per riga conosce i codici nuovi (G68, G16, G61...). Corretto: nelle righe con G68, G52 e G10 le quote X Y sono dati (centro, spostamento, valori), non un movimento.
+- Prove: ogni scheda completa, nessun codice ripetuto per la stessa macchina, tutti gli esempi simulabili passano nel simulatore e nel controllo senza errori; ricerca; interfaccia: dalla home alla scheda, simulazione, filtri, preferiti, lettere.
+
 ## 2.50.0 - Ripassa il profilo: filetti, gole e tolleranze sul profilo del tornio
 - **Filetti**: un filetto letto sul disegno (M20x1,5, M12) che torna con il diametro di un tratto va su quel tratto, con la famiglia giusta (metrico grosso o fine). Se ci sono piu quote che tornano (un M20 e un Ø20 da un'altra parte), vince quella scritta piu vicino al tratto, sopra o sotto l'asse.
 - **Gole**: una gola ripassata sul profilo (gradino giu, tratto stretto, gradino su) diventa la gola di scarico alla fine del cilindro, con larghezza e, senza filetto, profondita sul raggio; anche in mezzo a un cilindro. Un filetto con una spalla dopo e senza gola disegnata riceve la gola proposta (2 passi, almeno 3 mm). Le gole si dicono nei dubbi: vanno controllate sul disegno.

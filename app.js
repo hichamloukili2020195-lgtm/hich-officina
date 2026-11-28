@@ -479,7 +479,7 @@
     condividiBin,
     O, $, el, esc, fmt, arrot, icona, mem, salva, sezione, imp, IMPOSTAZIONI_SERIE, applicaTema, materiali, materiale, sceltaMateriali,
     avviso, modulo, numeri, ANDROID, misuratore, griglia, info, copia, scarica, scaricaBin, condividi, condividiFile, salvaIn, stampa, scegliTesto, Foto, riduciFoto, pulsantiFoto, schermoPieno, ruotaSchermo, campoNum, chiudiTastierino, mailSegnalazione,
-    schermi: {}, param: {}, VERSIONE: '2.50.0'
+    schermi: {}, param: {}, VERSIONE: '2.51.0'
   };
   window.App = App;
 
@@ -487,7 +487,7 @@
   // quale voce della barra in basso e "accesa" per ogni schermata
   // 2.47.0: uno schema solo, la barra ha gli stessi gruppi della home
   const VOCI_BARRA = { 'g-disegna': ['g-disegna', 'lavoro', 'cad', 'disegno', 'dalDisegno', 'ciclo', 'programma', 'macro', 'macroModifica'],
-    'g-controlla': ['g-controlla', 'apri', 'listato', 'simula', 'salvati', 'galleria', 'spiega'],
+    'g-controlla': ['g-controlla', 'apri', 'listato', 'simula', 'salvati', 'galleria', 'spiega', 'codici'],
     'g-calcola': ['g-calcola', 'calcoli', 'tolleranze', 'tabelle', 'angolo', 'misure', 'materiali', 'materiale', 'materialiImporta'],
     'g-archivio': ['g-archivio', 'pezzi', 'pezzo', 'tabellaUtensili', 'utensile', 'utensili', 'preferiti', 'foglio', 'guida', 'note', 'ripristino', 'scambio'] };
   function voceBarra(id) { if (id === 'home') return 'home'; for (const k of Object.keys(VOCI_BARRA)) if (VOCI_BARRA[k].includes(id)) return k; return ''; }
@@ -580,6 +580,7 @@
     ['disegno', 'tornio', 'Disegna un profilo (tornio)', 'Col dito sullo schermo, con la vista 3D del pezzo'],
     ['apri', 'codice', 'Controlla e simula un programma', 'Da una foto dello schermo, da un file o incollato: errori, percorso, tempo'],
     ['salvati', 'salvati', 'Programmi salvati', 'I programmi tenuti su questo telefono'],
+    ['codici', 'codice', 'Codici G e M', 'Cosa fa ogni codice, fresa e tornio, con l\'esempio da simulare'],
     ['pezzi', 'galleria', 'Pezzi e attrezzaggio', 'Foglio di attrezzaggio, note, foto e controllo misure'],
     ['tabellaUtensili', 'utensile', 'Tabella utensili', 'I tuoi utensili: numero T, diametro, lunghezza, taglienti'],
     ['preferiti', 'stella', 'Preferiti', 'Le schermate che hai segnato con la stella'],
@@ -590,12 +591,12 @@
   // la home: quattro ingressi grandi, gli stessi della barra in basso; ogni funzione sta in un gruppo solo
   const GRUPPI = {
     disegna: { t: 'Disegna', s: 'Lavoro guidato, CAD, programma', ic: 'fresa', voci: ['lavoro', 'cad', 'disegno', 'dalDisegno', 'ciclo', 'programma', 'macro'] },
-    controlla: { t: 'Controlla', s: 'Apri, simula, programmi salvati', ic: 'codice', voci: ['apri', 'salvati', 'galleria'] },
+    controlla: { t: 'Controlla', s: 'Apri, simula, salvati, codici G e M', ic: 'codice', voci: ['apri', 'salvati', 'galleria', 'codici'] },
     calcola: { t: 'Calcola', s: 'Giri, tolleranze, filetti, materiali', ic: 'calcolo', voci: ['calcoli', 'tolleranze', 'tabelle', 'angolo', 'materiali'] },
     archivio: { t: 'Archivio', s: 'Pezzi, utensili, preferiti, guida', ic: 'salvati', voci: ['pezzi', 'tabellaUtensili', 'preferiti', 'guida'] }
   };
   const TITOLO_BREVE = { cad: 'CAD fresa libero', disegno: 'CAD tornio libero', programma: 'Programma ISO a mano', macro: 'Macro CNC', ciclo: 'Ciclo di lavoro', calcoli: 'Calcolatrice di taglio', tolleranze: 'Tolleranze',
-    angolo: 'Angolo da una foto', tabelle: 'Tabelle e filetti', apri: 'Controlla e simula', galleria: 'Esempi', pezzi: 'Pezzi e attrezzaggio', tabellaUtensili: 'Tabella utensili', salvati: 'Programmi salvati', materiali: 'Materiali', guida: 'Come si fa' };
+    angolo: 'Angolo da una foto', tabelle: 'Tabelle e filetti', apri: 'Controlla e simula', galleria: 'Esempi', pezzi: 'Pezzi e attrezzaggio', tabellaUtensili: 'Tabella utensili', salvati: 'Programmi salvati', codici: 'Codici G e M', materiali: 'Materiali', guida: 'Come si fa' };
   function tessera([id, ic, t, s]) {
     return el('button', { class: 'tessera', 'data-vai': id, 'aria-label': t, onclick: () => App.vai(id) }, [
       el('span', { class: 'ic', html: icona(ic) }), el('b', { testo: TITOLO_BREVE[id] || t }), el('small', { testo: s })]);

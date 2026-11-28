@@ -477,11 +477,9 @@
         const v = A.sezione('tolleranze'); v.libero = campo; if (d > 0) v.d = String(d); A.salva(); A.vai('tolleranze');
       });
     }
-    // codici G e M
-    if (/^[GM]\d{1,3}$/.test(T) && A.CODICI) {
-      const n = Number(T.slice(1)), L = T[0];
-      A.CODICI.filter(([c]) => c.split(/[/…]/).map(x => x.trim()).some(x => x === L + n || (x.includes('…') ? false : false)) || (c === 'G54…G59' && L === 'G' && n >= 54 && n <= 59))
-        .forEach(([c, d]) => metti(c, d, () => { A.sezione('tabelleVista').tab = 'codici'; A.salva(); A.vai('tabelle'); }));
+    // codici G e M: la scheda del codice (fresa e tornio, se cambia significato)
+    if (/^[GM]\s*\d{1,3}(\.\d)?$/.test(T) && O.cercaCodici) {
+      O.cercaCodici(T).forEach(k => metti(k.c + ' · ' + O.MACCHINE_CODICI[k.m], k.t, () => A.apriCodice(k)));
     }
     // durezze: 45 HRC, 392 HV, 286 HB
     m = /^(\d+(?:\.\d+)?)\s*(HRC|HV|HB)$/.exec(T);

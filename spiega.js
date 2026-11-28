@@ -34,6 +34,8 @@
   }
 
   /** Spiega una riga e aggiorna il contesto c. Ritorna {frase, tipo, cambioT, ciclo, punto} oppure null se la riga e vuota. */
+  /** La scheda del codice (codici.js) per la macchina giusta, se c'e. */
+  const schedaCodice = (c, tor) => (O.CODICI_GM || []).find(k => k.c === c && k.m.includes(tor ? 't' : 'f')) || null;
   function spiegaRiga(raw, c) {
     const p = O.pulisciRiga(raw);
     const t = p.testo;
@@ -106,7 +108,7 @@
         case 76: parti.push('Ciclo di filettatura (passo ' + (dis('F') || dis('P') || '?') + ')'); filetto = true; break;
         default:
           if (CICLI[g] && tor && g === 73) parti.push('Ciclo di sgrossatura che ripete il profilo');
-          else parti.push('Codice G' + n(g) + ' (non lo conosco: guarda il manuale della macchina)');
+          else { const k = schedaCodice('G' + n(g), tor); parti.push(k ? k.t + ' (G' + n(g) + ')' : 'Codice G' + n(g) + ' (non lo conosco: guarda il manuale della macchina)'); }
       }
     });
     if (moti.length) { c.moto = moti[moti.length - 1]; c.ciclo = null; ciclo = null; }
@@ -147,14 +149,14 @@
         case 41: case 42: case 43: case 44: parti.push('Gamma del mandrino M' + mm); break;
         case 48: parti.push('Attiva le manopole di regolazione (override)'); break;
         case 49: parti.push('Disattiva le manopole di regolazione (override)'); break;
-        default: parti.push('Funzione M' + mm + ' (dipende dalla macchina)');
+        default: { const k = schedaCodice('M' + mm, tor); parti.push(k ? k.t + ' (M' + mm + ')' : 'Funzione M' + mm + ' (dipende dalla macchina)'); }
       }
     });
     if (v.S !== undefined && !M.some(x => x === 3 || x === 4) && !G.some(g => g === 50 || g === 92 || g === 96 || g === 97)) parti.push(c.g96 ? 'Velocita di taglio ' + vis(v.S) + ' m/min' : 'Giri del mandrino ' + vis(v.S) + ' al minuto');
 
     // ---- movimento ----
     const haXY = assi.some(a => a === 'X' || a === 'Y' || a === 'U');
-    const haMoto = assi.length > 0 && !G.some(g => [28, 30, 53, 92, 4, 70, 71, 72, 74, 75, 76, 32, 33].includes(g) || (g === 90 && tor && parti.some(x => /Ciclo di tornitura/.test(x))));
+    const haMoto = assi.length > 0 && !G.some(g => [28, 30, 53, 92, 4, 70, 71, 72, 74, 75, 76, 32, 33, 10, 52, 68].includes(g) || (g === 90 && tor && parti.some(x => /Ciclo di tornitura/.test(x))));
     const fTxt = v.F !== undefined ? ' con avanzamento ' + vis(v.F) + (tor || c.perGiro ? ' mm/giro' : ' mm/min') : '';
     if (c.ciclo && !tor && !moti.length && (ciclo || haXY || v.Z !== undefined)) {
       const q = [];

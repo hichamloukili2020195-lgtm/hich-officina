@@ -1272,6 +1272,45 @@ const server = http.createServer((q, r) => {
   ok((await pg2.$$eval('.dro-riga', x => x.length)) === 3, 'simulazione del programma letto');
   await ctx2.close();
 
+  // ===== 2.51.0: codici G e M =====
+  {
+    const c6 = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    const p6 = await c6.newPage();
+    p6.on('pageerror', e => errori.push('pagina codici: ' + e.message));
+    await p6.goto(url); await p6.evaluate(() => { localStorage.setItem('hich-officina-v2', JSON.stringify({ benvenuto: true })); }); await p6.reload(); await p6.waitForTimeout(200);
+    // dalla home, subito (senza passare dalle tabelle): G76 ha due schede, fresa e tornio
+    await p6.fill('#f-cerca-home', 'G76'); await p6.waitForTimeout(60);
+    const ris = await p6.textContent('#schermo');
+    ok(ris.includes('Barenatura fine') && ris.includes('Filettatura a piu passate'), 'ricerca G76 dalla home: fresa e tornio');
+    await p6.click('text=Filettatura a piu passate'); await p6.waitForTimeout(150);
+    ok((await p6.evaluate(() => location.hash)) === '#codici', 'la ricerca apre la scheda del codice');
+    ok(await p6.isVisible('.cod.aperta[data-cod="G76|t"]') && (await p6.textContent('.cod.aperta')).includes('Si scrive'), 'scheda G76 del tornio aperta');
+    ok((await p6.$eval('#barra button.attiva', x => x.dataset.vai)) === 'g-controlla', 'i codici accendono Controlla');
+    // simula l'esempio: si apre il simulatore, senza errori
+    await p6.click('.cod.aperta #cod-simula'); await p6.waitForTimeout(300);
+    ok((await p6.evaluate(() => location.hash)) === '#simula' && !(await p6.$('#schermo .errore')), 'esempio simulato');
+    // elenco a gruppi, filtro del tornio, ricerca per parola
+    await p6.evaluate(() => { const S = App.sezione('codici'); S.q = ''; S.aperto = null; S.macchina = ''; App.salva(); location.hash = 'codici'; }); await p6.waitForTimeout(150);
+    ok((await p6.$$eval('.cod-lista .sez', x => x.length)) >= 8, 'codici a gruppi');
+    await p6.click('.chip[data-macchina="t"]'); await p6.waitForTimeout(80);
+    const tor = await p6.$$eval('.cod', x => x.map(e => e.dataset.cod));
+    ok(tor.includes('G71|t') && !tor.some(k => k.endsWith('|f')), 'filtro tornio: ' + tor.slice(0, 8).join(' '));
+    await p6.click('.chip[data-macchina="tutte"]'); await p6.waitForTimeout(60);
+    await p6.fill('#f-codici-cerca', 'foratura'); await p6.waitForTimeout(80);
+    const fo = await p6.$$eval('.cod', x => x.map(e => e.dataset.cod));
+    ok(fo.includes('G83|f') && fo.includes('G81|f') && !fo.includes('M3|ft'), 'ricerca per parola: ' + fo.join(' '));
+    // preferiti
+    await p6.click('.cod[data-cod="G83|f"] .cod-stella'); await p6.waitForTimeout(60);
+    await p6.fill('#f-codici-cerca', ''); await p6.click('#cod-vista-preferiti'); await p6.waitForTimeout(80);
+    ok((await p6.$$eval('.cod', x => x.map(e => e.dataset.cod))).join() === 'G83|f', 'preferiti');
+    await p6.click('#cod-vista-lettere'); await p6.waitForTimeout(60);
+    ok((await p6.textContent('.cod-lettere')).includes('I J K'), 'lettere dei programmi');
+    // nelle tabelle i codici vengono dalla stessa lista
+    await p6.evaluate(() => { App.sezione('tabelleVista').tab = 'codici'; App.salva(); location.hash = 'tabelle'; }); await p6.waitForTimeout(150);
+    ok((await p6.textContent('#schermo')).includes('Codici G e M') && (await p6.textContent('#schermo')).includes('Rotazione delle coordinate'), 'tabella dei codici dalla lista completa');
+    await c6.close();
+  }
+
   // ===== 2.49.0: dal disegno, ripassa il profilo sulla foto =====
   {
     const c5 = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: false, hasTouch: false });

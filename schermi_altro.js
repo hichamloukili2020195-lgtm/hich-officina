@@ -141,16 +141,14 @@
       return h;
     },
     codici() {
-      const G = [['G0', 'Rapido'], ['G1', 'Interpolazione lineare'], ['G2 / G3', 'Arco orario / antiorario'], ['G4', 'Sosta'], ['G17 / G18', 'Piano XY / ZX'], ['G21', 'Millimetri'],
-        ['G28', 'Ritorno al punto di riferimento'], ['G32 / G33', 'Filettatura (tornio)'], ['G40 / G41 / G42', 'Compensazione raggio: via / sinistra / destra'], ['G43 / G49', 'Correzione lunghezza / via'],
-        ['G50 / G92', 'Limite giri (tornio)'], ['G54…G59', 'Origini pezzo'], ['G65', 'Chiamata macro con argomenti'], ['G73 / G83', 'Foratura a beccate'], ['G80', 'Fine ciclo fisso'],
-        ['G81 / G82', 'Foratura / con sosta'], ['G84', 'Maschiatura'], ['G85 / G86', 'Alesatura / barenatura'], ['G90 / G91', 'Assoluto / incrementale'], ['G94 / G95', 'Avanzamento al minuto / al giro (fresa)'],
-        ['G96 / G97', 'Vc costante / giri fissi'], ['G98 / G99', 'Ritorno al piano iniziale / R (fresa); al minuto / al giro (tornio)']];
-      const M = [['M0 / M1', 'Arresto / arresto facoltativo'], ['M3 / M4 / M5', 'Mandrino orario / antiorario / fermo'], ['M6', 'Cambio utensile'], ['M8 / M9', 'Refrigerante si / no'],
-        ['M30', 'Fine programma e ritorno all\'inizio'], ['M98 / M99', 'Chiamata / fine sottoprogramma']];
-      const t = L => '<div class="pannello" style="padding:4px 8px"><table>' + L.map(([c, d]) => '<tr><td style="white-space:nowrap"><b>' + c + '</b></td><td>' + d + '</td></tr>').join('') + '</table></div>';
-      A.CODICI = G.concat(M);
-      return '<div class="sez">Codici G piu usati</div>' + t(G) + '<div class="sez">Codici M</div>' + t(M) + '<p class="leggenda" style="margin-top:8px">Il significato puo cambiare da una macchina all\'altra: vale il manuale della macchina.</p>';
+      // dalla stessa lista della schermata Codici G e M (codici.js); la scheda completa sta li
+      const riga = k => '<tr><td style="white-space:nowrap"><b>' + esc(k.c) + '</b></td><td>' + esc(k.t) + (k.m !== 'ft' ? ' <small>(' + esc(O.MACCHINE_CODICI[k.m].toLowerCase()) + ')</small>' : '') + '</td></tr>';
+      const L = O.CODICI_GM || [];
+      const t = X => '<div class="pannello" style="padding:4px 8px"><table>' + X.map(riga).join('') + '</table></div>';
+      A.CODICI = L.map(k => [k.c, k.t]);
+      return '<p class="leggenda">Ogni codice con spiegazione, lettere ed esempio da simulare: <b>Controlla, Codici G e M</b>.</p>' +
+        '<div class="sez">Codici G</div>' + t(L.filter(k => k.c[0] === 'G')) + '<div class="sez">Codici M</div>' + t(L.filter(k => k.c[0] === 'M')) +
+        '<p class="leggenda" style="margin-top:8px">Il significato puo cambiare da una macchina all\'altra: vale il manuale della macchina.</p>';
     }
   };
 
