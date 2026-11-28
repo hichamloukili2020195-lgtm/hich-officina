@@ -2,6 +2,10 @@
 
 Hich-Officina: una voce per versione, la piu recente in alto.
 
+## 2.51.2 - Ripassa il profilo: lo zoom con due dita non fissa piu l'asse
+- Corretto: al passo "Tocca l'asse", ingrandendo la foto con due dita il primo dito appoggiato fissava l'asse in quel punto. Ora l'asse (e il tocco di "Scrivi una misura") vale quando si alza il dito, e solo se non si sono usate due dita e il dito non e scivolato.
+- Prove: zoom con due dita al passo dell'asse.
+
 ## 2.51.1 - Dal disegno: richiami riconosciuti anche con le quote scritte da sole
 - Corretto: su un disegno con i richiami numerati (1, 2, 3...) e quote lineari scritte da sole (25, 20, 60), i numeri dei richiami non venivano riconosciuti e finivano tra le quote. Ora si cerca la serie 1..N dei richiami e si scartano solo quei numeri; le quote piu grandi restano quote.
 - Prove: richiami 1-8 insieme alle quote 25, 20, 60.

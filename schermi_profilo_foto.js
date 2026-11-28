@@ -19,7 +19,7 @@
     if (!P.modo) P.modo = S.modo === 'fresa' ? 'fresa' : 'tornio';
     if (!Array.isArray(P.tratti)) P.tratti = [];
     if (P.aggancia === undefined) P.aggancia = true;
-    let vista = { z: 1, x: 0, y: 0 }, tratto = null, dita = new Map(), pinch = null, scegliScala = false;
+    let vista = { z: 1, x: 0, y: 0 }, tratto = null, dita = new Map(), pinch = null, scegliScala = false, colpo = null;
     let pixel = null, pixelDi = null, ris = null, mod = null;
 
     const passi = el('div', { class: 'pf-passi', 'aria-live': 'polite' });
@@ -122,20 +122,17 @@
       if (!ctx.img()) return;
       tela.setPointerCapture && tela.setPointerCapture(e.pointerId);
       dita.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      if (dita.size === 2) {   // due dita: niente tratto, si ingrandisce
-        tratto = null;
+      if (dita.size === 2) {   // due dita: niente tratto e niente tocco, si ingrandisce
+        tratto = null; colpo = null;
         const [a, b] = Array.from(dita.values());
         pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2, z: vista.z, vx: vista.x, vy: vista.y };
         return;
       }
       if (dita.size > 1) return;
       const p = inFoto(e);
-      if (scegliScala) { tocca(p); return; }
-      if (P.modo === 'tornio' && !(P.asseY > 0)) {   // passo 1: l'asse
-        const img = ctx.img(), r = Math.round(12 * perSchermo(img));
-        P.asseY = pixel ? O.trovaAsse(p.y, scuro, Math.max(0, p.x - iw(img) * 0.25), Math.min(iw(img) - 1, p.x + iw(img) * 0.25), r) : p.y;
-        A.salva(); aggiorna(); return;
-      }
+      // il tocco sull'asse (o sulla misura da scrivere) vale quando si alza il dito: se nel frattempo arriva il
+      // secondo dito per ingrandire, non conta
+      if (scegliScala || (P.modo === 'tornio' && !(P.asseY > 0))) { colpo = { p, x: e.clientX, y: e.clientY }; return; }
       tratto = [p];
     });
     tela.addEventListener('pointermove', e => {
@@ -148,11 +145,22 @@
         vista.z = z; vista.x = mx - (px0 - pinch.vx) * z / pinch.z; vista.y = my - (py0 - pinch.vy) * z / pinch.z;
         limita(); disegna(); return;
       }
+      if (colpo && Math.hypot(e.clientX - colpo.x, e.clientY - colpo.y) > 12) colpo = null;   // il dito scorre: non e un tocco
       if (tratto) { tratto.push(inFoto(e)); disegna(); }
     });
     const fine = e => {
       dita.delete(e.pointerId);
-      if (pinch) { if (dita.size < 2) pinch = null; return; }
+      if (pinch) { if (dita.size < 2) pinch = null; colpo = null; return; }
+      if (colpo && e.type === 'pointerup') {
+        const p = colpo.p; colpo = null;
+        if (scegliScala) { tocca(p); return; }
+        if (P.modo === 'tornio' && !(P.asseY > 0)) {   // passo 1: l'asse
+          const img = ctx.img(), r = Math.round(12 * perSchermo(img));
+          P.asseY = pixel ? O.trovaAsse(p.y, scuro, Math.max(0, p.x - iw(img) * 0.25), Math.min(iw(img) - 1, p.x + iw(img) * 0.25), r) : p.y;
+          A.salva(); aggiorna(); return;
+        }
+      }
+      colpo = null;
       if (tratto && tratto.length > 2) { P.tratti.push(tratto.map(p => ({ x: Math.round(p.x * 10) / 10, y: Math.round(p.y * 10) / 10 }))); P.zTratto = vista.z; A.salva(); }
       tratto = null; aggiorna();
     };

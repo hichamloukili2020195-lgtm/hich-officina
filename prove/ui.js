@@ -1313,7 +1313,7 @@ const server = http.createServer((q, r) => {
 
   // ===== 2.49.0: dal disegno, ripassa il profilo sulla foto =====
   {
-    const c5 = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: false, hasTouch: false });
+    const c5 = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: false, hasTouch: true });
     const p5 = await c5.newPage();
     p5.on('pageerror', e => errori.push('pagina profilo: ' + e.message));
     await p5.goto(url); await p5.waitForTimeout(200);
@@ -1332,6 +1332,19 @@ const server = http.createServer((q, r) => {
     });
     await p5.evaluate(() => { location.hash = 'dalDisegno'; }); await p5.waitForTimeout(500);
     ok(await p5.isVisible('#dd-vista-profilo.attiva') && await p5.isVisible('.pf-tela'), 'si apre su Ripassa il profilo');
+    // 2.51.2: al passo dell'asse, ingrandire con due dita non fissa l'asse dove si appoggia il primo dito
+    {
+      const cdp = await c5.newCDPSession(p5);
+      const r0 = await p5.$eval('.pf-tela', c => { const r = c.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 3 }; });
+      const pt = d => [{ x: r0.x - d / 2, y: r0.y, id: 1 }, { x: r0.x + d / 2, y: r0.y, id: 2 }];
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: pt(40).slice(0, 1) });
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: pt(40) });
+      for (let d = 40; d <= 90; d += 10) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: pt(d) });
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await p5.waitForTimeout(150);
+      ok(!(await p5.evaluate(() => App.mem.dalDisegno.prof.asseY)), 'lo zoom con due dita ha fissato l\'asse: ' + (await p5.evaluate(() => App.mem.dalDisegno.prof.asseY)));
+      ok(await p5.isVisible('#pf-zoom'), 'dopo lo zoom c\'e "Vista intera"');
+      await p5.click('#pf-zoom'); await p5.waitForTimeout(100);
+    }
     ok((await p5.textContent('.pf-passo li.ora')).includes('asse'), 'primo passo: l\'asse');
     let bb = await p5.$eval('.pf-tela', c => { const r = c.getBoundingClientRect(); return { x: r.left, y: r.top, s: r.width / 1000 }; });
     const pt = (x, y) => [bb.x + x * bb.s, bb.y + y * bb.s];
