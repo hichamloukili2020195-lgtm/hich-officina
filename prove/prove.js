@@ -824,6 +824,13 @@ prova('dal disegno 2.49.0: numeri di richiamo, rugosita, tolleranze geometriche,
   // i numeri soli nei cerchietti restano nella lista ma scartati, con il motivo (si possono riprendere)
   const scartate = Q.filter(q => q.stato === 'no');
   assert.ok(scartate.length >= 8 && scartate.every(q => q.motivo), 'richiami scartati con il motivo: ' + scartate.map(q => q.testo + ':' + q.motivo).join(' '));
+  // 2.51.1: richiami 1-8 nei cerchietti e quote lineari scritte da sole (25, 20, 60): i richiami si scartano, le quote restano
+  const misti = [R('M20x1,5', 700, 220), R('Ø30 h6', 470, 170), R('Ø40', 300, 120), R('25', 720, 460, 40, 36), R('20', 490, 500, 40, 36), R('60', 540, 550, 40, 36)]
+    .concat([1, 2, 3, 4, 5, 6, 7, 8].map(k => R(String(k), 200 + k * 70, 300, 15, 27)));
+  const QM = O.quoteDaRighe(misti, 1600, 1100);
+  const vm = QM.filter(q => q.stato !== 'no').map(q => q.testo).sort();
+  assert.deepStrictEqual(vm, ['20', '25', '60', 'M20x1.5', 'Ø30 h6', 'Ø40'], 'quote con i richiami: ' + vm.join(' | '));
+  assert.strictEqual(QM.filter(q => q.stato === 'no' && /richiamo/.test(q.motivo)).length, 8);
   // senza richiami (pochi numeri soli) un numero solo resta una quota
   const pochi = O.quoteDaRighe([R('Ø20', 100, 100), R('25', 200, 150), R('8', 300, 150)], 1000, 500).filter(q => q.stato !== 'no').map(q => q.testo);
   assert.deepStrictEqual(pochi.sort(), ['25', '8', 'Ø20']);

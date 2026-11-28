@@ -2,6 +2,10 @@
 
 Hich-Officina: una voce per versione, la piu recente in alto.
 
+## 2.51.1 - Dal disegno: richiami riconosciuti anche con le quote scritte da sole
+- Corretto: su un disegno con i richiami numerati (1, 2, 3...) e quote lineari scritte da sole (25, 20, 60), i numeri dei richiami non venivano riconosciuti e finivano tra le quote. Ora si cerca la serie 1..N dei richiami e si scartano solo quei numeri; le quote piu grandi restano quote.
+- Prove: richiami 1-8 insieme alle quote 25, 20, 60.
+
 ## 2.51.0 - Codici G e M: una scheda per ogni codice
 - **Codici G e M** (Controlla): oltre 70 codici, ognuno con cosa fa, se resta attivo o vale solo in quella riga, come si scrive, le lettere e cosa vogliono dire, un esempio e l'attenzione da avere. Fresa e tornio separati: i codici che cambiano significato (G73, G74, G76, G90, G92, G94, G98, G99) hanno due schede.
 - Ricerca per codice (G83, g 01, G56 porta alle origini G54...G59) o per parola (foratura, raggio); filtro Fresa / Tornio; elenco a gruppi (movimenti, compensazioni, origini, cicli della fresa e del tornio, giri e avanzamenti, macro e sottoprogrammi, mandrino, funzioni speciali); preferiti con la stella; scheda delle lettere (X, U, I J K, R, Q, P, #...).

@@ -19,7 +19,10 @@
   const GEOMETRICA = /^[^\dA-Za-z]*\d*[.,]?\d+\s+[A-F](\s*[A-F])*\s*$/;  // 0,02 B (tolleranza geometrica con il riferimento)
   // numeri di richiamo nei cerchietti: soli (7), tra parentesi davanti ((22) 8+0,1) o in fondo a una quota (Ø30 31, 3 (20))
   const RICHIAMO_SOLO = /^\(?\s*(\d{1,2})\s*\)?$/, RICHIAMO_DAVANTI = /^\(\s*(\d{1,2})\s*\)\s+(?=\S)/, RICHIAMO_DIETRO = /(\S)\s+\(?(\d{1,2})\)?\s*$/;
-  /** Ci sono i richiami numerati? Tanti numeri piccoli diversi che coprono buona parte di 1..N. */
+  /**
+   * Ci sono i richiami numerati? Ritorna N, l'ultimo numero della serie 1..N quasi piena (almeno 6 numeri e il 60% della
+   * serie), oppure 0. Le quote scritte da sole (25, 60) stanno sopra N e restano quote.
+   */
   function conRichiami(righe) {
     const visti = new Set();
     (righe || []).forEach(r => {
@@ -30,9 +33,9 @@
       if ((m = RICHIAMO_DIETRO.exec(t)) && /[Øø⌀R±°]|\d\s*[xX×]|[+\-]\s*\d|\d[.,]\d|\d/.test(t.slice(0, m.index + 1))) visti.add(Number(m[2]));
     });
     visti.delete(0);
-    if (visti.size < 6) return false;
-    const max = Math.max(...visti);
-    return visti.size >= 0.4 * max;
+    let N = 0;
+    Array.from(visti).sort((a, b) => a - b).forEach(v => { const n = Array.from(visti).filter(x => x <= v).length; if (n >= Math.max(6, 0.6 * v)) N = v; });
+    return N;
   }
   /** Il materiale scritto nel cartiglio, se e uno di quelli dell'app. */
   function materialeDa(righe, materiali) {
@@ -133,13 +136,14 @@
         if (!t || NON_QUOTE.test(t) || DATA.test(t) || NON_QUOTE_ESTERO.test(t) || SCALA.test(t) || NORMA.test(t) || RUGOSITA.test(t) || GEOMETRICA.test(t)) return;
         if (richiami) {
           const solo = RICHIAMO_SOLO.exec(t);
-          if (solo) {   // resta nella lista, scartato: se era davvero una quota si riprende con la spunta
+          if (solo && Number(solo[1]) <= richiami) {   // resta nella lista, scartato: se era davvero una quota si riprende con la spunta
             out.push({ tipo: 'lunghezza', testo: solo[1], valore: Number(solo[1]), id: id++, x: (z.x + z.w / 2) / W, y: (z.y + z.h / 2) / H, w: z.w / W, h: z.h / H, verticale: false, ordine: 0, stato: 'no', motivo: 'numero di richiamo (nel cerchietto)', riga: t });
             return;
           }
-          t = t.replace(RICHIAMO_DAVANTI, '');
+          const dav = RICHIAMO_DAVANTI.exec(t);
+          if (dav && Number(dav[1]) <= richiami) t = t.replace(RICHIAMO_DAVANTI, '');
           const m = RICHIAMO_DIETRO.exec(t);
-          if (m && /[Øø⌀R±°]|\d\s*[xX×]|[+\-]\s*\d|\d[.,]\d|\d/.test(t.slice(0, m.index + 1))) t = t.slice(0, m.index + 1);
+          if (m && Number(m[2]) <= richiami && /[Øø⌀R±°]|\d\s*[xX×]|[+\-]\s*\d|\d[.,]\d|\d/.test(t.slice(0, m.index + 1))) t = t.slice(0, m.index + 1);
         }
         const parole = (t.match(/[A-Za-zàèéìòù]{4,}/g) || []).length;
         if (parole >= 3) return;   // una frase, non una quota
