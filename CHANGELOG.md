@@ -2,6 +2,11 @@
 
 Hich-Officina: una voce per versione, la piu recente in alto.
 
+## 2.52.0 - Piu bella da vedere e da usare
+- Le schermate entrano con una dissolvenza leggera; i pulsanti rispondono al tocco; i campi attivi hanno un alone; la scheda attiva in basso ha il segno in alto; ombra sui pannelli; le voci lunghe dei menu a tendina finiscono con i puntini; margine sopra i campi (non finiscono sotto la testata o la barra). Con "riduci animazioni" tutto resta fermo.
+- Prove: segno sulla scheda attiva, pulsanti alti almeno 44 px, dissolvenza, nessuno scorrimento orizzontale.
+- Non provato: telefono vero.
+
 ## 2.51.2 - Ripassa il profilo: lo zoom con due dita non fissa piu l'asse
 - Corretto: al passo "Tocca l'asse", ingrandendo la foto con due dita il primo dito appoggiato fissava l'asse in quel punto. Ora l'asse (e il tocco di "Scrivi una misura") vale quando si alza il dito, e solo se non si sono usate due dita e il dito non e scivolato.
 - Prove: zoom con due dita al passo dell'asse.

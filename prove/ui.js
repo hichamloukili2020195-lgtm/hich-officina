@@ -2201,6 +2201,22 @@ const server = http.createServer((q, r) => {
     ok(salvatoChiusura, 'dati salvati subito quando la pagina si chiude');
   }
 
+  // ===== 2.52.0: aspetto e uso =====
+  {
+    await vai('home'); await pg.waitForTimeout(250);
+    const r = await pg.evaluate(() => {
+      const barra = document.querySelector('nav#barra button.attiva');
+      const pul = [...document.querySelectorAll('.pul')].filter(e => e.offsetParent);
+      return { barra: !!barra && getComputedStyle(barra, '::before').height === '3px',
+               pulAlti: pul.every(e => e.getBoundingClientRect().height >= 44),
+               anim: getComputedStyle(document.getElementById('schermo')).animationName };
+    });
+    ok(r.barra, 'barra in basso: la scheda attiva ha il segno');
+    ok(r.pulAlti, 'i pulsanti sono alti almeno 44 px');
+    ok(r.anim === 'entra', 'la schermata entra con dissolvenza');
+    await largo('home dopo i ritocchi');
+  }
+
   await b.close(); server.close();
   if (errori.length) { console.error('ERRORI:\n' + errori.join('\n')); process.exit(1); }
   console.log('OK interfaccia');

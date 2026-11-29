@@ -784,3 +784,18 @@ body.cad-pieno #schermo.pieno .dd-profilo .pf-tela{max-height:calc(100vh - 140px
 .cod-f{white-space:pre-wrap;margin:0;padding:8px 10px}
 .cod-es{max-height:none}
 .cod-filtri{margin:8px 0}
+
+/* ===== 2.52: ritocchi di aspetto e di uso ===== */
+#schermo{animation:entra .18s ease-out}
+@keyframes entra{from{opacity:0}to{opacity:1}}
+.pul,.voce,.chip,.icona-pul,nav#barra button{transition:transform .08s,background-color .15s,border-color .15s}
+.pul:active,.voce:active,.chip:active{transform:scale(.98)}
+.pul:not(.sec):not(.peric):active{filter:brightness(1.12)}
+.pannello{box-shadow:var(--ombra)}
+.ctrl{transition:border-color .15s,box-shadow .15s}
+.ctrl:focus-within{box-shadow:0 0 0 3px color-mix(in srgb,var(--accento2) 28%,transparent)}
+.ctrl select{text-overflow:ellipsis;font-size:15px}
+nav#barra button.attiva{position:relative}
+nav#barra button.attiva::before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--accento2)}
+input,select,textarea{scroll-margin:96px 0 120px}
+@media (prefers-reduced-motion:reduce){#schermo{animation:none}}
