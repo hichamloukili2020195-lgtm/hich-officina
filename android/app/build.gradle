@@ -38,4 +38,6 @@ android {
 dependencies {
     // Riconoscimento del testo sul telefono, senza rete (lettura dei programmi dalle foto)
     implementation 'com.google.mlkit:text-recognition:16.0.1'
+    // Pagamento di Hich-Officina Pro dentro l'app (Google Play Billing, licenza Apache 2.0)
+    implementation 'com.android.billingclient:billing:8.0.0'
 }

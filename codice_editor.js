@@ -46,7 +46,7 @@
   A.editorCodice = (area, opz) => {
     opz = opz || {};
     const h = { ed: null, finito: false, distruggi() { h.finito = true; if (h.fine) h.fine(); } };
-    if (!area || (A.imp && A.imp().editorAvanzato === false)) return h;
+    if (!area || (A.imp && A.imp().editorAvanzato === false) || (A.pro && !A.pro.attivo())) return h;   // l'editor fa parte di Pro
     A.caricaEditor(ok => { if (ok && !h.finito && area.isConnected) crea(); });
     function crea() {
       const sopra = area.closest('.ctrl') || area;

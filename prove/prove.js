@@ -1877,6 +1877,22 @@ prova('spiegazione delle righe dei cicli G73, G90, G92, G94 del tornio', () => {
   assert.ok(/Limite/.test(f[13]) && /2500/.test(f[13]), f[13]);
   assert.ok(/al minuto/.test(f[14]), f[14]);
 });
+prova('Pro: senza Pro i cicli del tornio si segnalano e non si simulano (G70 e il resto restano)', () => {
+  const t = ['G21 G18 G99', 'G97 S1000 M3', 'G0 X42. Z2.', 'G90 X38. Z-30. F0.2', 'X36.', 'G0 X42. Z2.', 'G73 U10. W0.5 R4', 'G73 P10 Q20 U0.4 W0.1 F0.2', 'N10 G1 X20. Z0.', 'Z-10.', 'N20 X40.', 'G1 X10. F0.1', 'M30'].join('\n');
+  const conta = r => r.segmenti.filter(q => !q.rapido && q.f === 0.2).length;
+  assert.strictEqual(O.proLimiti, undefined, 'di serie tutto e aperto');
+  const aperto = O.eseguiISO(t, { modo: 'tornio' });
+  assert.ok(conta(aperto) > 10);
+  O.proLimiti = { cicliTornio: true };
+  try {
+    const chiuso = O.eseguiISO(t, { modo: 'tornio' });
+    assert.strictEqual(conta(chiuso), 0, 'nessuna passata dei cicli');
+    assert.ok(chiuso.segnalazioni.filter(x => /Hich-Officina Pro/.test(x.testo)).length >= 3, JSON.stringify(chiuso.segnalazioni));
+    assert.ok(chiuso.segmenti.some(q => !q.rapido && q.f === 0.1 && Math.abs(q.x - 10) < 1e-6), 'le righe normali si simulano');
+    assert.ok(!chiuso.segnalazioni.some(x => /non simulo|non simulato/.test(x.testo)), 'nessun doppio avviso');
+  } finally { delete O.proLimiti; }
+  assert.ok(conta(O.eseguiISO(t, { modo: 'tornio' })) > 10, 'riaperto');
+});
 prova('codici G e M: gli esempi dei cicli del tornio si simulano', () => {
   ['G73', 'G90', 'G92', 'G94'].forEach(c => {
     const k = O.CODICI_GM.find(x => x.c === c && x.m === 't');

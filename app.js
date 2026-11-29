@@ -479,7 +479,7 @@
     condividiBin,
     O, $, el, esc, fmt, arrot, icona, mem, salva, sezione, imp, IMPOSTAZIONI_SERIE, applicaTema, materiali, materiale, sceltaMateriali,
     avviso, modulo, numeri, ANDROID, misuratore, griglia, info, copia, scarica, scaricaBin, condividi, condividiFile, salvaIn, stampa, scegliTesto, Foto, riduciFoto, pulsantiFoto, schermoPieno, ruotaSchermo, campoNum, chiudiTastierino, mailSegnalazione,
-    schermi: {}, param: {}, VERSIONE: '2.57.0'
+    schermi: {}, param: {}, VERSIONE: '2.58.0'
   };
   window.App = App;
 
@@ -598,15 +598,16 @@
   const TITOLO_BREVE = { cad: 'CAD fresa libero', disegno: 'CAD tornio libero', programma: 'Programma ISO a mano', macro: 'Macro CNC', ciclo: 'Ciclo di lavoro', calcoli: 'Calcolatrice di taglio', tolleranze: 'Tolleranze',
     angolo: 'Angolo da una foto', tabelle: 'Tabelle e filetti', apri: 'Controlla e simula', galleria: 'Esempi', pezzi: 'Pezzi e attrezzaggio', tabellaUtensili: 'Tabella utensili', salvati: 'Programmi salvati', codici: 'Codici G e M', materiali: 'Materiali', guida: 'Come si fa' };
   function tessera([id, ic, t, s]) {
-    return el('button', { class: 'tessera', 'data-vai': id, 'aria-label': t, onclick: () => App.vai(id) }, [
-      el('span', { class: 'ic', html: icona(ic) }), el('b', { testo: TITOLO_BREVE[id] || t }), el('small', { testo: s })]);
+    const pro = App.pro && App.pro.bloccata(id);
+    return el('button', { class: 'tessera', 'data-vai': id, 'aria-label': t + (pro ? ' (Pro)' : ''), onclick: () => App.vai(id) }, [
+      el('span', { class: 'ic', html: icona(ic) }), el('b', { testo: TITOLO_BREVE[id] || t }), el('small', { testo: s }), pro ? el('span', { class: 'pro-badge', testo: 'PRO' }) : null]);
   }
   Object.keys(GRUPPI).forEach(k => {
     App.schermi['g-' + k] = { titolo: GRUPPI[k].t, render(m) { m.appendChild(el('div', { class: 'tessere' }, GRUPPI[k].voci.map(id => MENU.find(x => x[0] === id)).filter(Boolean).map(tessera))); } };
   });
   function voceMenu([id, ic, t, s]) {
     return el('button', { class: 'voce', onclick: () => App.vai(id) }, [
-      el('span', { class: 'ic', html: icona(ic) }), el('span', { class: 't' }, [el('b', { testo: t }), el('small', { testo: s })]),
+      el('span', { class: 'ic', html: icona(ic) }), el('span', { class: 't' }, [el('b', { testo: t }), App.pro && App.pro.bloccata(id) ? el('span', { class: 'pro-badge in-riga', testo: 'PRO' }) : null, el('small', { testo: s })]),
       el('span', { html: icona('avanti', 'freccia') })
     ]);
   }

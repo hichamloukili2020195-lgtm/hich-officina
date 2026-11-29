@@ -59,6 +59,7 @@ public class MainActivity extends Activity {
     private String daSalvare;                       // testo in attesa della cartella scelta con "Salva in..."
     private ValueCallback<Uri[]> attesaInput;       // <input type=file> della pagina (foto e file)
     private Uri fotoCamera;
+    private Acquisti acquisti;                      // Hich-Officina Pro (Google Play Billing)
 
     /** Android 15 e successivi disegnano sotto barra di stato e tasti: lascio i margini al sistema,
      *  cosi il contenuto non resta coperto (su Android piu vecchi non cambia nulla). */
@@ -137,8 +138,13 @@ public class MainActivity extends Activity {
                 return true;
             }
         });
+        acquisti = new Acquisti(this, (st, pr) -> {
+            final String js = "window.__proCambiato && window.__proCambiato(" + JSONObject.quote(st) + "," + JSONObject.quote(pr) + ")";
+            runOnUiThread(() -> { if (web != null) web.evaluateJavascript(js, null); });
+        });
         web.addJavascriptInterface(new Ponte(), "Android");
         setContentView(web);
+        acquisti.avvia();
         margini();
         if (stato != null) web.restoreState(stato);
         else web.loadUrl("file:///android_asset/www/index.html" + destinazione(getIntent()));
@@ -323,8 +329,33 @@ public class MainActivity extends Activity {
         runOnUiThread(() -> Toast.makeText(this, t, Toast.LENGTH_LONG).show());
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (acquisti != null) acquisti.ripristina();   // dopo un pagamento o un rimborso fatto fuori dall'app
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (acquisti != null) acquisti.chiudi();
+        super.onDestroy();
+    }
+
     /** Le funzioni che la pagina chiama con window.Android. */
     private class Ponte {
+        // ----- Hich-Officina Pro -----
+        @JavascriptInterface
+        public String proStato() { return acquisti == null ? "incerto" : acquisti.stato(); }
+
+        @JavascriptInterface
+        public String proPrezzo() { return acquisti == null ? "" : acquisti.prezzo(); }
+
+        @JavascriptInterface
+        public void proAcquista() { if (acquisti != null) acquisti.acquista(); }
+
+        @JavascriptInterface
+        public void proRipristina() { if (acquisti != null) acquisti.ripristina(); }
+
         /** Legge il testo di una foto data dalla pagina (data URL), con la posizione di ogni riga; anche le scritte in verticale. */
         @JavascriptInterface
         public void leggiImmagine(String dati) {

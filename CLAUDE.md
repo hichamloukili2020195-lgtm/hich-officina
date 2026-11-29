@@ -10,7 +10,7 @@ manuale. Rispondi in modo breve.
   compatibilita, senza loghi e senza versioni del linguaggio.
 - **Mai programmi dei clienti** nelle prove o nel materiale pubblico.
 - **Niente librerie nuove senza chiedere.** Gia presenti: three.js (`three.min.js`, vista 3D), CodeMirror 6 (`editor.min.js`, editor dei
-  programmi: si ricostruisce con `node tools/editor.js`), nell'APK il riconoscimento del testo del telefono. Licenze in `docs/LICENZE_TERZI.md`.
+  programmi: si ricostruisce con `node tools/editor.js`), nell'APK il riconoscimento del testo del telefono e Google Play Billing. Licenze in `docs/LICENZE_TERZI.md`.
 - Fasi piccole: prima gli errori, poi i miglioramenti. Ogni bug: prima la prova che lo riproduce, poi la correzione.
   Ogni funzione nuova: una prova.
 - Le regole di officina (ordine delle lavorazioni, preforo, smussi, entrata e uscita perpendicolari al centro) non si
@@ -23,7 +23,8 @@ manuale. Rispondi in modo breve.
   `post.js` linguaggi delle macchine. `ciclo.js` ciclo di lavoro proposto e quote da un disegno.
 - `app.js` base dell'interfaccia (schermate a pila con `#nome`, memoria, moduli). `schermi_*.js` le schermate (`schermi_iso.js`
   listato e apertura, `schermi_simula.js` simulazione; `schermi_lavoro.js` lavoro guidato con `lavoro_disegno.js` e
-  `lavoro_passi.js`). `codice_editor.js` editor dei programmi. `stile.css`. Ogni script nuovo va in `app.html` e nella lista di `sw.js`.
+  `lavoro_passi.js`). `codice_editor.js` editor dei programmi. `pro.js` cosa e a pagamento (Hich-Officina Pro) e la schermata di acquisto;
+  il blocco c'e solo con `window.Android.proStato` (APK con `Acquisti.java`), mai sul sito. `stile.css`. Ogni script nuovo va in `app.html` e nella lista di `sw.js`.
 - `contatto.js` si GENERA con `node tools/sito.js` da `sito.json` (l'indirizzo di contatto non va scritto a mano nel codice).
 - Sito: `index.html`, `guida.html`, `novita.html`, `privacy.html`, `404.html`, `sito.css` si GENERANO con `node tools/sito.js` (dati personali in `sito.json`): non si modificano a mano. L'app e `app.html`.
 - `sw.js` funzionamento senza rete (cambia VERSIONE a ogni rilascio). `manifest.webmanifest`. `android/` progetto Android.

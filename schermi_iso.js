@@ -182,6 +182,7 @@
         notaFoto.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul sec', id: 'foto-agg', html: A.icona('fotocamera') + 'Aggiungi un\'altra foto (il seguito)', onclick: () => leggi(true) })]));
       };
       const leggi = seguito => {
+        if (A.pro && !A.pro.chiedi('Lettura da foto')) return;
         if (!A.ANDROID || !A.ANDROID.leggiFoto) { A.avviso('La lettura delle foto funziona nell\'app Android (APK). Qui incolla il testo o scegli un file.'); return; }
         window.__fotoLetta = (testo, errore) => {
           if (errore || !testo) { A.avviso(errore || 'Nella foto non ho trovato testo'); return; }

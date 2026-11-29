@@ -73,6 +73,7 @@
         A.avviso('Tocca prima il campo dove scrivere ' + q.testo);
       };
       const foto = el('button', { class: 'pul sec', html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Quote da una foto del disegno', onclick: () => {
+        if (A.pro && !A.pro.chiedi('Lettura da foto')) return;
         if (!A.ANDROID || !A.ANDROID.leggiFoto) { A.avviso('La lettura delle foto funziona nell\'app Android (APK). Qui puoi incollare il testo delle quote.'); incolla.hidden = false; return; }
         window.__fotoLetta = (testo, errore) => { if (errore || !testo) { A.avviso(errore || 'Nella foto non ho trovato testo'); return; } mostraQuote(testo); };
         A.ANDROID.leggiFoto();

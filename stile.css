@@ -830,3 +830,20 @@ body.guanti .sim-barra .icona-pul{height:54px}
 .sim-barra .sim-riga-pul{gap:0;align-content:center}
 .sim-barra .sim-riga-pul svg{width:22px;height:22px}
 .sim-barra .sim-riga-pul small{font-size:10px;line-height:1;font-weight:600;letter-spacing:.3px}
+
+/* ===== 2.58: Hich-Officina Pro ===== */
+.pro-badge{position:absolute;top:8px;right:8px;font-size:10px;font-weight:800;letter-spacing:.6px;padding:2px 7px;border-radius:99px;background:linear-gradient(135deg,#ffb020,#ff8a1f);color:#2a1700}
+.pro-badge.in-riga{position:static;display:inline-block;margin-left:8px;vertical-align:middle}
+.pro-testa{margin:6px 0 12px;padding:18px 16px;border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--accento) 35%,var(--pannello)),var(--pannello));border:1px solid var(--bordo)}
+.pro-titolo{font-size:24px;font-weight:750}
+.pro-sotto{margin-top:4px;color:var(--tenue);font-size:14.5px}
+.pro-elenco{padding:6px 12px}
+.pro-voce{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--bordo)}
+.pro-voce:last-child{border-bottom:0}
+.pro-voce b{display:block;font-weight:650}
+.pro-voce small{display:block;color:var(--tenue);font-size:12.5px}
+.pro-spunta{flex:0 0 auto;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--ok) 22%,transparent);color:var(--ok)}
+.pro-spunta svg{width:16px;height:16px}
+.pro-riquadro{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.pro-stato{padding:12px;border-radius:12px;background:var(--riga);border:1px solid var(--bordo);text-align:center;font-weight:600}
+.pro-stato.si{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 50%,transparent)}

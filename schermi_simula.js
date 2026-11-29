@@ -21,15 +21,19 @@
       const modo = r.modo;
       const mat = !P.macro && A.modelloMateriale && N <= 400000 ? A.modelloMateriale(r, P.testo, P.ingombri) : null;
       const conMat = () => !!(mat && sv.materiale !== false && !mat.vuoto && mat.tipo !== 'troppo');
-      const puo3d = () => !!(A.webgl3d && A.crea3D && conMat());
+      const proOk = () => !A.pro || A.pro.attivo();   // 3D e confronto col disegno fanno parte di Pro
+      const puo3d = () => !!(A.webgl3d && A.crea3D && conMat() && proOk());
       if (A.vista3DFine) A.vista3DFine();   // chiude la vista 3D di una simulazione precedente
       let v3 = null;
       if (!viste(modo, puo3d()).some(x => x[0] === sv.vista)) sv.vista = viste(modo, puo3d())[0][0];
       const cv = el('canvas', { class: 'vista sim-tela', 'aria-label': 'Simulazione del percorso' });
       const telaBox = el('div', { class: 'sim-box' }, [cv]);
       const schede = el('div', { class: 'schede' });
-      viste(modo, puo3d()).forEach(([id, t]) => schede.appendChild(el('button', { 'data-id': id, testo: t, onclick: () => { sv.vista = id; A.salva(); schede.querySelectorAll('button').forEach(b => b.classList.toggle('attiva', b.dataset.id === id)); prepara(); disegna(); } })));
+      const soloPro3d = !!(A.webgl3d && A.crea3D && conMat() && !proOk());   // senza Pro la vista 3D vera e chiusa: resta la isometrica disegnata
+      viste(modo, puo3d()).forEach(([id, t]) => schede.appendChild(el('button', { 'data-id': id, testo: soloPro3d && id === 'iso' ? 'Isometrica' : t, onclick: () => { sv.vista = id; A.salva(); schede.querySelectorAll('button').forEach(b => b.classList.toggle('attiva', b.dataset.id === id)); prepara(); disegna(); } })));
       schede.querySelectorAll('button').forEach(b => b.classList.toggle('attiva', b.dataset.id === sv.vista));
+      // senza Pro la vista 3D c'e ma e chiusa: tocco = schermata di acquisto
+      if (soloPro3d) schede.appendChild(el('button', { id: 'sim-3d-pro', type: 'button', html: '3D <span class="pro-badge in-riga">PRO</span>', onclick: () => A.pro.chiedi('Vista 3D') }));
       const cursore = el('input', { type: 'range', min: 0, max: N, value: N, id: 'f-passo', style: 'width:100%;accent-color:var(--accento)', 'aria-label': 'Avanzamento della simulazione' });
       const stato = el('div', { class: 'chiamata', style: 'white-space:pre-wrap;font-size:13px' });
       // commento: cosa sta facendo la macchina in questa riga (frase della spiegazione, con il passo dentro il ciclo)
@@ -85,7 +89,7 @@
         rin.addEventListener('change', () => { sv.raggio = rin.value; r.segmentiCentro = null; A.salva(); A.ridisegna(); });
         opzRiga.push(...[el('button', { class: 'chip' + (sv.centro ? ' attiva' : ''), testo: sv.centro ? 'Centro fresa: si' : 'Centro fresa (G41/G42)', onclick: () => { sv.centro = !sv.centro; A.salva(); A.ridisegna(); } }), el('span', { class: 'leggenda', style: 'margin:0 4px;align-self:center', testo: 'raggio' }), rin]);
       }
-      const conConf = () => !!(conMat() && mat.bersaglio && sv.confronto !== false);
+      const conConf = () => !!(conMat() && proOk() && mat.bersaglio && sv.confronto !== false);
       if (mat && !mat.vuoto && mat.tipo !== 'troppo') opzRiga.push(...[el('button', { class: 'chip' + (conMat() ? ' attiva' : ''), testo: conMat() ? 'Materiale: si' : 'Materiale: no', onclick: () => { sv.materiale = !conMat(); A.salva(); A.ridisegna(); } }),
         mat.bersaglio && conMat() ? el('button', { class: 'chip' + (conConf() ? ' attiva' : ''), id: 'sim-confronto', testo: conConf() ? 'Confronto col disegno: si' : 'Confronto col disegno: no', onclick: () => { sv.confronto = !conConf(); A.salva(); A.ridisegna(); } }) : null].filter(Boolean));
       // le opzioni stanno in un pannello che si apre con il pulsante accanto alle viste (la scelta resta)

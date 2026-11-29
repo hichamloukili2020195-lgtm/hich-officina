@@ -2228,6 +2228,77 @@ const server = http.createServer((q, r) => {
     ok(salvatoChiusura, 'dati salvati subito quando la pagina si chiude');
   }
 
+  // ===== 2.58.0: Hich-Officina Pro (blocco solo con il pagamento dell'APK) =====
+  {
+    // senza pagamento (sito, APK vecchi) tutto e aperto: lo provano tutte le prove sopra. Qui un finto ponte Android con il pagamento.
+    const pp = await ctx.newPage();
+    await pp.addInitScript(() => {
+      const dati = { proStato: 'no', acq: 0, rip: 0 };
+      window.__fin = dati;
+      window.Android = new Proxy({ proStato: () => dati.proStato, proPrezzo: () => '9,99 €', proAcquista: () => { dati.acq++; }, proRipristina: () => { dati.rip++; } }, { get: (t, k) => (k in t ? t[k] : () => '') });
+    });
+    const errP = []; pp.on('pageerror', e => errP.push(e.message));
+    await pp.goto(url); await pp.waitForTimeout(400);
+    const vaiP = async h => { await pp.evaluate(x => { location.hash = x; }, h); await pp.waitForTimeout(200); };
+    ok(await pp.evaluate(() => App.pro.disponibile() && !App.pro.attivo()), 'Pro: con il pagamento e senza acquisto non deve essere attivo');
+    // schermate di Pro: al loro posto la schermata di acquisto
+    for (const id of ['lavoro', 'cad', 'disegno', 'dalDisegno']) {
+      await vaiP(id);
+      ok(await pp.$('#schermo .pro-testa') && await pp.$('#pro-acquista'), 'Pro: ' + id + ' non mostra la schermata di acquisto');
+      ok(!(await pp.$('#schermo .lav-passi')) && !(await pp.$('#schermo .cad-b')), 'Pro: ' + id + ' si apre lo stesso');
+    }
+    ok((await pp.textContent('#pro-acquista')).includes('9,99'), 'Pro: il prezzo di Google Play non si vede');
+    await pp.click('#pro-acquista'); await pp.click('#pro-ripristina');
+    ok((await pp.evaluate(() => window.__fin.acq + '/' + window.__fin.rip)) === '1/1', 'Pro: i pulsanti non chiamano Google Play');
+    // badge nel menu
+    await vaiP('g-disegna');
+    ok((await pp.$$eval('.tessera .pro-badge', x => x.length)) >= 4, 'Pro: il menu non segna le funzioni Pro');
+    await vaiP('g-calcola');
+    ok((await pp.$$eval('.tessera .pro-badge', x => x.length)) === 0, 'Pro: il badge compare su funzioni gratis');
+    // gratis: i calcoli e il programma a mano si aprono
+    await vaiP('calcoli'); ok(!(await pp.$('#schermo .pro-testa')) && (await pp.$$eval('#schermo input', x => x.length)) > 2, 'Pro: i calcoli di taglio devono restare gratis');
+    await vaiP('programma'); ok(!(await pp.$('#schermo .pro-testa')), 'Pro: il programma a mano deve restare gratis');
+    // editor: senza Pro resta il campo di testo
+    await vaiP('apri'); await pp.waitForTimeout(300);
+    ok(!(await pp.$('#schermo .cm-editor')) && await pp.isVisible('#f-testo'), 'Pro: l\'editor non deve aprirsi senza Pro');
+    // cicli del tornio: segnalati, non simulati
+    const prog = ['G21 G18 G99', 'G97 S1000 M3', 'G0 X42. Z2.', 'G90 X38. Z-30. F0.2', 'X36.', 'G71 U1. R0.5', 'G71 P10 Q20 U0.2 W0.1 F0.2', 'N10 G0 X20.', 'G1 Z-10.', 'N20 X40.', 'M30'].join('\n');
+    const bloc = await pp.evaluate(t => { const r = App.O.eseguiISO(t, { modo: 'tornio' }); return { n: r.segnalazioni.filter(x => /Pro/.test(x.testo)).length, lav: r.segmenti.filter(q => !q.rapido && q.f === 0.2 && Math.abs(q.z + 30) < 1e-6).length }; }, prog);
+    ok(bloc.n >= 3 && bloc.lav === 0, 'Pro: cicli del tornio senza Pro: ' + JSON.stringify(bloc));
+    // foto: apre la schermata di acquisto
+    await vaiP('apri'); await pp.fill('#f-testo', prog);
+    await pp.click('text=Leggi da una foto'); await pp.waitForTimeout(200);
+    ok((await pp.evaluate(() => location.hash)) === '#pro' && await pp.$('#schermo .pro-testa'), 'Pro: la lettura da foto non porta alla schermata Pro');
+    // simulazione: tab 3D chiusa
+    await pp.evaluate(t => { App.param.sim = { testo: t, modo: 'fresa', titolo: 'prova' }; }, ['G21 G90 G17', 'T1 M6 (FRESA D10)', 'S2000 M3', 'G0 X0 Y0 Z5', 'G1 Z-2 F200', 'G1 X30', 'G0 Z50', 'M30'].join('\n'));
+    await pp.evaluate(() => { App.mem.simVista = Object.assign({}, App.mem.simVista, {}); App.salva(); });
+    await vaiP('simula');
+    if (await pp.evaluate(() => !!App.webgl3d)) {
+      ok(await pp.$('#sim-3d-pro') && !(await pp.$('canvas.sim-tela >> nth=1')) && !(await pp.evaluate(() => !!window.THREE)), 'Pro: senza Pro la vista 3D vera deve essere chiusa, con la scheda 3D PRO');
+      await pp.click('#sim-3d-pro'); await pp.waitForTimeout(150);
+      ok((await pp.evaluate(() => location.hash)) === '#pro', 'Pro: la scheda 3D PRO non apre la schermata Pro');
+      await vaiP('simula');
+    }
+    // acquisto riuscito: tutto si apre da solo
+    await pp.evaluate(() => window.__proCambiato('si', '9,99 €'));
+    await pp.waitForTimeout(150);
+    ok(await pp.evaluate(() => App.pro.attivo() && !App.O.proLimiti && App.mem.proOk === true), 'Pro: dopo l\'acquisto non risulta attivo');
+    await vaiP('lavoro'); ok(!!(await pp.$('#schermo .lav-passi')) && !(await pp.$('#schermo .pro-testa')), 'Pro: dopo l\'acquisto il lavoro guidato non si apre');
+    await vaiP('cad'); ok(!!(await pp.$('#schermo .cad-b')), 'Pro: dopo l\'acquisto il CAD non si apre');
+    await vaiP('g-disegna'); ok((await pp.$$eval('.tessera .pro-badge', x => x.length)) === 0, 'Pro: il badge resta dopo l\'acquisto');
+    await vaiP('apri'); await pp.waitForSelector('#schermo .cm-editor', { timeout: 5000 }).catch(() => {});
+    ok(await pp.$('#schermo .cm-editor'), 'Pro: dopo l\'acquisto l\'editor non si apre');
+    const sbloc = await pp.evaluate(t => App.O.eseguiISO(t, { modo: 'tornio' }).segmenti.filter(q => !q.rapido && q.f === 0.2 && Math.abs(q.z + 30) < 1e-6).length, prog);
+    ok(sbloc > 0, 'Pro: dopo l\'acquisto i cicli del tornio non si simulano');
+    // Google Play non raggiungibile ("incerto"): vale l'ultimo acquisto riconosciuto; mai riconosciuto: chiuso
+    await pp.evaluate(() => window.__proCambiato('incerto', ''));
+    ok(await pp.evaluate(() => App.pro.attivo()), 'Pro: senza rete l\'acquisto gia fatto deve valere');
+    await pp.evaluate(() => { window.__proCambiato('no', ''); window.__proCambiato('incerto', ''); });
+    ok(!(await pp.evaluate(() => App.pro.attivo())), 'Pro: dopo un rimborso (no) resta attivo');
+    ok(!errP.length, 'Pro: errori nella pagina: ' + errP.join(' | '));
+    await pp.close();
+  }
+
   // ===== 2.54.0: editor dei programmi =====
   {
     const p4 = await ctx.newPage();

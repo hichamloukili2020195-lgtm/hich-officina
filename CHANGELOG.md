@@ -2,6 +2,15 @@
 
 Hich-Officina: una voce per versione, la piu recente in alto.
 
+## 2.58.0 - Hich-Officina Pro
+- **Acquisto unico "Pro"** con Google Play Billing (libreria ufficiale `billing` 8.0.0, Apache 2.0, nell'APK). Prodotto da creare in Play Console: ID `pro`, acquisto una tantum.
+- **Cosa sblocca**: simulazione 3D vera con materiale, percorso e confronto col disegno; lettura da foto; lavoro guidato e CAD (fresa e tornio, dal disegno al pezzo); editor dei programmi; simulazione dei cicli del tornio (G71-G76, G90, G92, G94).
+- **Resta sempre gratis**: calcoli di taglio, tolleranze, filetti, tabelle, materiali, codici G e M, programma ISO a mano, controllo e simulazione 2D (anche isometrica), macro, pezzi, utensili.
+- **Schermata Pro**: elenco di cosa si sblocca, prezzo preso da Google Play, "Sblocca Pro" e "Ripristina l'acquisto"; in Impostazioni lo stato di Pro. Le funzioni Pro hanno il segno PRO nel menu; la scheda "3D PRO" della simulazione porta all'acquisto.
+- **Il blocco c'e solo nell'APK con il pagamento**: il sito e gli APK vecchi restano completi. Senza rete vale l'ultimo acquisto riconosciuto; dopo un rimborso Pro si chiude.
+- Prove: schermate chiuse e aperte dopo l'acquisto, pulsanti che chiamano Google Play, menu, gratis che resta gratis, editor, foto, 3D, cicli del tornio con e senza Pro, senza rete e rimborso (con un finto Google Play).
+- Non provato: il pagamento vero (serve il prodotto in Play Console e un tester) e la compilazione dell'APK (la fa il lavoro automatico). Il controllo e solo sul telefono: un APK modificato lo aggira.
+
 ## 2.57.0 - Tutti i cicli fissi del tornio nella simulazione
 - **G73** (ripetizione del profilo): si simulano le R passate, ognuna il profilo spostato; la prima di U (sul raggio) e W in piu, l'ultima sul sovrametallo del secondo blocco.
 - **Avviso G73 da barra**: se tra il punto di partenza e il profilo c'e molto piu materiale di U, l'app avvisa che la prima passata entra troppo (G73 e per grezzi gia sagomati) e propone il valore di U o di sgrossare prima con G71.

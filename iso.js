@@ -331,8 +331,19 @@
       }
       return { pts, kQ };
     }
+    // senza Pro (solo nell'APK con il pagamento) i cicli del tornio non si simulano: la riga si segnala e basta
+    const cicloBloccato = (gg, riga) => {
+      if (!O.proLimiti || !O.proLimiti.cicliTornio) return false;
+      avvisa('ciclo G' + gg + ': la simulazione dei cicli del tornio fa parte di Hich-Officina Pro', riga);
+      return true;
+    };
     function cicloTornio(gg, w, riga) {
       const sc = scala();
+      if (gg !== 70 && cicloBloccato(gg, riga)) {
+        // il profilo scritto tra P e Q non e un movimento: si salta anche da bloccato
+        if ([71, 72, 73].includes(gg) && w.P !== undefined && w.Q !== undefined) { const kQ = etichetta(Math.round(w.Q), riga); if (kQ >= 0) pc = kQ + 1; }
+        return true;
+      }
       if (gg === 70) {
         if (w.P === undefined || w.Q === undefined) return false;
         const kP = etichetta(Math.round(w.P), riga), kQ = etichetta(Math.round(w.Q), riga);
@@ -468,6 +479,7 @@
     // ----- cicli semplici del tornio, modali: G90 cilindratura, G92 filettatura, G94 sfacciatura (R = conicita) -----
     // si ripetono nelle righe dopo con solo X o Z, finche non arriva G0/G1/G2/G3 o un altro ciclo
     function cicloSemplice(gg, w, riga) {
+      if (cicloBloccato(gg, riga)) { st.cicloT = st.cicloT || { gg }; return; }
       const sc = scala(), x0 = st.x, z0 = st.z;
       const xf = w.X !== undefined ? w.X * sc : w.U !== undefined ? x0 + w.U * sc : st.cicloT && st.cicloT.xf !== undefined ? st.cicloT.xf : x0;
       const zf = w.Z !== undefined ? w.Z * sc : w.W !== undefined ? z0 + w.W * sc : st.cicloT && st.cicloT.zf !== undefined ? st.cicloT.zf : z0;
