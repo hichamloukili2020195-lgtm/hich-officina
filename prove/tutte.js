@@ -20,6 +20,13 @@ passo('versione coerente', () => {
   const ok = app && sw && log && app[1] === sw[1] && app[1] === log[1] && app[1] === pk;
   return { ok, testo: 'app.js ' + (app && app[1]) + ', sw.js ' + (sw && sw[1]) + ', CHANGELOG.md ' + (log && log[1]) + ', package.json ' + pk };
 });
+passo('file per l\'uso senza rete', () => {
+  // ogni script dell'app (e quelli caricati quando servono) deve stare nella lista di sw.js, altrimenti senza rete manca
+  const html = fs.readFileSync(path.join(radice, 'app.html'), 'utf8'), sw = fs.readFileSync(path.join(radice, 'sw.js'), 'utf8');
+  const script = [...html.matchAll(/<script src="([^"]+)"/g)].map(m => m[1]).concat(['three.min.js', 'editor.min.js']);
+  const mancano = script.filter(f => !sw.includes("'./" + f + "'") || !fs.existsSync(path.join(radice, f)));
+  return { ok: !mancano.length, nota: script.length + ' file', testo: 'Mancano in sw.js (o sul disco): ' + mancano.join(', ') };
+});
 passo('pagine del sito aggiornate', () => esegui(['tools/sito.js', '--controlla']));
 passo('calcoli e programmi', () => esegui(['prove/prove.js']));
 passo('prova a tappeto', () => esegui(['prove/tappeto.js']));

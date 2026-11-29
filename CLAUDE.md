@@ -18,10 +18,12 @@ manuale. Rispondi in modo breve.
 - I dati di taglio e i programmi sono indicativi: vanno sempre controllati prima di lavorare.
 
 ## Struttura
-- `calcoli.js` formule, materiali, dati di taglio, tolleranze, programmi del tornio. `programmi.js` fresa, sequenza, schemi
+- `calcoli.js` formule, materiali, dati di taglio, tolleranze. `tornio.js` programmi del tornio. `programmi.js` fresa, sequenza, schemi
   dei fori, macro. `profilo.js` profili liberi. `iso.js` lettura, simulazione e controllo dei programmi ISO e delle macro.
   `post.js` linguaggi delle macchine. `ciclo.js` ciclo di lavoro proposto e quote da un disegno.
-- `app.js` base dell'interfaccia (schermate a pila con `#nome`, memoria, moduli). `schermi_*.js` le schermate. `stile.css`.
+- `app.js` base dell'interfaccia (schermate a pila con `#nome`, memoria, moduli). `schermi_*.js` le schermate (`schermi_iso.js`
+  listato e apertura, `schermi_simula.js` simulazione; `schermi_lavoro.js` lavoro guidato con `lavoro_disegno.js` e
+  `lavoro_passi.js`). `codice_editor.js` editor dei programmi. `stile.css`. Ogni script nuovo va in `app.html` e nella lista di `sw.js`.
 - `contatto.js` si GENERA con `node tools/sito.js` da `sito.json` (l'indirizzo di contatto non va scritto a mano nel codice).
 - Sito: `index.html`, `guida.html`, `novita.html`, `privacy.html`, `404.html`, `sito.css` si GENERANO con `node tools/sito.js` (dati personali in `sito.json`): non si modificano a mano. L'app e `app.html`.
 - `sw.js` funzionamento senza rete (cambia VERSIONE a ogni rilascio). `manifest.webmanifest`. `android/` progetto Android.

@@ -2,6 +2,13 @@
 
 Hich-Officina: una voce per versione, la piu recente in alto.
 
+## 2.56.0 - File divisi (l'app non cambia)
+- `calcoli.js` (999 righe): i programmi del tornio passano in `tornio.js`; `calcoli.js` resta con formule, materiali, dati di taglio e tolleranze (447 righe).
+- `schermi_iso.js` (598 righe): la simulazione passa in `schermi_simula.js`; restano listato e apertura (313 righe).
+- `schermi_lavoro.js` (608 righe, molto lunghe): il disegno del pezzo passa in `lavoro_disegno.js`, i passi Forma, Lavorazioni e Programma in `lavoro_passi.js`; restano la struttura e il passo Grezzo (187 righe).
+- Nessuna funzione cambiata: le prove di sempre passano tutte uguali.
+- Prova nuova: ogni file dell'app e nella lista per l'uso senza rete.
+
 ## 2.55.0 - Simulazione piu ordinata
 - **Una barra sola** sotto la vista con sette comandi alti uguali: inizio, riga prima, passo indietro, avvia (in evidenza), passo avanti, riga dopo, fine. I pulsanti delle righe hanno la scritta "riga".
 - **Opzioni raccolte**: materiale, percorso e sezione del 3D, centro fresa con il raggio e confronto col disegno stanno in un pannello che si apre con il pulsante accanto alle viste (3D, Dall'alto, Di fronte). Aperto o chiuso, resta come lo lasci. I pulsanti non coprono piu la vista 3D.
