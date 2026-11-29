@@ -1463,6 +1463,17 @@ const server = http.createServer((q, r) => {
     const bb = await (await pg.$('.sim-box canvas.sim-tela >> nth=1')).boundingBox();
     await pg.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2); await pg.mouse.down(); await pg.mouse.move(bb.x + bb.width / 2 + 60, bb.y + bb.height / 2 - 30, { steps: 5 }); await pg.mouse.up();
     await pg.dblclick('.sim-box canvas.sim-tela >> nth=1'); await pg.waitForTimeout(80);
+    // 2.53.0: superficie unica (facce sopra e pareti), percorso dell'utensile con il suo pulsante
+    const sup = await pg.evaluate(() => {
+      const m = { nx: 2, ny: 1, h: new Float32Array([0, -5]), x0: 0, y0: 0, lz: 10, cella: 1 };
+      const s = App.superficieFresa(m, null, null), m2 = { nx: 1, ny: 1, h: new Float32Array([-10]), x0: 0, y0: 0, lz: 10, cella: 1 };
+      return { tri: s.tri, n: s.pos.length, fin: s.pos.every(isFinite), vuoto: App.superficieFresa(m2).tri, alto: Math.max(...s.pos.filter((v, i) => i % 3 === 2)), basso: Math.min(...s.pos.filter((v, i) => i % 3 === 2)) };
+    });
+    ok(sup.tri === 18 && sup.n === 18 * 9 && sup.fin && sup.vuoto === 0 && sup.alto === 0 && sup.basso === -10, 'superficie 3D della fresa: ' + JSON.stringify(sup));
+    ok(await pg.$('#sim-perc3d'), 'pulsante del percorso nella vista 3D');
+    const pc0 = await pg.textContent('#sim-perc3d'); await pg.click('#sim-perc3d'); await pg.waitForTimeout(60);
+    ok((await pg.textContent('#sim-perc3d')) !== pc0, 'il pulsante del percorso non cambia');
+    await pg.click('#sim-perc3d'); await pg.waitForTimeout(60);
     await pg.click('[aria-label="Alla fine"]'); await pg.waitForTimeout(100);
   }
   await pg.click('.schede button[data-id="xy"]'); await pg.waitForTimeout(150);

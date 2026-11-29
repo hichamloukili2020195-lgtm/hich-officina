@@ -1,5 +1,6 @@
 // ===== Hich-Officina: vista 3D vera della simulazione (three.js, in locale: three.min.js, caricato quando serve) =====
-// Fresa: il grezzo e fatto di colonne (una per cella) che si abbassano quando la fresa passa; si gira con un dito, si ingrandisce con due.
+// Fresa: il grezzo e una superficie unica che si scava quando la fresa passa (colore per profondita), con il percorso dell'utensile
+// gia fatto (taglio azzurro, rapidi arancio) e la fresa con le eliche; si gira con un dito, si ingrandisce con due.
 // Tornio: come in macchina, mandrino a sinistra e asse Z orizzontale; il pezzo e intero (a richiesta tagliato a spicchio per vedere
 // l'interno), le griffe girano mentre si lavora; torretta con portautensile e inserto. Se il telefono non ha WebGL, resta il disegno 2D.
 (function () {
@@ -26,8 +27,43 @@
   let attuale = null;
   A.vista3DFine = () => { if (attuale) { try { attuale.distruggi(); } catch (e) { /* gia chiuso */ } attuale = null; } };
 
+  /**
+   * La superficie del grezzo della fresa: per ogni cella la faccia sopra e le pareti verso le celle piu basse (o verso il fuori).
+   * Ritorna {pos, nor, col, tri}: triangoli senza indici. stato[k]: 1 resta materiale, 2 tagliato troppo (confronto).
+   */
+  function superficieFresa(mat, stato, colori) {
+    const { nx, ny, h, x0, y0, lz, cella: cs } = mat, e = 1e-4;
+    const alt = (i, j) => (i < 0 || j < 0 || i >= nx || j >= ny ? -lz : Math.max(h[j * nx + i], -lz));
+    let quad = 0;
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+      const v = alt(i, j); if (v <= -lz + e) continue;
+      quad++; if (alt(i - 1, j) < v - e) quad++; if (alt(i + 1, j) < v - e) quad++; if (alt(i, j - 1) < v - e) quad++; if (alt(i, j + 1) < v - e) quad++;
+    }
+    const pos = new Float32Array(quad * 18), nor = new Float32Array(quad * 18), col = new Float32Array(quad * 18);
+    let p = 0;
+    const tab = colori && colori.tabella, grigio = [0.7, 0.72, 0.76];
+    // a, b, c, d in senso antiorario visti dalla normale n
+    const metti = (a, b, c, d, n, cl) => { for (const q of [a, b, c, a, c, d]) { pos[p] = q[0]; pos[p + 1] = q[1]; pos[p + 2] = q[2]; nor[p] = n[0]; nor[p + 1] = n[1]; nor[p + 2] = n[2]; col[p] = cl[0]; col[p + 1] = cl[1]; col[p + 2] = cl[2]; p += 3; } };
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+      const v = alt(i, j); if (v <= -lz + e) continue;
+      const k = j * nx + i, so = stato && stato[k];
+      const cl = so === 1 && colori ? colori.arancio : so === 2 && colori ? colori.rosso : tab ? tab[Math.max(0, Math.min(63, Math.round(-v / lz * 63)))] : grigio;
+      const xa = x0 + i * cs, xb = xa + cs, ya = y0 + j * cs, yb = ya + cs;
+      metti([xa, ya, v], [xb, ya, v], [xb, yb, v], [xa, yb, v], [0, 0, 1], cl);
+      // pareti: un po piu scure della faccia sopra, cosi gli spigoli si leggono
+      const cp = [cl[0] * 0.78, cl[1] * 0.78, cl[2] * 0.8];
+      let w = alt(i - 1, j); if (w < v - e) metti([xa, yb, w], [xa, ya, w], [xa, ya, v], [xa, yb, v], [-1, 0, 0], cp);
+      w = alt(i + 1, j); if (w < v - e) metti([xb, ya, w], [xb, yb, w], [xb, yb, v], [xb, ya, v], [1, 0, 0], cp);
+      w = alt(i, j - 1); if (w < v - e) metti([xa, ya, w], [xb, ya, w], [xb, ya, v], [xa, ya, v], [0, -1, 0], cp);
+      w = alt(i, j + 1); if (w < v - e) metti([xb, yb, w], [xa, yb, w], [xa, yb, v], [xb, yb, v], [0, 1, 0], cp);
+    }
+    return { pos, nor, col, tri: quad * 2 };
+  }
+  A.superficieFresa = superficieFresa;
+
   /** Crea la vista 3D dentro box. mat = modello di materiale (fresa o tornio). Ritorna {canvas, aggiorna(o), distruggi()} oppure null. */
-  function crea3D(box, mat) {
+  function crea3D(box, mat, opz) {
+    opz = opz || {};
     const T = window.THREE;
     if (!T || !A.webgl3d || !mat || mat.vuoto || mat.tipo === 'troppo') return null;
     A.vista3DFine();
@@ -88,25 +124,19 @@
     let ultK = -1, ricostruisci, statoConf = null, ultConf = null;
     const risorse = [];
     if (!tor) {
-      const n = mat.nx * mat.ny;
-      const geo = new T.BoxGeometry(1, 1, 1), mt = new T.MeshLambertMaterial({ color: 0xffffff });
-      const mesh = new T.InstancedMesh(geo, mt, n);
-      mesh.instanceColor = new T.InstancedBufferAttribute(new Float32Array(n * 3), 3);
-      mesh.frustumCulled = false; scena.add(mesh); risorse.push(geo, mt);
-      const tabella = []; for (let q = 0; q < 64; q++) { const c = A.coloreProfondita ? A.coloreProfondita(-(q / 63) * mat.lz, mat.lz) : [180, 190, 210]; const col = new T.Color().setRGB(c[0] / 255, c[1] / 255, c[2] / 255, T.SRGBColorSpace); tabella.push([col.r, col.g, col.b]); }
-      const M = mesh.instanceMatrix.array, C = mesh.instanceColor.array, cs = mat.cella;
+      // una superficie unica (facce sopra e pareti solo dove cambia l'altezza), metallo opaco, colore per profondita
+      const mt = new T.MeshStandardMaterial({ vertexColors: true, metalness: 0.35, roughness: 0.42 });
       const lin = c => { const col = new T.Color().setRGB(c[0] / 255, c[1] / 255, c[2] / 255, T.SRGBColorSpace); return [col.r, col.g, col.b]; };
-      const colArancio = lin((A.COLORI_CONFRONTO || {}).ARANCIO || [255, 150, 40]), colRosso = lin((A.COLORI_CONFRONTO || {}).ROSSO || [230, 55, 60]);
+      const tabella = []; for (let q = 0; q < 64; q++) tabella.push(lin(A.coloreProfondita ? A.coloreProfondita(-(q / 63) * mat.lz, mat.lz) : [180, 190, 210]));
+      const colori = { tabella, arancio: lin((A.COLORI_CONFRONTO || {}).ARANCIO || [255, 150, 40]), rosso: lin((A.COLORI_CONFRONTO || {}).ROSSO || [230, 55, 60]) };
+      let pezzo = null; risorse.push(mt);
       ricostruisci = () => {
-        const { nx, ny, h, x0, y0, lz } = mat;
-        for (let j = 0, k = 0; j < ny; j++) for (let i = 0; i < nx; i++, k++) {
-          const v = Math.max(h[k], -lz), alt = v + lz + 0.02, p = k * 16;
-          M[p] = cs; M[p + 1] = 0; M[p + 2] = 0; M[p + 3] = 0; M[p + 4] = 0; M[p + 5] = cs; M[p + 6] = 0; M[p + 7] = 0; M[p + 8] = 0; M[p + 9] = 0; M[p + 10] = alt; M[p + 11] = 0;
-          M[p + 12] = x0 + (i + 0.5) * cs; M[p + 13] = y0 + (j + 0.5) * cs; M[p + 14] = (v - lz) / 2; M[p + 15] = 1;
-          const so = statoConf && statoConf[k], c = so === 1 ? colArancio : so === 2 ? colRosso : tabella[Math.max(0, Math.min(63, Math.round(-v / lz * 63)))], q = k * 3; C[q] = c[0]; C[q + 1] = c[1]; C[q + 2] = c[2];
-        }
-        mesh.instanceMatrix.needsUpdate = true; mesh.instanceColor.needsUpdate = true;
+        const s = superficieFresa(mat, statoConf, colori);
+        const g = new T.BufferGeometry();
+        g.setAttribute('position', new T.BufferAttribute(s.pos, 3)); g.setAttribute('normal', new T.BufferAttribute(s.nor, 3)); g.setAttribute('color', new T.BufferAttribute(s.col, 3));
+        if (pezzo) { pezzo.geometry.dispose(); pezzo.geometry = g; } else { pezzo = new T.Mesh(g, mt); pezzo.frustumCulled = false; scena.add(pezzo); }
       };
+      risorse.push({ dispose: () => { if (pezzo) pezzo.geometry.dispose(); } });
     } else {
       const gruppo = new T.Group(); gruppo.rotation.z = -Math.PI / 2; scena.add(gruppo);   // l'asse del solido (Y) diventa l'asse Z della macchina, orizzontale
       const mt = new T.MeshStandardMaterial({ color: 0xc3ccd8, metalness: 0.55, roughness: 0.38, side: T.DoubleSide }), mtSez = new T.MeshStandardMaterial({ color: 0xe0b866, metalness: 0.2, roughness: 0.6, side: T.DoubleSide });
@@ -154,7 +184,24 @@
       const port = new T.Mesh(geoU, nero); port.scale.set(16, 14, 46); port.position.set(9, 0, 28);
       const torr = new T.Mesh(geoU, new T.MeshStandardMaterial({ color: 0x5b6577, metalness: 0.5, roughness: 0.5 })); torr.scale.set(46, 46, 30); torr.position.set(12, 0, 66);
       utensile.add(ins, port, torr); risorse.push(nero, oro, ins.geometry, torr.material);
-    } else { geoU = new T.CylinderGeometry(1, 1, 1, 36); utensile = new T.Mesh(geoU, ambra); utensile.rotation.x = Math.PI / 2; }
+    } else {
+      // la fresa: punta in basso nell'origine, asse Z; parte che taglia con due eliche, gambo, punta a cono per punte e centrini
+      utensile = new T.Group(); const asse = new T.Group(); asse.rotation.x = Math.PI / 2; utensile.add(asse);
+      geoU = new T.CylinderGeometry(1, 1, 1, 40);
+      const gCono = new T.CylinderGeometry(1, 0.02, 1, 40), lucido = new T.MeshStandardMaterial({ color: 0xc9d1dc, metalness: 0.8, roughness: 0.25 }), scuro = new T.MeshStandardMaterial({ color: 0x7a4c00, metalness: 0.5, roughness: 0.5 });
+      class Elica extends T.Curve { constructor(f) { super(); this.f = f; } getPoint(t, o) { const a = this.f + t * Math.PI * 3; return (o || new T.Vector3()).set(1.01 * Math.cos(a), t - 0.5, 1.01 * Math.sin(a)); } }
+      const gEl = [0, Math.PI].map(f => new T.TubeGeometry(new Elica(f), 60, 0.07, 5, false));
+      const taglio = new T.Mesh(geoU, ambra), gambo = new T.Mesh(geoU, lucido), punta = new T.Mesh(gCono, ambra);
+      const eliche = gEl.map(g => new T.Mesh(g, scuro));
+      asse.add(taglio, gambo, punta, ...eliche); risorse.push(gCono, lucido, scuro, ...gEl);
+      utensile.forma = (R, L, cono) => {
+        const hc = cono > 0 ? Math.min(cono * R, L * 0.5) : 0, lt = Math.max(0.5, Math.min(L * 0.55, 4 * R + 2) - hc);
+        punta.visible = hc > 0; punta.scale.set(R, hc || 1, R); punta.position.y = hc / 2;
+        taglio.scale.set(R, lt, R); taglio.position.y = hc + lt / 2;
+        eliche.forEach(m => { m.scale.set(R, lt, R); m.position.y = hc + lt / 2; });
+        const lg = Math.max(0.5, L - hc - lt); gambo.scale.set(R * 0.94, lg, R * 0.94); gambo.position.y = hc + lt + lg / 2;
+      };
+    }
     scena.add(utensile); risorse.push(geoU, ambra);
     // attrezzi: ganasce della morsa, mandrino con tre griffe, portautensile
     const acciaio = new T.MeshStandardMaterial({ color: 0x56637a, metalness: 0.6, roughness: 0.42 }), acciaio2 = new T.MeshStandardMaterial({ color: 0x8b97ab, metalness: 0.65, roughness: 0.35 });
@@ -193,7 +240,18 @@
       porta.rotation.x = Math.PI / 2; scena.add(porta); risorse.push(gp, porta.material);
     }
 
-    /** o2: {k, px:[x,y,z], raggio, lung}. Aggiorna il materiale, l'utensile e disegna. */
+    // il percorso gia fatto dall'utensile: taglio azzurro, rapidi arancio (si spegne con il pulsante)
+    let perc = null, nPerc = 0, bPerc = null;
+    if (!tor && opz.segmenti && opz.segmenti.length) {
+      const S = opz.segmenti; nPerc = S.length;
+      const pos = new Float32Array(nPerc * 6), col = new Float32Array(nPerc * 6), cT = new T.Color(0x3fc8ff), cR = new T.Color(0xff9a3d);
+      S.forEach((q, i) => { pos.set([q.x0, q.y0, q.z0, q.x, q.y, q.z], i * 6); const c = q.rapido ? cR : cT; col.set([c.r, c.g, c.b, c.r, c.g, c.b], i * 6); });
+      const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('color', new T.BufferAttribute(col, 3));
+      const ml = new T.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.85 });
+      perc = new T.LineSegments(g, ml); perc.frustumCulled = false; perc.renderOrder = 2; perc.visible = sv3.perc3d !== false; scena.add(perc); risorse.push(g, ml);
+    }
+
+    /** o2: {k, px:[x,y,z], raggio, lung, cono}. Aggiorna il materiale, l'utensile e disegna. */
     function aggiorna(o2) {
       const W = canvas.clientWidth || 340, H = canvas.clientHeight || 300;
       if (canvas.width !== Math.round(W * renderer.getPixelRatio()) || canvas.height !== Math.round(H * renderer.getPixelRatio())) { renderer.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); }
@@ -203,7 +261,8 @@
       if (tor) { utensile.position.set(px[2], 0, px[0] / 2); if (mandrino) mandrino.rotation.x = o2.k * 0.45; }
       else {
         const R = o2.raggio > 0 ? o2.raggio : 3, L = o2.lung > 0 ? Math.min(o2.lung, 60) : Math.max(25, 4 * R);
-        utensile.scale.set(R, L, R); utensile.position.set(px[0], px[1], px[2] + L / 2);
+        utensile.forma(R, L, o2.cono || 0); utensile.position.set(px[0], px[1], px[2]);
+        if (perc) perc.geometry.setDrawRange(0, 2 * Math.max(0, Math.min(o2.k, nPerc)));
         if (porta) { porta.scale.set(mat.porta / 2, 35, mat.porta / 2); porta.position.set(px[0], px[1], px[2] + L + 17.5); }
       }
       disegna();
@@ -211,13 +270,20 @@
     function distruggi() {
       renderer.dispose(); risorse.forEach(r => r.dispose && r.dispose());
       try { renderer.forceContextLoss(); } catch (e) { /* gia perso */ }
-      canvas.remove(); hint.remove(); if (bSez) bSez.remove();
+      canvas.remove(); hint.remove(); if (bSez) bSez.remove(); if (bPerc) bPerc.remove();
     }
     if (tor) {
       bSez = document.createElement('button'); bSez.className = 'chip sim-sez' + (sv3.sez3d ? ' attiva' : ''); bSez.id = 'sim-sez3d'; bSez.type = 'button';
       bSez.textContent = sv3.sez3d ? 'Sezione: si' : 'Sezione: no'; bSez.setAttribute('aria-label', 'Taglia il pezzo per vedere l\'interno');
       bSez.addEventListener('click', () => { sv3.sez3d = !sv3.sez3d; if (A.salva) A.salva(); bSez.textContent = sv3.sez3d ? 'Sezione: si' : 'Sezione: no'; bSez.classList.toggle('attiva', !!sv3.sez3d); ricostruisci(); disegna(); });
       box.appendChild(bSez);
+    }
+    if (perc) {
+      const testo = () => (perc.visible ? 'Percorso: si' : 'Percorso: no');
+      bPerc = document.createElement('button'); bPerc.className = 'chip sim-sez' + (perc.visible ? ' attiva' : ''); bPerc.id = 'sim-perc3d'; bPerc.type = 'button';
+      bPerc.textContent = testo(); bPerc.setAttribute('aria-label', 'Mostra o nascondi il percorso dell\'utensile');
+      bPerc.addEventListener('click', () => { perc.visible = !perc.visible; sv3.perc3d = perc.visible; if (A.salva) A.salva(); bPerc.textContent = testo(); bPerc.classList.toggle('attiva', perc.visible); disegna(); });
+      box.appendChild(bPerc);
     }
     const v3 = { canvas, hint, aggiorna, distruggi, ridisegna: disegna, get sezione() { return !!sv3.sez3d; } };
     attuale = v3;

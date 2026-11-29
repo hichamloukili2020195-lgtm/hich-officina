@@ -2,6 +2,13 @@
 
 Hich-Officina: una voce per versione, la piu recente in alto.
 
+## 2.53.0 - Simulazione 3D della fresa piu realistica
+- Il grezzo in 3D e ora una superficie unica (facce lisce e pareti nette, metallo opaco, colore per profondita) al posto delle colonne: niente piu righe che sfarfallano, spigoli che si leggono.
+- La fresa ha la parte che taglia con due eliche, il gambo lucido e, per punte e centrini, la punta a cono.
+- Il percorso gia fatto dall'utensile si vede in 3D (taglio azzurro, rapidi arancio); il pulsante "Percorso: si/no" lo spegne e la scelta resta.
+- Prove: superficie di un grezzo di prova (facce, pareti, foro passante), pulsante del percorso.
+- Non provato: telefono vero (velocita su telefoni vecchi).
+
 ## 2.52.0 - Piu bella da vedere e da usare
 - Le schermate entrano con una dissolvenza leggera; i pulsanti rispondono al tocco; i campi attivi hanno un alone; la scheda attiva in basso ha il segno in alto; ombra sui pannelli; le voci lunghe dei menu a tendina finiscono con i puntini; margine sopra i campi (non finiscono sotto la testata o la barra). Con "riduci animazioni" tutto resta fermo.
 - Prove: segno sulla scheda attiva, pulsanti alti almeno 44 px, dissolvenza, nessuno scorrimento orizzontale.

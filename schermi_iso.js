@@ -486,15 +486,15 @@
           if (!pronto && modo === 'tornio') { sv.vista = 'zx'; A.salva(); schede.querySelectorAll('button').forEach(b => { b.hidden = b.dataset.id === 'iso'; b.classList.toggle('attiva', b.dataset.id === 'zx'); }); prepara(); }
           disegna();
         });
-        const tre = N && sv.vista === 'iso' && puo3d() && window.THREE && (v3 || (v3 = A.crea3D(telaBox, mat)));
+        const tre = N && sv.vista === 'iso' && puo3d() && window.THREE && (v3 || (v3 = A.crea3D(telaBox, mat, { segmenti: sv.centro && r.segmentiCentro ? r.segmentiCentro : r.segmenti })));
         cv.style.display = tre ? 'none' : '';
-        if (v3) { v3.canvas.style.display = tre ? '' : 'none'; v3.hint.style.display = tre ? '' : 'none'; const bs = telaBox.querySelector('#sim-sez3d'); if (bs) bs.style.display = tre ? '' : 'none'; }
+        if (v3) { v3.canvas.style.display = tre ? '' : 'none'; v3.hint.style.display = tre ? '' : 'none'; telaBox.querySelectorAll('#sim-sez3d, #sim-perc3d').forEach(bs => { bs.style.display = tre ? '' : 'none'; }); }
         if (tre) {
           const { cur: c3, px: p3 } = posizione();
           mat.vaiA(k);
           const d3 = modo === 'tornio' ? null : A.datiUtensile(r, P.ingombri, c3.t);
           const cf3 = conConf() && mat.tipo === 'fresa' ? O.confrontaMateriale(mat) : null;
-          v3.aggiorna({ k, px: p3, raggio: d3 ? d3.d / 2 : 0, lung: d3 ? d3.l : 0, stato: cf3 && cf3.stato });
+          v3.aggiorna({ k, px: p3, raggio: d3 ? d3.d / 2 : 0, lung: d3 ? d3.l : 0, cono: d3 ? d3.cono : 0, stato: cf3 && cf3.stato });
           aggiornaTesto(c3, p3);
           return;
         }
