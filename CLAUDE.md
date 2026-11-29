@@ -9,7 +9,8 @@ manuale. Rispondi in modo breve.
   (decisa dall'utente): i post-processor possono dire con quali controlli sono compatibili, solo come indicazione di
   compatibilita, senza loghi e senza versioni del linguaggio.
 - **Mai programmi dei clienti** nelle prove o nel materiale pubblico.
-- **Niente librerie nuove senza chiedere.** Gia presente solo nell'APK: il riconoscimento del testo del telefono.
+- **Niente librerie nuove senza chiedere.** Gia presenti: three.js (`three.min.js`, vista 3D), CodeMirror 6 (`editor.min.js`, editor dei
+  programmi: si ricostruisce con `node tools/editor.js`), nell'APK il riconoscimento del testo del telefono. Licenze in `docs/LICENZE_TERZI.md`.
 - Fasi piccole: prima gli errori, poi i miglioramenti. Ogni bug: prima la prova che lo riproduce, poi la correzione.
   Ogni funzione nuova: una prova.
 - Le regole di officina (ordine delle lavorazioni, preforo, smussi, entrata e uscita perpendicolari al centro) non si

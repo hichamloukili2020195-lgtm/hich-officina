@@ -2212,6 +2212,45 @@ const server = http.createServer((q, r) => {
     ok(salvatoChiusura, 'dati salvati subito quando la pagina si chiude');
   }
 
+  // ===== 2.54.0: editor dei programmi =====
+  {
+    const p4 = await ctx.newPage();
+    await p4.goto(url); await p4.waitForTimeout(300);
+    ok(!(await p4.evaluate(() => !!window.EditorCodice)) && !(await p4.$('script[src="editor.min.js"]')), 'editor caricato all\'avvio: deve arrivare solo quando serve');
+    await p4.close();
+    const sug = await pg.evaluate(() => ({ f: App.suggerisciCodici('G8', 'fresa').map(x => x.label), t: App.suggerisciCodici('g7', 'tornio').map(x => x.label), m: App.suggerisciCodici('M0', '').map(x => x.label), no: App.suggerisciCodici('X1', 'fresa').length }));
+    ok(sug.f.includes('G81') && sug.f.includes('G83') && !sug.f.includes('G1'), 'suggerimenti G8 fresa: ' + sug.f.join());
+    ok(sug.t.includes('G71') && !sug.t.includes('G81'), 'suggerimenti G7 tornio: ' + sug.t.join());
+    ok(sug.m.includes('M03') || sug.m.includes('M3') || sug.m.length > 2, 'suggerimenti M: ' + sug.m.join());
+    ok(sug.no === 0, 'suggerimenti per una lettera che non e G o M');
+    await vai('apri'); await pg.waitForTimeout(80);
+    await pg.fill('#f-testo', ['%', 'O0010', 'G21 G90 G17', 'T1 M6 (FRESA D10)', 'S2000 M3', 'G0 X0 Y0 Z5', 'G1 Z-2', 'G0 Z50', 'M30', '%'].join('\n'));
+    await pg.waitForSelector('#schermo .cm-editor', { timeout: 5000 }).catch(() => {});
+    ok(await pg.$('#schermo .cm-editor'), 'editor dei programmi nella schermata Controlla');
+    ok((await pg.textContent('#schermo .cm-content')).includes('FRESA D10'), 'il testo scritto nel campo non arriva all\'editor');
+    await pg.waitForTimeout(900);
+    ok((await pg.$$eval('#schermo .cm-lint-marker-error', x => x.length)) >= 1, 'errore (G1 senza F) non segnato sulla riga');
+    // scrivere nell'editor aggiorna il campo (e quindi il salvataggio)
+    await pg.click('#schermo .cm-content'); await pg.keyboard.press('Control+End'); await pg.keyboard.press('Enter'); await pg.keyboard.type('(PROVA)');
+    await pg.waitForTimeout(100);
+    ok((await pg.inputValue('#f-testo')).endsWith('(PROVA)'), 'il testo scritto nell\'editor non arriva al campo');
+    ok(!(await pg.$eval('#ed-annulla', b => b.disabled)), 'Annulla spento dopo una modifica');
+    await pg.click('#ed-annulla'); await pg.waitForTimeout(80);
+    ok(!(await pg.inputValue('#f-testo')).includes('(PROVA)'), 'Annulla non toglie la modifica');
+    await pg.click('#ed-ripeti'); await pg.waitForTimeout(80);
+    ok((await pg.inputValue('#f-testo')).includes('(PROVA)'), 'Ripeti non rimette la modifica');
+    // suggerimenti mentre si scrive
+    await pg.click('#schermo .cm-content'); await pg.keyboard.press('Control+End'); await pg.keyboard.press('Enter'); await pg.keyboard.type('G8'); await pg.waitForTimeout(400);
+    ok((await pg.$$eval('.cm-tooltip-autocomplete li', x => x.map(e => e.textContent).join('|'))).includes('G81'), 'suggerimenti G8 mentre si scrive');
+    await pg.keyboard.press('Escape');
+    await largo('editor dei programmi');
+    // spento nelle impostazioni: resta il campo normale
+    await pg.evaluate(() => { App.mem.imp = Object.assign({}, App.imp(), { editorAvanzato: false }); App.salva(); });
+    await vai('home'); await vai('apri'); await pg.waitForTimeout(300);
+    ok(!(await pg.$('#schermo .cm-editor')) && await pg.isVisible('#f-testo'), 'editor spento: deve restare il campo normale');
+    await pg.evaluate(() => { App.mem.imp = Object.assign({}, App.imp(), { editorAvanzato: true }); App.salva(); });
+  }
+
   // ===== 2.52.0: aspetto e uso =====
   {
     await vai('home'); await pg.waitForTimeout(250);

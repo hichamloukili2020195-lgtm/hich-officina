@@ -103,6 +103,7 @@
       A.modulo(pan, [{ id: 'nome', et: 'Nome macro', tipo: 'testo' }, { id: 'num', et: 'Numero sottoprogramma', sub: 'O e P della chiamata', v: 9101 },
         { id: 'desc', et: 'Descrizione', tipo: 'testo', largo: true }], v, aggiorna);
       A.modulo(corpoBox, [{ id: 'corpo', et: 'Righe del sottoprogramma (senza la riga O)', tipo: 'area', mono: true, righe: 12 }], v, aggiorna);
+      if (A.editorCodice) A.editorCodice(corpoBox.querySelector('#f-corpo'), { controlla: false, etichetta: 'Righe del sottoprogramma' });
       const disegnaPar = () => {
         parBox.innerHTML = '';
         parBox.appendChild(el('div', { class: 'par-riga', style: 'font-size:11.5px;color:var(--tenue)' }, [el('span', { testo: 'Lettera' }), el('span', { testo: 'Descrizione' }), el('span', { testo: 'Valore' }), el('span')]));

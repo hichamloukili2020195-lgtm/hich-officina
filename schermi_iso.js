@@ -100,8 +100,14 @@
       disegna();
       // modifica
       const bMod = el('button', { class: 'pul sec', html: A.icona('modifica') + 'Modifica' });
+      let edMod = null;
       bMod.addEventListener('click', () => {
-        if (area.hidden) { area.value = L.righe.join('\n'); area.hidden = false; box.hidden = true; bMod.innerHTML = A.icona('salvati') + 'Fine modifica'; area.focus(); return; }
+        if (area.hidden) {
+          area.value = L.righe.join('\n'); area.hidden = false; box.hidden = true; bMod.innerHTML = A.icona('salvati') + 'Fine modifica'; area.focus();
+          if (A.editorCodice) edMod = A.editorCodice(area, { modo: () => (L.tipo === 'tornio' ? 'tornio' : L.tipo ? 'fresa' : 'auto'), controlla: !L.ling || L.ling === 'iso', etichetta: 'Modifica del programma' });
+          return;
+        }
+        if (edMod) { edMod.distruggi(); edMod = null; }
         L.righe = area.value.replace(/\r/g, '').split('\n');
         while (L.righe.length > 1 && L.righe[L.righe.length - 1] === '') L.righe.pop();
         if (L.ling && L.ling !== 'iso') L.modificato = true; else if (L.iso) L.iso = L.righe.slice();
@@ -203,6 +209,7 @@
         el('div', { class: 'pulsanti' }, [el('button', { class: 'pul', html: A.icona('codice') + 'Controlla e simula', onclick: () => analizza() })]), esito);
       const f = A.modulo(pan, [{ id: 'modo', et: 'Macchina', tipo: 'scelta', scelte: [['auto', 'La riconosce da sola'], ['fresa', 'Fresa'], ['tornio', 'Tornio']] },
         { id: 'testo', et: 'Programma (incollalo qui)', tipo: 'area', mono: true, righe: 10 }], v, () => {});
+      if (A.editorCodice) A.editorCodice(pan.querySelector('#f-testo'), { modo: () => v.modo, etichetta: 'Programma da controllare' });
       const det = el('details', { class: 'carta-det' }, [el('summary', { testo: 'Grezzo e staffe (facoltativo)' })]);
       const panIng = el('div', { class: 'pannello' });
       det.appendChild(panIng);

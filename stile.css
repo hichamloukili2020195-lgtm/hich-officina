@@ -799,3 +799,14 @@ nav#barra button.attiva{position:relative}
 nav#barra button.attiva::before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--accento2)}
 input,select,textarea{scroll-margin:96px 0 120px}
 @media (prefers-reduced-motion:reduce){#schermo{animation:none}}
+
+/* ===== 2.54: editor dei programmi ===== */
+.ed-box{margin-top:6px;min-width:0}
+.ed-box .cm-editor{--ed-alto:220px}
+.ed-barra{display:flex;align-items:center;gap:8px;margin-top:8px}
+.ed-barra .chip{display:inline-flex;align-items:center;gap:6px}
+.ed-barra .chip svg{width:18px;height:18px}
+.ed-barra .chip:disabled{opacity:.45}
+.ed-stato{margin-left:auto;color:var(--tenue);font-size:12.5px}
+.ctrl.ed-sotto{border:0;background:none;position:relative;min-height:0}
+textarea.ed-nascosta{position:absolute!important;left:0;top:0;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;border:0!important;opacity:0;pointer-events:none;resize:none}

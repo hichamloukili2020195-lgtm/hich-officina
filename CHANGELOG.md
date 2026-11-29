@@ -2,6 +2,15 @@
 
 Hich-Officina: una voce per versione, la piu recente in alto.
 
+## 2.54.0 - Editor dei programmi
+- **Editor nuovo** (libreria CodeMirror 6, approvata dall'utente, MIT, in locale: si carica solo quando serve) in "Controlla e simula", nella modifica di un programma e nelle macro: colori per G, M, T, commenti e variabili, numeri di riga, riga attiva, Annulla e Ripeti.
+- **Suggerimenti dei codici** mentre si scrive: G8 propone G80, G81, G82, G83... con il titolo (fresa o tornio secondo la macchina).
+- **Errori sulla riga**: il controllo del programma segna in rosso gli errori e in giallo gli avvisi direttamente sulla riga, con la spiegazione al tocco.
+- Impostazioni, Programmi: l'editor si puo spegnere (resta il campo di testo di prima, utile su telefoni vecchi).
+- Licenza in `docs/LICENZE_TERZI.md`; si ricostruisce con `node tools/editor.js`.
+- Prove: editor non caricato all'avvio, suggerimenti fresa/tornio, testo che passa tra campo ed editor nei due sensi, errore segnato, Annulla/Ripeti, editor spento.
+- Non provato: telefono vero (tastiera del telefono e suggerimenti).
+
 ## 2.53.0 - Simulazione 3D della fresa piu realistica
 - Il grezzo in 3D e ora una superficie unica (facce lisce e pareti nette, metallo opaco, colore per profondita) al posto delle colonne: niente piu righe che sfarfallano, spigoli che si leggono.
 - La fresa ha la parte che taglia con due eliche, il gambo lucido e, per punte e centrini, la punta a cono.
