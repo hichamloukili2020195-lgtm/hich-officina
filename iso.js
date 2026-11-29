@@ -1,7 +1,7 @@
 // ===== Hich-Officina: lettura ed esecuzione di un programma ISO (senza interfaccia) =====
 // Serve alla simulazione, all'apertura dei programmi, al foglio di attrezzaggio e alla prova delle macro.
 // Capisce: G0 G1 G2 G3 (I J K o R), G90 G91, G17 G18 G19, G20 G21, G94 G95/G98 G99, cicli di foratura G73 G81-G89
-// (fresa), G32 G33 (tornio), U W incrementali (tornio), T S F M; variabili #, espressioni [ ], funzioni, IF GOTO,
+// (fresa), G32 G33 e cicli del tornio G70-G76, G90 G92 G94 (con X o Z: cicli; senza: modi), U W incrementali (tornio), T S F M; variabili #, espressioni [ ], funzioni, IF GOTO,
 // IF THEN, WHILE DO END, GOTO, G65 (macro con argomenti), M98 / M99 (sottoprogrammi nello stesso testo).
 // Quello che non capisce lo segnala negli avvisi e va avanti.
 (function (radice) {
@@ -341,7 +341,7 @@
         pc = kP;
         return true;
       }
-      const datiCiclo = gg === 71 || gg === 72 ? (w.P !== undefined && w.Q !== undefined) : gg === 74 ? w.Z !== undefined : (w.X !== undefined || w.Z !== undefined);
+      const datiCiclo = gg === 71 || gg === 72 || gg === 73 ? (w.P !== undefined && w.Q !== undefined) : gg === 74 ? w.Z !== undefined : (w.X !== undefined || w.Z !== undefined);
       if (!datiCiclo) {
         // primo blocco: i dati del ciclo
         cicli[gg] = Object.assign({}, w);
@@ -395,6 +395,30 @@
         pc = pr.kQ + 1;
         return true;
       }
+      if (gg === 73) {
+        // ripetizione del profilo: R passate, ognuna e il profilo spostato; la prima di U (raggio) e W in piu, l'ultima sul sovrametallo
+        const prima = cicli[73] || {};
+        const di = (prima.U || 0) * sc, dk = (prima.W || 0) * sc, nP = Math.max(1, Math.min(200, Math.round(prima.R || 1)));
+        const pr = profiloPQ(Math.round(w.P), Math.round(w.Q), riga);
+        if (!pr) return false;
+        const pts = pr.pts.slice(1);
+        if (!pts.length) return false;
+        const fu = (w.U || 0) * sc, fw = (w.W || 0) * sc;
+        if (w.F !== undefined) st.f = w.F;
+        for (let i = 1; i <= nP; i++) {
+          const k = nP > 1 ? (nP - i) / (nP - 1) : 0, ox = fu + 2 * di * k, oz = fw + dk * k;
+          pts.forEach((q, j) => muovi(2 * q.b + ox, st.y, q.a + oz, j === 0, riga, j > 0));
+          muovi(x0, st.y, st.z, true, riga);
+          muovi(x0, st.y, z0, true, riga);
+        }
+        // da barra: tra il punto di partenza e il profilo c'e molto piu materiale di U, la prima passata e troppo profonda
+        const xMinProf = Math.min.apply(null, pts.map(q => 2 * q.b));
+        const resto = (Math.abs(x0) - xMinProf) / 2 - di - Math.abs(fu) / 2;
+        const mm = v => String(+v.toFixed(1)).replace('.', ',');
+        if (resto > 3) avvisa('G73: dal punto di partenza (X' + mm(x0) + ') al profilo ci sono ' + mm((Math.abs(x0) - xMinProf) / 2) + ' mm sul raggio, ma lo spostamento U e ' + mm(di) + ' mm: se il grezzo e una barra la prima passata entra di circa ' + mm(resto) + ' mm. G73 e per grezzi gia sagomati (fusi, forgiati); da barra metti U circa ' + mm((Math.abs(x0) - xMinProf) / 2) + ' o sgrossa prima con G71', riga, 'avviso');
+        pc = pr.kQ + 1;
+        return true;
+      }
       if (gg === 74) {
         const zf = w.Z * sc, q = (w.Q || 0) / 1000 * sc || Math.abs(zf - z0);
         if (w.F !== undefined) st.f = w.F;
@@ -440,6 +464,31 @@
         return true;
       }
       return false;
+    }
+    // ----- cicli semplici del tornio, modali: G90 cilindratura, G92 filettatura, G94 sfacciatura (R = conicita) -----
+    // si ripetono nelle righe dopo con solo X o Z, finche non arriva G0/G1/G2/G3 o un altro ciclo
+    function cicloSemplice(gg, w, riga) {
+      const sc = scala(), x0 = st.x, z0 = st.z;
+      const xf = w.X !== undefined ? w.X * sc : w.U !== undefined ? x0 + w.U * sc : st.cicloT && st.cicloT.xf !== undefined ? st.cicloT.xf : x0;
+      const zf = w.Z !== undefined ? w.Z * sc : w.W !== undefined ? z0 + w.W * sc : st.cicloT && st.cicloT.zf !== undefined ? st.cicloT.zf : z0;
+      const r = (w.R !== undefined ? w.R : st.cicloT && st.cicloT.gg === gg ? st.cicloT.r : 0) * sc;
+      if (w.F !== undefined) st.f = w.F;
+      st.cicloT = { gg, xf, zf, r: r / sc };
+      if (gg === 94) {
+        // sfacciatura: in Z, taglio verso X, ritorno in Z al lavoro, uscita in X
+        muovi(x0, st.y, zf + r, true, riga);
+        muovi(xf, st.y, zf, false, riga, true);
+        muovi(xf, st.y, z0, false, riga, true);
+        muovi(x0, st.y, z0, true, riga);
+      } else {
+        // cilindratura (G90) e filettatura (G92): entra in X, taglia fino a Z, esce in X (G92 in rapido), torna a Z
+        const fil = gg === 92;
+        muovi(xf + 2 * r, st.y, z0, true, riga);
+        muovi(xf, st.y, zf, false, riga, true);
+        muovi(x0, st.y, zf, fil, riga, !fil);
+        muovi(x0, st.y, z0, true, riga);
+      }
+      st.x = x0; st.z = z0;
     }
     const passiMax = opz.maxPassi || 200000;
     let pc = 0, passi = 0;
@@ -535,10 +584,11 @@
         let mossa = null, numG = null, senzaAssi = false;
         for (const g of w.G) {
           const gg = Math.round(g * 10) / 10;
-          if (gg === 0 || gg === 1 || gg === 2 || gg === 3) { if (st.ciclo) avvisa('ciclo fisso G' + st.ciclo + ' chiuso senza G80', riga, 'avviso'); st.moto = gg; mossa = gg; st.ciclo = null; }
+          if (gg === 0 || gg === 1 || gg === 2 || gg === 3) { if (st.ciclo) avvisa('ciclo fisso G' + st.ciclo + ' chiuso senza G80', riga, 'avviso'); st.moto = gg; mossa = gg; st.ciclo = null; st.cicloT = null; }
           else if (gg === 4) { st.pausa += (w.P !== undefined ? w.P / 1000 : (w.X || w.U || 0)); senzaAssi = true; }
           else if (gg === 17 || gg === 18 || gg === 19) st.piano = gg;
           else if (gg === 20) st.pollici = true; else if (gg === 21) st.pollici = false;
+          else if (tornio && (gg === 90 || gg === 92 || gg === 94) && (w.X !== undefined || w.Z !== undefined || w.U !== undefined || w.W !== undefined) && !w.G.some(v => [0, 1, 2, 3, 32, 33].includes(Math.round(v)))) { if (gg === 90) st.cicloT = null; numG = 'semplice' + gg; }
           else if (gg === 90) st.ass = true; else if (gg === 91) st.ass = false;
           else if (gg === 94) st.perGiro = false; else if (gg === 95) st.perGiro = true;
           else if (gg === 96) { st.g96 = true; if (tornio && !st.giriMax && !w.G.some(v => Math.round(v) === 50 || Math.round(v) === 92)) avvisa('G96 (Vc costante) senza limite dei giri G50 S... o G92 S...: vicino al centro il mandrino va al massimo', riga, 'errore'); } else if (gg === 97) st.g96 = false;
@@ -547,14 +597,13 @@
           else if (gg === 50 && tornio) { if (w.S !== undefined) { st.giriMax = w.S; w.S = undefined; } senzaAssi = true; }
           else if (gg === 92 && tornio && w.S !== undefined && w.X === undefined && w.Z === undefined) { st.giriMax = w.S; w.S = undefined; }
           else if ((gg === 10 || gg === 52 || gg === 92) && !tornio) { senzaAssi = true; if (gg !== 10) avvisa('G' + gg + ': spostamento dell\'origine non simulato', riga); }
-          else if (gg === 32 || gg === 33) { st.moto = 32; mossa = 32; }
-          else if (gg === 80) { st.ciclo = null; }
+          else if (gg === 32 || gg === 33) { st.moto = 32; mossa = 32; st.cicloT = null; }
+          else if (gg === 80) { st.ciclo = null; st.cicloT = null; }
           else if ([73, 74, 76, 81, 82, 83, 84, 85, 86, 87, 88, 89].includes(gg) && !tornio) {
             st.ciclo = gg; st.zIniz = st.z;
             if (gg === 76 || gg === 87 || gg === 88) avvisa('ciclo G' + gg + ' simulato come foratura semplice', riga);
           }
-          else if (tornio && [70, 71, 72, 74, 75, 76].includes(gg)) { if (!cicloTornio(gg, w, riga)) avvisa('ciclo G' + gg + ' scritto in un modo che non simulo: il percorso manca', riga); senzaAssi = true; numG = 'ciclo'; }
-          else if (tornio && [73, 90, 92, 94].includes(gg)) { avvisa('ciclo fisso del tornio G' + gg + ': non simulato, il percorso manca', riga); senzaAssi = true; }
+          else if (tornio && [70, 71, 72, 73, 74, 75, 76].includes(gg)) { if (!cicloTornio(gg, w, riga)) avvisa('ciclo G' + gg + ' scritto in un modo che non simulo: il percorso manca', riga); senzaAssi = true; numG = 'ciclo'; }
           else if (gg === 65) numG = 65;
           else if (gg === 28 || gg === 30 || gg === 53) { numG = gg; }
           else if (gg === 31) { st.moto = 31; mossa = 31; }
@@ -612,6 +661,8 @@
           }
         }
         if (w.M.some(k => Math.round(k) === 98 || Math.round(k) === 99) || senzaAssi) continue;
+        if (tornio && typeof numG === 'string' && numG.startsWith('semplice')) { cicloSemplice(Number(numG.slice(8)), w, riga); continue; }
+        if (tornio && st.cicloT && mossa === null && (w.X !== undefined || w.Z !== undefined || w.U !== undefined || w.W !== undefined)) { cicloSemplice(st.cicloT.gg, w, riga); continue; }
         // coordinate
         const haAssi = w.X !== undefined || w.Y !== undefined || w.Z !== undefined || w.U !== undefined || w.W !== undefined || (!tornio && w.V !== undefined);
         if (!haAssi && mossa === null) continue;

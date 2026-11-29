@@ -1820,4 +1820,85 @@ prova('tornio: zigrinatura, rettifica e gola profonda sulle linee', () => {
   const pt = O.puntiTornio([{ tipo: 'cil', d: 20, l: 25, zig: 1, zigTipo: 'diritta', rett: 0.2, gola: 8, golaProf: 1.5 }], {});
   const b = pt.punti.find(x => x.zig); assert.ok(b && b.rett === 0.2 && b.golaProf === 1.5 && b.zigTipo === 'diritta', JSON.stringify(pt.punti));
 });
+// ===== 2.57.0: cicli fissi del tornio G73, G90, G92, G94 simulati =====
+prova('tornio: G73 ripetizione del profilo', () => {
+  const testa = ['%', 'O0100 (SFERA)', 'G21 G18 G99', 'T0101', 'G50 S2500', 'G96 S150 M3'];
+  const pq = ['N10 G1 X12. Z2.', 'Z0.', 'G3 X24. Z-12. R12.', 'G1 Z-20.', 'X34.', 'N20 X42.'];
+  const prog = (u1, x0) => testa.concat(['G0 X' + x0 + ' Z3.', 'G73 U' + u1 + ' W0.5 R4', 'G73 P10 Q20 U0.4 W0.1 F0.2'], pq, ['G70 P10 Q20 F0.1', 'G0 X100. Z50.', 'M30', '%']).join('\n');
+  const r = O.eseguiISO(prog('15.', 44), { modo: 'tornio' });
+  assert.strictEqual(r.errore, null);
+  assert.ok(!r.segnalazioni.some(x => /G73/.test(x.testo) && /non simul|non simulo/.test(x.testo)), JSON.stringify(r.segnalazioni));
+  const riga73 = r.righe.findIndex(l => /^G73 P10/.test(l));
+  const lav = r.segmenti.filter(q => q.riga === riga73 && !q.rapido);
+  assert.ok(lav.length > 20, 'passate del G73: ' + lav.length);
+  // quattro passate: il punto piu basso in X scende di 2*15/3 a passata fino al profilo + 0,4
+  const xMin = lav.reduce((m, q) => Math.min(m, q.x), Infinity);
+  vicino(xMin, 12 + 0.4, 0.02);
+  const partenze = r.segmenti.filter(q => q.riga === riga73 && q.rapido && Math.abs(q.z - (2 + 0.1)) < 0.6 && q.x < 44).length;
+  assert.ok(partenze >= 4, 'entrate del G73: ' + partenze);
+  const xPrima = lav.filter(q => Math.abs(q.z - (0 + 0.1 + 0.5)) < 1e-6).reduce((m, q) => Math.min(m, q.x), Infinity);
+  vicino(xPrima, 12 + 0.4 + 30, 0.02);   // prima passata: profilo + 2 x 15 sul diametro + sovrametallo
+  // il sovrametallo resta: nessun taglio del G73 sotto il profilo
+  lav.forEach(q => assert.ok(q.x >= 12 + 0.4 - 1e-6, 'X' + q.x));
+  // U troppo piccolo per una barra: avviso
+  const r2 = O.eseguiISO(prog('1.', 44), { modo: 'tornio' });
+  assert.ok(r2.segnalazioni.some(x => /G73/.test(x.testo) && /barra/.test(x.testo)), JSON.stringify(r2.segnalazioni));
+  assert.ok(!r.segnalazioni.some(x => /G73/.test(x.testo) && /barra/.test(x.testo)), 'avviso con U giusto');
+});
+prova('tornio: G90 cilindratura a passate', () => {
+  const r = O.eseguiISO(['G21 G18 G99', 'T0101', 'G97 S1200 M3', 'G0 X42. Z2.', 'G90 X38. Z-30. F0.2', 'X36.', 'X34.', 'G0 X100. Z50.', 'M30'].join('\n'), { modo: 'tornio' });
+  assert.ok(!r.segnalazioni.some(x => /non simul/.test(x.testo)), JSON.stringify(r.segnalazioni));
+  [38, 36, 34].forEach(x => assert.ok(r.segmenti.some(q => !q.rapido && Math.abs(q.x - x) < 1e-6 && Math.abs(q.z + 30) < 1e-6), 'passata X' + x));
+  assert.ok(r.segmenti.some(q => !q.rapido && Math.abs(q.x - 42) < 1e-6 && Math.abs(q.z + 30) < 1e-6), 'uscita in X');
+  vicino(r.limiti.x.minLavoro, 34); vicino(r.limiti.z.minLavoro, -30);
+  // con R: conicita (X all'inizio = X + 2R)
+  const c = O.eseguiISO(['G21 G18 G99', 'G97 S1000 M3', 'G0 X42. Z2.', 'G90 X30. Z-20. R-2. F0.2', 'G0 X100.', 'M30'].join('\n'), { modo: 'tornio' });
+  assert.ok(c.segmenti.some(q => !q.rapido && Math.abs(q.x0 - 26) < 1e-6 && Math.abs(q.x - 30) < 1e-6 && Math.abs(q.z + 20) < 1e-6), JSON.stringify(c.segmenti.slice(0, 6)));
+});
+prova('tornio: G90 insieme a G0/G1 vuol dire quote assolute, non ciclo', () => {
+  const r = O.eseguiISO(['G21 G18 G99', 'G97 S1000 M3', 'G90 G0 X50. Z2.', 'G90 G1 X40. F0.2', 'Z-10.', 'G0 X100.', 'M30'].join('\n'), { modo: 'tornio' });
+  assert.ok(r.segmenti.some(q => q.rapido && Math.abs(q.x - 50) < 1e-6 && Math.abs(q.z - 2) < 1e-6), 'rapido a X50 Z2');
+  assert.ok(r.segmenti.some(q => !q.rapido && Math.abs(q.x - 40) < 1e-6 && Math.abs(q.z + 10) < 1e-6) && !r.segmenti.some(q => Math.abs(q.z + 10) < 1e-6 && Math.abs(q.x - 50) < 1e-6 && !q.rapido), JSON.stringify(r.segmenti));
+});
+prova('spiegazione delle righe dei cicli G73, G90, G92, G94 del tornio', () => {
+  const t = ['G21 G18 G99', 'G0 X44 Z3', 'G73 U15 W0.5 R6', 'G73 P10 Q20 U0.4 W0.1 F0.2', 'G90 X40 Z-20 F0.2', 'X38', 'G0 X50', 'G92 X19.4 Z-20 F1.5', 'X19', 'G0 X50', 'G94 X0 Z-1 F0.2', 'Z-2', 'G0 X60', 'G92 S2500', 'G94 F100'].join('\n');
+  const f = O.spiegaRighe(t, 'tornio').righe.map(r => r.frase);
+  assert.ok(/al giro/.test(f[0]) && !/piano R/.test(f[0]), 'G99 sul tornio: ' + f[0]);
+  assert.ok(/al minuto/.test(O.spiegaRighe('G98', 'tornio').righe[0].frase) && /piano R/.test(O.spiegaRighe('G99', 'fresa').righe[0].frase));
+  assert.ok(/ripete il profilo/.test(f[2]) && /15/.test(f[2]) && /6 passate/.test(f[2]) && !/Rapido/.test(f[2]), f[2]);
+  assert.ok(/N10 - N20/.test(f[3]) && /sovrametallo/.test(f[3]) && !/Rapido/.test(f[3]), f[3]);
+  assert.ok(/tornitura/.test(f[4]) && /38|40/.test(f[4]) && /-20/.test(f[4]), f[4]);
+  assert.ok(/G90/.test(f[5]) && /38/.test(f[5]) && !/Rapido/.test(f[5]), f[5]);
+  assert.ok(/Rapido/.test(f[6]), 'G0 chiude il ciclo: ' + f[6]);
+  assert.ok(/filettatura/i.test(f[7]) && /1,5/.test(f[7]) && !/Limite/.test(f[7]), f[7]);
+  assert.ok(/G92/.test(f[8]) && /19/.test(f[8]) && !/Rapido/.test(f[8]), f[8]);
+  assert.ok(/sfacciatura/.test(f[10]) && !/al minuto/.test(f[10]), f[10]);
+  assert.ok(/G94/.test(f[11]) && /-2/.test(f[11]) && !/Rapido/.test(f[11]), f[11]);
+  assert.ok(/Limite/.test(f[13]) && /2500/.test(f[13]), f[13]);
+  assert.ok(/al minuto/.test(f[14]), f[14]);
+});
+prova('codici G e M: gli esempi dei cicli del tornio si simulano', () => {
+  ['G73', 'G90', 'G92', 'G94'].forEach(c => {
+    const k = O.CODICI_GM.find(x => x.c === c && x.m === 't');
+    const r = O.eseguiISO(O.programmaEsempio(k), { modo: 'tornio' });
+    assert.ok(k.sim && !r.segnalazioni.some(x => /non simul|non simulo/.test(x.testo)) && r.segmenti.filter(q => !q.rapido).length >= 2, c + ': ' + JSON.stringify(r.segnalazioni));
+  });
+});
+prova('tornio: G94 sfacciatura a passate', () => {
+  const r = O.eseguiISO(['G21 G18 G99', 'G97 S1000 M3', 'G0 X42. Z2.', 'G94 X-1. Z-1. F0.15', 'Z-2.', 'G0 X100.', 'M30'].join('\n'), { modo: 'tornio' });
+  assert.ok(!r.segnalazioni.some(x => /non simul/.test(x.testo)), JSON.stringify(r.segnalazioni));
+  [-1, -2].forEach(z => assert.ok(r.segmenti.some(q => !q.rapido && Math.abs(q.z - z) < 1e-6 && Math.abs(q.x + 1) < 1e-6), 'passata Z' + z));
+  assert.ok(r.segmenti.every(q => q.rapido || q.f > 0) && r.segmenti.some(q => !q.rapido && q.f === 0.15));
+  // G94 senza assi: avanzamento al minuto, non un ciclo
+  const m = O.eseguiISO(['G21 G18', 'G94 G97 S1000 M3', 'G0 X20. Z2.', 'G1 Z-10. F100', 'M30'].join('\n'), { modo: 'tornio' });
+  assert.ok(m.segmenti.some(q => !q.rapido && Math.abs(q.z + 10) < 1e-6) && m.tempo > 0 && m.tempo < 1, 'tempo ' + m.tempo);
+});
+prova('tornio: G92 filettatura a passate (e G92 S limite giri)', () => {
+  const r = O.eseguiISO(['G21 G18 G99', 'G97 S800 M3', 'G0 X22. Z5.', 'G92 X19.4 Z-20. F1.5', 'X19.', 'X18.16', 'G0 X100.', 'M30'].join('\n'), { modo: 'tornio' });
+  assert.ok(!r.segnalazioni.some(x => /non simul/.test(x.testo)), JSON.stringify(r.segnalazioni));
+  [19.4, 19, 18.16].forEach(x => assert.ok(r.segmenti.some(q => !q.rapido && Math.abs(q.x - x) < 1e-6 && Math.abs(q.z + 20) < 1e-6 && q.f === 1.5), 'passata X' + x));
+  // G92 S: solo limite dei giri, nessun movimento
+  const l = O.eseguiISO(['G21 G18 G99', 'G92 S2500', 'G96 S200 M3', 'G0 X20. Z2.', 'G1 X0. F0.1', 'M30'].join('\n'), { modo: 'tornio' });
+  assert.ok(!l.segnalazioni.some(x => /G96.*senza limite/.test(x.testo)) && l.segmenti.every(q => q.n <= 2500), JSON.stringify(l.segnalazioni));
+});
 console.log(process.exitCode ? 'PROVE FALLITE' : 'OK ' + n + ' prove');

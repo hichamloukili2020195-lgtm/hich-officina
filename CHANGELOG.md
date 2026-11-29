@@ -2,6 +2,16 @@
 
 Hich-Officina: una voce per versione, la piu recente in alto.
 
+## 2.57.0 - Tutti i cicli fissi del tornio nella simulazione
+- **G73** (ripetizione del profilo): si simulano le R passate, ognuna il profilo spostato; la prima di U (sul raggio) e W in piu, l'ultima sul sovrametallo del secondo blocco.
+- **Avviso G73 da barra**: se tra il punto di partenza e il profilo c'e molto piu materiale di U, l'app avvisa che la prima passata entra troppo (G73 e per grezzi gia sagomati) e propone il valore di U o di sgrossare prima con G71.
+- **G90** (cilindratura, anche conica con R), **G92** (filettatura) e **G94** (sfacciatura, anche conica con R): si simulano e si ripetono nelle righe dopo con solo il nuovo X o Z, fino a G0/G1/G2/G3 o G80.
+- Senza X e Z restano quello che erano: G90 quote assolute, G94 avanzamento al minuto, G92 S limite dei giri. Anche `G90 G0 X.. Z..` resta un rapido in quote assolute.
+- Codici G e M: le schede G73, G90, G92 e G94 del tornio hanno l'esempio da simulare.
+- Corretto: la spiegazione riga per riga di questi cicli (il G73 sembrava un rapido, la riga "X38" dopo un G90 un rapido, il G92 con X e Z un limite dei giri, il G94 con X e Z l'avanzamento al minuto). Sul tornio G98/G99 si spiegano come avanzamento al minuto / al giro (prima: "torna al piano R", che vale per la fresa).
+- Prove: passate del G73 e sovrametallo, avviso da barra, G90 cilindrica e conica, G94, G92 e G92 S, G90 con G0, esempi delle schede, spiegazione delle righe.
+- Non provato: macchina reale. I cicli possono cambiare un po da un controllo all'altro (ritorni, smussi di uscita del filetto): vale il manuale della macchina.
+
 ## 2.56.0 - File divisi (l'app non cambia)
 - `calcoli.js` (999 righe): i programmi del tornio passano in `tornio.js`; `calcoli.js` resta con formule, materiali, dati di taglio e tolleranze (447 righe).
 - `schermi_iso.js` (598 righe): la simulazione passa in `schermi_simula.js`; restano listato e apertura (313 righe).

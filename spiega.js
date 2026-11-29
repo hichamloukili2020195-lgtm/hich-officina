@@ -62,6 +62,18 @@
     const assi = (tor ? ['X', 'Z', 'U', 'W'] : ['X', 'Y', 'Z', 'A', 'B', 'C']).filter(a => v[a] !== undefined);
     const dove = () => assi.map(a => (tor && a === 'X' ? 'X (diametro) ' : tor && a === 'U' ? 'U (diametro, in piu) ' : tor && a === 'W' ? 'W (in piu) ' : a + ' ') + vis(v[a])).join(', ');
     const incr = c.inc || assi.some(a => a === 'U' || a === 'W');
+    // tornio: G90 G92 G94 con X o Z (e senza G0-G3) sono cicli semplici, che restano attivi nelle righe dopo
+    const conAssiT = tor && assi.length > 0 && !moti.length && !G.some(g => g === 32 || g === 33);
+    const semplice = conAssiT ? [90, 92, 94].find(g => G.includes(g)) : undefined;
+    const NOMI_SEMPLICI = { 90: 'Ciclo di tornitura', 92: 'Ciclo di filettatura', 94: 'Ciclo di sfacciatura' };
+    const passataSemplice = (g, nuovo) => {
+      const xs = v.X !== undefined ? 'X (diametro) ' + vis(v.X) : v.U !== undefined ? 'U (diametro, in piu) ' + vis(v.U) : null;
+      const zs = v.Z !== undefined ? 'Z ' + vis(v.Z) : v.W !== undefined ? 'W (in piu) ' + vis(v.W) : null;
+      const cosa = g === 94 ? (zs ? 'passata a ' + zs : 'passata') + (xs ? ' fino a ' + xs : '') : (xs ? 'passata a ' + xs : 'passata') + (zs ? ' fino a ' + zs : '');
+      const r = v.R !== undefined ? ', conica R ' + vis(v.R) : '';
+      const f = v.F !== undefined ? (g === 92 ? ', passo ' + vis(v.F) + ' mm' : ', avanzamento ' + vis(v.F) + ' mm/giro') : '';
+      return (nuovo ? NOMI_SEMPLICI[g] + ' (G' + g + '): ' : 'Ciclo G' + g + ': altra ') + cosa + r + f;
+    };
 
     // ---- codici G (senza il movimento) ----
     G.forEach(g => {
@@ -89,16 +101,16 @@
         case 61: parti.push('Arresto preciso a ogni movimento'); break;
         case 64: parti.push('Modo di taglio continuo (arrotonda gli spigoli)'); break;
         case 65: parti.push('Chiama la macro O' + (dis('P') || '?') + ' con gli argomenti: ' + (Object.keys(v).filter(k => k !== 'P').map(k => k + '=' + vis(v[k])).join(', ') || 'nessuno')); tipo = 'macro'; break;
-        case 80: c.ciclo = null; parti.push('Annulla il ciclo fisso'); break;
-        case 90: if (tor && (v.X !== undefined || v.Z !== undefined) && (v.R !== undefined || v.F !== undefined)) parti.push('Ciclo di tornitura (G90)'); else { c.inc = false; parti.push('Quote assolute (misurate dallo zero pezzo)'); } break;
+        case 80: c.ciclo = null; c.cicloT = null; parti.push('Annulla il ciclo fisso'); break;
+        case 90: if (semplice === 90) { c.cicloT = 90; parti.push(passataSemplice(90, true)); tipo = 'lavoro'; } else { c.inc = false; parti.push('Quote assolute (misurate dallo zero pezzo)'); } break;
         case 91: c.inc = true; parti.push('Quote incrementali (misurate dalla posizione attuale)'); break;
-        case 92: parti.push(tor ? 'Limite dei giri o impostazione dell\'origine' + (v.S ? ': ' + vis(v.S) + ' giri/min' : '') : 'Imposta l\'origine con le quote scritte'); break;
-        case 94: c.perGiro = false; parti.push('Avanzamento in millimetri al minuto' + (v.F ? ': ' + vis(v.F) : '')); break;
+        case 92: if (semplice === 92) { c.cicloT = 92; filetto = true; parti.push(passataSemplice(92, true)); } else parti.push(tor ? 'Limite massimo dei giri' + (v.S ? ': ' + vis(v.S) + ' giri/min' : '') : 'Imposta l\'origine con le quote scritte'); break;
+        case 94: if (semplice === 94) { c.cicloT = 94; parti.push(passataSemplice(94, true)); tipo = 'lavoro'; } else { c.perGiro = false; parti.push('Avanzamento in millimetri al minuto' + (v.F ? ': ' + vis(v.F) : '')); } break;
         case 95: c.perGiro = true; parti.push('Avanzamento in millimetri al giro' + (v.F ? ': ' + vis(v.F) : '')); break;
         case 96: c.g96 = true; parti.push('Velocita di taglio costante' + (v.S ? ' a ' + vis(v.S) + ' m/min' : '') + ': i giri cambiano col diametro'); break;
         case 97: c.g96 = false; parti.push('Giri costanti' + (v.S ? ': ' + vis(v.S) + ' giri/min' : '')); break;
-        case 98: parti.push('Nei cicli torna al piano di partenza'); break;
-        case 99: parti.push('Nei cicli torna al piano R'); break;
+        case 98: if (tor) { c.perGiro = false; parti.push('Avanzamento in millimetri al minuto' + (v.F ? ': ' + vis(v.F) : '')); } else parti.push('Nei cicli torna al piano di partenza'); break;
+        case 99: if (tor) { c.perGiro = true; parti.push('Avanzamento in millimetri al giro' + (v.F ? ': ' + vis(v.F) : '')); } else parti.push('Nei cicli torna al piano R'); break;
         case 32: case 33: filetto = true; parti.push('Filettatura con passo ' + (dis('F') || dis('K') || '?') + ' mm' + (assi.length ? ' fino a ' + dove() : '')); break;
         case 70: parti.push('Finitura del profilo scritto tra le righe N' + (dis('P') || '?') + ' e N' + (dis('Q') || '?')); break;
         case 71: parti.push(v.P !== undefined ? 'Sgrossatura longitudinale seguendo il profilo (righe N' + dis('P') + ' - N' + (dis('Q') || '?') + ')' + (dis('U') ? ', sovrametallo X ' + dis('U') : '') : 'Ciclo di sgrossatura: passata ' + (dis('U') || '?') + ' mm, ritorno ' + (dis('R') || '?') + ' mm'); break;
@@ -107,10 +119,11 @@
         case 75: parti.push('Ciclo di gola o di troncatura'); break;
         case 76: parti.push('Ciclo di filettatura (passo ' + (dis('F') || dis('P') || '?') + ')'); filetto = true; break;
         default:
-          if (CICLI[g] && tor && g === 73) parti.push('Ciclo di sgrossatura che ripete il profilo');
+          if (tor && g === 73) parti.push(v.P !== undefined ? 'Sgrossatura che ripete il profilo (righe N' + dis('P') + ' - N' + (dis('Q') || '?') + ')' + (dis('U') || dis('W') ? ', sovrametallo' + (dis('U') ? ' X ' + dis('U') : '') + (dis('W') ? ' Z ' + dis('W') : '') : '') : 'Ciclo di sgrossatura che ripete il profilo: prima passata spostata di ' + (dis('U') || '0') + ' mm sul raggio e ' + (dis('W') || '0') + ' mm in Z, ' + (dis('R') || '?') + ' passate');
           else { const k = schedaCodice('G' + n(g), tor); parti.push(k ? k.t + ' (G' + n(g) + ')' : 'Codice G' + n(g) + ' (non lo conosco: guarda il manuale della macchina)'); }
       }
     });
+    if (moti.length || G.some(g => g === 32 || g === 33)) c.cicloT = null;
     if (moti.length) { c.moto = moti[moti.length - 1]; c.ciclo = null; ciclo = null; }
     if (G.some(g => CICLI[g]) && !tor) ciclo = G.filter(g => CICLI[g]).pop();
 
@@ -156,9 +169,11 @@
 
     // ---- movimento ----
     const haXY = assi.some(a => a === 'X' || a === 'Y' || a === 'U');
-    const haMoto = assi.length > 0 && !G.some(g => [28, 30, 53, 92, 4, 70, 71, 72, 74, 75, 76, 32, 33, 10, 52, 68].includes(g) || (g === 90 && tor && parti.some(x => /Ciclo di tornitura/.test(x))));
+    const haMoto = assi.length > 0 && !G.some(g => [28, 30, 53, 92, 4, 70, 71, 72, 74, 75, 76, 32, 33, 10, 52, 68].includes(g) || (tor && (g === 73 || g === semplice)));
     const fTxt = v.F !== undefined ? ' con avanzamento ' + vis(v.F) + (tor || c.perGiro ? ' mm/giro' : ' mm/min') : '';
-    if (c.ciclo && !tor && !moti.length && (ciclo || haXY || v.Z !== undefined)) {
+    if (tor && c.cicloT && semplice === undefined && conAssiT && haMoto) {
+      parti.push(passataSemplice(c.cicloT, false)); tipo = 'lavoro'; if (c.cicloT === 92) filetto = true;
+    } else if (c.ciclo && !tor && !moti.length && (ciclo || haXY || v.Z !== undefined)) {
       const q = [];
       if (v.Z !== undefined) q.push('fondo Z ' + vis(v.Z)); if (v.R !== undefined) q.push('piano R ' + vis(v.R));
       if (v.Q !== undefined) q.push('passo Q ' + vis(v.Q)); if (v.P !== undefined) q.push('sosta P ' + vis(v.P)); if (v.F !== undefined) q.push('F ' + vis(v.F));
