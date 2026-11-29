@@ -273,17 +273,17 @@
       canvas.remove(); hint.remove(); if (bSez) bSez.remove(); if (bPerc) bPerc.remove();
     }
     if (tor) {
-      bSez = document.createElement('button'); bSez.className = 'chip sim-sez' + (sv3.sez3d ? ' attiva' : ''); bSez.id = 'sim-sez3d'; bSez.type = 'button';
+      bSez = document.createElement('button'); bSez.className = 'chip' + (opz.barra ? '' : ' sim-sez') + (sv3.sez3d ? ' attiva' : ''); bSez.id = 'sim-sez3d'; bSez.type = 'button';
       bSez.textContent = sv3.sez3d ? 'Sezione: si' : 'Sezione: no'; bSez.setAttribute('aria-label', 'Taglia il pezzo per vedere l\'interno');
       bSez.addEventListener('click', () => { sv3.sez3d = !sv3.sez3d; if (A.salva) A.salva(); bSez.textContent = sv3.sez3d ? 'Sezione: si' : 'Sezione: no'; bSez.classList.toggle('attiva', !!sv3.sez3d); ricostruisci(); disegna(); });
-      box.appendChild(bSez);
+      (opz.barra || box).appendChild(bSez);
     }
     if (perc) {
       const testo = () => (perc.visible ? 'Percorso: si' : 'Percorso: no');
-      bPerc = document.createElement('button'); bPerc.className = 'chip sim-sez' + (perc.visible ? ' attiva' : ''); bPerc.id = 'sim-perc3d'; bPerc.type = 'button';
+      bPerc = document.createElement('button'); bPerc.className = 'chip' + (opz.barra ? '' : ' sim-sez') + (perc.visible ? ' attiva' : ''); bPerc.id = 'sim-perc3d'; bPerc.type = 'button';
       bPerc.textContent = testo(); bPerc.setAttribute('aria-label', 'Mostra o nascondi il percorso dell\'utensile');
       bPerc.addEventListener('click', () => { perc.visible = !perc.visible; sv3.perc3d = perc.visible; if (A.salva) A.salva(); bPerc.textContent = testo(); bPerc.classList.toggle('attiva', perc.visible); disegna(); });
-      box.appendChild(bPerc);
+      (opz.barra || box).appendChild(bPerc);
     }
     const v3 = { canvas, hint, aggiorna, distruggi, ridisegna: disegna, get sezione() { return !!sv3.sez3d; } };
     attuale = v3;

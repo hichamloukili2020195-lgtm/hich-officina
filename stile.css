@@ -810,3 +810,23 @@ input,select,textarea{scroll-margin:96px 0 120px}
 .ed-stato{margin-left:auto;color:var(--tenue);font-size:12.5px}
 .ctrl.ed-sotto{border:0;background:none;position:relative;min-height:0}
 textarea.ed-nascosta{position:absolute!important;left:0;top:0;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;border:0!important;opacity:0;pointer-events:none;resize:none}
+
+/* ===== 2.55: simulazione ordinata, una barra sola ===== */
+.sim-testa{display:flex;align-items:center;gap:8px;margin:4px 0 10px}
+.sim-testa .schede{flex:1;margin:0;min-width:0}
+.sim-opz-pul{flex:0 0 auto;border:1px solid var(--bordo);background:var(--pannello)}
+.sim-opz-pul.aperta{background:var(--accento);color:var(--su-accento);border-color:var(--accento)}
+.sim-opz{margin:0 0 10px;padding:8px;border:1px solid var(--bordo);border-radius:12px;background:var(--pannello);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sim-barra{display:flex;align-items:center;justify-content:space-between;gap:2px;margin:4px 0 8px;padding:4px;border:1px solid var(--bordo);border-radius:14px;background:var(--pannello)}
+.sim-barra .icona-pul{flex:1 1 0;min-width:0;width:auto;max-width:56px;height:48px}
+.sim-barra .sim-riga-pul{color:var(--accento2)}
+.sim-barra .sim-play{background:var(--accento);color:var(--su-accento);border-radius:12px;max-width:64px}
+.sim-barra .sim-play:active{filter:brightness(1.12)}
+.sim-stato{display:flex;align-items:stretch;gap:8px;margin-bottom:6px}
+.sim-stato .chiamata{flex:1;min-width:0;margin:0}
+.sim-stato .sim-vel{flex:0 0 auto;min-width:0;width:auto;align-self:flex-start}
+.sim-stato .sim-vel select{min-height:44px;padding:8px 6px;font-size:14px}
+body.guanti .sim-barra .icona-pul{height:54px}
+.sim-barra .sim-riga-pul{gap:0;align-content:center}
+.sim-barra .sim-riga-pul svg{width:22px;height:22px}
+.sim-barra .sim-riga-pul small{font-size:10px;line-height:1;font-weight:600;letter-spacing:.3px}

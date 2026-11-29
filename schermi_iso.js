@@ -361,12 +361,17 @@
       vel.value = sv.vel || '4';
       vel.addEventListener('change', () => { sv.vel = vel.value; A.salva(); tSim = tcum[k]; fraz = 0; });
       const bPlay = b('<path d="M8 5v14l11-7z"/>', 'Avvia', () => (gira ? ferma() : avvia()));
-      const comandi = el('div', { style: 'display:flex;align-items:center;justify-content:space-between;gap:4px;margin:6px 0' }, [
-        b('<path d="M6 6h2v12H6zM9.5 12l8.5 6V6z"/>', 'Dall\'inizio', () => { ferma(); vai(0); }),
+      // una sola barra: inizio, riga prima, passo indietro, avvia, passo avanti, riga dopo, fine
+      const bRiga = (svg, et, id, fn) => { const x = b(svg, et, fn); x.id = id; x.classList.add('sim-riga-pul'); x.appendChild(el('small', { testo: 'riga', 'aria-hidden': 'true' })); return x; };
+      const comandi = el('div', { class: 'sim-barra', role: 'toolbar', 'aria-label': 'Comandi della simulazione' }, [
+        b('<path d="M5 6h2v12H5zM8.5 12l8.5 6V6z"/>', 'Dall\'inizio', () => { ferma(); vai(0); }),
+        bRiga('<path d="M12 6l-8 6 8 6zM21 6l-8 6 8 6z"/>', 'Riga prima', 'sim-riga-prima', () => rigaPrima()),
         b('<path d="M15 6l-8 6 8 6z"/>', 'Passo indietro', () => { ferma(); vai(Math.max(0, k - 1)); }),
         bPlay,
         b('<path d="M9 6l8 6-8 6z"/>', 'Passo avanti', () => { ferma(); vai(Math.min(N, k + 1)); }),
-        b('<path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/>', 'Alla fine', () => { ferma(); vai(N); })]);
+        bRiga('<path d="M3 6l8 6-8 6zM12 6l8 6-8 6z"/>', 'Riga dopo', 'sim-riga-dopo', () => rigaDopo()),
+        b('<path d="M17 6h2v12h-2zM5 18l8.5-6L5 6z"/>', 'Alla fine', () => { ferma(); vai(N); })]);
+      bPlay.classList.add('sim-play');
       // pannello stile controllo: quote grandi, giri, avanzamento, utensile, righe del programma
       const tor = modo === 'tornio';
       const nmax = tor ? A.imp().nmaxTornio : A.imp().nmaxFresa;
@@ -388,8 +393,17 @@
       const conConf = () => !!(conMat() && mat.bersaglio && sv.confronto !== false);
       if (mat && !mat.vuoto && mat.tipo !== 'troppo') opzRiga.push(...[el('button', { class: 'chip' + (conMat() ? ' attiva' : ''), testo: conMat() ? 'Materiale: si' : 'Materiale: no', onclick: () => { sv.materiale = !conMat(); A.salva(); A.ridisegna(); } }),
         mat.bersaglio && conMat() ? el('button', { class: 'chip' + (conConf() ? ' attiva' : ''), id: 'sim-confronto', testo: conConf() ? 'Confronto col disegno: si' : 'Confronto col disegno: no', onclick: () => { sv.confronto = !conConf(); A.salva(); A.ridisegna(); } }) : null].filter(Boolean));
-      if (opzRiga.length) m.appendChild(el('div', { class: 'chips sim-opz' }, opzRiga));
-      m.appendChild(el('div', { class: 'sim-griglia' }, [el('div', { class: 'sim-sinistra' }, [schede, telaBox, cursore, comandi, stato, commento]), pannello]));
+      // le opzioni stanno in un pannello che si apre con il pulsante accanto alle viste (la scelta resta)
+      const opzBox = el('div', { class: 'chips sim-opz', id: 'sim-opz-box' }, opzRiga);
+      opzBox.hidden = !sv.opzAperte;
+      const bOpz = el('button', { class: 'icona-pul sim-opz-pul' + (sv.opzAperte ? ' aperta' : ''), id: 'sim-opzioni', type: 'button', 'aria-label': 'Opzioni della simulazione', 'aria-expanded': String(!!sv.opzAperte), 'aria-controls': 'sim-opz-box',
+        html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>',
+        onclick: () => { sv.opzAperte = !sv.opzAperte; A.salva(); opzBox.hidden = !sv.opzAperte; bOpz.classList.toggle('aperta', !!sv.opzAperte); bOpz.setAttribute('aria-expanded', String(!!sv.opzAperte)); } });
+      const opzVisibili = () => { bOpz.hidden = !opzBox.children.length; if (bOpz.hidden) opzBox.hidden = true; else opzBox.hidden = !sv.opzAperte; };
+      opzVisibili();
+      const testa = el('div', { class: 'sim-testa' }, [schede, bOpz]);
+      const statoRiga = el('div', { class: 'sim-stato' }, [stato, el('div', { class: 'ctrl sim-vel' }, [vel])]);
+      m.appendChild(el('div', { class: 'sim-griglia' }, [el('div', { class: 'sim-sinistra' }, [testa, opzBox, telaBox, cursore, comandi, statoRiga, commento]), pannello]));
       let rigaVista = -1;
       const aggiornaPannello = (cur, px, riga) => {
         if (tor) { dro.X.textContent = fmt(px[0], 3); dro.Z.textContent = fmt(px[2], 3); }
@@ -493,9 +507,9 @@
           if (!pronto && modo === 'tornio') { sv.vista = 'zx'; A.salva(); schede.querySelectorAll('button').forEach(b => { b.hidden = b.dataset.id === 'iso'; b.classList.toggle('attiva', b.dataset.id === 'zx'); }); prepara(); }
           disegna();
         });
-        const tre = N && sv.vista === 'iso' && puo3d() && window.THREE && (v3 || (v3 = A.crea3D(telaBox, mat, { segmenti: sv.centro && r.segmentiCentro ? r.segmentiCentro : r.segmenti })));
+        const tre = N && sv.vista === 'iso' && puo3d() && window.THREE && (v3 || (v3 = A.crea3D(telaBox, mat, { segmenti: sv.centro && r.segmentiCentro ? r.segmentiCentro : r.segmenti, barra: opzBox })));
         cv.style.display = tre ? 'none' : '';
-        if (v3) { v3.canvas.style.display = tre ? '' : 'none'; v3.hint.style.display = tre ? '' : 'none'; telaBox.querySelectorAll('#sim-sez3d, #sim-perc3d').forEach(bs => { bs.style.display = tre ? '' : 'none'; }); }
+        if (v3) { v3.canvas.style.display = tre ? '' : 'none'; v3.hint.style.display = tre ? '' : 'none'; opzBox.querySelectorAll('#sim-sez3d, #sim-perc3d').forEach(bs => { bs.style.display = tre ? '' : 'none'; }); opzVisibili(); }
         if (tre) {
           const { cur: c3, px: p3 } = posizione();
           mat.vaiA(k);
@@ -571,7 +585,6 @@
       });
       const rigaDopo = () => { ferma(); if (k >= N) return; const q = S[k].riga; let j = k; while (j + 1 < N && S[j + 1].riga === q) j++; vai(j + 1); };
       const rigaPrima = () => { ferma(); if (k <= 0) return; const q = S[k - 1].riga; let j = k - 1; while (j > 0 && S[j - 1].riga === q) j--; vai(j); };
-      comandi.after(el('div', { class: 'sim-comandi2' }, [el('button', { class: 'pul sec', id: 'sim-riga-prima', testo: '◀ Riga', 'aria-label': 'Riga prima', onclick: rigaPrima }), el('button', { class: 'pul sec', id: 'sim-riga-dopo', testo: 'Riga ▶', 'aria-label': 'Riga dopo', onclick: rigaDopo }), el('div', { class: 'ctrl' }, [vel])]));
       const avvia = () => { if (k >= N) k = 0; gira = true; bPlay.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>'; bPlay.setAttribute('aria-label', 'Pausa'); timer = setInterval(passo, 40); };
       const ferma = () => { gira = false; clearInterval(timer); bPlay.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>'; bPlay.setAttribute('aria-label', 'Avvia'); };
       cursore.addEventListener('input', () => { ferma(); vai(Number(cursore.value)); });

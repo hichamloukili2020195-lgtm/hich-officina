@@ -19,6 +19,7 @@ const server = http.createServer((q, r) => {
   const errori = [];
   pg.on('pageerror', e => errori.push('pagina: ' + e.message));
   pg.on('console', m => { if (m.type() === 'error') errori.push('console: ' + m.text()); });
+  const apriOpz = async () => { if (await pg.$('#sim-opzioni') && await pg.isHidden('#sim-opz-box')) { await pg.click('#sim-opzioni'); await pg.waitForTimeout(60); } };
   const ok = (c, msg) => { if (!c) { errori.push(msg); console.log('FALLITA:', msg); } };
   const foto = async n => { if (dirFoto) await pg.screenshot({ path: path.join(dirFoto, n + '.png'), fullPage: true }); };
   const largo = async dove => { const w = await pg.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1); ok(!w, 'scorre in orizzontale: ' + dove); };
@@ -1102,6 +1103,7 @@ const server = http.createServer((q, r) => {
   ok((await pg.textContent('.controllo')).includes('urto con la staffa 1'), 'urto con la staffa non segnalato: ' + (await pg.textContent('#schermo')).slice(-300));
   await pg.click('button.pul:text-is("Simula")'); await pg.waitForTimeout(300);
   ok(await pg.$('#f-raggioComp'), 'raggio della compensazione');
+  await apriOpz();
   await pg.click('text=Centro fresa (G41/G42)'); await pg.waitForTimeout(250);
   ok((await pg.textContent('.chips')).includes('Centro fresa: si'), 'centro fresa attivo');
   await pg.click('[aria-label="Alla fine"]'); await pg.waitForTimeout(60);
@@ -1471,6 +1473,7 @@ const server = http.createServer((q, r) => {
     });
     ok(sup.tri === 18 && sup.n === 18 * 9 && sup.fin && sup.vuoto === 0 && sup.alto === 0 && sup.basso === -10, 'superficie 3D della fresa: ' + JSON.stringify(sup));
     ok(await pg.$('#sim-perc3d'), 'pulsante del percorso nella vista 3D');
+    await apriOpz();
     const pc0 = await pg.textContent('#sim-perc3d'); await pg.click('#sim-perc3d'); await pg.waitForTimeout(60);
     ok((await pg.textContent('#sim-perc3d')) !== pc0, 'il pulsante del percorso non cambia');
     await pg.click('#sim-perc3d'); await pg.waitForTimeout(60);
@@ -1480,6 +1483,7 @@ const server = http.createServer((q, r) => {
   if (dirFoto) await pg.screenshot({ path: path.join(dirFoto, '33-materiale-alto.png') });
   await pg.click('.schede button[data-id="xz"]'); await pg.waitForTimeout(150);
   if (dirFoto) await pg.screenshot({ path: path.join(dirFoto, '34-materiale-fronte.png') });
+  await apriOpz();
   await pg.click('.chips .chip:has-text("Materiale: si")'); await pg.waitForTimeout(150);
   ok(await pg.$('.chips .chip:has-text("Materiale: no")'), 'materiale spento');
   await pg.click('.chips .chip:has-text("Materiale: no")'); await pg.waitForTimeout(100);
@@ -1656,7 +1660,19 @@ const server = http.createServer((q, r) => {
   await vai('apri'); await pg.fill('#f-testo', 'G21 G90 G17 G40 G49\nT1 M6\nS1500 M3\nG0 X0 Y0\nG43 H1 Z5\nG1 Z-3 F200\nG1 G41 D1 X20 F300\nG1 Y20\nG1 G40 X0\nG0 Z50\nM30');
   await pg.click('text=Controlla e simula'); await pg.waitForTimeout(150);
   await pg.click('button.pul:text-is("Simula")'); await pg.waitForTimeout(300);
-  ok((await pg.$$eval('.sim-opz', x => x.length)) <= 1 && await pg.$('.sim-comandi2 #f-vel') && await pg.$('#sim-riga-dopo'), 'comandi della simulazione in due righe');
+  ok((await pg.$$eval('.sim-opz', x => x.length)) <= 1 && await pg.$('.sim-stato #f-vel') && await pg.$('.sim-barra #sim-riga-dopo') && await pg.$('.sim-barra #sim-riga-prima'), 'comandi della simulazione in una barra');
+  // 2.55.0: una barra sola con sette comandi, alta uguale; opzioni in un pannello che si apre e resta aperto
+  {
+    const barra = await pg.$$eval('.sim-barra button', x => x.map(e => { const r = e.getBoundingClientRect(); return [Math.round(r.top), Math.round(r.height)]; }));
+    ok(barra.length === 7 && barra.every(q => q[0] === barra[0][0] && q[1] >= 44), 'barra della simulazione: ' + JSON.stringify(barra));
+    if (await pg.$('#sim-opzioni')) {
+      const prima = await pg.isVisible('#sim-opz-box');
+      await pg.click('#sim-opzioni'); await pg.waitForTimeout(60);
+      ok((await pg.isVisible('#sim-opz-box')) !== prima && (await pg.getAttribute('#sim-opzioni', 'aria-expanded')) === String(!prima), 'il pulsante delle opzioni non apre e chiude il pannello');
+      await pg.click('#sim-opzioni'); await pg.waitForTimeout(60);
+    }
+    await largo('simulazione con la barra');
+  }
   ok((await pg.$$eval('.icona-pul', x => x.filter(b => b.closest('#schermo')).every(b => b.getBoundingClientRect().height >= 48))), 'pulsanti con icona da 48 px');
   await largo('home a 5 voci');
 

@@ -2,6 +2,13 @@
 
 Hich-Officina: una voce per versione, la piu recente in alto.
 
+## 2.55.0 - Simulazione piu ordinata
+- **Una barra sola** sotto la vista con sette comandi alti uguali: inizio, riga prima, passo indietro, avvia (in evidenza), passo avanti, riga dopo, fine. I pulsanti delle righe hanno la scritta "riga".
+- **Opzioni raccolte**: materiale, percorso e sezione del 3D, centro fresa con il raggio e confronto col disegno stanno in un pannello che si apre con il pulsante accanto alle viste (3D, Dall'alto, Di fronte). Aperto o chiuso, resta come lo lasci. I pulsanti non coprono piu la vista 3D.
+- La velocita sta accanto alla riga di stato.
+- Prove: sette comandi nella barra alti almeno 48 px, apertura e chiusura delle opzioni, nessuno scorrimento orizzontale.
+- Non provato: telefono vero.
+
 ## 2.54.0 - Editor dei programmi
 - **Editor nuovo** (libreria CodeMirror 6, approvata dall'utente, MIT, in locale: si carica solo quando serve) in "Controlla e simula", nella modifica di un programma e nelle macro: colori per G, M, T, commenti e variabili, numeri di riga, riga attiva, Annulla e Ripeti.
 - **Suggerimenti dei codici** mentre si scrive: G8 propone G80, G81, G82, G83... con il titolo (fresa o tornio secondo la macchina).
