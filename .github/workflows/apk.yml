@@ -33,7 +33,11 @@ jobs:
       - name: Prove (sintassi, calcoli, prova a tappeto)
         run: node prove/tutte.js
       # l'APK resta firmato con la chiave di serie: chi l'ha gia installato continua ad aggiornarlo senza perdere i dati
+      # Pro: la variabile del repository PRO_BLOCCO=1 (Impostazioni, Variabili) blocca le funzioni Pro (versione del negozio).
+      # Se non c'e, tutte le funzioni sono aperte: e quella da dare ai tester del test chiuso.
       - name: Costruisci l'APK
+        env:
+          PRO_BLOCCO: ${{ vars.PRO_BLOCCO }}
         run: gradle -p android assembleRelease --no-daemon
       # il pacchetto per il negozio (AAB) usa invece la chiave di caricamento dai segreti, se ci sono
       - name: Chiave di caricamento dai segreti (se ci sono)
@@ -53,10 +57,13 @@ jobs:
           fi
       - name: Pacchetto per il negozio (AAB), solo con la chiave dei segreti
         if: env.FIRMA_KEYSTORE != ''
+        env:
+          PRO_BLOCCO: ${{ vars.PRO_BLOCCO }}
         run: gradle -p android bundleRelease --no-daemon
       - name: Pubblica l'APK
         env:
           GH_TOKEN: ${{ github.token }}
+          PRO_BLOCCO: ${{ vars.PRO_BLOCCO }}
         run: |
           cp android/app/build/outputs/apk/release/app-release.apk Hich-Officina.apk
           gh release view apk >/dev/null 2>&1 || gh release create apk --title "Hich-Officina per Android" --notes "APK da installare sul telefono. Si aggiorna da solo a ogni nuova versione: scarica e installa sopra quella vecchia."
@@ -65,4 +72,5 @@ jobs:
             cp android/app/build/outputs/bundle/release/app-release.aab Hich-Officina.aab
             gh release upload apk Hich-Officina.aab --clobber
           fi
-          gh release edit apk --notes "Versione $VERSIONE_APP (costruzione ${GITHUB_RUN_NUMBER}). Scarica Hich-Officina.apk e installalo sopra quello vecchio: i dati restano."
+          if [ "$PRO_BLOCCO" = "1" ]; then PRO_STATO='funzioni Pro a pagamento'; else PRO_STATO='tutte le funzioni aperte, versione per i tester'; fi
+          gh release edit apk --notes "Versione $VERSIONE_APP (costruzione ${GITHUB_RUN_NUMBER}, Pro: $PRO_STATO). Scarica Hich-Officina.apk e installalo sopra quello vecchio: i dati restano."

@@ -12,7 +12,10 @@ android {
         versionName(System.getenv('VERSIONE_APP') ?: 'prova')
         // solo i processori dei telefoni: l'APK pesa meno della meta
         ndk { abiFilters 'arm64-v8a', 'armeabi-v7a' }
+        // Pro: con PRO_BLOCCO=1 le funzioni Pro si bloccano e si pagano (versione del negozio); senza, tutto aperto (test chiuso)
+        buildConfigField 'boolean', 'PRO_BLOCCO', (System.getenv('PRO_BLOCCO') == '1') ? 'true' : 'false'
     }
+    buildFeatures { buildConfig true }
     signingConfigs {
         // Chiave di firma: se il lavoro automatico ha i segreti (FIRMA_*) usa quelli; altrimenti la chiave di serie del repository.
         // Importante: cambiare chiave obbliga a disinstallare l'app gia installata (si perdono i dati: prima la copia di sicurezza).

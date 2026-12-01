@@ -344,6 +344,10 @@ public class MainActivity extends Activity {
     /** Le funzioni che la pagina chiama con window.Android. */
     private class Ponte {
         // ----- Hich-Officina Pro -----
+        /** Vero nella versione di prova (costruita senza PRO_BLOCCO): la pagina lascia tutto aperto, come sul sito. */
+        @JavascriptInterface
+        public boolean proLibero() { return !BuildConfig.PRO_BLOCCO; }
+
         @JavascriptInterface
         public String proStato() { return acquisti == null ? "incerto" : acquisti.stato(); }
 

@@ -17,7 +17,13 @@
   ];
   const GRATIS = 'Restano sempre gratis: calcoli di taglio, tolleranze, filetti, tabelle, materiali, codici G e M, programma ISO scritto a mano, controllo e simulazione 2D, macro, pezzi e utensili.';
 
-  const ponte = () => A.ANDROID && typeof A.ANDROID.proStato === 'function' ? A.ANDROID : null;
+  // proLibero: la versione di prova dell'APK (senza PRO_BLOCCO) lascia tutto aperto, come il sito
+  const ponte = () => {
+    const a = A.ANDROID;
+    if (!a || typeof a.proStato !== 'function') return null;
+    try { if (typeof a.proLibero === 'function' && a.proLibero()) return null; } catch (e) { /* si blocca */ }
+    return a;
+  };
   const disponibile = () => !!ponte();
   let stato = 'incerto', prezzo = '';
   const leggi = () => { try { stato = String(ponte().proStato()); prezzo = String(ponte().proPrezzo() || prezzo); } catch (e) { stato = 'incerto'; } };

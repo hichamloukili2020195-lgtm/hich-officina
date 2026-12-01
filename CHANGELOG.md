@@ -2,6 +2,13 @@
 
 Hich-Officina: una voce per versione, la piu recente in alto.
 
+## 2.58.1 - Versione per i tester con tutte le funzioni aperte
+- L'APK e l'AAB si costruiscono ora in due modi: **senza** la variabile del repository `PRO_BLOCCO` (il caso normale, per ora) tutte le funzioni sono aperte, come sul sito: e il pacchetto da dare ai tester del test chiuso. Con `PRO_BLOCCO=1` (GitHub, Impostazioni, Variabili) le funzioni Pro si bloccano e si pagano: e quella del negozio.
+- Il ponte Android dice alla pagina se e la versione di prova (`proLibero`); la pagina allora non mostra ne blocchi, ne badge PRO, ne il riquadro di acquisto.
+- La nota della release "apk" dice quale dei due modi e stato costruito.
+- Prove: versione di prova con tutto aperto (schermate, menu, Impostazioni).
+- Non provato: compilazione dell'APK (la fa il lavoro automatico).
+
 ## 2.58.0 - Hich-Officina Pro
 - **Acquisto unico "Pro"** con Google Play Billing (libreria ufficiale `billing` 8.0.0, Apache 2.0, nell'APK). Prodotto da creare in Play Console: ID `pro`, acquisto una tantum.
 - **Cosa sblocca**: simulazione 3D vera con materiale, percorso e confronto col disegno; lettura da foto; lavoro guidato e CAD (fresa e tornio, dal disegno al pezzo); editor dei programmi; simulazione dei cicli del tornio (G71-G76, G90, G92, G94).

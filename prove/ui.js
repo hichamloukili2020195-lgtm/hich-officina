@@ -2297,6 +2297,17 @@ const server = http.createServer((q, r) => {
     ok(!(await pp.evaluate(() => App.pro.attivo())), 'Pro: dopo un rimborso (no) resta attivo');
     ok(!errP.length, 'Pro: errori nella pagina: ' + errP.join(' | '));
     await pp.close();
+    // versione di prova dell'APK (proLibero): niente blocco, niente badge, niente riquadro in Impostazioni, tutto si apre
+    const pl = await ctx.newPage();
+    await pl.addInitScript(() => { window.Android = new Proxy({ proStato: () => 'no', proPrezzo: () => '9,99 €', proLibero: () => true }, { get: (t, k) => (k in t ? t[k] : () => '') }); });
+    await pl.goto(url); await pl.waitForTimeout(400);
+    ok(await pl.evaluate(() => !App.pro.disponibile() && App.pro.attivo() && !App.O.proLimiti), 'Pro: nella versione di prova deve essere tutto aperto');
+    for (const id of ['lavoro', 'cad']) { await pl.evaluate(x => { location.hash = x; }, id); await pl.waitForTimeout(200); ok(!(await pl.$('#schermo .pro-testa')), 'Pro: ' + id + ' chiuso nella versione di prova'); }
+    await pl.evaluate(() => { location.hash = 'g-disegna'; }); await pl.waitForTimeout(200);
+    ok((await pl.$$eval('.tessera .pro-badge', x => x.length)) === 0, 'Pro: badge nella versione di prova');
+    await pl.evaluate(() => { location.hash = 'impostazioni'; }); await pl.waitForTimeout(200);
+    ok(!(await pl.$('#pro-acquista')), 'Pro: riquadro di acquisto nella versione di prova');
+    await pl.close();
   }
 
   // ===== 2.54.0: editor dei programmi =====
