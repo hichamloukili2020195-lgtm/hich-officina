@@ -34,6 +34,10 @@ passo('sito nel browser', () => {
   try { require.resolve('playwright'); } catch (e) { return { ok: true, nota: 'saltata: manca il browser di prova' }; }
   return esegui(['prove/sito.js'], { timeout: 300000 });
 });
+passo('cambio lingua', () => {
+  try { require.resolve('playwright'); } catch (e) { return { ok: true, nota: 'saltata: manca il browser di prova' }; }
+  return esegui(['prove/lingua.js'], { timeout: 300000 });
+});
 passo('interfaccia', () => {
   try { require.resolve('playwright'); } catch (e) { return { ok: true, nota: 'saltata: manca il browser di prova' }; }
   return esegui(['prove/ui.js'], { timeout: 900000 });

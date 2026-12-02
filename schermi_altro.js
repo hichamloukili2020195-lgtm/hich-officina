@@ -362,8 +362,10 @@
         if (s.ftpChiedi) s.ftpPassword = '';   // chiesta a ogni invio: non si tiene
         A.mem.imp = s; A.salva();
         if (id === 'tema' || id === 'guanti' || id === 'contrasto' || id === 'sfondo') A.applicaTema();
+        if (id === 'lingua') setTimeout(() => location.reload(), 120);   // la lingua si applica a tutta la pagina: si ricarica (i dati sono gia salvati)
       };
       const blocco = (tit, campi) => { m.appendChild(el('div', { class: 'sez', testo: tit })); const p = el('div', { class: 'pannello' }); m.appendChild(p); A.modulo(p, campi, v, salva); };
+      blocco('Lingua / Language', [{ id: 'lingua', et: 'Lingua', sub: 'La pagina si ricarica', tipo: 'scelta', scelte: () => window.Lingua ? window.Lingua.LINGUE : [['it', 'Italiano']] }]);
       if (A.pro && A.pro.disponibile()) { m.appendChild(el('div', { class: 'sez', testo: 'Hich-Officina Pro' })); m.appendChild(el('div', { class: 'pannello' }, [A.pro.riquadro()])); }
       blocco('Aspetto', [{ id: 'tema', et: 'Tema', tipo: 'scelta', scelte: [['scuro', 'Scuro'], ['chiaro', 'Chiaro'], ['auto', 'Come il telefono']] }, { id: 'vibra', et: 'Vibrazione sui tasti e sugli avvisi', tipo: 'spunta' },
         { id: 'sfondo', et: 'Sfondo con immagine (solo tema scuro)', tipo: 'spunta' }, { id: 'guanti', et: 'Modalita guanti: testi e pulsanti piu grandi', tipo: 'spunta' }, { id: 'contrasto', et: 'Contrasto alto (officine luminose)', tipo: 'spunta' }, { id: 'tastierino', et: 'Tastierino numerico grande dell\'app (invece della tastiera del telefono)', tipo: 'spunta' }]);

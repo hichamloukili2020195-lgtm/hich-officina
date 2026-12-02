@@ -2,6 +2,14 @@
 
 Hich-Officina: una voce per versione, la piu recente in alto.
 
+## 2.60.0 - Cambio lingua: italiano e inglese
+- **Lingua** nelle Impostazioni (la prima voce): Automatica (segue il telefono), Italiano, English. La pagina si ricarica nella lingua scelta; i dati restano.
+- **Come funziona**: `lingua.js` traduce quello che compare sullo schermo con un dizionario per lingua (`lingua_en.js`, circa 2400 voci): menu, pulsanti, campi, messaggi del controllo, spiegazioni delle righe, calcoli, tabelle. Un testo senza traduzione resta in italiano, mai un buco. I numeri nei testi si gestiscono con modelli (`Riga {}` -> `Line {}`), le note lunghe si traducono frase per frase. In inglese anche i numeri usano il punto decimale.
+- **Non ancora tradotto** (resta in italiano): le schede lunghe dei codici G e M, la guida, parte delle note delle tabelle, le scritte disegnate sul disegno (quote, cartiglio), il sito (index, guida, novita, privacy). I programmi e i commenti dell'utente non si toccano.
+- Aggiungere una lingua: un file `lingua_xx.js` e una riga in `LINGUE`. Per vedere cosa manca: `LINGUA_MANCA=1 node prove/lingua.js`.
+- Prove: traduzione esatta, a modelli e frase per frase; coerenza del dizionario (segnaposto); tutte le schermate in inglese senza errori; barra e menu tradotti; cambio dalle Impostazioni (italiano, inglese, automatica); lingua senza dizionario = italiano.
+- Non provato: telefono vero; un madrelingua che rilegga le traduzioni (termini d'officina da controllare).
+
 ## 2.59.0 - Quote gialle per correggere il profilo dalla foto; la cava si scava
 - **Ripassa il profilo, quote gialle**: nuovo pulsante "Usa le quote gialle". Si vedono i valori accanto ai puntini; si tocca una quota e poi la linea verde a cui si riferisce. Su una linea orizzontale la quota e un diametro o una lunghezza (se e un numero senza simbolo scegli tu), su un arco e un raggio. La quota assegnata vale piu di ogni altra e corregge il profilo (i punti dopo si spostano); con due o piu quote la scala del disegno si ricalcola da quelle. Le quote assegnate restano nell'elenco e si tolgono con la X.
 - **Corretto, la cava non si vedeva nella simulazione**: la sgrossatura a passate scava ora le gole a tasche (livello per livello, tra le flange) invece di lasciarle alla finitura; il programma per il tornio le include. Il ciclo G71 (tipo I) non le scava e lo dice (avviso). Il profilo con sottosquadri resta come prima, con avviso.

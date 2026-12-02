@@ -25,7 +25,7 @@ manuale. Rispondi in modo breve.
   listato e apertura, `schermi_simula.js` simulazione; `schermi_lavoro.js` lavoro guidato con `lavoro_disegno.js` e
   `lavoro_passi.js`). `codice_editor.js` editor dei programmi. `pro.js` cosa e a pagamento (Hich-Officina Pro) e la schermata di acquisto;
   il blocco c'e solo con `window.Android.proStato` (APK con `Acquisti.java`), mai sul sito, e solo se la costruzione ha
-  `PRO_BLOCCO=1` (variabile del repository: senza, tutto aperto per i tester). `stile.css`. Ogni script nuovo va in `app.html` e nella lista di `sw.js`.
+  `PRO_BLOCCO=1` (variabile del repository: senza, tutto aperto per i tester). `lingua.js` + `lingua_en.js` cambio lingua (dizionario italiano -> inglese: ogni testo nuovo va aggiunto; `LINGUA_MANCA=1 node prove/lingua.js` elenca i mancanti). `stile.css`. Ogni script nuovo va in `app.html` e nella lista di `sw.js`.
 - `contatto.js` si GENERA con `node tools/sito.js` da `sito.json` (l'indirizzo di contatto non va scritto a mano nel codice).
 - Sito: `index.html`, `guida.html`, `novita.html`, `privacy.html`, `404.html`, `sito.css` si GENERANO con `node tools/sito.js` (dati personali in `sito.json`): non si modificano a mano. L'app e `app.html`.
 - `sw.js` funzionamento senza rete (cambia VERSIONE a ogni rilascio). `manifest.webmanifest`. `android/` progetto Android.

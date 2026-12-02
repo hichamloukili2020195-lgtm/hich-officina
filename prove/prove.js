@@ -1988,4 +1988,40 @@ prova('tornio: G92 filettatura a passate (e G92 S limite giri)', () => {
   const l = O.eseguiISO(['G21 G18 G99', 'G92 S2500', 'G96 S200 M3', 'G0 X20. Z2.', 'G1 X0. F0.1', 'M30'].join('\n'), { modo: 'tornio' });
   assert.ok(!l.segnalazioni.some(x => /G96.*senza limite/.test(x.testo)) && l.segmenti.every(q => q.n <= 2500), JSON.stringify(l.segnalazioni));
 });
+// ===== 2.60.0: cambio lingua (lingua.js + lingua_en.js) =====
+prova('lingua: traduzione esatta, a modelli con numeri, {*} e frase per frase; l\'italiano non cambia', () => {
+  global.self = global.self || global;
+  const L = require('../lingua.js'); require('../lingua_en.js');
+  L.registra('xx', { 'Riga {}': 'Row {}', 'Foro {*} fatto': 'Hole {*} done', 'Tasca': 'Pocket', 'Prima frase.': 'First sentence.', 'Seconda frase lunga abbastanza.': 'Second sentence long enough.' });
+  assert.strictEqual(L.t('Tasca', 'xx'), 'Pocket');
+  assert.strictEqual(L.t('  Tasca\n', 'xx'), '  Pocket\n', 'gli spazi ai bordi restano');
+  assert.strictEqual(L.t('Riga 12', 'xx'), 'Row 12');
+  assert.strictEqual(L.t('Riga prima', 'xx'), 'Riga prima', 'un modello con numero non prende una parola');
+  assert.strictEqual(L.t('Foro Boccola fatto', 'xx'), 'Hole Boccola done');
+  assert.strictEqual(L.t('Prima frase. Seconda frase lunga abbastanza. Terza senza traduzione ma lunga.', 'xx'), 'First sentence. Second sentence long enough. Terza senza traduzione ma lunga.', 'frase per frase, il resto resta');
+  assert.strictEqual(L.t('Testo che non c\'e', 'xx'), 'Testo che non c\'e', 'senza traduzione resta italiano');
+  assert.strictEqual(L.t('Tasca', 'it'), 'Tasca'); assert.strictEqual(L.t('Tasca'), 'Tasca', 'di serie italiano');
+  assert.strictEqual(L.t(42, 'xx'), 42); assert.strictEqual(L.t('', 'xx'), '');
+  // inglese: voci vere
+  assert.strictEqual(L.t('Disegna', 'en'), 'Draw'); assert.strictEqual(L.t('Aggiungi G83 ai preferiti', 'en'), 'Add G83 to favorites');
+  assert.strictEqual(L.t('Riga 5:  G1 X10\nX10  Z5   T1  F0,2   3 / 9\nTempo 0:05 / 0:20', 'en'), 'Line 5:  G1 X10\nX10  Z5   T1  F0,2   3 / 9\nTime 0:05 / 0:20');
+  // "auto" con un dizionario scelto dal telefono
+  assert.ok(L.LINGUE.some(x => x[0] === 'it') && L.LINGUE.some(x => x[0] === 'en'));
+});
+prova('lingua: il dizionario inglese e coerente (segnaposto, niente voci vuote, niente ripetizioni di maiuscole)', () => {
+  const L = require('../lingua.js'); require('../lingua_en.js');
+  const d = L.dizionari.en, k = Object.keys(d);
+  assert.ok(k.length > 2000, 'voci: ' + k.length);
+  const cont = (s, r) => (s.match(r) || []).length;
+  k.forEach(it => {
+    const en = d[it];
+    assert.ok(typeof en === 'string' && en.trim(), 'voce vuota: ' + it);
+    assert.strictEqual(cont(it, /\{\}/g), cont(en, /\{\}/g), 'segnaposto {} diversi: ' + it + ' -> ' + en);
+    assert.strictEqual(cont(it, /\{\*\}/g), cont(en, /\{\*\}/g), 'segnaposto {*} diversi: ' + it);
+    assert.ok(!/\\n/.test(en), 'a capo scritto male: ' + it);
+  });
+  // i modelli non si mangiano le frasi vere: ogni voce esatta si traduce da sola, senza passare da un modello piu corto
+  const L2 = L; L2.corrente = 'it';
+  k.filter(x => x.indexOf('{') < 0).forEach(it => assert.strictEqual(L.t(it, 'en'), d[it], 'una voce esatta cambia: ' + it));
+});
 console.log(process.exitCode ? 'PROVE FALLITE' : 'OK ' + n + ' prove');

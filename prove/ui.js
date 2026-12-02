@@ -14,6 +14,19 @@ const server = http.createServer((q, r) => {
   const url = 'http://127.0.0.1:' + server.address().port + '/app.html';
   const dirFoto = process.argv[2];
   const b = await chromium.launch();
+  // LINGUA_RACCOGLI=file.json: salva tutti i testi che compaiono sullo schermo durante le prove (per sapere cosa tradurre)
+  const testiVisti = new Set();
+  {
+    const nuovo = b.newContext.bind(b);
+    // il telefono di prova e italiano (la lingua "automatica" segue il telefono)
+    b.newContext = async o => {
+      const c = await nuovo(Object.assign({ locale: 'it-IT' }, o || {}));
+      if (!process.env.LINGUA_RACCOGLI) return c;
+      await c.exposeFunction('__salvaTesti', l => { l.forEach(x => testiVisti.add(x)); });
+      await c.addInitScript(() => { window.__linguaRaccolta = new Set(); setInterval(() => { try { window.__salvaTesti([...window.__linguaRaccolta]); window.__linguaRaccolta.clear(); } catch (e) { /* pagina chiusa */ } }, 400); });
+      return c;
+    };
+  }
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
   const pg = await ctx.newPage();
   const errori = [];
@@ -2400,6 +2413,7 @@ const server = http.createServer((q, r) => {
     await largo('home dopo i ritocchi');
   }
 
+  if (process.env.LINGUA_RACCOGLI) { await new Promise(r => setTimeout(r, 600)); fs.writeFileSync(process.env.LINGUA_RACCOGLI, JSON.stringify([...testiVisti].sort(), null, 1)); }
   await b.close(); server.close();
   if (errori.length) { console.error('ERRORI:\n' + errori.join('\n')); process.exit(1); }
   console.log('OK interfaccia');
