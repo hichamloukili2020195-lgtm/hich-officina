@@ -479,7 +479,7 @@
     condividiBin,
     O, $, el, esc, fmt, arrot, icona, mem, salva, sezione, imp, IMPOSTAZIONI_SERIE, applicaTema, materiali, materiale, sceltaMateriali,
     avviso, modulo, numeri, ANDROID, misuratore, griglia, info, copia, scarica, scaricaBin, condividi, condividiFile, salvaIn, stampa, scegliTesto, Foto, riduciFoto, pulsantiFoto, schermoPieno, ruotaSchermo, campoNum, chiudiTastierino, mailSegnalazione,
-    schermi: {}, param: {}, VERSIONE: '2.61.0'
+    schermi: {}, param: {}, VERSIONE: '2.62.0'
   };
   window.App = App;
 
@@ -525,6 +525,7 @@
     (s.azioni ? s.azioni() : []).forEach(a => azioni.appendChild(a));
     schermoAcceso(id === 'simula');
     const voce = voceBarra(id);
+    document.body.dataset.gruppo = voce && voce.startsWith('g-') ? voce.slice(2) : 'home';   // il colore del gruppo (barra, testata, schede)
     document.querySelectorAll('#barra button').forEach(b => { const on = b.dataset.vai === voce; b.classList.toggle('attiva', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     $('b-imp').classList.toggle('attiva', id === 'impostazioni');
     // schermate usate di recente (per la home)
@@ -603,7 +604,7 @@
       el('span', { class: 'ic', html: icona(ic) }), el('b', { testo: TITOLO_BREVE[id] || t }), el('small', { testo: s }), pro ? el('span', { class: 'pro-badge', testo: 'PRO' }) : null]);
   }
   Object.keys(GRUPPI).forEach(k => {
-    App.schermi['g-' + k] = { titolo: GRUPPI[k].t, render(m) { m.appendChild(el('div', { class: 'tessere' }, GRUPPI[k].voci.map(id => MENU.find(x => x[0] === id)).filter(Boolean).map(tessera))); } };
+    App.schermi['g-' + k] = { titolo: GRUPPI[k].t, render(m) { m.appendChild(el('div', { class: 'tessere', 'data-gruppo': k }, GRUPPI[k].voci.map(id => MENU.find(x => x[0] === id)).filter(Boolean).map(tessera))); } };
   });
   function voceMenu([id, ic, t, s]) {
     return el('button', { class: 'voce', onclick: () => App.vai(id) }, [

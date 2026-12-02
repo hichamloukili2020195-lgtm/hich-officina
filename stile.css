@@ -862,3 +862,25 @@ body.guanti .sim-barra .icona-pul{height:54px}
 .pf-tc-in .u{padding-right:8px;color:var(--tenue);font-size:12px}
 .pf-tc-campo.attivo .pf-tc-in{border-color:var(--avviso);box-shadow:0 0 0 3px color-mix(in srgb,var(--avviso) 30%,transparent)}
 .pf-tc-anteprima{width:100%;height:130px;background:var(--campo);border:1px solid var(--bordo);border-radius:12px}
+
+/* ===== 2.62: piu colore, ogni gruppo il suo ===== */
+:root{--g-disegna:#4f8cff}
+:root[data-theme="light"]{--g-disegna:#1558c4}
+body[data-gruppo=disegna]{--gcol:var(--g-disegna)}
+body[data-gruppo=controlla]{--gcol:var(--g-controlla)}
+body[data-gruppo=calcola]{--gcol:var(--g-calcola)}
+body[data-gruppo=archivio]{--gcol:var(--g-officina)}
+body:not([data-gruppo=home]) nav#barra button.attiva{color:var(--gcol,var(--accento2))}
+body:not([data-gruppo=home]) nav#barra button.attiva::before{background:var(--gcol,var(--accento2))}
+body:not([data-gruppo=home]) header{background:linear-gradient(180deg,color-mix(in srgb,var(--gcol,var(--accento)) 16%,var(--fondo)),var(--fondo))}
+.ingresso[data-gruppo=disegna]{border-left:4px solid var(--g-disegna)}
+.ingresso[data-gruppo=disegna] .ic{background:color-mix(in srgb,var(--g-disegna) 22%,transparent);color:var(--g-disegna)}
+.tessere[data-gruppo] .tessera{border-top:3px solid var(--tg)}
+.tessere[data-gruppo] .tessera .ic{background:color-mix(in srgb,var(--tg) 22%,transparent);color:var(--tg)}
+.tessere[data-gruppo] .tessera:active{border-color:var(--tg)}
+.tessere[data-gruppo=disegna]{--tg:var(--g-disegna)}
+.tessere[data-gruppo=controlla]{--tg:var(--g-controlla)}
+.tessere[data-gruppo=calcola]{--tg:var(--g-calcola)}
+.tessere[data-gruppo=archivio]{--tg:var(--g-officina)}
+.tessere[data-gruppo] .tessera{background:linear-gradient(160deg,color-mix(in srgb,var(--tg) 9%,var(--riga)),var(--riga) 60%)}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]):not([data-tema="scuro"]){--g-disegna:#1558c4}}

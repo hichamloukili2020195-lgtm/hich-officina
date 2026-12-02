@@ -2,6 +2,11 @@
 
 Hich-Officina: una voce per versione, la piu recente in alto.
 
+## 2.62.0 - Piu colore: ogni gruppo il suo
+- Ogni gruppo ha il suo colore: Disegna blu, Controlla verde, Calcola arancio, Archivio viola. Le schede delle funzioni hanno il bordo e l'icona del colore del gruppo e una sfumatura; la barra in basso e la testata prendono il colore del gruppo della schermata aperta. Anche nel tema chiaro.
+- Prove: il gruppo della schermata, colori diversi tra i gruppi, la home senza gruppo.
+- Non provato: telefono vero.
+
 ## 2.61.0 - Profilo a tocchi e piu misure riconosciute nella foto
 - **Profilo a tocchi** (Dal disegno al pezzo, tornio: "A tocchi (solo quote)"): il profilo si costruisce senza ripassare, tratto per tratto dalla testa al mandrino. Per ogni tratto tocchi il campo e poi il puntino giallo della quota: il campo dopo si sceglie da solo; le misure si possono anche scrivere. Tratti: **cilindro** (Ø e lunghezza; un filetto toccato porta anche il passo, un Ø con tolleranza la tolleranza), **cono** (due dati su tre: Ø alla fine, lunghezza, mezzo angolo), **arco** (Ø alla fine, lunghezza, raggio, concavo o convesso). Alla fine di ogni tratto: spigolo vivo, **smusso con qualsiasi angolo** (2x30°) o raccordo; smusso sulla testa. Anteprima del profilo e "Apri nel disegno del tornio". Per i disegni complessi resta "Ripassa il profilo".
 - **Piu misure lette dalla foto**: smussi con qualsiasi angolo (2x30°, 30°x2) e C1; raggi di sfera (SR10); filetti trapezi (Tr20x4), gas (G1/2), sinistri (LH) e con la classe (M12x1.5-6g); conicita scritta (conicita 1:10 o con il simbolo del cono: 1:10 da sola resta una scala).
