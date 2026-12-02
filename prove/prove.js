@@ -912,6 +912,51 @@ prova('profilo dalla foto: archi riconosciuti, raggio dalla quota, verso giusto 
   const cz = ga.c.a, cr = ga.c.b;
   assert.ok(Math.abs(cz - -10) < 0.6 && Math.abs(cr - 18) < 0.6, 'centro dell\'arco (z -10, raggio 18): ' + JSON.stringify(ga));
 });
+prova('profilo dalla foto: quote gialle assegnate a mano correggono il profilo', () => {
+  const W = 1000, H = 800, P = [{ x: 800, y: 360 }, { x: 700, y: 361 }, { x: 700, y: 340 }, { x: 620, y: 340 }, { x: 620, y: 320 }, { x: 560, y: 320 }];
+  const m = O.raddrizza(tratto(P, 1.5), { tol: 3 });
+  // lati: 0 h (Ø20, x 800-700), 1 v, 2 h (Ø30, x 700-620), 3 v, 4 h (Ø40, x 620-560); la scala giusta e 0,25 mm/pixel
+  const f = (id, kind, v, lato, extra) => Object.assign({ id, kind, v, testo: String(v), tipo: kind === 'l' ? 'lunghezza' : kind === 'r' ? 'raggio' : 'diametro', mx: (m.vertici[lato].x + m.vertici[lato + 1].x) / 2, my: (m.vertici[lato].y + m.vertici[lato + 1].y) / 2 }, extra || {});
+  const lista = r => r.punti.map(p => [p.x, p.z]);
+  // 1) senza nessuna quota letta: due quote assegnate a mano danno la scala e il profilo
+  const senza = O.profiloTornio(m, 400, [], W, H);
+  assert.ok(senza.errore && senza.serveScala);
+  const a = O.profiloTornio(m, 400, [], W, H, { fissate: [f(101, 'd', 20, 0), f(102, 'd', 30, 2)] });
+  assert.ok(!a.errore, a.errore);
+  // le due misure assegnate sono esatte, le altre (misurate sulla foto, da controllare) tornano entro un millimetro
+  assert.ok(a.punti[1].x === 20 && a.punti[3].x === 30, JSON.stringify(lista(a)));
+  lista(a).forEach((q, i) => { const t = [[0, 0], [20, 0], [20, -25], [30, -25], [30, -45], [40, -45], [40, -60]][i]; assert.ok(Math.abs(q[0] - t[0]) <= 1 && Math.abs(q[1] - t[1]) <= 1, 'punto ' + i + ': ' + JSON.stringify(lista(a))); });
+  assert.ok(a.usate.includes(101) && a.usate.includes(102), 'quote assegnate non segnate come usate');
+  // 2) una quota diversa da quella che torna: vince quella assegnata (Ø32 al posto di Ø30), le altre misure restano
+  const quote = [{ id: 1, tipo: 'diametro', valore: 20, testo: '20', x: 750 / W, y: 300 / H, stato: 'da' }, { id: 2, tipo: 'diametro', valore: 30, testo: '30', x: 660 / W, y: 290 / H, stato: 'da' }, { id: 3, tipo: 'diametro', valore: 40, testo: '40', x: 590 / W, y: 270 / H, stato: 'da' },
+    { id: 4, tipo: 'lunghezza', valore: 25, testo: '25', x: 750 / W, y: 450 / H, stato: 'da' }, { id: 5, tipo: 'lunghezza', valore: 20, testo: '20', x: 660 / W, y: 450 / H, stato: 'da' }, { id: 6, tipo: 'lunghezza', valore: 60, testo: '60', x: 680 / W, y: 480 / H, stato: 'da' }];
+  const base = O.profiloTornio(m, 400, quote, W, H);
+  assert.deepStrictEqual(lista(base), [[0, 0], [20, 0], [20, -25], [30, -25], [30, -45], [40, -45], [40, -60]]);
+  const b = O.profiloTornio(m, 400, quote, W, H, { fissate: [f(7, 'd', 32, 2), f(1, 'd', 20, 0), f(3, 'd', 40, 4)] });
+  assert.ok(!b.errore, b.errore);
+  assert.deepStrictEqual(lista(b).map(p => p[0]), [0, 20, 20, 32, 32, 40, 40]);
+  // 3) una lunghezza assegnata al tratto orizzontale: il tratto diventa 22 e quello dopo (misurato sulla foto) si sposta di conseguenza
+  const c = O.profiloTornio(m, 400, [], W, H, { fissate: [f(1, 'd', 20, 0), f(2, 'd', 30, 2), f(8, 'l', 22, 2)] });
+  assert.ok(!c.errore, c.errore);
+  const zs = lista(c).map(p => p[1]);
+  assert.ok(Math.abs(zs[3] - zs[5] - 22) < 0.01 || Math.abs(zs[2] - zs[4] - 22) < 0.01, 'lunghezza assegnata 22: ' + JSON.stringify(lista(c)));
+  assert.ok(c.misure.some(x => x.id === 8), 'la lunghezza non e tra le misure dalle quote');
+  // 4) un'assegnazione che non trova piu il suo tratto (profilo rifatto altrove) si scarta con un avviso, senza rompere nulla
+  const d = O.profiloTornio(m, 400, quote, W, H, { fissate: [{ id: 9, kind: 'd', v: 50, tipo: 'diametro', mx: 5000, my: 5000 }] });
+  assert.ok(!d.errore && d.dubbi.some(x => /assegnat/.test(x)) && d.punti.every((p, i) => p.x === lista(base)[i][0]), JSON.stringify(d.dubbi));
+  // 5) il raggio assegnato a un arco
+  const k = 5, ay = 500, hx = 900, pts = [], at = (z, r) => ({ x: hx + z * k, y: ay - r * k });
+  pts.push(at(0, 8), at(-10, 8));
+  for (let t = 1; t <= 18; t++) { const th = t / 18 * Math.PI / 2; pts.push(at(-10 - 10 * Math.sin(th), 18 - 10 * Math.cos(th))); }
+  pts.push(at(-30, 18));
+  const ma = O.raddrizza(tratto(pts, 0.8), { tol: 2.5 }), ia = ma.lati.findIndex(l => l.tipo === 'arco');
+  assert.ok(ia >= 0);
+  const W2 = 1200, H2 = 800, q2 = (id, tipo, valore, x, y) => ({ id, tipo, valore, testo: String(valore), x: x / W2, y: y / H2, stato: 'ok' });
+  const quote2 = [q2(1, 'diametro', 16, 870, 430), q2(2, 'diametro', 36, 760, 380), q2(4, 'lunghezza', 10, 870, 560), q2(5, 'lunghezza', 30, 820, 580)];
+  const e = O.profiloTornio(ma, ay, quote2, W2, H2, { fissate: [{ id: 33, kind: 'r', v: 11, tipo: 'raggio', mx: (ma.vertici[ia].x + ma.vertici[ia + 1].x) / 2, my: (ma.vertici[ia].y + ma.vertici[ia + 1].y) / 2 }] });
+  assert.ok(!e.errore, e.errore);
+  assert.ok(e.punti.find(p => p.tratto).r === 11 && e.usate.includes(33), JSON.stringify(e.punti));
+});
 prova('profilo dalla foto: filetti, gole e tolleranze sul profilo del tornio', () => {
   // 4 pixel per mm, asse y=400, testa a destra x=800; il profilo si scrive in mm (z dalla testa, raggio)
   const k = 4, at = (z, r) => ({ x: 800 + z * k, y: 400 - r * k });
@@ -1876,6 +1921,32 @@ prova('spiegazione delle righe dei cicli G73, G90, G92, G94 del tornio', () => {
   assert.ok(/G94/.test(f[11]) && /-2/.test(f[11]) && !/Rapido/.test(f[11]), f[11]);
   assert.ok(/Limite/.test(f[13]) && /2500/.test(f[13]), f[13]);
   assert.ok(/al minuto/.test(f[14]), f[14]);
+});
+prova('tornio: la sgrossatura a passate scava le gole (cava tra due flange)', () => {
+  // albero: codolo D20, flangia D40, cava D15 larga 30, flangia D40, collo D30 (punti: x diametro, z dalla testa verso il mandrino)
+  const punti = [{ x: 20, z: 0 }, { x: 20, z: -8 }, { x: 40, z: -8 }, { x: 40, z: -14 }, { x: 15, z: -20 }, { x: 15, z: -44 }, { x: 40, z: -50 }, { x: 40, z: -56 }, { x: 30, z: -56 }, { x: 30, z: -80 }];
+  const base = { punti, dg: 44, ap: 2, sx: 0.3, sz: 0.1, finitura: true, f: 0.25, ff: 0.12, nmax: 3000, t: 1, vc: 150, codLimite: 'G50', codFiletto: 'G32', refrig: true };
+  const diametri = righe => {
+    const r = O.eseguiISO(righe.join('\n'), { modo: 'tornio' });
+    const m = O.creaMateriale({ modo: 'tornio', S: r.segmenti, utensile: () => ({ d: 10, l: 0 }), foro: () => 8, grezzo: { d: 44, l: 90, s: 1 }, morsa: {}, mandrino: { sp: 0 } });
+    m.vaiA(m.N);
+    const d = z => { const a = Math.floor((z - m.zBot) / m.cella); let b1 = -1; for (let b = 0; b < m.nr; b++) if (m.occ[a * m.nr + b]) b1 = b; return (b1 + 1) * m.cella * 2; };
+    return { d, r };
+  };
+  const g = O.gcodeTornio('profilo', Object.assign({ metodo: 'passate' }, base));
+  assert.ok(!g.errore, g.errore);
+  const { d, r } = diametri(g.righe);
+  vicino(d(-4), 20, 0.7); vicino(d(-11), 40, 0.7);          // codolo e prima flangia
+  vicino(d(-30), 15.3, 0.7);                                // la cava: D15 (+ sovrametallo)
+  vicino(d(-53), 40, 0.7); vicino(d(-70), 30.3, 0.7);       // seconda flangia e collo
+  assert.ok(!r.segnalazioni.some(x => x.livello === 'errore'), JSON.stringify(r.segnalazioni));
+  assert.ok(g.avvisi.some(a => /gole.*tasche|tasche.*gole/i.test(a)) && !g.avvisi.some(a => /non li scava/.test(a)), g.avvisi.join(' | '));
+  // con il ciclo G71 (tipo I) la cava non si scava: resta l'avviso
+  const c = O.gcodeTornio('profilo', Object.assign({ metodo: 'ciclo' }, base));
+  assert.ok(c.avvisi.some(a => /G71.*gole|gole.*G71/i.test(a)), c.avvisi.join(' | '));
+  // un profilo senza gole non cambia: stesse passate di prima
+  const dritto = O.gcodeTornio('profilo', Object.assign({}, base, { metodo: 'passate', punti: [{ x: 20, z: 0 }, { x: 20, z: -20 }, { x: 30, z: -20 }, { x: 30, z: -40 }] }));
+  assert.ok(!dritto.errore && !dritto.avvisi.some(a => /gole|tasche/i.test(a)), dritto.avvisi.join(' | '));
 });
 prova('Pro: senza Pro i cicli del tornio si segnalano e non si simulano (G70 e il resto restano)', () => {
   const t = ['G21 G18 G99', 'G97 S1000 M3', 'G0 X42. Z2.', 'G90 X38. Z-30. F0.2', 'X36.', 'G0 X42. Z2.', 'G73 U10. W0.5 R4', 'G73 P10 Q20 U0.4 W0.1 F0.2', 'N10 G1 X20. Z0.', 'Z-10.', 'N20 X40.', 'G1 X10. F0.1', 'M30'].join('\n');

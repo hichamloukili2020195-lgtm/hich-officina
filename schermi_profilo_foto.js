@@ -18,8 +18,9 @@
     const P = S.prof = S.prof || {};
     if (!P.modo) P.modo = S.modo === 'fresa' ? 'fresa' : 'tornio';
     if (!Array.isArray(P.tratti)) P.tratti = [];
+    if (!Array.isArray(P.fissate)) P.fissate = [];   // quote gialle assegnate a mano a un tratto del profilo
     if (P.aggancia === undefined) P.aggancia = true;
-    let vista = { z: 1, x: 0, y: 0 }, tratto = null, dita = new Map(), pinch = null, scegliScala = false, colpo = null;
+    let vista = { z: 1, x: 0, y: 0 }, tratto = null, dita = new Map(), pinch = null, scegliScala = false, scegliQuota = false, quotaScelta = null, colpo = null;
     let pixel = null, pixelDi = null, ris = null, mod = null;
 
     const passi = el('div', { class: 'pf-passi', 'aria-live': 'polite' });
@@ -28,7 +29,8 @@
     const barra = el('div', { class: 'chips pf-barra' });
     const esito = el('div', { class: 'pf-esito' });
     const aiuto = el('p', { class: 'pf-aiuto' });
-    box.append(scelte, passi, el('div', { class: 'dd-foto pf-foto' }, [tela]), aiuto, barra, esito);
+    const sceltaBox = el('div', { class: 'chips pf-scelta' });
+    box.append(scelte, passi, el('div', { class: 'dd-foto pf-foto' }, [tela]), aiuto, sceltaBox, barra, esito);
 
     // ----- pixel della foto: per agganciare le linee e trovare l'asse -----
     const scuro = (x, y) => {
@@ -56,7 +58,7 @@
       const ps = iw(img) / (tela.clientWidth || 340);   // tolleranza in pixel della foto: 3 pixel dello schermo senza zoom
       mod = O.raddrizza(pts, { tol: 3 * ps / Math.max(1, Math.min(4, P.zTratto || 1)) });
       if (P.aggancia && pixel) mod = O.agganciaBordi(mod, scuro, Math.max(4, Math.round(5 * ps)));
-      ris = P.modo === 'tornio' ? O.profiloTornio(mod, P.asseY, ctx.quote(), iw(img), ih(img), { k: P.k, testa: P.testa })
+      ris = P.modo === 'tornio' ? O.profiloTornio(mod, P.asseY, ctx.quote(), iw(img), ih(img), { k: P.k, testa: P.testa, fissate: P.fissate })
         : O.profiloFresa(mod, ctx.quote(), iw(img), ih(img), { k: P.k });
     };
 
@@ -76,7 +78,13 @@
       (ctx.quote() || []).forEach(q => {
         if (q.stato === 'no') return;
         g.fillStyle = usate.has(q.id) ? col('--ok') : vicine.has(q.id) ? col('--avviso') : 'rgba(150,160,180,0.6)';
-        g.beginPath(); g.arc(X(q.x * iw(img)), Y(q.y * ih(img)), usate.has(q.id) ? 5 : 3.5, 0, 7); g.fill();
+        const qx = X(q.x * iw(img)), qy = Y(q.y * ih(img));
+        g.beginPath(); g.arc(qx, qy, scegliQuota ? 7 : usate.has(q.id) ? 5 : 3.5, 0, 7); g.fill();
+        if (scegliQuota) {   // si legge il valore accanto al puntino, per scegliere quello giusto
+          const tx = String(q.testo || valoreQuota(q));
+          g.font = '700 13px system-ui'; g.textAlign = 'left'; g.lineWidth = 3; g.strokeStyle = 'rgba(11,18,32,0.9)'; g.strokeText(tx, qx + 9, qy + 4); g.fillStyle = '#fff'; g.fillText(tx, qx + 9, qy + 4);
+        }
+        if (quotaScelta && quotaScelta.id === q.id) { g.strokeStyle = '#fff'; g.lineWidth = 2.5; g.beginPath(); g.arc(qx, qy, 12, 0, 7); g.stroke(); }
       });
       // asse
       if (P.modo === 'tornio' && P.asseY > 0) {
@@ -132,7 +140,7 @@
       const p = inFoto(e);
       // il tocco sull'asse (o sulla misura da scrivere) vale quando si alza il dito: se nel frattempo arriva il
       // secondo dito per ingrandire, non conta
-      if (scegliScala || (P.modo === 'tornio' && !(P.asseY > 0))) { colpo = { p, x: e.clientX, y: e.clientY }; return; }
+      if (scegliScala || scegliQuota || (P.modo === 'tornio' && !(P.asseY > 0))) { colpo = { p, x: e.clientX, y: e.clientY }; return; }
       tratto = [p];
     });
     tela.addEventListener('pointermove', e => {
@@ -154,6 +162,7 @@
       if (colpo && e.type === 'pointerup') {
         const p = colpo.p; colpo = null;
         if (scegliScala) { tocca(p); return; }
+        if (scegliQuota) { toccaQuota(p); return; }
         if (P.modo === 'tornio' && !(P.asseY > 0)) {   // passo 1: l'asse
           const img = ctx.img(), r = Math.round(12 * perSchermo(img));
           P.asseY = pixel ? O.trovaAsse(p.y, scuro, Math.max(0, p.x - iw(img) * 0.25), Math.min(iw(img) - 1, p.x + iw(img) * 0.25), r) : p.y;
@@ -187,18 +196,71 @@
       aggiorna();
     };
 
+    // quote gialle: si tocca un puntino (una quota letta dal disegno), poi la linea del profilo a cui si riferisce
+    const latoVicino = p => {
+      let meglio = null, dm = Infinity;
+      mod.lati.forEach((l, i) => {
+        const a = mod.vertici[i], b = mod.vertici[i + 1], vx = b.x - a.x, vy = b.y - a.y, L2 = vx * vx + vy * vy || 1;
+        const u = Math.max(0, Math.min(1, ((p.x - a.x) * vx + (p.y - a.y) * vy) / L2)), d = Math.hypot(a.x + u * vx - p.x, a.y + u * vy - p.y);
+        if (d < dm) { dm = d; meglio = { l, a, b, dm: d }; }
+      });
+      return meglio && dm <= 25 * perSchermo(ctx.img()) ? meglio : null;
+    };
+    const valoreQuota = q => (q.tipo === 'filetto' ? q.d : q.valore);
+    const assegna = (q, lato, kind) => {
+      const v = valoreQuota(q);
+      const mx = (lato.a.x + lato.b.x) / 2, my = (lato.a.y + lato.b.y) / 2;
+      P.fissate = P.fissate.filter(f => f.id !== q.id && !(f.kind === kind && Math.hypot(f.mx - mx, f.my - my) < 6));
+      P.fissate.push({ id: q.id, kind, v, testo: q.testo || String(v), tipo: q.tipo, p: q.p, toll: q.toll, mx, my });
+      quotaScelta = null; sceltaBox.innerHTML = ''; A.salva();
+      A.avviso((kind === 'd' ? 'Diametro ' : kind === 'l' ? 'Lunghezza ' : 'Raggio ') + String(v).replace('.', ',') + ' assegnato');
+      aggiorna();
+    };
+    const toccaQuota = p => {
+      if (!mod) return;
+      const img = ctx.img(), raggio = 22 * perSchermo(img);
+      // prima un puntino: vince il piu vicino; se c'e gia una quota scelta e il tocco e su una linea, vale la linea
+      let q = null, dq = Infinity;
+      (ctx.quote() || []).forEach(c => { if (c.stato === 'no') return; const d = Math.hypot(c.x * iw(img) - p.x, c.y * ih(img) - p.y); if (d < dq) { dq = d; q = c; } });
+      const lato = latoVicino(p);
+      // con una quota gia scelta, un tocco piu vicino a una linea che a un puntino vale la linea (le quote stanno vicino alle linee)
+      if (quotaScelta && lato && !(q && dq <= raggio && dq < lato.dm)) {
+        const tipo = lato.l.tipo;
+        if (tipo === 'arco') { assegna(quotaScelta, lato, 'r'); return; }
+        if (lato.l.dir !== 'h') { A.avviso('Una quota si assegna a una linea orizzontale (diametro o lunghezza) o a un arco (raggio)'); return; }
+        if (quotaScelta.tipo === 'diametro' || quotaScelta.tipo === 'filetto') { assegna(quotaScelta, lato, 'd'); return; }
+        if (quotaScelta.tipo === 'raggio') { A.avviso('Un raggio si assegna a un arco'); return; }
+        // un numero senza il simbolo: puo essere un diametro o una lunghezza, lo dici tu
+        const v = String(valoreQuota(quotaScelta)).replace('.', ',');
+        sceltaBox.innerHTML = '';
+        sceltaBox.append(el('span', { class: 'leggenda', testo: v + ' per questa linea e:' }),
+          el('button', { class: 'chip', id: 'pf-q-diam', type: 'button', testo: 'Diametro Ø' + v, onclick: () => assegna(quotaScelta, lato, 'd') }),
+          el('button', { class: 'chip', id: 'pf-q-lung', type: 'button', testo: 'Lunghezza ' + v + ' mm', onclick: () => assegna(quotaScelta, lato, 'l') }));
+        return;
+      }
+      if (q && dq <= raggio) {
+        quotaScelta = q; sceltaBox.innerHTML = '';
+        aggiorna(); return;
+      }
+      A.avviso(quotaScelta ? 'Tocca una linea verde del profilo' : 'Tocca un puntino giallo');
+    };
+
     // ----- comandi -----
     const comandi = () => {
       scelte.innerHTML = '';
-      [['tornio', 'Tornio'], ['fresa', 'Fresa']].forEach(([k, t]) => scelte.appendChild(el('button', { class: 'chip' + (P.modo === k ? ' attiva' : ''), 'data-pf-modo': k, testo: t, onclick: () => { if (P.modo === k) return; P.modo = k; P.tratti = []; P.k = undefined; A.salva(); aggiorna(); } })));
+      [['tornio', 'Tornio'], ['fresa', 'Fresa']].forEach(([k, t]) => scelte.appendChild(el('button', { class: 'chip' + (P.modo === k ? ' attiva' : ''), 'data-pf-modo': k, testo: t, onclick: () => { if (P.modo === k) return; P.modo = k; P.tratti = []; P.k = undefined; P.fissate = []; scegliQuota = false; quotaScelta = null; A.salva(); aggiorna(); } })));
       barra.innerHTML = '';
       const b = (id, testo, fn, on) => barra.appendChild(el('button', { class: 'chip' + (on ? ' attiva' : ''), id, testo, onclick: fn }));
       if (P.tratti.length) b('pf-annulla', 'Annulla l\'ultimo tratto', () => { P.tratti.pop(); A.salva(); aggiorna(); });
-      if (P.tratti.length || P.asseY) b('pf-ricomincia', 'Ricomincia', () => { P.tratti = []; P.asseY = undefined; P.k = undefined; A.salva(); aggiorna(); });
+      if (P.tratti.length || P.asseY) b('pf-ricomincia', 'Ricomincia', () => { P.tratti = []; P.asseY = undefined; P.k = undefined; P.fissate = []; scegliQuota = false; quotaScelta = null; A.salva(); aggiorna(); });
       if (P.modo === 'tornio' && P.asseY > 0) b('pf-asse', 'Sposta l\'asse', () => { P.asseY = undefined; A.salva(); aggiorna(); });
       if (P.modo === 'tornio' && P.tratti.length) b('pf-testa', P.testa === 'sinistra' ? 'Testa a sinistra' : 'Testa a destra', () => { P.testa = P.testa === 'sinistra' ? 'destra' : 'sinistra'; A.salva(); aggiorna(); });
       b('pf-aggancia', 'Aggancia alle linee: ' + (P.aggancia ? 'si' : 'no'), () => { P.aggancia = !P.aggancia; A.salva(); aggiorna(); }, P.aggancia);
-      if (mod) b('pf-scala', P.k ? 'Scala scritta a mano: cambia' : 'Scrivi una misura', () => { scegliScala = true; aiuto.textContent = 'Tocca una linea verde del profilo e scrivi quanto misura.'; });
+      if (mod && P.modo === 'tornio') b('pf-quota', scegliQuota ? 'Quote gialle: fatto' : 'Usa le quote gialle', () => {
+        scegliQuota = !scegliQuota; scegliScala = false; quotaScelta = null; sceltaBox.innerHTML = '';
+        aggiorna();
+      }, scegliQuota);
+      if (mod) b('pf-scala', P.k ? 'Scala scritta a mano: cambia' : 'Scrivi una misura', () => { scegliScala = true; scegliQuota = false; aiuto.textContent = 'Tocca una linea verde del profilo e scrivi quanto misura.'; });
       if (vista.z > 1) b('pf-zoom', 'Vista intera', () => { vista = { z: 1, x: 0, y: 0 }; disegna(); comandi(); });
       b('pf-pieno', document.body.classList.contains('cad-pieno') ? 'Esci dallo schermo intero' : 'Schermo intero', () => { A.schermoPieno(ctx.radice, () => aggiorna()); });
     };
@@ -212,19 +274,23 @@
       const nPassi = P.modo === 'tornio' ? ['Tocca l\'asse', 'Ripassa il profilo', 'Controlla e crea'] : ['Ripassa il contorno', 'Controlla e crea'];
       const att = P.modo === 'tornio' ? passo : Math.max(1, passo - 1);
       passi.appendChild(el('ol', { class: 'pf-passo' }, nPassi.map((t, i) => el('li', { class: i + 1 === att ? 'ora' : i + 1 < att ? 'fatto' : '', testo: t }))));
-      aiuto.textContent = (passo === 1 ? 'Tocca la linea dell\'asse del pezzo (tratto e punto): l\'app la trova anche se tocchi vicino.'
+      const testoQuota = () => (quotaScelta ? 'Quota ' + String(quotaScelta.testo || valoreQuota(quotaScelta)) + ': ora tocca la linea verde a cui si riferisce.' : 'Tocca un puntino giallo (una quota del disegno), poi la linea verde a cui si riferisce: la quota corregge il profilo.');
+      aiuto.textContent = scegliQuota && passo === 3 ? testoQuota() : (passo === 1 ? 'Tocca la linea dell\'asse del pezzo (tratto e punto): l\'app la trova anche se tocchi vicino.'
         : passo === 2 ? (P.modo === 'tornio' ? 'Ripassa col dito il contorno del pezzo sopra l\'asse, dalla testa al mandrino. Anche a mano libera: l\'app raddrizza le linee. Con due dita ingrandisci; puoi staccare il dito e continuare.'
           : 'Ripassa col dito il contorno del pezzo, tutto intorno, e torna al punto di partenza. Con due dita ingrandisci.')
           : 'La linea verde e il profilo corretto. Se non va: Annulla l\'ultimo tratto e ripassa quel pezzo.');
       if (!ris) return;
       if (ris.errore) {
         esito.appendChild(A.info(A.esc(ris.errore), 'avviso'));
-        if (ris.serveScala) esito.appendChild(el('button', { class: 'pul', id: 'pf-scrivi', html: svg('<path d="M4 20h4L19 9l-4-4L4 16z"/>') + 'Scrivi una misura', onclick: () => { scegliScala = true; aiuto.textContent = 'Tocca una linea verde del profilo e scrivi quanto misura.'; } }));
+        if (ris.serveScala) esito.appendChild(el('button', { class: 'pul', id: 'pf-scrivi', html: svg('<path d="M4 20h4L19 9l-4-4L4 16z"/>') + 'Scrivi una misura', onclick: () => { scegliScala = true; scegliQuota = false; aiuto.textContent = 'Tocca una linea verde del profilo e scrivi quanto misura.'; } }));
         return;
       }
       const daQuota = ris.misure.filter(x => x.fonte !== 'foto').length, daFoto = ris.misure.length - daQuota;
       esito.appendChild(el('div', { class: 'sez', testo: 'Il profilo' + (P.k ? ' (scala scritta a mano)' : '') }));
       esito.appendChild(el('div', { class: 'pf-misure' }, ris.misure.map(x => el('span', { class: 'pf-mis ' + (x.fonte === 'foto' ? 'foto' : 'quota'), title: x.fonte === 'foto' ? 'Misurata sulla foto: controllala' : 'Dalla quota del disegno', testo: x.testo }))));
+      if (P.fissate.length) {
+        esito.appendChild(el('div', { class: 'chips pf-fissate', 'aria-label': 'Quote assegnate a mano' }, P.fissate.map((f, i) => el('button', { class: 'chip', type: 'button', 'data-fissata': i, title: 'Togli questa quota', testo: (f.kind === 'd' ? 'Ø' : f.kind === 'r' ? 'R' : 'L ') + String(f.v).replace('.', ',') + ' ✕', onclick: () => { P.fissate.splice(i, 1); A.salva(); aggiorna(); } }))));
+      }
       esito.appendChild(el('p', { class: 'leggenda', testo: daQuota + ' misure dalle quote del disegno' + (daFoto ? ', ' + daFoto + ' misurate sulla foto (in arancione: controllale)' : '') + '.' }));
       if (ris.dubbi.length) esito.appendChild(A.info('<b>Da controllare:</b><br>' + ris.dubbi.map(A.esc).join('<br>'), 'avviso'));
       const crea = P.modo === 'tornio'

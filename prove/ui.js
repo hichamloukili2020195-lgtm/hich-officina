@@ -1364,6 +1364,41 @@ const server = http.createServer((q, r) => {
     const mis = await p5.$$eval('.pf-mis', x => x.map(e => e.className.split(' ').pop() + ':' + e.textContent));
     ok(['quota:M20x1.5', 'quota:Ø30', 'quota:Ø40'].every(m => mis.includes(m)) && !mis.some(m => m.includes('330')), 'misure dalle quote vicine: ' + mis.join(' '));
     ok(await p5.isVisible('#pf-crea'), 'pulsante per aprire nel disegno del tornio');
+    // 2.59.0: quote gialle assegnate a mano a una linea del profilo
+    {
+      ok(await p5.isVisible('#pf-quota'), 'pulsante "Usa le quote gialle"');
+      await p5.click('#pf-quota'); await p5.waitForTimeout(100);
+      // dopo un clic su un pulsante la pagina puo scorrere: la posizione della foto si rilegge a ogni tocco
+      const tocca = async (x, y) => { const r = await p5.$eval('.pf-tela', c => { c.scrollIntoView({ block: 'center' }); const q = c.getBoundingClientRect(); return { x: q.left, y: q.top, s: q.width / 1000 }; }); await p5.waitForTimeout(60); const r2 = await p5.$eval('.pf-tela', c => { const q = c.getBoundingClientRect(); return { x: q.left, y: q.top, s: q.width / 1000 }; }); await p5.mouse.click(r2.x + x * r2.s, r2.y + y * r2.s); await p5.waitForTimeout(120); };
+      ok((await p5.textContent('.pf-aiuto')).includes('puntino giallo'), 'aiuto delle quote gialle');
+      // un tocco lontano da ogni puntino, prima di scegliere la quota: avviso, niente assegnazione
+      await tocca(300, 100);
+      ok((await p5.evaluate(() => App.mem.dalDisegno.prof.fissate.length)) === 0, 'tocco nel vuoto non assegna');
+      // la quota Ø30 (puntino a 660,310), poi la linea orizzontale del Ø30 (y 340, x 620-700)
+      await tocca(660, 310);
+      ok((await p5.textContent('.pf-aiuto')).includes('ora tocca la linea'), 'quota scelta: ' + (await p5.textContent('.pf-aiuto')) + ' | ' + JSON.stringify(await p5.evaluate(() => ({ asse: App.mem.dalDisegno.prof.asseY, t: App.mem.dalDisegno.prof.tratti.length, f: App.mem.dalDisegno.prof.fissate }))));
+      await tocca(660, 341);
+      const f1 = await p5.evaluate(() => App.mem.dalDisegno.prof.fissate.map(f => f.kind + ':' + f.v + ':' + f.id));
+      ok(f1.join() === 'd:30:2', 'diametro assegnato: ' + f1.join());
+      ok(await p5.$('[data-fissata="0"]'), 'quota assegnata nell\'elenco');
+      // un numero senza simbolo (lunghezza 20, puntino a 660,520) su una linea orizzontale: si sceglie diametro o lunghezza
+      await tocca(660, 520);
+      await tocca(660, 341);
+      ok(await p5.isVisible('#pf-q-diam') && await p5.isVisible('#pf-q-lung'), 'scelta tra diametro e lunghezza');
+      await p5.click('#pf-q-lung'); await p5.waitForTimeout(150);
+      const f2 = await p5.evaluate(() => App.mem.dalDisegno.prof.fissate.map(f => f.kind + ':' + f.v).join());
+      ok(f2 === 'd:30,l:20', 'lunghezza assegnata: ' + f2);
+      ok(await p5.isVisible('#pf-crea') && (await p5.$$eval('.pf-mis', x => x.map(e => e.textContent)).then(m => m.includes('Ø30'))), 'il profilo resta valido con le quote assegnate');
+      // si toglie
+      await p5.click('[data-fissata="1"]'); await p5.waitForTimeout(100);
+      ok((await p5.evaluate(() => App.mem.dalDisegno.prof.fissate.length)) === 1, 'togliere una quota assegnata');
+      await p5.click('#pf-quota'); await p5.waitForTimeout(100);   // fine: torna il disegno normale
+      ok(!(await p5.textContent('.pf-aiuto')).includes('puntino giallo'), 'fine delle quote gialle');
+      // i clic sui pulsanti hanno fatto scorrere la pagina: si torna in alto e si rilegge dov'e la foto
+      await p5.evaluate(() => window.scrollTo(0, 0)); await p5.waitForTimeout(100);
+      bb = await p5.$eval('.pf-tela', c => { const r = c.getBoundingClientRect(); return { x: r.left, y: r.top, s: r.width / 1000 }; });
+      await p5.evaluate(() => { App.mem.dalDisegno.prof.fissate = []; App.salva(); });
+    }
     await p5.click('#pf-annulla'); await p5.waitForTimeout(100);
     ok(!(await p5.isVisible('#pf-crea')) && (await p5.evaluate(() => App.mem.dalDisegno.prof.tratti.length)) === 0, 'annulla l\'ultimo tratto');
     // ripassato in due tratti (si stacca il dito a meta)
@@ -1373,7 +1408,7 @@ const server = http.createServer((q, r) => {
     await p5.click('#pf-crea'); await p5.waitForTimeout(300);
     ok((await p5.evaluate(() => location.hash)) === '#disegno', 'apre il disegno del tornio');
     const punti = await p5.evaluate(() => App.mem.disegno.punti.map(p => p.x + ',' + p.z).join(' '));
-    ok(punti === '0,0 20,0 20,-25 30,-25 30,-45 40,-45 40,-60', 'profilo nel disegno del tornio: ' + punti);
+    ok(punti === '0,0 20,0 20,-25 30,-25 30,-45 40,-45 40,-60', 'profilo nel disegno del tornio: ' + punti + ' | ' + JSON.stringify(await p5.evaluate(() => App.mem.dalDisegno.prof.fissate)));
     const fil = await p5.evaluate(() => App.mem.disegno.punti[2]);
     ok(fil.fil === '1.5' && fil.filFam === 'mf' && fil.filNome === 'M20x1.5' && fil.gola === '3', 'filetto e gola di scarico nel disegno del tornio: ' + JSON.stringify(fil));
     ok(/filetto M20x1[.,]5/.test(await p5.textContent('#schermo')), 'il disegno del tornio mostra il filetto');

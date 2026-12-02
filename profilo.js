@@ -203,6 +203,36 @@
     const passate = [];
     let r = dg / 2;
     let k = 0;
+    // profilo con gole (il raggio scende verso il mandrino): oltre alle passate dalla testa, ogni gola si scava a tasche,
+    // un livello alla volta: a ogni livello i tratti di Z dove il profilo sta sotto il raggio r; quelli non raggiungibili dalla
+    // testa sono tasche (si entra dall'alto, in mezzo alla gola). Il profilo con sottosquadri (Z che torna indietro) non si scava.
+    const zOk = P.every((p, i) => i === 0 || p.z <= P[i - 1].z + 1e-6);
+    if (!monotono && zOk && P.length > 1) {
+      const Q = [{ z: zInizio, r: P[0].r }].concat(P, [{ z: P[P.length - 1].z, r: dg / 2 }]);   // prima della testa e dopo la fine del profilo: parete fino al grezzo
+      const sotto = (p, lv) => p.r <= lv + 1e-9;
+      const intervalli = lv => {
+        const out = []; let aperto = null;
+        for (let i = 0; i < Q.length; i++) {
+          const p = Q[i];
+          if (i === 0) { if (sotto(p, lv)) aperto = p.z; continue; }
+          const a = Q[i - 1], sa = sotto(a, lv), sb = sotto(p, lv);
+          const zc = () => (Math.abs(p.r - a.r) < 1e-12 ? p.z : a.z + (p.z - a.z) * (lv - a.r) / (p.r - a.r));
+          if (sa && !sb) { out.push([aperto, zc()]); aperto = null; } else if (!sa && sb) aperto = zc();
+        }
+        if (aperto !== null) out.push([aperto, Q[Q.length - 1].z]);
+        return out;
+      };
+      let lv = dg / 2, g = 0, ultimo = null;
+      while (lv > rMin + 1e-6 && g++ < 1000) {
+        lv = Math.max(lv - ap, rMin);
+        intervalli(lv).forEach(([za, zb]) => {
+          if (za >= zInizio - 1e-9 && za <= zInizio + 1e-9) {   // dalla testa: passata normale
+            if (zb < Math.min(zInizio, zLimite) - 0.01) passate.push({ x: 2 * lv, z0: zInizio, z1: zb });
+          } else if (za - zb > 0.2) passate.push({ x: 2 * lv, z0: za, z1: zb, tasca: true, xAlto: 2 * (lv + ap) + 0.5 });
+        });
+      }
+      return { passate, monotono, tasche: passate.some(q => q.tasca) };
+    }
     while (r > rMin + 1e-6 && k++ < 1000) {
       r = Math.max(r - ap, rMin);
       // primo punto, andando verso il mandrino, dove il profilo arriva al raggio r
@@ -214,7 +244,7 @@
       }
       if (zFine < Math.min(zInizio, zLimite) - 0.01) passate.push({ x: 2 * r, z0: zInizio, z1: zFine });
     }
-    return { passate, monotono };
+    return { passate, monotono, tasche: false };
   }
 
   /** Righe ISO del profilo da tornio (G1/G2/G3 in X diametro e Z). */

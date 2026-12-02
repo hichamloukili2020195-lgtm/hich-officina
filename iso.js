@@ -368,6 +368,7 @@
         const sg = O.sgrossaTornio(pr.pts.slice(1), x0, ap, (w.U || 0) * sc, (w.W || 0) * sc, z0, zLim + (w.W || 0) * sc);
         if (w.F !== undefined) st.f = w.F;
         sg.passate.forEach(pa => {
+          if (pa.tasca) return;   // il G71 (tipo I) non scava le gole
           muovi(pa.x, st.y, z0, true, riga);
           muovi(pa.x, st.y, pa.z1, false, riga, true);
           muovi(pa.x + 1, st.y, pa.z1 + 0.5, false, riga, true);
@@ -380,7 +381,7 @@
         }
         muovi(x0, st.y, st.z, true, riga);
         muovi(x0, st.y, z0, true, riga);
-        if (!sg.monotono) avvisa('profilo del G71 con gole: la simulazione non le scava', riga);
+        if (!sg.monotono) avvisa('profilo del G71 con gole: il ciclo G71 (tipo I) non le scava e la simulazione le lascia piene; per scavarle usa la sgrossatura a passate', riga);
         pc = pr.kQ + 1;
         return true;
       }

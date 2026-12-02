@@ -198,7 +198,9 @@
           // la lama e larga W e sta a sinistra della quota, fianco destro sulla Z programmata)
           // si decide una volta, al primo punto dentro il materiale: oltre la lama c'e ancora il pezzo = gola o troncatura
           if (segGola === null && pieno(z, Math.max(0, r - cella))) segGola = pieno(z + T.W + 0.5, Math.max(0, r - cella));
-          const gola = segGola === null ? pieno(z + T.W + 0.5, Math.max(0, r - cella)) : segGola;
+          // gola o troncatura solo entrando (il raggio scende): un movimento verso l'esterno (per esempio la finitura lungo la parete di
+          // una spalla) non e una gola e non deve togliere il materiale della spalla
+          const gola = r1 > r0 + 1e-9 ? false : segGola === null ? pieno(z + T.W + 0.5, Math.max(0, r - cella)) : segGola;
           const a0 = Math.max(0, gola ? zSu(z - T.W) : zSu(z)), a1 = Math.min(nz - 1, gola ? zi(z) : zi(z + T.W));
           for (let a = a0; a <= a1; a++) vuota(a, rSu(r - 1e-6), ri(r + rn));
         } else {

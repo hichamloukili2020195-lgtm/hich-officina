@@ -2,6 +2,13 @@
 
 Hich-Officina: una voce per versione, la piu recente in alto.
 
+## 2.59.0 - Quote gialle per correggere il profilo dalla foto; la cava si scava
+- **Ripassa il profilo, quote gialle**: nuovo pulsante "Usa le quote gialle". Si vedono i valori accanto ai puntini; si tocca una quota e poi la linea verde a cui si riferisce. Su una linea orizzontale la quota e un diametro o una lunghezza (se e un numero senza simbolo scegli tu), su un arco e un raggio. La quota assegnata vale piu di ogni altra e corregge il profilo (i punti dopo si spostano); con due o piu quote la scala del disegno si ricalcola da quelle. Le quote assegnate restano nell'elenco e si tolgono con la X.
+- **Corretto, la cava non si vedeva nella simulazione**: la sgrossatura a passate scava ora le gole a tasche (livello per livello, tra le flange) invece di lasciarle alla finitura; il programma per il tornio le include. Il ciclo G71 (tipo I) non le scava e lo dice (avviso). Il profilo con sottosquadri resta come prima, con avviso.
+- **Corretto, simulazione del materiale**: un movimento in X verso l'esterno lungo la parete di una spalla (la finitura) veniva preso per una gola e toglieva la spalla (flangia sparita in 3D).
+- Prove: quote assegnate (diametro, lunghezza, raggio, scala, tratto non piu trovato), interfaccia delle quote gialle (scelta, diametro/lunghezza, togli), cava tra due flange nel materiale, profilo senza gole invariato.
+- Non provato: telefono vero; tasche piu strette della lama non si controllano.
+
 ## 2.58.1 - Versione per i tester con tutte le funzioni aperte
 - L'APK e l'AAB si costruiscono ora in due modi: **senza** la variabile del repository `PRO_BLOCCO` (il caso normale, per ora) tutte le funzioni sono aperte, come sul sito: e il pacchetto da dare ai tester del test chiuso. Con `PRO_BLOCCO=1` (GitHub, Impostazioni, Variabili) le funzioni Pro si bloccano e si pagano: e quella del negozio.
 - Il ponte Android dice alla pagina se e la versione di prova (`proLibero`); la pagina allora non mostra ne blocchi, ne badge PRO, ne il riquadro di acquisto.

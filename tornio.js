@@ -76,9 +76,29 @@
       if (ultimo.b * 2 > o.dg + 1e-6) return 'Il profilo esce dal grezzo (D' + gc(ultimo.b * 2) + ' oltre D' + gc(o.dg) + ').';
       const poli = O.polilineaProfilo(tr, 0.3);
       const sg = O.sgrossaTornio(poli, o.dg, o.ap, o.sx || 0, o.sz || 0, zIn, p0.a + (o.sz || 0));
-      if (!sg.monotono) avvisi.push('ATTENZIONE: il profilo ha gole o sottosquadri: la sgrossatura non li scava e la finitura li farebbe in una passata sola. Toglili dal profilo e fai la gola a parte.');
+      const aCiclo = o.metodo === 'ciclo';
+      if (!sg.monotono) {
+        if (sg.tasche && !aCiclo) avvisi.push('Il profilo ha gole: la sgrossatura le scava a tasche, un livello alla volta (la lama deve entrare nella gola: controlla che sia piu stretta della larghezza della gola).');
+        else if (sg.tasche) avvisi.push('ATTENZIONE: il profilo ha gole e il ciclo G71 (tipo I) non le scava: la finitura le farebbe in una passata sola. Scegli "A passate" (le scava a tasche) oppure fai le gole a parte.');
+        else avvisi.push('ATTENZIONE: il profilo ha sottosquadri: la sgrossatura non li scava e la finitura li farebbe in una passata sola. Toglili dal profilo e fai la gola a parte.');
+      }
       const corpo = () => {
         sg.passate.forEach(pa => {
+          if (pa.tasca) {
+            if (aCiclo) return;   // il G71 non scava le tasche: nel percorso non ci sono
+            // tasca: fuori dal grezzo, in mezzo alla gola, giu fino al livello gia libero, entrata, passata fino ai due fianchi, uscita
+            const zc = (pa.z0 + pa.z1) / 2;
+            va(o.dg + 2, null, true);
+            va(null, zc, true);
+            va(pa.xAlto, null, true);
+            va(pa.x, null, false, 'F' + gc(c.f));
+            va(null, pa.z1, false);
+            va(null, pa.z0, false);
+            va(pa.xAlto, null, true);
+            va(o.dg + 2, null, true);
+            va(null, zIn, true);
+            return;
+          }
           va(pa.x, null, true);
           va(null, pa.z1, false, 'F' + gc(c.f));
           va(pa.x + 1, pa.z1 + 0.5, false);

@@ -328,6 +328,31 @@
     L.forEach((l, i) => { if (l.tipo === 'retta' && l.dir === 'h' && U[i].v > 2) misure.push({ px: 2 * U[i].v, quote: dq, gruppo: 'd' + i, peso: 1.2 }); });
     for (let a = 0; a < gz.gruppi.length; a++) for (let b = a + 1; b < gz.gruppi.length; b++) misure.push({ px: gz.gruppi[b] - gz.gruppi[a], quote: lq, gruppo: 'l' + a + '-' + b, peso: 1 });
     let k = opz.k > 0 ? opz.k : NaN, dubbi = [];
+    // quote gialle assegnate a mano a un tratto: {id, kind: 'd' (diametro) | 'l' (lunghezza) | 'r' (raggio), v, tipo, p, toll, mx, my}
+    // mx, my = il punto di mezzo del tratto sulla foto (cosi resta valida se il profilo si rifa un po diverso). Valgono piu di ogni altra quota.
+    const grande = Math.max(zona.x1 - zona.x0, zona.y1 - zona.y0);
+    const fiss = [];
+    (opz.fissate || []).forEach(f => {
+      let b = -1, dm = Infinity;
+      L.forEach((l, i) => {
+        const buono = f.kind === 'r' ? l.tipo === 'arco' : (l.tipo === 'retta' && l.dir === 'h' && (f.kind !== 'd' || U[i].v > 2));
+        if (!buono) return;
+        const d = Math.hypot((V[i].x + V[i + 1].x) / 2 - f.mx, (V[i].y + V[i + 1].y) / 2 - f.my);
+        if (d < dm) { dm = d; b = i; }
+      });
+      if (b >= 0 && dm <= 0.3 * grande + 20 && f.v > 0) fiss.push({ f, i: b });
+      else dubbi.push('Una quota assegnata a mano (' + (f.testo || f.v) + ') non trova piu il suo tratto: assegnala di nuovo.');
+    });
+    const dellaFiss = (kind, i) => fiss.find(x => x.f.kind === kind && x.i === i);
+    // la scala: con due o piu quote assegnate a mano vale quella che ricavano (le hai scelte tu); con una sola vale solo se
+    // le quote lette non bastano a trovare la scala (altrimenti una sola misura, con il disegno non perfetto, la peggiora)
+    const sc0 = !(k > 0) && fiss.length === 1 ? scala(misure) : null;
+    if (!(k > 0) && fiss.length && !(sc0 && sc0.tornano >= 2)) {
+      // tutti i millimetri su tutti i pixel (le misure grandi pesano di piu, sono le piu precise)
+      let sv = 0, sp = 0;
+      fiss.forEach(x => { const px = x.f.kind === 'd' ? 2 * U[x.i].v : x.f.kind === 'l' ? Math.abs(V[x.i + 1].x - V[x.i].x) : L[x.i].r; if (px > 2 && isFinite(px)) { sv += x.f.v; sp += px; } });
+      if (sp > 0) k = sv / sp;
+    }
     if (!(k > 0)) {
       const s = scala(misure);
       if (!s || s.tornano < 2) return { errore: 'Non riesco a trovare la scala dalle quote vicine al profilo: tocca una misura del profilo e scrivi quanto vale.', serveScala: true };
@@ -345,7 +370,8 @@
       const mx = (V[i].x + V[i + 1].x) / 2, my = V[i].y, my2 = 2 * asseY - V[i].y;
       const lontano = q => Math.min(Math.hypot(q.x * W - mx, q.y * H - my), Math.hypot(q.x * W - mx, q.y * H - my2));
       const tornano = dq.filter(q => vicino(D, q.v, q.tipo === 'filetto' ? 0.06 : 0.035));
-      const b = tornano.sort((u, w) => lontano(u) - lontano(w))[0] || null;
+      const mano = dellaFiss('d', i);
+      const b = mano ? { id: mano.f.id, v: mano.f.v, tipo: mano.f.tipo, p: mano.f.p, toll: mano.f.toll } : (tornano.sort((u, w) => lontano(u) - lontano(w))[0] || null);
       const val = b ? b.v : r1(D);
       if (b) usate.add(b.id);
       dVert[i] = dVert[i + 1] = val;
@@ -361,6 +387,14 @@
     });
     // posizioni lungo l'asse
     const pz = posizioni(gz.gruppi.map(v => v * k), lq);
+    // lunghezze assegnate a mano: il tratto prende quella misura e i punti dopo, misurati sulla foto, si spostano con lui
+    fiss.filter(x => x.f.kind === 'l').sort((x, y) => Math.max(gz.di[x.i], gz.di[x.i + 1]) - Math.max(gz.di[y.i], gz.di[y.i + 1])).forEach(x => {
+      const ga = gz.di[x.i], gb = gz.di[x.i + 1], lo = Math.min(ga, gb), hi = Math.max(ga, gb);
+      if (lo === hi) return;
+      const nuovo = r3(pz[lo].v + x.f.v), delta = nuovo - pz[hi].v;
+      pz[hi] = { v: nuovo, fonte: 'quota', id: x.f.id };
+      for (let j = hi + 1; j < pz.length; j++) if (pz[j].fonte === 'foto' || pz[j].fonte === 'raggio') pz[j] = Object.assign({}, pz[j], { v: r3(pz[j].v + delta) });
+    });
     pz.forEach((p, j) => { if (p.id) usate.add(p.id); if (j && p.fonte === 'foto') dubbi.push('Posizione Z-' + p.v + ' misurata sulla foto: controllala.'); });
     const punti = V.map((p, i) => Object.assign({ x: r3(dVert[i] !== null ? dVert[i] : r1(2 * rag[i])), z: r3(-pz[gz.di[i]].v) }, attr[i] || {}));
     // archi: raggio agganciato ai raggi letti, verso nel piano (z, raggio)
@@ -368,6 +402,8 @@
       if (l.tipo !== 'arco') return;
       const R = l.r * k;
       let b = null; rq.forEach(q => { if (vicino(R, q.v, 0.08) && (!b || Math.abs(R - q.v) < Math.abs(R - b.v))) b = q; });
+      const manoR = dellaFiss('r', i);
+      if (manoR) b = { id: manoR.f.id, v: manoR.f.v };
       const a = { x: U[i].u, y: U[i].v }, c = { x: U[i + 1].u, y: U[i + 1].v }, m = { x: (l.m.x - xh) * segno, y: Math.abs(asseY - l.m.y) };
       const corda = Math.hypot(punti[i + 1].z - punti[i].z, (punti[i + 1].x - punti[i].x) / 2);
       const Rv = Math.max(b ? b.v : r1(R), r3(corda / 2 + 0.001));
