@@ -2024,4 +2024,63 @@ prova('lingua: il dizionario inglese e coerente (segnaposto, niente voci vuote, 
   const L2 = L; L2.corrente = 'it';
   k.filter(x => x.indexOf('{') < 0).forEach(it => assert.strictEqual(L.t(it, 'en'), d[it], 'una voce esatta cambia: ' + it));
 });
+// ===== 2.61.0: piu misure riconosciute e profilo a tocchi =====
+prova('quote dalla foto: smussi con ogni angolo, C, sfera, filetti trapezi/gas/sinistri/classe, conicita', () => {
+  const Q = t => O.estraiQuote(t);
+  const uno = (t, tipo) => Q(t).find(q => q.tipo === tipo);
+  let q = uno('2x30°', 'smusso'); assert.ok(q && q.valore === 2 && q.angolo === 30, JSON.stringify(Q('2x30°')));
+  q = uno('30°x2', 'smusso'); assert.ok(q && q.valore === 2 && q.angolo === 30, JSON.stringify(Q('30°x2')));
+  q = uno('1x45°', 'smusso'); assert.ok(q && q.valore === 1 && q.angolo === 45);
+  q = uno('C1.5', 'smusso'); assert.ok(q && q.valore === 1.5 && q.angolo === 45, JSON.stringify(Q('C1.5')));
+  assert.ok(!Q('2x30°').some(x => x.tipo === 'angolo' || x.tipo === 'lunghezza'), 'lo smusso non e anche angolo o lunghezza: ' + JSON.stringify(Q('2x30°')));
+  q = uno('SR10', 'raggio'); assert.ok(q && q.valore === 10 && q.sfera, JSON.stringify(Q('SR10')));
+  q = uno('Tr20x4', 'filetto'); assert.ok(q && q.d === 20 && q.p === 4 && q.fam === 'tr', JSON.stringify(Q('Tr20x4')));
+  q = uno('G 1/2', 'filetto'); assert.ok(q && q.fam === 'g' && q.testo === 'G1/2', JSON.stringify(Q('G 1/2')));
+  q = uno('M10x1 LH', 'filetto'); assert.ok(q && q.d === 10 && q.p === 1 && q.sinistro, JSON.stringify(Q('M10x1 LH')));
+  q = uno('M12x1.5-6g', 'filetto'); assert.ok(q && q.classe === '6g' && !Q('M12x1.5-6g').some(x => x.tipo === 'tolleranza' || x.tipo === 'lunghezza'), JSON.stringify(Q('M12x1.5-6g')));
+  q = uno('Conicità 1:10', 'conicita'); assert.ok(q && Math.abs(q.valore - 0.1) < 1e-9, JSON.stringify(Q('Conicità 1:10')));
+  assert.ok(!Q('1:10').some(x => x.tipo === 'conicita'), 'una scala non e una conicita');
+  // quelle di prima restano
+  assert.deepStrictEqual(Q('Ø20h6').map(x => x.tipo + ':' + x.testo), ['diametro:Ø20 h6']);
+  assert.ok(uno('R2', 'raggio').valore === 2 && !uno('R2', 'raggio').sfera);
+});
+prova('profilo a tocchi: cilindri, cono (con lunghezza o angolo), arco concavo e convesso, smussi e raccordi', () => {
+  // albero: smusso di testa 1x45°, Ø20 L25 con filetto M20x1.5 e gola 3, Ø30 h6 L20, cono a Ø40 in 5, arco concavo R12 a Ø30 in 10
+  const r = O.profiloDaTocchi([
+    { tipo: 'cil', d: 20, l: 25, fil: 1.5, filNome: 'M20x1.5', filFam: 'mf', gola: 3 },
+    { tipo: 'cil', d: 30, l: 20, toll: 'h6', fine: { tipo: 'raccordo', r: 1 } },
+    { tipo: 'cono', d: 40, l: 5 },
+    { tipo: 'arco', d: 30, l: 10, r: 12, verso: 'concavo' }], { testa: { a: 1, ang: 45 } });
+  assert.ok(!r.errore, r.errore);
+  const P = r.punti.map(p => [p.x, p.z]);
+  assert.deepStrictEqual(P, [[0, 0], [20, 0], [20, -25], [30, -25], [30, -45], [40, -50], [30, -60]], JSON.stringify(P));
+  assert.strictEqual(r.punti[1].smusso, 1, 'smusso di testa a 45° sul primo spigolo');
+  assert.ok(r.punti[2].fil === 1.5 && r.punti[2].filNome === 'M20x1.5' && r.punti[2].gola === 3, 'filetto e gola sulla fine del tratto');
+  assert.ok(r.punti[4].toll === 'h6' && r.punti[4].raccordo === 1);
+  assert.ok(r.punti[6].tratto && r.punti[6].r === 12);
+  // il profilo va bene per il disegno del tornio; l'arco concavo passa sotto la corda
+  const g = O.trattiTornio(r.punti); assert.ok(!g.errore, g.errore);
+  const poli = O.polilineaProfilo(g.tratti, 0.2), mezzo = poli.filter(q => q.a < -54 && q.a > -56);
+  assert.ok(mezzo.length && mezzo.every(q => q.b < 17.5 - 0.3), 'arco concavo: ' + JSON.stringify(mezzo.slice(0, 3)));
+  const conv = O.profiloDaTocchi([{ tipo: 'cil', d: 30, l: 10 }, { tipo: 'arco', d: 30, l: 10, r: 8, verso: 'convesso' }]);
+  const pc = O.polilineaProfilo(O.trattiTornio(conv.punti).tratti, 0.2).filter(q => q.a < -14 && q.a > -16);
+  assert.ok(pc.length && pc.every(q => q.b > 15 + 0.3), 'arco convesso sopra la corda: ' + JSON.stringify(pc.slice(0, 3)));
+  // cono con l'angolo (mezzo angolo dall'asse): da Ø30 a Ø40 con 30° -> lungo 5 / tan30 = 8.66
+  const c1 = O.profiloDaTocchi([{ tipo: 'cil', d: 30, l: 10 }, { tipo: 'cono', d: 40, ang: 30 }]);
+  vicino(c1.punti[c1.punti.length - 1].z, -10 - 5 / Math.tan(Math.PI / 6), 0.002);
+  // cono con lunghezza e angolo: il diametro finale si calcola
+  const c2 = O.profiloDaTocchi([{ tipo: 'cil', d: 30, l: 10 }, { tipo: 'cono', l: 10, ang: 15 }]);
+  vicino(c2.punti[c2.punti.length - 1].x, 30 + 2 * 10 * Math.tan(Math.PI / 12), 0.002);
+  // smusso 2x30° alla fine del Ø20 verso la spalla del Ø30: due punti al posto dello spigolo (2 lungo l'asse, 2·tan30 sul raggio)
+  const s = O.profiloDaTocchi([{ tipo: 'cil', d: 20, l: 25 }, { tipo: 'cil', d: 30, l: 10, fine: null }], { spigoli: [{ dopo: 0, tipo: 'smusso', a: 2, ang: 30 }] });
+  assert.ok(!s.errore, s.errore);
+  const ps = s.punti.map(p => [p.x, p.z]);
+  assert.ok(ps.some(p => Math.abs(p[0] - 20) < 1e-6 && Math.abs(p[1] + 23) < 1e-6) && ps.some(p => Math.abs(p[0] - (20 + 4 * Math.tan(Math.PI / 6))) < 0.002 && Math.abs(p[1] + 25) < 1e-6), JSON.stringify(ps));
+  assert.ok(!O.trattiTornio(s.punti).errore);
+  // errori chiari
+  assert.ok(O.profiloDaTocchi([]).errore);
+  assert.ok(O.profiloDaTocchi([{ tipo: 'cil', d: 20 }]).errore, 'manca la lunghezza');
+  assert.ok(O.profiloDaTocchi([{ tipo: 'cil', d: 20, l: 10 }, { tipo: 'arco', d: 40, l: 2, r: 3 }]).errore, 'raggio troppo piccolo per l\'arco');
+  assert.ok(O.profiloDaTocchi([{ tipo: 'cil', d: 20, l: 10 }, { tipo: 'cono', d: 30 }]).errore, 'cono con un dato solo');
+});
 console.log(process.exitCode ? 'PROVE FALLITE' : 'OK ' + n + ' prove');

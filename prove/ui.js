@@ -1326,6 +1326,55 @@ const server = http.createServer((q, r) => {
     await c6.close();
   }
 
+  // ===== 2.61.0: profilo a tocchi (solo le quote, senza ripassare) =====
+  {
+    const c7 = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    const p7 = await c7.newPage();
+    p7.on('pageerror', e => errori.push('pagina tocchi: ' + e.message));
+    await p7.goto(url); await p7.waitForTimeout(200);
+    // disegno finto: albero a gradini (testa a destra), meta sopra e sotto l'asse tratto e punto
+    await p7.evaluate(async () => {
+      const c = document.createElement('canvas'); c.width = 1000; c.height = 600; const g = c.getContext('2d');
+      g.fillStyle = '#fff'; g.fillRect(0, 0, 1000, 600); g.strokeStyle = '#000'; g.lineWidth = 3;
+      const lato = s => { g.beginPath(); [[800, 400], [800, 400 - 40 * s], [700, 400 - 40 * s], [700, 400 - 60 * s], [620, 400 - 60 * s], [620, 400 - 80 * s], [560, 400 - 80 * s], [560, 400]].forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke(); };
+      lato(1); lato(-1);
+      g.lineWidth = 2; g.setLineDash([24, 6, 4, 6]); g.beginPath(); g.moveTo(80, 400); g.lineTo(920, 400); g.stroke();
+      await App.Foto.metti('fprova', c.toDataURL('image/png'));
+      const q = (id, tipo, valore, x, y) => ({ id, tipo, valore, testo: (tipo === 'diametro' ? 'Ø' : '') + valore, x: x / 1000, y: y / 600, w: 0.03, h: 0.03, stato: 'da' });
+      App.mem.dalDisegno = { foto: 'fprova', letta: true, vista: 'profilo', prof: { modo: 'tornio' },
+        quote: [Object.assign(q(1, 'filetto', 20, 750, 330), { d: 20, p: 1.5, testo: 'M20x1.5' }), q(2, 'diametro', 30, 660, 310), q(3, 'diametro', 40, 590, 290), q(4, 'lunghezza', 25, 750, 520), q(5, 'lunghezza', 20, 660, 520), q(6, 'lunghezza', 60, 680, 560), q(7, 'diametro', 330, 60, 60), q(8, 'lunghezza', 509, 100, 580)] };
+      App.salva();
+    });
+    await p7.evaluate(() => { location.hash = 'dalDisegno'; }); await p7.waitForTimeout(500);
+    ok(await p7.isVisible('[data-pf-metodo="tocchi"]'), 'scelta "A tocchi"');
+    await p7.click('[data-pf-metodo="tocchi"]'); await p7.waitForTimeout(150);
+    ok(await p7.isVisible('.pf-tocchi') && !(await p7.$('#pf-annulla')), 'pannello a tocchi');
+    const tap = async (x, y) => {
+      await p7.$eval('.pf-tela', c => c.scrollIntoView({ block: 'center' })); await p7.waitForTimeout(80);
+      const r = await p7.$eval('.pf-tela', c => { const q = c.getBoundingClientRect(); return { x: q.left, y: q.top, s: q.width / 1000 }; });
+      await p7.touchscreen.tap(r.x + x * r.s, r.y + y * r.s); await p7.waitForTimeout(150);
+    };
+    const TT = () => p7.evaluate(() => App.mem.dalDisegno.prof.tocchi.tratti.map(t => t.tipo + ':' + t.d + ':' + t.l + (t.filNome ? ':' + t.filNome : '')).join(' | '));
+    // tratto 1: il filetto M20x1.5 (Ø e passo), poi la lunghezza 25: il campo dopo si sceglie da solo
+    await tap(750, 330); await tap(750, 520);
+    ok((await TT()) === 'cil:20:25:M20x1.5', 'tratto 1 dalle quote: ' + await TT());
+    // tratto 2: Ø30 e 20
+    await p7.click('#pf-tc-cil'); await p7.waitForTimeout(100);
+    await tap(660, 310); await tap(660, 520);
+    // tratto 3: Ø40 toccato, la lunghezza scritta a mano
+    await p7.click('#pf-tc-cil'); await p7.waitForTimeout(100);
+    await tap(590, 290);
+    await p7.fill('input[data-tc="2:l"]', '15'); await p7.waitForTimeout(100);
+    ok((await TT()) === 'cil:20:25:M20x1.5 | cil:30:20 | cil:40:15', 'tratti: ' + await TT());
+    ok(!(await p7.$eval('#pf-crea', b => b.disabled)), 'profilo pronto');
+    await p7.click('#pf-crea'); await p7.waitForTimeout(300);
+    ok((await p7.evaluate(() => location.hash)) === '#disegno', 'apre il disegno del tornio');
+    const pt7 = await p7.evaluate(() => App.mem.disegno.punti.map(p => p.x + ',' + p.z).join(' '));
+    ok(pt7 === '0,0 20,0 20,-25 30,-25 30,-45 40,-45 40,-60', 'profilo a tocchi nel disegno del tornio: ' + pt7);
+    ok((await p7.evaluate(() => App.mem.disegno.punti[2].filNome)) === 'M20x1.5', 'filetto nel disegno del tornio');
+    await c7.close();
+  }
+
   // ===== 2.49.0: dal disegno, ripassa il profilo sulla foto =====
   {
     const c5 = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: false, hasTouch: true });

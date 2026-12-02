@@ -2,6 +2,14 @@
 
 Hich-Officina: una voce per versione, la piu recente in alto.
 
+## 2.61.0 - Profilo a tocchi e piu misure riconosciute nella foto
+- **Profilo a tocchi** (Dal disegno al pezzo, tornio: "A tocchi (solo quote)"): il profilo si costruisce senza ripassare, tratto per tratto dalla testa al mandrino. Per ogni tratto tocchi il campo e poi il puntino giallo della quota: il campo dopo si sceglie da solo; le misure si possono anche scrivere. Tratti: **cilindro** (Ø e lunghezza; un filetto toccato porta anche il passo, un Ø con tolleranza la tolleranza), **cono** (due dati su tre: Ø alla fine, lunghezza, mezzo angolo), **arco** (Ø alla fine, lunghezza, raggio, concavo o convesso). Alla fine di ogni tratto: spigolo vivo, **smusso con qualsiasi angolo** (2x30°) o raccordo; smusso sulla testa. Anteprima del profilo e "Apri nel disegno del tornio". Per i disegni complessi resta "Ripassa il profilo".
+- **Piu misure lette dalla foto**: smussi con qualsiasi angolo (2x30°, 30°x2) e C1; raggi di sfera (SR10); filetti trapezi (Tr20x4), gas (G1/2), sinistri (LH) e con la classe (M12x1.5-6g); conicita scritta (conicita 1:10 o con il simbolo del cono: 1:10 da sola resta una scala).
+- Corretto: aprendo nel disegno del tornio un profilo dalla foto, smussi e raccordi sugli spigoli non passavano.
+- Smusso "a x angolo": a lungo l'asse, a·tan(angolo) sul raggio; tra un tratto dritto e una spalla diventa due punti, a 45° resta lo smusso dello spigolo.
+- Prove: lettura delle misure nuove; profilo a tocchi (cilindri, filetto e gola, tolleranza, raccordo, cono con lunghezza o angolo, archi concavo e convesso, smusso 2x30°, errori chiari); interfaccia a tocchi con il dito sui puntini fino al disegno del tornio. Testi anche in inglese.
+- Non provato: telefono vero, disegni veri con queste quote.
+
 ## 2.60.1 - Quote gialle: si scelgono con un tocco
 - Corretto: le quote gialle non si riuscivano a scegliere. Ora basta **toccare il puntino** (senza premere altro): la quota e scelta e poi tocchi la linea verde. Il puntino e piu grande (cerchio bianco) e **ha il valore scritto accanto**; l'area del tocco e di 26 pixel dello schermo. Un tratto a mano libera che parte vicino a un puntino resta un tratto.
 - Il testo di aiuto del passo 3 spiega come fare; "Usa le quote gialle" resta per chi vuole il modo fisso.

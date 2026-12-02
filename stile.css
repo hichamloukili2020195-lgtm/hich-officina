@@ -847,3 +847,18 @@ body.guanti .sim-barra .icona-pul{height:54px}
 .pro-riquadro{display:flex;flex-direction:column;gap:8px;margin:12px 0}
 .pro-stato{padding:12px;border-radius:12px;background:var(--riga);border:1px solid var(--bordo);text-align:center;font-weight:600}
 .pro-stato.si{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 50%,transparent)}
+
+/* ===== 2.61: profilo a tocchi ===== */
+.pf-tocchi{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.pf-tc-testa,.pf-tc-tratto{background:var(--riga);border:1px solid var(--bordo);border-radius:14px;padding:10px}
+.pf-tc-testa{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+.pf-tc-testa>b{flex:1 1 100%;font-size:14px}
+.pf-tc-titolo{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.pf-tc-campi{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:4px 0}
+.pf-tc-campo{display:flex;flex-direction:column;gap:3px;cursor:pointer}
+.pf-tc-campo small{color:var(--tenue);font-size:12px}
+.pf-tc-in{display:flex;align-items:center;background:var(--campo);border:1px solid var(--bordo);border-radius:10px}
+.pf-tc-in input{flex:1;min-width:0;width:100%;border:0;background:transparent;color:var(--testo);font:600 16px var(--mono);padding:10px}
+.pf-tc-in .u{padding-right:8px;color:var(--tenue);font-size:12px}
+.pf-tc-campo.attivo .pf-tc-in{border-color:var(--avviso);box-shadow:0 0 0 3px color-mix(in srgb,var(--avviso) 30%,transparent)}
+.pf-tc-anteprima{width:100%;height:130px;background:var(--campo);border:1px solid var(--bordo);border-radius:12px}

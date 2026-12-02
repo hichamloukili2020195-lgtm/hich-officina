@@ -479,7 +479,81 @@
     return { punti, k, misure: mis, dubbi, usate: Array.from(usate), quoteVicine: Q.map(q => q.id) };
   }
 
-  const ProfiloFoto = { raddrizza, agganciaBordi, trovaAsse, profiloTornio, profiloFresa, cerchioPerPunti: cerchio };
+  /**
+   * Profilo a tocchi (tornio): i tratti dalla testa verso il mandrino, scritti o presi toccando le quote sulla foto.
+   * lista = [{tipo:'cil', d, l} | {tipo:'cono', d?, l?, ang? (mezzo angolo dall'asse): due dei tre} |
+   *          {tipo:'arco', d, l, r, verso:'concavo'|'convesso'}], ogni tratto con fil, filNome, filFam, toll, gola, golaProf
+   *          (sulla fine del tratto, come nel disegno del tornio) e fine:{tipo:'smusso', a, ang} | {tipo:'raccordo', r}.
+   * opz = {testa: {a, ang} smusso sulla testa, spigoli: [{dopo: indice del tratto, tipo, a, ang, r}]}.
+   * Smusso "a x ang": a lungo l'asse, a·tan(ang) sul raggio (45° = uguali). Su uno spigolo tra un tratto lungo l'asse
+   * e una spalla diventa due punti; a 45° resta lo smusso dello spigolo del disegno del tornio.
+   * Ritorna {punti: [{x (diametro), z, ...}], avvisi} oppure {errore}.
+   */
+  function profiloDaTocchi(lista, opz) {
+    opz = opz || {};
+    const L = (lista || []).filter(Boolean);
+    if (!L.length) return { errore: 'Aggiungi almeno un tratto: diametro e lunghezza.' };
+    const pos = v => Number(v) > 0 ? Number(v) : NaN, avvisi = [], gradi = Math.PI / 180;
+    const punti = [{ x: 0, z: 0 }];
+    let z = 0, d = NaN;
+    for (let i = 0; i < L.length; i++) {
+      const t = L[i], n = i + 1;
+      let d2 = pos(t.d), l = pos(t.l);
+      if (t.tipo === 'cono') {
+        const a = pos(t.ang) && Number(t.ang) < 90 ? Number(t.ang) * gradi : NaN;
+        if (!(d > 0)) return { errore: 'Tratto ' + n + ': un cono parte dal diametro del tratto prima: metti prima un cilindro.' };
+        if (!(d2 > 0) && l > 0 && a > 0) d2 = d + 2 * l * Math.tan(a);
+        else if (d2 > 0 && !(l > 0) && a > 0) { if (Math.abs(d2 - d) < 1e-9) return { errore: 'Tratto ' + n + ': un cono con lo stesso diametro: scrivi la lunghezza.' }; l = Math.abs(d2 - d) / 2 / Math.tan(a); }
+        if (!(d2 > 0) || !(l > 0)) return { errore: 'Tratto ' + n + ' (cono): servono due dati tra diametro finale, lunghezza e angolo.' };
+      } else if (!(d2 > 0) || !(l > 0)) return { errore: 'Tratto ' + n + ': ' + (!(d2 > 0) && !(l > 0) ? 'mancano diametro e lunghezza' : !(d2 > 0) ? 'manca il diametro' : 'manca la lunghezza') + '.' };
+      if (i === 0) punti.push({ x: r3(d2), z: 0 });
+      else if (t.tipo === 'cil' && Math.abs(d2 - d) > 1e-9) punti.push({ x: r3(d2), z: r3(z) });   // spalla
+      z -= l;
+      const p = { x: r3(d2), z: r3(z) };
+      if (t.tipo === 'arco') {
+        const R = pos(t.r), corda = Math.hypot(l, (d2 - (i === 0 ? d2 : d)) / 2);
+        if (!(R > 0)) return { errore: 'Tratto ' + n + ' (arco): manca il raggio.' };
+        if (R < corda / 2 - 1e-9) return { errore: 'Tratto ' + n + ' (arco): il raggio R' + R + ' e troppo piccolo per una corda di ' + r3(corda) + ' mm (serve almeno ' + r3(corda / 2) + ').' };
+        p.tratto = t.verso === 'convesso' ? 'ccw' : 'cw'; p.r = R;
+      }
+      ['fil', 'gola', 'golaProf'].forEach(k => { if (Number(t[k]) > 0) p[k] = Number(t[k]); });
+      ['filNome', 'filFam', 'toll'].forEach(k => { if (t[k]) p[k] = t[k]; });
+      punti.push(p);
+      d = d2;
+    }
+    // spigoli: smussi e raccordi (sulla testa, dopo un tratto, oppure "fine" di un tratto)
+    const spigoli = (opz.spigoli || []).slice();
+    L.forEach((t, i) => { if (t.fine) spigoli.push(Object.assign({ dopo: i }, t.fine)); });
+    // l'indice del punto dello spigolo dopo il tratto i: il punto di fine del tratto i
+    const fineTratto = [];
+    { let k = 1; L.forEach((t, i) => { if (i > 0 && t.tipo === 'cil' && Math.abs(pos(t.d) - pos(L[i - 1].d)) > 1e-9) k++; k++; fineTratto.push(k); }); }
+    const lavori = [];
+    if (opz.testa && pos(opz.testa.a) > 0) lavori.push({ k: 1, tipo: 'smusso', a: pos(opz.testa.a), ang: Number(opz.testa.ang) || 45 });
+    spigoli.forEach(s => { const k = fineTratto[s.dopo]; if (k === undefined || k >= punti.length - 1) { avvisi.push('Spigolo dopo il tratto ' + (s.dopo + 1) + ': non c\'e uno spigolo (e la fine del profilo).'); return; } lavori.push(Object.assign({ k }, s)); });
+    // dal fondo all'inizio: gli smussi con l'angolo aggiungono un punto e spostano gli indici dopo
+    lavori.sort((a, b) => b.k - a.k).forEach(s => {
+      const P = punti[s.k];
+      if (s.tipo === 'raccordo') { if (pos(s.r) > 0) P.raccordo = pos(s.r); return; }
+      const a = pos(s.a), ang = Number(s.ang) || 45;
+      if (!(a > 0)) return;
+      if (Math.abs(ang - 45) < 1e-9) { P.smusso = a; return; }
+      const A = punti[s.k - 1], B = punti[s.k + 1];
+      const lungoAsse = (u, w) => Math.abs(u.x - w.x) < 1e-9, radiale = (u, w) => Math.abs(u.z - w.z) < 1e-9;
+      const rad = a * Math.tan(ang * gradi);
+      const verso = (u, w, dist) => { const dz = w.z - u.z, dr = (w.x - u.x) / 2, L0 = Math.hypot(dz, dr) || 1; return { z: dz / L0 * dist, r: dr / L0 * dist }; };
+      let lin, lout;
+      if (lungoAsse(A, P) && radiale(P, B)) { lin = a; lout = rad; } else if (radiale(A, P) && lungoAsse(P, B)) { lin = rad; lout = a; }
+      else { P.smusso = a; avvisi.push('Smusso ' + a + 'x' + ang + '° al punto ' + (s.k + 1) + ': lo spigolo non e tra un tratto dritto e una spalla, fatto a 45°.'); return; }
+      const vi = verso(P, A, lin), vo = verso(P, B, lout);
+      const P1 = { x: r3(P.x + 2 * vi.r), z: r3(P.z + vi.z) }, P2 = Object.assign({}, P, { x: r3(P.x + 2 * vo.r), z: r3(P.z + vo.z) });
+      ['fil', 'gola', 'golaProf', 'filNome', 'filFam', 'toll'].forEach(k => { if (P[k] !== undefined) { P1[k] = P[k]; delete P2[k]; } });
+      delete P2.smusso; delete P2.raccordo;
+      punti.splice(s.k, 1, P1, P2);
+    });
+    return { punti, avvisi };
+  }
+
+  const ProfiloFoto = { raddrizza, agganciaBordi, trovaAsse, profiloTornio, profiloFresa, cerchioPerPunti: cerchio, profiloDaTocchi };
   Object.assign(O, ProfiloFoto);
   if (typeof module !== 'undefined' && module.exports) module.exports = O;
 })(typeof self !== 'undefined' ? self : this);

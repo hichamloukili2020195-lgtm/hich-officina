@@ -48,20 +48,38 @@
     const reProf = /(?:prof\.?\s*(lamatura|foro)?\s*|profondit[aà]\s*)(\d+(?:\.\d+)?)/gi;
     while ((m = reProf.exec(t2.replace(reCava, ' ')))) metti({ tipo: 'profondita', testo: 'prof. ' + (m[1] ? m[1].toLowerCase() + ' ' : '') + m[2], valore: Number(m[2]), di: m[1] ? m[1].toLowerCase() : '' });
     const t3 = t2.replace(reCava, ' ').replace(reLam, ' ').replace(reProf, ' ');
-    // filetti: M20x1.5, M8
-    const reM = /(?:^|[^A-Z\d])M\s*(\d+(?:\.\d+)?)(?:\s*[xX×]\s*(\d+(?:\.\d+)?))?/g;
-    while ((m = reM.exec(t3))) { const d = Number(m[1]); if (d >= 1 && d <= 200) metti({ tipo: 'filetto', testo: 'M' + m[1] + (m[2] ? 'x' + m[2] : ''), d, p: m[2] ? Number(m[2]) : passoGrosso(d) }); }
+    // filetti: M20x1.5, M8, M10x1 LH (sinistro), M12x1.5-6g (classe); trapezi Tr20x4; gas G1/2
+    const reM = /(?:^|[^A-Z\d])M\s*(\d+(?:\.\d+)?)(?:\s*[xX×]\s*(\d+(?:\.\d+)?))?(?:\s*-\s*(\d[a-hA-H](?:\d[a-hA-H])?))?(?:\s*(LH|SX|sinistr[oa]))?/g;
+    while ((m = reM.exec(t3))) {
+      const d = Number(m[1]); if (!(d >= 1 && d <= 200)) continue;
+      const q = { tipo: 'filetto', testo: 'M' + m[1] + (m[2] ? 'x' + m[2] : '') + (m[3] ? '-' + m[3] : '') + (m[4] ? ' LH' : ''), d, p: m[2] ? Number(m[2]) : passoGrosso(d) };
+      if (m[3]) q.classe = m[3]; if (m[4]) q.sinistro = true;
+      metti(q);
+    }
+    const reTr = /(?:^|[^A-Za-z])Tr\s*(\d+(?:\.\d+)?)\s*[xX×]\s*(\d+(?:\.\d+)?)(?:\s*(LH))?/g;
+    while ((m = reTr.exec(t3))) metti(Object.assign({ tipo: 'filetto', fam: 'tr', testo: 'Tr' + m[1] + 'x' + m[2] + (m[3] ? ' LH' : ''), d: Number(m[1]), p: Number(m[2]) }, m[3] ? { sinistro: true } : {}));
+    const reG = /(?:^|[^A-Za-z])G\s*((?:\d\s+)?\d{1,2}\s*\/\s*\d{1,2})(?![\d\/])/g;
+    while ((m = reG.exec(t3))) metti({ tipo: 'filetto', fam: 'g', testo: 'G' + m[1].replace(/\s+(?=\d\/)/, ' ').replace(/\s*\/\s*/, '/'), pollici: m[1].replace(/\s+/g, ' ') });
     // diametri: Ø20, Ø20h6, Ø20 H7, Ø 20 ±0.02
     const reD = /Ø\s*(\d+(?:\.\d+)?)\s*((?:js|JS|[a-zA-Z])\d{1,2}(?![\d.]))?(?:\s*(±\s*\d*\.?\d+|[+-]\s*\d*\.?\d+\s*\/?\s*[+-]?\s*\d*\.?\d+))?/g;
     while ((m = reD.exec(t3))) { if (Number(m[1]) <= 0) continue; metti({ tipo: 'diametro', testo: 'Ø' + m[1] + (m[2] ? ' ' + m[2] : '') + (m[3] ? ' ' + m[3].replace(/\s+/g, '') : ''), valore: Number(m[1]), toll: m[2] || (m[3] ? m[3].replace(/\s+/g, '') : '') }); }
-    // smussi: 1x45°, 0.5 x 45
-    const reC = /(\d+(?:\.\d+)?)\s*[xX×]\s*45\s*°?/g;
-    while ((m = reC.exec(t3))) metti({ tipo: 'smusso', testo: m[1] + 'x45°', valore: Number(m[1]) });
-    // raggi: R2, R0.5
+    // smussi: 1x45°, 0.5 x 45, 2x30°, 30°x2, C1 (C solo fino a 10: C40 e un acciaio)
+    const reC = /(\d+(?:\.\d+)?)\s*[xX×]\s*(?:(45)\s*°?|(\d{1,2}(?:\.\d+)?)\s*°)/g;
+    while ((m = reC.exec(t3))) { const a = m[2] ? 45 : Number(m[3]); if (a > 0 && a < 90) metti({ tipo: 'smusso', testo: m[1] + 'x' + a + '°', valore: Number(m[1]), angolo: a }); }
+    const reC2 = /(\d{1,2}(?:\.\d+)?)\s*°\s*[xX×]\s*(\d+(?:\.\d+)?)/g;
+    while ((m = reC2.exec(t3))) { const a = Number(m[1]); if (a > 0 && a < 90) metti({ tipo: 'smusso', testo: m[2] + 'x' + a + '°', valore: Number(m[2]), angolo: a }); }
+    const reC3 = /(?:^|[^A-Za-z\d])C\s*(\d(?:\.\d+)?|10)(?![\d.]|\s*[xX×:])/g;
+    while ((m = reC3.exec(t3))) metti({ tipo: 'smusso', testo: 'C' + m[1], valore: Number(m[1]), angolo: 45 });
+    // raggi: R2, R0.5; SR10 = raggio di una sfera
+    const reSR = /(?:^|[^A-Z])S\s*R\s*(\d+(?:\.\d+)?)/g;
+    while ((m = reSR.exec(t3))) metti({ tipo: 'raggio', testo: 'SR' + m[1], valore: Number(m[1]), sfera: true });
     const reR = /(?:^|[^A-Z])R\s*(\d+(?:\.\d+)?)/g;
     while ((m = reR.exec(t3))) metti({ tipo: 'raggio', testo: 'R' + m[1], valore: Number(m[1]) });
-    // angoli: 30°, 22.5°, A 180° (non gli smussi a 45 gradi)
-    const t4 = t3.replace(reC, ' ');
+    // conicita, solo se e scritta (parola o simbolo del cono): 1:10 da sola e una scala
+    const reK = /(?:conicit[aà]|▷|⊳|◁|⊲|cono)\s*:?\s*(\d+(?:\.\d+)?)\s*:\s*(\d+(?:\.\d+)?)/gi;
+    while ((m = reK.exec(t3))) { const a = Number(m[1]), b = Number(m[2]); if (a > 0 && b > 0) metti({ tipo: 'conicita', testo: m[1] + ':' + m[2], valore: a / b }); }
+    // angoli: 30°, 22.5°, A 180° (non gli smussi)
+    const t4 = t3.replace(reC, ' ').replace(reC2, ' ').replace(reC3, ' ').replace(reK, ' ');
     const reA = /(?:^|[^\d.])(\d{1,3}(?:\.\d+)?)\s*°/g;
     while ((m = reA.exec(t4))) { const v = Number(m[1]); if (v > 0 && v <= 360) metti({ tipo: 'angolo', testo: m[1] + '°', valore: v }); }
     // tolleranze isolate: H7, g6 (senza diametro davanti; non le sigle delle flange come ISO F12)
@@ -72,7 +90,7 @@
       if (!O.tolleranza(10, m[1]).errore) metti({ tipo: 'tolleranza', testo: m[1], valore: m[1] });
     }
     // lunghezze: numeri rimasti (quote lineari), non gli scostamenti (+0.2, -0.1) ne gli angoli
-    const resto = t4.replace(reM, ' ').replace(reD, ' ').replace(reR, ' ').replace(reA, ' ').replace(/ISO\s*[A-Z]\d+/gi, ' ');
+    const resto = t4.replace(reM, ' ').replace(reTr, ' ').replace(reG, ' ').replace(reD, ' ').replace(reSR, ' ').replace(reR, ' ').replace(reA, ' ').replace(/ISO\s*[A-Z]\d+/gi, ' ');
     const reL = /(?:^|[^\w.+\-±])(\d{1,4}(?:\.\d+)?)(?![\w.°])/g;
     while ((m = reL.exec(resto))) { const v = Number(m[1]); if (v > 0 && v < 5000) metti({ tipo: 'lunghezza', testo: m[1], valore: v }); }
     return out;

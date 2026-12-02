@@ -133,7 +133,7 @@
       }
       b.forEach(z => {
         let t = String(z.t || '').trim();
-        if (!t || NON_QUOTE.test(t) || DATA.test(t) || NON_QUOTE_ESTERO.test(t) || SCALA.test(t) || NORMA.test(t) || RUGOSITA.test(t) || GEOMETRICA.test(t)) return;
+        if (!t || NON_QUOTE.test(t) || DATA.test(t) || NON_QUOTE_ESTERO.test(t) || (SCALA.test(t) && !/conicit|▷|⊳|◁|⊲|cono/i.test(t)) || NORMA.test(t) || RUGOSITA.test(t) || GEOMETRICA.test(t)) return;
         if (richiami) {
           const solo = RICHIAMO_SOLO.exec(t);
           if (solo && Number(solo[1]) <= richiami) {   // resta nella lista, scartato: se era davvero una quota si riprende con la spunta

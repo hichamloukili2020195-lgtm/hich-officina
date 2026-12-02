@@ -53,6 +53,7 @@
     const calcola = () => {
       const img = ctx.img(); ris = null; mod = null;
       if (!img) return;
+      if (aTocchi()) return;   // a tocchi il profilo viene dai tratti scritti, non dal ripasso
       const pts = [].concat(...P.tratti);
       if (pts.length < 2 || (P.modo === 'tornio' && !(P.asseY > 0))) return;
       const ps = iw(img) / (tela.clientWidth || 340);   // tolleranza in pixel della foto: 3 pixel dello schermo senza zoom
@@ -79,7 +80,8 @@
         if (q.stato === 'no') return;
         g.fillStyle = usate.has(q.id) ? col('--ok') : vicine.has(q.id) ? col('--avviso') : 'rgba(150,160,180,0.6)';
         const qx = X(q.x * iw(img)), qy = Y(q.y * ih(img));
-        const gialla = !usate.has(q.id) && vicine.has(q.id), alPasso3 = !!(mod && mod.vertici.length > 1);
+        if (aTocchi() && P.tocchi && P.tocchi.usate.includes(q.id)) usate.add(q.id);
+        const gialla = aTocchi() ? !usate.has(q.id) : (!usate.has(q.id) && vicine.has(q.id)), alPasso3 = aTocchi() || !!(mod && mod.vertici.length > 1);
         g.beginPath(); g.arc(qx, qy, scegliQuota || (gialla && alPasso3) ? 7 : usate.has(q.id) ? 5 : 3.5, 0, 7); g.fill();
         if (gialla && alPasso3) { g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.beginPath(); g.arc(qx, qy, 7, 0, 7); g.stroke(); }
         if (scegliQuota || (gialla && alPasso3)) {   // si legge il valore accanto al puntino, per scegliere quello giusto
@@ -142,7 +144,7 @@
       const p = inFoto(e);
       // il tocco sull'asse (o sulla misura da scrivere) vale quando si alza il dito: se nel frattempo arriva il
       // secondo dito per ingrandire, non conta
-      if (scegliScala || scegliQuota || (P.modo === 'tornio' && !(P.asseY > 0))) { colpo = { p, x: e.clientX, y: e.clientY }; return; }
+      if (aTocchi() || scegliScala || scegliQuota || (P.modo === 'tornio' && !(P.asseY > 0))) { colpo = { p, x: e.clientX, y: e.clientY }; return; }
       // un tocco su un puntino giallo sceglie quella quota (senza premere altro); se il dito scorre e un tratto a mano libera
       if (P.modo === 'tornio' && mod && quotaSotto(p)) colpo = { p, x: e.clientX, y: e.clientY, quota: true };
       tratto = [p];
@@ -165,6 +167,7 @@
       if (pinch) { if (dita.size < 2) pinch = null; colpo = null; return; }
       if (colpo && e.type === 'pointerup') {
         const p = colpo.p, daPuntino = colpo.quota; colpo = null;
+        if (aTocchi()) { toccaTocchi(p); return; }
         if (daPuntino) { tratto = null; scegliQuota = true; scegliScala = false; quotaScelta = null; toccaQuota(p); return; }
         if (scegliScala) { tocca(p); return; }
         if (scegliQuota) { toccaQuota(p); return; }
@@ -257,12 +260,128 @@
       A.avviso(quotaScelta ? 'Tocca una linea verde del profilo' : 'Tocca un puntino giallo');
     };
 
+    /** Il profilo (punti x diametro, z) nel disegno del tornio: filetto, gola, tolleranza, smusso e raccordo sul punto, come li' */
+    const apriTornio = punti => {
+      const D = A.sezione('disegno');
+      D.punti = punti.map(p => {
+        const o = { x: String(p.x), z: String(p.z) };
+        if (p.tratto) { o.tratto = p.tratto; o.r = String(p.r); }
+        ['fil', 'gola', 'golaProf', 'smusso', 'raccordo'].forEach(k => { if (p[k] > 0) o[k] = String(p[k]); });
+        ['filFam', 'filNome', 'toll'].forEach(k => { if (p[k]) o[k] = p[k]; });
+        return o;
+      });
+      const dMax = Math.max(...punti.map(p => p.x)), lTot = Math.max(...punti.map(p => -p.z));
+      D.dg = String(O.barraPer ? O.barraPer(dMax) : Math.ceil(dMax + 3)); D.lg = String(Math.ceil(lTot + 5)); D.vista = '2D';
+      if (S.mat !== undefined) D.mat = S.mat;
+      A.salva(); A.vai('disegno'); A.avviso('Profilo dalla foto: controlla le misure');
+    };
+
+    // ----- profilo a tocchi: i tratti dalla testa al mandrino, ogni misura presa toccando la sua quota (o scritta) -----
+    const nuovoTratto = tipo => ({ tipo, d: '', l: '', ang: '', r: '', verso: 'concavo', fine: '', fineA: '', fineAng: '45', fineR: '', fil: '', filNome: '', filFam: '', gola: '', toll: '' });
+    const T = () => { if (!P.tocchi) P.tocchi = { testaA: '', testaAng: '45', tratti: [nuovoTratto('cil')], usate: [] }; return P.tocchi; };
+    let attivo = null;   // {i (tratto, -1 = testa), k (campo)}
+    const ORDINE = { cil: ['d', 'l'], cono: ['d', 'l', 'ang'], arco: ['d', 'l', 'r'] };
+    const listaTocchi = () => T().tratti.map(t => {
+      const n = v => { const x = O.num(v); return x > 0 ? x : undefined; };
+      const o = { tipo: t.tipo, d: n(t.d), l: n(t.l), ang: n(t.ang), r: n(t.r), verso: t.verso };
+      if (n(t.fil)) { o.fil = n(t.fil); o.filNome = t.filNome || ''; o.filFam = t.filFam || ''; }
+      if (n(t.gola)) o.gola = n(t.gola);
+      if (t.toll) o.toll = t.toll;
+      if (t.fine === 'smusso' && n(t.fineA)) o.fine = { tipo: 'smusso', a: n(t.fineA), ang: n(t.fineAng) || 45 };
+      if (t.fine === 'raccordo' && n(t.fineR)) o.fine = { tipo: 'raccordo', r: n(t.fineR) };
+      return o;
+    });
+    const risTocchi = () => O.profiloDaTocchi(listaTocchi(), { testa: O.num(T().testaA) > 0 ? { a: O.num(T().testaA), ang: O.num(T().testaAng) || 45 } : null });
+    /** Una quota toccata va nel campo attivo; poi il campo dopo. Un filetto porta anche il passo, uno smusso anche l'angolo. */
+    const toccaTocchi = p => {
+      const q = quotaSotto(p);
+      if (!q) { A.avviso('Tocca un puntino giallo (una quota)'); return; }
+      if (!attivo) { const L = T().tratti; attivo = { i: L.length - 1, k: ORDINE[L[L.length - 1].tipo].find(k => !L[L.length - 1][k]) || 'd' }; }
+      const v = q.tipo === 'filetto' ? q.d : q.valore;
+      if (!(Number(v) > 0)) { A.avviso('Questa quota non ha un numero da usare'); return; }
+      const scrivi = (o, k, x) => { o[k] = String(x).replace('.', ','); };
+      if (attivo.i < 0) { scrivi(T(), attivo.k === 'testaAng' ? 'testaAng' : 'testaA', v); if (q.tipo === 'smusso' && q.angolo) scrivi(T(), 'testaAng', q.angolo); }
+      else {
+        const t = T().tratti[attivo.i];
+        scrivi(t, attivo.k, v);
+        if (attivo.k === 'd' && q.tipo === 'filetto' && q.p > 0) { t.fil = String(q.p); t.filNome = q.testo; t.filFam = O.FILETTI_GROSSI && O.FILETTI_GROSSI.some(f => f[0] === q.d && Math.abs(f[1] - q.p) < 1e-9) ? 'm' : 'mf'; }
+        if (attivo.k === 'd' && q.toll) t.toll = q.toll;
+        if (attivo.k === 'fineA' && q.tipo === 'smusso' && q.angolo) scrivi(t, 'fineAng', q.angolo);
+        // il campo dopo, nel tratto
+        const ord = ORDINE[t.tipo], j = ord.indexOf(attivo.k);
+        if (j >= 0) { const dopo = ord.slice(j + 1).find(k => !t[k]); attivo = dopo ? { i: attivo.i, k: dopo } : null; } else attivo = null;
+      }
+      const U = T().usate; if (!U.includes(q.id)) U.push(q.id);
+      A.salva(); aggiorna();
+    };
+    const pannelloTocchi = () => {
+      const tt = T(), box = el('div', { class: 'pf-tocchi' });
+      const campo = (o, i, k, et, u) => {
+        const on = attivo && attivo.i === i && attivo.k === k;
+        const inp = el('input', { inputmode: 'decimal', value: o[k] || '', 'data-tc': i + ':' + k, 'aria-label': et, autocomplete: 'off' });
+        inp.addEventListener('focus', () => { attivo = { i, k }; box.querySelectorAll('.pf-tc-campo').forEach(c => c.classList.toggle('attivo', c.dataset.tc === i + ':' + k)); });
+        inp.addEventListener('input', () => { o[k] = inp.value; A.salva(); anteprima(); });
+        return el('label', { class: 'pf-tc-campo' + (on ? ' attivo' : ''), 'data-tc': i + ':' + k, onclick: () => { attivo = { i, k }; box.querySelectorAll('.pf-tc-campo').forEach(c => c.classList.toggle('attivo', c.dataset.tc === i + ':' + k)); } }, [el('small', { testo: et }), el('span', { class: 'pf-tc-in' }, [inp, u ? el('span', { class: 'u', testo: u }) : null])]);
+      };
+      box.appendChild(el('div', { class: 'pf-tc-testa' }, [el('b', { testo: 'Smusso sulla testa' }), campo(tt, -1, 'testaA', 'Smusso', 'mm'), campo(tt, -1, 'testaAng', 'Angolo', '°')]));
+      const NOMI = { cil: 'Cilindro', cono: 'Cono', arco: 'Arco' };
+      tt.tratti.forEach((t, i) => {
+        const card = el('div', { class: 'pf-tc-tratto', 'data-i': i });
+        card.appendChild(el('div', { class: 'pf-tc-titolo' }, [el('b', { testo: (i + 1) + '. ' + NOMI[t.tipo] }), el('button', { class: 'chip', type: 'button', 'aria-label': 'Togli il tratto ' + (i + 1), testo: '✕', onclick: () => { tt.tratti.splice(i, 1); if (!tt.tratti.length) tt.tratti.push(nuovoTratto('cil')); attivo = null; A.salva(); aggiorna(); } })]));
+        const riga = el('div', { class: 'pf-tc-campi' }, [campo(t, i, 'd', t.tipo === 'cil' ? 'Diametro Ø' : 'Diametro alla fine Ø', 'mm'), campo(t, i, 'l', 'Lunghezza', 'mm')]);
+        if (t.tipo === 'cono') riga.appendChild(campo(t, i, 'ang', 'Angolo (mezzo, dall\'asse)', '°'));
+        if (t.tipo === 'arco') riga.appendChild(campo(t, i, 'r', 'Raggio R', 'mm'));
+        card.appendChild(riga);
+        if (t.tipo === 'cono') card.appendChild(el('p', { class: 'leggenda', testo: 'Bastano due dati su tre: diametro alla fine, lunghezza, angolo.' }));
+        if (t.tipo === 'arco') card.appendChild(el('div', { class: 'chips' }, [['concavo', 'Concavo (cava)'], ['convesso', 'Convesso (bombato)']].map(([v, s]) => el('button', { type: 'button', class: 'chip' + (t.verso === v ? ' attiva' : ''), testo: s, onclick: () => { t.verso = v; A.salva(); aggiorna(); } }))));
+        if (t.tipo === 'cil' && t.filNome) card.appendChild(el('p', { class: 'leggenda', testo: 'Filetto ' + t.filNome + (t.toll ? ' · ' + t.toll : '') }));
+        // lo spigolo alla fine del tratto
+        const sp = el('div', { class: 'chips pf-tc-fine' }, [['', 'Spigolo vivo'], ['smusso', 'Smusso'], ['raccordo', 'Raccordo']].map(([v, s]) => el('button', { type: 'button', class: 'chip' + ((t.fine || '') === v ? ' attiva' : ''), testo: s, onclick: () => { t.fine = v; A.salva(); aggiorna(); } })));
+        if (i < tt.tratti.length - 1) { card.appendChild(el('small', { class: 'leggenda', testo: 'Alla fine del tratto:' })); card.appendChild(sp); }
+        if (t.fine === 'smusso' && i < tt.tratti.length - 1) card.appendChild(el('div', { class: 'pf-tc-campi' }, [campo(t, i, 'fineA', 'Smusso', 'mm'), campo(t, i, 'fineAng', 'Angolo', '°')]));
+        if (t.fine === 'raccordo' && i < tt.tratti.length - 1) card.appendChild(el('div', { class: 'pf-tc-campi' }, [campo(t, i, 'fineR', 'Raggio', 'mm')]));
+        box.appendChild(card);
+      });
+      const agg = tipo => { tt.tratti.push(nuovoTratto(tipo)); attivo = { i: tt.tratti.length - 1, k: 'd' }; A.salva(); aggiorna(); };
+      box.appendChild(el('div', { class: 'chips pf-tc-agg' }, [el('button', { type: 'button', class: 'chip', id: 'pf-tc-cil', testo: '+ Cilindro', onclick: () => agg('cil') }), el('button', { type: 'button', class: 'chip', id: 'pf-tc-cono', testo: '+ Cono', onclick: () => agg('cono') }), el('button', { type: 'button', class: 'chip', id: 'pf-tc-arco', testo: '+ Arco', onclick: () => agg('arco') })]));
+      const prev = el('canvas', { class: 'pf-tc-anteprima', 'aria-label': 'Anteprima del profilo' }), msg = el('div', { class: 'pf-tc-msg' });
+      box.append(prev, msg);
+      const bApri = el('button', { class: 'pul grande', id: 'pf-crea', html: A.icona('avanti') + 'Apri nel disegno del tornio', onclick: () => { const r = risTocchi(); if (r.errore) { A.avviso(r.errore); return; } apriTornio(r.punti); } });
+      box.appendChild(bApri);
+      const anteprima = () => {
+        const r = risTocchi();
+        msg.innerHTML = '';
+        if (r.errore) msg.appendChild(A.info(A.esc(r.errore), 'avviso'));
+        else if (r.avvisi.length) msg.appendChild(A.info(r.avvisi.map(A.esc).join('<br>'), 'avviso'));
+        bApri.disabled = !!r.errore;
+        const W = prev.clientWidth || 320, H = 130, dpr = window.devicePixelRatio || 1;
+        prev.style.height = H + 'px'; prev.width = Math.round(W * dpr); prev.height = Math.round(H * dpr);
+        const g = prev.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+        if (r.errore || !O.trattiTornio) return;
+        const tr = O.trattiTornio(r.punti); if (tr.errore) return;
+        const poli = O.polilineaProfilo(tr.tratti, 0.2);
+        const zMin = Math.min(...poli.map(q => q.a)), rMax = Math.max(...poli.map(q => q.b)) || 1;
+        const sc = Math.min((W - 20) / Math.max(1, -zMin), (H - 20) / (2 * rMax)), ox = W - 10, oy = H / 2;
+        g.strokeStyle = 'rgba(150,160,180,0.7)'; g.setLineDash([8, 4, 2, 4]); g.beginPath(); g.moveTo(0, oy); g.lineTo(W, oy); g.stroke(); g.setLineDash([]);
+        g.fillStyle = 'rgba(80,140,255,0.18)'; g.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--ok').trim() || '#3fcf8e'; g.lineWidth = 2;
+        [1, -1].forEach(s => { g.beginPath(); poli.forEach((q, k) => { const x = ox + q.a * sc, y = oy - s * q.b * sc; if (k) g.lineTo(x, y); else g.moveTo(x, y); }); g.stroke(); });
+      };
+      requestAnimationFrame(anteprima);
+      return box;
+    };
+
     // ----- comandi -----
     const comandi = () => {
       scelte.innerHTML = '';
       [['tornio', 'Tornio'], ['fresa', 'Fresa']].forEach(([k, t]) => scelte.appendChild(el('button', { class: 'chip' + (P.modo === k ? ' attiva' : ''), 'data-pf-modo': k, testo: t, onclick: () => { if (P.modo === k) return; P.modo = k; P.tratti = []; P.k = undefined; P.fissate = []; scegliQuota = false; quotaScelta = null; A.salva(); aggiorna(); } })));
+      if (P.modo === 'tornio') [['ripassa', 'Ripassa il profilo'], ['tocchi', 'A tocchi (solo quote)']].forEach(([k, t]) => scelte.appendChild(el('button', { class: 'chip' + ((P.metodo || 'ripassa') === k ? ' attiva' : ''), 'data-pf-metodo': k, testo: t, onclick: () => { P.metodo = k; scegliQuota = false; quotaScelta = null; attivo = null; A.salva(); aggiorna(); } })));
       barra.innerHTML = '';
       const b = (id, testo, fn, on) => barra.appendChild(el('button', { class: 'chip' + (on ? ' attiva' : ''), id, testo, onclick: fn }));
+      if (aTocchi()) {   // a tocchi: solo vista e schermo intero (il ripasso ha i suoi comandi)
+        if (vista.z > 1) b('pf-zoom', 'Vista intera', () => { vista = { z: 1, x: 0, y: 0 }; disegna(); comandi(); });
+        b('pf-pieno', document.body.classList.contains('cad-pieno') ? 'Esci dallo schermo intero' : 'Schermo intero', () => { A.schermoPieno(ctx.radice, () => aggiorna()); });
+        return;
+      }
       if (P.tratti.length) b('pf-annulla', 'Annulla l\'ultimo tratto', () => { P.tratti.pop(); A.salva(); aggiorna(); });
       if (P.tratti.length || P.asseY) b('pf-ricomincia', 'Ricomincia', () => { P.tratti = []; P.asseY = undefined; P.k = undefined; P.fissate = []; scegliQuota = false; quotaScelta = null; A.salva(); aggiorna(); });
       if (P.modo === 'tornio' && P.asseY > 0) b('pf-asse', 'Sposta l\'asse', () => { P.asseY = undefined; A.salva(); aggiorna(); });
@@ -277,10 +396,18 @@
       b('pf-pieno', document.body.classList.contains('cad-pieno') ? 'Esci dallo schermo intero' : 'Schermo intero', () => { A.schermoPieno(ctx.radice, () => aggiorna()); });
     };
 
+    const aTocchi = () => P.modo === 'tornio' && P.metodo === 'tocchi';
     const mostraEsito = () => {
       esito.innerHTML = '';
       const img = ctx.img();
       if (!img) return;
+      if (aTocchi()) {
+        passi.innerHTML = '';
+        passi.appendChild(el('ol', { class: 'pf-passo' }, ['Tocca le quote', 'Controlla e crea'].map((t, i) => el('li', { class: i === 0 ? 'ora' : '', testo: t }))));
+        aiuto.textContent = 'Dalla testa verso il mandrino: per ogni tratto tocca il campo (diametro, lunghezza...) e poi il puntino giallo della sua quota; il campo dopo si sceglie da solo. Puoi anche scrivere le misure. Per i disegni difficili usa "Ripassa il profilo".';
+        esito.appendChild(pannelloTocchi());
+        return;
+      }
       const passo = P.modo === 'tornio' && !(P.asseY > 0) ? 1 : !P.tratti.length ? 2 : 3;
       passi.innerHTML = '';
       const nPassi = P.modo === 'tornio' ? ['Tocca l\'asse', 'Ripassa il profilo', 'Controlla e crea'] : ['Ripassa il contorno', 'Controlla e crea'];
@@ -306,21 +433,7 @@
       esito.appendChild(el('p', { class: 'leggenda', testo: daQuota + ' misure dalle quote del disegno' + (daFoto ? ', ' + daFoto + ' misurate sulla foto (in arancione: controllale)' : '') + '.' }));
       if (ris.dubbi.length) esito.appendChild(A.info('<b>Da controllare:</b><br>' + ris.dubbi.map(A.esc).join('<br>'), 'avviso'));
       const crea = P.modo === 'tornio'
-        ? el('button', { class: 'pul grande', id: 'pf-crea', html: A.icona('avanti') + 'Apri nel disegno del tornio', onclick: () => {
-          const D = A.sezione('disegno');
-          // filetto, gola e tolleranza passano sulla linea (il punto alla fine del tratto), come nel disegno del tornio
-          D.punti = ris.punti.map(p => {
-            const o = { x: String(p.x), z: String(p.z) };
-            if (p.tratto) { o.tratto = p.tratto; o.r = String(p.r); }
-            ['fil', 'gola', 'golaProf'].forEach(k => { if (p[k] > 0) o[k] = String(p[k]); });
-            ['filFam', 'filNome', 'toll'].forEach(k => { if (p[k]) o[k] = p[k]; });
-            return o;
-          });
-          const dMax = Math.max(...ris.punti.map(p => p.x)), lTot = Math.max(...ris.punti.map(p => -p.z));
-          D.dg = String(O.barraPer ? O.barraPer(dMax) : Math.ceil(dMax + 3)); D.lg = String(Math.ceil(lTot + 5)); D.vista = '2D';
-          if (S.mat !== undefined) D.mat = S.mat;
-          A.salva(); A.vai('disegno'); A.avviso('Profilo dalla foto: controlla le misure');
-        } })
+        ? el('button', { class: 'pul grande', id: 'pf-crea', html: A.icona('avanti') + 'Apri nel disegno del tornio', onclick: () => apriTornio(ris.punti) })
         : el('button', { class: 'pul grande', id: 'pf-crea', html: A.icona('avanti') + 'Apri nel CAD della fresa', onclick: () => {
           const C = A.sezione('cad');
           if (!Array.isArray(C.entita)) C.entita = [];
