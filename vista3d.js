@@ -10,6 +10,9 @@
     try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; }
   };
   A.webgl3d = webglOk();
+  // un colore per utensile (nell'ordine in cui lavorano): lo stesso nella vista 3D e nella barra del tempo
+  A.COLORI_UTENSILI = ['#ffb020', '#3fa9ff', '#2fd48a', '#ff5c8a', '#b58cff', '#00d1c1', '#ff8a3d', '#c6e34a'];
+  A.coloreUtensile = slot => A.COLORI_UTENSILI[(Math.max(1, slot) - 1) % A.COLORI_UTENSILI.length];
   // three.min.js (750 KB) non sta tra gli script dell'avvio: si carica (in locale) la prima volta che serve la vista 3D.
   // fatto(true) quando e pronto; fatto(false) se il file non si carica (la simulazione resta in 2D).
   let attese = null;
@@ -47,7 +50,12 @@
     for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
       const v = alt(i, j); if (v <= -lz + e) continue;
       const k = j * nx + i, so = stato && stato[k];
-      const cl = so === 1 && colori ? colori.arancio : so === 2 && colori ? colori.rosso : tab ? tab[Math.max(0, Math.min(63, Math.round(-v / lz * 63)))] : grigio;
+      const sl = colori && colori.perUtensile && mat.hT ? mat.hT[k] : 0;
+      let cl = so === 1 && colori ? colori.arancio : so === 2 && colori ? colori.rosso : tab ? tab[Math.max(0, Math.min(63, Math.round(-v / lz * 63)))] : grigio;
+      if (!so && colori && colori.perUtensile) {
+        if (sl) { const c = colori.utensili[(sl - 1) % colori.utensili.length], f = 1 - 0.35 * Math.min(1, -v / (lz || 1)); cl = [c[0] * f, c[1] * f, c[2] * f]; }
+        else cl = colori.acciaio;
+      }
       const xa = x0 + i * cs, xb = xa + cs, ya = y0 + j * cs, yb = ya + cs;
       metti([xa, ya, v], [xb, ya, v], [xb, yb, v], [xa, yb, v], [0, 0, 1], cl);
       // pareti: un po piu scure della faccia sopra, cosi gli spigoli si leggono
@@ -121,14 +129,16 @@
     canvas.addEventListener('dblclick', () => { o.th = vista0.th; o.ph = vista0.ph; o.r = vista0.r; o.t.copy(vista0.t); disegna(); });
 
     // ----- il materiale -----
-    let ultK = -1, ricostruisci, statoConf = null, ultConf = null;
+    let ultK = -1, ricostruisci, statoConf = null, ultConf = null, kOra = 0;
     const risorse = [];
     if (!tor) {
       // una superficie unica (facce sopra e pareti solo dove cambia l'altezza), metallo opaco, colore per profondita
       const mt = new T.MeshStandardMaterial({ vertexColors: true, metalness: 0.35, roughness: 0.42 });
       const lin = c => { const col = new T.Color().setRGB(c[0] / 255, c[1] / 255, c[2] / 255, T.SRGBColorSpace); return [col.r, col.g, col.b]; };
       const tabella = []; for (let q = 0; q < 64; q++) tabella.push(lin(A.coloreProfondita ? A.coloreProfondita(-(q / 63) * mat.lz, mat.lz) : [180, 190, 210]));
-      const colori = { tabella, arancio: lin((A.COLORI_CONFRONTO || {}).ARANCIO || [255, 150, 40]), rosso: lin((A.COLORI_CONFRONTO || {}).ROSSO || [230, 55, 60]) };
+      const hex = h => { const c = new T.Color(h); return [c.r, c.g, c.b]; };
+      const colori = { tabella, arancio: lin((A.COLORI_CONFRONTO || {}).ARANCIO || [255, 150, 40]), rosso: lin((A.COLORI_CONFRONTO || {}).ROSSO || [230, 55, 60]), utensili: A.COLORI_UTENSILI.map(hex), acciaio: lin([176, 186, 204]) };
+      Object.defineProperty(colori, 'perUtensile', { get: () => sv3.colori3d !== 'profondita' });
       let pezzo = null; risorse.push(mt);
       ricostruisci = () => {
         const s = superficieFresa(mat, statoConf, colori);
@@ -139,27 +149,62 @@
       risorse.push({ dispose: () => { if (pezzo) pezzo.geometry.dispose(); } });
     } else {
       const gruppo = new T.Group(); gruppo.rotation.z = -Math.PI / 2; scena.add(gruppo);   // l'asse del solido (Y) diventa l'asse Z della macchina, orizzontale
-      const mt = new T.MeshStandardMaterial({ color: 0xc3ccd8, metalness: 0.55, roughness: 0.38, side: T.DoubleSide }), mtSez = new T.MeshStandardMaterial({ color: 0xe0b866, metalness: 0.2, roughness: 0.6, side: T.DoubleSide });
+      const mt = new T.MeshStandardMaterial({ color: 0xffffff, vertexColors: true, metalness: 0.45, roughness: 0.38, side: T.DoubleSide }), mtSez = new T.MeshStandardMaterial({ color: 0xe0b866, metalness: 0.2, roughness: 0.6, side: T.DoubleSide });
       risorse.push(mt, mtSez);
-      let solido = null, sezioni = null;
+      let solido = null, sezioni = null, elica = null;
+      // le spire dei filetti gia fatti: un'elica con il passo del filetto sulla superficie tornita
+      const spire = () => {
+        if (elica) { gruppo.remove(elica); elica.children.forEach(c => c.geometry.dispose()); elica = null; }
+        const S = opz.segmenti || [], { nz, nr, occ, cella, zBot } = mat;
+        const zone = [];
+        for (let i = 0; i < Math.min(kOra, S.length); i++) {
+          const s = S[i]; if (!s.fil) continue;
+          const z0 = Math.min(s.z0, s.z), z1 = Math.max(s.z0, s.z), u = zone[zone.length - 1];
+          if (u && u.p === s.fil && z0 <= u.z1 + 0.5 && z1 >= u.z0 - 0.5) { u.z0 = Math.min(u.z0, z0); u.z1 = Math.max(u.z1, z1); u.x = Math.min(u.x, s.x); } else zone.push({ p: s.fil, z0, z1, x: s.x });
+        }
+        if (!zone.length) return;
+        elica = new T.Group();
+        zone.forEach(zn => {
+          const zm = (zn.z0 + zn.z1) / 2, a = Math.max(0, Math.min(nz - 1, Math.floor((zm - zBot) / cella)));
+          let b1 = -1; for (let b = 0; b < nr; b++) if (occ[a * nr + b]) b1 = b;
+          if (b1 < 0) return;
+          const r = (b1 + 1) * cella + 0.04, giri = (zn.z1 - zn.z0) / zn.p, pts = [];
+          const passi = Math.min(6000, Math.ceil(giri * 40));
+          for (let q = 0; q <= passi; q++) { const t = q / passi, z = zn.z1 - t * (zn.z1 - zn.z0), th = 2 * Math.PI * giri * t; pts.push(r * Math.sin(th), z, r * Math.cos(th)); }
+          const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pts, 3));
+          elica.add(new T.Line(g, mtElica));
+        });
+        gruppo.add(elica);
+      };
+      const mtElica = new T.LineBasicMaterial({ color: 0x8a0f2e });
+      risorse.push(mtElica, { dispose: () => { if (elica) elica.children.forEach(c => c.geometry.dispose()); } });
       ricostruisci = () => {
         const { nz, nr, occ, cella, zBot } = mat, passo = Math.max(1, Math.floor(nz / 220));
-        const zs = [], ro = [], ri = [];
+        const zs = [], ro = [], ri = [], co = [], ci = [];
+        const chi = mat.chi, perU = sv3.colori3d !== 'profondita';
         for (let a = 0; a < nz; a += passo) {
           let b0 = -1, b1 = -1;
           for (let b = 0; b < nr; b++) if (occ[a * nr + b]) { if (b0 < 0) b0 = b; b1 = b; }
           if (b0 < 0) continue;
           zs.push(zBot + (a + 0.5) * cella); ro.push((b1 + 1) * cella); ri.push(b0 * cella);
+          // chi ha tolto la cella appena fuori (e appena dentro, nel foro): il colore della superficie
+          co.push(perU && chi && b1 + 1 < nr ? chi[a * nr + b1 + 1] : 0); ci.push(perU && chi && b0 > 0 ? chi[a * nr + b0 - 1] : 0);
         }
         if (solido) { gruppo.remove(solido); solido.geometry.dispose(); solido = null; }
         if (sezioni) { gruppo.remove(sezioni); sezioni.geometry.dispose(); sezioni = null; }
         if (zs.length < 2) return;
-        const pt = [new T.Vector2(ri[0], zs[0]), new T.Vector2(ro[0], zs[0])];
-        for (let i = 0; i < zs.length; i++) pt.push(new T.Vector2(ro[i], zs[i]));
-        const u = zs.length - 1; pt.push(new T.Vector2(ri[u], zs[u]));
-        for (let i = u; i >= 0; i--) pt.push(new T.Vector2(ri[i], zs[i]));
+        const pt = [new T.Vector2(ri[0], zs[0]), new T.Vector2(ro[0], zs[0])], cs = [ci[0], co[0]];
+        for (let i = 0; i < zs.length; i++) { pt.push(new T.Vector2(ro[i], zs[i])); cs.push(co[i]); }
+        const u = zs.length - 1; pt.push(new T.Vector2(ri[u], zs[u])); cs.push(ci[u]);
+        for (let i = u; i >= 0; i--) { pt.push(new T.Vector2(ri[i], zs[i])); cs.push(ci[i]); }
         const taglio = !!sv3.sez3d;
-        solido = new T.Mesh(taglio ? new T.LatheGeometry(pt, 72, Math.PI / 2, Math.PI * 1.5) : new T.LatheGeometry(pt, 96), mt); gruppo.add(solido);
+        const geo = taglio ? new T.LatheGeometry(pt, 72, Math.PI / 2, Math.PI * 1.5) : new T.LatheGeometry(pt, 96);
+        // un colore per punto del profilo, uguale su tutto il giro: acciaio dove non ha lavorato nessuno, il colore dell'utensile dove ha tolto lui
+        { const acc = new T.Color(0xc3ccd8), pal = A.COLORI_UTENSILI.map(h => new T.Color(h)), n = pt.length, cnt = geo.attributes.position.count, col = new Float32Array(cnt * 3);
+          for (let q = 0; q < cnt; q++) { const s = cs[q % n], c = s ? pal[(s - 1) % pal.length] : acc; col[q * 3] = c.r; col[q * 3 + 1] = c.g; col[q * 3 + 2] = c.b; }
+          geo.setAttribute('color', new T.BufferAttribute(col, 3)); }
+        solido = new T.Mesh(geo, mt); gruppo.add(solido);
+        spire();
         if (!taglio) return;
         // le due facce del taglio a spicchio (a φ = π/2 e a φ = 2π)
         const pos = [], v = (r, y, fi) => [r * Math.sin(fi), y, r * Math.cos(fi)];
@@ -242,10 +287,11 @@
 
     // il percorso gia fatto dall'utensile: taglio azzurro, rapidi arancio (si spegne con il pulsante)
     let perc = null, nPerc = 0, bPerc = null;
-    if (!tor && opz.segmenti && opz.segmenti.length) {
+    if (opz.segmenti && opz.segmenti.length) {
       const S = opz.segmenti; nPerc = S.length;
       const pos = new Float32Array(nPerc * 6), col = new Float32Array(nPerc * 6), cT = new T.Color(0x3fc8ff), cR = new T.Color(0xff9a3d);
-      S.forEach((q, i) => { pos.set([q.x0, q.y0, q.z0, q.x, q.y, q.z], i * 6); const c = q.rapido ? cR : cT; col.set([c.r, c.g, c.b, c.r, c.g, c.b], i * 6); });
+      // tornio: X della scena = Z della macchina, Z della scena = raggio (davanti al pezzo, dove sta l'utensile)
+      S.forEach((q, i) => { pos.set(tor ? [q.z0, 0, q.x0 / 2, q.z, 0, q.x / 2] : [q.x0, q.y0, q.z0, q.x, q.y, q.z], i * 6); const c = q.rapido ? cR : cT; col.set([c.r, c.g, c.b, c.r, c.g, c.b], i * 6); });
       const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('color', new T.BufferAttribute(col, 3));
       const ml = new T.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.85 });
       perc = new T.LineSegments(g, ml); perc.frustumCulled = false; perc.renderOrder = 2; perc.visible = sv3.perc3d !== false; scena.add(perc); risorse.push(g, ml);
@@ -256,13 +302,14 @@
       const W = canvas.clientWidth || 340, H = canvas.clientHeight || 300;
       if (canvas.width !== Math.round(W * renderer.getPixelRatio()) || canvas.height !== Math.round(H * renderer.getPixelRatio())) { renderer.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); }
       statoConf = o2.stato || null;
+      kOra = o2.k;
       if (o2.k !== ultK || !!statoConf !== ultConf) { ricostruisci(); ultK = o2.k; ultConf = !!statoConf; }
       const px = o2.px;
+      if (perc) perc.geometry.setDrawRange(0, 2 * Math.max(0, Math.min(o2.k, nPerc)));
       if (tor) { utensile.position.set(px[2], 0, px[0] / 2); if (mandrino) mandrino.rotation.x = o2.k * 0.45; }
       else {
         const R = o2.raggio > 0 ? o2.raggio : 3, L = o2.lung > 0 ? Math.min(o2.lung, 60) : Math.max(25, 4 * R);
         utensile.forma(R, L, o2.cono || 0); utensile.position.set(px[0], px[1], px[2]);
-        if (perc) perc.geometry.setDrawRange(0, 2 * Math.max(0, Math.min(o2.k, nPerc)));
         if (porta) { porta.scale.set(mat.porta / 2, 35, mat.porta / 2); porta.position.set(px[0], px[1], px[2] + L + 17.5); }
       }
       disegna();
@@ -270,7 +317,7 @@
     function distruggi() {
       renderer.dispose(); risorse.forEach(r => r.dispose && r.dispose());
       try { renderer.forceContextLoss(); } catch (e) { /* gia perso */ }
-      canvas.remove(); hint.remove(); if (bSez) bSez.remove(); if (bPerc) bPerc.remove();
+      canvas.remove(); hint.remove(); if (bSez) bSez.remove(); if (bPerc) bPerc.remove(); bCol.remove();
     }
     if (tor) {
       bSez = document.createElement('button'); bSez.className = 'chip' + (opz.barra ? '' : ' sim-sez') + (sv3.sez3d ? ' attiva' : ''); bSez.id = 'sim-sez3d'; bSez.type = 'button';
@@ -285,6 +332,12 @@
       bPerc.addEventListener('click', () => { perc.visible = !perc.visible; sv3.perc3d = perc.visible; if (A.salva) A.salva(); bPerc.textContent = testo(); bPerc.classList.toggle('attiva', perc.visible); disegna(); });
       (opz.barra || box).appendChild(bPerc);
     }
+    // colori: per utensile (ogni utensile il suo colore, come nella barra del tempo) o per profondita / metallo
+    const bCol = document.createElement('button'); bCol.className = 'chip' + (opz.barra ? '' : ' sim-sez'); bCol.id = 'sim-colori3d'; bCol.type = 'button';
+    const testoCol = () => (sv3.colori3d === 'profondita' ? (tor ? 'Colori: metallo' : 'Colori: profondita') : 'Colori: per utensile');
+    bCol.textContent = testoCol(); bCol.classList.toggle('attiva', sv3.colori3d !== 'profondita');
+    bCol.addEventListener('click', () => { sv3.colori3d = sv3.colori3d === 'profondita' ? 'utensile' : 'profondita'; if (A.salva) A.salva(); bCol.textContent = testoCol(); bCol.classList.toggle('attiva', sv3.colori3d !== 'profondita'); ricostruisci(); disegna(); });
+    if (opz.barra) opz.barra.appendChild(bCol);
     const v3 = { canvas, hint, aggiorna, distruggi, ridisegna: disegna, get sezione() { return !!sv3.sez3d; } };
     attuale = v3;
     return v3;

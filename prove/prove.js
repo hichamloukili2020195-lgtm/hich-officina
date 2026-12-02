@@ -2083,4 +2083,29 @@ prova('profilo a tocchi: cilindri, cono (con lunghezza o angolo), arco concavo e
   assert.ok(O.profiloDaTocchi([{ tipo: 'cil', d: 20, l: 10 }, { tipo: 'arco', d: 40, l: 2, r: 3 }]).errore, 'raggio troppo piccolo per l\'arco');
   assert.ok(O.profiloDaTocchi([{ tipo: 'cil', d: 20, l: 10 }, { tipo: 'cono', d: 30 }]).errore, 'cono con un dato solo');
 });
+// ===== 2.63.0: simulazione per utensile (colori, barra del tempo, filetto) =====
+prova('materiale: ogni parte tolta sa quale utensile l\'ha tolta (tornio e fresa), anche tornando indietro', () => {
+  const tor = O.eseguiISO(['G21 G18 G99', 'T0101', 'G97 S1000 M3', 'G0 X42. Z2.', 'G1 X30. F0.2', 'G1 Z-30.', 'G0 X42.', 'G0 Z2.', 'T0202', 'G0 X32. Z2.', 'G1 X20. F0.1', 'G1 Z-10.', 'G0 X42.', 'M30'].join('\n'), { modo: 'tornio' });
+  const m = O.creaMateriale({ modo: 'tornio', S: tor.segmenti, utensile: () => ({ d: 10, l: 0 }), foro: () => 8, grezzo: { d: 40, l: 50, s: 1 }, morsa: {}, mandrino: { sp: 0 } });
+  m.vaiA(m.N);
+  assert.deepStrictEqual(m.slotT, [1, 2], 'utensili in ordine: ' + JSON.stringify(m.slotT));
+  const chi = (z, r) => { const a = Math.floor((z - m.zBot) / m.cella), b = Math.floor(r / m.cella); return m.chi[a * m.nr + b]; };
+  assert.strictEqual(chi(-20, 17), 1, 'tolto dal T1');
+  assert.strictEqual(chi(-5, 12), 2, 'tolto dal T2');
+  assert.strictEqual(chi(-40, 19.9), 0, 'materiale rimasto');
+  m.vaiA(4); assert.strictEqual(chi(-5, 12), 0, 'tornando indietro il T2 non ha ancora tagliato');
+  m.vaiA(m.N); assert.strictEqual(chi(-5, 12), 2);
+  const fre = O.eseguiISO(['G21 G90 G17', 'T1 M6', 'S2000 M3', 'G0 X10 Y10 Z5', 'G1 Z-2 F200', 'G1 X50', 'G0 Z5', 'T2 M6', 'S2000 M3', 'G0 X10 Y30 Z5', 'G1 Z-4 F200', 'G1 X50', 'G0 Z50', 'M30'].join('\n'), { modo: 'fresa' });
+  const f = O.creaMateriale({ modo: 'fresa', S: fre.segmenti, utensile: () => ({ d: 6, l: 0 }), grezzo: { lx: 60, ly: 40, lz: 10 }, morsa: {} });
+  f.vaiA(f.N);
+  const hT = (x, y) => f.hT[Math.floor((y - f.y0) / f.cella) * f.nx + Math.floor((x - f.x0) / f.cella)];
+  assert.ok(hT(30, 10) === 1 && hT(30, 30) === 2 && hT(30, 20) === 0, [hT(30, 10), hT(30, 30), hT(30, 20)].join());
+  f.vaiA(5); assert.strictEqual(hT(30, 30), 0); f.vaiA(f.N); assert.strictEqual(hT(30, 30), 2);
+});
+prova('simulazione: i movimenti di filettatura sono segnati (G32, G76, G92) con il passo', () => {
+  const r = O.eseguiISO(['G21 G18 G99', 'G97 S800 M3', 'G0 X22 Z5', 'G92 X19.4 Z-20 F1.5', 'G0 X30 Z5', 'G32 Z-20 F1.5', 'G0 X30', 'G0 Z5', 'G76 P010060 Q50 R0.02', 'G76 X18 Z-20 P1000 Q300 F1.5', 'M30'].join('\n'), { modo: 'tornio' });
+  const fil = r.segmenti.filter(q => q.fil);
+  assert.ok(fil.length >= 3 && fil.every(q => q.fil === 1.5 && !q.rapido), JSON.stringify(fil.slice(0, 3)));
+  assert.ok(!r.segmenti.some(q => q.fil && q.rapido));
+});
 console.log(process.exitCode ? 'PROVE FALLITE' : 'OK ' + n + ' prove');

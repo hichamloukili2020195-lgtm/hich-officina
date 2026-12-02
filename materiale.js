@@ -45,7 +45,10 @@
     const cella = Math.max(0.05, Math.max(sx, sy) / (opz.celle || 150));
     const nx = Math.max(1, Math.ceil(sx / cella)), ny = Math.max(1, Math.ceil(sy / cella));
     const h = new Float32Array(nx * ny);   // altezza della faccia sopra (0 = Z0)
-    Object.assign(m, { nx, ny, cella, x0, y0, x1, y1, lz, h });
+    const hT = new Uint8Array(nx * ny);    // quale utensile ha tagliato per ultimo la cella (posto in m.slotT, 0 = nessuno)
+    const slotT = [], slotDi = t => { let i = slotT.indexOf(t); if (i < 0) { slotT.push(t); i = slotT.length - 1; } return Math.min(255, i + 1); };
+    let slot = 0;
+    Object.assign(m, { nx, ny, cella, x0, y0, x1, y1, lz, h, hT, slotT });
     if (m.ipotizzato) m.note.push('Grezzo ipotizzato: ' + n(sx) + ' x ' + n(sy) + ' x ' + n(lz) + ' mm, faccia sopra a Z0. Scrivi le misure vere nel grezzo per un controllo piu giusto.');
     const livello = m.ipotizzato ? 'avviso' : 'errore';
     const segnalati = new Set();
@@ -74,7 +77,7 @@
           const zt = (L2 > 1e-12 ? az + t * (bz - az) : zMin) + (cono ? cono * Math.sqrt(q2) : 0);
           const k = j * nx + i, v = h[k];
           if (v > massimo) massimo = v;
-          if (zt < v) h[k] = zt;
+          if (zt < v) { h[k] = zt; hT[k] = slot; }
         }
       }
       return massimo;
@@ -125,7 +128,7 @@
       return null;
     };
     const ogni = Math.max(400, Math.ceil(N / 48));
-    const cp = [{ k: 0, h: new Float32Array(h) }];
+    const cp = [{ k: 0, h: new Float32Array(h), hT: new Uint8Array(hT) }];
     for (let i = 0; i < N; i++) {
       const s = S[i], R = raggioDi(s.t), U = utensili[s.t];
       { const u = urti(s, R, U); if (u) segnala(s.riga, u + (MO.ipotizzata && /ganascia/.test(u) ? ' (morsa ipotizzata)' : ''), MO.ipotizzata && /ganascia/.test(u) ? 'avviso' : liv2); }
@@ -133,16 +136,17 @@
         const d = rapidoDentro(s, R, U.cono);
         if (d) segnala(s.riga, 'rapido dentro il materiale: la fresa T' + s.t + ' (D' + n(U.d) + (U.ipotizzato ? ', diametro ipotizzato' : '') + ') arriva a Z ' + n(d.z) + ' in X ' + n(d.x) + ' Y ' + n(d.y) + ' dove il pezzo e ancora a Z ' + n(d.mx));
       } else {
+        slot = slotDi(s.t);
         taglia(s, R, U.cono);
       }
-      if ((i + 1) % ogni === 0 && i + 1 < N) cp.push({ k: i + 1, h: new Float32Array(h) });
+      if ((i + 1) % ogni === 0 && i + 1 < N) cp.push({ k: i + 1, h: new Float32Array(h), hT: new Uint8Array(hT) });
     }
     let applicati = N;
     m.vaiA = k => {
       k = Math.max(0, Math.min(N, Math.round(k)));
       if (k === applicati) return;
-      if (k < applicati) { let c = cp[0]; for (const q of cp) if (q.k <= k) c = q; h.set(c.h); applicati = c.k; }
-      for (; applicati < k; applicati++) { const s = S[applicati]; if (!s.rapido) taglia(s, raggioDi(s.t), utensili[s.t].cono); }
+      if (k < applicati) { let c = cp[0]; for (const q of cp) if (q.k <= k) c = q; h.set(c.h); hT.set(c.hT); applicati = c.k; }
+      for (; applicati < k; applicati++) { const s = S[applicati]; if (!s.rapido) { slot = slotDi(s.t); taglia(s, raggioDi(s.t), utensili[s.t].cono); } }
     };
     m.altezza = (x, y) => { const i = Math.floor((x - x0) / cella), j = Math.floor((y - y0) / cella); return i < 0 || j < 0 || i >= nx || j >= ny ? null : h[j * nx + i]; };
     return m;
@@ -163,7 +167,10 @@
     const cella = Math.max(0.05, Math.max(R, zTop - zBot) / (opz.celle || 380));
     const nz = Math.max(1, Math.ceil((zTop - zBot) / cella)), nr = Math.max(1, Math.ceil(R / cella));
     const occ = new Uint8Array(nz * nr).fill(1);   // indice iz * nr + ir (z dal basso, raggio dall'asse)
-    Object.assign(m, { nz, nr, cella, zBot, zTop, R, occ, rn: T.rn });
+    const chi = new Uint8Array(nz * nr);          // quale utensile ha tolto la cella (posto in m.slotT, 0 = nessuno)
+    const slotT = [], slotDi = t => { let i = slotT.indexOf(t); if (i < 0) { slotT.push(t); i = slotT.length - 1; } return Math.min(255, i + 1); };
+    let slot = 0;
+    Object.assign(m, { nz, nr, cella, zBot, zTop, R, occ, chi, slotT, rn: T.rn });
     if (m.ipotizzato) m.note.push('Grezzo ipotizzato: diametro ' + n(R * 2) + ' mm (il piu grande lavorato), da Z' + n(zBot) + ' a Z' + n(zTop) + '. Scrivi il grezzo vero per un controllo piu giusto.');
     const livello = m.ipotizzato ? 'avviso' : 'errore';
     const segnalati = new Set();
@@ -171,7 +178,7 @@
     const zi = z => Math.floor((z - zBot) / cella), ri = r => Math.floor(r / cella);
     const zSu = z => Math.ceil((z - zBot) / cella - 0.5), rSu = r => Math.ceil(r / cella - 0.5), rGiu = r => Math.floor(r / cella - 0.5);
     const pieno = (z, r) => { const a = zi(z), b = ri(r); return a >= 0 && b >= 0 && a < nz && b < nr && occ[a * nr + b] === 1; };
-    const vuota = (a, b0, b1) => { b0 = Math.max(0, b0); b1 = Math.min(nr - 1, b1); for (let b = b0; b <= b1; b++) occ[a * nr + b] = 0; };
+    const vuota = (a, b0, b1) => { b0 = Math.max(0, b0); b1 = Math.min(nr - 1, b1); for (let b = b0; b <= b1; b++) { const q = a * nr + b; if (occ[q]) { occ[q] = 0; chi[q] = slot; } } };
     const latoT = new Map();
     const taglia = (s) => {
       const z0 = s.z0, z1 = s.z, r0 = Math.abs(s.x0) / 2, r1 = Math.abs(s.x) / 2;
@@ -241,19 +248,19 @@
       return null;
     };
     const ogni = Math.max(400, Math.ceil(N / 40));
-    const cp = [{ k: 0, occ: new Uint8Array(occ) }];
+    const cp = [{ k: 0, occ: new Uint8Array(occ), chi: new Uint8Array(chi) }];
     for (let i = 0; i < N; i++) {
       const s = S[i];
       { const u = griffe(s); if (u) segnala(s.riga, u, 'errore'); }
-      if (s.rapido) { const d = rapidoDentro(s); if (d) segnala(s.riga, 'rapido dentro il materiale: l\'utensile T' + s.t + ' arriva a X ' + n(d.x) + ' Z ' + n(d.z) + ' dove c\'e ancora il grezzo'); } else taglia(s);
-      if ((i + 1) % ogni === 0 && i + 1 < N) cp.push({ k: i + 1, occ: new Uint8Array(occ) });
+      if (s.rapido) { const d = rapidoDentro(s); if (d) segnala(s.riga, 'rapido dentro il materiale: l\'utensile T' + s.t + ' arriva a X ' + n(d.x) + ' Z ' + n(d.z) + ' dove c\'e ancora il grezzo'); } else { slot = slotDi(s.t); taglia(s); }
+      if ((i + 1) % ogni === 0 && i + 1 < N) cp.push({ k: i + 1, occ: new Uint8Array(occ), chi: new Uint8Array(chi) });
     }
     let applicati = N;
     m.vaiA = k => {
       k = Math.max(0, Math.min(N, Math.round(k)));
       if (k === applicati) return;
-      if (k < applicati) { let c = cp[0]; for (const q of cp) if (q.k <= k) c = q; occ.set(c.occ); applicati = c.k; }
-      for (; applicati < k; applicati++) { const s = S[applicati]; if (!s.rapido) taglia(s); }
+      if (k < applicati) { let c = cp[0]; for (const q of cp) if (q.k <= k) c = q; occ.set(c.occ); chi.set(c.chi); applicati = c.k; }
+      for (; applicati < k; applicati++) { const s = S[applicati]; if (!s.rapido) { slot = slotDi(s.t); taglia(s); } }
     };
     return m;
   }

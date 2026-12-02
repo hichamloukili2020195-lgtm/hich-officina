@@ -36,6 +36,10 @@
       if (soloPro3d) schede.appendChild(el('button', { id: 'sim-3d-pro', type: 'button', html: '3D <span class="pro-badge in-riga">PRO</span>', onclick: () => A.pro.chiedi('Vista 3D') }));
       const cursore = el('input', { type: 'range', min: 0, max: N, value: N, id: 'f-passo', style: 'width:100%;accent-color:var(--accento)', 'aria-label': 'Avanzamento della simulazione' });
       const stato = el('div', { class: 'chiamata', style: 'white-space:pre-wrap;font-size:13px' });
+      // barra del tempo: un pezzo per utensile, largo quanto il suo tempo, con il colore dell'utensile; errori in rosso.
+      // Un tocco salta in quel punto. (Si costruisce dopo, quando ci sono i tempi.)
+      const linea = el('div', { class: 'sim-linea', id: 'sim-linea', role: 'group', 'aria-label': 'Tempo per utensile: tocca per andare in quel punto' });
+      let lineaCur = null, totLinea = 0;
       // commento: cosa sta facendo la macchina in questa riga (frase della spiegazione, con il passo dentro il ciclo)
       const commento = el('div', { class: 'sim-commento', 'aria-live': 'polite' });
       const spieg = !P.macro && O.spiegaRighe && r.righe.length <= 20000 ? O.spiegaRighe(P.testo, r.modo) : null;
@@ -80,7 +84,35 @@
       const info = el('div', { class: 'dro-info' });
       const righe = el('div', { class: 'sim-righe', 'aria-label': 'Righe del programma' });
       const NR = Math.min(r.righe.length, 3000);
+      // errori e avvisi del controllo, riga per riga (il primo, il piu grave)
+      const segnRiga = new Map();
+      (r.segnalazioni || []).filter(x => x.riga >= 0 && x.livello !== 'nota').forEach(x => { const g = segnRiga.get(x.riga); if (!g || (g.livello !== 'errore' && x.livello === 'errore')) segnRiga.set(x.riga, x); });
       righe.innerHTML = r.righe.slice(0, NR).map((x, i) => '<div data-r="' + i + '"><span class="n">' + (i + 1) + '</span><span>' + (A.colora ? A.colora(x) : esc(x)) + '</span></div>').join('');
+      segnRiga.forEach((x, q) => { const d = righe.querySelector('[data-r="' + q + '"]'); if (d) { d.classList.add(x.livello === 'errore' ? 'sim-err' : 'sim-avv'); d.title = x.testo; } });
+      {
+        totLinea = tcum[N] > 0 ? tcum[N] : N;
+        const tempo = i => (tcum[N] > 0 ? tcum[i] : i);
+        const slotDi = t => { const L = mat && mat.slotT ? mat.slotT : []; const i = L.indexOf(t); return i >= 0 ? i + 1 : 0; };
+        const pezzi = [];
+        for (let i = 0; i < N; i++) { const t = S[i].t || 0, u = pezzi[pezzi.length - 1]; if (u && u.t === t) u.k1 = i + 1; else pezzi.push({ t, k0: i, k1: i + 1 }); }
+        pezzi.forEach(p => {
+          const w = 100 * (tempo(p.k1) - tempo(p.k0)) / (totLinea || 1), sl = slotDi(p.t);
+          if (w <= 0) return;
+          linea.appendChild(el('span', { class: 'sim-linea-pezzo', 'data-t': p.t, style: 'left:' + (100 * tempo(p.k0) / (totLinea || 1)) + '%;width:' + w + '%;background:' + (sl && A.coloreUtensile ? A.coloreUtensile(sl) : 'var(--bordo)'), testo: w > 9 ? 'T' + p.t : '' }));
+        });
+        segnRiga.forEach((x, q) => {
+          if (x.livello !== 'errore') return;
+          let i = 0; while (i < N && S[i].riga < q) i++;
+          if (i >= N && !(N && S[N - 1].riga === q)) return;
+          linea.appendChild(el('span', { class: 'sim-linea-err', title: 'Riga ' + (q + 1) + ': ' + x.testo, style: 'left:' + (100 * tempo(Math.min(i, N)) / (totLinea || 1)) + '%' }));
+        });
+        lineaCur = el('span', { class: 'sim-linea-ora' }); linea.appendChild(lineaCur);
+        linea.addEventListener('click', e => {
+          const b = linea.getBoundingClientRect(), f = Math.max(0, Math.min(1, (e.clientX - b.left) / (b.width || 1))), obiettivo = f * totLinea;
+          let a = 0, z = N; while (a < z) { const m2 = (a + z) >> 1; if (tempo(m2) < obiettivo) a = m2 + 1; else z = m2; }
+          ferma(); vai(Math.max(0, Math.min(N, a)));
+        });
+      }
       const pannello = el('div', { class: 'sim-pannello' }, [el('div', { class: 'dro' }, [tor ? null : quota('X'), tor ? quota('X') : quota('Y'), quota('Z')].filter(Boolean)), el('div', { class: 'dro-sotto' }, [giriBox, info]), righe]);
       if (tor) pannello.firstChild.insertBefore(el('div', { class: 'dro-nota', testo: 'X in diametro' }), pannello.firstChild.firstChild);
       const opzRiga = [];   // le opzioni della simulazione stanno tutte in una riga
@@ -102,7 +134,7 @@
       opzVisibili();
       const testa = el('div', { class: 'sim-testa' }, [schede, bOpz]);
       const statoRiga = el('div', { class: 'sim-stato' }, [stato, el('div', { class: 'ctrl sim-vel' }, [vel])]);
-      m.appendChild(el('div', { class: 'sim-griglia' }, [el('div', { class: 'sim-sinistra' }, [testa, opzBox, telaBox, cursore, comandi, statoRiga, commento]), pannello]));
+      m.appendChild(el('div', { class: 'sim-griglia' }, [el('div', { class: 'sim-sinistra' }, [testa, opzBox, telaBox, linea, cursore, comandi, statoRiga, commento]), pannello]));
       let rigaVista = -1;
       const aggiornaPannello = (cur, px, riga) => {
         if (tor) { dro.X.textContent = fmt(px[0], 3); dro.Z.textContent = fmt(px[2], 3); }
@@ -196,7 +228,11 @@
         stato.textContent = 'Riga ' + (riga + 1) + ':  ' + (r.righe[riga] || '').trim() + '\n' +
           (modo === 'tornio' ? 'X' + fmt(px[0], 3) + '  Z' + fmt(px[2], 3) : 'X' + fmt(px[0], 3) + '  Y' + fmt(px[1], 3) + '  Z' + fmt(px[2], 3)) +
           '   T' + (cur.t || 0) + '  F' + fmt(cur.f, 3) + '   ' + k + ' / ' + N + '\nTempo ' + mmss(fraz > 0 ? tSim : tcum[k]) + ' / ' + mmss(tcum[N]);
-        commento.textContent = commentoDi(k > 0 ? k - 1 : 0, riga);
+        // una riga con un errore o un avviso del controllo: il messaggio al posto della spiegazione, in rosso o in giallo
+        const seg = segnRiga.get(riga);
+        commento.textContent = seg ? (seg.livello === 'errore' ? 'Errore: ' : 'Attenzione: ') + seg.testo : commentoDi(k > 0 ? k - 1 : 0, riga);
+        commento.classList.toggle('sim-err', !!(seg && seg.livello === 'errore')); commento.classList.toggle('sim-avv', !!(seg && seg.livello !== 'errore'));
+        if (lineaCur) lineaCur.style.left = (100 * (fraz > 0 ? tSim : tcum[k]) / (totLinea || 1)) + '%';
       };
       const disegna = () => {
         // vista 3D vera (three.js) al posto del disegno 2D
@@ -208,7 +244,7 @@
         });
         const tre = N && sv.vista === 'iso' && puo3d() && window.THREE && (v3 || (v3 = A.crea3D(telaBox, mat, { segmenti: sv.centro && r.segmentiCentro ? r.segmentiCentro : r.segmenti, barra: opzBox })));
         cv.style.display = tre ? 'none' : '';
-        if (v3) { v3.canvas.style.display = tre ? '' : 'none'; v3.hint.style.display = tre ? '' : 'none'; opzBox.querySelectorAll('#sim-sez3d, #sim-perc3d').forEach(bs => { bs.style.display = tre ? '' : 'none'; }); opzVisibili(); }
+        if (v3) { v3.canvas.style.display = tre ? '' : 'none'; v3.hint.style.display = tre ? '' : 'none'; opzBox.querySelectorAll('#sim-sez3d, #sim-perc3d, #sim-colori3d').forEach(bs => { bs.style.display = tre ? '' : 'none'; }); opzVisibili(); }
         if (tre) {
           const { cur: c3, px: p3 } = posizione();
           mat.vaiA(k);

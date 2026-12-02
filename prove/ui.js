@@ -1326,6 +1326,34 @@ const server = http.createServer((q, r) => {
     await c6.close();
   }
 
+  // ===== 2.63.0: simulazione per utensile: barra del tempo, errori sulla riga, colori =====
+  {
+    await pg.evaluate(() => {
+      const t = ['%', 'O0300', 'G21 G18 G99', 'T0101', 'G50 S2500', 'G96 S180 M3', 'G0 X52. Z2.', 'G1 X40. F0.2', 'G1 Z-40.', 'G0 X52.', 'G0 Z2.', 'T0202', 'G97 S600 M3', 'G0 X34. Z2.', 'G0 Z-20.', 'G1 X30. F0.05', 'G0 X60.', 'G0 X100. Z50.', 'M30', '%'].join('\n');
+      App.param.sim = { testo: t, modo: 'tornio', titolo: 'prova', ingombri: { gtd: '50', gtl: '60', gts: '1' } };
+    });
+    await vai('simula'); await pg.waitForTimeout(400);
+    const pezzi = await pg.$$eval('.sim-linea-pezzo', x => x.map(e => e.dataset.t));
+    ok(pezzi.join() === '1,2', 'barra del tempo per utensile: ' + pezzi.join());
+    ok((await pg.$$eval('.sim-linea-err', x => x.length)) >= 1, 'errore (rapido nel materiale) segnato sulla barra del tempo');
+    ok((await pg.$$eval('.sim-righe .sim-err', x => x.map(e => e.dataset.r))).includes('14'), 'riga con l\'errore segnata in rosso nel programma');
+    // tocco sulla barra: si va li (a meta circa)
+    const bb = await (await pg.$('#sim-linea')).boundingBox();
+    await pg.mouse.click(bb.x + bb.width * 0.3, bb.y + bb.height / 2); await pg.waitForTimeout(150);
+    const k = await pg.$eval('#f-passo', e => Number(e.value)), N = await pg.$eval('#f-passo', e => Number(e.max));
+    ok(k > 0 && k < N, 'tocco sulla barra del tempo: ' + k + ' / ' + N);
+    // arrivati sulla riga dell'errore il commento lo dice
+    await pg.evaluate(() => { const r = document.querySelector('.sim-righe [data-r="14"]'); if (r) r.click(); }); await pg.waitForTimeout(150);
+    ok(await pg.$('.sim-commento.sim-err') && /Errore/.test(await pg.textContent('.sim-commento')), 'commento in rosso sulla riga con errore: ' + await pg.textContent('.sim-commento'));
+    if (await pg.evaluate(() => !!App.webgl3d)) {
+      await pg.click('.schede button[data-id="iso"]').catch(() => {}); await pg.waitForTimeout(400);
+      if (!(await pg.isVisible('#sim-opz-box'))) await pg.click('#sim-opzioni');
+      await pg.waitForFunction(() => !!document.querySelector('#sim-colori3d'), null, { timeout: 5000 }).catch(() => {});
+      ok(await pg.$('#sim-colori3d'), 'pulsante dei colori per utensile');
+      if (await pg.$('#sim-colori3d')) { const c0 = await pg.textContent('#sim-colori3d'); await pg.click('#sim-colori3d'); await pg.waitForTimeout(100); ok((await pg.textContent('#sim-colori3d')) !== c0, 'cambio dei colori'); await pg.click('#sim-colori3d'); }
+    }
+  }
+
   // ===== 2.62.0: ogni gruppo il suo colore (schede, barra in basso, testata) =====
   {
     const col = async h => { await vai(h); await pg.waitForTimeout(120); return pg.evaluate(() => ({ g: document.body.dataset.gruppo, barra: getComputedStyle(document.querySelector('nav#barra button.attiva')).color, tessera: document.querySelector('.tessere[data-gruppo]') ? getComputedStyle(document.querySelector('.tessera .ic')).color : '' })); };

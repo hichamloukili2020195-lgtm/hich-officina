@@ -156,8 +156,10 @@
       const n = st.s * 1000 / (Math.PI * d);
       return st.giriMax ? Math.min(n, st.giriMax) : n;
     };
+    let filettando = 0;   // passo, mentre si fa un filetto (G32, G76, G92): il movimento lo porta con se (per disegnare le spire)
     function muovi(x, y, z, rapido, riga, taglio) {
       const s = { x0: st.x, y0: st.y, z0: st.z, x, y, z, rapido, riga, t: st.t, comp: st.comp || 0, f: st.f, n: Math.round(st.g96 ? giriAttuali(x) : st.s), g96: st.g96, taglio: !!taglio };
+      if (filettando && !rapido) s.fil = filettando;
       const l = Math.hypot((x - st.x) / (tornio ? 2 : 1), y - st.y, z - st.z);
       if (l < 1e-9) return;
       segmenti.push(s);
@@ -469,7 +471,9 @@
         for (let k = 0; k < fin; k++) prof.push(h);
         prof.forEach(p => {
           muovi(xs - sg * 2 * p, st.y, z0, true, riga);
+          filettando = st.f;
           muovi(xf + sg * 2 * h - sg * 2 * p, st.y, zf, false, riga, true);
+          filettando = 0;
           muovi(x0, st.y, zf, true, riga);
           muovi(x0, st.y, z0, true, riga);
         });
@@ -497,7 +501,9 @@
         // cilindratura (G90) e filettatura (G92): entra in X, taglia fino a Z, esce in X (G92 in rapido), torna a Z
         const fil = gg === 92;
         muovi(xf + 2 * r, st.y, z0, true, riga);
+        if (fil) filettando = st.f;
         muovi(xf, st.y, zf, false, riga, true);
+        filettando = 0;
         muovi(x0, st.y, zf, fil, riga, !fil);
         muovi(x0, st.y, z0, true, riga);
       }
@@ -704,7 +710,7 @@
         const g = mossa !== null ? mossa : st.moto;
         if (g === 0) muovi(x, y, z, true, riga);
         else if (g === 1 || g === 32 || g === 31) {
-          if (g === 32) { const pf = w.F !== undefined ? w.F : (w.E !== undefined ? w.E : st.f); muovi(x, y, z, false, riga, true); if (!(pf > 0)) avvisa('filettatura senza passo F', riga); }
+          if (g === 32) { const pf = w.F !== undefined ? w.F : (w.E !== undefined ? w.E : st.f); filettando = pf > 0 ? pf : 0; muovi(x, y, z, false, riga, true); filettando = 0; if (!(pf > 0)) avvisa('filettatura senza passo F', riga); }
           else muovi(x, y, z, false, riga, true);
           if (g === 31) { st.saltoX = x; st.saltoY = y; st.saltoZ = z; avvisa('G31 tastatura: simulata come se il tastatore toccasse alla fine della corsa', riga); }
         } else if (g === 2 || g === 3) arco(x, y, z, g === 2, w, riga);

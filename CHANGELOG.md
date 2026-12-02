@@ -2,6 +2,16 @@
 
 Hich-Officina: una voce per versione, la piu recente in alto.
 
+## 2.63.0 - Simulazione per utensile
+- **Pezzo colorato per utensile**: nella vista 3D ogni utensile ha il suo colore sulla parte che ha lavorato (tornio e fresa), l'acciaio grezzo resta grigio. Il pulsante nelle opzioni passa ai colori di prima (metallo al tornio, profondita alla fresa).
+- **Spire dei filetti**: al tornio i filetti gia fatti (G32, G76, G92) si vedono con l'elica al passo del filetto.
+- **Percorso dell'utensile anche nel 3D del tornio** (taglio azzurro, rapidi arancio), come alla fresa.
+- **Barra del tempo per utensile** sopra il cursore: un pezzo per utensile (T1, T2...), largo quanto il suo tempo e con il suo colore; gli errori del controllo sono segni rossi; un tocco porta la simulazione in quel punto.
+- **Errori sulla riga**: nel programma della simulazione le righe con un errore sono in rosso (avvisi in giallo); quando la simulazione ci arriva il commento mostra il messaggio.
+- Il materiale ricorda quale utensile ha tolto ogni parte (anche tornando indietro); i movimenti di filettatura portano il passo.
+- Prove: utensile per ogni parte tolta (tornio e fresa, avanti e indietro), filettature segnate, barra del tempo, segni degli errori, tocco sulla barra, riga in rosso e commento, pulsante dei colori.
+- Non provato: telefono vero (velocita del 3D con i colori su telefoni vecchi).
+
 ## 2.62.0 - Piu colore: ogni gruppo il suo
 - Ogni gruppo ha il suo colore: Disegna blu, Controlla verde, Calcola arancio, Archivio viola. Le schede delle funzioni hanno il bordo e l'icona del colore del gruppo e una sfumatura; la barra in basso e la testata prendono il colore del gruppo della schermata aperta. Anche nel tema chiaro.
 - Prove: il gruppo della schermata, colori diversi tra i gruppi, la home senza gruppo.

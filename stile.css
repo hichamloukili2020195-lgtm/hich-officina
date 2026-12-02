@@ -884,3 +884,13 @@ body:not([data-gruppo=home]) header{background:linear-gradient(180deg,color-mix(
 .tessere[data-gruppo=archivio]{--tg:var(--g-officina)}
 .tessere[data-gruppo] .tessera{background:linear-gradient(160deg,color-mix(in srgb,var(--tg) 9%,var(--riga)),var(--riga) 60%)}
 @media (prefers-color-scheme: light){:root:not([data-theme="dark"]):not([data-tema="scuro"]){--g-disegna:#1558c4}}
+
+/* ===== 2.63: simulazione per utensile ===== */
+.sim-linea{position:relative;height:26px;margin:10px 0 4px;border-radius:8px;background:var(--campo);border:1px solid var(--bordo);overflow:hidden;cursor:pointer}
+.sim-linea-pezzo{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font:700 11px var(--font);color:#10141c;border-right:1px solid rgba(0,0,0,.35);opacity:.9;overflow:hidden;white-space:nowrap}
+.sim-linea-err{position:absolute;top:0;bottom:0;width:3px;margin-left:-1px;background:var(--errore);box-shadow:0 0 6px var(--errore)}
+.sim-linea-ora{position:absolute;top:-2px;bottom:-2px;width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 4px rgba(0,0,0,.8);pointer-events:none}
+.sim-righe .sim-err{outline:1.5px solid var(--errore);outline-offset:-1.5px;background:color-mix(in srgb,var(--errore) 14%,transparent)}
+.sim-righe .sim-avv{background:color-mix(in srgb,var(--avviso) 12%,transparent)}
+.sim-commento.sim-err{border-color:var(--errore);background:color-mix(in srgb,var(--errore) 16%,var(--riga))}
+.sim-commento.sim-avv{border-color:var(--avviso);background:color-mix(in srgb,var(--avviso) 14%,var(--riga))}
