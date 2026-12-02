@@ -2,6 +2,12 @@
 
 Hich-Officina: una voce per versione, la piu recente in alto.
 
+## 2.60.1 - Quote gialle: si scelgono con un tocco
+- Corretto: le quote gialle non si riuscivano a scegliere. Ora basta **toccare il puntino** (senza premere altro): la quota e scelta e poi tocchi la linea verde. Il puntino e piu grande (cerchio bianco) e **ha il valore scritto accanto**; l'area del tocco e di 26 pixel dello schermo. Un tratto a mano libera che parte vicino a un puntino resta un tratto.
+- Il testo di aiuto del passo 3 spiega come fare; "Usa le quote gialle" resta per chi vuole il modo fisso.
+- Prove: tocco di dito vero sul puntino (un po' fuori centro) senza premere il pulsante, poi sulla linea, scelta tra diametro e lunghezza.
+- Non provato: telefono vero.
+
 ## 2.60.0 - Cambio lingua: italiano e inglese
 - **Lingua** nelle Impostazioni (la prima voce): Automatica (segue il telefono), Italiano, English. La pagina si ricarica nella lingua scelta; i dati restano.
 - **Come funziona**: `lingua.js` traduce quello che compare sullo schermo con un dizionario per lingua (`lingua_en.js`, circa 2400 voci): menu, pulsanti, campi, messaggi del controllo, spiegazioni delle righe, calcoli, tabelle. Un testo senza traduzione resta in italiano, mai un buco. I numeri nei testi si gestiscono con modelli (`Riga {}` -> `Line {}`), le note lunghe si traducono frase per frase. In inglese anche i numeri usano il punto decimale.

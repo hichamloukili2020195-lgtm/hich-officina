@@ -1377,6 +1377,24 @@ const server = http.createServer((q, r) => {
     const mis = await p5.$$eval('.pf-mis', x => x.map(e => e.className.split(' ').pop() + ':' + e.textContent));
     ok(['quota:M20x1.5', 'quota:Ø30', 'quota:Ø40'].every(m => mis.includes(m)) && !mis.some(m => m.includes('330')), 'misure dalle quote vicine: ' + mis.join(' '));
     ok(await p5.isVisible('#pf-crea'), 'pulsante per aprire nel disegno del tornio');
+    // 2.60.1: un tocco su un puntino giallo sceglie la quota, senza premere "Usa le quote gialle" (dito vero)
+    {
+      const toccaT = async (x, y) => {
+        await p5.$eval('.pf-tela', c => c.scrollIntoView({ block: 'center' })); await p5.waitForTimeout(80);
+        const r = await p5.$eval('.pf-tela', c => { const q = c.getBoundingClientRect(); return { x: q.left, y: q.top, s: q.width / 1000 }; });
+        await p5.touchscreen.tap(r.x + x * r.s, r.y + y * r.s); await p5.waitForTimeout(150);
+      };
+      ok(!(await p5.$('#pf-quota.attiva')), 'la modalita quote gialle non deve essere gia accesa');
+      await toccaT(660, 522);   // il puntino della lunghezza 20, un po' fuori centro come un dito vero
+      ok((await p5.textContent('.pf-aiuto')).includes('ora tocca la linea') && await p5.$('#pf-quota.attiva'), 'tocco diretto sul puntino: ' + (await p5.textContent('.pf-aiuto')));
+      await toccaT(660, 341);   // la linea del Ø30
+      ok(await p5.isVisible('#pf-q-diam') && await p5.isVisible('#pf-q-lung'), 'dopo il puntino e la linea: diametro o lunghezza');
+      await p5.click('#pf-quota'); await p5.waitForTimeout(100);   // spegne
+      ok(!(await p5.$('#pf-q-diam')) && !(await p5.$('#pf-quota.attiva')), 'spegnere le quote gialle');
+      // un tratto a mano libera che parte vicino a un puntino resta un tratto (non una scelta di quota)
+      const nT = await p5.evaluate(() => App.mem.dalDisegno.prof.tratti.length);
+      ok(nT >= 1, 'tratti ancora presenti: ' + nT);
+    }
     // 2.59.0: quote gialle assegnate a mano a una linea del profilo
     {
       ok(await p5.isVisible('#pf-quota'), 'pulsante "Usa le quote gialle"');

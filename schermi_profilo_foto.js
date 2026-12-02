@@ -79,8 +79,10 @@
         if (q.stato === 'no') return;
         g.fillStyle = usate.has(q.id) ? col('--ok') : vicine.has(q.id) ? col('--avviso') : 'rgba(150,160,180,0.6)';
         const qx = X(q.x * iw(img)), qy = Y(q.y * ih(img));
-        g.beginPath(); g.arc(qx, qy, scegliQuota ? 7 : usate.has(q.id) ? 5 : 3.5, 0, 7); g.fill();
-        if (scegliQuota) {   // si legge il valore accanto al puntino, per scegliere quello giusto
+        const gialla = !usate.has(q.id) && vicine.has(q.id), alPasso3 = !!(mod && mod.vertici.length > 1);
+        g.beginPath(); g.arc(qx, qy, scegliQuota || (gialla && alPasso3) ? 7 : usate.has(q.id) ? 5 : 3.5, 0, 7); g.fill();
+        if (gialla && alPasso3) { g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.beginPath(); g.arc(qx, qy, 7, 0, 7); g.stroke(); }
+        if (scegliQuota || (gialla && alPasso3)) {   // si legge il valore accanto al puntino, per scegliere quello giusto
           const tx = String(q.testo || valoreQuota(q));
           g.font = '700 13px system-ui'; g.textAlign = 'left'; g.lineWidth = 3; g.strokeStyle = 'rgba(11,18,32,0.9)'; g.strokeText(tx, qx + 9, qy + 4); g.fillStyle = '#fff'; g.fillText(tx, qx + 9, qy + 4);
         }
@@ -141,6 +143,8 @@
       // il tocco sull'asse (o sulla misura da scrivere) vale quando si alza il dito: se nel frattempo arriva il
       // secondo dito per ingrandire, non conta
       if (scegliScala || scegliQuota || (P.modo === 'tornio' && !(P.asseY > 0))) { colpo = { p, x: e.clientX, y: e.clientY }; return; }
+      // un tocco su un puntino giallo sceglie quella quota (senza premere altro); se il dito scorre e un tratto a mano libera
+      if (P.modo === 'tornio' && mod && quotaSotto(p)) colpo = { p, x: e.clientX, y: e.clientY, quota: true };
       tratto = [p];
     });
     tela.addEventListener('pointermove', e => {
@@ -160,7 +164,8 @@
       dita.delete(e.pointerId);
       if (pinch) { if (dita.size < 2) pinch = null; colpo = null; return; }
       if (colpo && e.type === 'pointerup') {
-        const p = colpo.p; colpo = null;
+        const p = colpo.p, daPuntino = colpo.quota; colpo = null;
+        if (daPuntino) { tratto = null; scegliQuota = true; scegliScala = false; quotaScelta = null; toccaQuota(p); return; }
         if (scegliScala) { tocca(p); return; }
         if (scegliQuota) { toccaQuota(p); return; }
         if (P.modo === 'tornio' && !(P.asseY > 0)) {   // passo 1: l'asse
@@ -207,6 +212,13 @@
       return meglio && dm <= 25 * perSchermo(ctx.img()) ? meglio : null;
     };
     const valoreQuota = q => (q.tipo === 'filetto' ? q.d : q.valore);
+    /** La quota letta piu vicina al punto p (coordinate della foto), se sta entro un tocco di dito (26 pixel dello schermo). */
+    const quotaSotto = p => {
+      const img = ctx.img(); if (!img) return null;
+      const raggio = 26 * perSchermo(img); let q = null, dm = Infinity;
+      (ctx.quote() || []).forEach(c => { if (c.stato === 'no') return; const d = Math.hypot(c.x * iw(img) - p.x, c.y * ih(img) - p.y); if (d < dm) { dm = d; q = c; } });
+      return q && dm <= raggio ? q : null;
+    };
     const assegna = (q, lato, kind) => {
       const v = valoreQuota(q);
       const mx = (lato.a.x + lato.b.x) / 2, my = (lato.a.y + lato.b.y) / 2;
@@ -218,7 +230,7 @@
     };
     const toccaQuota = p => {
       if (!mod) return;
-      const img = ctx.img(), raggio = 22 * perSchermo(img);
+      const img = ctx.img(), raggio = 26 * perSchermo(img);
       // prima un puntino: vince il piu vicino; se c'e gia una quota scelta e il tocco e su una linea, vale la linea
       let q = null, dq = Infinity;
       (ctx.quote() || []).forEach(c => { if (c.stato === 'no') return; const d = Math.hypot(c.x * iw(img) - p.x, c.y * ih(img) - p.y); if (d < dq) { dq = d; q = c; } });
@@ -278,7 +290,7 @@
       aiuto.textContent = scegliQuota && passo === 3 ? testoQuota() : (passo === 1 ? 'Tocca la linea dell\'asse del pezzo (tratto e punto): l\'app la trova anche se tocchi vicino.'
         : passo === 2 ? (P.modo === 'tornio' ? 'Ripassa col dito il contorno del pezzo sopra l\'asse, dalla testa al mandrino. Anche a mano libera: l\'app raddrizza le linee. Con due dita ingrandisci; puoi staccare il dito e continuare.'
           : 'Ripassa col dito il contorno del pezzo, tutto intorno, e torna al punto di partenza. Con due dita ingrandisci.')
-          : 'La linea verde e il profilo corretto. Se non va: Annulla l\'ultimo tratto e ripassa quel pezzo.');
+          : 'La linea verde e il profilo corretto. Se non va: Annulla l\'ultimo tratto e ripassa quel pezzo. Per usare una quota gialla (con il valore accanto) toccala, poi tocca la linea verde a cui si riferisce.');
       if (!ris) return;
       if (ris.errore) {
         esito.appendChild(A.info(A.esc(ris.errore), 'avviso'));
