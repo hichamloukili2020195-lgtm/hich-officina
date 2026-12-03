@@ -1,5 +1,5 @@
 // Cache per usare l'app senza rete. Cambia VERSIONE a ogni aggiornamento dei file.
-const VERSIONE = 'hich-officina-2.63.1';
+const VERSIONE = 'hich-officina-2.64.0';
 const FILE = ['./app.html', './stile.css', './lingua.js', './lingua_en.js', './calcoli.js', './tornio.js', './programmi.js', './profilo.js', './filetti.js', './iso.js', './spiega.js', './codici.js', './materiale.js', './post.js', './ciclo.js', './cad.js', './modifica.js', './vincoli.js', './font.js', './durezze.js', './dxf.js', './qr.js', './pdf.js', './lavoro.js', './disegno_foto.js', './profilo_foto.js', './contatto.js', './app.js', './schermi_calcoli.js',
   './schermi_programma.js', './schermi_macro.js', './schermi_altro.js', './schermi_iso.js', './schermi_simula.js', './schermi_spiega.js', './schermi_materiale.js', './vista3d.js', './three.min.js', './codice_editor.js', './pro.js', './editor.min.js', './schermi_officina.js', './schermi_disegno.js', './schermi_cad.js', './schermi_lavoro.js', './lavoro_disegno.js', './lavoro_passi.js', './schermi_disegno_foto.js', './schermi_profilo_foto.js', './schermi_ciclo.js', './schermi_angolo.js', './schermi_dati.js', './guida_dati.js', './schermi_guida.js', './schermi_codici.js', './manifest.webmanifest',
   './icone/icona-192.png', './icone/testata.jpg', './icone/sfondo.jpg', './icone/icona-512.png', './icone/icona-maskable-512.png'];

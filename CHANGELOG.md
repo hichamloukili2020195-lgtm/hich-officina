@@ -2,6 +2,10 @@
 
 Hich-Officina: una voce per versione, la piu recente in alto.
 
+## 2.64.0 - Grafica in rilievo
+- Stile 3D "metallo in rilievo": le schede delle funzioni e gli ingressi della home sono lastre spesse con il bordo del colore del gruppo, un riflesso lucido in alto e una leggera spazzolatura; si abbassano al tocco. Icone metalliche bombate del colore del gruppo. Pannelli e risultati in rilievo, pulsanti come tasti veri, campi incavati, testata e barra in basso come profilati. Anche nel tema chiaro; con "riduci animazioni" niente movimento.
+- Non provato: telefono vero.
+
 ## 2.63.1 - Dal disegno: misure lette meglio
 - Corretto: "M8" da solo diventava anche una "Tolleranza M8". Ora e solo il filetto.
 - Corretto: lo smusso di testa era il primo letto (per esempio il 10x45° vicino al mandrino); ora e quello scritto piu vicino alla testa (lo 0,5x45° sul lato del filetto).
