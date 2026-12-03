@@ -856,14 +856,25 @@ const server = http.createServer((q, r) => {
     ok(await pg.$eval('#dd-crea', b => b.disabled), 'ancora quote da controllare');
     await pg.click('#dd-tutte'); await pg.waitForTimeout(60);
     ok(!(await pg.$eval('#dd-crea', b => b.disabled)), 'tutte controllate: si puo creare');
-    const pz = await pg.textContent('.dd-pezzo');
-    ok(pz.includes('Ø20') && pz.includes('Ø32 h6') && pz.includes('Ø36') && pz.includes('filetto M20x2,5'), 'il pezzo dal disegno: ' + pz);
+    const valori = () => pg.$$eval('.dd-mod .pf-tc-tratto[data-i]', x => x.map(c => ['d', 'l', 'fil', 'toll'].map(k => (c.querySelector('[id^="dd-' + k + '-"]') || {}).value || '').join(':')));
+    const pz = (await valori()).join(' | ');
+    ok(pz === '20:25:2,5: | 32:20::h6 | 36:15::', 'il pezzo dal disegno, nei campi: ' + pz);
+    // 2.64.1: il pezzo si corregge prima di crearlo: lunghezza, un tratto in piu, foro filettato in asse
+    await pg.fill('#dd-l-2', '18'); await pg.dispatchEvent('#dd-l-2', 'change'); await pg.waitForTimeout(80);
+    await pg.click('#dd-agg-tratto'); await pg.waitForTimeout(80);
+    await pg.fill('#dd-d-3', '40'); await pg.fill('#dd-l-3', '10'); await pg.fill('#dd-sp-3', 'c1'); await pg.dispatchEvent('#dd-sp-3', 'change'); await pg.waitForTimeout(80);
+    await pg.click('[data-foro="maschio"]'); await pg.waitForTimeout(80);
+    await pg.fill('#dd-foro-d', '8'); await pg.dispatchEvent('#dd-foro-d', 'change'); await pg.waitForTimeout(80);
+    await pg.fill('#dd-foro-prof', '15'); await pg.dispatchEvent('#dd-foro-prof', 'change'); await pg.waitForTimeout(80);
+    ok(await pg.$('#dd-ripristina'), 'pezzo corretto a mano: c\'e "Ripristina dalle quote"');
     ok((await pg.textContent('.dd-proposta')).includes('ricavata dal totale'), 'la lunghezza scartata si ricava dal totale, con il dubbio');
     await foto('46-dal-disegno');
     await pg.click('#dd-crea'); await pg.waitForTimeout(200);
     ok((await pg.evaluate(() => location.hash)) === '#lavoro' && await pg.isVisible('#lav-dal-disegno'), 'il pezzo va nel lavoro guidato con l\'avviso');
     const tr = await pg.evaluate(() => App.lavoroStato.S.tornio.tratti.map(t => [t.d, t.l, t.toll || '', t.fil || 0]));
-    ok(JSON.stringify(tr) === JSON.stringify([[20, 25, '', 2.5], [32, 20, 'h6', 0], [36, 15, '', 0]]), 'tratti dal disegno: ' + JSON.stringify(tr));
+    ok(JSON.stringify(tr) === JSON.stringify([[20, 25, '', 2.5], [32, 20, 'h6', 0], [36, 18, '', 0], [40, 10, '', 0]]), 'tratti dal disegno corretti a mano: ' + JSON.stringify(tr));
+    const fo = await pg.evaluate(() => { const T = App.lavoroStato.S.tornio; return [T.foroD, T.foroTipo, T.foroPasso, T.foroP, T.tratti[3].spigolo].join(); });
+    ok(fo === '8,maschio,1.25,15,C1', 'foro filettato in asse e spigolo: ' + fo);
     ok((await pg.evaluate(() => App.materiale(App.lavoroStato.S.mat).n)) === 'C40', 'materiale dal cartiglio');
     await pg.click('#lav-avanti'); await pg.waitForTimeout(150);
     ok((await pg.$$eval('.lav-fase', x => x.length)) >= 4, 'lavorazioni dal disegno');

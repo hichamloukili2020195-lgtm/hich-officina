@@ -187,7 +187,8 @@
     // diametri in fila lungo l'asse; un filetto sopra lo stesso diametro gli si unisce
     // un filetto (M) scritto dentro un diametro piu grande e nello stesso punto e un foro filettato, non un tratto
     const interni = new Set();
-    D.forEach(q => { if (q.tipo !== 'filetto') return; const g = D.find(z => z.tipo === 'diametro' && z.valore > q.d + 1e-6 && Math.abs(pos(z) - pos(q)) < 0.06 && Math.abs(z[asse === 'x' ? 'y' : 'x'] - q[asse === 'x' ? 'y' : 'x']) < 0.15); if (g) { interni.add(q.id); dubbi.push('Il ' + q.testo + ' sta dentro il Ø' + g.valore + ': lo prendo come foro filettato interno, non come un tratto. Controlla la profondita sul disegno.'); usate.add(q.id); } });
+    let foro = null;
+    D.forEach(q => { if (q.tipo !== 'filetto') return; const g = D.find(z => z.tipo === 'diametro' && z.valore > q.d + 1e-6 && Math.abs(pos(z) - pos(q)) < 0.06 && Math.abs(z[asse === 'x' ? 'y' : 'x'] - q[asse === 'x' ? 'y' : 'x']) < 0.15); if (g) { interni.add(q.id); if (!foro) foro = { tipo: 'maschio', d: q.d, passo: q.p }; dubbi.push('Il ' + q.testo + ' sta dentro il Ø' + g.valore + ': lo prendo come foro filettato interno, non come un tratto. Controlla la profondita sul disegno.'); usate.add(q.id); } });
     let fila = D.filter(q => !interni.has(q.id)).sort((a, b) => pos(a) - pos(b)).map(q => ({ q, d: q.tipo === 'filetto' ? q.d : q.valore, fil: q.tipo === 'filetto' ? q.p : 0, toll: q.toll || '', pos: pos(q) }));
     const unite = [];
     fila.forEach(f => {
@@ -258,7 +259,7 @@
     for (let i = 1; i < tratti.length; i++) if (tratti[i].d < tratti[i - 1].d) { dubbi.push('Il Ø' + tratti[i].d + ' e piu piccolo del Ø' + tratti[i - 1].d + ' che viene prima: serve una seconda presa, oppure la testa e dall\'altra parte (Inverti).'); break; }
     const dMax = Math.max(...tratti.map(t => t.d));
     const lTot = tratti.reduce((s, t) => s + (Number(t.l) || 0), 0);
-    return { tratti, grezzo: { dg: barraPer(dMax), lg: Math.ceil(lTot + 15) }, smussoTesta, dubbi, asse, usate: Array.from(usate), testaAllaFine };
+    return { tratti, grezzo: { dg: barraPer(dMax), lg: Math.ceil(lTot + 15) }, smussoTesta, dubbi, asse, usate: Array.from(usate), testaAllaFine, foro };
   }
 
   /**

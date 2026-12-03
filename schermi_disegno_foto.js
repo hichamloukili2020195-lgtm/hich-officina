@@ -155,6 +155,33 @@
 
       // ----- il pezzo che ne esce -----
       const pezzo = () => (S.modo === 'tornio' ? O.proponiTornio(S.quote, { invertito: !!S.invertito }) : O.proponiFresa(S.quote));
+      // il pezzo del tornio corretto a mano (S.pezzoMod) oppure quello che viene dalle quote
+      const pezzoCorr = p => S.pezzoMod || { tratti: JSON.parse(JSON.stringify(p.tratti)), smussoTesta: p.smussoTesta || '', foro: p.foro ? Object.assign({ prof: '' }, p.foro) : { tipo: 'foro', d: '', passo: '', prof: '' } };
+      const barraDi = M => { const d = Math.max(0, ...M.tratti.map(t => O.num(t.d) || 0)); return O.barraPer ? O.barraPer(d) : Math.ceil(d + 3); };
+      /** La lista dei tratti da correggere: Ø, lunghezza, filetto (passo), tolleranza, spigolo, gola; smusso di testa e foro in asse. */
+      const pezzoModificabile = p => {
+        const M = pezzoCorr(p), box = el('div', { class: 'pf-tocchi dd-mod' });
+        const fissa = () => { S.pezzoMod = M; A.salva(); };
+        const campo = (o, k, et, u, id) => {
+          const inp = el('input', { inputmode: k === 'toll' || k === 'spigolo' || k === 'smussoTesta' ? 'text' : 'decimal', value: o[k] === undefined || o[k] === null ? '' : String(o[k]).replace('.', ','), id, 'aria-label': et, autocomplete: 'off', spellcheck: 'false' });
+          inp.addEventListener('input', () => { o[k] = inp.value; fissa(); });
+          return el('label', { class: 'pf-tc-campo' }, [el('small', { testo: et }), el('span', { class: 'pf-tc-in' }, [inp, u ? el('span', { class: 'u', testo: u }) : null])]);
+        };
+        if (S.pezzoMod) box.appendChild(el('div', { class: 'chips' }, [el('span', { class: 'leggenda', testo: 'Pezzo corretto a mano.' }), el('button', { type: 'button', class: 'chip', id: 'dd-ripristina', testo: 'Ripristina dalle quote', onclick: () => { S.pezzoMod = null; A.salva(); mostraProposta(); } })]));
+        box.appendChild(el('div', { class: 'pf-tc-testa' }, [el('b', { testo: 'Testa' }), campo(M, 'smussoTesta', 'Smusso di testa', '', 'dd-smt')]));
+        M.tratti.forEach((t, i) => {
+          box.appendChild(el('div', { class: 'pf-tc-tratto', 'data-i': i }, [
+            el('div', { class: 'pf-tc-titolo' }, [el('b', { testo: (i + 1) + '. Cilindro' }), el('button', { class: 'chip', type: 'button', 'aria-label': 'Togli il tratto ' + (i + 1), testo: '✕', onclick: () => { M.tratti.splice(i, 1); fissa(); mostraProposta(); } })]),
+            el('div', { class: 'pf-tc-campi' }, [campo(t, 'd', 'Diametro Ø', 'mm', 'dd-d-' + i), campo(t, 'l', 'Lunghezza', 'mm', 'dd-l-' + i), campo(t, 'fil', 'Filetto: passo', 'mm', 'dd-fil-' + i), campo(t, 'toll', 'Tolleranza', '', 'dd-toll-' + i), campo(t, 'spigolo', 'Spigolo (C1, R0,5)', '', 'dd-sp-' + i), campo(t, 'gola', 'Gola di scarico', 'mm', 'dd-gola-' + i)])]));
+        });
+        box.appendChild(el('div', { class: 'chips' }, [el('button', { type: 'button', class: 'chip', id: 'dd-agg-tratto', testo: '+ Aggiungi un tratto', onclick: () => { M.tratti.push({ tipo: 'cil', d: '', l: '' }); fissa(); mostraProposta(); } })]));
+        // foro in asse: liscio, filettato (maschio) o alesato
+        const F = M.foro;
+        box.appendChild(el('div', { class: 'pf-tc-tratto' }, [el('div', { class: 'pf-tc-titolo' }, [el('b', { testo: 'Foro in asse (dalla testa)' })]),
+          el('div', { class: 'chips' }, [['foro', 'Liscio'], ['maschio', 'Filettato (maschio)'], ['alesato', 'Alesato']].map(([v, s]) => el('button', { type: 'button', class: 'chip' + ((F.tipo || 'foro') === v ? ' attiva' : ''), 'data-foro': v, testo: s, onclick: () => { F.tipo = v; if (v === 'maschio' && !(O.num(F.passo) > 0) && O.num(F.d) > 0) F.passo = O.passoGrosso(O.num(F.d)); fissa(); mostraProposta(); } }))),
+          el('div', { class: 'pf-tc-campi' }, [campo(F, 'd', F.tipo === 'maschio' ? 'Filetto M (Ø)' : 'Diametro Ø (vuoto = niente)', 'mm', 'dd-foro-d'), F.tipo === 'maschio' ? campo(F, 'passo', 'Passo', 'mm', 'dd-foro-p') : null, campo(F, 'prof', 'Profondita (vuoto = 2 x Ø)', 'mm', 'dd-foro-prof')])]));
+        return box;
+      };
       const mostraProposta = () => {
         proposta.innerHTML = '';
         if (!S.quote.length) return;
@@ -164,8 +191,8 @@
         if (p.errore) { proposta.appendChild(el('p', { class: 'errore', testo: p.errore })); return; }
         if (S.modo === 'tornio') {
           proposta.appendChild(el('button', { class: 'pul sec', id: 'dd-inverti', testo: 'Inverti testa e mandrino', onclick: () => { S.invertito = !S.invertito; A.salva(); tutto(); } }));
-          proposta.appendChild(el('ol', { class: 'dd-pezzo' }, p.tratti.map(t => el('li', { testo: 'Ø' + fmt(t.d, 3) + (t.toll ? ' ' + t.toll : '') + ' · L ' + (t.l === '' ? '?' : fmt(t.l, 3)) + (t.fil ? ' · filetto M' + fmt(t.d) + 'x' + fmt(t.fil) : '') + (t.gola ? ' · gola ' + fmt(t.gola) : '') }))));
-          proposta.appendChild(el('p', { class: 'leggenda', testo: 'Barra Ø' + fmt(p.grezzo.dg) + (p.smussoTesta ? ' · smusso di testa ' + p.smussoTesta : '') + ' · dalla testa verso il mandrino' }));
+          proposta.appendChild(pezzoModificabile(p));
+          proposta.appendChild(el('p', { class: 'leggenda', testo: 'Barra Ø' + fmt(barraDi(pezzoCorr(p))) + ' · dalla testa verso il mandrino' }));
         } else {
           proposta.appendChild(el('p', { testo: (p.tondo ? 'Pezzo tondo Ø' + p.grezzo.lx : 'Pezzo ' + (p.grezzo.lx || '?') + ' x ' + (p.grezzo.ly || '?')) + ' · spessore ' + (p.grezzo.lz || '?') }));
           const descr = f => (f.tipo === 'foriCerchio' ? f.n + ' fori ' : f.tipo === 'foriGriglia' ? (f.nx * f.ny) + ' fori ' : f.tipo === 'foro' ? '1 foro ' : '') + (f.foro === 'maschio' ? 'M' + fmt(f.d) : f.tipo === 'tascaTonda' ? 'tasca Ø' + fmt(f.dt) : 'Ø' + fmt(f.d)) + (f.toll ? ' ' + f.toll : '') +
@@ -177,7 +204,13 @@
         const crea = el('button', { class: 'pul grande', id: 'dd-crea', html: A.icona('avanti') + 'Crea il pezzo', disabled: daFare > 0, onclick: () => {
           const L = A.sezione('lavoro');
           L.modo = S.modo; if (S.mat !== undefined) L.mat = S.mat;
-          if (S.modo === 'tornio') L.tornio = { grezzo: p.grezzo, tratti: p.tratti, smussoTesta: p.smussoTesta === undefined ? 'C0.5' : p.smussoTesta, troncatura: true, scelte: {} };
+          if (S.modo === 'tornio') {
+            const M = pezzoCorr(p), n = v => { const x = O.num(v); return x > 0 ? x : ''; };
+            const tratti = M.tratti.filter(t => n(t.d) > 0).map(t => { const o = { tipo: 'cil', d: n(t.d), l: n(t.l) }; if (n(t.fil)) o.fil = n(t.fil); if (n(t.gola)) o.gola = n(t.gola); if (t.toll) o.toll = String(t.toll).trim(); if (t.spigolo) o.spigolo = String(t.spigolo).trim().toUpperCase(); return o; });
+            const lTot = tratti.reduce((s, t) => s + (Number(t.l) || 0), 0);
+            L.tornio = { grezzo: { dg: barraDi(M), lg: Math.ceil(lTot + 15) }, tratti, smussoTesta: M.smussoTesta === undefined ? 'C0.5' : M.smussoTesta, troncatura: true, scelte: {} };
+            if (n(M.foro.d)) { L.tornio.foroD = n(M.foro.d); L.tornio.foroTipo = M.foro.tipo || 'foro'; if (M.foro.tipo === 'maschio') L.tornio.foroPasso = n(M.foro.passo) || O.passoGrosso(n(M.foro.d)); if (n(M.foro.prof)) L.tornio.foroP = n(M.foro.prof); }
+          }
           else L.fresa = { grezzo: p.grezzo, forme: p.forme, scelte: {} };
           L.passo = 1; L.aperta = null; L.usato = true; L.daDisegno = true;
           A.salva(); A.vai('lavoro'); A.avviso('Pezzo dal disegno: controlla le quote');

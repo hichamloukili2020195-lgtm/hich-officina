@@ -2,6 +2,12 @@
 
 Hich-Officina: una voce per versione, la piu recente in alto.
 
+## 2.64.1 - Dal disegno: il pezzo si corregge prima di crearlo
+- In "Dal disegno al pezzo" (tornio) la lista del pezzo e fatta di campi: per ogni tratto Ø, lunghezza, passo del filetto, tolleranza, spigolo (C1, R0,5) e gola di scarico; tratti da aggiungere e togliere; smusso di testa; foro in asse liscio, filettato (maschio: Ø, passo, profondita) o alesato. "Crea il pezzo" usa i valori corretti; "Ripristina dalle quote" torna a quelli letti.
+- Un filetto letto dentro un diametro (M8 nel Ø16) diventa il foro filettato in asse del pezzo.
+- Prove: valori letti nei campi, lunghezza corretta, tratto aggiunto con lo spigolo, foro filettato con passo e profondita fino al lavoro guidato.
+- Non provato: telefono vero.
+
 ## 2.64.0 - Grafica in rilievo
 - Stile 3D "metallo in rilievo": le schede delle funzioni e gli ingressi della home sono lastre spesse con il bordo del colore del gruppo, un riflesso lucido in alto e una leggera spazzolatura; si abbassano al tocco. Icone metalliche bombate del colore del gruppo. Pannelli e risultati in rilievo, pulsanti come tasti veri, campi incavati, testata e barra in basso come profilati. Anche nel tema chiaro; con "riduci animazioni" niente movimento.
 - Non provato: telefono vero.

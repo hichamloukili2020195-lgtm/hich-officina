@@ -2131,6 +2131,7 @@ prova('dal disegno: lo smusso di testa e quello piu vicino alla testa; filetto d
   assert.strictEqual(t.smussoTesta, 'C0.5', 'smusso di testa: ' + t.smussoTesta);
   assert.deepStrictEqual(t.tratti.map(x => x.d), [16, 40], 'il M8 dentro il Ø16 non e un tratto: ' + JSON.stringify(t.tratti));
   assert.ok(t.dubbi.some(d => /M8/.test(d) && /interno|foro/.test(d)), 'avviso del filetto interno: ' + t.dubbi.join(' | '));
+  assert.ok(t.foro && t.foro.d === 8 && t.foro.passo === 1.25 && t.foro.tipo === 'maschio', 'foro filettato in asse dal disegno: ' + JSON.stringify(t.foro));
   // un diametro solo e tante lunghezze: l'app lo dice
   const u = O.proponiTornio([q(1, 'filetto', { d: 8, p: 1.25, testo: 'M8' }, 800, 400), q(2, 'lunghezza', { valore: 24.5, testo: '24.5' }, 200, 650), q(3, 'lunghezza', { valore: 70.5, testo: '70.5' }, 450, 650), q(4, 'lunghezza', { valore: 12, testo: '12' }, 620, 650)]);
   assert.ok(u.dubbi.some(d => /un solo diametro|Aggiungi una quota|A tocchi/.test(d)), 'avviso dei diametri mancanti: ' + u.dubbi.join(' | '));
