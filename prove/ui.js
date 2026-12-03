@@ -1356,7 +1356,7 @@ const server = http.createServer((q, r) => {
 
   // ===== 2.62.0: ogni gruppo il suo colore (schede, barra in basso, testata) =====
   {
-    const col = async h => { await vai(h); await pg.waitForTimeout(120); return pg.evaluate(() => ({ g: document.body.dataset.gruppo, barra: getComputedStyle(document.querySelector('nav#barra button.attiva')).color, tessera: document.querySelector('.tessere[data-gruppo]') ? getComputedStyle(document.querySelector('.tessera .ic')).color : '' })); };
+    const col = async h => { await vai(h); await pg.waitForTimeout(120); return pg.evaluate(() => ({ g: document.body.dataset.gruppo, barra: getComputedStyle(document.querySelector('nav#barra button.attiva')).color, tessera: document.querySelector('.tessere[data-gruppo]') ? getComputedStyle(document.querySelector('.tessera .ic')).backgroundImage : '' })); };
     const a = await col('g-calcola'), b2 = await col('g-controlla'), c = await col('calcoli');
     ok(a.g === 'calcola' && b2.g === 'controlla' && c.g === 'calcola', 'gruppo della schermata: ' + [a.g, b2.g, c.g].join());
     ok(a.barra !== b2.barra && a.tessera && a.tessera !== b2.tessera, 'colori dei gruppi uguali: ' + JSON.stringify([a, b2]));
