@@ -145,6 +145,8 @@
           const m = RICHIAMO_DIETRO.exec(t);
           if (m && Number(m[2]) <= richiami && /[Øø⌀R±°]|\d\s*[xX×]|[+\-]\s*\d|\d[.,]\d|\d/.test(t.slice(0, m.index + 1))) t = t.slice(0, m.index + 1);
         }
+        // scritte in verticale (i diametri delle viste): il Ø letto come zero o come O davanti al numero
+        if ((z.r === 90 || z.r === 270) && /^\s*[0oO]\s?\d{1,3}(?:[.,]\d+)?(?!\d)/.test(t) && !/^\s*0[.,]/.test(t)) t = t.replace(/^\s*[0oO]\s?/, 'Ø');
         const parole = (t.match(/[A-Za-zàèéìòù]{4,}/g) || []).length;
         if (parole >= 3) return;   // una frase, non una quota
         const Q = O.estraiQuote(t);
@@ -183,7 +185,10 @@
     const asse = D.length < 2 || spread('x') >= spread('y') ? 'x' : 'y';
     const pos = q => q[asse];
     // diametri in fila lungo l'asse; un filetto sopra lo stesso diametro gli si unisce
-    let fila = D.slice().sort((a, b) => pos(a) - pos(b)).map(q => ({ q, d: q.tipo === 'filetto' ? q.d : q.valore, fil: q.tipo === 'filetto' ? q.p : 0, toll: q.toll || '', pos: pos(q) }));
+    // un filetto (M) scritto dentro un diametro piu grande e nello stesso punto e un foro filettato, non un tratto
+    const interni = new Set();
+    D.forEach(q => { if (q.tipo !== 'filetto') return; const g = D.find(z => z.tipo === 'diametro' && z.valore > q.d + 1e-6 && Math.abs(pos(z) - pos(q)) < 0.06 && Math.abs(z[asse === 'x' ? 'y' : 'x'] - q[asse === 'x' ? 'y' : 'x']) < 0.15); if (g) { interni.add(q.id); dubbi.push('Il ' + q.testo + ' sta dentro il Ø' + g.valore + ': lo prendo come foro filettato interno, non come un tratto. Controlla la profondita sul disegno.'); usate.add(q.id); } });
+    let fila = D.filter(q => !interni.has(q.id)).sort((a, b) => pos(a) - pos(b)).map(q => ({ q, d: q.tipo === 'filetto' ? q.d : q.valore, fil: q.tipo === 'filetto' ? q.p : 0, toll: q.toll || '', pos: pos(q) }));
     const unite = [];
     fila.forEach(f => {
       const u = unite[unite.length - 1];
@@ -231,10 +236,14 @@
       if (resto > 0) { senza[0].l = r3(resto); senza[0].calcolata = true; dubbi.push('Lunghezza del Ø' + senza[0].d + ' ricavata dal totale ' + totale + ': controllala.'); const t = lungo.find(q => q.valore === totale); if (t) usate.add(t.id); }
     } else if (fila.length === 1 && !(fila[0].l > 0) && isFinite(totale)) { fila[0].l = totale; const t = lungo.find(q => q.valore === totale); if (t) usate.add(t.id); }
     fila.filter(f => !(f.l > 0)).forEach(f => dubbi.push('Manca la lunghezza del Ø' + f.d + ': scrivila.'));
+    if (fila.length === 1 && lungo.length >= 2) dubbi.push('Ho trovato un solo diametro ma ' + lungo.length + ' lunghezze: probabilmente alcuni Ø non si sono letti (scritti in verticale o capovolti). Aggiungili con "Aggiungi una quota" toccando la foto dove sono, oppure usa "A tocchi" nel profilo.');
     const somma = fila.reduce((s, f) => s + (f.l > 0 ? f.l : 0), 0);
     if (isFinite(totale) && fila.length > 1 && fila.every(f => f.l > 0) && Math.abs(somma - totale) > 0.01 && fila.every(f => !f.calcolata)) dubbi.push('La somma delle lunghezze (' + r3(somma) + ') non torna con il totale ' + totale + ': forse alcune quote partono dalla testa.');
     // smussi e raggi: il primo smusso va sulla testa, gli altri sugli spigoli
-    const smussi = Q.filter(q => q.tipo === 'smusso'), raggi = Q.filter(q => q.tipo === 'raggio');
+    const raggi = Q.filter(q => q.tipo === 'raggio');
+    // lo smusso di testa: quello scritto piu vicino alla testa lungo l'asse (non il primo letto)
+    const testaPos = fila.length ? fila[0].pos : 0;
+    const smussi = Q.filter(q => q.tipo === 'smusso').sort((a, b) => Math.abs(pos(a) - testaPos) - Math.abs(pos(b) - testaPos));
     const smussoTesta = smussi.length ? 'C' + smussi[0].valore : '';
     smussi.forEach(q => usate.add(q.id));
     raggi.forEach(q => usate.add(q.id));

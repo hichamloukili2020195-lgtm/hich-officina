@@ -2108,4 +2108,31 @@ prova('simulazione: i movimenti di filettatura sono segnati (G32, G76, G92) con 
   assert.ok(fil.length >= 3 && fil.every(q => q.fil === 1.5 && !q.rapido), JSON.stringify(fil.slice(0, 3)));
   assert.ok(!r.segmenti.some(q => q.fil && q.rapido));
 });
+// ===== 2.63.1: dal disegno, misure lette male e smusso di testa =====
+prova('dal disegno: M8 non e anche una tolleranza; Ø letto come Φ, O o 0 nelle scritte verticali', () => {
+  const Q = t => O.estraiQuote(t).map(q => q.tipo + ':' + q.testo);
+  assert.deepStrictEqual(Q('M8'), ['filetto:M8'], 'M8 da solo: ' + Q('M8'));
+  assert.ok(Q('H7').includes('tolleranza:H7'), 'le tolleranze vere restano');
+  assert.deepStrictEqual(Q('Φ40'), ['diametro:Ø40']); assert.deepStrictEqual(Q('φ16'), ['diametro:Ø16']);
+  // scritte verticali lette con lo zero (o la O) al posto del Ø
+  const R = (t, x, y, r) => ({ t, x, y, w: r ? 24 : 60, h: r ? 70 : 24, r: r || 0 });
+  const V = O.quoteDaRighe([R('040', 300, 200, 90), R('O16 -0,2', 700, 200, 270), R('040', 300, 600)], 1000, 800).map(q => q.tipo + ':' + q.valore);
+  assert.deepStrictEqual(V, ['diametro:40', 'diametro:16', 'lunghezza:40'], 'verticali: ' + V.join());
+});
+prova('dal disegno: lo smusso di testa e quello piu vicino alla testa; filetto dentro un diametro e un foro; pochi diametri = avviso', () => {
+  const W = 1000, H = 800, q = (id, tipo, extra, x, y) => Object.assign({ id, tipo, x: x / W, y: y / H, stato: 'ok' }, extra);
+  // testa a destra (Ø16 piu piccolo), mandrino a sinistra (Ø40); smussi: 10x45 vicino al mandrino, 0,5x45 alla testa
+  const Q = [q(1, 'diametro', { valore: 40, testo: 'Ø40' }, 300, 400), q(2, 'diametro', { valore: 16, testo: 'Ø16' }, 800, 400),
+    q(3, 'lunghezza', { valore: 70.5, testo: '70.5' }, 650, 650), q(4, 'lunghezza', { valore: 30, testo: '30' }, 300, 650),
+    q(5, 'smusso', { valore: 10, angolo: 45, testo: '10x45°' }, 250, 700), q(6, 'smusso', { valore: 0.5, angolo: 45, testo: '0.5x45°' }, 830, 700),
+    q(7, 'filetto', { d: 8, p: 1.25, testo: 'M8' }, 790, 420)];
+  const t = O.proponiTornio(Q);
+  assert.ok(!t.errore, t.errore);
+  assert.strictEqual(t.smussoTesta, 'C0.5', 'smusso di testa: ' + t.smussoTesta);
+  assert.deepStrictEqual(t.tratti.map(x => x.d), [16, 40], 'il M8 dentro il Ø16 non e un tratto: ' + JSON.stringify(t.tratti));
+  assert.ok(t.dubbi.some(d => /M8/.test(d) && /interno|foro/.test(d)), 'avviso del filetto interno: ' + t.dubbi.join(' | '));
+  // un diametro solo e tante lunghezze: l'app lo dice
+  const u = O.proponiTornio([q(1, 'filetto', { d: 8, p: 1.25, testo: 'M8' }, 800, 400), q(2, 'lunghezza', { valore: 24.5, testo: '24.5' }, 200, 650), q(3, 'lunghezza', { valore: 70.5, testo: '70.5' }, 450, 650), q(4, 'lunghezza', { valore: 12, testo: '12' }, 620, 650)]);
+  assert.ok(u.dubbi.some(d => /un solo diametro|Aggiungi una quota|A tocchi/.test(d)), 'avviso dei diametri mancanti: ' + u.dubbi.join(' | '));
+});
 console.log(process.exitCode ? 'PROVE FALLITE' : 'OK ' + n + ' prove');

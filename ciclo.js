@@ -24,7 +24,7 @@
   function estraiQuote(testo) {
     const out = [], visti = new Set();
     const metti = q => { const k = q.tipo + '|' + q.testo; if (!visti.has(k)) { visti.add(k); out.push(q); } };
-    let t = String(testo || '').replace(/\r/g, '').replace(/[⌀Ø∅ø]/g, 'Ø').replace(/(\d),(\d)/g, '$1.$2');
+    let t = String(testo || '').replace(/\r/g, '').replace(/[⌀Ø∅øΦφФ]/g, 'Ø').replace(/(\d),(\d)/g, '$1.$2');
     // tolleranze geometriche (riquadri con il simbolo e i riferimenti): non sono quote del pezzo
     if (/[⌖⊕◎⌯⏥⌭]/.test(t) || (/Ø\s*0\.\d+/.test(t) && /(?:^|\s)[A-F](?:\s+[A-F])*\s*$/.test(t.trim()))) return out;
     // quote di riferimento tra parentesi e scostamenti tra parentesi: si tolgono
@@ -87,6 +87,7 @@
     while ((m = reT.exec(t3))) {
       if (/ISO\s*$/i.test(t3.slice(0, m.index + m[0].indexOf(m[1])).replace(/[\s-]+$/, ' ').trimEnd() + ' ')) continue;
       if (/ISO\s*-?\s*$/i.test(t3.slice(0, m.index + m[0].indexOf(m[1])))) continue;
+      if (/^M\d/.test(m[1]) && out.some(q => q.tipo === 'filetto' && q.testo.replace(/x.*/, '') === m[1])) continue;   // M8 e il filetto, non la tolleranza M8
       if (!O.tolleranza(10, m[1]).errore) metti({ tipo: 'tolleranza', testo: m[1], valore: m[1] });
     }
     // lunghezze: numeri rimasti (quote lineari), non gli scostamenti (+0.2, -0.1) ne gli angoli

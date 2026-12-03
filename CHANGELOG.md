@@ -2,6 +2,15 @@
 
 Hich-Officina: una voce per versione, la piu recente in alto.
 
+## 2.63.1 - Dal disegno: misure lette meglio
+- Corretto: "M8" da solo diventava anche una "Tolleranza M8". Ora e solo il filetto.
+- Corretto: lo smusso di testa era il primo letto (per esempio il 10x45° vicino al mandrino); ora e quello scritto piu vicino alla testa (lo 0,5x45° sul lato del filetto).
+- Il Ø letto come Φ o φ si riconosce; nelle scritte in verticale (i diametri delle viste) anche lo zero o la O letti al posto del Ø (040 -> Ø40).
+- Un filetto scritto dentro un diametro piu grande e nello stesso punto (M8 nel Ø16) diventa un foro filettato interno, con l'avviso, e non un tratto Ø8 sbagliato.
+- Se si trova un solo diametro ma piu lunghezze, l'app lo dice e propone "Aggiungi una quota" o il profilo "A tocchi".
+- Prove: M8 senza tolleranza, Φ e φ, Ø verticali letti come 0 o O, smusso di testa piu vicino alla testa, filetto interno, avviso dei diametri mancanti.
+- Non provato: la lettura vera del telefono su disegni capovolti (dipende dal riconoscimento del testo del telefono).
+
 ## 2.63.0 - Simulazione per utensile
 - **Pezzo colorato per utensile**: nella vista 3D ogni utensile ha il suo colore sulla parte che ha lavorato (tornio e fresa), l'acciaio grezzo resta grigio. Il pulsante nelle opzioni passa ai colori di prima (metallo al tornio, profondita alla fresa).
 - **Spire dei filetti**: al tornio i filetti gia fatti (G32, G76, G92) si vedono con l'elica al passo del filetto.
