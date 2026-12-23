@@ -198,7 +198,8 @@
     // profilo spostato del sovrametallo: raggio + sx/2, z + sz
     const P = poli.map(p => ({ z: p.a + (sz || 0), r: p.b + (sx || 0) / 2 }));
     let monotono = true;
-    for (let i = 1; i < P.length; i++) if (P[i].r < P[i - 1].r - 1e-6 && P[i].z < P[i - 1].z) monotono = false;
+    // (un calo di pochi millesimi, per esempio il raccordo tra un cilindro in tolleranza e un cono, non e una gola)
+    for (let i = 1, alto = P.length ? P[0].r : 0; i < P.length; i++) { if (P[i].r < alto - 0.005 && P[i].z < P[i - 1].z) monotono = false; alto = Math.max(alto, P[i].r); }
     let rMin = Infinity; for (const p of P) if (p.r < rMin) rMin = p.r;
     const passate = [];
     let r = dg / 2;

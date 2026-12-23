@@ -74,7 +74,7 @@
     if (m.materiali !== undefined && !Array.isArray(m.materiali)) delete m.materiali;
     if (Array.isArray(m.materiali) && !m.materiali.length) delete m.materiali;
     if (!m.imp || typeof m.imp !== 'object' || Array.isArray(m.imp)) m.imp = {};
-    ['valori', 'programma', 'ciclo', 'disegno', 'tolleranze', 'tabelleVista', 'galleriaVista', 'macroVista', 'simVista', 'angolo', 'cad', 'lavoro', 'dalDisegno', 'pezziVista'].forEach(k => { if (m[k] !== undefined && (typeof m[k] !== 'object' || m[k] === null || Array.isArray(m[k]))) delete m[k]; });
+    ['valori', 'programma', 'ciclo', 'disegno', 'tolleranze', 'tabelleVista', 'galleriaVista', 'macroVista', 'simVista', 'angolo', 'cad', 'lavoro', 'dalDisegno', 'pezziVista', 'correttore', 'riparti', 'rimediVista', 'contapezzi'].forEach(k => { if (m[k] !== undefined && (typeof m[k] !== 'object' || m[k] === null || Array.isArray(m[k]))) delete m[k]; });
     // programmi salvati e pezzi: solo voci complete
     m.salvati = m.salvati.filter(x => x && Array.isArray(x.righe)).map(x => Object.assign({ id: Date.now() + Math.random(), nome: 'O0001', data: '' }, x));
     m.pezzi = m.pezzi.filter(x => x && typeof x === 'object').map(x => Object.assign({ id: 'p' + Date.now() + Math.floor(Math.random() * 1e6), nome: 'Pezzo', programmi: [], foto: [], misure: [], controlli: [] }, x));
@@ -494,7 +494,7 @@
     condividiBin,
     O, $, el, esc, tx, fmt, arrot, icona, mem, salva, sezione, imp, IMPOSTAZIONI_SERIE, applicaTema, materiali, materiale, sceltaMateriali,
     avviso, modulo, numeri, ANDROID, misuratore, griglia, info, vuoto, copia, scarica, scaricaBin, condividi, condividiFile, salvaIn, stampa, scegliTesto, Foto, riduciFoto, pulsantiFoto, schermoPieno, ruotaSchermo, campoNum, chiudiTastierino, mailSegnalazione,
-    schermi: {}, param: {}, VERSIONE: '2.66.0'
+    schermi: {}, param: {}, VERSIONE: '2.67.0'
   };
   window.App = App;
 
@@ -611,6 +611,10 @@
     ['cad', 'fresa', 'Disegna e programma (fresa)', 'Profili, fori, tasche e asole col dito; il programma e la simulazione'],
     ['disegno', 'tornio', 'Disegna un profilo (tornio)', 'Col dito sullo schermo, con la vista 3D del pezzo'],
     ['apri', 'codice', 'Controlla e simula un programma', 'Da una foto dello schermo, da un file o incollato: errori, percorso, tempo'],
+    ['riparti', 'avanti', 'Riparti da metà programma', 'Utensile rotto o macchina ferma: utensile, giri, origine e avvicinamento già pronti'],
+    ['correttore', 'tolleranza', 'Correttore di usura', 'Dalla misura trovata al valore da scrivere in macchina, X Z D H e conicità'],
+    ['rimedi', 'avviso', 'Problemi e rimedi', 'Vibrazioni, bava, rugosità, inserti e maschi rotti: cause e cosa provare'],
+    ['contapezzi', 'calcolo', 'Contapezzi e taglienti', 'Conta i pezzi della serie e avvisa quando cambiare il tagliente'],
     ['salvati', 'salvati', 'Programmi salvati', 'I programmi tenuti su questo telefono'],
     ['codici', 'codice', 'Codici G e M', 'Cosa fa ogni codice, fresa e tornio, con l\'esempio da simulare'],
     ['pezzi', 'galleria', 'Pezzi e attrezzaggio', 'Foglio di attrezzaggio, note, foto e controllo misure'],
@@ -623,12 +627,12 @@
   // la home: quattro ingressi grandi, gli stessi della barra in basso; ogni funzione sta in un gruppo solo
   const GRUPPI = {
     disegna: { t: 'Disegna', s: 'Lavoro guidato, CAD, programma', ic: 'fresa', voci: ['lavoro', 'cad', 'disegno', 'dalDisegno', 'ciclo', 'programma', 'macro'] },
-    controlla: { t: 'Controlla', s: 'Apri, simula, salvati, codici G e M', ic: 'codice', voci: ['apri', 'salvati', 'galleria', 'codici'] },
-    calcola: { t: 'Calcola', s: 'Giri, tolleranze, filetti, materiali', ic: 'calcolo', voci: ['calcoli', 'tolleranze', 'tabelle', 'angolo', 'materiali'] },
-    archivio: { t: 'Archivio', s: 'Pezzi, utensili, preferiti, guida', ic: 'salvati', voci: ['pezzi', 'tabellaUtensili', 'preferiti', 'guida'] }
+    controlla: { t: 'Controlla', s: 'Simula, riparti, salvati, codici G e M', ic: 'codice', voci: ['apri', 'riparti', 'salvati', 'galleria', 'codici'] },
+    calcola: { t: 'Calcola', s: 'Giri, tolleranze, correttori, rimedi', ic: 'calcolo', voci: ['calcoli', 'correttore', 'rimedi', 'tolleranze', 'tabelle', 'angolo', 'materiali'] },
+    archivio: { t: 'Archivio', s: 'Pezzi, utensili, preferiti, guida', ic: 'salvati', voci: ['pezzi', 'contapezzi', 'tabellaUtensili', 'preferiti', 'guida'] }
   };
   const TITOLO_BREVE = { cad: 'CAD fresa libero', disegno: 'CAD tornio libero', programma: 'Programma ISO a mano', macro: 'Macro CNC', ciclo: 'Ciclo di lavoro', calcoli: 'Calcolatrice di taglio', tolleranze: 'Tolleranze',
-    angolo: 'Angolo da una foto', tabelle: 'Tabelle e filetti', apri: 'Controlla e simula', galleria: 'Esempi', pezzi: 'Pezzi e attrezzaggio', tabellaUtensili: 'Tabella utensili', salvati: 'Programmi salvati', codici: 'Codici G e M', materiali: 'Materiali', guida: 'Come si fa' };
+    angolo: 'Angolo da una foto', tabelle: 'Tabelle e filetti', apri: 'Controlla e simula', galleria: 'Esempi', riparti: 'Riparti da metà', correttore: 'Correttore di usura', rimedi: 'Problemi e rimedi', contapezzi: 'Contapezzi', pezzi: 'Pezzi e attrezzaggio', tabellaUtensili: 'Tabella utensili', salvati: 'Programmi salvati', codici: 'Codici G e M', materiali: 'Materiali', guida: 'Come si fa' };
   function tessera([id, ic, t, s]) {
     const pro = App.pro && App.pro.bloccata(id);
     return el('button', { class: 'tessera', 'data-vai': id, 'aria-label': t + (pro ? ' (Pro)' : ''), onclick: () => App.vai(id) }, [

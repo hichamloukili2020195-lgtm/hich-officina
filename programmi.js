@@ -164,9 +164,20 @@
       const step = d * Math.min(0.9, Math.max(0.1, (c.ae > 0 ? c.ae : 50) / 100));
       const n = Math.ceil(Math.max(a, b) / step - 1e-9);
       const giri = [];
-      for (let i = n; i >= 0; i--) giri.push([Math.max(a - i * step, 0), Math.max(b - i * step, 0)]);
-      const rett = (ha, hb) => {
+      for (let i = n; i >= 0; i--) giri.push([Math.max(a - i * step, 0), Math.max(b - i * step, 0), s + i * step]);
+      // angoli della tasca piu larghi della fresa: il centro fresa gira con un arco (raggio = angolo meno raggio fresa meno distanza dalla parete)
+      const rAng = pos(c.r) && c.r > d / 2 + 0.05 ? Math.min(c.r, lx / 2, ly / 2) : 0;
+      const rett = (ha, hb, off) => {
         // dentro la tasca in senso antiorario: fresatura concorde
+        const rc = rAng ? Math.max(0, Math.min(rAng - d / 2 - off, ha, hb)) : 0;
+        if (rc > 0.02) {
+          const x1 = cx + ha, x0 = cx - ha, y1 = cy + hb, y0 = cy - hb;
+          lav(x1, y0 + rc, null, c.f); lav(null, y1 - rc, null, c.f); arco(false, x1 - rc, y1, null, x1 - rc, y1 - rc, c.f);
+          lav(x0 + rc, null, null, c.f); arco(false, x0, y1 - rc, null, x0 + rc, y1 - rc, c.f);
+          lav(null, y0 + rc, null, c.f); arco(false, x0 + rc, y0, null, x0 + rc, y0 + rc, c.f);
+          lav(x1 - rc, null, null, c.f); arco(false, x1, y0 + rc, null, x1 - rc, y0 + rc, c.f);
+          return;
+        }
         lav(cx + ha, cy - hb, null, c.f); lav(null, cy + hb, null, c.f); lav(cx - ha, null, null, c.f);
         lav(null, cy - hb, null, c.f); lav(cx + ha, null, null, c.f);
       };
@@ -189,9 +200,9 @@
           }
           if (lungoX) lav(cx, null, null, c.f); else lav(null, cy, null, c.f);
         } else lav(null, null, z, fp);
-        for (const [ha, hb] of giri) {
-          lav(cx + ha, cy - hb, null, c.f);
-          rett(ha, hb);
+        for (const [ha, hb, off] of giri) {
+          if (!rAng) lav(cx + ha, cy - hb, null, c.f);
+          rett(ha, hb, off);
         }
         lav(cx, cy, null, c.f);
         zPrima = z;
@@ -199,15 +210,15 @@
       if (s > 0 && c.finitura) {
         R.push('(FINITURA)');
         const A = lx / 2 - d / 2, B = ly / 2 - d / 2;
-        lav(cx + A, cy - B, null, c.f);
-        rett(A, B);
+        if (!rAng) lav(cx + A, cy - B, null, c.f);
+        rett(A, B, 0);
         lav(cx, cy, null, c.f);
       }
       rap(null, null, zR);
       coda();
       pezzo = { x0: cx - lx / 2 - 10, y0: cy - ly / 2 - 10, x1: cx + lx / 2 + 10, y1: cy + ly / 2 + 10, z0: -prof - 8, z1: 0,
         tasca: { x0: cx - lx / 2, y0: cy - ly / 2, x1: cx + lx / 2, y1: cy + ly / 2 } };
-      avvisi.push((n + 1) + ' giri per livello, discesa a rampa di 3°. Raggio negli spigoli = raggio della fresa (' + gc(d / 2) + ').');
+      avvisi.push((n + 1) + ' giri per livello, discesa a rampa di 3°. Raggio negli spigoli = ' + (rAng ? gc(rAng) + ' (con archi).' : 'raggio della fresa (' + gc(d / 2) + ').'));
     } else if (op === 'fori') {
       const pti = c.punti || [];
       if (!pti.length) return err('Nessun foro: scrivi le coordinate o scegli uno schema.');

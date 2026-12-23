@@ -2592,6 +2592,33 @@ const server = http.createServer((q, r) => {
     await c.close();
   }
 
+  // ===== 2.67.0: funzioni da bordo macchina (correttore di usura, ripartenza, problemi e rimedi, contapezzi) =====
+  {
+    const c = await b.newContext({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true });
+    const p = await c.newPage(); p.on('pageerror', e => errori.push('pagina: ' + e.message));
+    await p.goto(url);
+    const vai = async h => { await p.evaluate(x => { location.hash = x; }, h); await p.waitForTimeout(150); };
+    const largo = async n => ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), n + ' scorre in orizzontale');
+    await vai('correttore'); await p.fill('#f-nominale', '30'); await p.fill('#f-toll', 'h6'); await p.fill('#f-misurata', '30,02');
+    ok(/-0,026/.test(await p.textContent('#corr-esito')) && /ripassa la finitura/.test(await p.textContent('#corr-esito')), 'correttore: valore X'); await largo('correttore');
+    await p.click('#corr-fatto'); ok((await p.inputValue('#f-usura')) === '-0,026' && (await p.inputValue('#f-misurata')) === '', 'correttore: tiene il nuovo valore');
+    await vai('rimedi'); await p.fill('#f-rimedi', 'punta rotta'); ok((await p.$eval('#rim-lista details', e => e.dataset.id)) === 'puntaRotta', 'rimedi: ricerca');
+    await p.fill('#f-rimedi', ''); await p.click('[data-op="m"]'); ok((await p.$$('#rim-lista details')).length === 2, 'rimedi: maschiatura'); await largo('rimedi');
+    await vai('contapezzi'); await p.fill('#f-daFare', '5'); await p.fill('#f-nome', 'T1 sgrossatura'); await p.fill('#f-vita', '2'); await p.click('#cp-agg'); await p.click('#cp-piu'); await p.click('#cp-piu');
+    ok(/Cambia il tagliente: T1 sgrossatura/.test(await p.textContent('#cp-conto')) && /di 5/.test(await p.textContent('#cp-conto')), 'contapezzi: avviso tagliente'); await largo('contapezzi');
+    ok((await p.$eval('#cp-utensili small', e => e.getBoundingClientRect().height)) < 40, 'contapezzi: la riga dell\'utensile si legge');
+    await p.reload(); ok((await p.evaluate(() => App.mem.contapezzi.fatti)) === 2, 'contapezzi: resta in memoria');
+    // dal listato: riparti, scegli la riga, apri il programma nuovo
+    await p.evaluate(() => { const O = App.O, M = O.MODELLI_LAVORO.find(m => m.id === 'piastraFori'), P = O.proponiLavoro(Object.assign({ modo: M.modo, scelte: {} }, M.dati()), { mat: O.MATERIALI[4], tab: [], nmax: 12000, metodo: 'passate' });
+      const r = O.programmaLavoro(P, {}, { num: 1, nome: 'P' }); App.param.listato = { righe: r.righe, iso: r.righe.slice(), nome: 'O0001', tipo: 'fresa', avvisi: [] }; App.vai('listato'); });
+    await p.waitForTimeout(200); await p.click('#l-riparti'); await p.waitForTimeout(150); await p.fill('#f-riga', '70');
+    ok(/Punto sicuro più vicino: riga \d+/.test(await p.textContent('#rip-consiglio')) && /RIPARTENZA DA RIGA/.test(await p.textContent('#rip-esito')), 'ripartenza: punto vicino'); await largo('ripartenza');
+    await p.fill('#f-riga', 'N99999'); ok(/non trovata/.test(await p.textContent('#rip-consiglio')), 'ripartenza: riga che non c\'e');
+    await p.click('#rip-punti .elem:nth-child(3)'); await p.click('#rip-apri'); await p.waitForTimeout(200);
+    ok(await p.evaluate(() => location.hash === '#listato' && /RIPARTENZA/.test(App.param.listato.righe[1])), 'ripartenza: apre il programma');
+    await c.close();
+  }
+
   if (process.env.LINGUA_RACCOGLI) { await new Promise(r => setTimeout(r, 600)); fs.writeFileSync(process.env.LINGUA_RACCOGLI, JSON.stringify([...testiVisti].sort(), null, 1)); }
   await b.close(); server.close();
   if (errori.length) { console.error('ERRORI:\n' + errori.join('\n')); process.exit(1); }

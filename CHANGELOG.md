@@ -2,6 +2,23 @@
 
 Hich-Officina: una voce per versione, la piu recente in alto.
 
+## 2.67.0 - Funzioni da bordo macchina e lavoro guidato più sicuro
+**Errori corretti** (trovati provando migliaia di pezzi a caso: programma, simulazione, confronto col disegno)
+- Tornio: gole e filetti dietro a un diametro più grosso ci passavano dentro in rapido. Ora l'utensile arriva da sopra, e il filetto parte subito prima del tratto da filettare. Se non c'è spazio l'app lo dice.
+- Tornio: alesatore e troncatore potevano avere lo stesso numero T; gole di larghezza diversa chiedevano lame diverse con lo stesso T.
+- Tornio: con i cicli, un profilo che torna più piccolo verso il mandrino dava un G71 che non ci entra. Ora si sgrossa a passate.
+- Fresa: gli angoli delle tasche con raggio più grande della fresa venivano più stretti del disegno. Ora si fanno ad arco.
+- Spigolo più grande del tratto, diametro con tolleranza più grosso del grezzo, raggio degli angoli troppo grande: messaggio chiaro invece di un programma sbagliato.
+- Simulazione: troncatura, gole interne, punte a inserti e fori ciechi maschiati o alesati si vedono come vengono davvero.
+**Novità**
+- Correttore di usura: dalla misura trovata al valore da scrivere in macchina (X, Z, D, H), puntando al centro della tolleranza. Anche per il cilindro che viene conico. Si apre anche dal controllo misure del pezzo.
+- Riparti da metà programma: utensile rotto o macchina ferma, scegli la riga e l'app prepara utensile, giri, origine, G43 e avvicinamento. Controlla da sola che i tagli siano gli stessi del programma intero.
+- Problemi e rimedi: 19 problemi di lavorazione con cause in ordine e cosa provare, anche dalla ricerca.
+- Contapezzi: pezzi fatti, tempo che manca e avviso quando cambiare il tagliente.
+- Tutto anche in inglese e nella guida.
+- Prove: 250 pezzi a caso a ogni rilascio, una prova per ogni errore corretto e per ogni funzione nuova.
+- Non provato: telefono vero, macchina reale.
+
 ## 2.66.0 - Lato B completo, disegni letti meglio, inglese completo
 **Errori corretti**
 - Lavoro guidato (tornio): "Ripristina l'ultimo eliminato" non faceva niente. Ora rimette il tratto, anche sul lato B.

@@ -20,6 +20,7 @@ require('../disegno_foto.js');
 require('../iso.js'); require('../spiega.js'); require('../materiale.js');
 require('../post.js');
 require('../ciclo.js');
+require('../officina.js'); require('../rimedi.js');
 let n = 0;
 const prova = (nome, f) => { try { f(); n++; } catch (e) { console.error('FALLITA: ' + nome + '\n' + e.message); process.exitCode = 1; } };
 const vicino = (a, b, tol = 1e-6) => assert.ok(Math.abs(a - b) <= tol, a + ' invece di ' + b);
@@ -1991,7 +1992,7 @@ prova('tornio: G92 filettatura a passate (e G92 S limite giri)', () => {
 // ===== 2.60.0: cambio lingua (lingua.js + lingua_en.js) =====
 prova('lingua: traduzione esatta, a modelli con numeri, {*} e frase per frase; l\'italiano non cambia', () => {
   global.self = global.self || global;
-  const L = require('../lingua.js'); require('../lingua_en.js'); require('../lingua_en_messaggi.js');
+  const L = require('../lingua.js'); require('../lingua_en.js'); require('../lingua_en_messaggi.js'); require('../lingua_en_pratica.js');
   L.registra('xx', { 'Riga {}': 'Row {}', 'Foro {*} fatto': 'Hole {*} done', 'Tasca': 'Pocket', 'Prima frase.': 'First sentence.', 'Seconda frase lunga abbastanza.': 'Second sentence long enough.' });
   assert.strictEqual(L.t('Tasca', 'xx'), 'Pocket');
   assert.strictEqual(L.t('  Tasca\n', 'xx'), '  Pocket\n', 'gli spazi ai bordi restano');
@@ -2009,7 +2010,7 @@ prova('lingua: traduzione esatta, a modelli con numeri, {*} e frase per frase; l
   assert.ok(L.LINGUE.some(x => x[0] === 'it') && L.LINGUE.some(x => x[0] === 'en'));
 });
 prova('lingua: il dizionario inglese è coerente (segnaposto, niente voci vuote, niente ripetizioni di maiuscole)', () => {
-  const L = require('../lingua.js'); require('../lingua_en.js'); require('../lingua_en_messaggi.js');
+  const L = require('../lingua.js'); require('../lingua_en.js'); require('../lingua_en_messaggi.js'); require('../lingua_en_pratica.js');
   const d = L.dizionari.en, k = Object.keys(d);
   assert.ok(k.length > 2000, 'voci: ' + k.length);
   const cont = (s, r) => (s.match(r) || []).length;
@@ -2230,7 +2231,7 @@ prova('piastra: ogni punta e ogni maschio ha il suo numero T; il maschio della t
   });
 }
 prova('inglese: controllo, spiegazioni di ogni codice e schede G/M senza parole italiane, decimali con il punto', () => {
-  const L = require('../lingua.js'); require('../lingua_en.js'); require('../lingua_en_messaggi.js'); require('../codici.js');
+  const L = require('../lingua.js'); require('../lingua_en.js'); require('../lingua_en_messaggi.js'); require('../lingua_en_pratica.js'); require('../codici.js');
   const IT = /[àèéìòù]|\b(il|lo|la|gli|un|una|di|del|della|delle|dei|degli|al|alla|con|che|senza|nel|nella|dal|dalla|foro|fori|riga|giri|passo|passata|avanzamento|fino|utensile|mandrino|ciclo|raggio|foratura|filetto|manca|taglia|rapido)\b/i;
   const male = new Set(), vedi = t => { const e = L.t(t, 'en'); if (IT.test(e)) male.add(t + ' -> ' + e); return e; };
   ['fresa', 'tornio'].forEach(modo => {
@@ -2248,5 +2249,102 @@ prova('inglese: controllo, spiegazioni di ogni codice e schede G/M senza parole 
   L.corrente = 'en';
   try { assert.deepStrictEqual([L.tx('Annulla', 'modifica'), L.tx('Annulla'), L.tx('Tasca', 'x'), L.html('<style>.a{color:red}</style><b>Materiale</b>')], ['Undo', 'Cancel', 'Pocket', '<style>.a{color:red}</style><b>Material</b>']); } finally { L.corrente = 'it'; }
   assert.strictEqual(vedi('Taglia in linea retta fino a X 10,5, Y 3 con avanzamento 0,25 mm/giro.'), 'Cuts in a straight line to X 10.5, Y 3 with feed 0.25 mm/rev.');
+});
+// ===== 2.67.0: errori trovati con i pezzi a caso (prove/pezzi.js) =====
+const MT67 = O.MATERIALI.find(m => m.n === 'C40');
+/** Lavoro guidato -> programma -> simulazione del materiale -> confronto col disegno. */
+const lavora = (L, opz) => {
+  const P = O.proponiLavoro(L, Object.assign({ mat: MT67, tab: [], nmax: L.modo === 'tornio' ? 3000 : 12000, metodo: 'passate' }, opz)); if (P.errore) return { errore: P.errore };
+  const r = O.programmaLavoro(P, {}, { num: 1, nome: 'P' }), testo = r.righe.join('\n'), R = O.eseguiISO(testo, { modo: L.modo }), u = O.utensiliFasi(L.modo, P.fasi), g = L.grezzo, cono = t => O.CONI_PUNTA[u.tipo[t]] || 0;
+  let S = R.segmenti; const T = L.modo === 'tornio'; if (!T && S.some(q => q.comp)) S = O.centroFresa(S, t => (u.d[t] || 0) / 2);
+  const m = O.creaMateriale(Object.assign({ modo: L.modo, S, utensile: t => u.d[t] > 0 ? { d: u.d[t], l: 0, cono: cono(t) } : null, foro: t => u.d[t] || 8 },
+    T ? { cono, largo: t => u.largo[t], mandrino: { sp: 0 }, grezzo: { d: g.dg, l: g.lg, s: 1 } } : { morsa: { sp: 0 }, grezzo: { lx: g.lx, ly: g.ly, lz: g.lz } }));
+  assert.ok(O.preparaBersaglio(m, T ? { tipo: 'tornio', punti: P.punti, fasi: P.fasi.map(f => ({ op: f.op, c: f.c })) } : { tipo: 'fresa', entita: P.entita, lz: g.lz })); m.vaiA(m.N);
+  return { P, r, testo, R, u, urti: (m.collisioni || []).map(x => x.testo), c: O.confrontaMateriale(m) };
+};
+const pulito = (L, opz) => { const x = lavora(L, opz); assert.ok(!x.errore, x.errore); assert.deepStrictEqual(x.urti, []); assert.ok(x.c.resta < 30 && x.c.troppo < 30, JSON.stringify(x.c)); return x; };
+const cil = (d, l, x) => Object.assign({ tipo: 'cil', d, l }, x), torn = (tratti, x) => Object.assign({ modo: 'tornio', grezzo: { dg: 60, lg: 120 }, tratti, scelte: {} }, x);
+prova('gola e filetto dietro a un diametro piu grosso: ci si arriva da sopra, senza rapidi nel pezzo', () => {
+  const x = pulito(torn([cil(40, 15), cil(30, 25, { gola: 4 }), cil(50, 15)]));
+  const zGola = x.P.fasi.filter(f => f.op === 'gola'); assert.ok(zGola.length && zGola.every(f => !(f.c.dAvv < 30)), JSON.stringify(zGola.map(f => f.c)));
+});
+prova('filetto non in testa: parte subito prima del filetto e non segna il tratto davanti', () => {
+  const x = pulito(torn([cil(16, 20), cil(24, 25, { fil: 3, gola: 4 }), cil(40, 10)])), f = x.P.fasi.find(q => q.op === 'filetto');
+  vicino(f.c.zs, -20); const Z = x.R.segmenti.filter(s => s.fil && s.z < s.z0 && s.x < 24); assert.ok(Z.length && Z.every(s => s.z0 < -5), 'parte da Z' + Math.max(...Z.map(s => s.z0)));
+  const n = lavora(torn([cil(23, 20), cil(24, 25, { fil: 3 }), cil(40, 10)])); assert.ok(n.P.note.some(t => /parte dalla testa e segna anche quel tratto/.test(t)), n.P.note.join());
+  const e = lavora(torn([cil(30, 20), cil(24, 25, { fil: 3 }), cil(40, 10)])); assert.ok(/manca lo spazio per far entrare l'utensile/.test(e.errore), e.errore);
+});
+prova('tornio: due utensili diversi non hanno lo stesso numero T (alesatore e troncatore)', () => {
+  const x = pulito(torn([cil(40, 30)], { foroD: 12, foroP: 25, foroTipo: 'alesato', troncatura: true })), per = {};
+  x.P.fasi.forEach(f => { const k = f.op === 'troncatura' ? 'lama' : f.op === 'alesatura' || /[Aa]lesat/.test(f.titolo) ? 'alesatore' : ''; if (k) per[k] = f.c.t; });
+  assert.ok(per.lama && per.alesatore && per.lama !== per.alesatore, JSON.stringify(per));
+});
+prova('spigolo che non ci sta, grezzo giusto giusto con k6, raggio della tasca troppo grande: messaggi chiari', () => {
+  assert.ok(/Tratto 1: lo spigolo R5 alla fine non ci sta/.test(lavora(torn([cil(30, 10, { spigolo: 'R5' }), cil(34, 20)])).errore));
+  assert.ok(/il grezzo Ø60 non basta, serve più grosso/.test(lavora(torn([cil(60, 20, { toll: 'k6' })])).errore));
+  const F = { modo: 'fresa', grezzo: { lx: 80, ly: 60, lz: 20, sovraZ: 0, contorna: false }, scelte: {}, forme: [{ tipo: 'tasca', cx: 40, cy: 30, lx: 40, ly: 20, r: 12, prof: 5 }] };
+  assert.ok(/più grande di metà del lato corto \(10 mm\)/.test(lavora(F).errore), lavora(F).errore);
+});
+prova('diametro che torna piccolo verso il mandrino: con i cicli la sgrossatura e a passate', () => {
+  const x = pulito(torn([cil(30, 15), cil(50, 15), cil(36, 20), cil(56, 10)]), { metodo: 'ciclo' }); assert.ok(!/G71/.test(x.testo) && x.P.note.some(t => /la sgrossatura è a passate/.test(t)));
+  assert.ok(/G71/.test(pulito(torn([cil(30, 15), cil(50, 15)]), { metodo: 'ciclo' }).testo));
+});
+prova('tasca con angoli piu grandi del raggio fresa: gli spigoli si fanno ad arco, come nel disegno', () => {
+  const x = pulito({ modo: 'fresa', grezzo: { lx: 100, ly: 80, lz: 20, sovraZ: 0, contorna: false }, scelte: {}, forme: [{ tipo: 'tasca', cx: 50, cy: 40, lx: 60, ly: 50, r: 12, prof: 6 }] });
+  assert.ok(x.testo.split('\n').filter(l => /G0?3 X/.test(l)).length >= 4, x.testo);
+});
+prova('gole esterne larghe diverse: una lama sola, larga come la piu stretta', () => {
+  const x = pulito(torn([cil(30, 25, { gola: 5, golaProf: 1.5 }), cil(40, 25, { gola: 3, golaProf: 1.5 }), cil(50, 15)])), w = x.P.fasi.filter(f => f.op === 'gola').map(f => [f.c.t, f.c.w]);
+  assert.ok(w.length === 2 && w.every(q => q.join() === w[0].join()) && w[0][1] <= 3, JSON.stringify(w));
+});
+
+// ===== 2.67.0: correttore di usura, ripartenza, rimedi, contapezzi =====
+prova('correttore di usura: segno e valore per tornio e fresa', () => {
+  const k = (caso, nominale, toll, misurata, x) => O.correttore(Object.assign({ caso, nominale, toll, misurata }, x));
+  let r = k('tornioEst', '30', 'h6', '30,02', { usura: '-0,1' }); vicino(r.voluta, 29.994, 5e-4); vicino(r.delta, -0.026, 6e-4); vicino(r.usura, -0.126, 6e-4); assert.strictEqual(r.stato, 'recupera'); assert.strictEqual(r.asse, 'X');
+  r = k('tornioInt', 40, 'H7', 39.95); assert.ok(r.delta > 0 && r.stato === 'recupera'); vicino(r.delta, 0.0625, 1e-3);
+  assert.strictEqual(k('tornioInt', 40, 'H7', 40.06).stato, 'scarto'); assert.strictEqual(k('tornioEst', 30, 'h6', 29.9).stato, 'scarto'); assert.strictEqual(k('tornioEst', 30, 'h6', 29.995).stato, 'ok');
+  vicino(k('tornioLung', 25, '', 25.1).delta, 0.1);                       // spallamento troppo lontano dalla faccia: Z verso il piu
+  vicino(k('fresaEst', 50, '', 50.1).delta, -0.05); vicino(k('fresaEst', 50, '', 50.1, { lati: 1 }).delta, -0.1); vicino(k('fresaEst', 50, '', 50.1, { inDiametro: true }).delta, -0.1);
+  vicino(k('fresaInt', 30, '', 29.9).delta, -0.05); vicino(k('fresaProf', 10, '', 9.95).delta, -0.05);
+  assert.ok(/non è usura/.test(k('tornioEst', 30, '', 300).errore) && /quota/.test(k('tornioEst', '', '', 3).errore) && k('tornioEst', 30, 'zz', 30).errore && k('tornioEst', 30, '', '').voluta === 30);
+  // la verifica vera: la fresa con quel D fa la misura giusta. Contorno 50: con raggio 5 esce 50,1, correggendo -0,05 l'offset cala e il pezzo cala di 0,1
+  const c = O.conicita('30', '30,04', '80'); vicino(c.diff, 0.04); vicino(c.perCento, 0.05); vicino(c.u, -0.04); assert.ok(O.conicita(30, 30, 0).errore);
+});
+prova('ripartenza: da ogni punto proposto i tagli sono gli stessi del programma intero', () => {
+  let ut = 0, dentro = 0;
+  O.MODELLI_LAVORO.forEach(M => ['passate', 'ciclo'].forEach(metodo => {
+    const P = O.proponiLavoro(Object.assign({ modo: M.modo, scelte: {} }, M.dati()), { mat: MT67, tab: [], nmax: 3000, metodo }), t = O.programmaLavoro(P, {}, { num: 1, nome: 'P' }).righe.join('\n'), Q = O.puntiRipartenza(t, { modo: M.modo });
+    assert.ok(!Q.errore, Q.errore); assert.strictEqual(Q.punti.filter(p => p.tipo === 'utensile').length, Q.utensili.length); assert.ok(Q.utensili.every(u => u.titolo), M.id);
+    Q.punti.forEach(p => {
+      const r = O.ripartiDa(t, p, { modo: M.modo }); assert.ok(r.verificato, M.id + ' riga ' + (p.riga + 1) + ': ' + r.errore); if (p.tipo === 'utensile') ut++; else dentro++;
+      assert.ok(!O.controllaISO(r.righe.join('\n'), { modo: M.modo }).segnalazioni.some(x => x.livello === 'errore'), M.id + ' riga ' + (p.riga + 1));
+    });
+  }));
+  assert.ok(ut > 50 && dentro > 20, ut + ' ' + dentro);
+});
+prova('ripartenza: stato della macchina, T e M6 su due righe, origine sulla tavola, programmi non adatti', () => {
+  const t = '%\nO12\nG21 G17 G40 G49 G80 G90 G55\n(SPIANATURA)\nT1\nM6\nG0 X0 Y0 S900 M3\nG43 H1 Z60. M8\nG1 Z50. F300\nX80.\nG0 Z60.\nT4 M6 (PUNTA 8)\nG0 X10. Y10. S1200 M3\nG43 H4 Z60. M8\nG1 Z30. F120\nG0 Z60.\nG0 X30. Y10.\nG1 Z30.\nG0 Z60.\nG0 X45. Y12.\nG1 Z28.\nG0 Z100. M9\nM30\n%';
+  const Q = O.puntiRipartenza(t, { modo: 'fresa' }), u = Q.punti.filter(p => p.tipo === 'utensile'); assert.deepStrictEqual(u.map(p => [p.riga, p.t, p.titolo]), [[4, 1, 'SPIANATURA'], [11, 4, 'PUNTA 8']]);
+  const p = O.puntoPrima(Q, 17); assert.strictEqual(p.riga, 16); const r = O.ripartiDa(t, p, { modo: 'fresa' }), T = r.righe.slice(0, r.testata).join('\n');
+  assert.ok(/G55/.test(T) && /T4 M6/.test(T) && /S1200 M3/.test(T) && /G43 H4 Z60\. M8/.test(T) && /F120/.test(T) && r.tagli === 2, T);
+  assert.strictEqual(O.puntoPrima(Q, 2), null);
+  // Z0 sulla tavola: un rapido a Z30, dentro al pezzo, non e un punto da cui ripartire
+  assert.ok(!O.puntiRipartenza(t.replace('G0 Z60.\nG0 X45. Y12.', 'G0 Z40.\nG0 X45. Y12.'), { modo: 'fresa' }).punti.some(q => q.riga === 19));
+  // compensazione, incrementale: mai in mezzo
+  const k = 'G21 G90 G54\nT1 M6\nS900 M3\nG0 X-10. Y-10.\nG43 H1 Z10.\nG1 Z-2. F100\nG41 D1 X0 Y0\nY50.\nG0 Z10.\nG0 X60.\nG1 Z-2.\nY0\nG40 X70.\nG0 Z10.\nG91\nG0 X5.\nG90\nM30';
+  assert.deepStrictEqual(O.puntiRipartenza(k, { modo: 'fresa' }).punti.map(q => q.riga), [1]);
+  assert.ok(/variabili o salti/.test(O.puntiRipartenza('T1 M6\n#1=5\nG1 X#1 F100', { modo: 'fresa' }).errore));
+});
+prova('problemi e rimedi: ricerca, testi completi, nessun doppione', () => {
+  assert.strictEqual(O.cercaRimedi('', 'punta rotta')[0].id, 'puntaRotta'); assert.strictEqual(O.cercaRimedi('m', 'rugosità').length, 0); assert.ok(O.cercaRimedi('', 'rugosità').length >= 2);
+  assert.strictEqual(new Set(O.RIMEDI.map(p => p.id)).size, O.RIMEDI.length); O.RIMEDI.forEach(p => { assert.ok(p.r.length >= 4 && p.r.every(x => x.length === 2 && x[0] && /\.$/.test(x[1])), p.id); });
+  O.OP_RIMEDI.forEach(([k]) => assert.ok(O.cercaRimedi(k, '').length, k)); assert.ok(O.cercaRimedi('', 'zzz').length === 0);
+});
+prova('contapezzi: avvisa prima e quando il tagliente e finito', () => {
+  const C = { daFare: '50', tempo: '1,5', utensili: [{ nome: 'T1', vita: 20, fatti: 0 }] }; for (let i = 0; i < 17; i++) O.contaPezzo(C);
+  let s = O.statoSerie(C); assert.deepStrictEqual([s.fatti, s.mancano, s.minuti, s.utensili[0].stato], [17, 33, 49.5, 'ok']); O.contaPezzo(C); assert.strictEqual(O.statoSerie(C).utensili[0].stato, 'presto');
+  O.contaPezzo(C); O.contaPezzo(C); s = O.statoSerie(C); assert.strictEqual(s.daCambiare.length, 1); O.contaPezzo(C, -1); assert.strictEqual(O.statoSerie(C).daCambiare.length, 0);
+  const z = {}; O.contaPezzo(z, -1); assert.strictEqual(z.fatti, 0); assert.strictEqual(O.pezziPerTagliente(15, 2), 7);
 });
 console.log(process.exitCode ? 'PROVE FALLITE' : 'OK ' + n + ' prove');

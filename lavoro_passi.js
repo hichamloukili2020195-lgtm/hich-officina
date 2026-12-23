@@ -251,13 +251,11 @@
         if (dove === 'simula') {
           // la simulazione sa il grezzo vero, la morsa o il mandrino, i diametri degli utensili e la forma voluta (per il confronto)
           const Lw = L(), sp = (Lw.scelte && Lw.scelte.spente) || {}, on = K.prop.fasi.filter(f => !sp[f.chiave]), g = Lw.grezzo || {};
-          const uD = {};
-          const uT = {};
-          on.forEach(f => { const d = f.op === 'foratura' ? Number(f.c.dpunta) : Number(f.c.d); if (Number(f.c.t) > 0 && d > 0 && (S.modo === 'fresa' || f.op === 'foratura')) { uD[f.c.t] = d; if (f.tipoUt) uT[f.c.t] = f.tipoUt; } });
+          const { d: uD, tipo: uT, largo: uL } = O.utensiliFasi(S.modo, on);
           let ing;
           if (S.modo === 'tornio') {
             const lung = K.prop.punti && K.prop.punti.length ? -Math.min(...K.prop.punti.map(q => Number(q.z))) : 0, lg = num(g.lg) > 0 ? num(g.lg) : lung + 40;
-            ing = { gtd: g.dg, gtl: lg, gts: 1, spMandrino: Math.max(lung + 5, Math.min(lg - 10, lung + 15)), utensiliD: uD, bersaglio: { tipo: 'tornio', punti: K.prop.punti, fasi: on.map(f => ({ op: f.op, c: f.c })) } };
+            ing = { gtd: g.dg, gtl: lg, gts: 1, spMandrino: Math.max(lung + 5, Math.min(lg - 10, lung + 15)), utensiliD: uD, utensiliTipo: uT, utensiliLargo: uL, bersaglio: { tipo: 'tornio', punti: K.prop.punti, fasi: on.map(f => ({ op: f.op, c: f.c })) } };
           } else ing = { glx: g.lx, gly: g.ly, glz: g.lz, spMorsa: num(g.lz) > 6 ? num(g.lz) - 3 : '', morsaIpotizzata: true, utensiliD: uD, utensiliTipo: uT, bersaglio: { tipo: 'fresa', entita: K.prop.entita, lz: num(g.lz) } };
           A.param.sim = { testo: r.righe.join('\n'), modo: S.modo, nome: A.param.listato.nome, ingombri: ing };
         }
@@ -275,7 +273,7 @@
           A.param.listato = { righe: r2.righe, iso: r2.righe.slice(), nome: (r2.righe[1] || 'O0002').split(' ')[0], tipo: 'tornio', avvisi: F2.note.concat(r2.avvisi) };
           if (dove === 'simula') {
             const g = L().grezzo || {};
-            A.param.sim = { testo: r2.righe.join('\n'), modo: 'tornio', nome: A.param.listato.nome, ingombri: { gtd: g.dg, gtl: F2.L1, gts: r1(F2.L1 - F2.lTot), spMandrino: Math.min(F2.L1 - 3, F2.lenB + 10), utensiliD: Object.fromEntries(F2.fasi.filter(f => f.op === 'foratura' && Number(f.c.dpunta) > 0).map(f => [f.c.t, Number(f.c.dpunta)])), bersaglio: { tipo: 'tornio', punti: F2.punti, fasi: F2.fasi.map(f => ({ op: f.op, c: f.c })) } } };
+            A.param.sim = { testo: r2.righe.join('\n'), modo: 'tornio', nome: A.param.listato.nome, ingombri: { gtd: g.dg, gtl: F2.L1, gts: r1(F2.L1 - F2.lTot), spMandrino: Math.min(F2.L1 - 3, F2.lenB + 10), utensiliD: O.utensiliFasi('tornio', F2.fasi).d, utensiliTipo: O.utensiliFasi('tornio', F2.fasi).tipo, utensiliLargo: O.utensiliFasi('tornio', F2.fasi).largo, bersaglio: { tipo: 'tornio', punti: F2.punti, fasi: F2.fasi.map(f => ({ op: f.op, c: f.c })) } } };
           }
           A.vai(dove);
         };

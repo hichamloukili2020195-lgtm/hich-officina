@@ -8,7 +8,7 @@
   function datiUtensile(r, v, t) {
     v = v || {};
     const tab = A.tabellaUt ? A.tabellaUt() : [];
-    const coni = { centrino: 1, smussatore: 1, puntaMD: 0.6, puntaHSS: 0.6, puntaIns: 0.6 };   // cono della punta: altezza per mm di raggio
+    const coni = O.CONI_PUNTA;
     if (v.utensiliD && Number(v.utensiliD[t]) > 0) { const u0 = tab.find(x => Number(x.t) === Number(t)); return { d: Number(v.utensiliD[t]), l: u0 ? num(u0.l) : 0, cono: coni[(v.utensiliTipo || {})[t]] || 0 }; }   // dal lavoro guidato: il diametro e quello della fase
     const u = tab.find(x => Number(x.t) === Number(t) && Number(x.d) > 0);
     if (u) return { d: Number(u.d), l: num(u.l), cono: coni[u.tipo] || 0 };
@@ -23,7 +23,7 @@
   function modelloMateriale(r, testo, v) {
     v = v || {};
     const tab = A.tabellaUt ? A.tabellaUt() : [];
-    const chiave = [testo, v.glx, v.gly, v.glz, v.gtd, v.gtl, v.gts, v.raggioDef, v.spMorsa, v.morsaIpotizzata, v.dPorta, v.spMandrino, JSON.stringify(v.utensiliD || {}), JSON.stringify(v.utensiliTipo || {}), v.bersaglio ? 'B' : '', JSON.stringify(tab)].join('|');
+    const chiave = [testo, v.glx, v.gly, v.glz, v.gtd, v.gtl, v.gts, v.raggioDef, v.spMorsa, v.morsaIpotizzata, v.dPorta, v.spMandrino, JSON.stringify(v.utensiliD || {}), JSON.stringify(v.utensiliTipo || {}), JSON.stringify(v.utensiliLargo || {}), v.bersaglio ? 'B' : '', JSON.stringify(tab)].join('|');
     const memo = A.param.matMemo;
     let mat;
     if (memo && memo.chiave === chiave) mat = memo.mat;
@@ -35,7 +35,7 @@
         if (!r.segmentiCentro) r.segmentiCentro = O.centroFresa(S, A.raggioDi ? A.raggioDi(v.raggioDef) : 0);
         S = r.segmentiCentro;
       }
-      mat = O.creaMateriale({ modo: tor ? 'tornio' : 'fresa', S, utensile, foro: t => { const u = utensile(t); return u ? u.d : 8; },
+      mat = O.creaMateriale({ modo: tor ? 'tornio' : 'fresa', S, utensile, foro: t => { const u = utensile(t); return u ? u.d : 8; }, cono: t => { const u = utensile(t); return u ? u.cono : 0; }, largo: t => (v.utensiliLargo || {})[t],
         morsa: { sp: num(v.spMorsa), ipotizzata: !!v.morsaIpotizzata }, porta: num(v.dPorta), mandrino: { sp: num(v.spMandrino) },
         grezzo: tor ? { d: num(v.gtd), l: num(v.gtl), s: v.gts === '' || v.gts === undefined || v.gts === null ? undefined : O.num(v.gts) } : { lx: num(v.glx), ly: num(v.gly), lz: num(v.glz) } });
       if (mat.utensili) Object.keys(mat.utensili).forEach(t => { if (mat.utensili[t].ipotizzato) mat.note.push('T' + t + ': il diametro non si sa, uso ' + A.fmt(mat.utensili[t].d, 0) + ' mm. Scrivilo nella tabella utensili o nel commento (es. FRESA D10).'); });

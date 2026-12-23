@@ -20,6 +20,7 @@
     const T = (tratti || []).filter(t => t && pos(num(t.d)) && (pos(num(t.l)) || t.tipo === 'spalla'));
     if (!T.length) return { errore: 'Aggiungi almeno un tratto con diametro e lunghezza.', punti: [] };
     const P = [{ x: 0, z: 0 }];
+    const diChi = [0, 0];   // punto -> tratto (0 = smusso di testa), per i messaggi
     let z = 0, d = num(T[0].tipo === 'cono' ? (pos(num(T[0].d0)) ? T[0].d0 : T[0].d) : T[0].d);
     const spigolo = (p, s) => {
       const m = /^([CR])\s*(\d+(?:[.,]\d+)?)$/i.exec(String(s || '').trim());
@@ -46,12 +47,19 @@
       }
       if ((t.tipo || 'cil') === 'cil') { if (pos(num(t.fil))) { p.fil = num(t.fil); if (t.filFam) p.filFam = t.filFam; if (t.filNome) p.filNome = t.filNome; } if (pos(num(t.gola))) p.gola = num(t.gola); if (pos(num(t.golaProf))) p.golaProf = num(t.golaProf); if (t.toll && String(t.toll).trim()) p.toll = String(t.toll).trim(); if (pos(num(t.zig))) { p.zig = num(t.zig); if (t.zigTipo) p.zigTipo = t.zigTipo; } if (pos(num(t.rett))) p.rett = num(t.rett); }
       spigolo(p, t.spigolo);
-      P.push(p);
+      P.push(p); diChi[P.length - 1] = i + 1;
       d = p.x;
     }
     const dg = num(opz.dg);
     if (pos(dg) && d < dg - 1e-9) P.push({ x: dg, z });
     else { delete P[P.length - 1].smusso; delete P[P.length - 1].raccordo; }
+    // uno spigolo piu grande del suo gradino: si dice quale tratto e quanto spazio c'e
+    const gS = O.trattiTornio ? O.trattiTornio(P) : {}, mE = gS.errore ? /^(Raccordo|Smusso) al punto (\d+)/.exec(gS.errore) : null;
+    if (mE) {
+      const k = Number(mE[2]) - 1, p = P[k], posto = q => (q ? Math.hypot((q.x - p.x) / 2, q.z - p.z) : Infinity), sp = (p.raccordo > 0 ? 'R' + p.raccordo : 'C' + p.smusso).replace('.', ',');
+      const libero = String(r3(Math.min(posto(P[k - 1]), posto(P[k + 1])))).replace('.', ',');
+      return { errore: (diChi[k] ? 'Tratto ' + diChi[k] + ': lo spigolo ' + sp + ' alla fine' : 'Lo smusso di testa ' + sp) + ' non ci sta (lì ci sono ' + libero + ' mm): scegline uno più piccolo o "Vivo".', punti: [] };
+    }
     const dMax = Math.max(...P.map(p => p.x));
     return { punti: P, lunghezza: -z, dMax, errore: null };
   }
@@ -95,6 +103,20 @@
 
   /** Chiave stabile di una fase (per spegnerla o correggerla). */
   const chiaveFase = (f, i) => String(f.titolo || f.op).replace(/ T\d+$/, '') + '#' + i;
+
+  /** Utensili delle fasi per la simulazione: {d: {T: diametro}, tipo: {T: tipo}, largo: {T: larghezza della lama}} (il tipo serve per il cono della punta). */
+  function utensiliFasi(modo, fasi) {
+    const d = {}, tipo = {}, largo = {};
+    (fasi || []).forEach(f => {
+      const t = Number(f.c.t), tor = modo === 'tornio', cen = tor && f.op === 'centrino', D = f.op === 'foratura' ? Number(f.c.dpunta) : cen ? 10 : Number(f.c.d);
+      // lama: la sua larghezza; un inserto da tornire che scende in una tasca toglie solo quanto e larga la punta
+      if (tor && t > 0) { if (Number(f.c.w) > 0) largo[t] = Number(f.c.w); else if (f.op === 'profilo') largo[t] = 0.8; }
+      if (!(t > 0 && D > 0) || (tor && f.op !== 'foratura' && !cen)) return;
+      d[t] = D;
+      const k = cen ? 'centrino' : tor ? 'puntaMD' : f.tipoUt; if (k) tipo[t] = k;
+    });
+    return { d, tipo, largo };
+  }
 
   /**
    * Il lavoro completo: modo 'fresa'|'tornio', grezzo, forma; ctx come per i piani (mat, tab, nmax...).
@@ -180,8 +202,8 @@
       const golaI = [];
       if (internaF.length) {
         const dBar = internaF[0].c.di || internaF[0].c.punti[0].x, tGI = O.trovaTornio(tab, 'golaInt', 9, nt);
-        const golaInt = (zDist, b, dF, titolo) => golaI.push({ op: 'golaInterna', titolo: titolo + ' T' + tGI, c: Object.assign({}, base, { t: tGI, dg, dp: dBar, dfondo: r3(dF), zg: r3(-zDist), b, w: Math.min(3, b), vc: r3((mt.lvc || 100) * 0.5), f: r3(Math.max(0.03, (mt.lf || 0.2) * 0.25)) }) });
-        const G = I.gola || {};
+        const G = I.gola || {};   // una lama sola per tutte le gole interne
+        const golaInt = (zDist, b, dF, titolo) => golaI.push({ op: 'golaInterna', titolo: titolo + ' T' + tGI, c: Object.assign({}, base, { t: tGI, dg, dp: dBar, dfondo: r3(dF), zg: r3(-zDist), b, w: Math.min(3, b, I.golaOn && pos(num(G.b)) ? num(G.b) : 3), vc: r3((mt.lvc || 100) * 0.5), f: r3(Math.max(0.03, (mt.lf || 0.2) * 0.25)) }) });
         if (I.golaOn && pos(num(G.z)) && pos(num(G.b)) && pos(num(G.d))) {
           if (num(G.z) + num(G.b) > li + 1e-9) return { errore: 'La gola interna esce dal fondo della barenatura (profonda ' + li + ').' };
           if (num(G.d) <= dBar) return { errore: 'Il fondo della gola interna (Ø' + num(G.d) + ') deve essere più grande del foro (Ø' + dBar + ').' };
@@ -209,7 +231,10 @@
       const dopoForo = iForo >= 0 ? prima.slice(0, iForo).concat(inAsse, prima[iForo], dopoPunta, internaF, golaI, prima.slice(iForo + 1)) : prima.concat(internaF, golaI);
       // il filetto interno va dopo i filetti e le gole esterne, prima della troncatura
       const fasi = dopoForo.concat(p.fasi.slice(0, 1), golaF, p.fasi.slice(1), filettoI, dopo);
-      const note = (p.note || []).concat(a.errore ? [] : (a.note || []).filter(t => !/^Utensili non trovati/.test(t)));
+      O.rinumera(fasi, tab, O.chiaveTornio);   // alesatore in asse e troncatura, per esempio, proponevano tutti e due T6
+      const senzaT = t => !/^Utensili non trovati/.test(t), nuovi = Array.from(O.mancano(fasi, tab)).sort((x, y) => x - y);
+      const note = (p.note || []).concat(a.errore ? [] : a.note || []).filter(senzaT);
+      if (nuovi.length) note.push('Utensili non trovati nella tabella: numeri proposti ' + nuovi.map(t => 'T' + t).join(' ') + ', da controllare.');
       const ft = fasi.find(f => f.op === 'troncatura');
       if (ft && pos(num(L.troncaSmusso))) { ft.c.smusso = num(L.troncaSmusso); const ul = (L.tratti || []).filter(t => t && pos(num(t.d))).pop(); ft.c.dSmusso = ul ? num(ul.d) : dg; ft.titolo = ft.titolo.replace(/^Troncatura/, 'Smusso C' + num(L.troncaSmusso) + ' e troncatura'); }
       // seconda fase: il pezzo tagliato si gira; origine Z0 sulla faccia nuova, sfacciatura a lunghezza e profilo del lato B
@@ -233,11 +258,15 @@
           }
         }
       }
-      if (ctx.metodo) fasi.forEach(f => { if (f.c) f.c.metodo = ctx.metodo; });
+      if (ctx.metodo) fasi.forEach(f => { if (f.c && !f.c.soloPassate) f.c.metodo = ctx.metodo; });
       return { fasi: fasi.map((f, i) => Object.assign(f, { chiave: chiaveFase(f, i) })), note, misure: p.misure || [], punti: pr.punti, modo: 'tornio', fase2 };
     }
     const lx = num(g.lx), ly = num(g.ly), lz = num(g.lz);
     if (!(pos(lx) && pos(ly) && pos(lz))) return { errore: 'Scrivi le misure del pezzo (lunghezza, larghezza, spessore).' };
+    // il raggio degli angoli non puo superare meta del lato corto
+    const troppoR = (nome, r, a, b) => (num(r) > Math.min(num(a), num(b)) / 2 + 1e-9 ? { errore: nome + ': il raggio degli angoli (' + String(num(r)).replace('.', ',') + ') è più grande di metà del lato corto (' + String(r3(Math.min(num(a), num(b)) / 2)).replace('.', ',') + ' mm).' } : null);
+    for (const f of L.forme || []) if (f && f.tipo === 'tasca') { const e = troppoR('Tasca ' + num(f.lx) + 'x' + num(f.ly), f.r, f.lx, f.ly); if (e) return e; }
+    if (g.contorna) { const e = troppoR('Contorno del pezzo', g.raggio, lx, ly); if (e) return e; }
     const entita = entitaFresa(L.forme, g);
     const fasi = [];
     const note = [];
@@ -335,7 +364,7 @@
     return { tempoPezzo: tempo, lavorazione: lav, materiale: mat, pezzo: lav + mat, pezzi: n, lotto: (lav + mat) * n, tempoLotto: tempo * n };
   }
 
-  const Lavoro = { puntiTornio, entitaFresa, proponiLavoro, programmaLavoro, passateDi, passateFilettoLavoro, MODELLI_LAVORO: MODELLI, costoPezzo };
+  const Lavoro = { utensiliFasi, puntiTornio, entitaFresa, proponiLavoro, programmaLavoro, passateDi, passateFilettoLavoro, MODELLI_LAVORO: MODELLI, costoPezzo };
   Object.assign(O, Lavoro);
   if (typeof module !== 'undefined' && module.exports) module.exports = O;
 })(typeof self !== 'undefined' ? self : this);

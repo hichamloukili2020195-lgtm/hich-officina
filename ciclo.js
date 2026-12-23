@@ -43,14 +43,17 @@
     note.daControllare.add(t);
     return t;
   }
+  /** Che utensile usa una fase del tornio (per non dare lo stesso numero a due utensili diversi). */
+  const GRUPPO_TORNIO = { sfacciatura: 'esterno', sgrossatura: 'esterno', profilo: 'esterno', interna: 'bareno', profiloInterno: 'bareno' };
+  const chiaveTornio = f => (GRUPPO_TORNIO[f.op] || f.op) + (f.op === 'foratura' ? '|' + r3(Number(f.c.dpunta)) : f.op === 'filetto' || f.op === 'filettoInt' ? '|' + (f.c.ang || 60) : '');
   /** Due utensili diversi non possono avere lo stesso numero: si rinumera il secondo (i numeri della tabella restano). */
-  function rinumera(fasi, tab) {
-    const chiaveUt = f => { const tp = f.op === 'fori' ? f.tipoUt || 'puntaMD' : f.c.utTipo || 'fresa'; return tp + '|' + (tp === 'smussatore' ? 'S' : r3(Number(f.c.d))) + (tp === 'maschio' ? 'x' + (f.c.passo || '') : ''); };
+  function rinumera(fasi, tab, chiave) {
+    const chiaveUt = chiave || (f => { const tp = f.op === 'fori' ? f.tipoUt || 'puntaMD' : f.c.utTipo || 'fresa'; return tp + '|' + (tp === 'smussatore' ? 'S' : r3(Number(f.c.d))) + (tp === 'maschio' ? 'x' + (f.c.passo || '') : ''); });
     const perT = new Map(), perChiave = new Map(), occ = (tab || []).map(u => Number(u.t));
     fasi.forEach(f => { const k = chiaveUt(f), t = Number(f.c.t); if (!perT.has(t)) { perT.set(t, k); if (!perChiave.has(k)) perChiave.set(k, t); } });
     fasi.forEach(f => {
       const k = chiaveUt(f), t = Number(f.c.t);
-      if (perT.get(t) === k) return;
+      if (perT.get(t) === k || (chiave && occ.includes(t))) return;   // tornio: un utensile della tabella puo fare piu lavori (gola e troncatura)
       let nt = perChiave.get(k);
       if (nt === undefined) { nt = Math.max(6, ...Array.from(perT.keys())) + 1; while (occ.includes(nt)) nt++; perT.set(nt, k); perChiave.set(k, nt); }
       f.c.t = nt; f.titolo = String(f.titolo).replace(/ T\d+(?= |$)/, ' T' + nt);
@@ -198,7 +201,8 @@
     const ff = r3(Math.max(0.05, mt.lf * 0.4));
     fasi.push({ op: 'profilo', titolo: 'Sgrossatura e finitura del profilo T' + tSgr, c: Object.assign({}, base, { t: tSgr, dg, punti, ap: mezzo, sx: 0.4, sz: 0.1, ff, finitura: true, metodo: ctx.metodo || 'passate', vc: mt.lvc, f: mt.lf }) });
     // 4. gole di scarico e filetti
-    let zz = 0;
+    let zz = 0, errFil = '';
+    const poliA = punti.map(q => ({ a: q.z, b: q.x / 2 }));
     tratti.forEach((t, i) => {
       const zIn = zz; zz -= t.l;
       if (!(t.passo > 0)) return;
@@ -211,11 +215,13 @@
         lFil = t.l - b / 2;
         note.testi.push('Gola di scarico larga ' + b + ' alla fine del filetto M' + t.d + '.');
       }
-      const tF = trovaTornio(tab, 'filetto', 3, note);
+      const tF = trovaTornio(tab, 'filetto', 3, note), da = partenzaFiletto(poliA, zIn, t.d, h, t.passo, 'M' + t.d + 'x' + t.passo);
+      if (da.errore) errFil = da.errore;
       const np = t.passo <= 1 ? 5 : t.passo <= 1.5 ? 6 : t.passo <= 2 ? 8 : t.passo <= 3 ? 10 : 12;
-      fasi.push({ op: 'filetto', titolo: 'Filetto M' + t.d + 'x' + t.passo + ' T' + tF, c: Object.assign({}, base, { t: tF, dg: t.d, d: t.d, p: t.passo, l: r3(-zIn + lFil), n: np, giri: giriDa(mt.lvc * 0.5, t.d, nmax), metodo: ctx.metodo || 'passate', vc: Math.round(mt.lvc * 0.5) }) });
-      if (zIn < 0) note.testi.push('Il filetto M' + t.d + ' non parte dalla testa: le passate partono da Z0 e vanno in aria fino al filetto.');
+      fasi.push({ op: 'filetto', titolo: 'Filetto M' + t.d + 'x' + t.passo + ' T' + tF, c: Object.assign({}, base, { t: tF, dg: t.d, zs: da.zs, corsa: da.corsa, dCorsa: da.dCorsa, dAvv: da.dAvv, d: t.d, p: t.passo, l: r3(-zIn + lFil), n: np, giri: giriDa(mt.lvc * 0.5, t.d, nmax), metodo: ctx.metodo || 'passate', vc: Math.round(mt.lvc * 0.5) }) });
+      if (da.nota) note.testi.push(da.nota);
     });
+    if (errFil) return { errore: errFil };
     // 5. troncatura
     if (pezzo.troncatura && lg > lFin + 8) {
       const tT = trovaTornio(tab, 'gola', 6, note);
@@ -309,7 +315,7 @@
         const rAng = Number(q.r) || 0;
         const max = Math.min(lx, ly) / 2, u = sceltaFresa(rAng > 0 ? Math.min(max, 2 * rAng) : max, { d: Math.min(10, Math.floor(max)), z: 3, t: 7 });
         const dt = fresa('fresa', u.d, u.z);
-        fasi.push({ op: 'tasca', titolo: 'Tasca ' + lx + 'x' + ly + ' D' + u.d + ' T' + u.t, c: Object.assign({}, base, { t: u.t, d: u.d, n: dt.n, f: dt.f, cx: Number(q.cx) || 0, cy: Number(q.cy) || 0, lx, ly, prof, ap: Math.max(0.5, Math.min(dt.ap || 2, prof)), ae: 50, sovra: 0.2, finitura: true }) });
+        fasi.push({ op: 'tasca', titolo: 'Tasca ' + lx + 'x' + ly + ' D' + u.d + ' T' + u.t, c: Object.assign({}, base, { t: u.t, d: u.d, n: dt.n, f: dt.f, cx: Number(q.cx) || 0, cy: Number(q.cy) || 0, lx, ly, r: Number(q.r) || 0, prof, ap: Math.max(0.5, Math.min(dt.ap || 2, prof)), ae: 50, sovra: 0.2, finitura: true }) });
         if (rAng > 0 && u.d / 2 > rAng + 1e-9) note.testi.push('Tasca ' + (k + 1) + ': raggio negli angoli ' + rAng + ' più piccolo di quello della fresa (' + u.d / 2 + '): serve la ripresa degli angoli.');
       }
     });
@@ -368,6 +374,33 @@
    * Programma dal profilo disegnato: profilo (sgrossatura e finitura) piu le lavorazioni messe sulle linee
    * (gola di scarico alla fine, filetto, tolleranza). punti = [{x, z, tratto, r, raccordo, smusso, fil (passo), gola (larghezza), toll}]
    */
+  /** Il diametro piu grosso del profilo tra due Z (za > zb); 0 se non c'e niente. poli = [{a: z, b: raggio}]. */
+  function dMassimo(poli, za, zb) {
+    let m = 0;
+    for (let i = 1; i < poli.length; i++) {
+      const p = poli[i - 1], q = poli[i], hi = Math.min(za, Math.max(p.a, q.a)), lo = Math.max(zb, Math.min(p.a, q.a));
+      if (hi - lo < 1e-6) continue;   // le spalle si contano con i tratti accanto
+      const r = z => (Math.abs(q.a - p.a) < 1e-9 ? Math.max(p.b, q.b) : p.b + (q.b - p.b) * (z - p.a) / (q.a - p.a));
+      m = Math.max(m, 2 * r(hi), 2 * r(lo));
+    }
+    return r3(m);
+  }
+  /**
+   * Da dove parte un filetto che non comincia dalla faccia. La rincorsa (3 passi) sta appena prima del filetto; se li il pezzo e piu grosso del
+   * nocciolo si accorcia fino a 1 passo e mezzo. Ritorna {zs, corsa, dCorsa, dAvv}, oppure {nota} (parte dalla faccia) o {errore}.
+   */
+  function partenzaFiletto(poli, zA, d, h, p, nome) {
+    if (!(zA < -1e-9)) return {};
+    const nocciolo = d - 2 * h, piena = r3(Math.max(3 * p, 3)), dAvv = dMassimo(poli, 0, zA), sm = 0.05, v = x => String(r3(x)).replace('.', ',');
+    const davanti = c => dMassimo(poli, Math.min(0, zA + c), zA + sm);
+    let corsa = piena;
+    while (corsa - 0.25 >= 1.5 * p && davanti(corsa) > nocciolo) corsa = r3(corsa - 0.25);
+    const dCorsa = davanti(corsa);
+    if (dCorsa > nocciolo && dAvv > d + 1e-6) return { errore: 'Filetto ' + nome + ': manca lo spazio per far entrare l\'utensile. Subito prima serve un tratto più piccolo di Ø' + v(nocciolo) + ', lungo almeno ' + v(1.5 * p) + ' mm (per esempio una gola); oppure fai il filetto sul lato B.' };
+    // davanti niente piu grosso del filetto: si parte dalla faccia, come per una vite intera
+    if (dCorsa > nocciolo) return { nota: 'Filetto ' + nome + ': il Ø' + v(dCorsa) + ' davanti è più grosso del nocciolo (Ø' + v(nocciolo) + '), quindi il filetto parte dalla testa e segna anche quel tratto. Se deve restare liscio, metti prima del filetto una gola o un diametro più piccolo.' };
+    return { zs: zA, corsa, dCorsa, dAvv };
+  }
   function pianificaProfilo(punti, ctx) {
     const note = { testi: [], daControllare: new Set() };
     const mt = ctx.mat, tab = ctx.tab || [], nmax = ctx.nmax || 3000, dg = Number(ctx.dg);
@@ -392,11 +425,26 @@
       if (sr > 0) { nuovo = r3(d + sr); note.testi.push('Ø' + d + ': lasciati ' + String(sr).replace('.', ',') + ' mm sul diametro per la rettifica (tornito a Ø' + String(nuovo).replace('.', ',') + ').'); }
       a.x = nuovo; b.x = nuovo;
     }
+    // un tratto grande come il grezzo con tolleranza sopra il nominale (k6) o con il sovrametallo di rettifica non si puo fare
+    { const k = P.findIndex(p => p.x > dg + 1e-6); if (k >= 0 && Number(punti[k].x) <= dg) return { errore: 'Ø' + String(punti[k].x).replace('.', ',') + (punti[k].toll ? ' ' + punti[k].toll : '') + ' va finito a Ø' + String(r3(P[k].x)).replace('.', ',') + ': il grezzo Ø' + String(dg).replace('.', ',') + ' non basta, serve più grosso.' }; }
+    // la tolleranza cambia di poco l'altezza delle spalle: uno smusso o un raccordo alto quanto la spalla si adatta
+    for (let i = 1; i < P.length - 1; i++) ['raccordo', 'smusso'].forEach(k => {
+      const v = Number(P[i][k]) || 0; if (!(v > 0)) return;
+      [i - 1, i + 1].forEach(j => {
+        if (Math.abs(P[i].z - P[j].z) > 1e-9) return;
+        const prima = Math.abs(Number(punti[i].x) - Number(punti[j].x)) / 2, dopo = Math.abs(P[i].x - P[j].x) / 2;
+        if (v <= prima + 1e-9 && P[i][k] > dopo) P[i][k] = Math.floor(dopo * 1000 - 1e-6) / 1000;
+      });
+    });
     const base = { nmax, codLimite: ctx.codLimite, codFiletto: ctx.codFiletto, refrig: ctx.refrig };
     const tSgr = trovaTornio(tab, 'sgrossa', 1, note);
     const mezzo = mt.lvc >= 300 ? 3 : mt.lvc <= 100 ? 1 : 2;
+    const gP = O.trattiTornio ? O.trattiTornio(P) : { errore: 1 }, poli = gP.errore ? P.map(q => ({ a: q.z, b: q.x / 2 })) : O.polilineaProfilo(gP.tratti, 0.3);
+    // il ciclo G71 di base non entra dove il diametro torna piu piccolo: li la sgrossatura si scrive a passate
+    const soloPassate = !gP.errore && ctx.metodo === 'ciclo' && !O.sgrossaTornio(poli, dg, mezzo, 0.4, 0.1, 2, 0.1).monotono;
+    if (soloPassate) note.testi.push('Il diametro torna più piccolo verso il mandrino: la sgrossatura è a passate, perché il ciclo G71 di base non ci entra.');
     const fasi = [{ op: 'profilo', titolo: 'Sgrossatura e finitura del profilo T' + tSgr, c: Object.assign({}, base, { t: tSgr, dg, punti: P.map(p => ({ x: p.x, z: p.z, tratto: p.tratto, r: Number(p.r) || 0, raccordo: Number(p.raccordo) || 0, smusso: Number(p.smusso) || 0 })),
-      ap: mezzo, sx: 0.4, sz: 0.1, ff: r3(Math.max(0.05, mt.lf * 0.4)), finitura: true, metodo: ctx.metodo || 'passate', vc: mt.lvc, f: mt.lf }) }];
+      ap: mezzo, sx: 0.4, sz: 0.1, ff: r3(Math.max(0.05, mt.lf * 0.4)), finitura: true, metodo: soloPassate ? 'passate' : ctx.metodo || 'passate', soloPassate, vc: mt.lvc, f: mt.lf }) }];
     if (P.some((p, i) => Number(punti[i].toll) || punti[i].toll)) note.testi.push('I cilindri con tolleranza si finiscono al centro della tolleranza.');
     // zigrinature sui cilindri, dopo la finitura
     for (let i = 1; i < punti.length; i++) {
@@ -406,16 +454,17 @@
       if (Math.abs(Number(a.x) - d) > 1e-9) { note.testi.push('La zigrinatura si fa solo sui cilindri: saltata sulla linea ' + i + '.'); continue; }
       const tZ = trovaT(tab, ['zigrinatore'], 0, 11, note), zA = Number(a.z), zB = Number(b.z);
       fasi.push({ op: 'zigrinatura', titolo: 'Zigrinatura ' + (b.zigTipo === 'incrociata' ? 'incrociata' : 'diritta') + ' passo ' + pz + ' su Ø' + d + ' T' + tZ,
-        c: Object.assign({}, base, { t: tZ, dg: d, d, pz, za: zA, zb: r3(zB + (Number(b.gola) > 0 ? Number(b.gola) : 0)), incrociata: b.zigTipo === 'incrociata', giri: giriDa(Math.min(25, mt.lvc * 0.12), d, nmax), f: 0.15 }) });
+        c: Object.assign({}, base, { t: tZ, dg: d, dAvv: dMassimo(poli, 0, zA), d, pz, za: zA, zb: r3(zB + (Number(b.gola) > 0 ? Number(b.gola) : 0)), incrociata: b.zigTipo === 'incrociata', giri: giriDa(Math.min(25, mt.lvc * 0.12), d, nmax), f: 0.15 }) });
       note.testi.push('Zigrinatura su Ø' + d + ': il diametro cresce di circa ' + String(r3(0.5 * pz)).replace('.', ',') + ' mm; prova su un pezzo di scarto.');
     }
-    // gole alla fine delle linee, poi i filetti
+    // gole alla fine delle linee, poi i filetti (una lama sola per tutte: larga come la gola piu stretta)
+    const lama = Math.min(3, ...punti.map(b => Number(b.gola)).filter(x => x > 0));
     for (let i = 1; i < punti.length; i++) {
       const b = punti[i], d = Number(b.x), zA = Number(punti[i - 1].z), zB = Number(b.z);
       if (Number(b.gola) > 0) {
         const w = Number(b.gola), pf = Number(b.fil) > 0 ? O.datiFiletto({ fam: b.filFam, d, p: Number(b.fil) }).hEst + 0.1 : Math.max(0.5, Number(b.golaProf) || 0.5);
         const tG = trovaTornio(tab, 'gola', 4, note);
-        fasi.push({ op: 'gola', titolo: 'Gola di scarico su Ø' + d + ' larga ' + w + ' T' + tG, c: Object.assign({}, base, { t: tG, dg: d, dfondo: r3(d - 2 * pf), zg: r3(zB + w), b: w, w: Math.min(3, w), vc: r3(mt.lvc * 0.6), f: r3(Math.max(0.03, mt.lf * 0.3)) }) });
+        fasi.push({ op: 'gola', titolo: 'Gola di scarico su Ø' + d + ' larga ' + w + ' T' + tG, c: Object.assign({}, base, { t: tG, dg: d, dAvv: dMassimo(poli, 0, zB), dfondo: r3(d - 2 * pf), zg: r3(zB + w), b: w, w: lama, vc: r3(mt.lvc * 0.6), f: r3(Math.max(0.03, mt.lf * 0.3)) }) });
       }
     }
     for (let i = 1; i < punti.length; i++) {
@@ -426,9 +475,11 @@
       const F = O.datiFiletto({ fam: b.filFam, nome: b.filNome, d: F0(b, punti[i - 1]), p });
       const dA = F.d, dB = F.conico ? d : F.d;
       const tF = trovaTornio(tab, 'filetto', 3, note);
+      const da = partenzaFiletto(poli, zA, dA, F.hEst, p, F.nome);
+      if (da.errore) return { errore: da.errore };
       const np = F.hEst <= 0.65 ? 5 : F.hEst <= 0.95 ? 6 : F.hEst <= 1.25 ? 8 : F.hEst <= 1.9 ? 10 : F.hEst <= 3 ? 12 : 16;
-      fasi.push({ op: 'filetto', titolo: 'Filetto ' + F.nome + ' T' + tF, c: Object.assign({}, base, { t: tF, dg: Math.max(dA, dB), d: dA, d2: dB, p, h: F.hEst, ang: F.ang, nomeFil: F.nome, tipoFil: F.trapezio ? 'trapezio' : '', l: r3(-zB - w / 2), n: np, giri: giriDa(mt.lvc * (F.trapezio ? 0.35 : 0.5), Math.max(dA, dB), nmax), metodo: ctx.metodo || 'passate', vc: Math.round(mt.lvc * (F.trapezio ? 0.35 : 0.5)) }) });
-      if (zA < 0) note.testi.push('Il filetto ' + F.nome + ' non parte dalla testa: le prime passate vanno in aria.');
+      fasi.push({ op: 'filetto', titolo: 'Filetto ' + F.nome + ' T' + tF, c: Object.assign({}, base, { t: tF, dg: Math.max(dA, dB), zs: da.zs, corsa: da.corsa, dCorsa: da.dCorsa, dAvv: da.dAvv, d: dA, d2: dB, p, h: F.hEst, ang: F.ang, nomeFil: F.nome, tipoFil: F.trapezio ? 'trapezio' : '', l: r3(-zB - w / 2), n: np, giri: giriDa(mt.lvc * (F.trapezio ? 0.35 : 0.5), Math.max(dA, dB), nmax), metodo: ctx.metodo || 'passate', vc: Math.round(mt.lvc * (F.trapezio ? 0.35 : 0.5)) }) });
+      if (da.nota) note.testi.push(da.nota);
       if (!w && i < punti.length - 1 && Number(punti[i + 1].x) > d) note.testi.push('Il filetto ' + F.nome + ' finisce contro uno spallamento senza gola di scarico.');
       if (F.conico) note.testi.push('Filetto ' + F.nome + ': conico 1:16, da Ø' + r3(dA) + ' in testa a Ø' + r3(dB) + '. Controlla il diametro sul piano di misura con il calibro del filetto.');
       if (F.ang !== 60) note.testi.push('Filetto ' + F.nome + ': inserto con profilo a ' + F.ang + '°.');
@@ -438,7 +489,7 @@
 
   /** Diametro all'inizio del tratto filettato: per i conici quello del punto prima (la spalla), se no quello del tratto. */
   function F0(b, prima) { const F = O.datiFiletto({ fam: b.filFam, d: Number(b.x), p: Number(b.fil) }); return F.conico && prima ? Number(prima.x) : Number(b.x); }
-  const Ciclo = { pianificaProfilo, estraiQuote, pianificaAlbero, pianificaPiastra, gcodeSequenzaTornio, passoGrosso, trovaT, trovaTornio, usoTornio, propostoLibero, rinumera, mancano };
+  const Ciclo = { pianificaProfilo, estraiQuote, pianificaAlbero, pianificaPiastra, gcodeSequenzaTornio, passoGrosso, trovaT, trovaTornio, usoTornio, propostoLibero, rinumera, chiaveTornio, mancano };
   Object.assign(O, Ciclo);
   if (typeof module !== 'undefined' && module.exports) module.exports = O;
 })(typeof self !== 'undefined' ? self : this);

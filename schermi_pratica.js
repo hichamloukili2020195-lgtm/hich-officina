@@ -1,0 +1,181 @@
+// ===== Hich-Officina: schermate per il bordo macchina: correttore di usura, ripartenza, problemi e rimedi, contapezzi =====
+(function () {
+  'use strict';
+  const A = window.App, O = A.O, el = A.el, esc = A.esc, fmt = A.fmt;
+  const segno = x => (x > 0 ? '+' : '') + fmt(x, 3);
+
+  // ----- correttore di usura -----
+  A.schermi.correttore = {
+    titolo: 'Correttore di usura',
+    render(m) {
+      const v = A.sezione('correttore'), da = A.param.correttore;
+      if (da) { A.param.correttore = null; Object.assign(v, da); }
+      const scelte = Object.entries(O.CASI_CORRETTORE).map(([k, c]) => [k, (c.modo === 'tornio' ? 'Tornio' : 'Fresa') + ': ' + c.t]);
+      const pan = el('div', { class: 'pannello' }), uscita = el('div', { id: 'corr-esito', 'aria-live': 'polite' });
+      m.append(pan, uscita);
+      const raggio = x => (O.CASI_CORRETTORE[x.caso] || {}).asse === 'D';
+      const aggiorna = () => {
+        f.aggiorna();
+        uscita.innerHTML = '';
+        const r = O.correttore({ caso: v.caso, nominale: v.nominale, toll: v.toll, misurata: v.misurata, usura: v.usura, lati: v.lati, inDiametro: v.dDiam === '2' });
+        if (r.errore) {
+          uscita.appendChild(A.info(esc(r.errore)));
+          if (r.voluta) uscita.appendChild(A.griglia([['Da tenere (centro tolleranza)', fmt(r.voluta, 3), 'mm'], r.max > r.min ? ['Limiti', fmt(r.min, 3) + ' … ' + fmt(r.max, 3), 'mm'] : null]));
+          return;
+        }
+        uscita.appendChild(A.misuratore('Aggiungi al correttore ' + r.asse, segno(r.delta), 'mm'));
+        uscita.appendChild(A.griglia([['Nuovo valore usura ' + r.asse, segno(r.usura), 'mm'], ['Da tenere (centro tolleranza)', fmt(r.voluta, 3), 'mm'],
+          ['Differenza trovata', segno(r.scarto), 'mm'], r.max > r.min ? ['Limiti', fmt(r.min, 3) + ' … ' + fmt(r.max, 3), 'mm'] : null]));
+        const T = { ok: ['Misura buona. La correzione porta il prossimo pezzo al centro della tolleranza.', 'buona'],
+          recupera: ['C\'è ancora materiale: correggi e ripassa la finitura.', ''],
+          scarto: ['Qui è stato tolto troppo materiale: questo pezzo non si recupera ripassando. La correzione vale per il prossimo.', 'fuori'] }[r.stato];
+        uscita.appendChild(el('div', { class: 'esito grande ' + T[1], testo: T[0] }));
+        const note = { X: 'Vale se la macchina legge l\'usura X in diametro. Se la legge in raggio scrivi la metà.', Z: 'Vale con Z0 sulla faccia e il pezzo verso Z negativo.',
+          D: 'Contorno con G41 o G42: D più grande lascia più materiale. Se la compensazione è fatta dal CAM usa solo il valore di usura.', H: 'H più grande tiene l\'utensile più in alto: per scendere di più il valore deve calare.' }[r.asse];
+        uscita.appendChild(A.info(esc(note) + ' <b>Controlla il segno sulla tua macchina con una correzione piccola.</b>', 'avviso'));
+        uscita.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul sec', id: 'corr-fatto', testo: 'Fatto: tieni il nuovo valore', onclick: () => { f.metti('usura', fmt(r.usura, 3)); f.metti('misurata', ''); aggiorna(); A.avviso('Usura ' + r.asse + ' ' + segno(r.usura)); } })]));
+      };
+      const f = A.modulo(pan, [
+        { id: 'caso', et: 'Cosa hai misurato', tipo: 'scelta', scelte, v: 'tornioEst', largo: true },
+        { id: 'nominale', et: 'Quota del disegno', u: 'mm' },
+        { id: 'toll', et: 'Tolleranza', sub: 'h6, H7, ±0,05, +0,1 -0,05', tipo: 'testo' },
+        { id: 'misurata', et: 'Misura trovata', u: 'mm' },
+        { id: 'usura', et: 'Usura di adesso', sub: 'il valore scritto in macchina', u: 'mm', v: 0 },
+        { id: 'lati', et: 'La fresa lavora', tipo: 'scelta', scelte: [['2', 'Tutti e due i lati'], ['1', 'Un lato solo']], v: '2', se: raggio },
+        { id: 'dDiam', et: 'D in macchina è', tipo: 'scelta', scelte: [['1', 'Raggio'], ['2', 'Diametro']], v: '1', se: raggio }
+      ], v, aggiorna);
+      aggiorna();
+      // cilindro conico
+      m.appendChild(el('div', { class: 'sez', testo: 'Il cilindro viene conico?' }));
+      const p2 = el('div', { class: 'pannello' }), u2 = el('div', { id: 'corr-cono' });
+      m.append(p2, u2);
+      const conico = () => {
+        const r = O.conicita(v.c1, v.c2, v.cl); u2.innerHTML = '';
+        if (r.errore) return;
+        u2.appendChild(A.griglia([['Conicità sulla lunghezza', segno(r.diff), 'mm'], ['Ogni 100 mm', segno(r.perCento), 'mm'], ['Correggi la X finale', segno(r.u), 'mm']]));
+        u2.appendChild(A.info(r.diff === 0 ? 'Il cilindro è dritto.' : 'Nella finitura scrivi la X di fine passata corretta di questo valore. Se cambia da un pezzo all\'altro è flessione o usura: guarda Problemi e rimedi.'));
+      };
+      A.modulo(p2, [{ id: 'c1', et: 'Diametro vicino alla testa', u: 'mm' }, { id: 'c2', et: 'Diametro verso il mandrino', u: 'mm' }, { id: 'cl', et: 'Distanza tra le misure', u: 'mm' }], v, conico);
+      conico();
+    }
+  };
+
+  // ----- ripartenza -----
+  A.schermi.riparti = {
+    titolo: 'Riparti da metà',
+    render(m) {
+      const v = A.sezione('riparti'), P = A.param.riparti;
+      if (!P) {
+        const salvati = (A.mem.salvati || []).slice(0, 6), pan = el('div', { class: 'pannello' });
+        m.appendChild(A.info('Utensile rotto o macchina ferma? Scegli il programma e la riga: l\'app prepara la ripartenza con utensile, giri, origine e avvicinamento.'));
+        const usa = (testo, nome, tipo) => { if (!String(testo).trim()) { A.avviso('Incolla prima il programma'); return; } A.param.riparti = { testo, nome: nome || '', modo: tipo === 'tornio' ? 'tornio' : tipo ? 'fresa' : 'auto' }; v.riga = ''; A.salva(); A.ridisegna(); };
+        m.appendChild(pan);
+        const t = {}, f = A.modulo(pan, [{ id: 'testo', et: 'Programma', tipo: 'area', righe: 7, mono: true }], t);
+        m.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul', id: 'rip-usa', testo: 'Usa questo', onclick: () => usa(t.testo) }),
+          el('button', { class: 'pul sec', html: A.icona('salvati') + 'Scegli un file', onclick: () => A.scegliTesto(x => { f.metti('testo', x); t.testo = x; usa(x); }) })]));
+        if (salvati.length) {
+          m.appendChild(el('div', { class: 'sez', testo: 'Programmi salvati' }));
+          m.appendChild(el('div', { class: 'elenco' }, salvati.map(p => el('button', { class: 'elem', onclick: () => usa((p.iso || p.righe).join('\n'), p.nome, p.tipo) }, [el('span', { class: 't' }, [el('b', { testo: p.nome }), el('small', { testo: p.titolo || p.data || '' })])]))));
+        }
+        return;
+      }
+      const righe = P.testo.replace(/\r/g, '').split('\n'), Q = O.puntiRipartenza(P.testo, { modo: P.modo });
+      m.appendChild(el('div', { class: 'pulsanti' }, [el('span', { class: 'sez', style: 'flex:1;margin:0;align-self:center', testo: (P.nome || 'Programma') + ' · ' + righe.length + ' righe' }),
+        el('button', { class: 'pul sec', style: 'flex:0 0 auto;width:auto', testo: 'Cambia programma', onclick: () => { A.param.riparti = null; A.ridisegna(); } })]));
+      if (Q.errore || !Q.punti.length) { m.appendChild(A.info(esc(Q.errore || 'Non trovo cambi utensile: serve T con M6 (fresa) o T0101 (tornio).'), 'avviso')); return; }
+      const pan = el('div', { class: 'pannello' }), consiglio = el('div', { id: 'rip-consiglio' }), lista = el('div', { class: 'elenco', id: 'rip-punti' }), esito = el('div', { id: 'rip-esito' });
+      m.append(pan, consiglio, esito, el('div', { class: 'sez', testo: 'Oppure scegli tu da dove' }), lista);
+      const titoloDi = p => 'T' + p.t + (p.titolo || (Q.utensili.filter(u => u.riga <= p.riga).pop() || {}).titolo ? ' · ' + (p.titolo || (Q.utensili.filter(u => u.riga <= p.riga).pop() || {}).titolo) : '');
+      const scegli = p => {
+        const r = O.ripartiDa(P.testo, p, { modo: Q.modo });
+        esito.innerHTML = '';
+        if (r.errore) { esito.appendChild(A.info(esc(r.errore), 'avviso')); return; }
+        esito.appendChild(el('div', { class: 'sez', testo: 'Ripartenza da ' + titoloDi(p) }));
+        esito.appendChild(el('pre', { class: 'pannello pieno', style: 'white-space:pre-wrap;font-size:13px;margin:0 0 10px', translate: 'no', testo: r.righe.slice(0, r.testata + 6).join('\n') + (r.righe.length > r.testata + 6 ? '\n…' : '') }));
+        esito.appendChild(el('div', { class: 'esito grande buona', testo: 'Controllato: da qui in poi i tagli sono gli stessi del programma intero.' }));
+        esito.appendChild(A.info(r.note.map(esc).join(' ') + ' <b>Fai i primi movimenti in blocco singolo con i rapidi bassi.</b>', 'avviso'));
+        esito.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul', id: 'rip-apri', html: A.icona('codice') + 'Apri il programma', onclick: () => {
+          A.param.listato = { righe: r.righe, iso: r.righe.slice(), nome: (r.righe[1] || 'O0001').split(' ')[0], tipo: Q.modo, avvisi: r.note }; A.vai('listato');
+        } })]));
+      };
+      const mostra = () => {
+        consiglio.innerHTML = ''; esito.innerHTML = '';
+        const s = String(v.riga || '').trim().toUpperCase(); if (!s) return;
+        const n = Number(s.replace(/^N/, '')); let i = -1;
+        if (/^N/.test(s)) i = righe.findIndex(r => new RegExp('^\\s*/?\\s*N0*' + n + '(?!\\d)', 'i').test(r)); else if (n >= 1 && n <= righe.length) i = Math.floor(n) - 1;
+        if (!(n >= 0) || i < 0) { consiglio.appendChild(A.info('Riga non trovata nel programma.')); return; }
+        const p = O.puntoPrima(Q, i);
+        if (!p) { consiglio.appendChild(A.info('La riga è prima del primo utensile: riparti dall\'inizio.')); return; }
+        consiglio.appendChild(A.info('Riga ' + (i + 1) + ': <b translate="no">' + esc(righe[i].trim()) + '</b><br>Punto sicuro più vicino: riga ' + (p.riga + 1) + '.'));
+        scegli(p);
+      };
+      A.modulo(pan, [{ id: 'riga', et: 'Dove ti sei fermato', sub: 'numero di riga, oppure N120', tipo: 'testo' }], v, mostra);
+      Q.punti.forEach(p => lista.appendChild(el('button', { class: 'elem', 'data-riga': p.riga, style: p.tipo === 'rapido' ? 'margin-left:18px;width:calc(100% - 18px)' : '', onclick: () => { scegli(p); esito.scrollIntoView({ block: 'start' }); } }, [
+        el('span', { class: 't' }, [el('b', { testo: p.tipo === 'utensile' ? titoloDi(p) : righe[p.riga].trim() }), el('small', { testo: (p.tipo === 'utensile' ? 'Inizio utensile' : 'Dentro l\'utensile') + ' · riga ' + (p.riga + 1) })])])));
+      mostra();
+    }
+  };
+
+  // ----- problemi e rimedi -----
+  A.schermi.rimedi = {
+    titolo: 'Problemi e rimedi',
+    render(m) {
+      const v = A.sezione('rimediVista'), chips = el('div', { class: 'chips' }), lista = el('div', { class: 'elenco', id: 'rim-lista' });
+      const cerca = el('input', { id: 'f-rimedi', type: 'search', placeholder: 'Cerca: vibra, bava, maschio...', autocomplete: 'off', spellcheck: 'false' });
+      cerca.value = A.param.rimedi || ''; A.param.rimedi = null;
+      const disegna = () => {
+        chips.querySelectorAll('.chip').forEach(b => b.classList.toggle('attiva', b.dataset.op === (v.op || '')));
+        const L = O.cercaRimedi(cerca.value.trim() ? '' : v.op || '', cerca.value);
+        lista.innerHTML = '';
+        if (!L.length) lista.appendChild(el('div', { class: 'vuoto', testo: 'Niente con queste parole. Prova con una parola sola.' }));
+        L.forEach(p => lista.appendChild(el('details', { class: 'pannello', 'data-id': p.id, open: L.length === 1 ? '' : null }, [
+          el('summary', { style: 'padding:8px 0;font-weight:600;cursor:pointer', testo: p.t }),
+          el('ol', { style: 'padding-left:20px;margin:4px 0 10px' }, p.r.map(([c, r]) => el('li', { style: 'margin-bottom:8px' }, [el('b', { testo: c }), el('div', { style: 'color:var(--tenue)', testo: r })]))),
+          p.vai ? el('div', { class: 'pulsanti' }, [el('button', { class: 'pul sec', testo: 'Correttore di usura', onclick: () => A.vai(p.vai) })]) : null])));
+      };
+      O.OP_RIMEDI.forEach(([k, t]) => chips.appendChild(el('button', { class: 'chip', 'data-op': k, testo: t, onclick: () => { v.op = k; cerca.value = ''; A.salva(); disegna(); } })));
+      cerca.addEventListener('input', disegna);
+      m.append(el('div', { class: 'ctrl', style: 'margin-bottom:10px' }, [cerca]), chips, el('p', { style: 'color:var(--tenue);font-size:13px;margin:0 2px 8px', testo: 'Le cause sono in ordine: prova la prima, cambia una cosa per volta.' }), lista);
+      disegna();
+    }
+  };
+
+  // ----- contapezzi -----
+  const durata = min => { const h = Math.floor(min / 60), r = Math.round(min - h * 60); return h ? (r === 60 ? (h + 1) + ' h' : h + ' h ' + r + ' min') : r + ' min'; };
+  A.schermi.contapezzi = {
+    titolo: 'Contapezzi',
+    render(m) {
+      const v = A.sezione('contapezzi');
+      if (!Array.isArray(v.utensili)) v.utensili = [];
+      const conto = el('div', { id: 'cp-conto' }), pan = el('div', { class: 'pannello' }), lista = el('div', { class: 'elenco', id: 'cp-utensili' });
+      const piu = n => { O.contaPezzo(v, n); A.salva(); A.vibra(n > 0 ? 20 : 8); disegna(); };
+      const disegna = () => {
+        const s = O.statoSerie(v), fine = s.mancano === 0;
+        conto.innerHTML = '';
+        conto.appendChild(A.misuratore('Pezzi fatti', String(s.fatti), O.num(v.daFare) > 0 ? 'di ' + fmt(O.num(v.daFare), 0) : ''));
+        if (s.mancano >= 0) conto.appendChild(A.griglia([['Mancano', String(s.mancano), 'pezzi'], s.minuti >= 0 ? ['Tempo che manca', durata(s.minuti), ''] : null]));
+        if (s.daCambiare.length) conto.appendChild(el('div', { class: 'esito grande fuori', role: 'alert', testo: 'Cambia il tagliente: ' + s.daCambiare.map(u => u.nome).join(', ') }));
+        else if (fine) conto.appendChild(el('div', { class: 'esito grande buona', testo: 'Serie finita.' }));
+        lista.innerHTML = '';
+        s.utensili.forEach((u, i) => lista.appendChild(el('div', { class: 'elem', style: 'cursor:default' }, [
+          el('span', { class: 't' }, [el('b', { testo: u.nome }), el('small', { style: 'white-space:normal', testo: u.fatti + ' di ' + u.vita + ' pezzi' }),
+            el('span', { class: 'esito ' + (u.stato === 'ok' ? 'buona' : 'fuori'), testo: u.stato === 'cambia' ? 'Da cambiare' : u.stato === 'presto' ? 'Quasi finito: restano ' + u.restano : 'Restano ' + u.restano })]),
+          el('button', { class: 'pul sec', style: 'flex:0 0 auto;width:auto;padding:9px 12px', testo: 'Cambiato', onclick: () => { v.utensili[i].fatti = 0; A.salva(); disegna(); } }),
+          el('button', { class: 'icona-pul', 'aria-label': 'Togli ' + u.nome, html: A.icona('cestino'), onclick: () => { v.utensili.splice(i, 1); A.salva(); disegna(); } })])));
+        if (!s.utensili.length) lista.appendChild(el('div', { class: 'vuoto', testo: 'Nessun utensile: aggiungi quelli che si consumano prima.' }));
+      };
+      m.append(conto, el('div', { class: 'pulsanti' }, [el('button', { class: 'pul', id: 'cp-piu', style: 'flex:3;padding:22px;font-size:20px', testo: '+1 pezzo', onclick: () => piu(1) }),
+        el('button', { class: 'pul sec', id: 'cp-meno', 'aria-label': 'Togli un pezzo', testo: '−1', onclick: () => piu(-1) })]), pan);
+      A.modulo(pan, [{ id: 'daFare', et: 'Pezzi da fare' }, { id: 'tempo', et: 'Tempo per pezzo', sub: 'col carico e lo scarico', u: 'min' }], v, disegna);
+      m.append(el('div', { class: 'sez', testo: 'Durata dei taglienti' }), lista);
+      const n = {}, p2 = el('div', { class: 'pannello' }); m.appendChild(p2);
+      const f = A.modulo(p2, [{ id: 'nome', et: 'Utensile', tipo: 'testo', ph: () => 'T1 sgrossatura' }, { id: 'vita', et: 'Dura', sub: 'pezzi per tagliente', u: 'pezzi' }], n);
+      m.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul sec', id: 'cp-agg', testo: 'Aggiungi utensile', onclick: () => {
+        const vita = Math.floor(O.num(n.vita));
+        if (!(vita > 0)) { A.avviso('Scrivi quanti pezzi dura il tagliente'); return; }
+        v.utensili.push({ nome: String(n.nome || '').trim() || 'T' + (v.utensili.length + 1), vita, fatti: 0 }); A.salva(); f.metti('nome', ''); f.metti('vita', ''); disegna();
+      } }), el('button', { class: 'pul peric', id: 'cp-zero', testo: 'Azzera i pezzi', onclick: () => { const prima = v.fatti; v.fatti = 0; A.salva(); disegna(); A.avviso('Azzerati ' + (prima || 0) + ' pezzi. I taglienti restano.'); } })]));
+      disegna();
+    }
+  };
+})();

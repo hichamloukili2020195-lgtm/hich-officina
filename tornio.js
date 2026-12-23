@@ -229,20 +229,22 @@
       if (!pos(c.vc) || !pos(c.f)) return err('Velocità di taglio e avanzamento mancanti.');
       if (zg > 0) return err('La Z della gola deve essere 0 o negativa.');
       avvioG96();
-      va(dg + 1, zSic, true, refrig.trim());
+      const xG = Math.max(dg + 1, pos(c.dAvv) ? c.dAvv + 2 : 0);   // sopra il diametro piu grosso che sta davanti alla gola
+      va(xG, zSic, true, refrig.trim());
       const passo = 0.8 * w, zUltima = zg - (b - w);
       const zz = [];
       for (let z = zg; z > zUltima + 1e-9; z -= passo) zz.push(z);
       zz.push(zUltima);
-      const affonda = () => { for (const z of zz) { va(null, z, true); va(dfondo, null, false, 'F' + gc(c.f)); va(dg + 1, null, true); } };
+      const affonda = () => { for (const z of zz) { va(null, z, true); va(dg + 1, null, true); va(dfondo, null, false, 'F' + gc(c.f)); va(dg + 1, null, true); } };
       if (c.metodo === 'ciclo') {
         va(null, zg, true);
+        va(dg + 1, null, true);
         soloPercorso(affonda);
         R.push('G75 R0.5');
         R.push('G75 X' + gc(dfondo) + ' Z' + gc(zUltima) + ' P' + Math.round((pos(c.q) ? c.q : (dg - dfondo) / 2) * 1000) + ' Q' + Math.round(passo * 1000) + ' F' + gc(c.f));
         avvisi.push('Ciclo fisso G75 (P e Q in millesimi di mm).');
       } else affonda();
-      va(sic, null, true);
+      va(Math.max(sic, xG), null, true);
       va(null, zSic, true);
       avvisi.push(zz.length + ' affondamenti. Z riferita al fianco DESTRO dell\'utensile.');
     } else if (op === 'zigrinatura') {
@@ -255,10 +257,12 @@
       if (giriZ > c.nmax) return err('I giri superano il massimo impostato.');
       const fz = pos(c.f) ? c.f : 0.15, dz = Math.round((d - 0.5 * pz) * 1000) / 1000;
       R.push('G97 S' + giriZ + ' M3');
-      va(d + 2, za + 1, true, refrig.trim());
+      const xZ = Math.max(d, pos(c.dAvv) ? c.dAvv : 0) + 2;
+      va(xZ, za + 1, true, refrig.trim());
+      va(d + 2, null, true);
       va(dz, null, false, 'F0.05');
       va(null, zb, false, 'F' + gc(fz));
-      va(d + 2, null, true);
+      va(xZ, null, true);
       va(null, zSic, true);
       avvisi.push('Zigrinatura ' + (c.incrociata ? 'incrociata' : 'diritta') + ' passo ' + tx(pz) + ': entra a Ø' + tx(dz) + ' e scorre da Z' + tx(za) + ' a Z' + tx(zb) + '. Il diametro della zigrinatura cresce: tornisci il cilindro un po\' sotto misura e prova su un pezzo di scarto.');
     } else if (op === 'filetto') {
@@ -272,10 +276,12 @@
       const h = pos(c.h) ? c.h : trap ? 0.5 * p + (p <= 1.5 ? 0.15 : p <= 5 ? 0.25 : p <= 12 ? 0.5 : 1) : 0.613343 * p;
       const ang = c.ang > 0 ? Math.round(c.ang) : trap ? 30 : 60;
       const d2 = pos(c.d2) ? c.d2 : d;            // diametro alla fine: diverso = filetto conico
-      const zA = Math.max(3 * p, 3);
-      const dIn = d - (d2 - d) * zA / l;          // diametro allungato fino al punto di partenza
+      const zs = c.zs < 0 && -c.zs < l ? c.zs : 0;                 // dove comincia il tratto filettato (0 = la faccia)
+      const corsa = pos(c.corsa) ? c.corsa : Math.max(3 * p, 3);   // rincorsa prima del filetto
+      const zA = zs + corsa, dIn = d - (d2 - d) * corsa / (l + zs);   // diametro allungato fino al punto di partenza
+      const xR = Math.max(dIn, d2, pos(c.dCorsa) ? c.dCorsa : 0) + 2, xV = Math.max(xR, pos(c.dAvv) ? c.dAvv + 2 : 0);   // ritorno e avvicinamento
       R.push('G97 S' + giriF + ' M3');
-      va(Math.max(dIn, d2) + 2, zA, true, refrig.trim());
+      if (zs < 0) { va(xV, zSic, true, refrig.trim()); va(null, zA, true); va(xR, null, true); } else va(xR, zA, true, refrig.trim());
       const prof = passateFiletto(h, np);
       prof.push(h);   // passata a vuoto
       const passate = () => prof.forEach((pr, i) => {
@@ -283,7 +289,7 @@
         va(dIn - 2 * pr, null, true);
         va(d2 - 2 * pr, -l, false, 'F' + gc(p));
         R[R.length - 1] = R[R.length - 1].replace(/^G1/, c.codFiletto || 'G32');
-        va(Math.max(dIn, d2) + 2, null, true);
+        va(xR, null, true);
         va(null, zA, true);
       });
       if (c.metodo === 'ciclo') {
@@ -293,6 +299,7 @@
         R.push('G76 X' + gc(d2 - 2 * h) + ' Z' + gc(-l) + (conico ? ' R' + gc((dIn - d2) / 2) : '') + ' P' + Math.round(h * 1000) + ' Q' + Math.round(h / Math.sqrt(np) * 1000) + ' F' + gc(p));
         avvisi.push('Ciclo fisso G76 (P e Q in millesimi di mm, una passata di finitura, angolo ' + ang + '°).');
       } else passate();
+      if (zs < 0) { va(xV, null, true); va(null, zSic, true); }
       avvisi.push((c.nomeFil ? 'Filetto ' + c.nomeFil : trap ? 'Trapezio' : 'Metrico') + (Math.abs(d2 - d) > 1e-9 ? ' conico (D' + gc(d) + ' a Z0, D' + gc(d2) + ' a Z' + gc(-l) + ')' : '') + ': profondità radiale ' + gc(h) + ' mm in ' + np + ' passate + 1 a vuoto.');
       if (trap) avvisi.push('Trapezio: inserto con il profilo a 30°, passate leggere; con passi grandi meglio l\'entrata sul fianco.');
       avvisi.push('Lascia una gola di scarico o tieni conto della rampa di uscita del filetto.');

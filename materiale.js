@@ -178,12 +178,15 @@
     const zi = z => Math.floor((z - zBot) / cella), ri = r => Math.floor(r / cella);
     const zSu = z => Math.ceil((z - zBot) / cella - 0.5), rSu = r => Math.ceil(r / cella - 0.5), rGiu = r => Math.floor(r / cella - 0.5);
     const pieno = (z, r) => { const a = zi(z), b = ri(r); return a >= 0 && b >= 0 && a < nz && b < nr && occ[a * nr + b] === 1; };
+    /** C'e materiale a questa Z, dal raggio r fino all'asse? (accanto a una troncatura il pezzo finito e piu piccolo del grezzo) */
+    const pienoSotto = (z, r) => { for (let q = Math.max(0, r); q >= 0; q -= cella) if (pieno(z, q)) return true; return false; };
     const vuota = (a, b0, b1) => { b0 = Math.max(0, b0); b1 = Math.min(nr - 1, b1); for (let b = b0; b <= b1; b++) { const q = a * nr + b; if (occ[q]) { occ[q] = 0; chi[q] = slot; } } };
-    const latoT = new Map();
-    const taglia = (s) => {
+    const latoS = new Int8Array(N), golaS = new Uint8Array(N), segS = new Uint8Array(N);   // lato e gola decisi la prima volta: andando avanti e indietro il pezzo resta uguale
+    const latoT = new Map(), golaIntT = new Set(), golaZ = new Map();   // utensili che hanno gia fatto una gola interna
+    const taglia = (s, i) => {
       const z0 = s.z0, z1 = s.z, r0 = Math.abs(s.x0) / 2, r1 = Math.abs(s.x) / 2;
-      const L = Math.hypot(z1 - z0, r1 - r0), passi = Math.max(1, Math.ceil(L / (cella * 0.7)));
-      const radiale = Math.abs(r1 - r0) > Math.abs(z1 - z0);
+      const L = Math.hypot(z1 - z0, (s.x - s.x0) / 2), passi = Math.max(1, Math.ceil(L / (cella * 0.7)));
+      const radiale = Math.abs(s.x - s.x0) / 2 > Math.abs(z1 - z0);   // con il segno: da X1 a X-1 si passa per il centro
       // lato dell'inserto in lavoro longitudinale: dall'esterno (tornitura) o dall'interno del foro (alesatura)
       let lato = 1;
       // dall'interno (alesatura) o dall'esterno: il materiale da togliere e dalla parte dove il vuoto e piu vicino
@@ -192,11 +195,18 @@
         let dIn = Infinity, dOut = Infinity;
         for (let q = rr; q > 0; q -= cella) if (!pieno(zz, q)) { dIn = rr - q; break; }
         for (let q = rr; q < R + 2 * cella; q += cella) if (!pieno(zz, q)) { dOut = q - rr; break; }
-        if (dIn < dOut && dIn <= T.H) lato = -1;
+        if (dIn < dOut && dIn <= T.H && Math.min(r0, r1) < R - 2 * cella) lato = -1;   // sulla pelle del grezzo si lavora sempre da fuori
         // un utensile lavora sempre dalla stessa parte (bareno dentro, utensile da esterni fuori): vale la prima decisione sicura
-        if (latoT.has(s.t)) lato = latoT.get(s.t); else if (!radiale && pieno(zz, rr) && isFinite(Math.min(dIn, dOut))) latoT.set(s.t, lato); }
-      const rn = T.rn;
-      let segGola = null;
+        if (latoT.has(s.t)) lato = latoT.get(s.t); else if (!radiale && pieno(zz, rr) && isFinite(Math.min(dIn, dOut))) latoT.set(s.t, lato);
+        if (latoS[i]) lato = latoS[i]; else latoS[i] = lato; }
+      const rn = T.rn, W = (opz.largo && Number(opz.largo(s.t))) || T.W;   // larghezza della lama, se si sa
+      let segGola = segS[i] ? segS[i] === 2 : golaZ.get(s.t) === z1 && Math.abs(z1 - z0) < 1e-6 ? true : null;   // le beccate della stessa gola restano una gola
+      // si allontana dall'asse? (da X0 a X-1 sta ancora entrando: ha appena passato il centro)
+      const esce = r1 > r0 + 1e-9 && s.x0 * s.x >= 0 && !(Math.abs(s.x0) < 1e-9 && s.x < 0);
+      // gola interna: esce dal foro ed entra nel pieno con materiale anche a destra della lama (una finitura di spalla ha la destra vuota)
+      if (!golaS[i] && !(W < 1) && radiale && esce && Math.abs(z1 - z0) < 0.05 && !golaIntT.has(s.t)) for (let q = r0; q <= r1; q += cella) if (pieno(z1 - cella, q)) { if (pieno(z1 + 0.5, q + 2 * cella) && pieno(z1 + 0.5, r1 - cella) && !pieno(z1, r0 - 2 * cella)) golaIntT.add(s.t); break; }
+      if (!golaS[i]) golaS[i] = radiale && esce && golaIntT.has(s.t) ? 2 : 1;
+      const golaInt = golaS[i] === 2, dAsse = opz.foro ? opz.foro(s.t) : 8, cAsse = opz.cono ? Number(opz.cono(s.t)) || 0 : 0;
       for (let p = 0; p <= passi; p++) {
         const t = p / passi, z = z0 + t * (z1 - z0), r = Math.abs(s.x0 + t * (s.x - s.x0)) / 2;   // passa anche per il centro (X negativa)
         // si tolgono solo le celle col centro oltre la punta (niente materiale tolto sotto la quota programmata)
@@ -204,28 +214,34 @@
           // sfacciatura (davanti alla punta c'e solo il sovrametallo) o gola/troncatura (materiale da tutte e due le parti:
           // la lama e larga W e sta a sinistra della quota, fianco destro sulla Z programmata)
           // si decide una volta, al primo punto dentro il materiale: oltre la lama c'e ancora il pezzo = gola o troncatura
-          if (segGola === null && pieno(z, Math.max(0, r - cella))) segGola = pieno(z + T.W + 0.5, Math.max(0, r - cella));
+          if (segGola === null && pieno(z, Math.max(0, r - cella))) segGola = pienoSotto(z + Math.max(W, T.W) + 0.5, r - cella);
           // gola o troncatura solo entrando (il raggio scende): un movimento verso l'esterno (per esempio la finitura lungo la parete di
           // una spalla) non e una gola e non deve togliere il materiale della spalla
-          const gola = r1 > r0 + 1e-9 ? false : segGola === null ? pieno(z + T.W + 0.5, Math.max(0, r - cella)) : segGola;
-          const a0 = Math.max(0, gola ? zSu(z - T.W) : zSu(z)), a1 = Math.min(nz - 1, gola ? zi(z) : zi(z + T.W));
-          for (let a = a0; a <= a1; a++) vuota(a, rSu(r - 1e-6), ri(r + rn));
+          // (chi passa oltre il centro, da X0.4 a X-0.4, sta ancora entrando)
+          const gola = golaInt ? true : esce ? false : segGola === null ? pienoSotto(z + Math.max(W, T.W) + 0.5, r - cella) : segGola;
+          const a0 = Math.max(0, gola ? zSu(z - W) : zSu(z)), a1 = Math.min(nz - 1, gola ? zi(z) : zi(z + (esce ? W : Math.max(W, T.W))));
+          for (let a = a0; a <= a1; a++) if (golaInt) vuota(a, ri(Math.max(0, r - rn)), rGiu(r)); else vuota(a, rSu(r - 1e-6), rn > 0 && r + rn > Math.max(r0, r1) ? Math.max(rSu(r - 1e-6), rGiu(Math.max(r0, r1))) : ri(r + rn));
         } else {
           const a0 = Math.max(0, zSu(z)), a1 = Math.min(nz - 1, zi(z + rn));
           let b0, b1;
-          if (r < 0.05) { b0 = 0; b1 = rGiu((opz.foro ? opz.foro(s.t) : 8) / 2); }   // sull'asse: una punta
-          else if (lato > 0) { b0 = rSu(r); b1 = ri(r + T.H); } else { b0 = ri(r - T.H); b1 = rGiu(r); }
+          if (r < 0.05) {   // sull'asse: una punta (con il suo cono: il centrino apre solo quanto e entrato)
+            for (let a = a0, a2 = cAsse > 0 ? Math.min(nz - 1, zi(z + cAsse * dAsse / 2) + 1) : a1; a <= a2; a++) vuota(a, 0, rGiu(cAsse > 0 ? Math.min(dAsse / 2, (zBot + (a + 0.5) * cella - z) / cAsse) : dAsse / 2));
+            continue;
+          }
+          if (lato > 0) { b0 = rSu(r); b1 = ri(r + T.H); } else { b0 = ri(r - T.H); b1 = rGiu(r); }
           for (let a = a0; a <= a1; a++) vuota(a, b0, b1);
         }
       }
+      if (!segS[i]) { segS[i] = segGola ? 2 : 1; if (radiale && segGola && !esce) golaZ.set(s.t, z1); }
     };
     const rapidoDentro = (s) => {
+      if (s.z > s.z0 && Math.abs(s.x0) < 0.05 && Math.abs(s.x) < 0.05) return null;   // la punta risale dal suo foro
       const L = Math.hypot(s.z - s.z0, (s.x - s.x0) / 2), passi = Math.max(1, Math.ceil(L / (cella * 0.8)));
       for (let p = 0; p <= passi; p++) {
         const t = p / passi, z = s.z0 + t * (s.z - s.z0), r = Math.abs(s.x0 + t * (s.x - s.x0)) / 2;
         // dentro il materiale davvero (non sulla superficie appena lavorata): pieno anche un po' intorno
         const e = 0.25;
-        if (pieno(z, r) && pieno(z + e, r) && pieno(z - e, r) && pieno(z, r + e) && (r < e || pieno(z, r - e))) return { z, x: r * 2 };
+        if (pieno(z, r) && pieno(z + e, r) && pieno(z - e, r) && pieno(z, r + e) && pieno(z + e, r + e) && pieno(z - e, r + e) && (r < e || (pieno(z, r - e) && pieno(z + e, r - e) && pieno(z - e, r - e)))) return { z, x: r * 2 };
       }
       return null;
     };
@@ -252,7 +268,7 @@
     for (let i = 0; i < N; i++) {
       const s = S[i];
       { const u = griffe(s); if (u) segnala(s.riga, u, 'errore'); }
-      if (s.rapido) { const d = rapidoDentro(s); if (d) segnala(s.riga, 'rapido dentro il materiale: l\'utensile T' + s.t + ' arriva a X ' + n(d.x) + ' Z ' + n(d.z) + ' dove c\'è ancora il grezzo'); } else { slot = slotDi(s.t); taglia(s); }
+      if (s.rapido) { const d = rapidoDentro(s); if (d) segnala(s.riga, 'rapido dentro il materiale: l\'utensile T' + s.t + ' arriva a X ' + n(d.x) + ' Z ' + n(d.z) + ' dove c\'è ancora il grezzo'); } else { slot = slotDi(s.t); taglia(s, i); }
       if ((i + 1) % ogni === 0 && i + 1 < N) cp.push({ k: i + 1, occ: new Uint8Array(occ), chi: new Uint8Array(chi) });
     }
     let applicati = N;
@@ -260,14 +276,14 @@
       k = Math.max(0, Math.min(N, Math.round(k)));
       if (k === applicati) return;
       if (k < applicati) { let c = cp[0]; for (const q of cp) if (q.k <= k) c = q; occ.set(c.occ); chi.set(c.chi); applicati = c.k; }
-      for (; applicati < k; applicati++) { const s = S[applicati]; if (!s.rapido) { slot = slotDi(s.t); taglia(s); } }
+      for (; applicati < k; applicati++) { const s = S[applicati]; if (!s.rapido) { slot = slotDi(s.t); taglia(s, applicati); } }
     };
     return m;
   }
 
   /**
    * Crea il modello del materiale. opz: {modo, S (movimenti, per la fresa a centro utensile), utensile: t => {d, l, ipotizzato},
-   * grezzo: {lx, ly, lz} (fresa) o {d, l, s} (tornio), tornio: {rn, W, H}, foro: t => diametro della punta}.
+   * grezzo: {lx, ly, lz} (fresa) o {d, l, s} (tornio), tornio: {rn, W, H}, foro: t => diametro della punta, cono: t => cono della punta, largo: t => larghezza della lama}.
    * Ritorna {tipo, collisioni:[{riga, livello, testo}], note, ipotizzato, vaiA(k), ...} oppure {tipo:'troppo', note}.
    */
   function creaMateriale(opz) {
@@ -300,8 +316,9 @@
   function preparaBersaglio(m, b) {
     if (!m || m.vuoto || !b) return false;
     if (m.tipo === 'fresa' && b.tipo === 'fresa') {
-      const { nx, ny, cella, x0, y0, lz } = m, tgt = new Float32Array(nx * ny), bordo = new Float32Array(nx * ny).fill(Infinity), ign = new Float32Array(nx * ny);
+      const { nx, ny, cella, x0, y0, lz } = m, tgt = new Float32Array(nx * ny), tol = new Float32Array(nx * ny).fill(TOLL), bordo = new Float32Array(nx * ny).fill(Infinity), ign = new Float32Array(nx * ny);
       const zone = [];   // {P (poligono chiuso), fuori (contorno esterno), z, smusso}
+      const coni = [];   // fori ciechi fatti a punta: sul fondo resta il cono, che non e un errore
       const poli = e => { const pr = O.profiloCAD ? O.profiloCAD(e) : null; if (!pr || !pr.chiuso) return null; const g = O.costruisciProfilo(pr.punti.map(q => ({ a: q.x, b: q.y, tratto: q.tratto, r: q.r, raccordo: q.raccordo, smusso: q.smusso })), true); if (g.errore) return null; const P = O.polilineaProfilo(g.tratti, 0.3); if (P.length && (P[0].a !== P[P.length - 1].a || P[0].b !== P[P.length - 1].b)) P.push(P[0]); return P; };
       const cerchio = (cx, cy, r) => { const P = []; for (let k = 0; k <= 64; k++) { const t = k / 64 * 2 * Math.PI; P.push({ a: cx + r * Math.cos(t), b: cy + r * Math.sin(t) }); } return P; };
       (b.entita || []).forEach(e => (e.lav || []).forEach(l => {
@@ -309,7 +326,8 @@
         if (l.op === 'foro' || l.op === 'maschio' || l.op === 'alesato') {
           const cx = e.tipo === 'cerchio' ? Number(e.cx) : Number(e.x), cy = e.tipo === 'cerchio' ? Number(e.cy) : Number(e.y), d = e.tipo === 'cerchio' ? 2 * Number(e.r) : Number(l.d);
           if (!(d > 0)) return;
-          zone.push({ P: cerchio(cx, cy, d / 2), z: l.passante ? -lz : -(prof > 0 ? prof : d * 2), smusso: sm + (l.op === 'maschio' ? d * 0.1 : 0) });
+          zone.push({ P: cerchio(cx, cy, d / 2), z: l.passante ? -lz : -(prof > 0 ? prof : d * 2), smusso: (sm || (l.op === 'foro' ? 0 : d < 10 ? 0.5 : 1)) + (l.op === 'maschio' ? d * 0.1 : 0) });   // maschi e alesati hanno sempre l'imbocco
+          if (!l.passante) coni.push({ cx, cy, r: d / 2 + cella, t: 0.35 * d + TOLL + (l.op === 'maschio' ? 3.5 * (Number(l.passo) || O.passoGrosso(d) || 1.5) : l.op === 'alesato' ? 0.3 * d : 0) });
           if (Number(l.lamD) > 0) zone.push({ P: cerchio(cx, cy, Number(l.lamD) / 2), z: -(Number(l.lamProf) || d * 0.6), smusso: 0 });
           return;
         }
@@ -328,9 +346,10 @@
           if ((q.fuori ? !dentro : dentro) && q.z < z) z = q.z;
           vicino = Math.min(vicino, d);
         });
+        coni.forEach(q => { if (Math.hypot(x - q.cx, y - q.cy) <= q.r && q.t > tol[k]) tol[k] = q.t; });
         tgt[k] = z; bordo[k] = vicino;
       }
-      m.bersaglio = { tipo: 'fresa', tgt, ign };
+      m.bersaglio = { tipo: 'fresa', tgt, ign, tol };
       return true;
     }
     if (m.tipo === 'tornio' && b.tipo === 'tornio' && O.trattiTornio) {
@@ -346,7 +365,7 @@
         if (op === 'foratura') fori.push([-(c.prof - c.dpunta * 0.3), c.dpunta / 2, -c.prof]);
         else if (op === 'interna') fori.push([-c.l, c.di / 2, -c.l]);
         else if (op === 'profiloInterno') { const gi = O.trattiTornio(c.punti || []); if (!gi.errore) profIn.push(O.polilineaProfilo(gi.tratti, 0.2)); }
-        else if (op === 'filetto') { const d1 = Math.min(c.d, c.d2 || c.d) / 2 - (c.h || 0.7 * c.p) - 0.3; ignora.push([-c.l - 1, 5, d1, Math.max(c.d, c.d2 || c.d) / 2 + 0.3]); }
+        else if (op === 'filetto') { const d1 = Math.min(c.d, c.d2 || c.d) / 2 - (c.h || 0.7 * c.p) - 0.3; ignora.push([-c.l - 1, c.zs < 0 ? c.zs + (c.corsa || 5) : 5, d1, Math.max(c.d, c.d2 || c.d) / 2 + 0.3]); }
         else if (op === 'filettoInt') ignora.push([-c.l - 0.5, 5, (c.d1 || c.d * 0.85) / 2 - 0.3, Math.max(c.d, c.d2 || c.d) / 2 + 0.3]);
         else if (op === 'gola') vuoti.push([c.zg - c.b, c.zg, c.dfondo / 2, 1e9]);
         else if (op === 'golaFrontale') vuoti.push([-c.prof, 1, c.dInt / 2, c.dEst / 2]);
@@ -395,7 +414,7 @@
       for (let k = 0; k < h.length; k++) {
         if (B.ign[k]) { st[k] = -1; continue; }
         const v = Math.max(h[k], -lz), d = v - Math.max(B.tgt[k], -lz);
-        if (d > TOLL) { st[k] = 1; resta++; vR += d * A2; } else if (d < -TOLL) { st[k] = 2; troppo++; vT += -d * A2; } else st[k] = 0;
+        if (d > B.tol[k]) { st[k] = 1; resta++; vR += d * A2; } else if (d < -B.tol[k]) { st[k] = 2; troppo++; vT += -d * A2; } else st[k] = 0;
       }
       return { stato: st, resta, troppo, volResta: vR, volTroppo: vT };
     }
@@ -408,6 +427,8 @@
     return { stato: st, resta, troppo, volResta: vR, volTroppo: vT };
   }
 
-  Object.assign(O, { creaMateriale, diametroDaCommento, preparaBersaglio, confrontaMateriale: confronta });
+  /** Altezza della punta per mm di raggio: cono a 140 gradi per il metallo duro, 118 per l'HSS, 90 per centrino e smussatore; la punta a inserti e quasi piatta. */
+  const CONI_PUNTA = { centrino: 1, smussatore: 1, puntaMD: 0.364, puntaHSS: 0.6, puntaIns: 0.05 };
+  Object.assign(O, { CONI_PUNTA, creaMateriale, diametroDaCommento, preparaBersaglio, confrontaMateriale: confronta });
   if (typeof module !== 'undefined' && module.exports) module.exports = O;
 })(typeof self !== 'undefined' ? self : this);

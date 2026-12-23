@@ -129,7 +129,12 @@
         el('button', { class: 'pul sec', html: A.icona('condividi') + 'Invia alla macchina', onclick: () => inviaMacchina(L) }),
         el('button', { class: 'pul sec', html: A.icona('salvati') + 'Tieni', onclick: () => salvaInArchivio(L) })]));
       m.appendChild(el('div', { class: 'pulsanti' }, [
-        el('button', { class: 'pul sec', html: A.icona('tabella') + 'Foglio di attrezzaggio', onclick: () => A.foglioDaProgramma && A.foglioDaProgramma(Object.assign({}, L, { righe: L.iso && !L.modificato ? L.iso : L.righe })) })]));
+        el('button', { class: 'pul sec', html: A.icona('tabella') + 'Foglio di attrezzaggio', onclick: () => A.foglioDaProgramma && A.foglioDaProgramma(Object.assign({}, L, { righe: L.iso && !L.modificato ? L.iso : L.righe })) }),
+        el('button', { class: 'pul sec', id: 'l-riparti', html: A.icona('avanti') + 'Riparti da metà', onclick: () => {
+          const iso = L.iso && !L.modificato ? L.iso : (!L.ling || L.ling === 'iso' ? L.righe : null);
+          if (!iso) { A.avviso('La ripartenza legge solo il programma ISO'); return; }
+          A.param.riparti = { testo: iso.join('\n'), nome: L.nome, modo: L.tipo === 'tornio' ? 'tornio' : L.tipo ? 'fresa' : 'auto' }; A.sezione('riparti').riga = ''; A.vai('riparti');
+        } })]));
       if (L.avvisi && L.avvisi.length) m.appendChild(A.info(esc(L.avvisi.join(' '))));
       m.appendChild(A.info('Controlla sempre il programma in simulazione o a vuoto prima di lavorare.', 'avviso'));
     }

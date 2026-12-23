@@ -273,7 +273,10 @@
           const e = tol.errore ? null : esitoMisura(nom, tol, valori[i]);
           esito.textContent = e ? e.testo : '';
           esito.className = 'esito ' + (e ? (e.ok ? 'buona' : 'fuori') : '');
+          corr.hidden = !e;
         });
+        const corr = el('button', { class: 'pul sec', style: 'padding:7px 10px;font-size:13px', hidden: true, testo: 'Correttore', onclick: () => { A.param.correttore = { caso: p.modo === 'fresa' ? 'fresaEst' : 'tornioEst', nominale: String(q.nominale), toll: q.toll || '', misurata: ing.value }; A.vai('correttore'); } });
+        esito.after(corr);
         righe.push({ q, nom, tol });
       });
       m.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul', html: A.icona('salvati') + 'Salva il controllo', onclick: () => {
@@ -499,7 +502,8 @@
     utensili().forEach(u => {
       if (T === 'T' + u.t || A.descrUt(u).toLowerCase().includes(qq)) metti('T' + u.t + ' ' + A.descrUt(u), u.note || 'Tabella utensili', () => { A.param.utensile = u.id; A.vai('utensile'); });
     });
-    // schermate e calcolatori
+    // schermate e calcolatori; problemi di lavorazione
+    if (qq.length > 2) O.cercaRimedi('', qq).filter(x => x.t.toLowerCase().includes(qq) || x.parole.includes(qq)).slice(0, 4).forEach(x => metti(x.t, 'Problemi e rimedi', () => { A.param.rimedi = x.t; A.vai('rimedi'); }));
     A.MENU.forEach(([id, , tt, sotto]) => { if ((tt + ' ' + sotto).toLowerCase().includes(qq)) metti(tt, sotto, () => A.vai(id)); });
     (A.CALC || []).forEach(c => { if (c.t.toLowerCase().includes(qq)) metti('Calcolatrice: ' + c.t, 'Calcolatrice di taglio', () => { A.mem.calc = c.id; A.salva(); A.vai('calcoli'); }); });
     // programmi, pezzi, macro
