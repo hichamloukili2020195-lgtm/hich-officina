@@ -510,13 +510,18 @@
   }
 
   // ----- schermate -----
+  /** Passo della griglia di un disegno: 0.5, 1, 2, 5, 10... il primo che lascia almeno px pixel tra le righe. Non ha un massimo: con un punto lontanissimo le righe restano poche. */
+  const passoRighe = (sc, px, minimo) => {
+    if (!(sc > 1e-15)) return 1e18;
+    for (let d = 0.1; ; d *= 10) for (const k of [1, 2, 5]) { const p = Number((k * d).toPrecision(3)); if (p >= minimo && p * sc >= px) return p; }
+  };
   const App = {
     migra, hash, chiedi, conferma, SCHEMA,
     persPost: i => ({ cambio: i.ppCambio, m8: i.ppM8, m9: i.ppM9, fine: i.ppFine, g43: i.ppG43 !== false, percento: i.ppPercento !== false, commenti: i.ppCommenti, decimali: i.ppDec, passoN: i.ppPasso, iniziali: i.ppIni, finali: i.ppFin }),
     condividiBin,
     O, $, el, esc, tx, fmt, arrot, icona, mem, salva, sezione, imp, IMPOSTAZIONI_SERIE, applicaTema, materiali, materiale, sceltaMateriali,
-    avviso, modulo, numeri, ANDROID, misuratore, griglia, info, vuoto, copia, scarica, scaricaBin, condividi, condividiFile, salvaIn, stampa, scegliTesto, Foto, riduciFoto, pulsantiFoto, schermoPieno, ruotaSchermo, campoNum, chiudiTastierino, mailSegnalazione,
-    schermi: {}, param: {}, VERSIONE: '2.73.0'
+    avviso, modulo, passoRighe, numeri, ANDROID, misuratore, griglia, info, vuoto, copia, scarica, scaricaBin, condividi, condividiFile, salvaIn, stampa, scegliTesto, Foto, riduciFoto, pulsantiFoto, schermoPieno, ruotaSchermo, campoNum, chiudiTastierino, mailSegnalazione,
+    schermi: {}, param: {}, VERSIONE: '2.73.1'
   };
   window.App = App;
 

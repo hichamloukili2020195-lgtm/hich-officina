@@ -1733,6 +1733,17 @@ const server = http.createServer((q, r) => {
   const fl = await pg.$eval('.anteprima-foglio', f => f.srcdoc);
   ok(fl.includes('Sequenza delle lavorazioni') && fl.includes('Serraggio e origine') && /serve almeno \d+ mm/.test(fl) && fl.includes('vista dall'), 'foglio del lavoro guidato: sequenza, schema e sporgenza minima');
 
+  // ===== 2.73.1: un elemento lontanissimo (coordinata scritta male o DXF con un punto fuori posto) non blocca il CAD: la griglia resta di poche righe
+  for (const [dove, v] of [['cad', 2e5], ['cad', 1e9], ['disegno', 2e5], ['disegno', 1e9]]) {
+    const righe = await pg.evaluate(async ([dove, v]) => {
+      const C = CanvasRenderingContext2D.prototype, vero = C.stroke, scrivi = C.fillText, prima = App.mem[dove]; let n = 0; const conta = () => { if (++n > 5000) throw new Error('troppe righe'); };
+      C.stroke = function () { conta(); return vero.apply(this, arguments); }; C.fillText = function () { conta(); return scrivi.apply(this, arguments); };
+      App.mem[dove] = dove === 'cad' ? { fz: 12, entita: [{ id: 1, tipo: 'cerchio', cx: 10, cy: 10, r: 4, lav: [] }, { id: 2, tipo: 'cerchio', cx: 10, cy: v, r: 4, lav: [] }] } : { punti: [{ x: '20', z: '0' }, { x: '20', z: '-30' }, { x: '40', z: String(-v) }] };
+      try { App.vai(dove); await new Promise(k => setTimeout(k, 150)); App.vai('home'); await new Promise(k => setTimeout(k, 50)); } finally { C.stroke = vero; C.fillText = scrivi; App.mem[dove] = prima; }
+      return n;
+    }, [dove, v]);
+    ok(righe > 5 && righe < 1000, dove + ' con un punto a ' + v + ' mm: righe disegnate ' + righe);
+  }
   // ===== 2.73.1: il contorno con G41 non deve mangiare il pezzo nella simulazione del lavoro guidato =====
   for (const id of ['piastraTasca', 'piastraFori', 'staffa', 'flangia']) {
     await vai('lavoro'); await pg.waitForTimeout(80);

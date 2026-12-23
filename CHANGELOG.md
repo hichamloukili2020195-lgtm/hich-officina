@@ -5,6 +5,7 @@ Hich-Officina: una voce per versione, la piu recente in alto.
 ## 2.73.1 - Simulazione dei contorni e inglese completo
 **Errori corretti**
 - Simulazione: nel lavoro guidato il contorno esterno con compensazione (G41) si vedeva tagliato troppo, come se la fresa entrasse nel pezzo. Il programma era giusto, era sbagliato il disegno. Ora il raggio della fresa è quello vero, anche nei programmi scritti a mano con il diametro nel commento dell'utensile.
+- CAD fresa e CAD tornio: con un punto lontanissimo (una quota scritta male, o un DXF con un elemento fuori posto) l'app si bloccava. Ora no.
 - App in inglese: nomi delle lavorazioni, note, tabella utensili, elenco dei pezzi, urti con la morsa e macro pronte restavano in parte in italiano.
 - Problemi e rimedi: la ricerca mette prima la parola intera nel titolo.
 - Pezzi e materiali: il campo di ricerca era piccolo, ora è largo quanto lo schermo.
