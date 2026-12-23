@@ -202,7 +202,7 @@
         utensiliPerAngolo(alfa, S.cosa).forEach(u => L.appendChild(el('div', { class: 'elem fase' }, [el('span', { class: 'ic', html: A.icona('fresa') }),
           el('span', { class: 't' }, [el('b', { testo: u.nome + ': ' + fmt(u.angolo, 1) + '°' + (u.serie ? '  →  di serie ' + u.serie + '°' : '') }), el('small', { testo: u.nota + (u.serie && Math.abs(u.serie - u.angolo) > 2 ? ' · differenza ' + fmt(Math.abs(u.serie - u.angolo), 1) + '°: misura meglio o serve un utensile speciale' : '') })])])));
         esito.append(el('div', { class: 'sez', testo: 'Utensile' }), L);
-        esito.appendChild(A.info('Precisione di una foto: circa 1-2 gradi, se la foto e dritta (il telefono parallelo al lato) e il pezzo e vicino. Per un angolo preciso misura con il goniometro.', 'avviso'));
+        esito.appendChild(A.info('Precisione di una foto: circa 1-2 gradi, se la foto è dritta (il telefono parallelo al lato) e il pezzo è vicino. Per un angolo preciso misura con il goniometro.', 'avviso'));
       }
       A.angoloCalcola = calcola;
       disegna(); calcola();

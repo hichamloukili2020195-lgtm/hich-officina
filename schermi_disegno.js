@@ -369,7 +369,7 @@
         const t = S.qv.qtipo;
         const campi = t === 'cil' ? [{ id: 'qa', et: 'Lunghezza', u: 'mm' }]
           : t === 'spalla' ? [{ id: 'qd', et: 'Fino al diametro Ø', u: 'mm' }]
-          : t === 'cono' ? [{ id: 'qa', et: 'Lunghezza', u: 'mm' }, { id: 'qd', et: 'Diametro alla fine Ø', sub: 'oppure il semiangolo', u: 'mm' }, { id: 'qang', et: 'Semiangolo', sub: 'se il Ø e vuoto', u: '°' }]
+          : t === 'cono' ? [{ id: 'qa', et: 'Lunghezza', u: 'mm' }, { id: 'qd', et: 'Diametro alla fine Ø', sub: 'oppure il semiangolo', u: 'mm' }, { id: 'qang', et: 'Semiangolo', sub: 'se il Ø è vuoto', u: '°' }]
           : t === 'arco' ? [{ id: 'qd', et: 'Diametro alla fine Ø', u: 'mm' }, { id: 'qa', et: 'Lunghezza', u: 'mm' }, { id: 'qr', et: 'Raggio', u: 'mm' }, { id: 'qforma', et: 'Forma', tipo: 'scelta', scelte: [['bombato', 'Bombato (convesso)'], ['incavato', 'Incavato (concavo)']] }]
           : [{ id: 'qd', et: 'Diametro Ø', u: 'mm' }, { id: 'qz', et: 'Z', u: 'mm' }];
         A.modulo(campiQuote, campi, S.qv, () => {});
@@ -517,7 +517,7 @@
           const rapida = (et, id, valori, att, fn) => el('div', { class: 'd-rapida', id }, [el('div', { class: 'leggenda', style: 'margin:6px 2px 2px', testo: et }),
             el('div', { class: 'chips' }, valori.map(([v, t]) => el('button', { class: 'chip' + (String(att || '') === String(v) ? ' attiva' : ''), type: 'button', testo: t, onclick: () => { ricorda(); fn(v); A.salva(); tutto(); } })))]);
           editor.appendChild(rapida('Gola alla fine della linea (larghezza):', 'd-gola-rapida', [['', 'No'], ['3', '3 mm'], ['4', '4 mm'], ['5', '5 mm'], ['6', '6 mm'], ['8', '8 mm'], ['10', '10 mm']], b.gola ? String(num(b.gola)) : '', v => { if (v) b.gola = v; else { delete b.gola; delete b.golaProf; } }));
-          if (num(b.gola) > 0 && !(num(b.fil) > 0)) editor.appendChild(rapida('Profondita della gola (sul raggio):', 'd-golaprof-rapida', [['', '0,5 mm'], ['1', '1 mm'], ['1.5', '1,5 mm'], ['2', '2 mm'], ['3', '3 mm']], b.golaProf ? String(num(b.golaProf)) : '', v => { if (v) b.golaProf = v; else delete b.golaProf; }));
+          if (num(b.gola) > 0 && !(num(b.fil) > 0)) editor.appendChild(rapida('Profondità della gola (sul raggio):', 'd-golaprof-rapida', [['', '0,5 mm'], ['1', '1 mm'], ['1.5', '1,5 mm'], ['2', '2 mm'], ['3', '3 mm']], b.golaProf ? String(num(b.golaProf)) : '', v => { if (v) b.golaProf = v; else delete b.golaProf; }));
           editor.appendChild(rapida('Zigrinatura (passo):', 'd-zig-rapida', [['', 'No'], ['0.8', '0,8'], ['1', '1'], ['1.2', '1,2'], ['1.6', '1,6']], b.zig ? String(num(b.zig)) : '', v => { if (v) { b.zig = v; if (!b.zigTipo) b.zigTipo = 'diritta'; } else { delete b.zig; delete b.zigTipo; } }));
           if (num(b.zig) > 0) editor.appendChild(rapida('Tipo di zigrinatura:', 'd-zigtipo-rapida', [['diritta', 'Diritta'], ['incrociata', 'Incrociata']], b.zigTipo || 'diritta', v => { b.zigTipo = v; }));
           editor.appendChild(rapida('Sovrametallo per la rettifica (sul diametro):', 'd-rett-rapida', [['', 'No'], ['0.2', '0,2'], ['0.3', '0,3'], ['0.5', '0,5']], b.rett ? String(num(b.rett)) : '', v => { if (v) b.rett = v; else delete b.rett; }));
@@ -532,7 +532,7 @@
         }
         editor.appendChild(el('div', { class: 'pulsanti' }, [
           el('button', { class: 'pul peric', html: A.icona('cestino') + (t === 'cil' && !ultimo ? 'Elimina (il resto si accosta)' : 'Elimina la linea'), onclick: () => eliminaLinea(i) }),
-          el('button', { class: 'pul sec', html: A.icona('piu') + 'Dividi a meta', onclick: () => {
+          el('button', { class: 'pul sec', html: A.icona('piu') + 'Dividi a metà', onclick: () => {
             ricorda();
             const m = { x: String(Math.round((num(a.x) + num(b.x)) / 2 * 1000) / 1000), z: String(Math.round((num(a.z) + num(b.z)) / 2 * 1000) / 1000) };
             if ((b.tratto || 'retta') !== 'retta') { A.avviso('Un arco non si divide: trasformalo prima in retta'); storia.pop(); return; }
@@ -593,7 +593,7 @@
         if (errore) msg.appendChild(el('p', { class: 'errore', testo: errore }));
         else if (poli.length > 1) {
           const dMax = Math.max(...poli.map(q => q.b)) * 2, zMin = Math.min(...poli.map(q => q.a));
-          msg.appendChild(el('div', { class: 'riassunto' }, [el('span', { testo: S.punti.length + ' punti' }), el('span', { testo: 'D max ' + fmt(dMax, 2) }), el('span', { testo: 'lungo ' + fmt(-zMin, 2) })].concat(dMax > (num(S.dg) || 0) + 1e-6 ? [el('span', { class: 'errore', style: 'margin:0', testo: 'piu grosso del grezzo' })] : [])));
+          msg.appendChild(el('div', { class: 'riassunto' }, [el('span', { testo: S.punti.length + ' punti' }), el('span', { testo: 'D max ' + fmt(dMax, 2) }), el('span', { testo: 'lungo ' + fmt(-zMin, 2) })].concat(dMax > (num(S.dg) || 0) + 1e-6 ? [el('span', { class: 'errore', style: 'margin:0', testo: 'più grosso del grezzo' })] : [])));
           if (avvisi && avvisi.length) msg.appendChild(A.info(A.esc(avvisi.join(' ')), 'avviso'));
         }
         if (S.vista === '3D') disegna3D(cv, poli, v3); else disegna2D();

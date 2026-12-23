@@ -12,7 +12,7 @@
       el('button', { class: 'lav-card-apri', 'aria-expanded': i === K.scelta ? 'true' : 'false', onclick: () => { K.scelta = K.scelta === i ? null : i; S.aperta = K.scelta; A.salva(); tutto(); } }, [el('span', { class: 'num', testo: String(i + 1) }), el('span', { class: 'ic', html: svg(icona) }), el('span', { class: 't' }, [el('b', { testo: titolo }), el('small', { testo: sotto })])]),
       el('div', { class: 'lav-card-az' }, [
         el('button', { class: 'icona-pul', 'aria-label': 'Sposta su ' + (i + 1), html: svg(IC.su), disabled: i === 0, onclick: () => sposta(i, -1) }),
-        el('button', { class: 'icona-pul', 'aria-label': 'Sposta giu ' + (i + 1), html: svg(IC.giu), disabled: i === n - 1, onclick: () => sposta(i, 1) }),
+        el('button', { class: 'icona-pul', 'aria-label': 'Sposta giù ' + (i + 1), html: svg(IC.giu), disabled: i === n - 1, onclick: () => sposta(i, 1) }),
         el('button', { class: 'icona-pul', 'aria-label': 'Elimina ' + (i + 1), html: A.icona('cestino'), onclick: () => togli(i) })])]);
     const lista = () => (S.modo === 'tornio' ? L().tratti : L().forme);
     const sposta = (i, d) => { const a = lista(), j = i + d; if (j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; K.scelta = j; S.aperta = j; A.salva(); tutto(); };
@@ -43,7 +43,7 @@
               t.d = F.d; t.fil = F.p; t.filFam = F.fam; t.filNome = F.nome; if (!t.gola && i < T.tratti.length - 1) t.gola = Math.max(3, Math.round(2 * F.p * 10) / 10); ri();
             } }));
             ed.append(el('div', { class: 'lav-et', testo: 'Gola di scarico alla fine' }), chips([['', 'No'], [3, '3 mm'], [4, '4 mm'], [5, '5 mm'], [6, '6 mm'], [8, '8 mm'], [10, '10 mm']], t.gola || '', v => { if (v) t.gola = v; else { delete t.gola; delete t.golaProf; } ri(); }, 'Gola'));
-            if (num(t.gola) > 0 && !(num(t.fil) > 0)) ed.append(el('div', { class: 'lav-et', testo: 'Profondita della gola (sul raggio)' }), chips([['', '0,5'], [1, '1'], [1.5, '1,5'], [2, '2'], [3, '3']], t.golaProf || '', v => { if (v) t.golaProf = v; else delete t.golaProf; ri(); }, 'Profondita della gola'));
+            if (num(t.gola) > 0 && !(num(t.fil) > 0)) ed.append(el('div', { class: 'lav-et', testo: 'Profondità della gola (sul raggio)' }), chips([['', '0,5'], [1, '1'], [1.5, '1,5'], [2, '2'], [3, '3']], t.golaProf || '', v => { if (v) t.golaProf = v; else delete t.golaProf; ri(); }, 'Profondità della gola'));
             ed.append(el('div', { class: 'lav-et', testo: 'Tolleranza' }), chips([['', 'No'], ['h6', 'h6'], ['h7', 'h7'], ['g6', 'g6'], ['f7', 'f7'], ['k6', 'k6'], ['js6', 'js6']], t.toll || '', v => { if (v) t.toll = v; else delete t.toll; ri(); }, 'Tolleranza'));
             ed.append(el('div', { class: 'lav-et', testo: 'Zigrinatura (passo)' }), chips([['', 'No'], [0.8, '0,8'], [1, '1'], [1.2, '1,2'], [1.6, '1,6']], t.zig || '', v => { if (v) { t.zig = v; if (!t.zigTipo) t.zigTipo = 'diritta'; } else { delete t.zig; delete t.zigTipo; } ri(); }, 'Zigrinatura'));
             if (num(t.zig) > 0) ed.append(chips([['diritta', 'Diritta'], ['incrociata', 'Incrociata']], t.zigTipo || 'diritta', v => { t.zigTipo = v; ri(); }, 'Tipo di zigrinatura'));
@@ -70,7 +70,7 @@
       corpo.appendChild(el('div', { class: 'sez', testo: 'Testa e fine' }));
       corpo.append(el('div', { class: 'lav-et', testo: 'Smusso sulla testa' }), chips([['', 'Vivo'], ['C0.5', 'C0,5'], ['C1', 'C1'], ['C2', 'C2']], T.smussoTesta === undefined ? 'C0.5' : T.smussoTesta, v => { T.smussoTesta = v; A.salva(); tutto(); }, 'Smusso di testa'));
       const agg2 = (k, f) => { A.salva(); if (f) tutto(); };
-      const box = el('div', { class: 'lav-campi' }, [A.campoNum(T, 'foroD', T.foroTipo === 'maschio' ? 'Foro filettato M' : 'Foro in asse Ø (vuoto = no)', 'mm', agg2)].concat(num(T.foroD) > 0 ? [A.campoNum(T, 'foroP', 'Profondita del foro', 'mm', agg2)] : []));
+      const box = el('div', { class: 'lav-campi' }, [A.campoNum(T, 'foroD', T.foroTipo === 'maschio' ? 'Foro filettato M' : 'Foro in asse Ø (vuoto = no)', 'mm', agg2)].concat(num(T.foroD) > 0 ? [A.campoNum(T, 'foroP', 'Profondità del foro', 'mm', agg2)] : []));
       corpo.append(box);
       if (num(T.foroD) > 0) {
         const dF = num(T.foroD), tipoF = T.foroTipo === 'maschio' || T.foroTipo === 'alesato' ? T.foroTipo : 'foro';
@@ -82,14 +82,14 @@
         else {
           T.interno = T.interno || {};
           const I = T.interno;
-          corpo.append(el('div', { class: 'lav-et', testo: 'Barenatura interna (vuoto = solo il foro)' }), el('div', { class: 'lav-campi' }, [A.campoNum(I, 'di', 'Ø finito del foro', 'mm', agg2), A.campoNum(I, 'l', 'Profondita', 'mm', agg2)]));
+          corpo.append(el('div', { class: 'lav-et', testo: 'Barenatura interna (vuoto = solo il foro)' }), el('div', { class: 'lav-campi' }, [A.campoNum(I, 'di', 'Ø finito del foro', 'mm', agg2), A.campoNum(I, 'l', 'Profondità', 'mm', agg2)]));
           if (num(I.di) > 0) {
             // altri tratti interni dopo il primo, verso il fondo (sempre piu stretti): profilo interno completo
             I.altri = I.altri || [];
             I.altri.forEach((t, k) => corpo.appendChild(el('div', { class: 'lav-punto' }, [el('span', { class: 'n', testo: 'I' + (k + 2) }), A.campoNum(t, 'd', t.tipo === 'cono' ? 'Ø alla fine' : 'Ø', 'mm', agg2), A.campoNum(t, 'l', 'Lunghezza', 'mm', agg2),
               el('button', { class: 'chip' + (t.tipo === 'cono' ? ' attiva' : ''), testo: t.tipo === 'cono' ? 'Cono' : 'Cilindro', onclick: () => { t.tipo = t.tipo === 'cono' ? 'cil' : 'cono'; A.salva(); tutto(); } }),
               el('button', { class: 'icona-pul', 'aria-label': 'Togli il tratto interno ' + (k + 2), html: svg(IC.x), onclick: () => { I.altri.splice(k, 1); A.salva(); tutto(); } })])));
-            corpo.append(el('button', { class: 'pul sec', id: 'lav-agg-int', html: svg(IC.piu) + 'Tratto interno piu in fondo', onclick: () => { const u = I.altri[I.altri.length - 1]; const dPrec = u ? num(u.d) : num(I.di); I.altri.push({ tipo: 'cil', d: Math.max(num(T.foroD) + 2, dPrec - 6), l: 8 }); A.salva(); tutto(); } }));
+            corpo.append(el('button', { class: 'pul sec', id: 'lav-agg-int', html: svg(IC.piu) + 'Tratto interno più in fondo', onclick: () => { const u = I.altri[I.altri.length - 1]; const dPrec = u ? num(u.d) : num(I.di); I.altri.push({ tipo: 'cil', d: Math.max(num(T.foroD) + 2, dPrec - 6), l: 8 }); A.salva(); tutto(); } }));
             const filI = A.sceltaFiletto(I, { id: 'lav-fil-int', d: num(I.di), cambia: F => { if (!F) { delete I.fil; delete I.filFam; delete I.filNome; } else { I.di = F.d; I.fil = F.p; I.filFam = F.fam; I.filNome = F.nome; } A.salva(); tutto(); } });
             const etI = filI.querySelector('.lav-et'); if (etI) etI.textContent = etI.textContent.replace(/^Filetto/, 'Filetto interno');
             corpo.append(filI);
@@ -100,7 +100,7 @@
         }
       }
       corpo.append(interruttore('Gola frontale sulla faccia', !!T.golaFrontOn, v => { T.golaFrontOn = v; const d0 = num((T.tratti[0] || {}).d) || 30; T.golaFront = T.golaFront || { dInt: r1(d0 * 0.5), dEst: r1(d0 * 0.75), prof: 2 }; A.salva(); tutto(); }, 'lav-gola-front'));
-      if (T.golaFrontOn) { T.golaFront = T.golaFront || {}; corpo.append(el('div', { class: 'lav-campi' }, [A.campoNum(T.golaFront, 'dInt', 'Ø interno', 'mm', agg2), A.campoNum(T.golaFront, 'dEst', 'Ø esterno', 'mm', agg2), A.campoNum(T.golaFront, 'prof', 'Profondita', 'mm', agg2)])); }
+      if (T.golaFrontOn) { T.golaFront = T.golaFront || {}; corpo.append(el('div', { class: 'lav-campi' }, [A.campoNum(T.golaFront, 'dInt', 'Ø interno', 'mm', agg2), A.campoNum(T.golaFront, 'dEst', 'Ø esterno', 'mm', agg2), A.campoNum(T.golaFront, 'prof', 'Profondità', 'mm', agg2)])); }
       corpo.append( interruttore('Troncatura alla fine', !!T.troncatura, v => { T.troncatura = v; A.salva(); tutto(); }, 'lav-tronca'));
       if (T.troncatura) corpo.append(el('div', { class: 'lav-et', testo: 'Smusso sul pezzo che cade' }), chips([['', 'No'], [0.5, 'C0,5'], [1, 'C1'], [2, 'C2']], T.troncaSmusso || '', v => { if (v) T.troncaSmusso = v; else delete T.troncaSmusso; A.salva(); tutto(); }, 'Smusso sul pezzo che cade'));
       // seconda fase: pezzo girato (lato B)
@@ -136,13 +136,13 @@
       const ri = () => { A.salva(); tutto(); };
       const agg = (k, fine) => { A.salva(); disegna(); if (fine) tutto(); };
       const campi = (lista2) => el('div', { class: 'lav-campi' }, lista2.map(([k, t, u]) => A.campoNum(f, k, t, u || 'mm', agg)));
-      if (f.tipo === 'tasca') ed.append(campi([['cx', 'Centro X'], ['cy', 'Centro Y'], ['lx', 'Lunghezza X'], ['ly', 'Larghezza Y'], ['r', 'Raggio agli angoli'], ['prof', 'Profondita']]));
-      else if (f.tipo === 'tascaTonda') ed.append(campi([['cx', 'Centro X'], ['cy', 'Centro Y'], ['dt', 'Diametro Ø'], ['prof', 'Profondita']]));
-      else if (f.tipo === 'asola') ed.append(campi([['x1', 'Centro 1 X'], ['y1', 'Centro 1 Y'], ['x2', 'Centro 2 X'], ['y2', 'Centro 2 Y'], ['w', 'Larghezza'], ['prof', 'Profondita']]));
+      if (f.tipo === 'tasca') ed.append(campi([['cx', 'Centro X'], ['cy', 'Centro Y'], ['lx', 'Lunghezza X'], ['ly', 'Larghezza Y'], ['r', 'Raggio agli angoli'], ['prof', 'Profondità']]));
+      else if (f.tipo === 'tascaTonda') ed.append(campi([['cx', 'Centro X'], ['cy', 'Centro Y'], ['dt', 'Diametro Ø'], ['prof', 'Profondità']]));
+      else if (f.tipo === 'asola') ed.append(campi([['x1', 'Centro 1 X'], ['y1', 'Centro 1 Y'], ['x2', 'Centro 2 X'], ['y2', 'Centro 2 Y'], ['w', 'Larghezza'], ['prof', 'Profondità']]));
       else if (f.tipo === 'profilo') {
         ed.append(chips([['contorno', 'Contorno'], ['tasca', 'Tasca']], f.lav || 'contorno', v => { f.lav = v; ri(); }, 'Lavorazione del profilo'));
         if ((f.lav || 'contorno') === 'contorno') ed.append(chips([['esterno', 'Fresa fuori'], ['interno', 'Fresa dentro'], ['centro', 'Sulla linea']], f.lato || 'esterno', v => { f.lato = v; ri(); }, 'Lato della fresa'));
-        ed.append(campi([['prof', 'Profondita']]));
+        ed.append(campi([['prof', 'Profondità']]));
         (f.punti || []).forEach((p, j) => ed.appendChild(el('div', { class: 'lav-punto' }, [el('span', { class: 'n', testo: 'P' + (j + 1) }), A.campoNum(p, 'x', 'X', 'mm', agg), A.campoNum(p, 'y', 'Y', 'mm', agg),
           el('button', { class: 'icona-pul', 'aria-label': 'Togli il punto ' + (j + 1), html: svg(IC.x), disabled: f.punti.length <= 2, onclick: () => { f.punti.splice(j, 1); ri(); } })])));
         ed.appendChild(el('button', { class: 'pul sec', html: svg(IC.piu) + 'Punto', onclick: () => { const u = f.punti[f.punti.length - 1] || { x: 0, y: 0 }; f.punti.push({ x: num(u.x) + 10, y: num(u.y) }); ri(); } }));
@@ -154,8 +154,8 @@
         if (f.foro === 'maschio') ed.append(campi([['passo', 'Passo']]));
         if (f.foro === 'alesato') ed.append(chips([['H7', 'H7'], ['H8', 'H8'], ['G7', 'G7']], f.toll || 'H7', v => { f.toll = v; ri(); }, 'Tolleranza'));
         ed.append(interruttore('Passante', f.passante !== false, v => { f.passante = v; ri(); }));
-        if (f.foro !== 'maschio') ed.append(interruttore('Lamatura', num(f.lamD) > 0, v => { if (v) { f.lamD = Math.round(num(f.d) * 1.6 * 2) / 2; f.lamProf = Math.round(num(f.d) * 0.6 * 2) / 2; } else { delete f.lamD; delete f.lamProf; } ri(); }), num(f.lamD) > 0 ? campi([['lamD', 'Lamatura Ø'], ['lamProf', 'Profondita lamatura']]) : el('span'));
-        if (f.passante === false) ed.append(campi([['prof', 'Profondita']]));
+        if (f.foro !== 'maschio') ed.append(interruttore('Lamatura', num(f.lamD) > 0, v => { if (v) { f.lamD = Math.round(num(f.d) * 1.6 * 2) / 2; f.lamProf = Math.round(num(f.d) * 0.6 * 2) / 2; } else { delete f.lamD; delete f.lamProf; } ri(); }), num(f.lamD) > 0 ? campi([['lamD', 'Lamatura Ø'], ['lamProf', 'Profondità lamatura']]) : el('span'));
+        if (f.passante === false) ed.append(campi([['prof', 'Profondità']]));
       }
       if (f.tipo !== 'profilo' || (f.lav || 'contorno') === 'tasca' || f.lato !== 'centro') ed.append(el('div', { class: 'lav-et', testo: 'Smusso dei bordi' }), chips([['', 'No'], [0.5, 'C0,5'], [1, 'C1'], [2, 'C2']], f.smusso || '', v => { if (v) f.smusso = v; else delete f.smusso; ri(); }, 'Smusso dei bordi'));
       return ed;
@@ -200,7 +200,7 @@
             const aggP = () => { agg(); scriviInfo(); };
             const scriviInfo = () => {
               const fil = PS.find(q => q.id === 'np');
-              if (fil) { const L = O.passateFilettoLavoro(f, num(c.np) > 0 ? num(c.np) : fil.v); info.textContent = L.length + ' passate: la prima ' + fmt(L[0], 3) + ' mm, l\'ultima ' + fmt(L[L.length - 1], 3) + ' mm sul raggio (piu una a vuoto).'; }
+              if (fil) { const L = O.passateFilettoLavoro(f, num(c.np) > 0 ? num(c.np) : fil.v); info.textContent = L.length + ' passate: la prima ' + fmt(L[0], 3) + ' mm, l\'ultima ' + fmt(L[L.length - 1], 3) + ' mm sul raggio (più una a vuoto).'; }
               else { const q = PS[0]; const v = num(c[q.id]) > 0 ? num(c[q.id]) : q.v; info.textContent = q.et + ': ' + fmt(v, 2) + ' mm' + (num(c[q.id]) > 0 ? ' (scelta da te)' : ' (proposta dal materiale)') + '.'; }
             };
             card.appendChild(el('div', { class: 'lav-campi due lav-passate' }, PS.map(q => A.campoNum(c, q.id, q.et + ' (vuoto = ' + fmt(q.v, q.u === 'n.' ? 0 : 2) + ')', q.u, aggP))));
@@ -280,7 +280,7 @@
         const c = O.costoPezzo({ tempo: r.tempo, utensili: r.utensili.length, costoOra: A.imp().costoOra, materiale: costo.materiale, pezzi: costo.pezzi });
         ris.innerHTML = '';
         ris.append(el('div', { class: 'lav-kpi' }, [el('div', {}, [el('b', { testo: fmt(c.pezzo, 2) + ' €' }), el('small', { testo: 'a pezzo' })]), el('div', {}, [el('b', { testo: fmt(c.lotto, 2) + ' €' }), el('small', { testo: c.pezzi + (c.pezzi === 1 ? ' pezzo' : ' pezzi') })]), el('div', {}, [el('b', { testo: fmt(c.tempoLotto, 1) }), el('small', { testo: 'minuti totali' })])]),
-          el('p', { class: 'leggenda', testo: 'Stima: tempo di taglio piu 0,2 minuti a cambio utensile, a ' + fmt(A.imp().costoOra, 2) + ' €/h (cambialo in Impostazioni). Il costo del materiale lo scrivi tu.' }));
+          el('p', { class: 'leggenda', testo: 'Stima: tempo di taglio più 0,2 minuti a cambio utensile, a ' + fmt(A.imp().costoOra, 2) + ' €/h (cambialo in Impostazioni). Il costo del materiale lo scrivi tu.' }));
       };
       corpo.append(el('div', { class: 'sez', testo: 'Costo del pezzo' }), el('div', { class: 'lav-campi' }, [A.campoNum(costo, 'pezzi', 'Numero di pezzi', 'n.', calcCosto), A.campoNum(costo, 'materiale', 'Materiale a pezzo', '€', calcCosto)]), ris);
       calcCosto();

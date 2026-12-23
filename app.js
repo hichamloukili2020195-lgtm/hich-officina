@@ -52,9 +52,10 @@
     return e;
   };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  /** Numero da leggere: virgola della lingua, senza il punto delle migliaia (in officina 22.932 si legge 22,932). */
   function fmt(x, dec) {
     if (x === null || x === undefined || !isFinite(x)) return '—';
-    return Number(x).toLocaleString(window.Lingua ? window.Lingua.locale() : 'it-IT', { minimumFractionDigits: 0, maximumFractionDigits: dec == null ? 2 : dec });
+    return Number(x).toLocaleString(window.Lingua ? window.Lingua.locale() : 'it-IT', { minimumFractionDigits: 0, maximumFractionDigits: dec == null ? 2 : dec, useGrouping: false });
   }
   const arrot = (x, d) => Math.round(x * Math.pow(10, d)) / Math.pow(10, d);
 
@@ -175,7 +176,9 @@
         valori[c.id] = ing.value;
         ing.addEventListener(c.tipo === 'scelta' ? 'change' : 'input', () => { valori[c.id] = ing.value; salva(); alCambio && alCambio(c.id); });
         if (c.tipo !== 'scelta' && c.tipo !== 'area') ing.addEventListener('focus', () => { try { ing.select(); } catch (e) { /* niente */ } });
-        nodo = el('div', { class: 'riga-campo' + (c.largo || c.tipo === 'area' ? ' largo' : '') }, [
+        // una scelta con voci lunghe sta sotto l'etichetta, a tutta larghezza: cosi si legge intera
+        const lunga = c.tipo === 'scelta' && Array.from(ing.options).some(o => o.textContent.length > 17);
+        nodo = el('div', { class: 'riga-campo' + (c.largo || c.tipo === 'area' || lunga ? ' largo' : '') }, [
           el('label', { for: 'f-' + c.id }, [c.et, c.sub ? el('small', { testo: c.sub }) : null]),
           el('div', { class: 'ctrl' }, [ing, c.u ? el('span', { class: 'u', testo: c.u }) : null])
         ]);
@@ -188,7 +191,7 @@
         if (r.c.se) r.nodo.hidden = !r.c.se(valori);
         if (r.c.ph && r.ing && r.ing.placeholder !== undefined) {
           const p = r.c.ph(valori);
-          r.ing.placeholder = p === null || p === undefined ? '' : String(p);
+          r.ing.placeholder = p === null || p === undefined ? '' : typeof p === 'number' ? fmt(p, 4) : String(p);
         }
       }
     };
@@ -216,6 +219,12 @@
   }
   function info(testo, tipo) {
     return el('div', { class: 'info' + (tipo ? ' ' + tipo : '') }, [el('div', { html: icona(tipo === 'avviso' ? 'avviso' : 'info') }), el('div', { html: testo })]);
+  }
+
+  /** Schermata vuota: dice cosa manca e offre subito cosa fare. azioni = [[testo, icona, funzione], ...] (la prima e quella principale). */
+  function vuoto(html, ic, azioni) {
+    return el('div', { class: 'vuoto grande' }, [ic ? el('div', { class: 'vuoto-ic', html: icona(ic) }) : null, el('div', { html }),
+      (azioni || []).length ? el('div', { class: 'pulsanti' }, azioni.map(([t, i, f], k) => el('button', { class: 'pul' + (k ? ' sec' : ''), html: icona(i) + '<span>' + esc(t) + '</span>', onclick: f }))) : null]);
   }
 
   // ----- copia, salva, condividi -----
@@ -440,6 +449,7 @@
     i.addEventListener('change', () => { if (dopo) dopo(k, true); });
     return el('label', { class: 'cn', for: i.id }, [el('span', { class: 'cn-et', testo: etichetta }), el('span', { class: 'cn-box' }, [i, unita ? el('span', { class: 'cn-u', testo: unita }) : null])]);
   }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !document.querySelector('.cerca-globale') && App.chiudiSopra()) e.preventDefault(); });
   document.addEventListener('pointerdown', e => { if (tastAperto && !tastAperto.box.contains(e.target) && e.target !== tastAperto.input) chiudiTastierino(); }, true);
 
   // ----- dialoghi dentro la pagina (alert, confirm e prompt non esistono nell'APK) -----
@@ -447,8 +457,9 @@
     return new Promise(ok => {
       const chiudi = v => { vel.remove(); ok(v); };
       const vel = el('div', { class: 'velo dialogo', role: 'dialog', 'aria-modal': 'true', 'aria-label': titolo }, [el('div', { class: 'dialogo-box' }, [el('b', { testo: titolo })].concat(corpo(chiudi), [el('div', { class: 'pulsanti' }, pulsanti(chiudi))]))]);
+      vel._annulla = () => chiudi(vel.classList.contains('di-conferma') ? false : null);   // tasto Indietro o Esc
       document.body.appendChild(vel);
-      const i = vel.querySelector('input'); if (i) i.focus();
+      const i = vel.querySelector('input') || vel.querySelector('.pulsanti .pul:last-child'); if (i) i.focus();
     });
   }
   /** Chiede un testo (anche una password): ritorna il testo o null se si annulla. */
@@ -460,8 +471,10 @@
   }
   /** Chiede conferma: ritorna true o false. */
   function conferma(titolo, testo, etichetta, pericolo) {
-    return dialogo(titolo, () => [el('p', { testo: testo || '' })],
+    const p = dialogo(titolo, () => [el('p', { testo: testo || '' })],
       chiudi => [el('button', { class: 'pul sec', testo: 'Annulla', onclick: () => chiudi(false) }), el('button', { class: 'pul' + (pericolo ? ' peric' : ''), testo: etichetta || 'Conferma', onclick: () => chiudi(true) })]);
+    const v = document.body.lastElementChild; if (v && v.classList.contains('dialogo')) v.classList.add('di-conferma');
+    return p;
   }
 
   /** Indirizzo mailto per segnalare un problema: versione, schermata e telefono gia scritti. Il contatto viene da contatto.js (da sito.json). */
@@ -478,8 +491,8 @@
     persPost: i => ({ cambio: i.ppCambio, m8: i.ppM8, m9: i.ppM9, fine: i.ppFine, g43: i.ppG43 !== false, percento: i.ppPercento !== false, commenti: i.ppCommenti, decimali: i.ppDec, passoN: i.ppPasso, iniziali: i.ppIni, finali: i.ppFin }),
     condividiBin,
     O, $, el, esc, fmt, arrot, icona, mem, salva, sezione, imp, IMPOSTAZIONI_SERIE, applicaTema, materiali, materiale, sceltaMateriali,
-    avviso, modulo, numeri, ANDROID, misuratore, griglia, info, copia, scarica, scaricaBin, condividi, condividiFile, salvaIn, stampa, scegliTesto, Foto, riduciFoto, pulsantiFoto, schermoPieno, ruotaSchermo, campoNum, chiudiTastierino, mailSegnalazione,
-    schermi: {}, param: {}, VERSIONE: '2.64.1'
+    avviso, modulo, numeri, ANDROID, misuratore, griglia, info, vuoto, copia, scarica, scaricaBin, condividi, condividiFile, salvaIn, stampa, scegliTesto, Foto, riduciFoto, pulsantiFoto, schermoPieno, ruotaSchermo, campoNum, chiudiTastierino, mailSegnalazione,
+    schermi: {}, param: {}, VERSIONE: '2.65.0'
   };
   window.App = App;
 
@@ -507,6 +520,7 @@
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && accesoOra && !(window.Android && window.Android.schermoAcceso)) { accesoOra = false; schermoAcceso(true); } });
   function mostra() {
     chiudiTastierino();
+    document.querySelectorAll('.velo, .cerca-globale').forEach(v => { if (v._annulla) v._annulla(); else v.remove(); });   // niente finestre rimaste sopra un'altra schermata
     if (document.body.classList.contains('cad-pieno')) { document.body.classList.remove('cad-pieno'); $('schermo').classList.remove('pieno'); App.esciPieno = null; App.orientaPieno = 0; if (window.Android && window.Android.orientamento) window.Android.orientamento('libero'); }
     const h = (location.hash || '').replace(/^#/, '');
     const id = App.schermi[h] ? h : 'home';
@@ -554,7 +568,22 @@
   App.vai = function (id) {
     if (('#' + id) === location.hash) mostra(); else location.hash = id;
   };
+  /** Chiude quello che sta sopra la schermata (tastierino, ricerca, dialogo, foto grande). Vero se c'era qualcosa da chiudere. */
+  App.chiudiSopra = function () {
+    if (tastAperto) { chiudiTastierino(); return true; }
+    const v = Array.from(document.querySelectorAll('.velo, .cerca-globale')).pop();
+    if (!v) return false;
+    if (v._annulla) v._annulla(); else v.remove();
+    return true;
+  };
+  /** Tasto Indietro del telefono: prima chiude quello che sta sopra, poi torna alla schermata prima. Falso = siamo nella home, si esce. */
+  App.tastoIndietro = function () {
+    if (App.chiudiSopra()) return true;
+    if (attuale === 'home') return false;
+    App.indietro(); return true;
+  };
   App.indietro = function () {
+    if (App.chiudiSopra()) return;
     if (App.esciPieno) { App.esciPieno(); return; }
     if (history.length > 1 && App._dentro) history.back(); else App.vai('home');
   };
@@ -586,8 +615,8 @@
     ['tabellaUtensili', 'utensile', 'Tabella utensili', 'I tuoi utensili: numero T, diametro, lunghezza, taglienti'],
     ['preferiti', 'stella', 'Preferiti', 'Le schermate che hai segnato con la stella'],
     ['guida', 'info', 'Come si fa', 'Ogni funzione in pochi passi, stampabile in PDF'],
-    ['tabelle', 'tabella', 'Tabelle', 'Filetti, tolleranze, rugosita, pollici'],
-    ['materiali', 'materiale', 'Materiali', 'Velocita di taglio e avanzamenti per materiale']
+    ['tabelle', 'tabella', 'Tabelle', 'Filetti, tolleranze, rugosità, pollici'],
+    ['materiali', 'materiale', 'Materiali', 'Velocità di taglio e avanzamenti per materiale']
   ];
   // la home: quattro ingressi grandi, gli stessi della barra in basso; ogni funzione sta in un gruppo solo
   const GRUPPI = {
@@ -622,7 +651,6 @@
       const cerca = el('input', { id: 'f-cerca-home', type: 'search', placeholder: 'Cerca: M10, H7 25, 316, G83, T5...', autocomplete: 'off', spellcheck: 'false', enterkeyhint: 'search' });
       const risultati = el('div', { class: 'menu', hidden: true });
       const menu = el('div', { class: 'menu-sezioni' });
-      if (App.calcoloRapido) menu.appendChild(App.calcoloRapido());
       const L = mem.lavoro;
       const haLavoro = L && L.usato && ((L.fresa && (L.fresa.forme || []).length) || (L.tornio && (L.tornio.tratti || []).length));
       // primo avvio: una scheda (non blocca niente) con la macchina e i giri massimi
@@ -635,6 +663,7 @@
           el('div', { class: 'lav-campi due' }, [campoNum(v, 'nmaxFresa', 'Giri massimi fresa', 'giri'), campoNum(v, 'nmaxTornio', 'Giri massimi tornio', 'giri')]),
           el('div', { class: 'pulsanti' }, [el('button', { class: 'pul', id: 'h-inizia', testo: 'Prova con un esempio', onclick: () => chiudi(true) }), el('button', { class: 'pul sec', id: 'h-salta', testo: 'Salta', onclick: () => chiudi(false) })])]));
       }
+      if (App.calcoloRapido) menu.appendChild(App.calcoloRapido());
       if (haLavoro) menu.appendChild(el('button', { class: 'continua', id: 'h-continua', onclick: () => App.vai('lavoro') }, [el('span', { class: 'ic', html: icona('avanti') }),
         el('span', { class: 't' }, [el('b', { testo: 'Continua l\'ultimo lavoro' }), el('small', { testo: (L.modo === 'tornio' ? 'Tornio' : 'Fresa') + ' · passo ' + ((Number(L.passo) || 0) + 1) + ' di 4' })])]));
       menu.appendChild(el('div', { class: 'ingressi' }, Object.entries(GRUPPI).map(([k, g]) => el('button', { class: 'ingresso' + (k === 'disegna' ? ' primo' : ''), 'data-gruppo': k, onclick: () => App.vai(g.vai || 'g-' + k) }, [
@@ -680,6 +709,7 @@
       L.forEach(r => ris.appendChild(el('button', { class: 'voce', onclick: () => { chiudi(); r.vai(); } }, [el('span', { class: 't' }, [el('b', { testo: r.titolo }), el('small', { testo: r.sotto })]), el('span', { html: icona('avanti') })])));
     };
     campo.addEventListener('input', mostra2);
+    box._annulla = chiudi;
     document.addEventListener('keydown', tasto);
     document.body.appendChild(box); mostra2(); campo.focus();
   };

@@ -173,7 +173,7 @@
       if (!rapido && !st.mandrino && !st.mandrinoAvvisato && opz.controlloMandrino !== false) { avvisa('taglio con il mandrino fermo: manca M3 o M4 (o la S)', riga, 'errore'); st.mandrinoAvvisato = true; }
       if (rapido && !tornio && z < -1e-6 && st.z < -1e-6 && Math.hypot(x - st.x, y - st.y) > 1e-6) avvisa('rapido in X Y sotto Z0: possibile urto con il pezzo', riga, 'errore');
       if (!rapido) st.zTaglioMin = Math.min(st.zTaglioMin === undefined ? 0 : st.zTaglioMin, z, st.z);
-      if (rapido && !tornio && !st.inCiclo && z < Math.min(0, st.zTaglioMin === undefined ? 0 : st.zTaglioMin) - 1e-6 && st.z >= Math.min(0, st.zTaglioMin === undefined ? 0 : st.zTaglioMin) - 1e-6) avvisa('rapido che scende sotto Z0: controlla che li non ci sia materiale', riga, 'avviso');
+      if (rapido && !tornio && !st.inCiclo && z < Math.min(0, st.zTaglioMin === undefined ? 0 : st.zTaglioMin) - 1e-6 && st.z >= Math.min(0, st.zTaglioMin === undefined ? 0 : st.zTaglioMin) - 1e-6) avvisa('rapido che scende sotto Z0: controlla che lì non ci sia materiale', riga, 'avviso');
       if ([x, y, z].some(v => Math.abs(v) > 3000)) avvisa('quota oltre 3000 mm: forse un numero letto male', riga, 'errore');
       if (utAtt && !rapido) utAtt.lunghezza += l;
       st.x = x; st.y = y; st.z = z;
@@ -395,7 +395,7 @@
         if (!pr || !(ap > 0)) return false;
         const pts = pr.pts.slice(1);
         const zFin = Math.max.apply(null, pts.map(q => q.a)) + (w.W || 0) * sc, xFin = 2 * Math.min.apply(null, pts.map(q => q.b)) + (w.U || 0) * sc;
-        if (Math.max.apply(null, pts.map(q => q.a)) - Math.min.apply(null, pts.map(q => q.a)) > 0.01) avvisa('G72 con un profilo non piano: la simulazione fa solo le passate fino alla faccia piu alta', riga);
+        if (Math.max.apply(null, pts.map(q => q.a)) - Math.min.apply(null, pts.map(q => q.a)) > 0.01) avvisa('G72 con un profilo non piano: la simulazione fa solo le passate fino alla faccia più alta', riga);
         if (w.F !== undefined) st.f = w.F;
         let z = z0, k = 0;
         while (z > zFin + 1e-9 && k++ < 2000) {
@@ -429,7 +429,7 @@
         const xMinProf = Math.min.apply(null, pts.map(q => 2 * q.b));
         const resto = (Math.abs(x0) - xMinProf) / 2 - di - Math.abs(fu) / 2;
         const mm = v => String(+v.toFixed(1)).replace('.', ',');
-        if (resto > 3) avvisa('G73: dal punto di partenza (X' + mm(x0) + ') al profilo ci sono ' + mm((Math.abs(x0) - xMinProf) / 2) + ' mm sul raggio, ma lo spostamento U e ' + mm(di) + ' mm: se il grezzo e una barra la prima passata entra di circa ' + mm(resto) + ' mm. G73 e per grezzi gia sagomati (fusi, forgiati); da barra metti U circa ' + mm((Math.abs(x0) - xMinProf) / 2) + ' o sgrossa prima con G71', riga, 'avviso');
+        if (resto > 3) avvisa('G73: dal punto di partenza (X' + mm(x0) + ') al profilo ci sono ' + mm((Math.abs(x0) - xMinProf) / 2) + ' mm sul raggio, ma lo spostamento U è ' + mm(di) + ' mm: se il grezzo è una barra la prima passata entra di circa ' + mm(resto) + ' mm. G73 è per grezzi già sagomati (fusi, forgiati); da barra metti U circa ' + mm((Math.abs(x0) - xMinProf) / 2) + ' o sgrossa prima con G71', riga, 'avviso');
         pc = pr.kQ + 1;
         return true;
       }
@@ -564,7 +564,7 @@
               const sx = a.slice(0, a.indexOf('=')), dx = a.slice(a.indexOf('=') + 1);
               const Ts = pezzi(sx); const n = Math.round(espr(Ts, { i: 1 }, leggiVar) || 0);
               scriviVar(n, espr(pezzi(dx), { i: 0 }, leggiVar), riga);
-            } else avvisa('IF THEN con un comando che non e un\'assegnazione', riga);
+            } else avvisa('IF THEN con un comando che non è un\'assegnazione', riga);
           }
           continue;
         }
@@ -635,7 +635,7 @@
         // G65: chiamata di macro con argomenti
         if (numG === 65) {
           const num = Math.round(w.P || 0);
-          if (P.prog[num] === undefined) { avvisa('G65 P' + num + ': il sottoprogramma O' + num + ' non e nel testo', riga); continue; }
+          if (P.prog[num] === undefined) { avvisa('G65 P' + num + ': il sottoprogramma O' + num + ' non è nel testo', riga); continue; }
           const nuovi = {};
           for (const l in w) if (LETTERE_VAR[l] && w[l] !== undefined && l !== 'P' && l !== 'L') nuovi[LETTERE_VAR[l]] = w[l];
           const volte = Math.max(1, Math.round(w.L || 1));
@@ -667,7 +667,7 @@
           else if (k === 0 || k === 1) messaggi.push({ tipo: 'stop', testo: 'M' + k + (st.ultimoCommento ? ': ' + st.ultimoCommento : ''), riga });
           else if (k === 98) {
             const num = Math.round(w.P || 0);
-            if (P.prog[num] === undefined) { avvisa('M98 P' + num + ': il sottoprogramma O' + num + ' non e nel testo', riga); continue; }
+            if (P.prog[num] === undefined) { avvisa('M98 P' + num + ': il sottoprogramma O' + num + ' non è nel testo', riga); continue; }
             const volte = Math.max(1, Math.round(w.L || 1));
             pila.push({ ritorno: pc, locali, volte: volte - 1, inizio: P.prog[num] + 1, args: null, m98: true });
             if (pila.length > 8) throw errore('troppe chiamate una dentro l\'altra');
@@ -829,7 +829,7 @@
       segs.forEach(s => {
         const rr = R(s.t);
         const b = { x0: q.x0 - rr, y0: q.y0 - rr, x1: q.x1 + rr, y1: q.y1 + rr, z0: -Infinity, z1: q.z - 1e-6 };
-        if (segmentoInScatola(s, b)) metti(s.riga, 'errore', 'urto con la staffa ' + (n + 1) + (s.rapido ? ' in rapido' : ' in lavoro') + ' (la fresa e sotto la sua quota alta Z' + q.z + ')');
+        if (segmentoInScatola(s, b)) metti(s.riga, 'errore', 'urto con la staffa ' + (n + 1) + (s.rapido ? ' in rapido' : ' in lavoro') + ' (la fresa è sotto la sua quota alta Z' + q.z + ')');
       });
     });
     const g = ing.grezzo;

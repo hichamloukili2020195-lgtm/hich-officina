@@ -49,7 +49,7 @@
     },
     render(m) {
       const L = A.param.listato;
-      if (!L) { m.appendChild(el('div', { class: 'vuoto', testo: 'Nessun programma: generane uno o aprine uno.' })); return; }
+      if (!L) { m.appendChild(A.vuoto('Nessun programma: generane uno o aprine uno.', 'codice', [['Nuovo programma', 'nuovo', () => A.vai('programma')], ['Apri un programma', 'codice', () => A.vai('apri')]])); return; }
       // linguaggio della macchina (post-processor): si traduce dal programma ISO
       const modoL = L.tipo === 'tornio' ? 'tornio' : 'fresa';
       if (L.iso && !L.modificato) {
@@ -63,7 +63,7 @@
         sel.value = L.ling;
         sel.addEventListener('change', () => { L.ling = sel.value; A.ridisegna(); });
         m.appendChild(el('div', { class: 'pannello' }, [el('div', { class: 'riga-campo' }, [el('label', { for: 'f-ling', testo: 'Linguaggio della macchina' }), el('div', { class: 'ctrl' }, [sel])])]));
-      } else if (L.ling && L.ling !== 'iso') m.appendChild(A.info('Programma modificato a mano nel linguaggio della macchina: non si traduce piu.'));
+      } else if (L.ling && L.ling !== 'iso') m.appendChild(A.info('Programma modificato a mano nel linguaggio della macchina: non si traduce più.'));
       if (L.riassunto) m.appendChild(el('div', { class: 'riassunto' }, L.riassunto.map(t => el('span', { testo: t }))));
       // ricerca
       const cerca = el('input', { id: 'f-cerca', type: 'search', placeholder: 'Cerca nel programma (es. T3, G83, Z-)', autocomplete: 'off', spellcheck: 'false' });
@@ -173,7 +173,7 @@
             L[i] = nuovo; x.dopo = nuovo; f.metti('testo', L.join('\n'));
           };
           ing.addEventListener('change', () => { const t = ing.value.trim().toUpperCase(); if (!t || t === x.dopo) return; cambia(t); x.stato = 'ok'; mostraLettura(); analizza(); });
-          const si = el('button', { class: 'dd-si' + (x.stato ? ' on' : ''), 'aria-label': 'La riga e giusta', 'aria-pressed': x.stato ? 'true' : 'false', html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>', onclick: () => { x.stato = x.stato ? null : 'ok'; mostraLettura(); } });
+          const si = el('button', { class: 'dd-si' + (x.stato ? ' on' : ''), 'aria-label': 'La riga è giusta', 'aria-pressed': x.stato ? 'true' : 'false', html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>', onclick: () => { x.stato = x.stato ? null : 'ok'; mostraLettura(); } });
           box.appendChild(el('div', { class: 'foto-riga' + (x.stato ? ' ok' : '') + (x.dubbia ? ' dubbia' : '') }, [
             el('div', { class: 'foto-prima' }, [el('small', { html: (x.dubbia ? 'Dubbia, letto: ' : 'Letto: ') + segnaCambiati(x.prima, x.dopo) })]),
             el('div', { class: 'foto-dopo' }, [el('div', { class: 'ctrl' }, [ing]), si])]));
@@ -215,13 +215,13 @@
       const panIng = el('div', { class: 'pannello' });
       det.appendChild(panIng);
       pan.parentNode.insertBefore(det, pan.nextSibling);
-      A.modulo(panIng, [{ id: 'glx', et: 'Grezzo X', u: 'mm', sub: 'angolo in basso a sinistra in X0 Y0' }, { id: 'gly', et: 'Grezzo Y', u: 'mm' }, { id: 'glz', et: 'Spessore del grezzo', u: 'mm', sub: 'Z0 e la faccia sopra' },
+      A.modulo(panIng, [{ id: 'glx', et: 'Grezzo X', u: 'mm', sub: 'angolo in basso a sinistra in X0 Y0' }, { id: 'gly', et: 'Grezzo Y', u: 'mm' }, { id: 'glz', et: 'Spessore del grezzo', u: 'mm', sub: 'Z0 è la faccia sopra' },
         { id: 'gtd', et: 'Tornio: diametro del grezzo', u: 'mm', sub: 'serve a vedere il materiale che si asporta' }, { id: 'gtl', et: 'Tornio: lunghezza del grezzo', u: 'mm', sub: 'dalla faccia davanti fino in fondo' },
         { id: 'gts', et: 'Tornio: sovrametallo davanti', u: 'mm', sub: 'quanto il grezzo sporge oltre Z0 (se vuoto: 1)' },
         { id: 'spMorsa', et: 'Fresa: il pezzo esce dalla morsa di', u: 'mm', sub: 'altezza sopra le ganasce (vuoto = niente morsa)' }, { id: 'dPorta', et: 'Fresa: Ø del portautensile', u: 'mm', sub: 'urti con la sporgenza della tabella utensili (vuoto = 40)' },
         { id: 'spMandrino', et: 'Tornio: sporgenza dal mandrino', u: 'mm', sub: 'quanto il grezzo esce dalle griffe (vuoto = niente mandrino)' },
         { id: 'staffe', et: 'Staffe: X1 Y1 X2 Y2 altezza, una per riga', tipo: 'area', mono: true, righe: 3, sub: 'altezza sopra Z0 della parte alta' },
-        { id: 'raggioDef', et: 'Raggio fresa se non e in tabella', u: 'mm', sub: 'serve alla compensazione G41/G42 e agli urti' }], v, () => {});
+        { id: 'raggioDef', et: 'Raggio fresa se non è in tabella', u: 'mm', sub: 'serve alla compensazione G41/G42 e agli urti' }], v, () => {});
       const analizza = () => {
         esito.innerHTML = '';
         if (!String(v.testo || '').trim()) { esito.appendChild(A.info('Incolla un programma o scegli un file.')); return; }
@@ -302,7 +302,7 @@
         A.param.listato = { righe, nome, tipo: r.modo }; A.vai('listato');
       } })]));
     if (A.mostraSpiegazione && !(extra && extra.senzaSpiegazione)) A.mostraSpiegazione(m, r, testo);
-    m.appendChild(A.info('Senza origini, correttori e cicli fissi del tornio: il percorso e quello scritto nel programma, a centro utensile.'));
+    m.appendChild(A.info('Senza origini, correttori e cicli fissi del tornio: il percorso è quello scritto nel programma, a centro utensile.'));
   }
   A.mostraAnalisi = mostraAnalisi;
   function descrUt(u) {

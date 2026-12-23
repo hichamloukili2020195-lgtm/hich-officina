@@ -38,7 +38,7 @@
     ['Acciaio da costruzione', 'S355J2', '1.0577', 'A572 gr.50 (simile)', ''],
     ['Acciaio al carbonio', 'C22', '1.0402', '1020', ''],
     ['Acciaio al carbonio', 'C45', '1.0503', '1045', 'bonifica o normalizzato'],
-    ['Acciaio automatico', '11SMn30', '1.0715', '1213', 'ottima truciolabilita'],
+    ['Acciaio automatico', '11SMn30', '1.0715', '1213', 'ottima truciolabilità'],
     ['Acciaio da bonifica', '42CrMo4', '1.7225', '4140', ''],
     ['Acciaio da bonifica', '34CrNiMo6', '1.6582', '4340 (simile)', ''],
     ['Acciaio da cementazione', '16MnCr5', '1.7131', '5115 (simile)', ''],

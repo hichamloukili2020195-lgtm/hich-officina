@@ -85,21 +85,21 @@
 
   /** Famiglie: id, nome, angolo, note e righe. colonne = quali misure mostrare (le altre non servono). */
   const FAMIGLIE = [
-    { id: 'm', nome: 'Metrico M', angolo: '60°', note: 'ISO 262, passo grosso. Preforo = D - P. Il maschio a rullare usa un foro piu grande (D - 0,45 P).', colonne: ['d', 'p', 'preforo', 'rullare', 'medio', 'nocciolo', 'noccioloVite'], righe: metricoGrosso },
+    { id: 'm', nome: 'Metrico M', angolo: '60°', note: 'ISO 262, passo grosso. Preforo = D - P. Il maschio a rullare usa un foro più grande (D - 0,45 P).', colonne: ['d', 'p', 'preforo', 'rullare', 'medio', 'nocciolo', 'noccioloVite'], righe: metricoGrosso },
     { id: 'mf', nome: 'Metrico fine MF', angolo: '60°', note: 'Passo fine (ISO 262): si scrive M10x1. Preforo = D - P.', colonne: ['d', 'p', 'preforo', 'rullare', 'medio', 'nocciolo', 'noccioloVite'], righe: () => M_FINI.map(([d, p]) => metrico(d, p, true)) },
     { id: 'unc', nome: 'UNC', angolo: '60°', note: 'Unificato pollici, passo grosso. Il numero dopo il trattino sono i filetti per pollice.', colonne: ['d', 'tpi', 'p', 'preforo', 'medio', 'nocciolo', 'noccioloVite'], righe: () => UNC.map(x => unificato(x, 'UNC')) },
     { id: 'unf', nome: 'UNF', angolo: '60°', note: 'Unificato pollici, passo fine.', colonne: ['d', 'tpi', 'p', 'preforo', 'medio', 'nocciolo', 'noccioloVite'], righe: () => UNF.map(x => unificato(x, 'UNF')) },
     { id: 'unef', nome: 'UNEF', angolo: '60°', note: 'Unificato pollici, passo extra fine.', colonne: ['d', 'tpi', 'p', 'preforo', 'medio', 'nocciolo', 'noccioloVite'], righe: () => UNEF.map(x => unificato(x, 'UNEF')) },
-    { id: 'npt', nome: 'NPT', angolo: '60°', conico: true, note: 'Tubi americani, conico 1:16 (1°47\'). Il diametro e quello all\'inizio del filetto. NPTF ha le stesse misure ma tiene senza sigillante. Il preforo e per maschio conico, indicativo.', colonne: ['d', 'tpi', 'p', 'medio', 'preforo', 'l1'], righe: () => NPT.map(npt) },
-    { id: 'g', nome: 'Gas G (cilindrico)', angolo: '55°', note: 'ISO 228, filetto cilindrico non a tenuta. Il preforo e indicativo (D - 1,2 P): vale il costruttore del maschio.', colonne: ['d', 'tpi', 'p', 'preforo', 'medio', 'nocciolo'], righe: () => GAS.map(gasG) },
-    { id: 'r', nome: 'Gas R / Rc conico', angolo: '55°', conico: true, note: 'ISO 7, conico 1:16: R e il maschio (esterno), Rc la femmina, Rp la femmina cilindrica. Il diametro e sul piano di misura. Preforo per maschio conico, indicativo.', colonne: ['d', 'tpi', 'p', 'preforo', 'medio', 'nocciolo'], righe: () => GAS.map(gasR) },
+    { id: 'npt', nome: 'NPT', angolo: '60°', conico: true, note: 'Tubi americani, conico 1:16 (1°47\'). Il diametro è quello all\'inizio del filetto. NPTF ha le stesse misure ma tiene senza sigillante. Il preforo è per maschio conico, indicativo.', colonne: ['d', 'tpi', 'p', 'medio', 'preforo', 'l1'], righe: () => NPT.map(npt) },
+    { id: 'g', nome: 'Gas G (cilindrico)', angolo: '55°', note: 'ISO 228, filetto cilindrico non a tenuta. Il preforo è indicativo (D - 1,2 P): vale il costruttore del maschio.', colonne: ['d', 'tpi', 'p', 'preforo', 'medio', 'nocciolo'], righe: () => GAS.map(gasG) },
+    { id: 'r', nome: 'Gas R / Rc conico', angolo: '55°', conico: true, note: 'ISO 7, conico 1:16: R è il maschio (esterno), Rc la femmina, Rp la femmina cilindrica. Il diametro è sul piano di misura. Preforo per maschio conico, indicativo.', colonne: ['d', 'tpi', 'p', 'preforo', 'medio', 'nocciolo'], righe: () => GAS.map(gasR) },
     { id: 'bsw', nome: 'Whitworth BSW', angolo: '55°', note: 'Whitworth pollici, passo grosso.', colonne: ['d', 'tpi', 'p', 'preforo', 'medio', 'nocciolo'], righe: () => BSW.map(x => whit(x, 'BSW')) },
     { id: 'bsf', nome: 'Whitworth BSF', angolo: '55°', note: 'Whitworth pollici, passo fine.', colonne: ['d', 'tpi', 'p', 'preforo', 'medio', 'nocciolo'], righe: () => BSF.map(x => whit(x, 'BSF')) },
     { id: 'tr', nome: 'Trapezio Tr', angolo: '30°', note: 'ISO 2904, viti di manovra. Il gioco sul fondo cambia col passo. Si lavora con utensile da trapezio.', colonne: ['d', 'p', 'medio', 'nocciolo', 'noccioloVite', 'esterno', 'profondita'], righe: () => TR.map(tr) },
     { id: 'acme', nome: 'ACME', angolo: '29°', note: 'Trapezio americano in pollici, viti di manovra.', colonne: ['d', 'tpi', 'p', 'medio', 'nocciolo', 'noccioloVite', 'profondita'], righe: () => ACME.map(acme) },
     { id: 'pg', nome: 'Pg', angolo: '80°', note: 'Passacavi tedeschi (norma ritirata, ancora diffusi). Diametro esterno e filetti per pollice.', colonne: ['d', 'tpi', 'p', 'preforo', 'nocciolo'], righe: () => PG.map(pg) }
   ];
-  const ETICHETTE = { d: 'Ø nominale', p: 'Passo', tpi: 'Filetti/"', preforo: 'Preforo', rullare: 'Rullare', medio: 'd2 medio', nocciolo: 'D1 dado', noccioloVite: 'd3 vite', esterno: 'D4 dado', profondita: 'Profondita', l1: 'Impegno a mano' };
+  const ETICHETTE = { d: 'Ø nominale', p: 'Passo', tpi: 'Filetti/"', preforo: 'Preforo', rullare: 'Rullare', medio: 'd2 medio', nocciolo: 'D1 dado', noccioloVite: 'd3 vite', esterno: 'D4 dado', profondita: 'Profondità', l1: 'Impegno a mano' };
 
   /** Righe di una famiglia, filtrate da un testo (nome o diametro). */
   function righeFamiglia(id, testo) {

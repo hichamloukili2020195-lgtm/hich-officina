@@ -6,15 +6,57 @@
   const O = typeof module !== 'undefined' && module.exports ? require('./calcoli.js') : radice.Officina;
   if (typeof module !== 'undefined' && module.exports) require('./filetti.js');
   const r3 = x => Math.round(x * 1000) / 1000;
-  const giriDa = (vc, d, nmax) => Math.min(nmax, Math.max(100, Math.round(1000 * vc / (Math.PI * d) / 10) * 10));
+  const giriDa = O.giriArrot;
 
-  /** Numero T dalla tabella utensili (stesso tipo e diametro), altrimenti quello proposto. */
-  function trovaT(tab, tipi, d, proposto, note) {
-    const u = (tab || []).find(x => tipi.includes(x.tipo) && (!(d > 0) || Math.abs(Number(x.d) - d) < 0.05));
-    if (u) return Number(u.t);
-    note.daControllare.add(proposto);
-    return proposto;
+  /** Numero proposto quando l'utensile non e in tabella: mai un posto gia occupato da un altro. I numeri fino a 12 sono le
+   *  proposte di serie, quindi al posto di uno occupato si prende uno libero sopra il 12 (sempre lo stesso a parita di tabella). */
+  function propostoLibero(tab, proposto) {
+    const occ = new Set((tab || []).map(u => Number(u.t)));
+    if (!occ.has(proposto)) return proposto;
+    let k = 0, n = 13;
+    for (let i = 1; i < proposto; i++) if (occ.has(i)) k++;
+    for (; ; n++) if (!occ.has(n) && k-- === 0) return n;
   }
+  /** Numero T dalla tabella utensili (stesso tipo e diametro; per i maschi anche il passo), altrimenti quello proposto. */
+  function trovaT(tab, tipi, d, proposto, note, passo) {
+    const u = (tab || []).find(x => tipi.includes(x.tipo) && (!(d > 0) || Math.abs(Number(x.d) - d) < 0.05) && !(passo > 0 && Number(x.passo) > 0 && Math.abs(Number(x.passo) - passo) > 0.001));
+    if (u) return Number(u.t);
+    const t = propostoLibero(tab, proposto);
+    note.daControllare.add(t);
+    return t;
+  }
+  /** A cosa serve un utensile da tornio della tabella: dal tipo, o dal nome se il tipo e generico. */
+  function usoTornio(u) {
+    const testo = String(u.nome || '') + ' ' + String(u.note || '');
+    const interno = u.tipo === 'bareno' || /intern|\bint\b|bareno|boring/i.test(testo);
+    const uso = u.tipo === 'insertoFil' || /filett|thread/i.test(testo) ? 'filetto' : u.tipo === 'lamaGole' || /\bgol[ae]\b|\blama\b|tronc|groov|\bpart(ing|[- ]?off)/i.test(testo) ? 'gola' : 'sgrossa';
+    if (uso === 'gola' && /frontal|\bface/i.test(testo)) return 'golaFrontale';
+    return uso + (interno ? 'Int' : '');
+  }
+  /** Numero T per una lavorazione da tornio (sgrossa, gola, filetto, sgrossaInt, golaInt, filettoInt, golaFrontale): un inserto
+   *  da sgrossare non fa gole ne filetti, quindi se manca quello giusto si propone un numero libero. */
+  function trovaTornio(tab, uso, proposto, note) {
+    const L = (tab || []).filter(u => /^(inserto|insertoFin|insertoFil|lamaGole|bareno)$/.test(u.tipo) && usoTornio(u) === uso);
+    const u = L.find(x => x.tipo !== 'insertoFin') || L[0];
+    if (u) return Number(u.t);
+    const t = propostoLibero(tab, proposto);
+    note.daControllare.add(t);
+    return t;
+  }
+  /** Due utensili diversi non possono avere lo stesso numero: si rinumera il secondo (i numeri della tabella restano). */
+  function rinumera(fasi, tab) {
+    const chiaveUt = f => { const tp = f.op === 'fori' ? f.tipoUt || 'puntaMD' : f.c.utTipo || 'fresa'; return tp + '|' + (tp === 'smussatore' ? 'S' : r3(Number(f.c.d))) + (tp === 'maschio' ? 'x' + (f.c.passo || '') : ''); };
+    const perT = new Map(), perChiave = new Map(), occ = (tab || []).map(u => Number(u.t));
+    fasi.forEach(f => { const k = chiaveUt(f), t = Number(f.c.t); if (!perT.has(t)) { perT.set(t, k); if (!perChiave.has(k)) perChiave.set(k, t); } });
+    fasi.forEach(f => {
+      const k = chiaveUt(f), t = Number(f.c.t);
+      if (perT.get(t) === k) return;
+      let nt = perChiave.get(k);
+      if (nt === undefined) { nt = Math.max(6, ...Array.from(perT.keys())) + 1; while (occ.includes(nt)) nt++; perT.set(nt, k); perChiave.set(k, nt); }
+      f.c.t = nt; f.titolo = String(f.titolo).replace(/ T\d+(?= |$)/, ' T' + nt);
+    });
+  }
+  const mancano = (fasi, tab) => new Set(fasi.map(f => Number(f.c.t)).filter(t => !(tab || []).some(u => Number(u.t) === t)));
 
   // ----- quote lette da un disegno -----
   /**
@@ -113,7 +155,7 @@
     if (!tratti.length) return { errore: 'Scrivi almeno un diametro con la sua lunghezza.' };
     if (!mt || !(mt.lvc > 0)) return { errore: 'Il materiale non ha i dati di tornitura.' };
     for (let i = 1; i < tratti.length; i++) if (tratti[i].d < tratti[i - 1].d - 1e-9) return { errore: 'I diametri calano verso il mandrino (Ø' + tratti[i].d + ' dopo Ø' + tratti[i - 1].d + '): il pezzo si fa in due prese. Scrivi qui solo il lato da lavorare per primo, dalla testa.' };
-    if (tratti.some(t => t.d > dg + 1e-9)) return { errore: 'Un diametro e piu grosso del grezzo.' };
+    if (tratti.some(t => t.d > dg + 1e-9)) return { errore: 'Un diametro è più grosso del grezzo.' };
     const lFin = tratti.reduce((s, t) => s + t.l, 0);
     const misure = [];
     // diametri di finitura: al centro della tolleranza
@@ -129,15 +171,16 @@
     const mezzo = mt.lvc >= 300 ? 3 : mt.lvc <= 100 ? 1 : 2;
     const base = { nmax, codLimite: ctx.codLimite, codFiletto: ctx.codFiletto, refrig: ctx.refrig };
     const fasi = [];
-    const tSgr = trovaT(tab, ['inserto'], 0, 1, note);
+    const tSgr = trovaTornio(tab, 'sgrossa', 1, note);
     // 1. sfacciatura
     fasi.push({ op: 'sfacciatura', titolo: 'Sfacciatura T' + tSgr, c: Object.assign({}, base, { t: tSgr, dg, s: 1, ap: 1, vc: mt.lvc, f: r3(mt.lf * 0.8) }) });
     // 2. foro in asse
     const foro = pezzo.foro || {};
     if (Number(foro.d) > 0 && Number(foro.prof) > 0) {
       const dp = Number(foro.d);
-      const dt = O.datiTaglio(mt, { tipo: dp > 20 ? 'puntaIns' : 'puntaMD', d: dp, nmax }) || {};
-      const tP = trovaT(tab, ['puntaMD', 'puntaIns'], dp, 5, note);
+      const uP = tab.find(u => /^punta(MD|HSS|Ins)$/.test(u.tipo) && Math.abs(Number(u.d) - dp) < 0.05);   // i dati sono quelli della punta che c'e in tabella
+      const tipoP = uP ? uP.tipo : dp > 20 ? 'puntaIns' : 'puntaMD', dt = O.datiTaglio(mt, { tipo: tipoP, d: dp, nmax }) || O.datiTaglio(mt, { tipo: 'puntaMD', d: dp, nmax }) || {};
+      const tP = trovaT(tab, ['puntaMD', 'puntaHSS', 'puntaIns'], dp, 5, note);
       fasi.push({ op: 'foratura', titolo: 'Foro in asse Ø' + dp + ' T' + tP, c: Object.assign({}, base, { t: tP, dg, dpunta: dp, prof: r3(Number(foro.prof) + dp * 0.3), q: dp > 20 ? 0 : dp, giri: dt.n, f: r3(dt.fn || 0.1), vc: dt.vc }) });
     }
     // 3. profilo: sgrossatura e finitura
@@ -163,19 +206,19 @@
       const spalla = i < tratti.length - 1 || dFin[i] < dg - 1e-9;
       let lFil = t.l;
       if (spalla && t.l > b + 2) {
-        const tG = trovaT(tab, ['inserto'], 0, 4, note);
+        const tG = trovaTornio(tab, 'gola', 4, note);
         fasi.push({ op: 'gola', titolo: 'Gola di scarico del M' + t.d + ' T' + tG, c: Object.assign({}, base, { t: tG, dg: t.d, dfondo: r3(t.d - 2 * h - 0.2), zg: r3(zz + b), b, w: Math.min(3, b), vc: r3(mt.lvc * 0.6), f: r3(Math.max(0.03, mt.lf * 0.3)) }) });
         lFil = t.l - b / 2;
         note.testi.push('Gola di scarico larga ' + b + ' alla fine del filetto M' + t.d + '.');
       }
-      const tF = trovaT(tab, ['inserto'], 0, 3, note);
+      const tF = trovaTornio(tab, 'filetto', 3, note);
       const np = t.passo <= 1 ? 5 : t.passo <= 1.5 ? 6 : t.passo <= 2 ? 8 : t.passo <= 3 ? 10 : 12;
       fasi.push({ op: 'filetto', titolo: 'Filetto M' + t.d + 'x' + t.passo + ' T' + tF, c: Object.assign({}, base, { t: tF, dg: t.d, d: t.d, p: t.passo, l: r3(-zIn + lFil), n: np, giri: giriDa(mt.lvc * 0.5, t.d, nmax), metodo: ctx.metodo || 'passate', vc: Math.round(mt.lvc * 0.5) }) });
       if (zIn < 0) note.testi.push('Il filetto M' + t.d + ' non parte dalla testa: le passate partono da Z0 e vanno in aria fino al filetto.');
     });
     // 5. troncatura
     if (pezzo.troncatura && lg > lFin + 8) {
-      const tT = trovaT(tab, ['inserto'], 0, 6, note);
+      const tT = trovaTornio(tab, 'gola', 6, note);
       fasi.push({ op: 'troncatura', titolo: 'Troncatura a ' + lFin + ' T' + tT, c: Object.assign({}, base, { t: tT, dg, zt: r3(-lFin), w: 3, q: 3, vc: r3(mt.lvc * 0.6), f: r3(Math.max(0.03, mt.lf * 0.3)) }) });
       note.testi.push('Troncatura con la lama larga 3 (fianco destro a Z-' + lFin + ').');
     } else if (pezzo.troncatura) note.testi.push('Grezzo troppo corto per troncare (servono ' + (lFin + 8) + ' mm): niente troncatura.');
@@ -200,7 +243,7 @@
     const fasi = [], misure = [];
     const fresa = (tipo, d, z) => { const dt = O.datiTaglio(mt, { tipo, d, z, nmax }) || {}; return { n: dt.n, f: dt.f, ap: dt.ap, ae: dt.ae && d ? Math.round(dt.ae / d * 100) : 50 }; };
     const frese = tab.filter(u => u.tipo === 'fresa' && Number(u.d) > 0).sort((a, b) => Number(b.d) - Number(a.d));
-    const sceltaFresa = (max, prop) => { const u = frese.find(x => Number(x.d) <= max + 1e-9); if (u) return { d: Number(u.d), z: Number(u.z) || 3, t: Number(u.t) }; note.daControllare.add(prop.t); return prop; };
+    const sceltaFresa = (max, prop) => { const u = frese.find(x => Number(x.d) <= max + 1e-9); if (u) return { d: Number(u.d), z: Number(u.z) || 3, t: Number(u.t) }; const t = propostoLibero(tab, prop.t); note.daControllare.add(t); return Object.assign({}, prop, { t }); };
     // 1. spianatura
     const sov = gz - fz;
     if (sov > 0.05) {
@@ -222,11 +265,11 @@
       const fase = (tipoUt, dd, pr, t, extra, titolo) => {
         const dt = O.datiTaglio(mt, { tipo: tipoUt, d: dd, passo, nmax }) || {};
         const giri = dt.n || 500, f = tipoUt === 'maschio' ? Math.round(passo * giri) : dt.f || 100;
-        const ciclo = tipoUt === 'maschio' ? 'G84' : tipoUt === 'alesatore' ? 'G85' : tipoUt === 'smussatore' ? 'G82' : (tipoUt === 'puntaMD' && pr > 3 * dd ? 'G83' : 'G81');
+        const ciclo = tipoUt === 'maschio' ? 'G84' : tipoUt === 'alesatore' ? 'G85' : tipoUt === 'smussatore' ? 'G82' : (/^punta(MD|HSS)$/.test(tipoUt) && pr > 3 * dd ? 'G83' : 'G81');
         return { op: 'fori', tipoUt, titolo: titolo + ' T' + t, c: Object.assign({}, base, { t, n: giri, f, punti, prof: r3(pr), d: dd, ciclo, q: dd }, extra || {}) };
       };
       const nome = (tipo === 'maschio' ? 'M' + d + 'x' + passo : 'Ø' + d + (tipo === 'alesato' ? ' ' + (g.toll || 'H7') : '')) + ' (' + punti.length + ' fori)';
-      const senzaPunta = tipo === 'foro' && tab.length > 0 && dPre >= 8 && !tab.some(u => (u.tipo === 'puntaMD' || u.tipo === 'puntaIns') && Math.abs(Number(u.d) - dPre) < 0.05);
+      const senzaPunta = tipo === 'foro' && tab.length > 0 && dPre >= 8 && !tab.some(u => /^punta(MD|HSS|Ins)$/.test(u.tipo) && Math.abs(Number(u.d) - dPre) < 0.05);
       if (senzaPunta && dPre <= 40) note.testi.push('Foro Ø' + d + ': nessuna punta di quel diametro nella tabella, si fa a fresa a elica.');
       if (dPre > 40 || senzaPunta) {
         // foro grande (o senza la punta giusta): tasca circolare a elica
@@ -236,18 +279,19 @@
         if (Number(g.smusso) > 0) {
           const cc = Number(g.smusso);
           if (d + 2 * cc <= 16) fasi.push(fase('smussatore', 16, (d + 2 * cc) / 2, trovaT(tab, ['smussatore'], 0, 4, note), null, 'Smusso ' + cc + 'x45° ' + nome));
-          else note.testi.push('Foro Ø' + d + ': lo smusso C' + cc + ' e piu grande dello smussatore, fallo come tasca tonda con smusso.');
+          else note.testi.push('Foro Ø' + d + ': lo smusso C' + cc + ' è più grande dello smussatore, fallo come tasca tonda con smusso.');
         }
       } else {
         fasi.push(fase('centrino', 10, Math.min(dPre, 10) / 2, trovaT(tab, ['centrino'], 0, 2, note), null, 'Centrino ' + nome));
         const ins = dPre > 20;
-        const tipoP = ins ? 'puntaIns' : 'puntaMD';
-        fasi.push(fase(tipoP, dPre, prof + (tipo === 'maschio' && !passante ? 2 * passo : 0) + (ins ? 0 : dPre * 0.182), trovaT(tab, [tipoP], dPre, ins ? 8 : 3, note), null, (ins ? 'Punta a inserti Ø' : 'Punta Ø') + dPre + ' per ' + nome));
+        const haP = t => tab.some(u => u.tipo === t && Math.abs(Number(u.d) - dPre) < 0.05);
+        const tipoP = haP('puntaMD') ? 'puntaMD' : haP('puntaHSS') ? 'puntaHSS' : ins || haP('puntaIns') ? 'puntaIns' : 'puntaMD';   // la punta che c'e in tabella, se no quella di serie
+        fasi.push(fase(tipoP, dPre, prof + (tipo === 'maschio' && !passante ? 2 * passo : 0) + (tipoP === 'puntaIns' ? 0 : dPre * (tipoP === 'puntaHSS' ? 0.3 : 0.182)), trovaT(tab, [tipoP], dPre, tipoP === 'puntaIns' ? 8 : 3, note), null, (tipoP === 'puntaIns' ? 'Punta a inserti Ø' : tipoP === 'puntaHSS' ? 'Punta HSS Ø' : 'Punta Ø') + dPre + ' per ' + nome));
         if (tipo !== 'foro' || Number(g.smusso) > 0) {
           const cc = Number(g.smusso) > 0 ? Number(g.smusso) : d < 10 ? 0.5 : 1;
           fasi.push(fase('smussatore', 16, (d + 2 * cc) / 2, trovaT(tab, ['smussatore'], 0, 4, note), null, 'Smusso ' + cc + 'x45° ' + nome));
         }
-        if (tipo === 'maschio') fasi.push(fase('maschio', d, prof, trovaT(tab, ['maschio'], d, 5, note), { passo }, 'Maschio ' + nome));
+        if (tipo === 'maschio') fasi.push(fase('maschio', d, prof, trovaT(tab, ['maschio'], d, 5, note, passo), { passo }, 'Maschio ' + nome));
         if (tipo === 'alesato') { fasi.push(fase('alesatore', d, prof, trovaT(tab, ['alesatore'], d, 6, note), null, 'Alesatore ' + nome)); misure.push({ nome: 'Fori ' + nome, nominale: String(d), toll: g.toll || 'H7' }); }
       }
     });
@@ -266,7 +310,7 @@
         const max = Math.min(lx, ly) / 2, u = sceltaFresa(rAng > 0 ? Math.min(max, 2 * rAng) : max, { d: Math.min(10, Math.floor(max)), z: 3, t: 7 });
         const dt = fresa('fresa', u.d, u.z);
         fasi.push({ op: 'tasca', titolo: 'Tasca ' + lx + 'x' + ly + ' D' + u.d + ' T' + u.t, c: Object.assign({}, base, { t: u.t, d: u.d, n: dt.n, f: dt.f, cx: Number(q.cx) || 0, cy: Number(q.cy) || 0, lx, ly, prof, ap: Math.max(0.5, Math.min(dt.ap || 2, prof)), ae: 50, sovra: 0.2, finitura: true }) });
-        if (rAng > 0 && u.d / 2 > rAng + 1e-9) note.testi.push('Tasca ' + (k + 1) + ': raggio negli angoli ' + rAng + ' piu piccolo di quello della fresa (' + u.d / 2 + '): serve la ripresa degli angoli.');
+        if (rAng > 0 && u.d / 2 > rAng + 1e-9) note.testi.push('Tasca ' + (k + 1) + ': raggio negli angoli ' + rAng + ' più piccolo di quello della fresa (' + u.d / 2 + '): serve la ripresa degli angoli.');
       }
     });
     // 4. contorno (se il grezzo e piu grande del finito)
@@ -280,6 +324,7 @@
     misure.push({ nome: 'Spessore', nominale: String(fz), toll: '±0.05' });
     if (gx > fx + 0.05) misure.push({ nome: 'Lunghezza X', nominale: String(fx), toll: '±0.05' });
     if (gy > fy + 0.05) misure.push({ nome: 'Larghezza Y', nominale: String(fy), toll: '±0.05' });
+    rinumera(fasi, tab); note.daControllare = mancano(fasi, tab);
     const ordinate = O.ordinaFasi ? O.ordinaFasi(fasi) : fasi;
     return { fasi: ordinate, misure, note: finisci(note), modo: 'fresa' };
   }
@@ -302,7 +347,7 @@
       if (r.errore) return err('Fase ' + (i + 1) + ' (' + f.titolo + '): ' + r.errore);
       const iT = r.righe.findIndex(l => /^T\d{4}$/.test(l)), iFine = r.righe.lastIndexOf('M30');
       if (!R.length) R.push(...r.righe.slice(0, iT));
-      R.push('(FASE ' + (i + 1) + ': ' + String(f.titolo || f.op).toUpperCase().replace(/[()']/g, ' ') + ')');
+      R.push('(FASE ' + (i + 1) + ': ' + O.ascii(f.titolo || f.op).toUpperCase().replace(/[()']/g, ' ') + ')');
       r.righe.slice(iT, iFine).forEach(l => { if (/^T\d{4}$/.test(l) && Number(l.slice(1, 3)) === tPrima) return; R.push(l); });
       tPrima = Number(f.c.t);
       P.push(...r.percorso);
@@ -348,7 +393,7 @@
       a.x = nuovo; b.x = nuovo;
     }
     const base = { nmax, codLimite: ctx.codLimite, codFiletto: ctx.codFiletto, refrig: ctx.refrig };
-    const tSgr = trovaT(tab, ['inserto'], 0, 1, note);
+    const tSgr = trovaTornio(tab, 'sgrossa', 1, note);
     const mezzo = mt.lvc >= 300 ? 3 : mt.lvc <= 100 ? 1 : 2;
     const fasi = [{ op: 'profilo', titolo: 'Sgrossatura e finitura del profilo T' + tSgr, c: Object.assign({}, base, { t: tSgr, dg, punti: P.map(p => ({ x: p.x, z: p.z, tratto: p.tratto, r: Number(p.r) || 0, raccordo: Number(p.raccordo) || 0, smusso: Number(p.smusso) || 0 })),
       ap: mezzo, sx: 0.4, sz: 0.1, ff: r3(Math.max(0.05, mt.lf * 0.4)), finitura: true, metodo: ctx.metodo || 'passate', vc: mt.lvc, f: mt.lf }) }];
@@ -359,7 +404,7 @@
       if (!(pz > 0)) continue;
       const d = Number(b.x), a = punti[i - 1];
       if (Math.abs(Number(a.x) - d) > 1e-9) { note.testi.push('La zigrinatura si fa solo sui cilindri: saltata sulla linea ' + i + '.'); continue; }
-      const tZ = trovaT(tab, ['zigrinatore'], 0, 8, note), zA = Number(a.z), zB = Number(b.z);
+      const tZ = trovaT(tab, ['zigrinatore'], 0, 11, note), zA = Number(a.z), zB = Number(b.z);
       fasi.push({ op: 'zigrinatura', titolo: 'Zigrinatura ' + (b.zigTipo === 'incrociata' ? 'incrociata' : 'diritta') + ' passo ' + pz + ' su Ø' + d + ' T' + tZ,
         c: Object.assign({}, base, { t: tZ, dg: d, d, pz, za: zA, zb: r3(zB + (Number(b.gola) > 0 ? Number(b.gola) : 0)), incrociata: b.zigTipo === 'incrociata', giri: giriDa(Math.min(25, mt.lvc * 0.12), d, nmax), f: 0.15 }) });
       note.testi.push('Zigrinatura su Ø' + d + ': il diametro cresce di circa ' + String(r3(0.5 * pz)).replace('.', ',') + ' mm; prova su un pezzo di scarto.');
@@ -369,7 +414,7 @@
       const b = punti[i], d = Number(b.x), zA = Number(punti[i - 1].z), zB = Number(b.z);
       if (Number(b.gola) > 0) {
         const w = Number(b.gola), pf = Number(b.fil) > 0 ? O.datiFiletto({ fam: b.filFam, d, p: Number(b.fil) }).hEst + 0.1 : Math.max(0.5, Number(b.golaProf) || 0.5);
-        const tG = trovaT(tab, ['inserto'], 0, 4, note);
+        const tG = trovaTornio(tab, 'gola', 4, note);
         fasi.push({ op: 'gola', titolo: 'Gola di scarico su Ø' + d + ' larga ' + w + ' T' + tG, c: Object.assign({}, base, { t: tG, dg: d, dfondo: r3(d - 2 * pf), zg: r3(zB + w), b: w, w: Math.min(3, w), vc: r3(mt.lvc * 0.6), f: r3(Math.max(0.03, mt.lf * 0.3)) }) });
       }
     }
@@ -380,7 +425,7 @@
       const w = Number(b.gola) > 0 ? Number(b.gola) : 0;
       const F = O.datiFiletto({ fam: b.filFam, nome: b.filNome, d: F0(b, punti[i - 1]), p });
       const dA = F.d, dB = F.conico ? d : F.d;
-      const tF = trovaT(tab, ['inserto'], 0, 3, note);
+      const tF = trovaTornio(tab, 'filetto', 3, note);
       const np = F.hEst <= 0.65 ? 5 : F.hEst <= 0.95 ? 6 : F.hEst <= 1.25 ? 8 : F.hEst <= 1.9 ? 10 : F.hEst <= 3 ? 12 : 16;
       fasi.push({ op: 'filetto', titolo: 'Filetto ' + F.nome + ' T' + tF, c: Object.assign({}, base, { t: tF, dg: Math.max(dA, dB), d: dA, d2: dB, p, h: F.hEst, ang: F.ang, nomeFil: F.nome, tipoFil: F.trapezio ? 'trapezio' : '', l: r3(-zB - w / 2), n: np, giri: giriDa(mt.lvc * (F.trapezio ? 0.35 : 0.5), Math.max(dA, dB), nmax), metodo: ctx.metodo || 'passate', vc: Math.round(mt.lvc * (F.trapezio ? 0.35 : 0.5)) }) });
       if (zA < 0) note.testi.push('Il filetto ' + F.nome + ' non parte dalla testa: le prime passate vanno in aria.');
@@ -393,7 +438,7 @@
 
   /** Diametro all'inizio del tratto filettato: per i conici quello del punto prima (la spalla), se no quello del tratto. */
   function F0(b, prima) { const F = O.datiFiletto({ fam: b.filFam, d: Number(b.x), p: Number(b.fil) }); return F.conico && prima ? Number(prima.x) : Number(b.x); }
-  const Ciclo = { pianificaProfilo, estraiQuote, pianificaAlbero, pianificaPiastra, gcodeSequenzaTornio, passoGrosso, trovaT };
+  const Ciclo = { pianificaProfilo, estraiQuote, pianificaAlbero, pianificaPiastra, gcodeSequenzaTornio, passoGrosso, trovaT, trovaTornio, usoTornio, propostoLibero, rinumera, mancano };
   Object.assign(O, Ciclo);
   if (typeof module !== 'undefined' && module.exports) module.exports = O;
 })(typeof self !== 'undefined' ? self : this);

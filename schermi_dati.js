@@ -8,7 +8,7 @@
   /** Cosa c'e in un file di dati: {tipo, dati, errore}. */
   function leggiFile(testo) {
     let d;
-    try { d = JSON.parse(String(testo || '').replace(/^﻿/, '')); } catch (e) { return { errore: 'Il file non e un JSON valido.' }; }
+    try { d = JSON.parse(String(testo || '').replace(/^﻿/, '')); } catch (e) { return { errore: 'Il file non è un JSON valido.' }; }
     if (d && Array.isArray(d.materiali)) { const r = O.leggiMateriali(JSON.stringify(d)); return r.errore ? { errore: r.errore } : { tipo: 'materiali', dati: r.materiali }; }
     if (d && d.app === 'hich-officina' && d.mem) return { tipo: 'copia', dati: d };
     if (d && d.app === 'hich-officina' && d.tipo === 'utensili' && Array.isArray(d.dati)) {
@@ -19,7 +19,7 @@
       const ok = d.dati.filter(x => x && x.nome && Number(x.num) > 0 && Array.isArray(x.par));
       return ok.length ? { tipo: 'macro', dati: ok } : { errore: 'Nel file non ci sono macro valide.' };
     }
-    return { errore: 'Il file non e di un tipo che conosco (utensili, macro, materiali o copia di sicurezza).' };
+    return { errore: 'Il file non è di un tipo che conosco (utensili, macro, materiali o copia di sicurezza).' };
   }
   O.leggiFileDati = leggiFile;
   /** Unisce utensili: lo stesso numero T sostituisce quello che c'e. Ritorna {aggiunti, sostituiti}. */
@@ -50,7 +50,7 @@
     render(m) {
       const tab = () => (A.tabellaUt ? A.tabellaUt() : []);
       const esporta = (tipo) => {
-        if (tipo === 'utensili') { if (!tab().length) { A.avviso('La tabella utensili e vuota'); return; } A.condividiFile('utensili-' + oggi() + '.json', JSON.stringify({ app: 'hich-officina', tipo: 'utensili', dati: tab() }, null, 1), 'application/json'); }
+        if (tipo === 'utensili') { if (!tab().length) { A.avviso('La tabella utensili è vuota'); return; } A.condividiFile('utensili-' + oggi() + '.json', JSON.stringify({ app: 'hich-officina', tipo: 'utensili', dati: tab() }, null, 1), 'application/json'); }
         else if (tipo === 'macro') { const L = A.mem.macro || []; if (!L.length) { A.avviso('Non ci sono macro tue da esportare'); return; } A.condividiFile('macro-' + oggi() + '.json', JSON.stringify({ app: 'hich-officina', tipo: 'macro', dati: L }, null, 1), 'application/json'); }
         else if (tipo === 'materiali') A.condividiFile('materiali-' + oggi() + '.json', JSON.stringify({ materiali: A.materiali() }, null, 1), 'application/json');
       };
@@ -64,7 +64,7 @@
       const esito = el('div');
       m.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul', html: A.icona('salvati') + 'Scegli un file', onclick: () => A.scegliTesto(testo => analizza(testo), '.json,application/json') })]));
       m.appendChild(esito);
-      m.appendChild(A.info('Si importano file di utensili, macro, materiali (anche della libreria di Hich-CAM) e le copie di sicurezza. Prima di cambiare qualcosa vedi cosa c\'e dentro.'));
+      m.appendChild(A.info('Si importano file di utensili, macro, materiali (anche della libreria di Hich-CAM) e le copie di sicurezza. Prima di cambiare qualcosa vedi cosa c\'è dentro.'));
       function analizza(testo) {
         esito.innerHTML = '';
         const r = leggiFile(testo);
@@ -72,7 +72,7 @@
         if (r.tipo === 'copia') { const c = O.leggiCopia(testo); A.param.copia = c; A.vai('ripristino'); return; }
         const t = r.tipo, n = r.dati.length;
         esito.appendChild(A.info('<b>' + n + (t === 'utensili' ? ' utensili' : t === 'macro' ? ' macro' : ' materiali') + '</b>: ' + r.dati.slice(0, 8).map(x => esc(t === 'utensili' ? 'T' + x.t + ' ' + (O.UTENSILI.find(u => u[0] === x.tipo) || [0, x.tipo])[1] : t === 'macro' ? x.nome : x.n)).join(', ') + (n > 8 ? '...' : '') + '.'));
-        const avviso = t === 'materiali' ? 'I materiali di adesso vengono sostituiti.' : t === 'utensili' ? 'Lo stesso numero T sostituisce l\'utensile che c\'e; gli altri restano.' : 'Un numero di macro gia usato prende il primo libero.';
+        const avviso = t === 'materiali' ? 'I materiali di adesso vengono sostituiti.' : t === 'utensili' ? 'Lo stesso numero T sostituisce l\'utensile che c\'è; gli altri restano.' : 'Un numero di macro già usato prende il primo libero.';
         esito.appendChild(A.info(avviso, 'avviso'));
         esito.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul', html: A.icona('salvati') + 'Importa', onclick: () => {
           if (t === 'materiali') { A.mem.materiali = r.dati; A.salva(); A.avviso(n + ' materiali presi'); }

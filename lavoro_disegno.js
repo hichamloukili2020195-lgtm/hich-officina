@@ -48,7 +48,7 @@
       g.restore();
       quota(g, String(f.titolo).replace(/ T\d+$/, ''), W / 2, 14, col('--avviso'));
     };
-    const quota = (g, t, x, y, c) => { g.font = '600 11px system-ui'; const w = g.measureText(t).width + 8; g.fillStyle = col('--pannello'); g.globalAlpha = 0.85; g.fillRect(x - w / 2, y - 9, w, 15); g.globalAlpha = 1; g.fillStyle = c || col('--testo'); g.fillText(t, x, y + 2); };
+    const quota = (g, t0, x, y, c) => { const t = window.Lingua ? String(t0).replace(/^(\d+ )?(.*)$/, (m, n, r) => (n || '') + window.Lingua.t(r)) : t0; g.font = '600 11px system-ui'; const w = g.measureText(t).width + 8; g.fillStyle = col('--pannello'); g.globalAlpha = 0.85; g.fillRect(x - w / 2, y - 9, w, 15); g.globalAlpha = 1; g.fillStyle = c || col('--testo'); g.fillText(t, x, y + 2); };
     const disegnaTornio = (g, W, H) => {
       const T = L(), dg = num(T.grezzo.dg) || 40;
       const pr = O.puntiTornio(T.tratti, { dg, smussoTesta: T.smussoTesta });

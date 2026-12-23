@@ -82,7 +82,7 @@
       el('div', { class: 'pro-titolo', testo: 'Hich-Officina Pro' }),
       el('div', { class: 'pro-sotto', testo: da ? '«' + da + '» fa parte di Pro.' : 'Un acquisto solo, per sempre, su tutti i tuoi telefoni.' })]));
     if (!disponibile()) {
-      m.appendChild(A.info('Qui, sul sito, e gia tutto aperto. Pro serve solo nell\'app Android dal Play Store.'));
+      m.appendChild(A.info('Qui, sul sito, è già tutto aperto. Pro serve solo nell\'app Android dal Play Store.'));
     }
     m.appendChild(el('div', { class: 'pannello pro-elenco' }, INCLUSO.map(([t, s]) => el('div', { class: 'pro-voce' }, [el('span', { class: 'pro-spunta', html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' }), el('div', {}, [el('b', { testo: t }), el('small', { testo: s })])]))));
     if (disponibile()) m.appendChild(riquadro());

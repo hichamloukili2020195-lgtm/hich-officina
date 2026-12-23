@@ -938,3 +938,92 @@ nav#barra{background:linear-gradient(180deg,color-mix(in srgb,var(--pannello) 82
 /* campi: incavati nel metallo */
 .ctrl,.pf-tc-in{box-shadow:inset 0 2px 4px rgba(0,0,0,.45),inset 0 -1px 0 var(--ril-luce)}
 @media (prefers-reduced-motion:reduce){.tessera,.ingresso,.voce,.pul{transform:none !important}}
+
+/* ===== 2.65: pronti per il lancio. Titoli interi, tema chiaro leggibile, home compatta, interruttori, bersagli grandi ===== */
+/* titoli della testata: due righe invece dei puntini */
+header h1{font-size:17.5px;line-height:1.16;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;text-wrap:balance;overflow-wrap:break-word;hyphens:auto}
+body.guanti header h1{font-size:19px}
+header{gap:2px}
+@media (max-width:359px){header h1{font-size:16px}#b-imp{display:none}}
+@media (max-width:480px){body.guanti #b-imp{display:none}body.guanti header .icona-pul{width:48px;height:48px}}
+/* lastre: la luce sfuma in pixel, cosi un pannello alto non diventa grigio in fondo */
+.pannello,.misuratore,.chiamata,.pro-riquadro .pro-stato{
+  background:linear-gradient(180deg,color-mix(in srgb,var(--pannello) 86%,#fff 14%) 0,var(--pannello) 54px) !important}
+.tessera,.ingresso{background:linear-gradient(180deg,color-mix(in srgb,var(--riga) 80%,#fff 20%) 0,var(--riga) 58px) !important}
+.tessera::after,.ingresso::after{left:0;right:0;top:0;height:34px;border-radius:15px 15px 0 0;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0))}
+/* il primo ingresso della home e sempre blu con il testo bianco, in tutti e due i temi */
+.ingresso.primo{background:linear-gradient(160deg,#3f86ff 0,#1f66f0 52px,#1747c9 100%) !important;color:#fff}
+.ingresso.primo .ic{background:rgba(255,255,255,.2) !important;color:#fff !important}
+.ingresso.primo small{color:rgba(255,255,255,.92)}
+/* tema chiaro: ombre leggere al posto dei bordi scuri */
+:root[data-theme="light"]{--ril-ombra:rgba(20,40,80,.13);--ril-fondo:#c6d1e4}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]):not([data-tema="scuro"]){--ril-ombra:rgba(20,40,80,.13);--ril-fondo:#c6d1e4}}
+:root{--ril-basso:rgba(0,0,0,.25);--ril-incavo:rgba(0,0,0,.45)}
+:root[data-theme="light"]{--ril-basso:rgba(20,40,80,.06);--ril-incavo:rgba(20,40,80,.14)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]):not([data-tema="scuro"]){--ril-basso:rgba(20,40,80,.06);--ril-incavo:rgba(20,40,80,.14)}}
+.pannello,.misuratore,.chiamata,.pro-riquadro .pro-stato{box-shadow:0 3px 0 var(--ril-fondo),0 10px 18px var(--ril-ombra),inset 0 1px 0 var(--ril-luce),inset 0 -2px 0 var(--ril-basso) !important}
+.tessera,.ingresso{box-shadow:0 4px 0 color-mix(in srgb,var(--tg,var(--accento)) 58%,var(--ril-fondo)),0 12px 20px var(--ril-ombra),inset 0 1px 0 var(--ril-luce),inset 0 -2px 0 var(--ril-basso) !important}
+.ctrl,.pf-tc-in,.cn-box{box-shadow:inset 0 2px 4px var(--ril-incavo),inset 0 -1px 0 var(--ril-luce)}
+.ctrl:focus-within,.cn-box:focus-within{box-shadow:0 0 0 3px color-mix(in srgb,var(--accento2) 30%,transparent)}
+/* home: i quattro ingressi in due righe, si vedono senza scorrere */
+.ingressi{gap:12px}
+@media (max-width:759px){
+  .ingressi{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ingresso,.ingresso.primo{grid-column:auto;min-height:124px}
+  .ingresso:not(.primo){flex-direction:column;align-items:flex-start;gap:0;min-height:124px;padding:14px}
+  .ingresso.primo{padding:14px}
+  .ingresso .ic,.ingresso:not(.primo) .ic{margin:0 0 10px}
+  .ingresso b,.ingresso:not(.primo) b{font-size:16.5px}
+  .ingresso small{font-size:12.5px}
+  .ingresso .tt,.ingresso.primo .tt{margin-top:0}
+}
+@media (max-width:339px){.ingressi{grid-template-columns:1fr}.ingresso,.ingresso:not(.primo){min-height:0}}
+/* calcolo rapido: utensile su tutta la riga, diametri di tutti i giorni su una riga che scorre */
+.rapido-campi>.cn.intero{grid-column:1/-1}
+.rapido-campi .chips.una-riga{flex-wrap:nowrap;overflow-x:auto;padding:4px 2px 8px;margin:0 -2px;scrollbar-width:none}
+.chip.piccola{min-width:48px;padding:8px 10px;justify-content:center;font-family:var(--mono);font-weight:600}
+/* spunte come interruttori, tutte uguali */
+.interr input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:48px;height:28px;margin:0;border-radius:99px;background:var(--bordo);position:relative;cursor:pointer;transition:background .15s;box-shadow:inset 0 2px 4px var(--ril-incavo)}
+.interr input[type=checkbox]::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.4);transition:transform .15s}
+.interr input[type=checkbox]:checked{background:var(--ok)}
+.interr input[type=checkbox]:checked::after{transform:translateX(20px)}
+.interr input[type=checkbox]:focus-visible{outline:2px solid var(--accento2);outline-offset:2px}
+.interr:has(input:disabled){opacity:.5}
+body.guanti .interr input[type=checkbox]{width:60px;height:36px}
+body.guanti .interr input[type=checkbox]::after{width:30px;height:30px}
+body.guanti .interr input[type=checkbox]:checked::after{transform:translateX(24px)}
+/* testi sotto i nomi: interi */
+.tessera small{display:block;-webkit-line-clamp:none;overflow:visible}
+.elem .t small,.lav-card-apri .t small{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+/* righe che si aprono: alte abbastanza per il dito, con la freccia */
+.carta-det>summary,.spiega-blocco>summary{min-height:48px}
+.carta-det>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none;margin:-10px -14px;padding:10px 14px}
+.carta-det[open]>summary{margin-bottom:4px}
+.carta-det>summary::-webkit-details-marker{display:none}
+.carta-det>summary::after{content:"";flex:0 0 auto;width:9px;height:9px;margin-right:4px;border:solid var(--tenue);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s}
+.carta-det[open]>summary::after{transform:rotate(-135deg)}
+details>summary{min-height:44px;align-content:center}
+.par-riga input,.punto-riga input,.punto-riga select{min-height:46px}
+.cad-b{font-size:11px;width:60px}
+.sim-barra .sim-riga-pul small{font-size:11px}
+/* schermate vuote: cosa fare adesso */
+.vuoto.grande{display:flex;flex-direction:column;align-items:center;gap:10px;padding:28px 18px;border-style:solid;border-width:1px;background:var(--riga);line-height:1.5}
+.vuoto-ic{width:60px;height:60px;border-radius:18px;display:grid;place-items:center;background:color-mix(in srgb,var(--gcol,var(--accento)) 20%,transparent);color:var(--gcol,var(--accento2))}
+.vuoto-ic svg{width:32px;height:32px}
+.vuoto.grande .pulsanti{width:100%;max-width:440px;margin:8px 0 0;flex-wrap:wrap}
+.vuoto.grande .pulsanti .pul{flex:1 1 170px}
+/* la prima colonna ferma ha lo stesso fondo del pannello */
+.tab-fil td:first-child,.tab-fil th:first-child{background:var(--pannello)}
+/* tema chiaro: icone bianche sulle lastre scure, tasti secondari senza grigio, numeri di riga leggibili */
+:root[data-theme="light"]{--ic-segno:#fff;--cod-num:#66738a}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]):not([data-tema="scuro"]){--ic-segno:#fff;--cod-num:#66738a}}
+.tessera .ic,.ingresso .ic,.voce .ic{color:var(--ic-segno,#0b1220) !important}
+:root:not([data-theme="light"]){--cod-num-s:#7887a6}
+.listato .n,.sim-righe .n,.spiega-cod .n{color:var(--cod-num-s,var(--cod-num))}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]):not([data-tema="scuro"]){--cod-num-s:#66738a}}
+.pul.sec{background:linear-gradient(180deg,color-mix(in srgb,var(--riga) 84%,#fff 16%) 0,var(--riga) 30px) !important}
+nav#barra{background:linear-gradient(180deg,color-mix(in srgb,var(--pannello) 88%,#fff 12%) 0,var(--pannello) 30px) !important}
+.sim-riga-pul small{font-size:11px}
+.chip{max-width:100%}
+.lav-chips .chip,.lav-mat .chip{white-space:normal}
+.tipo-linea span{hyphens:auto;overflow-wrap:break-word}

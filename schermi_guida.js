@@ -37,17 +37,17 @@
     titolo: 'Note legali e privacy', preferibile: false,
     render(m) {
       const blocco = (t, righe) => { m.appendChild(el('div', { class: 'sez', testo: t })); m.appendChild(el('div', { class: 'pannello pieno' }, righe.map(r => el('p', { style: 'margin:0 0 8px', html: r })))); };
-      blocco('Uso e responsabilita', [
-        'I <b>valori di taglio, i calcoli, i programmi generati, il controllo degli errori e la simulazione sono indicativi</b>, senza alcuna garanzia di esattezza o di adatta all\'uso.',
+      blocco('Uso e responsabilità', [
+        'I <b>valori di taglio, i calcoli, i programmi generati, il controllo degli errori e la simulazione sono indicativi</b>, senza alcuna garanzia di esattezza né di idoneità all\'uso.',
         'Ogni programma va controllato dall\'operatore e provato a vuoto prima di lavorare. L\'app non sostituisce il manuale della macchina, le norme di sicurezza e la formazione.',
-        'La responsabilita di quello che si lavora, dei danni a macchine, utensili e pezzi e della sicurezza delle persone e di chi usa il programma.']);
+        'La responsabilità di quello che si lavora, dei danni a macchine, utensili e pezzi e della sicurezza delle persone è di chi usa il programma.']);
       blocco('Privacy', [
-        '<b>I tuoi dati restano su questo telefono</b>: programmi, macro, pezzi, foto, utensili e materiali non vengono inviati a nessun server dell\'app. Non c\'e un account e non c\'e nessun tracciamento.',
-        'La rete si usa solo quando lo chiedi: l\'invio alla macchina (verso l\'indirizzo che scrivi tu) e la condivisione (verso l\'app che scegli).',
-        'Le foto di programmi, disegni e pezzi si leggono sul telefono, senza rete. Le copie di sicurezza le crei e le conservi tu; non contengono la password della macchina.',
+        '<b>I tuoi dati restano su questo telefono</b>: programmi, macro, pezzi, foto, utensili e materiali non vengono inviati a nessun server dell\'app. Non c\'è un account e non c\'è pubblicità.',
+        'I tuoi dati usano la rete solo quando lo chiedi: l\'invio alla macchina (verso l\'indirizzo che scrivi tu) e la condivisione (verso l\'app che scegli).',
+        'Le foto di programmi, disegni e pezzi si leggono sul telefono e non vengono inviate. Il componente che legge il testo può inviare al suo fornitore solo dati tecnici di diagnostica (modello del telefono, versioni, prestazioni, errori). Le copie di sicurezza le crei e le conservi tu; non contengono la password della macchina.',
         'Cancellando i dati dell\'app o disinstallandola, i dati sul telefono si perdono: fai la copia di sicurezza.']);
       blocco('Marchi e componenti', [
-        'I nomi dei controlli citati nei linguaggi macchina servono solo a indicare la compatibilita e appartengono ai rispettivi proprietari. L\'app non e prodotta, approvata o legata a quelle aziende.',
+        'I nomi dei controlli citati nei linguaggi macchina servono solo a indicare la compatibilità e appartengono ai rispettivi proprietari. L\'app non è prodotta, approvata o legata a quelle aziende.',
         'Nell\'app Android il riconoscimento del testo delle foto usa un componente di terzi, installato con l\'app, che lavora sul telefono.']);
       m.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul sec', html: A.icona('info') + 'Come si fa', onclick: () => A.vai('guida') })]));
     }

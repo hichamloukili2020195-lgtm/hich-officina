@@ -2,80 +2,128 @@
 
 Compila prima i campi tra [parentesi quadre]. Non scrivere nomi di aziende o marchi di terzi nei testi.
 
+# ITALIANO (lingua predefinita)
+
 ## Titolo (massimo 30 caratteri)
 Hich-Officina: calcoli CNC
 
 ## Descrizione breve (massimo 80 caratteri)
-Calcoli di taglio, programmi ISO, simulazione e controllo errori per l'officina.
+Calcoli di taglio, programmi ISO, simulazione 3D e controllo errori in officina.
 
 ## Descrizione completa (massimo 4000 caratteri)
-Hich-Officina e lo strumento da tasca per chi lavora su fresa e tornio.
+Hich-Officina è lo strumento da tasca per chi lavora su fresa e tornio: dai giri e avanzamenti al programma ISO, già controllato e simulato.
 
-CALCOLI E DATI DI TAGLIO
-- Giri, avanzamenti e velocita di taglio per utensile e materiale: fresa, punta, alesatore, bareno, maschio, inserto da tornio.
-- Tolleranze ISO con accoppiamenti foro-albero, filetti metrici, coni, fori su cerchio, peso del grezzo, rugosita, pollici.
+DATI DI TAGLIO IN UN ATTIMO
+- Giri, avanzamento, Vc, ap e ae appena apri l'app: scegli materiale, utensile e diametro.
+- 26 materiali: acciai, inox, duplex, ghise, alluminio, ottone, rame, titanio, leghe di nichel. Li puoi cambiare e aggiungere.
+- Frese in metallo duro, a inserti e ad alto avanzamento, punte in metallo duro, HSS e a inserti, alesatori, bareni, maschi, inserti da tornio, filettatura e gole.
 
 DAL DISEGNO AL PROGRAMMA
-- Disegna e lavora in 4 passi (grezzo, forma, lavorazioni, programma), uguale per fresa e tornio.
-- La forma si scrive a quote con un tastierino grande: tratti del tornio con filetto, gola, tolleranza e smusso; tasche, fori, fori a cerchio e a griglia, asole e profili per la fresa.
-- Foto del disegno: l'app legge le quote e dove stanno, tu le confermi una per una e diventano il pezzo. Legge anche i richiami dei fori su piu righe, con lamatura e profondita.
-- Le lavorazioni si propongono da sole nell'ordine di officina: centrino, punta, smusso, maschio, alesatore, lamatura, tasche, contorno. Tempo stimato, utensili da montare, costo del pezzo e foglio di attrezzaggio.
-- Modelli pronti (perno, boccola, piastra, flangia) e lavori salvati con un nome.
+- Disegna e lavora in 4 passi: grezzo, forma, lavorazioni, programma. Uguale per fresa e tornio.
+- Scrivi le quote con un tastierino grande: filetti, gole, tolleranze, smussi, tasche, asole, fori a cerchio e a griglia.
+- Foto del disegno: l'app legge le quote, tu le confermi e diventano il pezzo.
+- Le lavorazioni si propongono nell'ordine di officina, con tempo stimato, utensili da montare e foglio di attrezzaggio.
+- CAD col dito, con esportazione DXF e PDF.
 
 PROGRAMMI ISO
-- Fresa: spianatura, tasche anche libere con discesa a rampa, profili con compensazione, asole, filetti a fresa, fori con tutti i cicli.
-- Tornio: sgrossatura e finitura, profili liberi, filetti, gole, barenatura interna, troncatura, cicli fissi.
-- Piu lavorazioni nello stesso programma. Linguaggi macchina diversi, con le istruzioni su cosa traducono.
+- Fresa: spianatura, tasche, profili con compensazione, asole, filetti a fresa, fori con tutti i cicli.
+- Tornio: sgrossatura e finitura, filetti, gole, barenatura interna, troncatura, cicli fissi.
+- Macro con parametri e linguaggi macchina diversi.
 
-CONTROLLO E SIMULAZIONE
-- Controlla un programma riga per riga: taglio senza avanzamento, rapidi pericolosi, giri non limitati e altro.
-- Anche da una foto dello schermo, con la lettura del testo sul telefono.
-- Simulazione animata con quote, giri, utensile col suo diametro, centro fresa e urti con le staffe.
-- Vista 3D vera: il grezzo si scava mentre la macchina lavora (fresa) e il pezzo tornito si vede tagliato a spicchio (tornio). Si gira con un dito, si ingrandisce con due.
-- Segnala il rapido che entra nel materiale e la fresa che taglia oltre la sua lunghezza tagliente.
-- Spiegazione del programma: riassunto, lavorazioni per utensile e una frase semplice per ogni riga. Correzione con un tocco degli errori piu comuni.
+CONTROLLO E SIMULAZIONE 3D
+- Controlla un programma riga per riga: taglio senza avanzamento, rapidi pericolosi, giri non limitati, urti con le staffe.
+- Vista 3D: il grezzo si scava mentre la macchina lavora e il pezzo tornito si vede in sezione.
+- Spiegazione semplice di ogni riga e correzione con un tocco degli errori più comuni.
 
-CALCOLI E TABELLE
-- Giri, avanzamenti e velocita di taglio per utensile e materiale: fresa, punta, alesatore, bareno, maschio, inserto da tornio.
-- Tolleranze ISO da IT01 a IT18 con accoppiamenti foro-albero; filetti metrici, UNC, UNF, NPT, gas, Whitworth, trapezi, ACME e Pg con preforo; coni Morse e 7:24.
-- Barra seno, ingranaggi e divisore, dilatazione termica, potenza e coppia del mandrino, tempo di lavoro, coni, fori su cerchio, peso del grezzo, rugosita, pollici.
-- Misura un angolo da una foto e trova l'utensile giusto.
+TABELLE
+- Tolleranze ISO da IT01 a IT18 con accoppiamenti, filetti metrici, UNC, UNF, NPT, gas, trapezi, ACME con preforo, coni, durezze, codici G e M.
+- Barra seno, ingranaggi, potenza e coppia, peso del grezzo, rugosità, angolo da una foto.
 
 IN OFFICINA
-- Macro con simulazione, tabella utensili, materiali modificabili.
-- Pezzi con foto, misure da controllare e foglio di attrezzaggio da stampare.
-- Funziona anche senza rete. Modalita guanti e tablet.
+- Tabella utensili, pezzi con foto e misure da controllare.
+- Funziona senza rete. Modalità guanti, tema chiaro e scuro, telefono e tablet. Italiano e inglese.
 
-PRIVACY
-I tuoi dati restano sul telefono. Nessun account, nessuna pubblicita, nessun tracciamento.
+I tuoi pezzi e i tuoi programmi restano sul telefono. Nessun account, nessuna pubblicità.
 
-IMPORTANTE
-I valori di taglio e i programmi sono indicativi: controllali sempre e provali a vuoto prima di lavorare.
+IMPORTANTE: i valori di taglio e i programmi sono indicativi. Controllali sempre e provali a vuoto prima di lavorare.
 
-## Novita della versione (massimo 500 caratteri)
-Prima versione: dal disegno al programma in 4 passi per fresa e tornio, foto del disegno con conferma delle quote, tabella filetti completa, tolleranze IT01-IT18, controllo dei programmi con spiegazione riga per riga, simulazione in 3D con il materiale che si asporta.
+## Novità della versione (massimo 500 caratteri)
+Prima versione: dati di taglio per 26 materiali, dal disegno al programma in 4 passi per fresa e tornio, foto del disegno con conferma delle quote, controllo dei programmi con spiegazione riga per riga, simulazione 3D con il materiale che si asporta, tabelle di filetti e tolleranze.
 
-## Categoria e etichette
-- Categoria: Strumenti (oppure Produttivita).
-- Lingua predefinita: italiano.
-- Sviluppatore: Hich Tools. App gratuita.
+# ENGLISH (en-US)
+
+## Title
+Hich-Officina: CNC calculator
+
+## Short description
+Cutting data, G-code programs, 3D simulation and error check for the workshop.
+
+## Full description
+Hich-Officina is the pocket tool for people who work on mills and lathes: from speeds and feeds to the G-code program, already checked and simulated.
+
+CUTTING DATA IN A MOMENT
+- Spindle speed, feed, Vc, ap and ae as soon as you open the app: choose material, tool and diameter.
+- 26 materials: steels, stainless, duplex, cast irons, aluminum, brass, copper, titanium, nickel alloys. You can change them and add your own.
+- Carbide, indexable and high-feed cutters, carbide, HSS and insert drills, reamers, boring bars, taps, turning, threading and grooving inserts.
+
+FROM DRAWING TO PROGRAM
+- Draw and machine in 4 steps: stock, shape, operations, program. The same way for mill and lathe.
+- Enter dimensions on a big keypad: threads, grooves, tolerances, chamfers, pockets, slots, bolt circles and hole grids.
+- Photo of the drawing: the app reads the dimensions, you confirm them and they become the part.
+- Operations are proposed in workshop order, with estimated time, tool list and setup sheet.
+- Finger CAD with DXF and PDF export.
+
+G-CODE PROGRAMS
+- Mill: facing, pockets, contours with compensation, slots, thread milling, all drilling cycles.
+- Lathe: roughing and finishing, threads, grooves, boring, parting, canned cycles.
+- Macros with parameters and different machine languages.
+
+CHECK AND 3D SIMULATION
+- Checks a program line by line: cutting without feed, dangerous rapids, unlimited spindle speed, clamp collisions.
+- 3D view: the stock is cut while the machine works, and the turned part is shown in section.
+- Plain explanation of every line and one-tap fixes for the most common errors.
+
+TABLES
+- ISO tolerances IT01 to IT18 with fits, metric, UNC, UNF, NPT, pipe, trapezoidal and ACME threads with tap drill, tapers, hardness, G and M codes.
+- Sine bar, gears, power and torque, stock weight, roughness, angle from a photo.
+
+IN THE WORKSHOP
+- Tool table, parts with photos and dimensions to check.
+- Works offline. Glove mode, light and dark theme, phone and tablet. Italian and English.
+
+Your parts and programs stay on your phone. No account, no ads.
+
+IMPORTANT: cutting values and programs are indicative. Always check them and dry run before machining.
+
+## Release notes
+First version: cutting data for 26 materials, from drawing to program in 4 steps for mill and lathe, drawing photo with dimension confirmation, program check with line-by-line explanation, 3D simulation with material removal, thread and tolerance tables.
+
+# IMPOSTAZIONI DELLA CONSOLE
+
+## Categoria e contatti
+- Categoria: Strumenti (oppure Produttività).
+- Sviluppatore: Hich Tools. App gratuita, con un acquisto facoltativo.
 - Indirizzo web: [indirizzo della pagina principale del sito]
-- Email di contatto pubblica: hichamloukili2020195@gmail.com
-- Informativa sulla privacy: [indirizzo di privacy.html del sito: compila prima sito.json con nome, email e data, poi node tools/sito.js]
+- Email di contatto pubblica: quella di `sito.json`.
+- Informativa sulla privacy: [indirizzo di privacy.html del sito]
 
 ## Sezione "Sicurezza dei dati" (risposte)
-- L'app raccoglie o condivide dati utente? **No.**
-- Dati inviati fuori dal telefono: nessuno raccolto dall'autore. L'invio FTP e un'azione dell'utente verso un indirizzo scelto da lui.
-- Dati cifrati in transito: non applicabile (nessun dato raccolto).
-- L'utente puo chiedere la cancellazione dei dati: i dati sono solo sul telefono e si cancellano disinstallando l'app.
+L'autore non riceve niente, ma il componente che legge il testo dalle foto manda al suo fornitore dati tecnici di diagnostica. Il negozio chiede di dichiarare anche quelli dei componenti.
+- L'app raccoglie o condivide dati utente? **Sì, raccoglie** (condivisione con terzi: **No**).
+- Tipi di dati: **Informazioni e prestazioni dell'app** (diagnostica) e **ID del dispositivo o altri ID** (identificativo dell'installazione).
+- Scopo: **Analisi** (diagnostica e uso del componente). Raccolta obbligatoria: l'utente non la può spegnere.
+- Dati cifrati in transito: **Sì**.
+- Foto, disegni e programmi: **non raccolti** (letti e salvati solo sul telefono).
+- L'invio FTP alla macchina è un'azione dell'utente verso un indirizzo scelto da lui.
+- Prima di inviare confronta queste risposte con la pagina ufficiale "data disclosure" del componente (`com.google.mlkit:text-recognition` in `android/app/build.gradle`): può cambiare.
 
 ## Altre dichiarazioni
-- Contiene pubblicita: **No**. Acquisti nell'app: **No** (se resta gratuita).
+- Contiene pubblicità: **No**.
+- Acquisti nell'app: **Sì** (Hich-Officina Pro, una volta sola) quando il prodotto è attivo.
 - Accesso all'app: **tutte le funzioni accessibili senza account**.
 - Pubblico di destinazione: **18 anni e oltre** (strumento di lavoro).
 - Classificazione dei contenuti: nessuna violenza, contenuti sessuali, linguaggio volgare, gioco d'azzardo: tutte risposte **No**.
-- Tipo di app: app, gratuita (la scelta gratuita/a pagamento non si cambia dopo).
-- App che usa i permessi: rete (invio alla macchina).
+- Permessi: rete (invio alla macchina), vibrazione (tasti).
 
 ## Immagini
 - Icona 512x512: `icone/icona-512.png`.

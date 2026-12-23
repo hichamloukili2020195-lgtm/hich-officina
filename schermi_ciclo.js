@@ -51,7 +51,7 @@
         quoteBox.innerHTML = '';
         const Q = S.quote || [];
         if (!Q.length) return;
-        quoteBox.appendChild(A.info('<b>' + Q.length + ' quote lette.</b> Tocca un campo e poi una quota per scriverla li; senza un campo scelto, un Ø aggiunge un diametro (albero) e i fori aggiungono un gruppo di fori (piastra).'));
+        quoteBox.appendChild(A.info('<b>' + Q.length + ' quote lette.</b> Tocca un campo e poi una quota per scriverla lì; senza un campo scelto, un Ø aggiunge un diametro (albero) e i fori aggiungono un gruppo di fori (piastra).'));
         const chips = el('div', { class: 'chips quote' });
         Q.forEach(q => chips.appendChild(el('button', { class: 'chip quota-' + q.tipo, testo: q.testo, onclick: () => usaQuota(q) })));
         quoteBox.appendChild(chips);
@@ -95,7 +95,7 @@
       if (S.tab === 'albero') {
         A.modulo(pan, [{ id: 'mat', et: 'Materiale', tipo: 'scelta', scelte: () => A.sceltaMateriali() }, { id: 'dg', et: 'Diametro del grezzo', u: 'mm' }, { id: 'lg', et: 'Lunghezza del grezzo', u: 'mm' },
           { id: 'smusso', et: 'Smussi sugli spigoli', u: 'mm' }, { id: 'metodo', et: 'Come', tipo: 'scelta', scelte: [['passate', 'Passate scritte una per una'], ['ciclo', 'Cicli fissi della macchina']] },
-          { id: 'fd', et: 'Foro in asse: diametro', sub: 'vuoto = niente foro', u: 'mm' }, { id: 'fprof', et: 'Foro in asse: profondita', u: 'mm' },
+          { id: 'fd', et: 'Foro in asse: diametro', sub: 'vuoto = niente foro', u: 'mm' }, { id: 'fprof', et: 'Foro in asse: profondità', u: 'mm' },
           { id: 'troncatura', et: 'Tronca il pezzo alla fine', tipo: 'spunta' }], P, cambiato);
         const box = el('div');
         corpo.append(el('div', { class: 'sez', testo: 'Diametri dalla testa verso il mandrino' }), box);
@@ -110,7 +110,7 @@
         const ser = x => x.schema === 'cerchio', gri = x => x.schema === 'griglia', ele = x => x.schema === 'elenco';
         lista(boxF, P.fori, 'Fori', () => [{ id: 'tipo', et: 'Tipo', tipo: 'scelta', scelte: [['foro', 'Foro'], ['maschio', 'Filettato'], ['alesato', 'Alesato (tolleranza)']] },
           { id: 'd', et: 'Diametro (nominale per il filetto)', u: 'mm' }, { id: 'passo', et: 'Passo', u: 'mm', se: x => x.tipo === 'maschio' }, { id: 'toll', et: 'Tolleranza', tipo: 'testo', se: x => x.tipo === 'alesato' },
-          { id: 'passante', et: 'Passante', tipo: 'spunta' }, { id: 'prof', et: 'Profondita', u: 'mm', se: x => !x.passante },
+          { id: 'passante', et: 'Passante', tipo: 'spunta' }, { id: 'prof', et: 'Profondità', u: 'mm', se: x => !x.passante },
           { id: 'schema', et: 'Posizione', tipo: 'scelta', scelte: [['cerchio', 'Su circonferenza'], ['griglia', 'A griglia'], ['elenco', 'Elenco X Y']] },
           { id: 'cx', et: 'Centro X', u: 'mm', se: ser }, { id: 'cy', et: 'Centro Y', u: 'mm', se: ser }, { id: 'dc', et: 'Diametro circonferenza', u: 'mm', se: ser }, { id: 'nf', et: 'Numero fori', se: ser }, { id: 'a', et: 'Angolo primo foro', u: '°', se: ser },
           { id: 'x0', et: 'Primo foro X', u: 'mm', se: gri }, { id: 'y0', et: 'Primo foro Y', u: 'mm', se: gri }, { id: 'nx', et: 'Fori in X', se: gri }, { id: 'ny', et: 'Fori in Y', se: gri }, { id: 'px', et: 'Passo X', u: 'mm', se: gri }, { id: 'py', et: 'Passo Y', u: 'mm', se: gri },
@@ -118,7 +118,7 @@
           () => ({ tipo: 'foro', d: '', passo: '', prof: '', passante: true, toll: '', schema: 'elenco', testo: '', cx: '', cy: '', dc: '', nf: '', a: '0', x0: '', y0: '', nx: '', ny: '', px: '', py: '' }), cambiato);
         lista(boxT, P.tasche, 'Tasca', () => [{ id: 'tipo', et: 'Tipo', tipo: 'scelta', scelte: [['rett', 'Rettangolare'], ['circ', 'Circolare']] },
           { id: 'cx', et: 'Centro X', u: 'mm' }, { id: 'cy', et: 'Centro Y', u: 'mm' }, { id: 'lx', et: 'Lunghezza X', u: 'mm', se: x => x.tipo !== 'circ' }, { id: 'ly', et: 'Larghezza Y', u: 'mm', se: x => x.tipo !== 'circ' },
-          { id: 'r', et: 'Raggio negli angoli', u: 'mm', se: x => x.tipo !== 'circ' }, { id: 'dt', et: 'Diametro', u: 'mm', se: x => x.tipo === 'circ' }, { id: 'prof', et: 'Profondita', u: 'mm' }],
+          { id: 'r', et: 'Raggio negli angoli', u: 'mm', se: x => x.tipo !== 'circ' }, { id: 'dt', et: 'Diametro', u: 'mm', se: x => x.tipo === 'circ' }, { id: 'prof', et: 'Profondità', u: 'mm' }],
           () => ({ tipo: 'rett', cx: '', cy: '', lx: '', ly: '', r: '', dt: '', prof: '' }), cambiato);
       }
       // ----- proposta -----

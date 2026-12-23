@@ -11,7 +11,7 @@
     titolo: 'Simulazione', preferibile: false,
     render(m) {
       const P = A.param.sim;
-      if (!P) { m.appendChild(el('div', { class: 'vuoto', testo: 'Apri o genera un programma, poi premi Simula.' })); return; }
+      if (!P) { m.appendChild(A.vuoto('Apri o genera un programma, poi premi Simula.', 'codice', [['Apri un programma', 'codice', () => A.vai('apri')], ['Prova un esempio', 'galleria', () => A.vai('galleria')]])); return; }
       const r = P.risultato && P.risultato.testo === P.testo ? P.risultato.r : O.eseguiISO(P.testo, { modo: P.modo, vars: P.vars });
       P.risultato = { testo: P.testo, r };
       const sv = A.sezione('simVista');
@@ -48,7 +48,7 @@
       const commentoDi = (i, riga) => (spieg && N ? O.commentoPasso(spieg, riga, ord[i], cnt.get(riga) || 1) : '');
       const b = (svg, et, fn) => el('button', { class: 'icona-pul', 'aria-label': et, html: '<svg viewBox="0 0 24 24" fill="currentColor">' + svg + '</svg>', onclick: fn });
       let k = N, gira = false, timer = null;
-      const vel = el('select', { id: 'f-vel', 'aria-label': 'Velocita' });
+      const vel = el('select', { id: 'f-vel', 'aria-label': 'Velocità' });
       [['r1', 'Reale'], ['r5', 'Reale x5'], ['r20', 'Reale x20'], ['1', 'x1'], ['4', 'x4'], ['16', 'x16'], ['64', 'x64'], ['256', 'x256'], ['1024', 'x1024'], ['4096', 'x4096']].forEach(([v, t]) => vel.appendChild(el('option', { value: v, testo: t })));
       // tempo: secondi alla fine di ogni movimento; fraz = parte del movimento k gia fatta (solo in tempo reale)
       const tcum = new Float64Array(N + 1);
@@ -119,11 +119,11 @@
       if (haComp) {
         const rin = el('input', { id: 'f-raggioComp', inputmode: 'decimal', placeholder: 'raggio', value: sv.raggio || '5', style: 'width:70px', 'aria-label': 'Raggio della fresa' });
         rin.addEventListener('change', () => { sv.raggio = rin.value; r.segmentiCentro = null; A.salva(); A.ridisegna(); });
-        opzRiga.push(...[el('button', { class: 'chip' + (sv.centro ? ' attiva' : ''), testo: sv.centro ? 'Centro fresa: si' : 'Centro fresa (G41/G42)', onclick: () => { sv.centro = !sv.centro; A.salva(); A.ridisegna(); } }), el('span', { class: 'leggenda', style: 'margin:0 4px;align-self:center', testo: 'raggio' }), rin]);
+        opzRiga.push(...[el('button', { class: 'chip' + (sv.centro ? ' attiva' : ''), testo: sv.centro ? 'Centro fresa: sì' : 'Centro fresa (G41/G42)', onclick: () => { sv.centro = !sv.centro; A.salva(); A.ridisegna(); } }), el('span', { class: 'leggenda', style: 'margin:0 4px;align-self:center', testo: 'raggio' }), rin]);
       }
       const conConf = () => !!(conMat() && proOk() && mat.bersaglio && sv.confronto !== false);
-      if (mat && !mat.vuoto && mat.tipo !== 'troppo') opzRiga.push(...[el('button', { class: 'chip' + (conMat() ? ' attiva' : ''), testo: conMat() ? 'Materiale: si' : 'Materiale: no', onclick: () => { sv.materiale = !conMat(); A.salva(); A.ridisegna(); } }),
-        mat.bersaglio && conMat() ? el('button', { class: 'chip' + (conConf() ? ' attiva' : ''), id: 'sim-confronto', testo: conConf() ? 'Confronto col disegno: si' : 'Confronto col disegno: no', onclick: () => { sv.confronto = !conConf(); A.salva(); A.ridisegna(); } }) : null].filter(Boolean));
+      if (mat && !mat.vuoto && mat.tipo !== 'troppo') opzRiga.push(...[el('button', { class: 'chip' + (conMat() ? ' attiva' : ''), testo: conMat() ? 'Materiale: sì' : 'Materiale: no', onclick: () => { sv.materiale = !conMat(); A.salva(); A.ridisegna(); } }),
+        mat.bersaglio && conMat() ? el('button', { class: 'chip' + (conConf() ? ' attiva' : ''), id: 'sim-confronto', testo: conConf() ? 'Confronto col disegno: sì' : 'Confronto col disegno: no', onclick: () => { sv.confronto = !conConf(); A.salva(); A.ridisegna(); } }) : null].filter(Boolean));
       // le opzioni stanno in un pannello che si apre con il pulsante accanto alle viste (la scelta resta)
       const opzBox = el('div', { class: 'chips sim-opz', id: 'sim-opz-box' }, opzRiga);
       opzBox.hidden = !sv.opzAperte;

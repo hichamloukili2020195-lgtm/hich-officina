@@ -188,7 +188,7 @@
     // un filetto (M) scritto dentro un diametro piu grande e nello stesso punto e un foro filettato, non un tratto
     const interni = new Set();
     let foro = null;
-    D.forEach(q => { if (q.tipo !== 'filetto') return; const g = D.find(z => z.tipo === 'diametro' && z.valore > q.d + 1e-6 && Math.abs(pos(z) - pos(q)) < 0.06 && Math.abs(z[asse === 'x' ? 'y' : 'x'] - q[asse === 'x' ? 'y' : 'x']) < 0.15); if (g) { interni.add(q.id); if (!foro) foro = { tipo: 'maschio', d: q.d, passo: q.p }; dubbi.push('Il ' + q.testo + ' sta dentro il Ø' + g.valore + ': lo prendo come foro filettato interno, non come un tratto. Controlla la profondita sul disegno.'); usate.add(q.id); } });
+    D.forEach(q => { if (q.tipo !== 'filetto') return; const g = D.find(z => z.tipo === 'diametro' && z.valore > q.d + 1e-6 && Math.abs(pos(z) - pos(q)) < 0.06 && Math.abs(z[asse === 'x' ? 'y' : 'x'] - q[asse === 'x' ? 'y' : 'x']) < 0.15); if (g) { interni.add(q.id); if (!foro) foro = { tipo: 'maschio', d: q.d, passo: q.p }; dubbi.push('Il ' + q.testo + ' sta dentro il Ø' + g.valore + ': lo prendo come foro filettato interno, non come un tratto. Controlla la profondità sul disegno.'); usate.add(q.id); } });
     let fila = D.filter(q => !interni.has(q.id)).sort((a, b) => pos(a) - pos(b)).map(q => ({ q, d: q.tipo === 'filetto' ? q.d : q.valore, fil: q.tipo === 'filetto' ? q.p : 0, toll: q.toll || '', pos: pos(q) }));
     const unite = [];
     fila.forEach(f => {
@@ -256,7 +256,7 @@
       if (i < fila.length - 1 && fila[i + 1].d > f.d) t.spigolo = smussi[1] ? 'C' + smussi[1].valore : raggi[0] ? 'R' + raggi[0].valore : '';
       return t;
     });
-    for (let i = 1; i < tratti.length; i++) if (tratti[i].d < tratti[i - 1].d) { dubbi.push('Il Ø' + tratti[i].d + ' e piu piccolo del Ø' + tratti[i - 1].d + ' che viene prima: serve una seconda presa, oppure la testa e dall\'altra parte (Inverti).'); break; }
+    for (let i = 1; i < tratti.length; i++) if (tratti[i].d < tratti[i - 1].d) { dubbi.push('Il Ø' + tratti[i].d + ' è più piccolo del Ø' + tratti[i - 1].d + ' che viene prima: serve una seconda presa, oppure la testa è dall\'altra parte (Inverti).'); break; }
     const dMax = Math.max(...tratti.map(t => t.d));
     const lTot = tratti.reduce((s, t) => s + (Number(t.l) || 0), 0);
     return { tratti, grezzo: { dg: barraPer(dMax), lg: Math.ceil(lTot + 15) }, smussoTesta, dubbi, asse, usate: Array.from(usate), testaAllaFine, foro };
@@ -276,7 +276,7 @@
     let lx, ly, cx, cy;
     if (tondo) {
       lx = ly = D[0].valore; cx = cy = lx / 2; usate.add(D[0].id);
-      dubbi.push('Pezzo tondo Ø' + lx + ': nella fresa l\'origine e nell\'angolo del quadrato di ' + lx + ' mm, il centro e X' + r3(cx) + ' Y' + r3(cy) + '. Diametri esterni e foro centrale si fanno al tornio.');
+      dubbi.push('Pezzo tondo Ø' + lx + ': nella fresa l\'origine è nell\'angolo del quadrato di ' + lx + ' mm, il centro è X' + r3(cx) + ' Y' + r3(cy) + '. Diametri esterni e foro centrale si fanno al tornio.');
     } else {
       const orizz = L.filter(q => !q.verticale), vert = L.filter(q => q.verticale);
       lx = orizz[0] ? orizz[0].valore : L[0] ? L[0].valore : NaN;
@@ -336,7 +336,7 @@
       else forme.push({ tipo: 'foro', x: cx, y: cy, d: q.valore, foro: q.toll ? 'alesato' : 'foro', toll: q.toll || undefined, passante: true });
       dubbi.push('Ø' + q.valore + ': scrivi la posizione.');
     });
-    Q.filter(q => q.tipo === 'cava').forEach(q => { usate.add(q.id); dubbi.push('Fresatura ' + q.larghezza + ' profondita ' + q.prof + ': aggiungila come asola larga ' + q.larghezza + ' nel passo Forma, dove va.'); });
+    Q.filter(q => q.tipo === 'cava').forEach(q => { usate.add(q.id); dubbi.push('Fresatura ' + q.larghezza + ' profondità ' + q.prof + ': aggiungila come asola larga ' + q.larghezza + ' nel passo Forma, dove va.'); });
     return { grezzo: { lx: lx > 0 ? lx : '', ly: ly > 0 ? ly : '', lz: lz > 0 ? lz : '', sovraZ: tondo ? 0 : 1, contorna: false }, forme, dubbi, usate: Array.from(usate), tondo };
   }
 

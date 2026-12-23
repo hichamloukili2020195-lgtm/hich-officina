@@ -170,7 +170,7 @@
     if (!entita.length) return { errore: 'Nel file non ho trovato nulla che si possa leggere (rette, archi, cerchi, punti, polilinee).' };
     const sk = Object.keys(saltati);
     if (sk.length) avvisi.push('Non letti: ' + sk.map(t => saltati[t] + ' ' + t).join(', ') + '.');
-    if (fattore !== 1) avvisi.push('Il file e in ' + unita + ': convertito in millimetri.');
+    if (fattore !== 1) avvisi.push('Il file è in ' + unita + ': convertito in millimetri.');
     return { entita, avvisi, unita, saltati };
   }
 

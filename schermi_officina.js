@@ -26,7 +26,7 @@
     titolo: 'Tabella utensili',
     render(m) {
       const L = utensili().slice().sort((a, b) => Number(a.t) - Number(b.t));
-      if (!L.length) m.appendChild(el('div', { class: 'vuoto', html: 'Nessun utensile.<br>Aggiungi i tuoi: poi in Nuovo programma ISO li scegli e si riempiono numero T, diametro e taglienti.' }));
+      if (!L.length) m.appendChild(A.vuoto('Nessun utensile.<br>Aggiungi i tuoi: poi in Nuovo programma ISO li scegli e si riempiono numero T, diametro e taglienti.', 'utensile'));
       const lista = el('div', { class: 'elenco' });
       L.forEach(u => lista.appendChild(el('button', { class: 'elem', onclick: () => { A.param.utensile = u.id; A.vai('utensile'); } }, [
         el('span', { class: 'ic', testo: 'T' + u.t }), el('span', { class: 't' }, [el('b', { testo: A.descrUt(u) }), el('small', { testo: u.note || '' })]),
@@ -55,12 +55,12 @@
       A.modulo(pan, [{ id: 't', et: 'Numero T', sub: 'posto nel magazzino o sulla torretta' }, { id: 'tipo', et: 'Tipo', tipo: 'scelta', scelte: O.UTENSILI },
         { id: 'nome', et: 'Nome', sub: 'es. fresa 3 taglienti alluminio', tipo: 'testo' }, { id: 'd', et: 'Diametro', u: 'mm' },
         { id: 'l', et: 'Lunghezza sporgente', u: 'mm' }, { id: 'z', et: 'Taglienti', u: 'z' }, { id: 'r', et: 'Raggio punta / spigolo', u: 'mm' },
-        { id: 'passo', et: 'Passo (maschio)', u: 'mm', se: x => x.tipo === 'maschio' }, { id: 'note', et: 'Note', tipo: 'testo', largo: true }], v, () => {});
+        { id: 'passo', et: 'Passo', u: 'mm', se: x => x.tipo === 'maschio' || x.tipo === 'insertoFil' }, { id: 'note', et: 'Note', tipo: 'testo', largo: true }], v, () => {});
       m.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul', html: A.icona('salvati') + 'Salva', onclick: () => {
         const t = Math.round(O.num(v.t));
         if (!(t >= 0 && t <= 9999)) { msg.innerHTML = '<p class="errore">Numero T da 0 a 9999.</p>'; return; }
-        if (utensili().some(x => x.id !== u.id && Number(x.t) === t)) { msg.innerHTML = '<p class="errore">Il T' + t + ' e gia nella tabella.</p>'; return; }
-        if (v.tipo !== 'inserto' && !(O.num(v.d) > 0)) { msg.innerHTML = '<p class="errore">Scrivi il diametro.</p>'; return; }
+        if (utensili().some(x => x.id !== u.id && Number(x.t) === t)) { msg.innerHTML = '<p class="errore">Il T' + t + ' è già nella tabella.</p>'; return; }
+        if (!/^(inserto|lamaGole)/.test(v.tipo) && !(O.num(v.d) > 0)) { msg.innerHTML = '<p class="errore">Scrivi il diametro.</p>'; return; }
         Object.assign(u, { t, tipo: v.tipo, nome: String(v.nome || '').trim(), d: O.num(v.d) || '', l: O.num(v.l) || '', z: Math.round(O.num(v.z)) || '', r: O.num(v.r) || '', passo: O.num(v.passo) || '', note: String(v.note || '') });
         A.salva(); A.avviso('Utensile salvato'); A.vai('tabellaUtensili');
       } })]));
@@ -95,7 +95,7 @@
     titolo: 'Pezzi e attrezzaggio',
     render(m) {
       const L = pezzi();
-      if (!L.length) m.appendChild(el('div', { class: 'vuoto', html: 'Nessun pezzo.<br>Un pezzo tiene insieme programmi, utensili, origine, note, foto e misure da controllare.' }));
+      if (!L.length) m.appendChild(A.vuoto('Nessun pezzo.<br>Un pezzo tiene insieme programmi, utensili, origine, note, foto e misure da controllare.', 'galleria'));
       const V = A.sezione('pezziVista');
       if (!['', ...STATI.map(x => x[0])].includes(V.stato)) V.stato = '';
       const cerca = el('input', { type: 'search', id: 'f-cercaPezzi', placeholder: 'Cerca: nome, cliente, commessa, codice, materiale, note', value: V.q || '', 'aria-label': 'Cerca un pezzo', autocomplete: 'off' });
@@ -125,7 +125,7 @@
   };
   /** Etichetta da stampare o salvare: il codice QR con nome, cliente, commessa e codice del pezzo (si legge con qualsiasi lettore). */
   function etichettaQR(p) {
-    const righe = [p.nome || 'Pezzo', p.cliente ? 'Cliente: ' + p.cliente : '', p.commessa ? 'Commessa: ' + p.commessa : '', p.disegno ? 'Disegno: ' + p.disegno : '', p.materiale ? 'Materiale: ' + p.materiale : '', p.quantita ? 'Quantita: ' + p.quantita : ''].filter(Boolean);
+    const righe = [p.nome || 'Pezzo', p.cliente ? 'Cliente: ' + p.cliente : '', p.commessa ? 'Commessa: ' + p.commessa : '', p.disegno ? 'Disegno: ' + p.disegno : '', p.materiale ? 'Materiale: ' + p.materiale : '', p.quantita ? 'Quantità: ' + p.quantita : ''].filter(Boolean);
     const q = O.qrMatrice(righe.join('\n'));
     document.querySelectorAll('.etichetta-qr').forEach(x => x.remove());
     const box = el('div', { class: 'etichetta-qr', role: 'dialog', 'aria-label': 'Etichetta con codice QR', style: 'position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px' });
@@ -154,13 +154,13 @@
       if (!p) { A.vai('pezzi'); return; }
       const pan = el('div', { class: 'pannello' });
       m.append(el('div', { class: 'sez', testo: 'Dati del pezzo' }), pan);
-      A.modulo(pan, [{ id: 'nome', et: 'Nome', tipo: 'testo' }, { id: 'cliente', et: 'Cliente', tipo: 'testo' }, { id: 'commessa', et: 'Commessa / ordine', tipo: 'testo' }, { id: 'stato', et: 'Stato', tipo: 'scelta', scelte: STATI }, { id: 'quantita', et: 'Quantita', sub: 'pezzi da fare', v: 1 }, { id: 'disegno', et: 'Disegno / codice', tipo: 'testo' },
+      A.modulo(pan, [{ id: 'nome', et: 'Nome', tipo: 'testo' }, { id: 'cliente', et: 'Cliente', tipo: 'testo' }, { id: 'commessa', et: 'Commessa / ordine', tipo: 'testo' }, { id: 'stato', et: 'Stato', tipo: 'scelta', scelte: STATI }, { id: 'quantita', et: 'Quantità', sub: 'pezzi da fare', v: 1 }, { id: 'disegno', et: 'Disegno / codice', tipo: 'testo' },
         { id: 'materiale', et: 'Materiale', tipo: 'testo' }, { id: 'grezzo', et: 'Grezzo', sub: 'es. 100 x 60 x 25 oppure D40 x 80', tipo: 'testo' },
         { id: 'origine', et: 'Origine', tipo: 'testo', largo: true }, { id: 'origTipo', et: 'Posizione dell\'origine (schema nel foglio)', tipo: 'scelta', scelte: ORIGINI }, { id: 'fissaggio', et: 'Fissaggio', sub: 'morsa, griffe, attrezzatura...', tipo: 'testo', largo: true }, { id: 'sporg', et: 'Sporgenza dal serraggio', u: 'mm', sub: 'quanto il pezzo esce dalla morsa o dalle griffe' },
         { id: 'note', et: 'Note', tipo: 'area', righe: 4 }], p, () => {});
       m.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul sec', id: 'pezzo-qr', html: A.icona('galleria') + 'Etichetta con codice QR', onclick: () => etichettaQR(p) }),
         el('button', { class: 'pul sec', id: 'pezzo-condividi', html: A.icona('condividi') + 'Condividi la scheda', onclick: () => {
-          const righe = [p.nome || 'Pezzo', p.cliente ? 'Cliente: ' + p.cliente : '', p.commessa ? 'Commessa: ' + p.commessa : '', p.stato ? 'Stato: ' + ((STATI.find(x => x[0] === p.stato) || [])[1] || p.stato) : '', p.quantita ? 'Quantita: ' + p.quantita : '', p.disegno ? 'Disegno / codice: ' + p.disegno : '', p.materiale ? 'Materiale: ' + p.materiale : '', p.grezzo ? 'Grezzo: ' + p.grezzo : '', p.origine ? 'Origine: ' + p.origine : '', p.fissaggio ? 'Fissaggio: ' + p.fissaggio : '', p.note ? 'Note: ' + p.note : '', 'Programmi: ' + (p.programmi || []).map(id => ((A.mem.salvati || []).find(x => x.id === id) || {}).nome).filter(Boolean).join(', ')].filter(Boolean);
+          const righe = [p.nome || 'Pezzo', p.cliente ? 'Cliente: ' + p.cliente : '', p.commessa ? 'Commessa: ' + p.commessa : '', p.stato ? 'Stato: ' + ((STATI.find(x => x[0] === p.stato) || [])[1] || p.stato) : '', p.quantita ? 'Quantità: ' + p.quantita : '', p.disegno ? 'Disegno / codice: ' + p.disegno : '', p.materiale ? 'Materiale: ' + p.materiale : '', p.grezzo ? 'Grezzo: ' + p.grezzo : '', p.origine ? 'Origine: ' + p.origine : '', p.fissaggio ? 'Fissaggio: ' + p.fissaggio : '', p.note ? 'Note: ' + p.note : '', 'Programmi: ' + (p.programmi || []).map(id => ((A.mem.salvati || []).find(x => x.id === id) || {}).nome).filter(Boolean).join(', ')].filter(Boolean);
           A.condividi('scheda-' + String(p.nome || 'pezzo').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.txt', righe.join('\n') + '\n\n(Dati indicativi: controllali prima di lavorare)');
         } })]));
       // programmi collegati
@@ -405,13 +405,13 @@
   /** Controlla il file di copia e ritorna {mem, foto} o {errore}. */
   function leggiCopia(testo) {
     let d;
-    try { d = JSON.parse(String(testo || '').replace(/^﻿/, '')); } catch (e) { return { errore: 'Il file non e una copia di Hich-Officina (JSON non valido).' }; }
-    if (!d || d.app !== 'hich-officina' || !d.mem || typeof d.mem !== 'object') return { errore: 'Il file non e una copia di Hich-Officina.' };
+    try { d = JSON.parse(String(testo || '').replace(/^﻿/, '')); } catch (e) { return { errore: 'Il file non è una copia di Hich-Officina (JSON non valido).' }; }
+    if (!d || d.app !== 'hich-officina' || !d.mem || typeof d.mem !== 'object') return { errore: 'Il file non è una copia di Hich-Officina.' };
     const foto = d.foto && typeof d.foto === 'object' ? d.foto : {};
     // controllo: la copia non deve essere stata modificata, tagliata o rovinata
     let avvertenza = '';
-    if (!d.controllo) avvertenza = 'Questa copia non ha il controllo di integrita (e di una versione vecchia): controlla i numeri qui sotto.';
-    else if (d.controllo !== A.hash(JSON.stringify({ mem: d.mem, foto }))) avvertenza = 'Il file e stato modificato o e rovinato: la somma di controllo non torna. Ripristinarlo puo dare dati sbagliati.';
+    if (!d.controllo) avvertenza = 'Questa copia non ha il controllo di integrità (è di una versione vecchia): controlla i numeri qui sotto.';
+    else if (d.controllo !== A.hash(JSON.stringify({ mem: d.mem, foto }))) avvertenza = 'Il file è stato modificato o è rovinato: la somma di controllo non torna. Ripristinarlo può dare dati sbagliati.';
     return { mem: A.migra(JSON.parse(JSON.stringify(d.mem))), foto, data: d.data, versione: d.versione, avvertenza, danneggiata: !!d.controllo && !!avvertenza };
   }
   O.leggiCopia = leggiCopia;

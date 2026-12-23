@@ -111,7 +111,7 @@ public class MainActivity extends Activity {
                         foto.putExtra(MediaStore.EXTRA_OUTPUT, fotoCamera);
                         startActivityForResult(foto, SCEGLI_INPUT);
                         return true;
-                    } catch (Exception e) { fotoCamera = null; }
+                    } catch (Exception e) { togliFotoVuota(null); }
                 }
                 if (immagini && Build.VERSION.SDK_INT >= 29) {
                     try {
@@ -130,6 +130,14 @@ public class MainActivity extends Activity {
             }
         });
         web.setWebViewClient(new WebViewClient() {
+            /** Il motore delle pagine si e fermato (poca memoria, 3D pesante): si riapre la schermata invece di chiudere l'app. */
+            @Override
+            public boolean onRenderProcessGone(WebView v, android.webkit.RenderProcessGoneDetail d) {
+                if (v == web) { web = null; recreate(); }
+                v.destroy();
+                return true;
+            }
+
             @Override
             public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
                 Uri u = r.getUrl();
@@ -146,6 +154,7 @@ public class MainActivity extends Activity {
         setContentView(web);
         acquisti.avvia();
         margini();
+        tastoIndietro();
         if (stato != null) web.restoreState(stato);
         else web.loadUrl("file:///android_asset/www/index.html" + destinazione(getIntent()));
     }
@@ -173,14 +182,24 @@ public class MainActivity extends Activity {
     @Override
     protected void onSaveInstanceState(Bundle stato) {
         super.onSaveInstanceState(stato);
-        web.saveState(stato);
+        if (web != null) web.saveState(stato);
+    }
+
+    /** Android 13 e successivi: il gesto Indietro arriva da qui (da Android 16 onBackPressed non viene piu chiamato). */
+    private void tastoIndietro() {
+        if (Build.VERSION.SDK_INT < 33) return;
+        getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::indietro);
     }
 
     @Override
     @SuppressWarnings("deprecation")
-    public void onBackPressed() {
-        // Indietro: nell'app si torna alla schermata prima; dalla home si esce
-        web.evaluateJavascript("(window.App && App.attuale && App.attuale() !== 'home') ? (App.indietro(), 'si') : 'no'", v -> {
+    public void onBackPressed() { indietro(); }
+
+    /** Indietro: chiude quello che sta sopra (tastierino, dialogo), poi torna alla schermata prima; dalla home si esce. */
+    private void indietro() {
+        if (web == null) { finish(); return; }
+        web.evaluateJavascript("(window.App && App.tastoIndietro && App.tastoIndietro()) ? 'si' : 'no'", v -> {
             if (v == null || !v.contains("si")) finish();
         });
     }
@@ -315,18 +334,28 @@ public class MainActivity extends Activity {
         }
     }
 
+    private void js(String codice) {
+        runOnUiThread(() -> { if (web != null) web.evaluateJavascript(codice, null); });
+    }
+
     private void rispostaRighe(String json, String errore) {
         final String js = "window.__righeLette && window.__righeLette(" + (json == null ? "null" : json) + "," + (errore == null ? "null" : JSONObject.quote(errore)) + ")";
-        runOnUiThread(() -> web.evaluateJavascript(js, null));
+        js(js);
     }
 
     private void rispostaFoto(String testo, String errore) {
         final String js = "window.__fotoLetta && window.__fotoLetta(" + (testo == null ? "null" : JSONObject.quote(testo)) + "," + (errore == null ? "null" : JSONObject.quote(errore)) + ")";
-        runOnUiThread(() -> web.evaluateJavascript(js, null));
+        js(js);
     }
 
     private void avviso(String t) {
-        runOnUiThread(() -> Toast.makeText(this, t, Toast.LENGTH_LONG).show());
+        // l'avviso lo mostra la pagina (cosi esce nella lingua scelta); se la pagina non c'e, il messaggio di Android
+        runOnUiThread(() -> {
+            if (web == null) { Toast.makeText(this, t, Toast.LENGTH_LONG).show(); return; }
+            web.evaluateJavascript("window.App && App.avviso ? (App.avviso(" + JSONObject.quote(t) + "), 'si') : 'no'", v -> {
+                if (v == null || !v.contains("si")) Toast.makeText(this, t, Toast.LENGTH_LONG).show();
+            });
+        });
     }
 
     @Override
@@ -462,12 +491,14 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void condividi(String nome, String testo) {
+            // un testo molto lungo non passa da un'app all'altra (limite di Android): si condivide come file
+            if (testo.length() > 200000 && Build.VERSION.SDK_INT >= 29) { condividiFile(nome, testo, "text/plain"); return; }
             runOnUiThread(() -> {
                 Intent i = new Intent(Intent.ACTION_SEND);
                 i.setType("text/plain");
                 i.putExtra(Intent.EXTRA_SUBJECT, nome);
                 i.putExtra(Intent.EXTRA_TEXT, testo);
-                startActivity(Intent.createChooser(i, "Condividi " + nome));
+                try { startActivity(Intent.createChooser(i, "Condividi " + nome)); } catch (Exception e) { avviso("Non condiviso: " + e.getMessage()); }
             });
         }
 
@@ -558,7 +589,7 @@ public class MainActivity extends Activity {
                     ok = false;
                 }
                 final String js = "window.__ftpEsito && window.__ftpEsito(" + ok + "," + JSONObject.quote(msg) + ")";
-                runOnUiThread(() -> web.evaluateJavascript(js, null));
+                js(js);
             }).start();
         }
 

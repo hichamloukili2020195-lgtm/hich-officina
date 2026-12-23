@@ -40,7 +40,7 @@ passo('cambio lingua', () => {
 });
 passo('interfaccia', () => {
   try { require.resolve('playwright'); } catch (e) { return { ok: true, nota: 'saltata: manca il browser di prova' }; }
-  return esegui(['prove/ui.js'], { timeout: 900000 });
+  return esegui(['prove/ui_parti.js'], { timeout: 900000 });
 });
 console.log(esito ? '\nPROVE FALLITE' : '\nTUTTO VERDE');
 process.exit(esito);

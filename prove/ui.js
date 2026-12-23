@@ -344,10 +344,10 @@ const server = http.createServer((q, r) => {
   // post-processor: linguaggio della macchina
   await vai('impostazioni');
   await pg.selectOption('#f-postFresa', 'dialogo');
-  ok((await pg.$$eval('#f-postTornio option', o => o.map(x => x.value))).join() === 'iso,cicli,personalizzato', 'il dialogo a testo non e per il tornio');
+  ok((await pg.$$eval('#f-postTornio option', o => o.map(x => x.value))).join() === 'iso,cicli,personalizzato', 'il dialogo a testo non è per il tornio');
   await vai('programma'); await pg.click('.schede button[data-id="fori"]');
   await pg.click('text=Genera programma ISO'); await pg.waitForTimeout(80);
-  ok(/^0 BEGIN PGM /.test(await pg.textContent('.listato div span:nth-child(2)')), 'il listato non e nel linguaggio scelto');
+  ok(/^0 BEGIN PGM /.test(await pg.textContent('.listato div span:nth-child(2)')), 'il listato non è nel linguaggio scelto');
   ok((await pg.textContent('.listato')).includes('CYCL DEF'), 'ciclo di foratura non tradotto');
   await pg.selectOption('#f-ling', 'cicli'); await pg.waitForTimeout(60);
   ok((await pg.textContent('.listato')).includes('MCALL CYCLE'), 'cambio del linguaggio nel listato');
@@ -400,7 +400,8 @@ const server = http.createServer((q, r) => {
   await cercaH('M10', 'Preforo 8,5');
   await cercaH('h7 25', '24,979');
   await cercaH('H7 25', '25,021');
-  await cercaH('acciaio off', 'Acciaio officina');   // a questo punto della prova ci sono i materiali importati
+  await pg.evaluate(() => { const L = App.materiali().slice(); if (!L.some(x => x.n === 'Acciaio officina')) { L.push(Object.assign({}, L[4], { n: 'Acciaio officina' })); App.mem.materiali = L; App.salva(); } });   // un materiale aggiunto da chi usa l'app
+  await cercaH('acciaio off', 'Acciaio officina');
   await cercaH('G83', 'beccate');
   await cercaH('flangia', 'Flangia prova');
   await foto('20-ricerca');
@@ -502,8 +503,8 @@ const server = http.createServer((q, r) => {
   ok((await pg.evaluate(() => App.mem.disegno.punti[4].z)) === '-45', 'lunghezza cambiata e resto spostato');
   await pg.fill('#f-d', '22'); await pg.waitForTimeout(40);
   ok((await pg.evaluate(() => App.mem.disegno.punti[1].x + '/' + App.mem.disegno.punti[2].x)) === '22/22', 'diametro del cilindro cambiato');
-  await pg.click('text=Dividi a meta'); await pg.waitForTimeout(40);
-  ok((await pg.evaluate(() => App.mem.disegno.punti[2].z)) === '-12.5', 'dividi a meta');
+  await pg.click('text=Dividi a metà'); await pg.waitForTimeout(40);
+  ok((await pg.evaluate(() => App.mem.disegno.punti[2].z)) === '-12.5', 'dividi a metà');
   // toccare una linea sul disegno la sceglie (non aggiunge punti)
   const nPunti = await pg.evaluate(() => App.mem.disegno.punti.length);
   await pg.click('text=Adatta');
@@ -610,7 +611,7 @@ const server = http.createServer((q, r) => {
     await pg.click('#lav-avanti'); await pg.waitForTimeout(80);
     await pg.evaluate(() => { const S = App.lavoroStato.S; S.tornio.tratti = []; App.lavoroStato.tutto(); });
     await pg.click('#lav-agg-tratto'); await pg.waitForTimeout(60);
-    ok(await pg.isVisible('.tastierino'), 'tratto nuovo: il tastierino e gia sul diametro');
+    ok(await pg.isVisible('.tastierino'), 'tratto nuovo: il tastierino è già sul diametro');
     await pg.click('.tast-k[aria-label="2"]'); await pg.click('.tast-k[aria-label="0"]'); await pg.click('.tast-k[aria-label="Campo dopo"]'); await pg.waitForTimeout(30);
     await pg.click('.tast-k[aria-label="2"]'); await pg.click('.tast-k[aria-label="5"]'); await pg.click('.tast-k[aria-label="Conferma"]'); await pg.waitForTimeout(40);
     let tr = await pg.evaluate(() => App.lavoroStato.S.tornio.tratti);
@@ -742,7 +743,7 @@ const server = http.createServer((q, r) => {
     ok((await pg.textContent('#schermo')).includes('F9'), 'classe F9');
     await vai('tolleranze'); await pg.fill('#f-libero', 'H12'); await pg.waitForTimeout(60);
     ok((await pg.textContent('#schermo')).includes('210'), 'H12 nella calcolatrice');
-    ok((await pg.$$eval('#f-foro option', x => x.map(o => o.value))).includes('H13') && (await pg.$$eval('#f-alb option', x => x.map(o => o.value))).includes('h14'), 'classi in piu nelle liste');
+    ok((await pg.$$eval('#f-foro option', x => x.map(o => o.value))).includes('H13') && (await pg.$$eval('#f-alb option', x => x.map(o => o.value))).includes('h14'), 'classi in più nelle liste');
     await pg.fill('#f-libero', 'H19'); await pg.waitForTimeout(60);
     ok((await pg.textContent('#schermo')).includes('IT18'), 'grado non valido: messaggio');
     await pg.fill('#f-libero', '');
@@ -781,7 +782,7 @@ const server = http.createServer((q, r) => {
       const resa = 0.2126 * pix(max, 0) + 0.7152 * pix(max, 1) + 0.0722 * pix(max, 2);
       return [Math.round(max), Math.round(somma / (d.length / 4)), Math.round(resa)];
     });
-    ok(lum[2] < 70, 'sotto la velatura anche il punto piu chiaro dello sfondo e scuro: ' + lum.join(','));
+    ok(lum[2] < 70, 'sotto la velatura anche il punto più chiaro dello sfondo e scuro: ' + lum.join(','));
     await vai('home');
   }
 
@@ -807,7 +808,7 @@ const server = http.createServer((q, r) => {
     await pg.click('#rapido [data-z="4"]'); await pg.waitForTimeout(40);
     ok((await pg.evaluate(() => App.sezione('utensili').z)) === '4', 'taglienti');
     await pg.selectOption('#rapido-tipo', 'maschio'); await pg.waitForTimeout(60);
-    ok((await pg.$$eval('#rapido [data-z]', x => x.length)) === 0 && (await pg.textContent('#rapido')).includes('Passo del filetto'), 'maschio: niente taglienti, c\'e il passo');
+    ok((await pg.$$eval('#rapido [data-z]', x => x.length)) === 0 && (await pg.textContent('#rapido')).includes('Passo del filetto'), 'maschio: niente taglienti, c\'è il passo');
     ok((await pg.textContent('#rapido')).includes('fn') || (await pg.textContent('#rapido')).includes('mm/giro'), 'maschio: avanzamento per giro');
     await pg.selectOption('#rapido-tipo', 'fresa'); await pg.waitForTimeout(40);
     // la calcolatrice completa ha gli stessi valori
@@ -855,7 +856,7 @@ const server = http.createServer((q, r) => {
     await pg.click('button[aria-label="Scarta la quota 5"]'); await pg.waitForTimeout(40);
     ok(await pg.$eval('#dd-crea', b => b.disabled), 'ancora quote da controllare');
     await pg.click('#dd-tutte'); await pg.waitForTimeout(60);
-    ok(!(await pg.$eval('#dd-crea', b => b.disabled)), 'tutte controllate: si puo creare');
+    ok(!(await pg.$eval('#dd-crea', b => b.disabled)), 'tutte controllate: si può creare');
     const valori = () => pg.$$eval('.dd-mod .pf-tc-tratto[data-i]', x => x.map(c => ['d', 'l', 'fil', 'toll'].map(k => (c.querySelector('[id^="dd-' + k + '-"]') || {}).value || '').join(':')));
     const pz = (await valori()).join(' | ');
     ok(pz === '20:25:2,5: | 32:20::h6 | 36:15::', 'il pezzo dal disegno, nei campi: ' + pz);
@@ -866,7 +867,7 @@ const server = http.createServer((q, r) => {
     await pg.click('[data-foro="maschio"]'); await pg.waitForTimeout(80);
     await pg.fill('#dd-foro-d', '8'); await pg.dispatchEvent('#dd-foro-d', 'change'); await pg.waitForTimeout(80);
     await pg.fill('#dd-foro-prof', '15'); await pg.dispatchEvent('#dd-foro-prof', 'change'); await pg.waitForTimeout(80);
-    ok(await pg.$('#dd-ripristina'), 'pezzo corretto a mano: c\'e "Ripristina dalle quote"');
+    ok(await pg.$('#dd-ripristina'), 'pezzo corretto a mano: c\'è "Ripristina dalle quote"');
     ok((await pg.textContent('.dd-proposta')).includes('ricavata dal totale'), 'la lunghezza scartata si ricava dal totale, con il dubbio');
     await foto('46-dal-disegno');
     await pg.click('#dd-crea'); await pg.waitForTimeout(200);
@@ -1129,7 +1130,7 @@ const server = http.createServer((q, r) => {
   ok(await pg.$('#f-raggioComp'), 'raggio della compensazione');
   await apriOpz();
   await pg.click('text=Centro fresa (G41/G42)'); await pg.waitForTimeout(250);
-  ok((await pg.textContent('.chips')).includes('Centro fresa: si'), 'centro fresa attivo');
+  ok((await pg.textContent('.chips')).includes('Centro fresa: sì'), 'centro fresa attivo');
   await pg.click('[aria-label="Alla fine"]'); await pg.waitForTimeout(60);
   ok(!(await pg.$('#schermo .errore')), 'simulazione con il centro fresa');
   await largo('centro fresa');
@@ -1137,7 +1138,7 @@ const server = http.createServer((q, r) => {
   // ===== 2.15.0: guanti, contrasto, tablet, recenti =====
   await vai('impostazioni');
   await pg.check('#f-guanti'); await pg.waitForTimeout(40);
-  ok(await pg.evaluate(() => document.body.classList.contains('guanti')), 'modalita guanti');
+  ok(await pg.evaluate(() => document.body.classList.contains('guanti')), 'modalità guanti');
   const dim = await pg.evaluate(() => { const b = document.querySelector('#barra button'); const i = document.querySelector('#schermo .ctrl input, #schermo .ctrl select'); return [b.getBoundingClientRect().height, i ? i.getBoundingClientRect().height : 0, parseFloat(getComputedStyle(document.body).fontSize)]; });
   ok(dim[0] >= 56 && dim[1] >= 44 && dim[2] >= 18, 'bersagli grandi con i guanti: ' + dim.join('/'));
   await largo('guanti');
@@ -1258,7 +1259,7 @@ const server = http.createServer((q, r) => {
   await pg3.click('text=Invia alla macchina'); await pg3.waitForTimeout(80);
   ok(await pg3.$('.dialogo input[type="password"]'), 'la password si chiede');
   await pg3.fill('#f-chiedi', 'pw-di-prova'); await pg3.click('.dialogo button:text-is("OK")'); await pg3.waitForTimeout(80);
-  ok((await pg3.evaluate(() => window.__ftpChiamate[0] && window.__ftpChiamate[0][3])) === 'pw-di-prova' && (await pg3.evaluate(() => App.mem.imp.ftpPassword || '')) === '', 'password usata e non salvata');
+  ok((await pg3.evaluate(() => window.__ftpChiamate[0] && window.__ftpChiamate[0][3])) === 'pw-di-prova' && (await pg3.evaluate(() => App.mem.imp.ftpPassword || '')) === '', 'password usata è non salvata');
   await pg3.click('text=Invia alla macchina'); await pg3.waitForTimeout(60); await pg3.click('.dialogo button:text-is("Annulla")'); await pg3.waitForTimeout(60);
   ok((await pg3.evaluate(() => window.__ftpChiamate.length)) === 1, 'annullando non si invia');
   // esporta e importa: utensili, macro, materiali nel formato di Hich-CAM
@@ -1268,7 +1269,7 @@ const server = http.createServer((q, r) => {
   const fU = fs.readFileSync(await dU.path(), 'utf8');
   const [dM] = await Promise.all([pg3.waitForEvent('download'), pg3.click('text=Materiali (formato di Hich-CAM)')]);
   const fM = JSON.parse(fs.readFileSync(await dM.path(), 'utf8'));
-  ok(Array.isArray(fM.materiali) && fM.materiali.length === 20 && fM.materiali[0].vc > 0, 'materiali nel formato di Hich-CAM');
+  ok(Array.isArray(fM.materiali) && fM.materiali.length === 26 && fM.materiali[0].vc > 0, 'materiali nel formato di Hich-CAM');
   const [dA] = await Promise.all([pg3.waitForEvent('download'), pg3.click('text=Le mie macro')]);
   const fA = fs.readFileSync(await dA.path(), 'utf8');
   await pg3.evaluate(() => { App.mem.tabellaUt = [{ id: 'z', t: 1, tipo: 'puntaMD', d: 5 }]; App.mem.macro = [{ nome: 'Altra', num: 9101, par: [], corpo: 'M99' }]; App.salva(); });
@@ -1277,8 +1278,8 @@ const server = http.createServer((q, r) => {
   await pg3.evaluate(t => App.scambioAnalizza(t), fA); await pg3.click('.pul:text-is("Importa")'); await pg3.waitForTimeout(60);
   ok((await pg3.evaluate(() => App.mem.macro.map(x => x.nome + x.num).join())) === 'Altra9101,Mia9102', 'macro importate e rinumerate');
   await pg3.evaluate(t => App.scambioAnalizza(t), JSON.stringify(fM)); await pg3.click('.pul:text-is("Importa")'); await pg3.waitForTimeout(60);
-  ok((await pg3.evaluate(() => Array.isArray(App.mem.materiali) && App.mem.materiali.length)) === 20, 'materiali importati');
-  await pg3.evaluate(() => App.scambioAnalizza('{ rotto')); ok((await pg3.textContent('#schermo')).includes('non e un JSON valido'), 'file rotto');
+  ok((await pg3.evaluate(() => Array.isArray(App.mem.materiali) && App.mem.materiali.length)) === 26, 'materiali importati');
+  await pg3.evaluate(() => App.scambioAnalizza('{ rotto')); ok((await pg3.textContent('#schermo')).includes('non è un JSON valido'), 'file rotto');
   await ctx3.close();
 
   // lettura da foto: telefono finto che restituisce il testo letto (nel browser la lettura non c'e)
@@ -1307,8 +1308,8 @@ const server = http.createServer((q, r) => {
     // dalla home, subito (senza passare dalle tabelle): G76 ha due schede, fresa e tornio
     await p6.fill('#f-cerca-home', 'G76'); await p6.waitForTimeout(60);
     const ris = await p6.textContent('#schermo');
-    ok(ris.includes('Barenatura fine') && ris.includes('Filettatura a piu passate'), 'ricerca G76 dalla home: fresa e tornio');
-    await p6.click('text=Filettatura a piu passate'); await p6.waitForTimeout(150);
+    ok(ris.includes('Barenatura fine') && ris.includes('Filettatura a più passate'), 'ricerca G76 dalla home: fresa e tornio');
+    await p6.click('text=Filettatura a più passate'); await p6.waitForTimeout(150);
     ok((await p6.evaluate(() => location.hash)) === '#codici', 'la ricerca apre la scheda del codice');
     ok(await p6.isVisible('.cod.aperta[data-cod="G76|t"]') && (await p6.textContent('.cod.aperta')).includes('Si scrive'), 'scheda G76 del tornio aperta');
     ok((await p6.$eval('#barra button.attiva', x => x.dataset.vai)) === 'g-controlla', 'i codici accendono Controlla');
@@ -1455,7 +1456,7 @@ const server = http.createServer((q, r) => {
       for (let d = 40; d <= 90; d += 10) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: pt(d) });
       await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await p5.waitForTimeout(150);
       ok(!(await p5.evaluate(() => App.mem.dalDisegno.prof.asseY)), 'lo zoom con due dita ha fissato l\'asse: ' + (await p5.evaluate(() => App.mem.dalDisegno.prof.asseY)));
-      ok(await p5.isVisible('#pf-zoom'), 'dopo lo zoom c\'e "Vista intera"');
+      ok(await p5.isVisible('#pf-zoom'), 'dopo lo zoom c\'è "Vista intera"');
       await p5.click('#pf-zoom'); await p5.waitForTimeout(100);
     }
     ok((await p5.textContent('.pf-passo li.ora')).includes('asse'), 'primo passo: l\'asse');
@@ -1482,7 +1483,7 @@ const server = http.createServer((q, r) => {
         const r = await p5.$eval('.pf-tela', c => { const q = c.getBoundingClientRect(); return { x: q.left, y: q.top, s: q.width / 1000 }; });
         await p5.touchscreen.tap(r.x + x * r.s, r.y + y * r.s); await p5.waitForTimeout(150);
       };
-      ok(!(await p5.$('#pf-quota.attiva')), 'la modalita quote gialle non deve essere gia accesa');
+      ok(!(await p5.$('#pf-quota.attiva')), 'la modalità quote gialle non deve essere già accesa');
       await toccaT(660, 522);   // il puntino della lunghezza 20, un po' fuori centro come un dito vero
       ok((await p5.textContent('.pf-aiuto')).includes('ora tocca la linea') && await p5.$('#pf-quota.attiva'), 'tocco diretto sul puntino: ' + (await p5.textContent('.pf-aiuto')));
       await toccaT(660, 341);   // la linea del Ø30
@@ -1616,7 +1617,7 @@ const server = http.createServer((q, r) => {
   await pg.click('text=Controlla e simula'); await pg.waitForTimeout(200);
   ok((await pg.textContent('.controllo')).includes('rapido dentro il materiale'), 'urto del rapido nel materiale non segnalato');
   await pg.click('button.pul:text-is("Simula")'); await pg.waitForTimeout(300);
-  ok(await pg.$('.chips .chip:has-text("Materiale: si")'), 'comando del materiale');
+  ok(await pg.$('.chips .chip:has-text("Materiale: sì")'), 'comando del materiale');
   await pg.click('[aria-label="Alla fine"]'); await pg.waitForTimeout(150);
   if (dirFoto) await pg.screenshot({ path: path.join(dirFoto, '32-materiale-3d.png') });
   const con3d = await pg.evaluate(() => !!window.App.webgl3d);
@@ -1648,7 +1649,7 @@ const server = http.createServer((q, r) => {
   await pg.click('.schede button[data-id="xz"]'); await pg.waitForTimeout(150);
   if (dirFoto) await pg.screenshot({ path: path.join(dirFoto, '34-materiale-fronte.png') });
   await apriOpz();
-  await pg.click('.chips .chip:has-text("Materiale: si")'); await pg.waitForTimeout(150);
+  await pg.click('.chips .chip:has-text("Materiale: sì")'); await pg.waitForTimeout(150);
   ok(await pg.$('.chips .chip:has-text("Materiale: no")'), 'materiale spento');
   await pg.click('.chips .chip:has-text("Materiale: no")'); await pg.waitForTimeout(100);
   // tornio
@@ -1746,7 +1747,7 @@ const server = http.createServer((q, r) => {
   ok(await pg.$('#sim-confronto'), 'confronto col disegno nella simulazione del lavoro');
   ok((await pg.textContent('#schermo')).includes('Confronto col disegno'), 'riassunto del confronto');
   // velocita reale e tempo
-  ok((await pg.$$eval('#f-vel option', x => x.map(o => o.value))).includes('r1'), 'velocita reale');
+  ok((await pg.$$eval('#f-vel option', x => x.map(o => o.value))).includes('r1'), 'velocità reale');
   await pg.selectOption('#f-vel', 'r20'); await pg.click('[aria-label="Dall\'inizio"]'); await pg.click('[aria-label="Avvia"]'); await pg.waitForTimeout(600); await pg.click('[aria-label="Pausa"]').catch(() => {});
   ok(/Tempo \d+:\d\d \/ \d+:\d\d/.test(await pg.textContent('.chiamata')), 'tempo che scorre: ' + await pg.textContent('.chiamata'));
   // tocco su una riga del programma e riga dopo
@@ -1796,7 +1797,7 @@ const server = http.createServer((q, r) => {
     const gruppi = {};
     for (const g of ['g-disegna', 'g-controlla', 'g-calcola', 'g-archivio']) { await vai(g); await pg.waitForTimeout(60); gruppi[g] = await pg.$$eval('#schermo .tessera', x => x.map(b => b.dataset.vai)); }
     const tutte = [].concat(...Object.values(gruppi));
-    ok(tutte.length === new Set(tutte).size, 'voci ripetute in piu gruppi: ' + JSON.stringify(gruppi));
+    ok(tutte.length === new Set(tutte).size, 'voci ripetute in più gruppi: ' + JSON.stringify(gruppi));
     ok(['lavoro', 'cad', 'disegno', 'dalDisegno', 'ciclo', 'programma', 'macro'].every(v => gruppi['g-disegna'].includes(v)), 'gruppo Disegna: ' + gruppi['g-disegna']);
     ok(['apri', 'salvati', 'galleria'].every(v => gruppi['g-controlla'].includes(v)), 'gruppo Controlla: ' + gruppi['g-controlla']);
     ok(['calcoli', 'tolleranze', 'tabelle', 'angolo', 'materiali'].every(v => gruppi['g-calcola'].includes(v)), 'gruppo Calcoli: ' + gruppi['g-calcola']);
@@ -1941,6 +1942,7 @@ const server = http.createServer((q, r) => {
 
   // ===== 2.38.0: Finestra, Modifica, layer, DXF =====
   {
+    await vai('cad'); await pg.waitForTimeout(80);
     await pg.evaluate(() => { const c = App.cadStato; c.S.entita = [
       { id: 1, tipo: 'rett', x0: 0, y0: 0, x1: 40, y1: 20, r: 0, lav: [{ op: 'contorno', prof: 5, lato: 'esterno' }] },
       { id: 2, tipo: 'cerchio', cx: 10, cy: 10, r: 3, lav: [{ op: 'foro', passante: true }] },
@@ -2365,7 +2367,7 @@ const server = http.createServer((q, r) => {
     const p3 = await ctx.newPage();
     await p3.goto(url); await p3.waitForTimeout(300);
     ok(!(await p3.evaluate(() => !!window.THREE)), 'three.js caricato all\'avvio: deve arrivare solo con la vista 3D');
-    ok(!(await p3.$('script[src="three.min.js"]')), 'script della vista 3D gia presente all\'avvio');
+    ok(!(await p3.$('script[src="three.min.js"]')), 'script della vista 3D già presente all\'avvio');
     await p3.close();
   }
 
@@ -2456,7 +2458,7 @@ const server = http.createServer((q, r) => {
     ok(sbloc > 0, 'Pro: dopo l\'acquisto i cicli del tornio non si simulano');
     // Google Play non raggiungibile ("incerto"): vale l'ultimo acquisto riconosciuto; mai riconosciuto: chiuso
     await pp.evaluate(() => window.__proCambiato('incerto', ''));
-    ok(await pp.evaluate(() => App.pro.attivo()), 'Pro: senza rete l\'acquisto gia fatto deve valere');
+    ok(await pp.evaluate(() => App.pro.attivo()), 'Pro: senza rete l\'acquisto già fatto deve valere');
     await pp.evaluate(() => { window.__proCambiato('no', ''); window.__proCambiato('incerto', ''); });
     ok(!(await pp.evaluate(() => App.pro.attivo())), 'Pro: dopo un rimborso (no) resta attivo');
     ok(!errP.length, 'Pro: errori nella pagina: ' + errP.join(' | '));
@@ -2484,7 +2486,7 @@ const server = http.createServer((q, r) => {
     ok(sug.f.includes('G81') && sug.f.includes('G83') && !sug.f.includes('G1'), 'suggerimenti G8 fresa: ' + sug.f.join());
     ok(sug.t.includes('G71') && !sug.t.includes('G81'), 'suggerimenti G7 tornio: ' + sug.t.join());
     ok(sug.m.includes('M03') || sug.m.includes('M3') || sug.m.length > 2, 'suggerimenti M: ' + sug.m.join());
-    ok(sug.no === 0, 'suggerimenti per una lettera che non e G o M');
+    ok(sug.no === 0, 'suggerimenti per una lettera che non è G o M');
     await vai('apri'); await pg.waitForTimeout(80);
     await pg.fill('#f-testo', ['%', 'O0010', 'G21 G90 G17', 'T1 M6 (FRESA D10)', 'S2000 M3', 'G0 X0 Y0 Z5', 'G1 Z-2', 'G0 Z50', 'M30', '%'].join('\n'));
     await pg.waitForSelector('#schermo .cm-editor', { timeout: 5000 }).catch(() => {});
@@ -2527,6 +2529,54 @@ const server = http.createServer((q, r) => {
     ok(r.pulAlti, 'i pulsanti sono alti almeno 44 px');
     ok(r.anim === 'entra', 'la schermata entra con dissolvenza');
     await largo('home dopo i ritocchi');
+  }
+
+  // ===== 2.65.0: pronti per il lancio =====
+  {
+    // tasto indietro del telefono: prima chiude quello che sta sopra, poi torna indietro; in home lascia uscire
+    await vai('home'); await vai('calcoli'); await pg.waitForTimeout(60);
+    await pg.click('#b-cerca'); await pg.waitForTimeout(60);
+    ok(await pg.$('.cerca-globale'), 'ricerca aperta');
+    ok(await pg.evaluate(() => App.tastoIndietro()) === true && !(await pg.$('.cerca-globale')), 'indietro chiude la ricerca');
+    ok((await pg.evaluate(() => location.hash)) === '#calcoli', 'e resta sulla schermata');
+    const risposta = pg.evaluate(() => App.conferma('Prova?')); await pg.waitForTimeout(60);
+    ok(await pg.$('.dialogo'), 'conferma aperta');
+    await pg.evaluate(() => App.tastoIndietro());
+    ok((await risposta) === false && !(await pg.$('.dialogo')), 'indietro sulla conferma vale No');
+    await pg.evaluate(() => App.tastoIndietro()); await pg.waitForTimeout(120);
+    await vai('home');
+    ok((await pg.evaluate(() => App.tastoIndietro())) === false, 'in home il tasto indietro esce dall\'app');
+
+    // titoli interi su ogni schermata, anche su un telefono da 320 pixel; nessun testo dei pulsanti tagliato
+    const c = await b.newContext({ viewport: { width: 320, height: 640 }, isMobile: true, hasTouch: true });
+    const p = await c.newPage(); p.on('pageerror', e => errori.push('pagina: ' + e.message));
+    await p.goto(url);
+    const tagliati = await p.evaluate(async () => {
+      const out = [], h = document.querySelector('header h1');
+      for (const k of App.MENU.map(x => x[0]).concat(['impostazioni', 'materiali', 'tabellaUtensili'])) {
+        location.hash = k; await new Promise(r => setTimeout(r, 45));
+        if (h.scrollHeight > h.clientHeight + 2 || h.scrollWidth > h.clientWidth + 1) out.push(k + ': ' + h.textContent);
+        if (document.documentElement.scrollWidth > innerWidth + 1) out.push(k + ' scorre in orizzontale');
+      }
+      return out;
+    });
+    ok(!tagliati.length, 'titoli interi a 320 px: ' + tagliati.join(' | '));
+    // schermate vuote: dicono cosa fare e il pulsante funziona
+    await p.evaluate(() => { location.hash = 'simula'; }); await p.waitForTimeout(100);
+    ok(await p.$('.vuoto.grande .pul'), 'simulazione vuota: c\'e il pulsante per cominciare');
+    await p.click('.vuoto.grande .pul'); await p.waitForTimeout(100);
+    ok((await p.evaluate(() => location.hash)) === '#apri', 'il pulsante apre Controlla un programma');
+    // tema chiaro: il testo del primo ingresso si legge (bianco sul blu)
+    await p.evaluate(() => { App.mem.imp = Object.assign({}, App.mem.imp || {}, { tema: 'chiaro' }); App.salva(); }); await p.waitForTimeout(400); await p.reload(); await p.evaluate(() => { location.hash = 'home'; }); await p.waitForTimeout(150);
+    const chiaro = await p.evaluate(() => { const e = document.querySelector('.ingresso.primo'), s = getComputedStyle(e); return { tema: document.documentElement.getAttribute('data-theme'), sfondo: s.backgroundImage, testo: s.color }; });
+    ok(chiaro.tema === 'light' && /rgb\(31, 102, 240\)/.test(chiaro.sfondo) && chiaro.testo === 'rgb(255, 255, 255)', 'tema chiaro, ingresso Disegna: ' + JSON.stringify(chiaro));
+    // interruttori tutti della stessa misura
+    await p.evaluate(() => { location.hash = 'impostazioni'; }); await p.waitForTimeout(120);
+    const mis = await p.$$eval('.interr input[type=checkbox]', x => [...new Set(x.filter(e => e.offsetParent).map(e => { const r = e.getBoundingClientRect(); return Math.round(r.width) + 'x' + Math.round(r.height); }))]);
+    ok(mis.length === 1 && mis[0] === '48x28', 'interruttori uguali: ' + mis.join());
+    // i numeri grandi si leggono senza il punto delle migliaia (22.932 sembra 22,932)
+    ok((await p.evaluate(() => App.fmt(22932, 0) + ' ' + App.fmt(1234.5, 2))) === '22932 1234,5', 'numeri senza separatore delle migliaia');
+    await c.close();
   }
 
   if (process.env.LINGUA_RACCOGLI) { await new Promise(r => setTimeout(r, 600)); fs.writeFileSync(process.env.LINGUA_RACCOGLI, JSON.stringify([...testiVisti].sort(), null, 1)); }

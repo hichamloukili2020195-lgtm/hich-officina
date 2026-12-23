@@ -69,7 +69,7 @@ Legenda: **C** = c'e, **P** = c'e in parte, **M** = manca.
 | Tasca con isole, incisione di testo | C (2.41.0) |
 | Tornio: G71/G70, G72, G74, G75, G76, gole, filetti, sfacciatura, compensazione inserto | C |
 | Simulazione animata con rimozione materiale, collisioni, rapidi evidenziati | C (tempo reale, urti con morsa/mandrino/portautensile, confronto col disegno) |
-| Post-processor: Fanuc, Haas, Siemens, Heidenhain, Mazak, personalizzato | P (ISO "compatibile Fanuc e simili", cicli a nome Siemens, dialogo Heidenhain; mancano Haas, Mazak e il profilo personalizzabile) |
+| Post-processor: ISO, cicli a nome, dialogo, personalizzato | P (tre linguaggi; manca il profilo personalizzabile) |
 | Stima tempo e lunghezze | C (tempo; lunghezza dei percorsi nei riassunti) |
 | Editor G-code con evidenziazione e backplot da G-code importato | C (listato colorato, simulazione di qualsiasi programma ISO) |
 
@@ -123,7 +123,7 @@ Il piano **non** riscrive l'app in Compose: parte da quello che c'e e colma i vu
 | 1 | **Grafica**: target piu grandi e numeri monospace ovunque; navigazione in basso a 5 voci (Home, CAD, CAM, Calcoli, Archivio); feedback aptico (ponte Android); riordino della simulazione (barra unica, comandi raccolti); italiano e inglese con file di testi | alta | M (lingue: A) |
 | 2 | **CAD**: doppio tap = adatta, pressione lunga = menu, lente sotto il dito, snap completo (punto medio, intersezione, tangente), polari ed espressioni nel tastierino, arco 3 modalita, offset/specchia/ruota/scala/serie, layer, selezione a finestra, quote guida con vincoli base, struttura spaziale e misura a 60 fps | alta | A |
 | 3 | **Esportazioni**: DXF in e out, PDF e PNG del disegno quotato, QR di condivisione | media | M-A (DXF: serve un lettore scritto da noi, senza librerie) |
-| 4 | **CAM**: tasca con isole, incisione di testo, post-processor Haas e Mazak e profilo personalizzabile | media | M-A |
+| 4 | **CAM**: tasca con isole, incisione di testo, altri post-processor e profilo personalizzabile | media | M-A |
 | 5 | **Officina**: durezze HRC/HB/HV, equivalenze dei materiali, tolleranze ISO complete (servono le tue tabelle), archivio con ricerca per cliente e codice | media | M |
 | 6 | **Prestazioni e solidita**: misura con migliaia di entita, caricamento a richiesta di three.js, divisione dei file lunghi, prove sul tocco vero con i tester | alta | M |
 
@@ -134,6 +134,6 @@ Regole che resto a rispettare: prima la prova che fissa il comportamento, poi la
 1. **Compose o no?** La tua richiesta parte da Android nativo con Jetpack Compose e Material 3. L'app e web dentro una WebView, con circa 10.000 righe di logica e interfaccia e 400 controlli automatici. Riscriverla in Compose significherebbe rifare tutto da capo (mesi, e il test chiuso di Google Play ripartirebbe da zero). **Consiglio: restare sul web**, rifare la grafica in stile Material 3 con il nostro CSS, e tenere Android solo come contenitore. Dimmi se vuoi davvero la riscrittura.
 2. **Lingue**: inglese solo, o altre? Ogni lingua costa un file di testi da mantenere a ogni versione.
 3. **DXF**: va bene un lettore e scrittore scritto da noi (linee, archi, cerchi, polilinee, testi) senza librerie? E piu lento ma rispetta la regola delle librerie.
-4. **Post-processor**: Haas e Mazak vanno scritti come "compatibile con controlli ..." (eccezione ai nomi di marca gia decisa). Confermi?
+4. **Post-processor**: gli altri controlli vanno scritti come "compatibile con controlli ..." (eccezione ai nomi di marca gia decisa). Confermi?
 5. **Priorita**: partiamo dalla Fase 1 (grafica e navigazione) o dalla Fase 2 (CAD)? Io consiglio 1 poi 2, con un rilascio per fase.
 6. **Test chiuso**: ogni versione nuova carica un AAB nuovo; durante i 14 giorni di test e meglio non cambiare troppo la grafica. Vuoi aspettare la fine del test per le fasi grosse?

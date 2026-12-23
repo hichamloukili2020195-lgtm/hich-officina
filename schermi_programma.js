@@ -5,32 +5,32 @@
 
   // ----- lavorazioni -----
   const MAT = { id: 'mat', et: 'Materiale', tipo: 'scelta', scelte: () => A.sceltaMateriali() };
-  const dalMat = 'dal materiale, si puo cambiare';
+  const dalMat = 'dal materiale, si può cambiare';
   const FRESA = {
     spianatura: { t: 'Spianatura', campi: [
       { id: 'lx', et: 'Lunghezza pezzo X', u: 'mm', v: 100 }, { id: 'ly', et: 'Larghezza pezzo Y', u: 'mm', v: 60 },
       { id: 'prof', et: 'Sovrametallo da togliere', u: 'mm', v: 2 }] },
     contorno: { t: 'Contornatura esterna', campi: [
       { id: 'lx', et: 'Lunghezza pezzo X', u: 'mm', v: 80 }, { id: 'ly', et: 'Larghezza pezzo Y', u: 'mm', v: 50 },
-      { id: 'prof', et: 'Profondita', u: 'mm', v: 10 }, { id: 'sovra', et: 'Sovrametallo di finitura', u: 'mm', v: 0.2 },
+      { id: 'prof', et: 'Profondità', u: 'mm', v: 10 }, { id: 'sovra', et: 'Sovrametallo di finitura', u: 'mm', v: 0.2 },
       { id: 'finitura', et: 'Passata di finitura', tipo: 'spunta', v: true }] },
     tasca: { t: 'Tasca rettangolare', campi: [
       { id: 'cx', et: 'Centro X', u: 'mm', v: 0 }, { id: 'cy', et: 'Centro Y', u: 'mm', v: 0 },
       { id: 'lx', et: 'Lunghezza tasca X', u: 'mm', v: 60 }, { id: 'ly', et: 'Larghezza tasca Y', u: 'mm', v: 40 },
-      { id: 'prof', et: 'Profondita', u: 'mm', v: 10 }, { id: 'sovra', et: 'Sovrametallo di finitura', u: 'mm', v: 0.2 },
+      { id: 'prof', et: 'Profondità', u: 'mm', v: 10 }, { id: 'sovra', et: 'Sovrametallo di finitura', u: 'mm', v: 0.2 },
       { id: 'finitura', et: 'Passata di finitura', tipo: 'spunta', v: true }] },
     profilo: { t: 'Profilo libero (G41/G42)', profilo: 'fresa', campi: [
       { id: 'chiuso', et: 'Profilo chiuso', tipo: 'spunta', v: true },
       { id: 'lato', et: 'Lato della fresa', tipo: 'scelta', scelte: [['esterno', 'Esterno (pezzo dentro)'], ['interno', 'Interno (tasca)'], ['sinistra', 'A sinistra (G41), aperto'], ['destra', 'A destra (G42), aperto'], ['centro', 'Sul profilo, senza compensazione']] },
-      { id: 'prof', et: 'Profondita', u: 'mm', v: 10 }] },
+      { id: 'prof', et: 'Profondità', u: 'mm', v: 10 }] },
     tascaCircolare: { t: 'Tasca circolare a elica', campi: [
       { id: 'cx', et: 'Centro X', u: 'mm', v: 0 }, { id: 'cy', et: 'Centro Y', u: 'mm', v: 0 },
-      { id: 'dt', et: 'Diametro tasca', u: 'mm', v: 40 }, { id: 'prof', et: 'Profondita', u: 'mm', v: 10 },
+      { id: 'dt', et: 'Diametro tasca', u: 'mm', v: 40 }, { id: 'prof', et: 'Profondità', u: 'mm', v: 10 },
       { id: 'sovra', et: 'Sovrametallo di finitura', u: 'mm', v: 0.2 }, { id: 'finitura', et: 'Passata di finitura', tipo: 'spunta', v: true }] },
     asola: { t: 'Asola', campi: [
       { id: 'x1', et: 'Centro iniziale X', u: 'mm', v: 0 }, { id: 'y1', et: 'Centro iniziale Y', u: 'mm', v: 0 },
       { id: 'x2', et: 'Centro finale X', u: 'mm', v: 40 }, { id: 'y2', et: 'Centro finale Y', u: 'mm', v: 0 },
-      { id: 'w', et: 'Larghezza asola', u: 'mm', v: 12 }, { id: 'prof', et: 'Profondita', u: 'mm', v: 6 }] },
+      { id: 'w', et: 'Larghezza asola', u: 'mm', v: 12 }, { id: 'prof', et: 'Profondità', u: 'mm', v: 6 }] },
     filettoFresa: { t: 'Filetto a fresa', campi: [
       { id: 'tipoFil', et: 'Filetto', tipo: 'scelta', scelte: [['interno', 'Interno (madrevite)'], ['esterno', 'Esterno (vite)']] },
       { id: 'cx', et: 'Centro X', u: 'mm', v: 0 }, { id: 'cy', et: 'Centro Y', u: 'mm', v: 0 },
@@ -65,8 +65,8 @@
       { id: 'q', et: 'Beccata sul raggio', u: 'mm', v: 3 }] },
     foratura: { t: 'Foratura in asse', campi: [
       { id: 'dg', et: 'Diametro esterno pezzo', u: 'mm', v: 50 }, { id: 'dpunta', et: 'Diametro punta', u: 'mm', v: 20 },
-      { id: 'prof', et: 'Profondita (punta compresa)', u: 'mm', v: 40 }, { id: 'q', et: 'Beccata', sub: 'vuoto = tutta in una volta', u: 'mm', v: 10 },
-      { id: 'tipoPunta', et: 'Punta', tipo: 'scelta', scelte: [['puntaMD', 'Metallo duro'], ['puntaIns', 'A inserti']] }, { id: 'metodo', et: 'Come', tipo: 'scelta', scelte: [['passate', 'Passate scritte una per una'], ['ciclo', 'Ciclo fisso della macchina']] }] },
+      { id: 'prof', et: 'Profondità (punta compresa)', u: 'mm', v: 40 }, { id: 'q', et: 'Beccata', sub: 'vuoto = tutta in una volta', u: 'mm', v: 10 },
+      { id: 'tipoPunta', et: 'Punta', tipo: 'scelta', scelte: [['puntaMD', 'Metallo duro'], ['puntaHSS', 'HSS-Co'], ['puntaIns', 'A inserti']] }, { id: 'metodo', et: 'Come', tipo: 'scelta', scelte: [['passate', 'Passate scritte una per una'], ['ciclo', 'Ciclo fisso della macchina']] }] },
     filetto: { t: 'Filetto esterno', campi: [
       { id: 'tipoFil', et: 'Profilo', tipo: 'scelta', scelte: [['metrico', 'Metrico 60°'], ['trapezio', 'Trapezio 30°']] },
       { id: 'd', et: 'Diametro nominale', sub: 'a Z0', u: 'mm', v: 20 }, { id: 'd2', et: 'Diametro alla fine', sub: 'per il conico; vuoto = cilindrico', u: 'mm', v: '' },
@@ -77,7 +77,7 @@
       { id: 'l', et: 'Lunghezza filetto da Z0', u: 'mm', v: 20 }, { id: 'n', et: 'Numero passate', v: 8 },
       { id: 'dg', et: 'Diametro esterno pezzo', u: 'mm', v: 50 }] }
   };
-  const UT_FORI = [['centrino', 'Centrino'], ['puntaMD', 'Punta in metallo duro'], ['puntaIns', 'Punta a inserti'], ['alesatore', 'Alesatore'],
+  const UT_FORI = [['centrino', 'Centrino'], ['puntaMD', 'Punta in metallo duro'], ['puntaHSS', 'Punta HSS-Co'], ['puntaIns', 'Punta a inserti'], ['alesatore', 'Alesatore'],
     ['bareno', 'Bareno'], ['maschio', 'Maschio'], ['lamatore', 'Lamatore'], ['smussatore', 'Smussatore 90°']];
   const CICLI = [['auto', 'Automatico'], ['G81', 'G81 foratura'], ['G82', 'G82 con sosta'], ['G83', 'G83 a beccate'], ['G73', 'G73 rompitruciolo'],
     ['G84', 'G84 maschiatura'], ['G85', 'G85 alesatura'], ['G86', 'G86 barenatura']];
@@ -85,7 +85,7 @@
     if (t === 'maschio') return 'G84';
     if (t === 'alesatore' || t === 'bareno') return 'G85';
     if (t === 'lamatore' || t === 'smussatore') return 'G82';
-    if (t === 'puntaMD' && prof > 3 * d) return 'G83';
+    if ((t === 'puntaMD' || t === 'puntaHSS') && prof > 3 * d) return 'G83';
     return 'G81';
   }
 
@@ -160,7 +160,7 @@
   // ----- costruzione del programma dai valori -----
   // Vc e avanzamento sono campi veri: si riempiono dal materiale quando cambiano materiale, utensile, diametro o
   // lavorazione; poi si possono correggere a mano. I giri e l'avanzamento al minuto vengono da li.
-  const giriDa = (vc, d, nmax) => (vc > 0 && d > 0 ? Math.min(nmax, Math.max(100, Math.round(1000 * vc / (Math.PI * d) / 10) * 10)) : NaN);
+  const giriDa = (vc, d, nmax) => (vc > 0 && d > 0 ? O.giriArrot(vc, d, nmax) : NaN);
   const r3 = x => (isFinite(x) ? Math.round(x * 1000) / 1000 : '');
   /** I valori di taglio dal materiale per la scheda e la lavorazione di adesso. */
   function autoTaglio(tab, v) {
@@ -198,7 +198,7 @@
     if (tab === 'fresa') {
       const giri = giriDa(n.vc, n.d, I.nmaxFresa), avanz = Math.round(n.fz * (n.z || 1) * giri);
       const ap = n.ap > 0 ? Math.min(n.ap, n.prof || n.ap) : n.prof, ae = n.ae > 0 ? n.ae : 50;
-      if (!(giri > 0)) return { errore: 'Scrivi la velocita di taglio Vc e il diametro della fresa.', righe: [], percorso: [], avvisi: [] };
+      if (!(giri > 0)) return { errore: 'Scrivi la velocità di taglio Vc e il diametro della fresa.', righe: [], percorso: [], avvisi: [] };
       if (!(avanz > 0)) return { errore: 'Scrivi l\'avanzamento al dente fz.', righe: [], percorso: [], avvisi: [] };
       const cF = Object.assign({}, n, comuni, { nome: comuni.nome || FRESA[op].t, n: giri, f: avanz, ap, ae, finitura: v.finitura, chiuso: v.chiuso, lato: v.lato, tipoFil: v.tipoFil, punti: op === 'profilo' ? puntiNum(v, false) : undefined });
       const r = O.gcodeFresa(op, cF);
@@ -211,11 +211,11 @@
       const tipo = v.tipoUt || 'puntaMD';
       const giri = giriDa(n.vc, n.d, I.nmaxFresa);
       const avanz = tipo === 'maschio' ? Math.round((n.passo || 0) * giri) : Math.round((n.fn || 0) * giri);
-      if (!(giri > 0)) return { errore: 'Scrivi la velocita di taglio Vc e il diametro.', righe: [], percorso: [], avvisi: [] };
+      if (!(giri > 0)) return { errore: 'Scrivi la velocità di taglio Vc e il diametro.', righe: [], percorso: [], avvisi: [] };
       if (!(avanz > 0)) return { errore: tipo === 'maschio' ? 'Scrivi il passo del maschio.' : 'Scrivi l\'avanzamento al giro.', righe: [], percorso: [], avvisi: [] };
       const punti = O.schemaFori(Object.assign({}, n, { tipo: v.schema || 'cerchio', testo: v.testo, n: n.nf }));
       let prof = n.prof;
-      const coni = { puntaMD: 70, centrino: 0, puntaIns: 0 };
+      const coni = { puntaMD: 70, puntaHSS: 59, centrino: 0, puntaIns: 0 };
       if (v.conPunta && coni[tipo] > 0 && n.d > 0) prof += n.d / (2 * Math.tan(coni[tipo] * Math.PI / 180));
       const ciclo = v.ciclo && v.ciclo !== 'auto' ? v.ciclo : cicloAuto(tipo, prof, n.d);
       const cF = Object.assign({}, comuni, { nome: comuni.nome || 'FORATURA', n: giri, f: avanz, punti, prof, ciclo, q: n.q, d: n.d });
@@ -271,7 +271,7 @@
         const u = v.punti[v.punti.length - 1] || {};
         v.punti.push(tornio ? { x: u.x || '0', z: String((O.num(u.z) || 0) - 10) } : { x: String((O.num(u.x) || 0) + 10), y: u.y || '0' }); A.salva(); disegna(); alCambio();
       } })]));
-      box.appendChild(el('p', { class: 'leggenda', style: 'margin:4px 2px 8px', testo: 'Il tratto dice come si arriva al punto; raccordo e smusso stanno nello spigolo del punto (tra due rette).' + (tornio ? ' Il primo punto e l\'inizio della finitura (es. X0 Z0).' : '') }));
+      box.appendChild(el('p', { class: 'leggenda', style: 'margin:4px 2px 8px', testo: 'Il tratto dice come si arriva al punto; raccordo e smusso stanno nello spigolo del punto (tra due rette).' + (tornio ? ' Il primo punto è l\'inizio della finitura (es. X0 Z0).' : '') }));
     };
     disegna();
   }
@@ -286,7 +286,7 @@
     const punti = O.schemaFori(Object.assign({}, n, { tipo: v.schema || 'cerchio', testo: v.testo, n: n.nf }));
     if (!punti.length) return 'Scrivi dove sono i fori.';
     if (!(n.d > 0)) return 'Scrivi il diametro.';
-    if (!['puntaMD', 'maschio', 'alesatore', 'bareno'].includes(tipo)) return 'Per il foro completo scegli come utensile finale una punta, un maschio, un alesatore o un bareno.';
+    if (!['puntaMD', 'puntaHSS', 'maschio', 'alesatore', 'bareno'].includes(tipo)) return 'Per il foro completo scegli come utensile finale una punta, un maschio, un alesatore o un bareno.';
     const fil = tipo === 'maschio' ? O.filetto(n.d, n.passo || 1) : null;
     const dPre = tipo === 'maschio' ? fil.preforo : tipo === 'alesatore' ? n.d - (n.d <= 10 ? 0.2 : 0.3) : tipo === 'bareno' ? n.d - 0.5 : n.d;
     const tab = A.tabellaUt ? A.tabellaUt() : [];
@@ -299,14 +299,16 @@
     };
     const c = n.d < 10 ? 0.5 : 1;
     const dCen = Math.min(dPre, 10);
+    const pT = tipo === 'puntaHSS' || (tipo !== 'puntaMD' && tab.some(x => x.tipo === 'puntaHSS' && Math.abs(O.num(x.d) - dPre) < 0.05) && !tab.some(x => x.tipo === 'puntaMD' && Math.abs(O.num(x.d) - dPre) < 0.05)) ? 'puntaHSS' : 'puntaMD';   // la punta del preforo: HSS se in tabella c'e quella
+    const finale = tipo === 'puntaMD' || tipo === 'puntaHSS';
     const out = [];
-    const tCen = tDa('centrino', 0, 2), tPun = tDa('puntaMD', dPre, 3), tSm = tDa('smussatore', 0, 4), tFin = O.num(v.t) || 5;
+    const tCen = tDa('centrino', 0, 2), tPun = tDa(pT, dPre, 3), tSm = tDa('smussatore', 0, 4), tFin = O.num(v.t) || 5;
     out.push(fase('centrino', 10, dCen / 2, tCen, null, 'Centrino D' + fmt(dCen)));
     const profPunta = n.prof + (tipo === 'maschio' ? 2 * (n.passo || 1) : 0);
-    out.push(fase('puntaMD', dPre, profPunta + dPre / (2 * Math.tan(70 * Math.PI / 180)), tipo === 'puntaMD' ? tFin : tPun, null, 'Punta D' + fmt(dPre)));
+    out.push(fase(pT, dPre, profPunta + dPre / (2 * Math.tan((pT === 'puntaHSS' ? 59 : 70) * Math.PI / 180)), finale ? tFin : tPun, null, 'Punta D' + fmt(dPre)));
     const dSm = (tipo === 'maschio' ? n.d : n.d) + 2 * c;
     out.push(fase('smussatore', 16, dSm / 2, tSm, { ciclo: 'G82' }, 'Smusso ' + fmt(c) + 'x45°'));
-    if (tipo !== 'puntaMD') out.push(fase(tipo, n.d, n.prof, tFin, null, (tipo === 'maschio' ? 'Maschio M' + fmt(n.d) + 'x' + fmt(n.passo) : (tipo === 'alesatore' ? 'Alesatore D' : 'Bareno D') + fmt(n.d))));
+    if (!finale) out.push(fase(tipo, n.d, n.prof, tFin, null, (tipo === 'maschio' ? 'Maschio M' + fmt(n.d) + 'x' + fmt(n.passo) : (tipo === 'alesatore' ? 'Alesatore D' : 'Bareno D') + fmt(n.d))));
     out.forEach(aggiungiFase);
     const senza = out.filter(f => !tab.some(u => Number(u.t) === f.c.t)).map(f => 'T' + f.c.t);
     A.avviso(out.length + ' lavorazioni in sequenza' + (senza.length ? ': controlla i numeri ' + senza.join(' ') : ''));
@@ -323,14 +325,14 @@
     const disegna = () => {
       lista.innerHTML = '';
       const F = fasi();
-      if (!F.length) lista.appendChild(el('div', { class: 'vuoto', html: 'Nessuna lavorazione.<br>In Fresatura o Foratura premi <b>Aggiungi alla sequenza</b>; in Foratura c\'e anche <b>Foro completo</b> (centrino, punta, smusso, maschio o alesatore).' }));
+      if (!F.length) lista.appendChild(el('div', { class: 'vuoto', html: 'Nessuna lavorazione.<br>In Fresatura o Foratura premi <b>Aggiungi alla sequenza</b>; in Foratura c\'è anche <b>Foro completo</b> (centrino, punta, smusso, maschio o alesatore).' }));
       F.forEach((f, i) => {
         const sposta = d => { const j = i + d; if (j < 0 || j >= F.length) return; [F[i], F[j]] = [F[j], F[i]]; A.salva(); disegna(); };
         lista.appendChild(el('div', { class: 'elem fase' }, [
           el('span', { class: 'ic', testo: String(i + 1) }),
           el('span', { class: 't' }, [el('b', { testo: f.titolo || f.op }), el('small', { testo: (O.NOME_FASE[O.tipoFase(f, F)] || '') + ' · S' + fmt(f.c.n, 0) + ' F' + fmt(f.c.f, 0) })]),
           el('button', { class: 'icona-pul', 'aria-label': 'Su', html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 15l6-6 6 6"/></svg>', onclick: () => sposta(-1) }),
-          el('button', { class: 'icona-pul', 'aria-label': 'Giu', html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>', onclick: () => sposta(1) }),
+          el('button', { class: 'icona-pul', 'aria-label': 'Giù', html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>', onclick: () => sposta(1) }),
           el('button', { class: 'icona-pul', 'aria-label': 'Togli la fase ' + (i + 1), html: A.icona('cestino'), onclick: () => { F.splice(i, 1); A.salva(); disegna(); } })]));
       });
       if (F.length > 1) lista.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul sec', html: A.icona('tabella') + 'Ordina come in officina', onclick: () => { S.fasi = O.ordinaFasi(F); A.salva(); disegna(); } }),
@@ -391,9 +393,9 @@
             { id: 'd', et: 'Diametro fresa', u: 'mm', v: 10 }, { id: 'z', et: 'Taglienti', u: 'z', v: 3 }];
           campiLav = FRESA[v.op || 'spianatura'] ? FRESA[v.op || 'spianatura'].campi : FRESA.spianatura.campi;
           campiTaglio = [
-            { id: 'vc', et: 'Velocita di taglio Vc', sub: dalMat, u: 'm/min' },
+            { id: 'vc', et: 'Velocità di taglio Vc', sub: dalMat, u: 'm/min' },
             { id: 'fz', et: 'Avanzamento al dente fz', sub: dalMat, u: 'mm' },
-            { id: 'ap', et: 'Profondita passata ap', sub: dalMat, u: 'mm' },
+            { id: 'ap', et: 'Profondità passata ap', sub: dalMat, u: 'mm' },
             { id: 'ae', et: 'Passo laterale ae', sub: dalMat, u: '% D' },
             { id: 't', et: 'Numero utensile T', v: 1 }, { id: 'num', et: 'Numero programma O', v: '', ph: () => A.imp().numProg }, { id: 'nome', et: 'Nome', tipo: 'testo', v: '' }];
         } else if (tab === 'fori') {
@@ -401,8 +403,8 @@
             { id: 'tipoUt', et: 'Utensile', tipo: 'scelta', scelte: UT_FORI, v: 'puntaMD' },
             { id: 'd', et: 'Diametro', sub: 'nominale per il maschio', u: 'mm', v: 8.5 },
             { id: 'passo', et: 'Passo', u: 'mm', v: 1.5, se: x => x.tipoUt === 'maschio' },
-            { id: 'prof', et: 'Profondita', sub: 'parte cilindrica', u: 'mm', v: 20 },
-            { id: 'conPunta', et: 'Aggiungi il cono della punta (140°)', tipo: 'spunta', v: true, se: x => x.tipoUt === 'puntaMD' }];
+            { id: 'prof', et: 'Profondità', sub: 'parte cilindrica', u: 'mm', v: 20 },
+            { id: 'conPunta', et: 'Aggiungi il cono della punta', tipo: 'spunta', v: true, se: x => x.tipoUt === 'puntaMD' || x.tipoUt === 'puntaHSS' }];
           campiLav = [{ id: 'schema', et: 'Posizione dei fori', tipo: 'scelta', scelte: [['cerchio', 'Su circonferenza'], ['griglia', 'A griglia'], ['elenco', 'Elenco X Y']] },
             { id: 'cx', et: 'Centro X', u: 'mm', v: 0, se: x => x.schema === 'cerchio' || !x.schema }, { id: 'cy', et: 'Centro Y', u: 'mm', v: 0, se: x => x.schema === 'cerchio' || !x.schema },
             { id: 'dc', et: 'Diametro circonferenza', u: 'mm', v: 80, se: x => x.schema === 'cerchio' || !x.schema },
@@ -413,16 +415,16 @@
             { id: 'testo', et: 'Coordinate, una per riga: X Y', tipo: 'area', mono: true, v: '10 10\n50 10\n50 40', se: x => x.schema === 'elenco' }];
           campiTaglio = [{ id: 'ciclo', et: 'Ciclo', tipo: 'scelta', scelte: CICLI },
             { id: 'q', et: 'Beccata Q', sub: 'G83 e G73', u: 'mm', v: '', ph: x => fmt(O.num(x.d) || 2, 2) },
-            { id: 'vc', et: 'Velocita di taglio Vc', sub: dalMat, u: 'm/min' },
+            { id: 'vc', et: 'Velocità di taglio Vc', sub: dalMat, u: 'm/min' },
             { id: 'fn', et: 'Avanzamento al giro', sub: dalMat, u: 'mm/giro', se: x => x.tipoUt !== 'maschio' },
             { id: 't', et: 'Numero utensile T', v: 1 }, { id: 'num', et: 'Numero programma O', v: '', ph: () => A.imp().numProg }, { id: 'nome', et: 'Nome', tipo: 'testo', v: '' }];
         } else {
           const op = TORNIO[v.op] ? v.op : 'sgrossatura';
           campiTesta = [MAT, { id: 'op', et: 'Lavorazione', tipo: 'scelta', scelte: Object.keys(TORNIO).map(k => [k, TORNIO[k].t]) },
-            { id: 'ut', et: 'Dalla tabella utensili', tipo: 'scelta', scelte: () => A.scelteTabella(op === 'foratura' ? ['puntaMD', 'puntaIns'] : ['inserto']) }];
+            { id: 'ut', et: 'Dalla tabella utensili', tipo: 'scelta', scelte: () => A.scelteTabella(op === 'foratura' ? ['puntaMD', 'puntaHSS', 'puntaIns'] : ['inserto', 'insertoFin']) }];
           campiLav = TORNIO[op].campi;
           campiTaglio = [
-            { id: 'vc', et: 'Velocita di taglio Vc', sub: /filetto/.test(op) ? 'dal materiale, meta della tornitura' : dalMat, u: 'm/min' },
+            { id: 'vc', et: 'Velocità di taglio Vc', sub: /filetto/.test(op) ? 'dal materiale, metà della tornitura' : dalMat, u: 'm/min' },
             { id: 'f', et: 'Avanzamento', sub: dalMat, u: 'mm/giro', se: () => !/filetto/.test(op) },
             { id: 'nmax', et: 'Giri massimi', sub: 'vuoto = impostazioni', u: 'giri/min', v: '', ph: () => A.imp().nmaxTornio },
             { id: 't', et: 'Numero utensile T', v: 1 }, { id: 'num', et: 'Numero programma O', v: '', ph: () => A.imp().numProg }, { id: 'nome', et: 'Nome', tipo: 'testo', v: '' }];
@@ -451,9 +453,9 @@
           if (r.errore) msg.appendChild(el('p', { class: 'errore', testo: r.errore }));
           else {
             const t = r.taglio || {};
-            msg.appendChild(A.misuratore(t.fissi ? 'Giri fissi S' : tab === 'tornio' ? 'Giri al diametro di lavoro' : 'Velocita mandrino S', fmt(t.giri, 0), 'giri/min'));
-            msg.appendChild(A.griglia([['Velocita di taglio', fmt(t.vc, 0), 'm/min'], ['Avanzamento', fmt(t.avanz, 0), 'mm/min']]));
-            if (t.limitato) msg.appendChild(A.info('Giri limitati al massimo delle impostazioni: la Vc vera e piu bassa.', 'avviso'));
+            msg.appendChild(A.misuratore(t.fissi ? 'Giri fissi S' : tab === 'tornio' ? 'Giri al diametro di lavoro' : 'Velocità mandrino S', fmt(t.giri, 0), 'giri/min'));
+            msg.appendChild(A.griglia([['Velocità di taglio', fmt(t.vc, 0), 'm/min'], ['Avanzamento', fmt(t.avanz, 0), 'mm/min']]));
+            if (t.limitato) msg.appendChild(A.info('Giri limitati al massimo delle impostazioni: la Vc vera è più bassa.', 'avviso'));
             const mt0 = A.materiale(v.mat || 0);
             msg.appendChild(A.info((mt0 ? '<b>' + A.esc(mt0.n) + '</b>. ' : '') + A.esc(r.avvisi.join(' ')) + (r.riassunto ? '<br><b>' + A.esc(r.riassunto.join('  ·  ')) + '</b>' : '')));
           }

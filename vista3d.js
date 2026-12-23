@@ -321,12 +321,12 @@
     }
     if (tor) {
       bSez = document.createElement('button'); bSez.className = 'chip' + (opz.barra ? '' : ' sim-sez') + (sv3.sez3d ? ' attiva' : ''); bSez.id = 'sim-sez3d'; bSez.type = 'button';
-      bSez.textContent = sv3.sez3d ? 'Sezione: si' : 'Sezione: no'; bSez.setAttribute('aria-label', 'Taglia il pezzo per vedere l\'interno');
-      bSez.addEventListener('click', () => { sv3.sez3d = !sv3.sez3d; if (A.salva) A.salva(); bSez.textContent = sv3.sez3d ? 'Sezione: si' : 'Sezione: no'; bSez.classList.toggle('attiva', !!sv3.sez3d); ricostruisci(); disegna(); });
+      bSez.textContent = sv3.sez3d ? 'Sezione: sì' : 'Sezione: no'; bSez.setAttribute('aria-label', 'Taglia il pezzo per vedere l\'interno');
+      bSez.addEventListener('click', () => { sv3.sez3d = !sv3.sez3d; if (A.salva) A.salva(); bSez.textContent = sv3.sez3d ? 'Sezione: sì' : 'Sezione: no'; bSez.classList.toggle('attiva', !!sv3.sez3d); ricostruisci(); disegna(); });
       (opz.barra || box).appendChild(bSez);
     }
     if (perc) {
-      const testo = () => (perc.visible ? 'Percorso: si' : 'Percorso: no');
+      const testo = () => (perc.visible ? 'Percorso: sì' : 'Percorso: no');
       bPerc = document.createElement('button'); bPerc.className = 'chip' + (opz.barra ? '' : ' sim-sez') + (perc.visible ? ' attiva' : ''); bPerc.id = 'sim-perc3d'; bPerc.type = 'button';
       bPerc.textContent = testo(); bPerc.setAttribute('aria-label', 'Mostra o nascondi il percorso dell\'utensile');
       bPerc.addEventListener('click', () => { perc.visible = !perc.visible; sv3.perc3d = perc.visible; if (A.salva) A.salva(); bPerc.textContent = testo(); bPerc.classList.toggle('attiva', perc.visible); disegna(); });
@@ -334,7 +334,7 @@
     }
     // colori: per utensile (ogni utensile il suo colore, come nella barra del tempo) o per profondita / metallo
     const bCol = document.createElement('button'); bCol.className = 'chip' + (opz.barra ? '' : ' sim-sez'); bCol.id = 'sim-colori3d'; bCol.type = 'button';
-    const testoCol = () => (sv3.colori3d === 'profondita' ? (tor ? 'Colori: metallo' : 'Colori: profondita') : 'Colori: per utensile');
+    const testoCol = () => (sv3.colori3d === 'profondita' ? (tor ? 'Colori: metallo' : 'Colori: profondità') : 'Colori: per utensile');
     bCol.textContent = testoCol(); bCol.classList.toggle('attiva', sv3.colori3d !== 'profondita');
     bCol.addEventListener('click', () => { sv3.colori3d = sv3.colori3d === 'profondita' ? 'utensile' : 'profondita'; if (A.salva) A.salva(); bCol.textContent = testoCol(); bCol.classList.toggle('attiva', sv3.colori3d !== 'profondita'); ricostruisci(); disegna(); });
     if (opz.barra) opz.barra.appendChild(bCol);

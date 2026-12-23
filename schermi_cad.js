@@ -485,7 +485,7 @@
       const arcoAggiungi = (w, raggio, grande) => {
         arco = arco || { punti: [] };
         const ult = arco.punti[arco.punti.length - 1];
-        if (raggio === undefined && ult && Math.hypot(ult.x - w.x, ult.y - w.y) < 1e-6) { A.avviso('Quel punto e uguale al precedente'); return; }
+        if (raggio === undefined && ult && Math.hypot(ult.x - w.x, ult.y - w.y) < 1e-6) { A.avviso('Quel punto è uguale al precedente'); return; }
         if (raggio === undefined) arco.punti.push({ x: w.x, y: w.y });
         const n = arco.punti.length;
         if (S.arcoModo === 'ifr' && n === 2 && raggio === undefined) { statoBarra(); disegna(); promptRaggio(); return; }
@@ -583,8 +583,8 @@
           if (!tratto) { tratto = { tipo: st, x: w.x, y: w.y, fermo: true }; statoBarra(); disegna(); return { ok: true }; }
           const a = tratto; tratto = null;
           if (st === 'rett') { if (Math.abs(w.x - a.x) < 0.01 || Math.abs(w.y - a.y) < 0.01) { tratto = a; return { errore: 'Larghezza e altezza devono essere diverse da zero' }; } nuovaE({ tipo: 'rett', x0: Math.min(a.x, w.x), y0: Math.min(a.y, w.y), x1: Math.max(a.x, w.x), y1: Math.max(a.y, w.y), r: 0 }); }
-          else if (st === 'cerchio') { const r = R3(Math.hypot(w.x - a.x, w.y - a.y)); if (r < 0.05) { tratto = a; return { errore: 'Il raggio e troppo piccolo' }; } nuovaE({ tipo: 'cerchio', cx: a.x, cy: a.y, r }); }
-          else if (st === 'poligono') { if (!creaPoligono(a, w)) { tratto = a; return { errore: 'Il raggio e troppo piccolo' }; } }
+          else if (st === 'cerchio') { const r = R3(Math.hypot(w.x - a.x, w.y - a.y)); if (r < 0.05) { tratto = a; return { errore: 'Il raggio è troppo piccolo' }; } nuovaE({ tipo: 'cerchio', cx: a.x, cy: a.y, r }); }
+          else if (st === 'poligono') { if (!creaPoligono(a, w)) { tratto = a; return { errore: 'Il raggio è troppo piccolo' }; } }
           else { if (Math.hypot(w.x - a.x, w.y - a.y) < 0.05) { tratto = a; return { errore: 'I due centri sono uguali' }; } nuovaE({ tipo: 'asola', x1: a.x, y1: a.y, x2: w.x, y2: w.y, w: 8 }); }
           return { ok: true };
         }
@@ -703,7 +703,7 @@
       const apriModifica = op0 => {
         chiudiMod(); chiudiMenu(); chiudiDigita();
         const B = bersagli();
-        if (!B.length) { A.avviso('Scegli prima un elemento (con Seleziona) o piu elementi (con Finestra).'); return; }
+        if (!B.length) { A.avviso('Scegli prima un elemento (con Seleziona) o più elementi (con Finestra).'); return; }
         const st = { op: op0 || 'sposta', orienta: '', segue: true, copia: false, lato: 'fuori', fine: 'fine', fineB: 'fine', asse: 'V', tutti: false };
         const box = modBox = el('div', { class: 'cad-digita cad-mod', role: 'dialog', 'aria-label': 'Modifica' });
         const testa = el('div', { class: 'cad-dg-testa' }, [el('b', { class: 'cad-dg-tit', testo: 'Modifica: ' + B.length + (B.length === 1 ? ' elemento' : ' elementi') }), el('button', { class: 'cad-dg-x', id: 'cad-mod-x', type: 'button', 'aria-label': 'Chiudi', testo: '✕', onclick: chiudiMod })]);
@@ -726,7 +726,7 @@
           form.innerHTML = ''; campi = {}; errore('');
           ops.querySelectorAll('.chip').forEach(b => b.classList.toggle('attiva', b.dataset.op === st.op));
           const F = [];
-          const copiaChip = () => chip(st.copia ? 'Copia: si' : 'Copia: no (sposta l\'originale)', st.copia, () => { st.copia = !st.copia; ridisegnaForm(); }, 'cad-mod-copia');
+          const copiaChip = () => chip(st.copia ? 'Copia: sì' : 'Copia: no (sposta l\'originale)', st.copia, () => { st.copia = !st.copia; ridisegnaForm(); }, 'cad-mod-copia');
           if (st.op === 'sposta') F.push(campo('dx', 'Sposta X', 0, 'mm'), campo('dy', 'Sposta Y', 0, 'mm'), toccaDaA('cad-mod-tocca-da'), copiaChip());
           else if (st.op === 'ruota') F.push(campo('cx', 'Centro X', c.x), campo('cy', 'Centro Y', c.y), campo('ang', 'Angolo', 90, 'gradi, + antiorario'), toccaCentro('cad-mod-tocca-c'), copiaChip());
           else if (st.op === 'scala') F.push(campo('cx', 'Centro X', c.x), campo('cy', 'Centro Y', c.y), campo('k', 'Fattore', 2, '2 = doppio, 0,5 = meta'), toccaCentro('cad-mod-tocca-c'), copiaChip());
@@ -869,11 +869,11 @@
         const chiudi = () => { box.remove(); testoBox = null; };
         const i1 = el('input', { type: 'text', id: 'cad-testo-t', maxlength: '60', value: S.ultimoTesto || '', autocomplete: 'off', 'aria-label': 'Testo', placeholder: 'es. PEZZO 12' });
         const campoN = (id, et, v) => { const i = el('input', { type: 'text', inputmode: 'text', id, value: String(v), autocomplete: 'off', 'aria-label': et }); return [i, el('label', { class: 'cad-mod-c' }, [el('span', { testo: et }), i])]; };
-        const [i2, l2] = campoN('cad-testo-h', 'Altezza delle lettere (mm)', S.ultimoTestoH || 5), [i3, l3] = campoN('cad-testo-p', 'Profondita (mm)', S.ultimoTestoP || 0.3), [i4, l4] = campoN('cad-testo-a', 'Angolo (gradi)', 0);
+        const [i2, l2] = campoN('cad-testo-h', 'Altezza delle lettere (mm)', S.ultimoTestoH || 5), [i3, l3] = campoN('cad-testo-p', 'Profondità (mm)', S.ultimoTestoP || 0.3), [i4, l4] = campoN('cad-testo-a', 'Angolo (gradi)', 0);
         const msg = el('p', { class: 'errore', id: 'cad-testo-msg', role: 'alert', hidden: true });
         const crea = () => {
           const t = i1.value.trim().slice(0, 60), h = O.espressione(i2.value), p = O.espressione(i3.value), a = O.espressione(i4.value);
-          const er = !t ? 'Scrivi il testo.' : !(h > 0) ? 'Altezza non valida.' : !(p > 0) ? 'Profondita non valida.' : !isFinite(a) ? 'Angolo non valido.' : '';
+          const er = !t ? 'Scrivi il testo.' : !(h > 0) ? 'Altezza non valida.' : !(p > 0) ? 'Profondità non valida.' : !isFinite(a) ? 'Angolo non valido.' : '';
           if (er) { msg.textContent = er; msg.hidden = false; return; }
           S.ultimoTesto = t; S.ultimoTestoH = String(h); S.ultimoTestoP = String(p);
           nuovaE({ tipo: 'testo', x: w.x, y: w.y, h, testo: t, ang: a, lav: [{ op: 'incisione', prof: p }] }); chiudi();
@@ -906,7 +906,7 @@
         }, '.dxf,.DXF,text/plain,application/dxf,image/vnd.dxf');
       };
       const esportaDXF = cond => {
-        if (!S.entita.length) { A.avviso('Il disegno e vuoto.'); return; }
+        if (!S.entita.length) { A.avviso('Il disegno è vuoto.'); return; }
         if (cond === true) A.condividiFile('disegno.dxf', O.scriviDXF(vis()), 'application/dxf'); else A.scarica('disegno.dxf', O.scriviDXF(vis()));
       };
       // condividere con un tocco: un menu con le quattro cose che si mandano a un collega
@@ -936,7 +936,7 @@
       };
       const intestazione = () => { const m = A.materiale(S.mat || 0); return { titolo: S.titolo || 'Disegno', righe: ['Materiale: ' + (m ? m.n : '-'), 'Spessore del pezzo: ' + (S.fz || '-') + ' mm', 'Elementi: ' + vis().length + (S.nascosti && S.nascosti.length ? ' (layer nascosti: ' + S.nascosti.join(', ') + ')' : '')], data: new Date().toISOString().slice(0, 10) }; };
       const esportaPDF = cond => {
-        if (!vis().length) { A.avviso('Il disegno e vuoto.'); return; }
+        if (!vis().length) { A.avviso('Il disegno è vuoto.'); return; }
         const pr = testoProgramma(); let qr = null;
         if (!pr.errore) { const q = O.qrMatrice(pr.testo); if (!q.errore) qr = q; }
         const t = O.scriviPDF(vis(), Object.assign(intestazione(), { quote: !!S.quote, qr }));
@@ -946,7 +946,7 @@
       };
       const esportaPNG = cond => {
         const L = vis(); const b = O.limitiCAD(L);
-        if (!b) { A.avviso('Il disegno e vuoto.'); return; }
+        if (!b) { A.avviso('Il disegno è vuoto.'); return; }
         const W = 1600, marg = 70, bw = Math.max(b.x1 - b.x0, 1), bh = Math.max(b.y1 - b.y0, 1), sc = Math.min((W - 2 * marg) / bw, 1200 / bh), H = Math.round(bh * sc + 2 * marg + 60);
         const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
         g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
@@ -994,7 +994,7 @@
             box.insertBefore(el('div', { class: 'cad-par-riga' }, [n, v, el('button', { class: 'icona-pul', type: 'button', 'aria-label': 'Togli il parametro ' + (i + 1), html: A.icona('cestino'), onclick: () => { S.parametri.splice(i, 1); agg(); riempi(); } })]), msg);
           });
         };
-        box.append(el('p', { class: 'aiuto', testo: 'Dai un nome a una misura (L = 80, H = L/2) e usala in ogni campo numerico e nel tastierino. Il nome non puo contenere la x.' }), msg, el('button', { class: 'pul sec', id: 'cad-par-nuovo', type: 'button', testo: 'Aggiungi un parametro', onclick: () => { S.parametri.push({ n: '', v: '' }); riempi(); box.open = true; } }));
+        box.append(el('p', { class: 'aiuto', testo: 'Dai un nome a una misura (L = 80, H = L/2) e usala in ogni campo numerico e nel tastierino. Il nome non può contenere la x.' }), msg, el('button', { class: 'pul sec', id: 'cad-par-nuovo', type: 'button', testo: 'Aggiungi un parametro', onclick: () => { S.parametri.push({ n: '', v: '' }); riempi(); box.open = true; } }));
         riempi();
         box.open = !!S.parOpen; box.addEventListener('toggle', () => { S.parOpen = box.open; });
         return box;
@@ -1002,7 +1002,7 @@
       azioni.append(bUndo, bRedo, bDigita, bMod, bQuote, bCond, bFine, bChiudi, bAdatta, bSnap, bMir, bPan, bRuota, bPieno);
 
       // ----- pannello: lavorazioni dell'entita scelta, dati del pezzo, crea -----
-      const OP_TESTO = { isola: ['Isola', 'Resta in piedi dentro una tasca'], incisione: ['Incisione', 'Linee a profondita fissa con una fresa piccola'], contorno: ['Contorno', 'Taglia lungo la linea con G41/G42'], tasca: ['Tasca', 'Svuota l\'interno'], foro: ['Foro', 'Centrino, punta e smusso'], maschio: ['Maschio', 'Foro filettato'], alesato: ['Alesato', 'Foro con alesatore'], asola: ['Asola', 'Fresa a spirale lungo la linea'] };
+      const OP_TESTO = { isola: ['Isola', 'Resta in piedi dentro una tasca'], incisione: ['Incisione', 'Linee a profondità fissa con una fresa piccola'], contorno: ['Contorno', 'Taglia lungo la linea con G41/G42'], tasca: ['Tasca', 'Svuota l\'interno'], foro: ['Foro', 'Centrino, punta e smusso'], maschio: ['Maschio', 'Foro filettato'], alesato: ['Alesato', 'Foro con alesatore'], asola: ['Asola', 'Fresa a spirale lungo la linea'] };
       function nuovaLav(e, op) {
         const l = { op };
         if (op === 'contorno') { l.prof = Number(S.fz) > 0 ? num(S.fz) : 10; l.lato = e.tipo === 'poli' && !e.chiuso ? 'sinistra' : 'esterno'; }
@@ -1019,7 +1019,7 @@
         pannello.appendChild(el('button', { class: 'pul sec cad-solopieno', id: 'cad-chiudi-pannello', testo: 'Chiudi il pannello', onclick: () => radice.classList.remove('pannello-aperto') }));
         // dati del pezzo
         const p0 = el('div', { class: 'pannello' });
-        A.modulo(p0, [{ id: 'fz', et: 'Spessore del pezzo', sub: 'Z0 e sulla faccia superiore', u: 'mm' }, { id: 'mat', et: 'Materiale', tipo: 'scelta', scelte: () => A.sceltaMateriali() }], S, () => { anteprima = null; A.salva(); });
+        A.modulo(p0, [{ id: 'fz', et: 'Spessore del pezzo', sub: 'Z0 è sulla faccia superiore', u: 'mm' }, { id: 'mat', et: 'Materiale', tipo: 'scelta', scelte: () => A.sceltaMateriali() }], S, () => { anteprima = null; A.salva(); });
         if (nuova) { pannello.append(A.info('<b>Profilo in costruzione</b>: ' + nuova.punti.length + ' punti. Tocca per aggiungere; <b>Chiudi</b> collega all\'inizio, <b>Fine</b> lo lascia aperto.')); }
         const e = trovaE(sel);
         if (e && radice.classList.contains('pieno') && !nuova) radice.classList.add('pannello-aperto');
@@ -1030,7 +1030,7 @@
         // elenco di tutti gli elementi
         pannello.append(el('div', { class: 'sez', testo: 'Elementi (' + S.entita.length + ')' }));
         const el0 = el('div', { class: 'elenco-linee' });
-        if (!S.entita.length) el0.appendChild(el('div', { class: 'vuoto', testo: 'Il disegno e vuoto: scegli uno strumento e disegna.' }));
+        if (!S.entita.length) el0.appendChild(el('div', { class: 'vuoto', testo: 'Il disegno è vuoto: scegli uno strumento e disegna.' }));
         S.entita.forEach((x, k) => el0.appendChild(el('div', { class: 'linea-riga' + (x.id === sel ? ' attiva' : '') }, [
           el('button', { class: 'linea-testo', onclick: () => { S.strum = 'sel'; sel = x.id; selV = null; aggiorna(); } }, [el('span', { testo: (k + 1) + '. ' + NOME_E[x.tipo] + ' ' + (x.lav && x.lav.length ? '· ' + x.lav.map(l => O.CAD_NOMI_LAV[l.op]).join(' + ') : '· senza lavorazione') })]),
           el('button', { class: 'icona-pul', 'aria-label': 'Elimina ' + NOME_E[x.tipo] + ' ' + (k + 1), html: A.icona('cestino'), onclick: () => { ricorda(); S.entita = S.entita.filter(y => y.id !== x.id); if (sel === x.id) sel = null; anteprima = null; A.salva(); aggiorna(); } })])));
@@ -1058,7 +1058,7 @@
         if (e.tipo === 'rett') { campo('x0', 'X sinistra', e.x0, 'mm', x => { e.x0 = x; }); campo('y0', 'Y sotto', e.y0, 'mm', x => { e.y0 = x; }); campo('x1', 'X destra', e.x1, 'mm', x => { e.x1 = x; }); campo('y1', 'Y sopra', e.y1, 'mm', x => { e.y1 = x; }); campo('r', 'Raggio degli angoli', e.r || 0, 'R', x => { e.r = Math.max(0, x); }); }
         else if (e.tipo === 'cerchio') { campo('cx', 'Centro X', e.cx, 'mm', x => { e.cx = x; }); campo('cy', 'Centro Y', e.cy, 'mm', x => { e.cy = x; }); campo('dd', 'Diametro Ø', e.r * 2, 'mm', x => { if (x > 0) e.r = x / 2; }); }
         else if (e.tipo === 'punto') { campo('x', 'X', e.x, 'mm', x => { e.x = x; }); campo('y', 'Y', e.y, 'mm', x => { e.y = x; }); }
-        else if (e.tipo === 'testo') { campo('x', 'Inizio X', e.x, 'mm', x => { e.x = x; }); campo('y', 'Inizio Y', e.y, 'mm', x => { e.y = x; }); campo('h', 'Altezza delle lettere', e.h, 'mm', x => { if (x > 0) e.h = x; }); campo('ang', 'Angolo', e.ang || 0, 'gradi', x => { e.ang = x; }); campo('spazio', 'Spazio in piu tra le lettere', e.spazio || 0, 'mm', x => { e.spazio = x; }); }
+        else if (e.tipo === 'testo') { campo('x', 'Inizio X', e.x, 'mm', x => { e.x = x; }); campo('y', 'Inizio Y', e.y, 'mm', x => { e.y = x; }); campo('h', 'Altezza delle lettere', e.h, 'mm', x => { if (x > 0) e.h = x; }); campo('ang', 'Angolo', e.ang || 0, 'gradi', x => { e.ang = x; }); campo('spazio', 'Spazio in più tra le lettere', e.spazio || 0, 'mm', x => { e.spazio = x; }); }
         else if (e.tipo === 'asola') { campo('x1', 'Centro iniziale X', e.x1, 'mm', x => { e.x1 = x; }); campo('y1', 'Centro iniziale Y', e.y1, 'mm', x => { e.y1 = x; }); campo('x2', 'Centro finale X', e.x2, 'mm', x => { e.x2 = x; }); campo('y2', 'Centro finale Y', e.y2, 'mm', x => { e.y2 = x; }); campo('w', 'Larghezza', e.w, 'mm', x => { if (x > 0) e.w = x; }); }
         if (campi.length) {
           const pan = el('div', { class: 'pannello' }); box.appendChild(pan);
@@ -1077,7 +1077,7 @@
           el('span', { class: 'leggenda', style: 'margin:0', testo: selV !== null && (e.tipo === 'poli' || e.tipo === 'rett') ? 'Sposta il punto scelto di' : 'Sposta di' }),
           el('div', { class: 'chips' }, passi.map(p => el('button', { class: 'chip' + (S.passoFreccia === p ? ' attiva' : ''), testo: p.replace('.', ',') + ' mm', onclick: () => { S.passoFreccia = p; A.salva(); aggiorna(); } }))),
           el('div', { class: 'cad-d' }, [el('button', { class: 'icona-pul', 'aria-label': 'Su', html: '▲', onclick: () => mv(0, 1) }), el('button', { class: 'icona-pul', 'aria-label': 'Sinistra', html: '◀', onclick: () => mv(-1, 0) }),
-            el('button', { class: 'icona-pul', 'aria-label': 'Giu', html: '▼', onclick: () => mv(0, -1) }), el('button', { class: 'icona-pul', 'aria-label': 'Destra', html: '▶', onclick: () => mv(1, 0) })])]));
+            el('button', { class: 'icona-pul', 'aria-label': 'Giù', html: '▼', onclick: () => mv(0, -1) }), el('button', { class: 'icona-pul', 'aria-label': 'Destra', html: '▶', onclick: () => mv(1, 0) })])]));
         // lavorazioni
         box.appendChild(el('div', { class: 'sez', testo: 'Lavorazioni' }));
         (e.lav || []).forEach((l, i) => box.appendChild(editLav(e, l, i)));
@@ -1113,15 +1113,15 @@
         const campi = [];
         if (l.op === 'contorno') {
           const aperto = e.tipo === 'poli' && !e.chiuso;
-          campi.push({ id: 'lato', et: 'Fresa', tipo: 'scelta', scelte: aperto ? [['sinistra', 'A sinistra della linea (G41)'], ['destra', 'A destra della linea (G42)'], ['centro', 'Sulla linea, senza compensazione']] : [['esterno', 'Fuori dal disegno (il pezzo e dentro)'], ['interno', 'Dentro il disegno'], ['centro', 'Sulla linea, senza compensazione']] },
-            { id: 'prof', et: 'Profondita', u: 'mm' }, { id: 'd', et: 'Diametro fresa', sub: 'vuoto = scelta dalla tabella utensili', u: 'mm' }, { id: 'ap', et: 'Passata in Z', sub: 'vuoto = dal materiale', u: 'mm' });
-        } else if (l.op === 'tasca') campi.push({ id: 'prof', et: 'Profondita', u: 'mm' }, { id: 'd', et: 'Diametro fresa', sub: 'vuoto = la piu grande che ci sta', u: 'mm' }, { id: 'ap', et: 'Passata in Z', sub: 'vuoto = dal materiale (tasche libere)', u: 'mm' });
-        else if (l.op === 'asola') campi.push({ id: 'prof', et: 'Profondita', u: 'mm' }, { id: 'd', et: 'Diametro fresa', sub: 'vuoto = dalla tabella', u: 'mm' }, { id: 'ap', et: 'Passata in Z', sub: 'vuoto = dal materiale', u: 'mm' });
-        else if (l.op === 'incisione') campi.push({ id: 'prof', et: 'Profondita', u: 'mm' }, { id: 'd', et: 'Diametro della punta', sub: 'vuoto = dalla tabella', u: 'mm' });
+          campi.push({ id: 'lato', et: 'Fresa', tipo: 'scelta', scelte: aperto ? [['sinistra', 'A sinistra della linea (G41)'], ['destra', 'A destra della linea (G42)'], ['centro', 'Sulla linea, senza compensazione']] : [['esterno', 'Fuori dal disegno (il pezzo è dentro)'], ['interno', 'Dentro il disegno'], ['centro', 'Sulla linea, senza compensazione']] },
+            { id: 'prof', et: 'Profondità', u: 'mm' }, { id: 'd', et: 'Diametro fresa', sub: 'vuoto = scelta dalla tabella utensili', u: 'mm' }, { id: 'ap', et: 'Passata in Z', sub: 'vuoto = dal materiale', u: 'mm' });
+        } else if (l.op === 'tasca') campi.push({ id: 'prof', et: 'Profondità', u: 'mm' }, { id: 'd', et: 'Diametro fresa', sub: 'vuoto = la più grande che ci sta', u: 'mm' }, { id: 'ap', et: 'Passata in Z', sub: 'vuoto = dal materiale (tasche libere)', u: 'mm' });
+        else if (l.op === 'asola') campi.push({ id: 'prof', et: 'Profondità', u: 'mm' }, { id: 'd', et: 'Diametro fresa', sub: 'vuoto = dalla tabella', u: 'mm' }, { id: 'ap', et: 'Passata in Z', sub: 'vuoto = dal materiale', u: 'mm' });
+        else if (l.op === 'incisione') campi.push({ id: 'prof', et: 'Profondità', u: 'mm' }, { id: 'd', et: 'Diametro della punta', sub: 'vuoto = dalla tabella', u: 'mm' });
         else if (l.op === 'isola') { /* nessun campo */ }
         else {
           if (e.tipo === 'punto') campi.push({ id: 'd', et: l.op === 'maschio' ? 'Diametro del filetto' : 'Diametro del foro', u: 'mm' });
-          campi.push({ id: 'passante', et: 'Foro passante', tipo: 'spunta' }, { id: 'prof', et: 'Profondita', sub: 'se non e passante', u: 'mm', se: q => !q.passante });
+          campi.push({ id: 'passante', et: 'Foro passante', tipo: 'spunta' }, { id: 'prof', et: 'Profondità', sub: 'se non è passante', u: 'mm', se: q => !q.passante });
           if (l.op === 'maschio') campi.push({ id: 'passo', et: 'Passo', u: 'mm' });
           if (l.op === 'alesato') campi.push({ id: 'toll', et: 'Tolleranza', sub: 'es. H7', tipo: 'testo' });
           campi.push({ id: 'smusso', et: 'Smusso all\'imbocco', sub: 'vuoto = automatico', u: 'mm' });

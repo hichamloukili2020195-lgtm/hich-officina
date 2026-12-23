@@ -44,11 +44,11 @@
     const modo = (opz && opz.modo) || 'fresa';
     const L = LINGUAGGI[ling];
     if (!L) return { errore: 'Linguaggio sconosciuto: ' + ling, righe: [] };
-    if (!L[modo]) return { errore: 'Il linguaggio "' + L.nome + '" e solo per la fresa.', righe: [] };
+    if (!L[modo]) return { errore: 'Il linguaggio "' + L.nome + '" è solo per la fresa.', righe: [] };
     if (ling === 'iso') return { righe: righe.slice(), estensione: null, avvisi: [] };
     if (ling === 'personalizzato') return personalizzato(righe, (opz && opz.pers) || {});
     if (righe.some(r => /\bG65\b|#|WHILE|GOTO/.test(r))) return { errore: 'Le macro restano in ISO: il post traduce i programmi generati dall\'app.', righe: [] };
-    const nome = String((opz && opz.nome) || 'PEZZO').toUpperCase().replace(/[^A-Z0-9_]/g, '_').slice(0, 24) || 'PEZZO';
+    const nome = O.ascii((opz && opz.nome) || 'PEZZO').toUpperCase().replace(/[^A-Z0-9_]/g, '_').slice(0, 24) || 'PEZZO';
     return ling === 'cicli' ? cicli(righe, modo, nome) : dialogo(righe, nome, opz || {});
   }
 
@@ -95,8 +95,8 @@
       out.push(r);
       if (!nome && /^O\d+/.test(r.trim())) { nome = true; ini.forEach(x => out.push(x)); }
     }
-    if (!nome && ini.length) { avvisi.push('Righe iniziali non inserite: nel programma non c\'e la riga del numero (O....).'); }
-    if (!finito && fin.length) avvisi.push('Righe finali non inserite: nel programma non c\'e M30.');
+    if (!nome && ini.length) { avvisi.push('Righe iniziali non inserite: nel programma non c\'è la riga del numero (O....).'); }
+    if (!finito && fin.length) avvisi.push('Righe finali non inserite: nel programma non c\'è M30.');
     let k = 0;
     const num = passo > 0 ? out.map(r => (r === '%' || /^O\d+/.test(r) ? r : 'N' + (++k * passo) + ' ' + r)) : out;
     avvisi.push('Regole personalizzate applicate al testo ISO: controlla le prime righe e prova a vuoto.');
@@ -160,13 +160,13 @@
 
   // ----- dialogo a testo -----
   const CICLI_DIALOGO = {
-    foratura: (q) => ['CYCL DEF 200 FORATURA ~', 'Q200=' + segno(q.sdis) + ' ;DISTANZA DI SICUREZZA ~', 'Q201=' + segno(q.dp) + ' ;PROFONDITA ~',
-      'Q206=' + segno(q.f) + ' ;AVANZAMENTO IN PROFONDITA ~', 'Q202=' + segno(q.passo) + ' ;PROFONDITA INCREMENTO ~', 'Q210=+0 ;TEMPO ATTESA SOPRA ~',
+    foratura: (q) => ['CYCL DEF 200 FORATURA ~', 'Q200=' + segno(q.sdis) + ' ;DISTANZA DI SICUREZZA ~', 'Q201=' + segno(q.dp) + ' ;PROFONDITà ~',
+      'Q206=' + segno(q.f) + ' ;AVANZAMENTO IN PROFONDITà ~', 'Q202=' + segno(q.passo) + ' ;PROFONDITà INCREMENTO ~', 'Q210=+0 ;TEMPO ATTESA SOPRA ~',
       'Q203=+0 ;COORD. SUPERFICIE ~', 'Q204=' + segno(q.sic2) + ' ;2. DISTANZA SICUREZZA ~', 'Q211=' + segno(q.sosta) + ' ;TEMPO ATTESA SOTTO'],
-    alesatura: (q) => ['CYCL DEF 201 ALESATURA ~', 'Q200=' + segno(q.sdis) + ' ;DISTANZA DI SICUREZZA ~', 'Q201=' + segno(q.dp) + ' ;PROFONDITA ~',
-      'Q206=' + segno(q.f) + ' ;AVANZAMENTO IN PROFONDITA ~', 'Q211=+0 ;TEMPO ATTESA SOTTO ~', 'Q208=' + segno(q.f) + ' ;AVANZAMENTO DI RITORNO ~',
+    alesatura: (q) => ['CYCL DEF 201 ALESATURA ~', 'Q200=' + segno(q.sdis) + ' ;DISTANZA DI SICUREZZA ~', 'Q201=' + segno(q.dp) + ' ;PROFONDITà ~',
+      'Q206=' + segno(q.f) + ' ;AVANZAMENTO IN PROFONDITà ~', 'Q211=+0 ;TEMPO ATTESA SOTTO ~', 'Q208=' + segno(q.f) + ' ;AVANZAMENTO DI RITORNO ~',
       'Q203=+0 ;COORD. SUPERFICIE ~', 'Q204=' + segno(q.sic2) + ' ;2. DISTANZA SICUREZZA'],
-    maschiatura: (q) => ['CYCL DEF 207 MASCHIATURA RIGIDA ~', 'Q200=' + segno(q.sdis) + ' ;DISTANZA DI SICUREZZA ~', 'Q201=' + segno(q.dp) + ' ;PROFONDITA ~',
+    maschiatura: (q) => ['CYCL DEF 207 MASCHIATURA RIGIDA ~', 'Q200=' + segno(q.sdis) + ' ;DISTANZA DI SICUREZZA ~', 'Q201=' + segno(q.dp) + ' ;PROFONDITà ~',
       'Q239=' + segno(q.pitch) + ' ;PASSO FILETTATURA ~', 'Q203=+0 ;COORD. SUPERFICIE ~', 'Q204=' + segno(q.sic2) + ' ;2. DISTANZA SICUREZZA']
   };
   function dialogo(righe, nome, opz) {

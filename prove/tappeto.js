@@ -10,6 +10,8 @@ const controlla = (nome, r, modo) => {
   n++;
   if (r.errore) return dice(nome + ': ' + r.errore);
   if (nan(r)) return dice(nome + ': NaN o undefined nel programma');
+  const strano = r.righe.join('\n').match(/[^\x20-\x7e\n]/);   // molti controlli non leggono accenti e simboli
+  if (strano) dice(nome + ': carattere non leggibile dalla macchina "' + strano[0] + '"');
   const c = O.controllaISO(r.righe.join('\n'), { modo });
   if (c.errore) return dice(nome + ': errore di lettura ' + c.errore);
   const s = c.segnalazioni.filter(x => x.livello !== 'nota');
@@ -75,7 +77,7 @@ for (const mt of O.MATERIALI.filter(x => x.lvc > 0)) {
 for (const mt of O.MATERIALI) for (const t of O.UTENSILI.map(x => x[0])) for (const d of diam) {
   n++;
   const r = O.datiTaglio(mt, { tipo: t, d, z: 3, passo: 1.5, nmax: 12000 });
-  if (!r) { if (t !== 'inserto') dice('datiTaglio null ' + mt.n + ' ' + t + ' D' + d); continue; }
+  if (!r) { const senza = /^(inserto|lamaGole)/.test(t) || (t === 'puntaHSS' && mt.nohss) || (/^(fresaIns|altoAv)$/.test(t) && /Legno|Plastica/.test(mt.n)); if (!senza) dice('datiTaglio null ' + mt.n + ' ' + t + ' D' + d); continue; }
   if (!(r.n > 0) || !(r.f > 0) || !isFinite(r.n) || !isFinite(r.f)) dice('datiTaglio non valido ' + mt.n + ' ' + t + ' D' + d + ' ' + JSON.stringify(r));
 }
 // valori estremi: nessun NaN, o un errore chiaro

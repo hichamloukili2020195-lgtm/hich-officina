@@ -49,7 +49,7 @@
     const slotT = [], slotDi = t => { let i = slotT.indexOf(t); if (i < 0) { slotT.push(t); i = slotT.length - 1; } return Math.min(255, i + 1); };
     let slot = 0;
     Object.assign(m, { nx, ny, cella, x0, y0, x1, y1, lz, h, hT, slotT });
-    if (m.ipotizzato) m.note.push('Grezzo ipotizzato: ' + n(sx) + ' x ' + n(sy) + ' x ' + n(lz) + ' mm, faccia sopra a Z0. Scrivi le misure vere nel grezzo per un controllo piu giusto.');
+    if (m.ipotizzato) m.note.push('Grezzo ipotizzato: ' + n(sx) + ' x ' + n(sy) + ' x ' + n(lz) + ' mm, faccia sopra a Z0. Scrivi le misure vere nel grezzo per un controllo più giusto.');
     const livello = m.ipotizzato ? 'avviso' : 'errore';
     const segnalati = new Set();
     const segnala = (riga, testo, liv) => {
@@ -134,7 +134,7 @@
       { const u = urti(s, R, U); if (u) segnala(s.riga, u + (MO.ipotizzata && /ganascia/.test(u) ? ' (morsa ipotizzata)' : ''), MO.ipotizzata && /ganascia/.test(u) ? 'avviso' : liv2); }
       if (s.rapido) {
         const d = rapidoDentro(s, R, U.cono);
-        if (d) segnala(s.riga, 'rapido dentro il materiale: la fresa T' + s.t + ' (D' + n(U.d) + (U.ipotizzato ? ', diametro ipotizzato' : '') + ') arriva a Z ' + n(d.z) + ' in X ' + n(d.x) + ' Y ' + n(d.y) + ' dove il pezzo e ancora a Z ' + n(d.mx));
+        if (d) segnala(s.riga, 'rapido dentro il materiale: la fresa T' + s.t + ' (D' + n(U.d) + (U.ipotizzato ? ', diametro ipotizzato' : '') + ') arriva a Z ' + n(d.z) + ' in X ' + n(d.x) + ' Y ' + n(d.y) + ' dove il pezzo è ancora a Z ' + n(d.mx));
       } else {
         slot = slotDi(s.t);
         taglia(s, R, U.cono);
@@ -171,7 +171,7 @@
     const slotT = [], slotDi = t => { let i = slotT.indexOf(t); if (i < 0) { slotT.push(t); i = slotT.length - 1; } return Math.min(255, i + 1); };
     let slot = 0;
     Object.assign(m, { nz, nr, cella, zBot, zTop, R, occ, chi, slotT, rn: T.rn });
-    if (m.ipotizzato) m.note.push('Grezzo ipotizzato: diametro ' + n(R * 2) + ' mm (il piu grande lavorato), da Z' + n(zBot) + ' a Z' + n(zTop) + '. Scrivi il grezzo vero per un controllo piu giusto.');
+    if (m.ipotizzato) m.note.push('Grezzo ipotizzato: diametro ' + n(R * 2) + ' mm (il più grande lavorato), da Z' + n(zBot) + ' a Z' + n(zTop) + '. Scrivi il grezzo vero per un controllo più giusto.');
     const livello = m.ipotizzato ? 'avviso' : 'errore';
     const segnalati = new Set();
     const segnala = (riga, testo, liv) => { const k = riga + '|' + testo.slice(0, 24); if (segnalati.has(k)) return; segnalati.add(k); if (m.collisioni.length < MAX_SEGNALAZIONI) m.collisioni.push({ riga, livello: liv || livello, testo }); };
@@ -252,7 +252,7 @@
     for (let i = 0; i < N; i++) {
       const s = S[i];
       { const u = griffe(s); if (u) segnala(s.riga, u, 'errore'); }
-      if (s.rapido) { const d = rapidoDentro(s); if (d) segnala(s.riga, 'rapido dentro il materiale: l\'utensile T' + s.t + ' arriva a X ' + n(d.x) + ' Z ' + n(d.z) + ' dove c\'e ancora il grezzo'); } else { slot = slotDi(s.t); taglia(s); }
+      if (s.rapido) { const d = rapidoDentro(s); if (d) segnala(s.riga, 'rapido dentro il materiale: l\'utensile T' + s.t + ' arriva a X ' + n(d.x) + ' Z ' + n(d.z) + ' dove c\'è ancora il grezzo'); } else { slot = slotDi(s.t); taglia(s); }
       if ((i + 1) % ogni === 0 && i + 1 < N) cp.push({ k: i + 1, occ: new Uint8Array(occ), chi: new Uint8Array(chi) });
     }
     let applicati = N;

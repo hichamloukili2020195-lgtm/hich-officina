@@ -40,7 +40,7 @@
       if (SEGMENTO.includes(c.t) && prec(e, c.i) < 0) return { errore: 'Scegli un vertice che abbia un segmento prima di se.' };
       if (c.t === 'H') n.vinc = n.vinc.filter(q => !(q.t === 'V' && q.i === c.i));
       if (c.t === 'V') n.vinc = n.vinc.filter(q => !(q.t === 'H' && q.i === c.i));
-      if (c.t === 'RAG' && !(e.punti[c.i].tratto === 'cw' || e.punti[c.i].tratto === 'ccw')) return { errore: 'Il tratto che arriva a questo punto non e un arco.' };
+      if (c.t === 'RAG' && !(e.punti[c.i].tratto === 'cw' || e.punti[c.i].tratto === 'ccw')) return { errore: 'Il tratto che arriva a questo punto non è un arco.' };
     }
     n.vinc.push(c);
     return n;
@@ -99,7 +99,7 @@
       (e.vinc || []).forEach(c => {
         const nome = NOMI[c.t];
         if (c.t === 'FIX') R.push({ c, f: v => { const p = P(v, e.id, c.i); return [p[0] - num(c.x), p[1] - num(c.y)]; } });
-        else if (c.t === 'COI') { const e2 = per.get(c.e2); if (!e2 || !(c.j >= 0 && c.j < e2.punti.length)) { errori.push(nome + ': l\'altro elemento non c\'e piu.'); return; } R.push({ c, f: v => { const p = P(v, e.id, c.i), q = P(v, e2.id, c.j); return [p[0] - q[0], p[1] - q[1]]; } }); }
+        else if (c.t === 'COI') { const e2 = per.get(c.e2); if (!e2 || !(c.j >= 0 && c.j < e2.punti.length)) { errori.push(nome + ': l\'altro elemento non c\'è più.'); return; } R.push({ c, f: v => { const p = P(v, e.id, c.i), q = P(v, e2.id, c.j); return [p[0] - q[0], p[1] - q[1]]; } }); }
         else if (SEGMENTO.includes(c.t)) {
           const s = segmento(e, c.i); if (!s) { errori.push(nome + ': segmento non valido.'); return; }
           const d = v => { const a = P(v, e.id, s[0]), b = P(v, e.id, s[1]); return [b[0] - a[0], b[1] - a[1]]; };
@@ -108,7 +108,7 @@
           else if (c.t === 'L') { const L = valore(c.v, errori, 'Lunghezza'); if (!(L > 0)) { if (isFinite(L)) errori.push('Lunghezza: deve essere maggiore di zero.'); return; } R.push({ c, f: v => { const q = d(v); return [Math.hypot(q[0], q[1]) - L]; } }); }
           else {
             const e2 = per.get(c.e2), s2 = e2 && e2.tipo === 'poli' ? segmento(e2, c.j) : null;
-            if (!s2) { errori.push(nome + ': l\'altro segmento non c\'e piu.'); return; }
+            if (!s2) { errori.push(nome + ': l\'altro segmento non c\'è più.'); return; }
             const d2 = v => { const a = P(v, e2.id, s2[0]), b = P(v, e2.id, s2[1]); return [b[0] - a[0], b[1] - a[1]]; };
             if (c.t === 'PAR') R.push({ c, f: v => { const p = d(v), q = d2(v), L = Math.hypot(q[0], q[1]) || 1; return [(p[0] * q[1] - p[1] * q[0]) / L]; } });
             else if (c.t === 'PERP') R.push({ c, f: v => { const p = d(v), q = d2(v), L = Math.hypot(q[0], q[1]) || 1; return [(p[0] * q[0] + p[1] * q[1]) / L]; } });
@@ -163,11 +163,11 @@
       (e.vinc || []).forEach(c => {
         if (c.t !== 'RAG') return;
         const w = lavora(e.id), p = w.punti[c.i];
-        if (!p || !(p.tratto === 'cw' || p.tratto === 'ccw')) { errori.push('Raggio: il tratto non e piu un arco.'); return; }
+        if (!p || !(p.tratto === 'cw' || p.tratto === 'ccw')) { errori.push('Raggio: il tratto non è più un arco.'); return; }
         const v = valore(c.v, errori, 'Raggio'); if (!(v > 0)) return;
         p.r = r4((num(p.r) < 0 ? -1 : 1) * v);
         const a = prec(w, c.i), q = w.punti[a], ch = Math.hypot(num(p.x) - num(q.x), num(p.y) - num(q.y));
-        if (ch > 2 * v + 1e-6) errori.push('Raggio ' + v + ': troppo piccolo per i punti (la corda e ' + r4(ch) + ').');
+        if (ch > 2 * v + 1e-6) errori.push('Raggio ' + v + ': troppo piccolo per i punti (la corda è ' + r4(ch) + ').');
       });
     });
     return { entita: Array.from(cambiate.values()), ok: !errori.length && ok, errori, scarto: r4(scarto) };

@@ -248,7 +248,7 @@
         // un numero senza il simbolo: puo essere un diametro o una lunghezza, lo dici tu
         const v = String(valoreQuota(quotaScelta)).replace('.', ',');
         sceltaBox.innerHTML = '';
-        sceltaBox.append(el('span', { class: 'leggenda', testo: v + ' per questa linea e:' }),
+        sceltaBox.append(el('span', { class: 'leggenda', testo: v + ' per questa linea è:' }),
           el('button', { class: 'chip', id: 'pf-q-diam', type: 'button', testo: 'Diametro Ø' + v, onclick: () => assegna(quotaScelta, lato, 'd') }),
           el('button', { class: 'chip', id: 'pf-q-lung', type: 'button', testo: 'Lunghezza ' + v + ' mm', onclick: () => assegna(quotaScelta, lato, 'l') }));
         return;
@@ -373,6 +373,7 @@
     // ----- comandi -----
     const comandi = () => {
       scelte.innerHTML = '';
+      barra.hidden = !ctx.img() && !P.tratti.length;   // senza foto non c'e niente da ripassare
       [['tornio', 'Tornio'], ['fresa', 'Fresa']].forEach(([k, t]) => scelte.appendChild(el('button', { class: 'chip' + (P.modo === k ? ' attiva' : ''), 'data-pf-modo': k, testo: t, onclick: () => { if (P.modo === k) return; P.modo = k; P.tratti = []; P.k = undefined; P.fissate = []; scegliQuota = false; quotaScelta = null; A.salva(); aggiorna(); } })));
       if (P.modo === 'tornio') [['ripassa', 'Ripassa il profilo'], ['tocchi', 'A tocchi (solo quote)']].forEach(([k, t]) => scelte.appendChild(el('button', { class: 'chip' + ((P.metodo || 'ripassa') === k ? ' attiva' : ''), 'data-pf-metodo': k, testo: t, onclick: () => { P.metodo = k; scegliQuota = false; quotaScelta = null; attivo = null; A.salva(); aggiorna(); } })));
       barra.innerHTML = '';
@@ -386,7 +387,7 @@
       if (P.tratti.length || P.asseY) b('pf-ricomincia', 'Ricomincia', () => { P.tratti = []; P.asseY = undefined; P.k = undefined; P.fissate = []; scegliQuota = false; quotaScelta = null; A.salva(); aggiorna(); });
       if (P.modo === 'tornio' && P.asseY > 0) b('pf-asse', 'Sposta l\'asse', () => { P.asseY = undefined; A.salva(); aggiorna(); });
       if (P.modo === 'tornio' && P.tratti.length) b('pf-testa', P.testa === 'sinistra' ? 'Testa a sinistra' : 'Testa a destra', () => { P.testa = P.testa === 'sinistra' ? 'destra' : 'sinistra'; A.salva(); aggiorna(); });
-      b('pf-aggancia', 'Aggancia alle linee: ' + (P.aggancia ? 'si' : 'no'), () => { P.aggancia = !P.aggancia; A.salva(); aggiorna(); }, P.aggancia);
+      b('pf-aggancia', 'Aggancia alle linee: ' + (P.aggancia ? 'sì' : 'no'), () => { P.aggancia = !P.aggancia; A.salva(); aggiorna(); }, P.aggancia);
       if (mod && P.modo === 'tornio') b('pf-quota', scegliQuota ? 'Quote gialle: fatto' : 'Usa le quote gialle', () => {
         scegliQuota = !scegliQuota; scegliScala = false; quotaScelta = null; sceltaBox.innerHTML = '';
         aggiorna();
@@ -417,7 +418,7 @@
       aiuto.textContent = scegliQuota && passo === 3 ? testoQuota() : (passo === 1 ? 'Tocca la linea dell\'asse del pezzo (tratto e punto): l\'app la trova anche se tocchi vicino.'
         : passo === 2 ? (P.modo === 'tornio' ? 'Ripassa col dito il contorno del pezzo sopra l\'asse, dalla testa al mandrino. Anche a mano libera: l\'app raddrizza le linee. Con due dita ingrandisci; puoi staccare il dito e continuare.'
           : 'Ripassa col dito il contorno del pezzo, tutto intorno, e torna al punto di partenza. Con due dita ingrandisci.')
-          : 'La linea verde e il profilo corretto. Se non va: Annulla l\'ultimo tratto e ripassa quel pezzo. Per usare una quota gialla (con il valore accanto) toccala, poi tocca la linea verde a cui si riferisce.');
+          : 'La linea verde è il profilo corretto. Se non va: Annulla l\'ultimo tratto e ripassa quel pezzo. Per usare una quota gialla (con il valore accanto) toccala, poi tocca la linea verde a cui si riferisce.');
       if (!ris) return;
       if (ris.errore) {
         esito.appendChild(A.info(A.esc(ris.errore), 'avviso'));
@@ -439,7 +440,7 @@
           if (!Array.isArray(C.entita)) C.entita = [];
           C.prossimo = Math.max(C.prossimo || 0, 1 + Math.max(0, ...C.entita.map(e => e.id || 0)));
           C.entita.push({ id: C.prossimo++, tipo: 'poli', punti: ris.punti.map(p => { const o = { x: p.x, y: p.y }; if (p.tratto) { o.tratto = p.tratto; o.r = p.r; } return o; }), chiuso: true, lav: [{ op: 'contorno', prof: 5, lato: 'esterno' }] });
-          A.salva(); A.vai('cad'); A.avviso('Contorno dalla foto: controlla le misure e la profondita');
+          A.salva(); A.vai('cad'); A.avviso('Contorno dalla foto: controlla le misure e la profondità');
         } });
       esito.appendChild(crea);
     };

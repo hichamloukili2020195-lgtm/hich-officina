@@ -19,7 +19,7 @@
       const filtri = el('div', { class: 'cod-filtri' });
       const lista = el('div', { class: 'cod-lista' });
       m.append(el('div', { class: 'ctrl cerca-home' }, [el('span', { html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>' }), cerca]), schede, filtri, lista,
-        el('p', { class: 'leggenda', style: 'margin-top:10px', testo: 'Sono i significati piu comuni dei controlli ISO: su ogni macchina vale il suo manuale. La prima volta prova sempre a vuoto.' }));
+        el('p', { class: 'leggenda', style: 'margin-top:10px', testo: 'Sono i significati più comuni dei controlli ISO: su ogni macchina vale il suo manuale. La prima volta prova sempre a vuoto.' }));
       [['codici', 'Codici'], ['lettere', 'Lettere'], ['preferiti', 'Preferiti']].forEach(([k, t]) => schede.appendChild(el('button', { 'data-id': k, id: 'cod-vista-' + k, testo: t, onclick: () => { S.vista = k; A.salva(); tutto(); } })));
       cerca.addEventListener('input', () => { S.q = cerca.value; if (S.vista === 'lettere') S.vista = 'codici'; A.salva(); tutto(); });
 

@@ -57,7 +57,7 @@ const server = http.createServer((q, r) => {
   await pg.evaluate(() => { location.hash = 'impostazioni'; }); await pg.waitForTimeout(150);
   await Promise.all([pg.waitForNavigation({ timeout: 5000 }).catch(() => {}), pg.selectOption('#f-lingua', 'it')]);
   await pg.waitForTimeout(500);
-  ok(await pg.evaluate(() => Lingua.corrente === 'it' && App.imp().lingua === 'it'), 'dopo il cambio la lingua non e italiano');
+  ok(await pg.evaluate(() => Lingua.corrente === 'it' && App.imp().lingua === 'it'), 'dopo il cambio la lingua non è italiano');
   ok((await pg.$$eval('#barra button', x => x.map(e => e.textContent.trim()))).join() === 'Home,Disegna,Controlla,Calcoli,Archivio', 'barra in italiano dopo il cambio');
   // e di nuovo inglese, scelto a mano su un telefono italiano
   await pg.evaluate(() => { location.hash = 'impostazioni'; }); await pg.waitForTimeout(150);

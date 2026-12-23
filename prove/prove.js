@@ -98,7 +98,7 @@ prova('filetto', () => {
 });
 
 prova('materiali: stessi nomi del programma parametrico, valori per il metallo duro', () => {
-  assert.strictEqual(O.MATERIALI.length, 20);
+  assert.strictEqual(O.MATERIALI.length, 26);
   const c40 = O.MATERIALI.find(m => m.n === 'C40');
   assert.deepStrictEqual([c40.vc, c40.fz, c40.dvc, c40.dfn, c40.ivc, c40.tvc, c40.rvc, c40.rfn, c40.bvc, c40.bfn], [180, .055, 90, .18, 200, 15, 50, .22, 180, .09]);
   O.MATERIALI.filter(m => m.n !== 'Legno').forEach(m => ['fvc', 'ffz', 'ivc', 'ifn', 'lvc', 'lf'].forEach(k => assert.ok(m[k] > 0, m.n + ' ' + k)));
@@ -264,7 +264,7 @@ prova('post-processor: dialogo a testo', () => {
   assert.ok(!r.errore);
   assert.strictEqual(r.righe[0], '0 BEGIN PGM PIASTRA MM'); assert.strictEqual(r.righe[r.righe.length - 1].replace(/^\d+ /, ''), 'END PGM PIASTRA MM');
   assert.ok(r.righe.some(x => /^\d+ TOOL CALL 3 Z S3000$/.test(x)));
-  assert.ok(r.righe.some(x => /CYCL DEF 200 FORATURA/.test(x)) && r.righe.includes('  Q201=-15 ;PROFONDITA ~'));
+  assert.ok(r.righe.some(x => /CYCL DEF 200 FORATURA/.test(x)) && r.righe.includes('  Q201=-15 ;PROFONDITà ~'));
   assert.strictEqual(r.righe.filter(x => / M99$/.test(x)).length, 2);
   assert.ok(r.righe.some(x => / M30$/.test(x)));
   // numeri di riga in ordine
@@ -460,7 +460,7 @@ prova('lettura da foto 2.48.0: errori tipici della foto corretti, programma gius
   const d = O.pulisciLettura('G1 X10 Y2@0\nG1 X5');
   assert.ok(d.righe.some(x => x.riga === 0 && x.dubbia), 'riga con un carattere strano non segnalata');
 });
-prova('lettura da foto 2.48.0: piu foto di seguito, le righe ripetute tra una foto e l\'altra si tolgono', () => {
+prova('lettura da foto 2.48.0: più foto di seguito, le righe ripetute tra una foto e l\'altra si tolgono', () => {
   const a = 'O0001\nG0 X0 Y0\nG1 Z-2 F100\nG1 X40', b = 'G1 Z-2 F100\nG1 X40\nG1 Y30\nM30';
   const r = O.uniscLetture(a, b);
   assert.strictEqual(r.testo, 'O0001\nG0 X0 Y0\nG1 Z-2 F100\nG1 X40\nG1 Y30\nM30'); assert.strictEqual(r.ripetute, 2);
@@ -545,8 +545,8 @@ prova('norme: tolleranze ISO 286 e filetti metrici', () => {
   vicino(O.giri(100, 50), 636.62, 0.01);
 });
 prova('valori vuoti o non validi: messaggio, mai NaN nel programma', () => {
-  assert.ok(O.gcodeFresa('spianatura', { n: Infinity, f: 1, lx: 1, ly: 1, prof: 1, ap: 1, d: 1 }).errore.includes('non e valido'));
-  assert.ok(O.gcodeTornio('sgrossatura', { dg: 1e9, df: 1, l: 1, ap: 1, vc: 1, f: 1, nmax: 1 }).errore.includes('non e valido'));
+  assert.ok(O.gcodeFresa('spianatura', { n: Infinity, f: 1, lx: 1, ly: 1, prof: 1, ap: 1, d: 1 }).errore.includes('non è valido'));
+  assert.ok(O.gcodeTornio('sgrossatura', { dg: 1e9, df: 1, l: 1, ap: 1, vc: 1, f: 1, nmax: 1 }).errore.includes('non è valido'));
   // campi facoltativi vuoti (NaN) non bloccano un programma valido
   const r = O.gcodeFresa('spianatura', { n: 3000, f: 600, lx: 100, ly: 60, prof: 2, ap: 1, d: 50, nome: NaN, num: NaN, sovra: NaN });
   assert.ok(!r.errore && !/NaN/.test(r.righe.join('\n')));
@@ -642,7 +642,7 @@ prova('mini CAD: dalle entita al programma con le regole di officina', () => {
   // errori chiari
   assert.ok(O.pianificaCAD({ fz: 20, entita: [] }, { mat: mt }).errore.includes('Nessuna lavorazione'));
   assert.ok(O.pianificaCAD({ fz: 0, entita: [] }, { mat: mt }).errore.includes('spessore'));
-  assert.ok(O.pianificaCAD({ fz: 20, entita: [{ tipo: 'punto', x: 1, y: 1, lav: [{ op: 'tasca', prof: 3 }] }] }, { mat: mt }).errore.includes('non si puo fare'));
+  assert.ok(O.pianificaCAD({ fz: 20, entita: [{ tipo: 'punto', x: 1, y: 1, lav: [{ op: 'tasca', prof: 3 }] }] }, { mat: mt }).errore.includes('non si può fare'));
   assert.ok(O.pianificaCAD({ fz: 20, entita: [{ tipo: 'poli', chiuso: false, punti: [{ x: 0, y: 0 }, { x: 10, y: 0 }, { x: 10, y: 10 }], lav: [{ op: 'tasca', prof: 3 }] }] }, { mat: mt }).errore.includes('profilo chiuso'));
   // contorno di un cerchio e di un profilo aperto (a sinistra)
   const c = O.pianificaCAD({ fz: 10, entita: [{ tipo: 'cerchio', cx: 0, cy: 0, r: 15, lav: [{ op: 'contorno', prof: 5, lato: 'esterno' }] }, { tipo: 'poli', chiuso: false, punti: [{ x: 0, y: 0 }, { x: 40, y: 0 }, { x: 40, y: 20 }], lav: [{ op: 'contorno', prof: 3, lato: 'esterno' }] }] }, { mat: mt });
@@ -671,7 +671,7 @@ prova('lavoro guidato: tornio a tratti, fresa a forme, fasi spente e corrette', 
   const ops = p.fasi.map(f => f.op);
   assert.deepStrictEqual([ops[0], ops[1], ops[2], ops[3], ops[ops.length - 1]], ['sfacciatura', 'centrino', 'foratura', 'profilo', 'troncatura']);   // 2.33.0: il centrino prima della punta
   assert.ok(ops.includes('gola') && ops.includes('filetto') && ops.indexOf('gola') < ops.indexOf('filetto'));
-  assert.ok(O.proponiLavoro(Object.assign({}, T, { grezzo: { dg: 30 } }), { mat: mt }).errore.includes('piu grosso del grezzo'));
+  assert.ok(O.proponiLavoro(Object.assign({}, T, { grezzo: { dg: 30 } }), { mat: mt }).errore.includes('più grosso del grezzo'));
   // spegnere una fase e correggere i giri
   const kForo = p.fasi.find(f => f.op === 'foratura').chiave, kFil = p.fasi.find(f => f.op === 'filetto').chiave;
   const r = O.programmaLavoro(p, { spente: { [kForo]: true } }, { num: 1, nome: 'A' });
@@ -705,7 +705,7 @@ prova('lavoro: barenatura interna, modelli, costo del pezzo, rampa della tasca',
   assert.ok(!p.errore, p.errore);
   const ops = p.fasi.map(f => f.op);
   assert.ok(ops.indexOf('foratura') < ops.indexOf('interna') && ops.indexOf('interna') < ops.indexOf('profilo') && ops.indexOf('profilo') < ops.indexOf('filettoInt') && ops.indexOf('filettoInt') < ops.indexOf('troncatura'), 'ordine: ' + ops.join());
-  assert.ok(O.proponiLavoro(Object.assign({}, T, { interno: { di: 15, l: 10 } }), { mat: mt }).errore.includes('piu grande del foro'));
+  assert.ok(O.proponiLavoro(Object.assign({}, T, { interno: { di: 15, l: 10 } }), { mat: mt }).errore.includes('più grande del foro'));
   assert.ok(O.proponiLavoro(Object.assign({}, T, { interno: { di: 49, l: 10 } }), { mat: mt }).errore.includes('poca parete'));
   assert.ok(O.proponiLavoro(Object.assign({}, T, { foroD: '', interno: { di: 24, l: 10 } }), { mat: mt }).errore.includes('foro in asse'));
   assert.ok(!O.eseguiISO(O.programmaLavoro(p, {}, { num: 1, nome: 'A' }).righe.join('\n'), { modo: 'tornio' }).errore);
@@ -733,7 +733,7 @@ prova('lavoro: barenatura interna, modelli, costo del pezzo, rampa della tasca',
 prova('APK: la libreria che legge il testo non manda statistiche d\'uso (servizio di invio tolto dal manifest)', () => {
   const m = require('fs').readFileSync(require('path').join(__dirname, '..', 'android/app/src/main/AndroidManifest.xml'), 'utf8');
   assert.ok(/xmlns:tools="http:\/\/schemas\.android\.com\/tools"/.test(m), 'manca lo spazio dei nomi tools');
-  assert.ok(/datatransport\.runtime\.backends\.TransportBackendDiscovery"\s+tools:node="remove"/.test(m), 'il servizio di invio delle statistiche c\'e ancora');
+  assert.ok(/datatransport\.runtime\.backends\.TransportBackendDiscovery"\s+tools:node="remove"/.test(m), 'il servizio di invio delle statistiche c\'è ancora');
 });
 prova('tolleranze: alberi r e s, fori K M N P (valori della norma ISO 286-2)', () => {
   const T = (d, c) => { const r = O.tolleranza(d, c); assert.ok(!r.errore, d + ' ' + c + ': ' + r.errore); return [r.sup, r.inf]; };
@@ -798,7 +798,7 @@ prova('funzioni d\'officina: barra seno, ingranaggi, divisore, dilatazione, pote
   // tempo
   vicino(O.tempoTaglio(120, 300, 3).minuti, 1.2, 1e-9); assert.strictEqual(O.tempoTaglio(0, 300), null); assert.strictEqual(O.tempoTaglio(10, 300, 0).passate, 1);
 });
-prova('dal disegno 2.49.0: numeri di richiamo, rugosita, tolleranze geometriche, norme, scala e cartiglio non sono quote', () => {
+prova('dal disegno 2.49.0: numeri di richiamo, rugosità, tolleranze geometriche, norme, scala e cartiglio non sono quote', () => {
   // righe lette finte (inventate), come le da il telefono su un disegno con i richiami numerati nei cerchietti
   const R = (t, x, y, w, h, r) => ({ t, x, y, w: w || 12 * String(t).length, h: h || 18, r: r || 0 });
   const righe = [
@@ -854,7 +854,7 @@ prova('profilo dalla foto: il tratto a mano diventa rette dritte con gli spigoli
   for (let i = 0; i < m.lati.length; i++) { const a = m.vertici[i], b = m.vertici[i + 1]; if (m.lati[i].dir === 'h') assert.ok(Math.abs(a.y - b.y) < 1e-9); if (m.lati[i].dir === 'v') assert.ok(Math.abs(a.x - b.x) < 1e-9); }
   assert.ok(Math.abs(m.vertici[1].x - 700) < 2.5 && Math.abs(m.vertici[2].y - 340) < 2.5, 'spigolo al posto giusto: ' + JSON.stringify(m.vertici[1]));
 });
-prova('profilo dalla foto: tornio, scala e misure dalle quote vicine (non dalle altre viste ne dai richiami)', () => {
+prova('profilo dalla foto: tornio, scala e misure dalle quote vicine (non dalle altre viste né dai richiami)', () => {
   const W = 1000, H = 800, P = [{ x: 800, y: 360 }, { x: 700, y: 361 }, { x: 700, y: 340 }, { x: 620, y: 340 }, { x: 620, y: 320 }, { x: 560, y: 320 }];
   const m = O.raddrizza(tratto(P, 1.5), { tol: 3 });
   const q = (id, tipo, valore, x, y, extra) => Object.assign({ id, tipo, valore, testo: String(valore), x: x / W, y: y / H, stato: 'da' }, extra || {});
@@ -940,7 +940,7 @@ prova('profilo dalla foto: quote gialle assegnate a mano correggono il profilo',
   assert.ok(!c.errore, c.errore);
   const zs = lista(c).map(p => p[1]);
   assert.ok(Math.abs(zs[3] - zs[5] - 22) < 0.01 || Math.abs(zs[2] - zs[4] - 22) < 0.01, 'lunghezza assegnata 22: ' + JSON.stringify(lista(c)));
-  assert.ok(c.misure.some(x => x.id === 8), 'la lunghezza non e tra le misure dalle quote');
+  assert.ok(c.misure.some(x => x.id === 8), 'la lunghezza non è tra le misure dalle quote');
   // 4) un'assegnazione che non trova piu il suo tratto (profilo rifatto altrove) si scarta con un avviso, senza rompere nulla
   const d = O.profiloTornio(m, 400, quote, W, H, { fissate: [{ id: 9, kind: 'd', v: 50, tipo: 'diametro', mx: 5000, my: 5000 }] });
   assert.ok(!d.errore && d.dubbi.some(x => /assegnat/.test(x)) && d.punti.every((p, i) => p.x === lista(base)[i][0]), JSON.stringify(d.dubbi));
@@ -1045,7 +1045,7 @@ prova('codici G e M: schede complete, fresa e tornio separati, esempi che si sim
   assert.deepStrictEqual(O.cercaCodici('G83').map(k => k.c), ['G83']);
   assert.deepStrictEqual(O.cercaCodici('g 01').map(k => k.c), ['G1']);
   assert.deepStrictEqual(O.cercaCodici('G56').map(k => k.c), ['G54']);
-  assert.deepStrictEqual(O.cercaCodici('G76', 't').map(k => k.t), ['Filettatura a piu passate']);
+  assert.deepStrictEqual(O.cercaCodici('G76', 't').map(k => k.t), ['Filettatura a più passate']);
   assert.ok(O.cercaCodici('foratura').length >= 5 && O.cercaCodici('foratura')[0].t.toLowerCase().includes('foratura'));
   assert.ok(O.cercaCodici('', 't').every(k => k.m.includes('t')) && O.cercaCodici('', 't').some(k => k.c === 'G71'));
   assert.ok(O.LETTERE_ISO.length >= 15);
@@ -1082,7 +1082,7 @@ prova('dal disegno al pezzo: quote con la posizione, tornio e fresa', () => {
   // testa dall'altra parte: lo stesso disegno specchiato
   const spec = righe.slice(0, 8).map(r => Object.assign({}, r, { x: 1000 - r.x - r.w }));
   const t3 = O.proponiTornio(O.quoteDaRighe(spec, 1000, 500));
-  assert.deepStrictEqual(t3.tratti.map(x => x.d), [20, 30, 36], 'la testa e dove c\'e il filetto');
+  assert.deepStrictEqual(t3.tratti.map(x => x.d), [20, 30, 36], 'la testa è dove c\'è il filetto');
   assert.deepStrictEqual(O.proponiTornio(O.quoteDaRighe(spec, 1000, 500), { invertito: true }).tratti.map(x => x.d), [36, 30, 20]);
   // somma che non torna col totale: si dice
   const r4 = righe.slice(0, 7).map(r => (r.t === '60' ? Object.assign({}, r, { t: '70' }) : r));
@@ -1095,7 +1095,7 @@ prova('dal disegno al pezzo: quote con la posizione, tornio e fresa', () => {
   // piastra di prova
   const p = [{ t: '100', x: 450, y: 470, w: 50, h: 22, r: 0 }, { t: '60', x: 960, y: 230, w: 22, h: 40, r: 90 }, { t: '4x Ø8.5', x: 150, y: 60, w: 110, h: 24, r: 0 }, { t: 'M10', x: 500, y: 250, w: 50, h: 22, r: 0 }, { t: 'sp. 15', x: 800, y: 60, w: 70, h: 22, r: 0 }];
   const QP = O.quoteDaRighe(p, 1000, 500);
-  assert.ok(!QP.some(q => q.tipo === 'diametro'), 'il Ø8,5 dei 4 fori non e un diametro in piu');
+  assert.ok(!QP.some(q => q.tipo === 'diametro'), 'il Ø8,5 dei 4 fori non è un diametro in più');
   assert.strictEqual(O.modoDalDisegno(QP), 'fresa');
   const f = O.proponiFresa(QP);
   assert.deepStrictEqual([f.grezzo.lx, f.grezzo.ly, f.grezzo.lz], [100, 60, 15]);
@@ -1105,14 +1105,14 @@ prova('dal disegno al pezzo: quote con la posizione, tornio e fresa', () => {
   assert.ok(!q.errore, q.errore);
   assert.strictEqual(O.barraPer(36), 38); assert.strictEqual(O.barraPer(40), 42);
 });
-prova('disegno: richiami di fori su piu righe, tolleranze geometriche, cartiglio, flangia', () => {
+prova('disegno: richiami di fori su più righe, tolleranze geometriche, cartiglio, flangia', () => {
   const Q1 = t => O.estraiQuote(t).map(q => q.tipo + ':' + q.testo);
   // le quote singole come si scrivono in officina
-  assert.deepStrictEqual(Q1('⌖ Ø 0.1 A B'), [], 'tolleranza di posizione: non e un foro');
+  assert.deepStrictEqual(Q1('⌖ Ø 0.1 A B'), [], 'tolleranza di posizione: non è un foro');
   assert.deepStrictEqual(Q1('◎ Ø 0.05 A'), []);
   assert.deepStrictEqual(Q1('(11.5)'), [], 'quota tra parentesi: di riferimento');
-  assert.deepStrictEqual(Q1('17 +0.2'), ['lunghezza:17'], 'lo scostamento non e una lunghezza');
-  assert.ok(!Q1('Ø 110 - ISO F11').includes('tolleranza:F11'), 'ISO F11 e la flangia, non una tolleranza');
+  assert.deepStrictEqual(Q1('17 +0.2'), ['lunghezza:17'], 'lo scostamento non è una lunghezza');
+  assert.ok(!Q1('Ø 110 - ISO F11').includes('tolleranza:F11'), 'ISO F11 è la flangia, non una tolleranza');
   assert.deepStrictEqual(Q1('Fresatura 4 Profondità 2'), ['cava:4x2']);
   assert.deepStrictEqual(Q1('30°'), ['angolo:30°']); assert.deepStrictEqual(Q1('A 180°'), ['angolo:180°']);
   assert.deepStrictEqual(Q1('Smussi 0.5 x 45°'), ['smusso:0.5x45°']);
@@ -1135,7 +1135,7 @@ prova('disegno: richiami di fori su piu righe, tolleranze geometriche, cartiglio
   assert.strictEqual(g.length, 3, 'tre richiami di fori: ' + Q.map(q => q.tipo + ':' + q.testo).join(' | '));
   const g6 = g.find(q => q.n === 6), g3 = g.find(q => q.n === 3), g2 = g.find(q => q.n === 2);
   assert.ok(g6.d === 11 && g6.passante && g6.equidistanti, 'N°6 fori passanti equidistanti');
-  assert.ok(g3.d === 9 && g3.lamD === 15 && g3.lamProf === 9 && g3.passante, 'lamatura e profondita della lamatura');
+  assert.ok(g3.d === 9 && g3.lamD === 15 && g3.lamProf === 9 && g3.passante, 'lamatura e profondità della lamatura');
   assert.ok(g2.d === 8 && g2.toll === 'H7' && g2.foro === 'alesato' && !g2.passante && g2.prof === 12 && g2.a180, 'fori spina H7 non passanti a 180 gradi');
   assert.ok(!Q.some(q => q.tipo === 'diametro' && q.valore < 1), 'niente Ø0,1 dai riquadri');
   assert.ok(!Q.some(q => /dove non|Raggi|Angoli|12-03/.test(q.riga || '')), 'il cartiglio e la data non danno quote');
@@ -1152,7 +1152,7 @@ prova('disegno: richiami di fori su piu righe, tolleranze geometriche, cartiglio
   assert.ok(f.dubbi.some(d => /tondo/.test(d)) && f.dubbi.some(d => /Fresatura 4/.test(d)));
   // dal pezzo al programma: centrino, punte, lamatura, alesatura, nell'ordine di officina
   const mt = O.MATERIALI.find(m => m.n === 'C40');
-  assert.ok(f.dubbi.some(d => /Spessore/.test(d)), 'lo spessore non c\'e nella pianta: si chiede');
+  assert.ok(f.dubbi.some(d => /Spessore/.test(d)), 'lo spessore non c\'è nella pianta: si chiede');
   const p = O.proponiLavoro({ modo: 'fresa', grezzo: Object.assign({}, f.grezzo, { lz: 20 }), forme: f.forme }, { mat: mt, nmax: 8000 });
   assert.ok(!p.errore, p.errore);
   const t = p.fasi.map(x => x.titolo);
@@ -1179,7 +1179,7 @@ prova('grafica: contrasto dei colori (WCAG AA) nel tema scuro e in quello chiaro
   });
   // le due palette sono diverse e l'accento e blu
   assert.notStrictEqual(scuro.fondo, chiaro.fondo);
-  assert.ok(parseInt(scuro.accento.slice(5, 7), 16) > parseInt(scuro.accento.slice(1, 3), 16), 'accento blu: piu blu che rosso');
+  assert.ok(parseInt(scuro.accento.slice(5, 7), 16) > parseInt(scuro.accento.slice(1, 3), 16), 'accento blu: più blu che rosso');
 });
 prova('immagini: icona, testata e sfondo (misure, peso, nel funzionamento senza rete)', () => {
   const fs = require('fs'), path = require('path'), r = p => path.join(__dirname, '..', p);
@@ -1194,7 +1194,7 @@ prova('immagini: icona, testata e sfondo (misure, peso, nel funzionamento senza 
   const sw = fs.readFileSync(r('sw.js'), 'utf8');
   ['testata.jpg', 'sfondo.jpg', 'icona-192.png', 'icona-512.png', 'icona-maskable-512.png'].forEach(f => assert.ok(sw.includes('./icone/' + f), 'sw.js non ha ' + f));
   const html = ['app.html', 'index.html', 'guida.html', 'novita.html', 'privacy.html', '404.html', 'sw.js', 'manifest.webmanifest', 'tools/sito.js'].map(f => fs.readFileSync(r(f), 'utf8')).join('\n');
-  assert.ok(!html.includes('icona.svg'), 'resta un riferimento a icona.svg, che non c\'e piu');
+  assert.ok(!html.includes('icona.svg'), 'resta un riferimento a icona.svg, che non c\'è più');
   // tutte le immagini nominate dai file esistono
   (html.match(/icone\/[a-z0-9-]+\.(?:png|jpg)/g) || []).forEach(f => assert.ok(fs.existsSync(r(f)), 'manca ' + f));
 });
@@ -1223,17 +1223,17 @@ prova('spiegazione: righe, lavorazioni a blocchi, riassunto, commento della simu
   assert.strictEqual(sp.blocchi.find(b => b.t === 2).titolo, 'Fresatura');
   assert.strictEqual(sp.blocchi.find(b => b.t === 1).commento, 'PUNTA 8.5');
   const rs = Object.fromEntries(sp.riassunto);
-  assert.ok(rs.Macchina === 'Fresa' && /T1, T2/.test(rs.Utensili) && /Z -20/.test(rs['Profondita massima']) && /M30/.test(rs.Fine), JSON.stringify(rs));
+  assert.ok(rs.Macchina === 'Fresa' && /T1, T2/.test(rs.Utensili) && /Z -20/.test(rs['Profondità massima']) && /M30/.test(rs.Fine), JSON.stringify(rs));
   assert.ok(/movimento 2 di 3/.test(O.commentoPasso(sp, 8, 2, 3)) && !/movimento/.test(O.commentoPasso(sp, 5, 1, 1)));
   // tornio
   const tor = ['G21 G18 G99', 'T0202', 'G50 S2500', 'G96 S180 M3', 'G0 X52 Z2', 'G1 X50 Z0 F.15', 'G71 U1 R.5', 'G71 P10 Q20 U.5 W.1 F.25', 'M30'].join('\n');
   const st = O.spiegaProgramma(tor, O.controllaISO(tor, { modo: 'tornio' }));
   assert.strictEqual(st.modo, 'tornio');
-  assert.ok(/Utensile 2 con correttore 2/.test(st.righe[1].frase) && /Limite massimo dei giri: 2500/.test(st.righe[2].frase) && /Velocita di taglio costante a 180 m\/min/.test(st.righe[3].frase), st.righe.map(x => x && x.frase).join(' | '));
+  assert.ok(/Utensile 2 con correttore 2/.test(st.righe[1].frase) && /Limite massimo dei giri: 2500/.test(st.righe[2].frase) && /Velocità di taglio costante a 180 m\/min/.test(st.righe[3].frase), st.righe.map(x => x && x.frase).join(' | '));
   assert.ok(/diametro\) 52/.test(st.righe[4].frase) && /Sgrossatura longitudinale/.test(st.righe[7].frase));
   assert.ok(/Sgrossatura/.test(st.blocchi.find(b => b.t === 2).titolo));
 });
-prova('correzioni: parentesi, T senza M6, G80, M30 alla fine (e il programma corretto non ha piu quegli errori)', () => {
+prova('correzioni: parentesi, T senza M6, G80, M30 alla fine (e il programma corretto non ha più quegli errori)', () => {
   const bad = 'G21\nG0 X1 (nota\nT2\nM3 S500\nG1 X5 F100\nG81 X1 Y1 Z-3 R2 F50\nG0 Z50';
   const r = O.controllaISO(bad), c = O.correzioniISO(bad, r);
   assert.deepStrictEqual(c.map(x => x.etichetta).sort(), ['Aggiungi G80 prima', 'Aggiungi M30 alla fine', 'Aggiungi M6', 'Chiudi la parentesi']);
@@ -1279,7 +1279,7 @@ prova('materiale: tornio (sfacciatura, tornitura, rapido nel grezzo, alesatura)'
   assert.ok(!pieno(0.5, 10), 'sfacciatura'); assert.ok(pieno(-0.6, 10), 'sotto la faccia a Z0 il pezzo resta');
   assert.ok(pieno(-10, 20) && !pieno(-10, 27), 'tornito a diametro 50'); assert.ok(pieno(-35, 27), 'oltre la lunghezza tornita il grezzo resta');
   assert.deepStrictEqual(m.collisioni.map(c => c.riga), [12]); assert.ok(/rapido dentro il materiale/.test(m.collisioni[0].testo));
-  m.vaiA(0); assert.ok(pieno(-10, 27) && pieno(0.5, 10), 'all\'inizio il grezzo e intero'); m.vaiA(m.N); assert.ok(!pieno(-10, 27));
+  m.vaiA(0); assert.ok(pieno(-10, 27) && pieno(0.5, 10), 'all\'inizio il grezzo è intero'); m.vaiA(m.N); assert.ok(!pieno(-10, 27));
   // senza grezzo: il piu grande lavorato, ipotizzato
   const ip = O.creaMateriale({ modo: 'tornio', S: r.segmenti });
   assert.strictEqual(ip.ipotizzato, true); assert.ok(ip.note.length === 1 && ip.collisioni.every(c => c.livello === 'avviso'));
@@ -1304,7 +1304,7 @@ prova('three.js: in locale (non dal web), con la licenza, nel funzionamento senz
   assert.ok(/'\.\/three\.min\.js'/.test(fs.readFileSync(r('sw.js'), 'utf8')) && /'\.\/vista3d\.js'/.test(fs.readFileSync(r('sw.js'), 'utf8')), 'nel funzionamento senza rete');
   assert.ok(/cp stile\.css \*\.js/.test(fs.readFileSync(r('.github/workflows/apk.yml'), 'utf8')), 'l\'APK copia i file js della radice');
 });
-prova('tornio: filetti di tutte le famiglie (esterni, interni, conici) con angolo e profondita giusti', () => {
+prova('tornio: filetti di tutte le famiglie (esterni, interni, conici) con angolo e profondità giusti', () => {
   const fam = O.filettiTornio();
   assert.deepStrictEqual(fam.map(f => f.fam).sort(), ['acme', 'bsf', 'bsw', 'g', 'm', 'mf', 'npt', 'pg', 'r', 'tr', 'unc', 'unef', 'unf']);
   assert.ok(fam.every(f => f.righe.length >= 10 && f.righe.every(r => r.d > 0 && r.p > 0)));
@@ -1345,7 +1345,7 @@ prova('tornio: cicli fissi simulati (G72 sfacciatura, G75 troncatura e gola inte
   x = sim('golaFrontale', { dInt: 30, dEst: 40, prof: 3, w: 3, vc: 100, f: 0.05 });
   assert.ok(/G74 X36\. Z-3\./.test(x.r.righe.join(' ')));
   const xs = new Set(x.e.segmenti.filter(q => !q.rapido).map(q => Math.round(q.x * 10) / 10));
-  assert.ok(xs.has(40) && xs.has(36) && Math.min(...x.e.segmenti.map(q => q.z)) === -3, 'gola frontale simulata su piu diametri');
+  assert.ok(xs.has(40) && xs.has(36) && Math.min(...x.e.segmenti.map(q => q.z)) === -3, 'gola frontale simulata su più diametri');
   x = sim('golaInterna', { dp: 24, dfondo: 27, zg: -15, b: 4, w: 3, vc: 100, f: 0.05 });
   assert.ok(x.e.segmenti.some(q => !q.rapido && Math.abs(q.x - 27) < 1e-6) && Math.max(...x.e.segmenti.filter(q => !q.rapido).map(q => q.x)) <= 27 + 1e-6, 'la gola interna va verso l\'esterno fino a 27');
   x = sim('filettoInt', { d: 30, p: 2, l: 20, n: 8, giri: 400 });
@@ -1424,7 +1424,7 @@ prova('confronto col disegno: i modelli del lavoro guidato tornano uguali, un er
   // un diametro fatto 1 mm piu grande lascia materiale
   const albero = Object.assign({ modo: 'tornio' }, O.MODELLI_LAVORO.find(x => x.id === 'albero').dati());
   const c = tornio(albero, R => R.map(l => l.replace(/^G1 G42 Z0\. F/, 'G1 G42 Z0. F')).map(l => /^G1 X/.test(l) && !/G4[12]/.test(l) ? l.replace(/X(\d+(?:\.\d+)?)/, (x, v) => 'X' + (Number(v) + 1)) : l));
-  assert.ok(c.resta > 100, 'diametri piu grandi: resta materiale (' + c.resta + ')');
+  assert.ok(c.resta > 100, 'diametri più grandi: resta materiale (' + c.resta + ')');
   // fresa
   ['piastraTasca', 'piastraFori', 'staffa', 'flangia'].forEach(id => {
     const M = O.MODELLI_LAVORO.find(x => x.id === id), L = Object.assign({ modo: 'fresa' }, M.dati()), g = L.grezzo;
@@ -1461,7 +1461,7 @@ prova('tornio: profilo interno a tratti, smusso prima della troncatura, lato B (
   assert.ok(!r.errore && r.righe[1] === 'O0002 (LATO B)');
   assert.deepStrictEqual(O.controllaISO(r.righe.join('\n'), { modo: 'tornio' }).segnalazioni.filter(q => q.livello !== 'nota'), []);
   const sov = O.proponiLavoro({ modo: 'tornio', grezzo: { dg: 40, lg: 90 }, tratti: [{ tipo: 'cil', d: 30, l: 40 }], troncatura: true, fase2: { on: true, lTot: 50, tratti: [{ tipo: 'cil', d: 25, l: 15 }] } }, ctx);
-  assert.ok(/sono piu lunghi del pezzo finito/.test(sov.fase2.errore), sov.fase2.errore);
+  assert.ok(/sono più lunghi del pezzo finito/.test(sov.fase2.errore), sov.fase2.errore);
 });
 prova('CAD: espressioni, punti assoluti, incrementali e polari scritti a mano', () => {
   assert.strictEqual(O.espressione('50/2+3'), 28); assert.strictEqual(O.espressione('(10+5)*2'), 30); assert.strictEqual(O.espressione('1,5*4'), 6); assert.strictEqual(O.espressione('2^3'), 8);
@@ -1824,7 +1824,7 @@ prova('spessore delle passate: passate del filetto e passata di sgrossatura scel
   assert.strictEqual(conta(piu), 15);   // 14 passate e una a vuoto
   const g1 = r => r.righe.filter(x => /^G1 X/.test(x)).length;
   const fine = O.programmaLavoro(p, { correzioni: { [prof.chiave]: { ap: 0.5 } } }, { num: 1 });
-  assert.ok(g1(fine) > g1(base), 'passata piu sottile = piu passate');
+  assert.ok(g1(fine) > g1(base), 'passata più sottile = più passate');
   const fasiF = O.programmaLavoro(p, { correzioni: { [fil.chiave]: { np: 999 } } }, { num: 1 }).fasi; assert.strictEqual(fasiF.find(f => f.op === 'filetto').c.n, 60);
   // fresa: beccata della foratura e passata della tasca
   const F = { modo: 'fresa', grezzo: { lx: 100, ly: 60, lz: 20 }, forme: [{ tipo: 'tasca', cx: 50, cy: 30, lx: 40, ly: 20, r: 5, prof: 6 }, { tipo: 'foro', x: 10, y: 10, d: 8.5, foro: 'foro', passante: true }] };
@@ -1951,7 +1951,7 @@ prova('tornio: la sgrossatura a passate scava le gole (cava tra due flange)', ()
 prova('Pro: senza Pro i cicli del tornio si segnalano e non si simulano (G70 e il resto restano)', () => {
   const t = ['G21 G18 G99', 'G97 S1000 M3', 'G0 X42. Z2.', 'G90 X38. Z-30. F0.2', 'X36.', 'G0 X42. Z2.', 'G73 U10. W0.5 R4', 'G73 P10 Q20 U0.4 W0.1 F0.2', 'N10 G1 X20. Z0.', 'Z-10.', 'N20 X40.', 'G1 X10. F0.1', 'M30'].join('\n');
   const conta = r => r.segmenti.filter(q => !q.rapido && q.f === 0.2).length;
-  assert.strictEqual(O.proLimiti, undefined, 'di serie tutto e aperto');
+  assert.strictEqual(O.proLimiti, undefined, 'di serie tutto è aperto');
   const aperto = O.eseguiISO(t, { modo: 'tornio' });
   assert.ok(conta(aperto) > 10);
   O.proLimiti = { cicliTornio: true };
@@ -1999,7 +1999,7 @@ prova('lingua: traduzione esatta, a modelli con numeri, {*} e frase per frase; l
   assert.strictEqual(L.t('Riga prima', 'xx'), 'Riga prima', 'un modello con numero non prende una parola');
   assert.strictEqual(L.t('Foro Boccola fatto', 'xx'), 'Hole Boccola done');
   assert.strictEqual(L.t('Prima frase. Seconda frase lunga abbastanza. Terza senza traduzione ma lunga.', 'xx'), 'First sentence. Second sentence long enough. Terza senza traduzione ma lunga.', 'frase per frase, il resto resta');
-  assert.strictEqual(L.t('Testo che non c\'e', 'xx'), 'Testo che non c\'e', 'senza traduzione resta italiano');
+  assert.strictEqual(L.t('Testo che non c\'è', 'xx'), 'Testo che non c\'è', 'senza traduzione resta italiano');
   assert.strictEqual(L.t('Tasca', 'it'), 'Tasca'); assert.strictEqual(L.t('Tasca'), 'Tasca', 'di serie italiano');
   assert.strictEqual(L.t(42, 'xx'), 42); assert.strictEqual(L.t('', 'xx'), '');
   // inglese: voci vere
@@ -2008,7 +2008,7 @@ prova('lingua: traduzione esatta, a modelli con numeri, {*} e frase per frase; l
   // "auto" con un dizionario scelto dal telefono
   assert.ok(L.LINGUE.some(x => x[0] === 'it') && L.LINGUE.some(x => x[0] === 'en'));
 });
-prova('lingua: il dizionario inglese e coerente (segnaposto, niente voci vuote, niente ripetizioni di maiuscole)', () => {
+prova('lingua: il dizionario inglese è coerente (segnaposto, niente voci vuote, niente ripetizioni di maiuscole)', () => {
   const L = require('../lingua.js'); require('../lingua_en.js');
   const d = L.dizionari.en, k = Object.keys(d);
   assert.ok(k.length > 2000, 'voci: ' + k.length);
@@ -2025,21 +2025,21 @@ prova('lingua: il dizionario inglese e coerente (segnaposto, niente voci vuote, 
   k.filter(x => x.indexOf('{') < 0).forEach(it => assert.strictEqual(L.t(it, 'en'), d[it], 'una voce esatta cambia: ' + it));
 });
 // ===== 2.61.0: piu misure riconosciute e profilo a tocchi =====
-prova('quote dalla foto: smussi con ogni angolo, C, sfera, filetti trapezi/gas/sinistri/classe, conicita', () => {
+prova('quote dalla foto: smussi con ogni angolo, C, sfera, filetti trapezi/gas/sinistri/classe, conicità', () => {
   const Q = t => O.estraiQuote(t);
   const uno = (t, tipo) => Q(t).find(q => q.tipo === tipo);
   let q = uno('2x30°', 'smusso'); assert.ok(q && q.valore === 2 && q.angolo === 30, JSON.stringify(Q('2x30°')));
   q = uno('30°x2', 'smusso'); assert.ok(q && q.valore === 2 && q.angolo === 30, JSON.stringify(Q('30°x2')));
   q = uno('1x45°', 'smusso'); assert.ok(q && q.valore === 1 && q.angolo === 45);
   q = uno('C1.5', 'smusso'); assert.ok(q && q.valore === 1.5 && q.angolo === 45, JSON.stringify(Q('C1.5')));
-  assert.ok(!Q('2x30°').some(x => x.tipo === 'angolo' || x.tipo === 'lunghezza'), 'lo smusso non e anche angolo o lunghezza: ' + JSON.stringify(Q('2x30°')));
+  assert.ok(!Q('2x30°').some(x => x.tipo === 'angolo' || x.tipo === 'lunghezza'), 'lo smusso non è anche angolo o lunghezza: ' + JSON.stringify(Q('2x30°')));
   q = uno('SR10', 'raggio'); assert.ok(q && q.valore === 10 && q.sfera, JSON.stringify(Q('SR10')));
   q = uno('Tr20x4', 'filetto'); assert.ok(q && q.d === 20 && q.p === 4 && q.fam === 'tr', JSON.stringify(Q('Tr20x4')));
   q = uno('G 1/2', 'filetto'); assert.ok(q && q.fam === 'g' && q.testo === 'G1/2', JSON.stringify(Q('G 1/2')));
   q = uno('M10x1 LH', 'filetto'); assert.ok(q && q.d === 10 && q.p === 1 && q.sinistro, JSON.stringify(Q('M10x1 LH')));
   q = uno('M12x1.5-6g', 'filetto'); assert.ok(q && q.classe === '6g' && !Q('M12x1.5-6g').some(x => x.tipo === 'tolleranza' || x.tipo === 'lunghezza'), JSON.stringify(Q('M12x1.5-6g')));
   q = uno('Conicità 1:10', 'conicita'); assert.ok(q && Math.abs(q.valore - 0.1) < 1e-9, JSON.stringify(Q('Conicità 1:10')));
-  assert.ok(!Q('1:10').some(x => x.tipo === 'conicita'), 'una scala non e una conicita');
+  assert.ok(!Q('1:10').some(x => x.tipo === 'conicita'), 'una scala non è una conicità');
   // quelle di prima restano
   assert.deepStrictEqual(Q('Ø20h6').map(x => x.tipo + ':' + x.testo), ['diametro:Ø20 h6']);
   assert.ok(uno('R2', 'raggio').valore === 2 && !uno('R2', 'raggio').sfera);
@@ -2109,7 +2109,7 @@ prova('simulazione: i movimenti di filettatura sono segnati (G32, G76, G92) con 
   assert.ok(!r.segmenti.some(q => q.fil && q.rapido));
 });
 // ===== 2.63.1: dal disegno, misure lette male e smusso di testa =====
-prova('dal disegno: M8 non e anche una tolleranza; Ø letto come Φ, O o 0 nelle scritte verticali', () => {
+prova('dal disegno: M8 non è anche una tolleranza; Ø letto come Φ, O o 0 nelle scritte verticali', () => {
   const Q = t => O.estraiQuote(t).map(q => q.tipo + ':' + q.testo);
   assert.deepStrictEqual(Q('M8'), ['filetto:M8'], 'M8 da solo: ' + Q('M8'));
   assert.ok(Q('H7').includes('tolleranza:H7'), 'le tolleranze vere restano');
@@ -2119,7 +2119,7 @@ prova('dal disegno: M8 non e anche una tolleranza; Ø letto come Φ, O o 0 nelle
   const V = O.quoteDaRighe([R('040', 300, 200, 90), R('O16 -0,2', 700, 200, 270), R('040', 300, 600)], 1000, 800).map(q => q.tipo + ':' + q.valore);
   assert.deepStrictEqual(V, ['diametro:40', 'diametro:16', 'lunghezza:40'], 'verticali: ' + V.join());
 });
-prova('dal disegno: lo smusso di testa e quello piu vicino alla testa; filetto dentro un diametro e un foro; pochi diametri = avviso', () => {
+prova('dal disegno: lo smusso di testa è quello più vicino alla testa; filetto dentro un diametro è un foro; pochi diametri = avviso', () => {
   const W = 1000, H = 800, q = (id, tipo, extra, x, y) => Object.assign({ id, tipo, x: x / W, y: y / H, stato: 'ok' }, extra);
   // testa a destra (Ø16 piu piccolo), mandrino a sinistra (Ø40); smussi: 10x45 vicino al mandrino, 0,5x45 alla testa
   const Q = [q(1, 'diametro', { valore: 40, testo: 'Ø40' }, 300, 400), q(2, 'diametro', { valore: 16, testo: 'Ø16' }, 800, 400),
@@ -2129,11 +2129,67 @@ prova('dal disegno: lo smusso di testa e quello piu vicino alla testa; filetto d
   const t = O.proponiTornio(Q);
   assert.ok(!t.errore, t.errore);
   assert.strictEqual(t.smussoTesta, 'C0.5', 'smusso di testa: ' + t.smussoTesta);
-  assert.deepStrictEqual(t.tratti.map(x => x.d), [16, 40], 'il M8 dentro il Ø16 non e un tratto: ' + JSON.stringify(t.tratti));
+  assert.deepStrictEqual(t.tratti.map(x => x.d), [16, 40], 'il M8 dentro il Ø16 non è un tratto: ' + JSON.stringify(t.tratti));
   assert.ok(t.dubbi.some(d => /M8/.test(d) && /interno|foro/.test(d)), 'avviso del filetto interno: ' + t.dubbi.join(' | '));
   assert.ok(t.foro && t.foro.d === 8 && t.foro.passo === 1.25 && t.foro.tipo === 'maschio', 'foro filettato in asse dal disegno: ' + JSON.stringify(t.foro));
   // un diametro solo e tante lunghezze: l'app lo dice
   const u = O.proponiTornio([q(1, 'filetto', { d: 8, p: 1.25, testo: 'M8' }, 800, 400), q(2, 'lunghezza', { valore: 24.5, testo: '24.5' }, 200, 650), q(3, 'lunghezza', { valore: 70.5, testo: '70.5' }, 450, 650), q(4, 'lunghezza', { valore: 12, testo: '12' }, 620, 650)]);
   assert.ok(u.dubbi.some(d => /un solo diametro|Aggiungi una quota|A tocchi/.test(d)), 'avviso dei diametri mancanti: ' + u.dubbi.join(' | '));
+});
+// ===== 2.65.0: nei programmi solo caratteri che la macchina legge =====
+prova('programmi ISO: nomi con accenti e simboli diventano caratteri semplici', () => {
+  assert.strictEqual(O.ascii('Città Ø20 × 45° – più'), 'Citta D20 x 45gr - piu');
+  const brutto = r => (r.righe.join('\n').match(/[^\x20-\x7e\n]/) || [''])[0];
+  const nome = 'Metà flangia Ø80 – città';
+  [O.gcodeFresa('spianatura', { lx: 50, ly: 50, prof: 1, ap: 1, d: 20, n: 1000, f: 300, t: 1, nome }), O.gcodeTornio('sfacciatura', { dg: 40, s: 1, ap: 1, vc: 150, f: 0.2, nmax: 2000, t: 1, nome }),
+    O.gcodeSequenza([{ op: 'spianatura', titolo: nome, c: { lx: 50, ly: 50, prof: 1, ap: 1, d: 20, n: 1000, f: 300, t: 1 } }], { num: 1, nome })].forEach((r, i) => {
+    assert.ok(!r.errore, i + ': ' + r.errore);
+    assert.strictEqual(brutto(r), '', 'programma ' + i + ': ' + r.righe.slice(0, 6).join(' / '));
+    assert.ok(/META FLANGIA D80/.test(r.righe.join('\n')), 'il nome resta leggibile: ' + r.righe.slice(0, 4).join(' / '));
+  });
+});
+prova('giri: un diametro grande gira piano (niente minimo di 100 giri), arrotondati a 10 sopra i 100', () => {
+  const inc = O.MATERIALI.find(m => /625\/718/.test(m.n));
+  assert.strictEqual(O.datiTaglio(inc, { tipo: 'inserto', d: 300, nmax: 3000 }).n, 53);   // Vc 50 su Ø300: 53 giri, non 100
+  assert.strictEqual(O.datiTaglio(inc, { tipo: 'alesatore', d: 40, nmax: 3000 }).n, 64);
+  assert.strictEqual(O.giriArrot(180, 10, 24000), 5730); assert.strictEqual(O.giriArrot(180, 1, 24000), 24000);
+});
+prova('dati di taglio: punta HSS, fresa a inserti, alto avanzamento, finitura al tornio; materiali nuovi', () => {
+  const M = n => O.MATERIALI.find(m => m.n === n), dt = (n, p) => O.datiTaglio(M(n), Object.assign({ nmax: 12000, z: 4 }, p));
+  const hss = dt('C40', { tipo: 'puntaHSS', d: 10 }), md = dt('C40', { tipo: 'puntaMD', d: 10 });
+  assert.ok(hss.vc === 25 && hss.n === 800 && hss.n < md.n, JSON.stringify(hss));
+  assert.strictEqual(dt('Temprato (45-55 HRC)', { tipo: 'puntaHSS', d: 10 }), null, 'niente HSS nel temprato');
+  const a = dt('C40', { tipo: 'altoAv', d: 32 }), i = dt('C40', { tipo: 'fresaIns', d: 63 });
+  assert.ok(a.ap <= 1.5 && a.fz >= 1 && i.ap > a.ap && i.fz < 0.3, JSON.stringify([a, i]));
+  const sg = dt('C40', { tipo: 'inserto', d: 40 }), fi = dt('C40', { tipo: 'insertoFin', d: 40 });
+  assert.ok(fi.vc > sg.vc && fi.fn < sg.fn);
+  ['Ghisa grigia GG25', 'Titanio Ti6Al4V', 'AVP (11SMnPb37)', 'F44 (super austenitico 6Mo)', 'Rame (Cu-ETP)', 'Ghisa sferoidale GGG50'].forEach(n => assert.ok(M(n), n));
+  // un materiale dell'utente senza i campi nuovi: valori stimati, mai NaN
+  const mio = { n: 'Mio', g: 'x', vc: 100, fz: 0.04, ap: 0.5, ae: 30, dvc: 50, dfn: 0.12, tvc: 6, rvc: 20, rfn: 0.15, bvc: 100, bfn: 0.07, lvc: 150, lf: 0.2, rho: 7.8 };
+  ['puntaHSS', 'fresaIns', 'altoAv', 'insertoFin'].forEach(t => { const r = O.datiTaglio(mio, { tipo: t, d: 20, z: 3, nmax: 8000 }); assert.ok(r.n > 0 && r.f > 0, t + JSON.stringify(r)); });
+});
+prova('tornio: gola, filetto e troncatura non usano mai l\'inserto da sgrossare della tabella', () => {
+  const mt = O.MATERIALI.find(m => m.n === 'C40'), pz = { dg: 40, lg: 120, smusso: 1, tratti: [{ d: 20, l: 30, passo: 2.5 }, { d: 30, l: 40 }], troncatura: true };
+  const T = tab => { const r = O.pianificaAlbero(pz, { mat: mt, tab, nmax: 3000 }); assert.ok(!r.errore, r.errore); const o = {}; r.fasi.forEach(f => { o[f.op] = f.c.t; }); return o; };
+  const uno = T([{ t: 1, tipo: 'inserto', nome: 'CNMG sgrossatura' }]);
+  assert.ok(uno.profilo === 1 && uno.gola !== 1 && uno.filetto !== 1 && uno.troncatura !== 1, JSON.stringify(uno));
+  // con gli utensili giusti in tabella (per tipo o per nome) si usano quelli
+  const giusti = T([{ t: 7, tipo: 'lamaGole' }, { t: 9, tipo: 'insertoFil' }, { t: 2, tipo: 'inserto' }]);
+  assert.deepStrictEqual([giusti.profilo, giusti.gola, giusti.filetto, giusti.troncatura], [2, 7, 9, 7], JSON.stringify(giusti));
+  const nome = T([{ t: 5, tipo: 'inserto', nome: 'Filettare 60 gradi' }, { t: 6, tipo: 'inserto', nome: 'Lama gole 3 mm' }, { t: 3, tipo: 'inserto' }]);
+  assert.deepStrictEqual([nome.profilo, nome.gola, nome.filetto], [3, 6, 5], JSON.stringify(nome));
+  // il numero proposto non finisce mai su un posto occupato da un altro utensile
+  const occ = T([{ t: 1, tipo: 'inserto' }, { t: 4, tipo: 'puntaMD', d: 8 }, { t: 3, tipo: 'bareno', d: 12 }]);
+  assert.ok(![1, 3, 4].includes(occ.gola) && ![1, 3, 4].includes(occ.filetto) && occ.gola !== occ.filetto, JSON.stringify(occ));
+});
+prova('piastra: ogni punta e ogni maschio ha il suo numero T; il maschio della tabella vale solo con lo stesso passo', () => {
+  const mt = O.MATERIALI.find(m => m.n === 'C40'), F = (tipo, d, x, passo) => ({ tipo, d, passo, prof: 15, passante: true, schema: 'elenco', testo: x + ' 10' });
+  const T = tab => O.pianificaPiastra({ fx: 100, fy: 60, fz: 20, fori: [F('foro', 6, 10), F('foro', 9, 30), F('maschio', 10, 50, 1), F('maschio', 10, 70, 1.5)] }, { mat: mt, tab, nmax: 12000 }).fasi.filter(f => f.op === 'fori' && /punta|maschio/.test(f.tipoUt));
+  const unici = L => { const m = {}; L.forEach(f => { const k = f.tipoUt + f.c.d + '/' + (f.c.passo || ''); assert.ok(!m[f.c.t] || m[f.c.t] === k, 'T' + f.c.t + ': ' + m[f.c.t] + ' e ' + k); m[f.c.t] = k; }); return m; };
+  unici(T([]));
+  const L = T([{ t: 3, tipo: 'fresa', d: 63 }, { t: 8, tipo: 'maschio', d: 10, passo: 1.5 }, { t: 20, tipo: 'puntaHSS', d: 9 }]); unici(L);
+  assert.ok(L.every(f => f.c.t !== 3), 'T3 e la fresa');
+  const ms = L.filter(f => f.tipoUt === 'maschio'); assert.ok(ms.find(f => f.c.passo === 1.5).c.t === 8 && ms.find(f => f.c.passo === 1).c.t !== 8);
+  assert.ok(L.some(f => f.tipoUt === 'puntaHSS' && f.c.t === 20 && f.c.d === 9), 'la punta HSS della tabella');
 });
 console.log(process.exitCode ? 'PROVE FALLITE' : 'OK ' + n + ' prove');

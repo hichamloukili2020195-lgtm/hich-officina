@@ -2,6 +2,24 @@
 
 Hich-Officina: una voce per versione, la piu recente in alto.
 
+## 2.65.0 - Pronti per il lancio: errori, grafica e facilità d'uso
+**Errori corretti**
+- Giri: non scendevano mai sotto 100, quindi un pezzo grande al tornio o un alesatore grande riceveva giri troppo alti (Ø300 a Vc 50: 53 giri, non 100). Ora sono quelli giusti.
+- Tornio: gola, filetto, troncatura e gole interne prendevano il primo inserto della tabella, anche quello da sgrossare. Ora serve l'utensile adatto (dal tipo o dal nome); se manca, l'app propone un numero libero e lo segnala.
+- Numeri T proposti: mai su un posto già occupato nella tabella; nella piastra ogni punta e ogni maschio ha il suo numero. Il maschio della tabella vale solo con lo stesso passo. Al tornio punta e maschio non hanno più lo stesso T.
+- Programmi ISO: nomi con accenti o simboli (Ø, °, –) diventano caratteri semplici, quelli che la macchina capisce.
+- Android: il tasto indietro chiude prima tastierino, finestre e ricerca; funziona anche sui telefoni nuovi. Se la pagina si blocca l'app si riapre invece di chiudersi.
+**Novità**
+- Sei materiali nuovi: acciaio automatico AVP, ghisa grigia, ghisa sferoidale, F44, titanio, rame (26 in tutto).
+- Utensili nuovi con i loro dati: fresa a inserti, fresa ad alto avanzamento, punta HSS-Co, inserto da finitura, inserto per filettare, lama per gole e troncatura. La punta HSS vale anche nei programmi dei fori (cono a 118°).
+- Calcolo rapido: i diametri di tutti i giorni a un tocco.
+**Grafica e uso**
+- Titoli interi su tutte le schermate, home più compatta, tema chiaro rifatto, interruttori tutti uguali, zone da toccare più grandi, testi non più tagliati.
+- Schermate vuote con i pulsanti per cominciare. Accenti giusti in tutta l'app. Numeri senza il punto delle migliaia, che in officina sembra una virgola.
+- Informativa sulla privacy corretta: dice quali dati tecnici invia il componente che legge il testo dalle foto. Testi per il negozio rifatti, in italiano e in inglese.
+- Prove: giri bassi, utensili del tornio, numeri T, dati nuovi, caratteri dei programmi (5.399 combinazioni), tasto indietro, titoli a 320 pixel, tema chiaro. La prova dell'interfaccia gira divisa in parti.
+- Non provato: telefono vero, macchina reale. I dati di taglio nuovi sono indicativi.
+
 ## 2.64.1 - Dal disegno: il pezzo si corregge prima di crearlo
 - In "Dal disegno al pezzo" (tornio) la lista del pezzo e fatta di campi: per ogni tratto Ø, lunghezza, passo del filetto, tolleranza, spigolo (C1, R0,5) e gola di scarico; tratti da aggiungere e togliere; smusso di testa; foro in asse liscio, filettato (maschio: Ø, passo, profondita) o alesato. "Crea il pezzo" usa i valori corretti; "Ripristina dalle quote" torna a quelli letti.
 - Un filetto letto dentro un diametro (M8 nel Ø16) diventa il foro filettato in asse del pezzo.

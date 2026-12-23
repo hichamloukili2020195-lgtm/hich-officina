@@ -22,25 +22,54 @@
   const MATERIALI = [
     {n: "Alluminio", g: "Alluminio e leghe leggere", vc: 500, fz: 0.08, ap: 1, ae: 50, fvc: 600, ffz: 0.06, dvc: 200, dfn: 0.25, ivc: 300, ifn: 0.1, tvc: 40, rvc: 150, rfn: 0.3, bvc: 400, bfn: 0.1, lvc: 600, lf: 0.3, rho: 2.7, note: "Lubrificazione abbondante o nebbia; fresa a 2-3 taglienti lucidata."},
     {n: "Ottone", g: "Rame e leghe", vc: 300, fz: 0.07, ap: 1, ae: 50, fvc: 350, ffz: 0.05, dvc: 150, dfn: 0.2, ivc: 250, ifn: 0.08, tvc: 30, rvc: 100, rfn: 0.25, bvc: 250, bfn: 0.08, lvc: 350, lf: 0.25, rho: 8.5, note: "Ottone automatico: a secco o con poca emulsione; punte con angolo di spoglia ridotto."},
-    {n: "Bronzo", g: "Rame e leghe", vc: 200, fz: 0.06, ap: 0.8, ae: 40, fvc: 240, ffz: 0.05, dvc: 100, dfn: 0.18, ivc: 180, ifn: 0.08, tvc: 20, rvc: 60, rfn: 0.22, bvc: 180, bfn: 0.08, lvc: 250, lf: 0.22, rho: 8.8, note: "Bronzi al piombo piu facili; bronzo all'alluminio piu duro: scendi del 30%."},
+    {n: "Bronzo", g: "Rame e leghe", vc: 200, fz: 0.06, ap: 0.8, ae: 40, fvc: 240, ffz: 0.05, dvc: 100, dfn: 0.18, ivc: 180, ifn: 0.08, tvc: 20, rvc: 60, rfn: 0.22, bvc: 180, bfn: 0.08, lvc: 250, lf: 0.22, rho: 8.8, note: "Bronzi al piombo più facili; bronzo all'alluminio più duro: scendi del 30%."},
     {n: "Ferro (Fe360)", g: "Acciai al carbonio", vc: 220, fz: 0.06, ap: 0.8, ae: 45, fvc: 260, ffz: 0.05, dvc: 110, dfn: 0.2, ivc: 220, ifn: 0.08, tvc: 18, rvc: 60, rfn: 0.25, bvc: 200, bfn: 0.1, lvc: 280, lf: 0.3, rho: 7.85, note: "Acciaio dolce S235/Fe360: attenzione al truciolo che si incolla, usa emulsione."},
     {n: "C40", g: "Acciai al carbonio", vc: 180, fz: 0.055, ap: 0.7, ae: 40, fvc: 220, ffz: 0.045, dvc: 90, dfn: 0.18, ivc: 200, ifn: 0.07, tvc: 15, rvc: 50, rfn: 0.22, bvc: 180, bfn: 0.09, lvc: 240, lf: 0.28, rho: 7.85, note: "Acciaio da bonifica non bonificato (circa 200 HB)."},
-    {n: "TR bonificato (30-40 HRC)", g: "Acciai al carbonio", vc: 120, fz: 0.045, ap: 0.5, ae: 30, fvc: 150, ffz: 0.035, dvc: 60, dfn: 0.14, ivc: 150, ifn: 0.06, tvc: 8, rvc: 35, rfn: 0.18, bvc: 140, bfn: 0.08, lvc: 180, lf: 0.22, rho: 7.85, note: "Acciaio bonificato (42CrMo4, 39NiCrMo3): meno profondita, emulsione abbondante."},
-    {n: "Temprato (45-55 HRC)", g: "Acciai temprati", vc: 80, fz: 0.03, ap: 0.15, ae: 10, fvc: 100, ffz: 0.025, dvc: 35, dfn: 0.06, ivc: 70, ifn: 0.04, tvc: 3, rvc: 15, rfn: 0.1, bvc: 80, bfn: 0.05, nohss: true, lvc: 100, lf: 0.12, rho: 7.85, note: "Solo metallo duro con rivestimento TiAlN, profondita e passo laterale piccoli. Foratura e maschiatura sconsigliate: meglio eroditura o preforo prima della tempra."},
+    {n: "TR bonificato (30-40 HRC)", g: "Acciai al carbonio", vc: 120, fz: 0.045, ap: 0.5, ae: 30, fvc: 150, ffz: 0.035, dvc: 60, dfn: 0.14, ivc: 150, ifn: 0.06, tvc: 8, rvc: 35, rfn: 0.18, bvc: 140, bfn: 0.08, lvc: 180, lf: 0.22, rho: 7.85, note: "Acciaio bonificato (42CrMo4, 39NiCrMo3): meno profondità, emulsione abbondante."},
+    {n: "Temprato (45-55 HRC)", g: "Acciai temprati", vc: 80, fz: 0.03, ap: 0.15, ae: 10, fvc: 100, ffz: 0.025, dvc: 35, dfn: 0.06, ivc: 70, ifn: 0.04, tvc: 3, rvc: 15, rfn: 0.1, bvc: 80, bfn: 0.05, nohss: true, lvc: 100, lf: 0.12, rho: 7.85, note: "Solo metallo duro con rivestimento TiAlN, profondità e passo laterale piccoli. Foratura e maschiatura sconsigliate: meglio eroditura o preforo prima della tempra."},
     {n: "AISI 303", g: "Inox", vc: 160, fz: 0.05, ap: 0.6, ae: 35, fvc: 190, ffz: 0.04, dvc: 70, dfn: 0.15, ivc: 160, ifn: 0.06, tvc: 10, rvc: 30, rfn: 0.2, bvc: 150, bfn: 0.08, lvc: 220, lf: 0.25, rho: 7.9, note: "Inox automatico (solforato)."},
     {n: "AISI 304/304L", g: "Inox", vc: 130, fz: 0.045, ap: 0.5, ae: 30, fvc: 160, ffz: 0.035, dvc: 55, dfn: 0.12, ivc: 140, ifn: 0.06, tvc: 8, rvc: 25, rfn: 0.18, bvc: 130, bfn: 0.07, lvc: 190, lf: 0.22, rho: 7.9, note: "Austenitico: si incrudisce, non fermare l'utensile nel taglio e non strisciare."},
-    {n: "AISI 316/316L", g: "Inox", vc: 110, fz: 0.04, ap: 0.4, ae: 28, fvc: 140, ffz: 0.035, dvc: 45, dfn: 0.11, ivc: 120, ifn: 0.05, tvc: 6, rvc: 20, rfn: 0.16, bvc: 110, bfn: 0.07, lvc: 170, lf: 0.22, rho: 8, note: "Austenitico al molibdeno: piu duro da lavorare del 304."},
+    {n: "AISI 316/316L", g: "Inox", vc: 110, fz: 0.04, ap: 0.4, ae: 28, fvc: 140, ffz: 0.035, dvc: 45, dfn: 0.11, ivc: 120, ifn: 0.05, tvc: 6, rvc: 20, rfn: 0.16, bvc: 110, bfn: 0.07, lvc: 170, lf: 0.22, rho: 8, note: "Austenitico al molibdeno: più duro da lavorare del 304."},
     {n: "AISI 420", g: "Inox", vc: 140, fz: 0.045, ap: 0.5, ae: 28, fvc: 170, ffz: 0.035, dvc: 60, dfn: 0.13, ivc: 150, ifn: 0.06, tvc: 8, rvc: 25, rfn: 0.18, bvc: 140, bfn: 0.07, lvc: 200, lf: 0.22, rho: 7.7, note: "Martensitico ricotto; se temprato usa i valori di \"Temprato\"."},
     {n: "AISI 430", g: "Inox", vc: 150, fz: 0.05, ap: 0.6, ae: 28, fvc: 180, ffz: 0.04, dvc: 65, dfn: 0.14, ivc: 160, ifn: 0.06, tvc: 9, rvc: 28, rfn: 0.18, bvc: 140, bfn: 0.07, lvc: 210, lf: 0.22, rho: 7.7, note: "Ferritico."},
     {n: "AISI 17-4 PH", g: "Inox", vc: 90, fz: 0.04, ap: 0.4, ae: 22, fvc: 110, ffz: 0.03, dvc: 40, dfn: 0.1, ivc: 110, ifn: 0.05, tvc: 5, rvc: 18, rfn: 0.15, bvc: 100, bfn: 0.06, lvc: 150, lf: 0.18, rho: 7.8, note: "Indurente per precipitazione: valori per stato solubilizzato."},
     {n: "F51 (duplex 2205)", g: "Inox duplex", vc: 80, fz: 0.035, ap: 0.3, ae: 20, fvc: 100, ffz: 0.03, dvc: 35, dfn: 0.09, ivc: 100, ifn: 0.05, tvc: 4, rvc: 15, rfn: 0.14, bvc: 90, bfn: 0.06, lvc: 130, lf: 0.18, rho: 7.8, note: "Duplex: forze di taglio alte, attrezzatura rigida e refrigerazione abbondante."},
-    {n: "F55 (super duplex 2507)", g: "Inox duplex", vc: 65, fz: 0.03, ap: 0.25, ae: 15, fvc: 80, ffz: 0.025, dvc: 28, dfn: 0.08, ivc: 80, ifn: 0.045, tvc: 3, rvc: 12, rfn: 0.12, bvc: 75, bfn: 0.05, lvc: 110, lf: 0.16, rho: 7.8, note: "Super duplex: ancora piu severo del F51."},
+    {n: "F55 (super duplex 2507)", g: "Inox duplex", vc: 65, fz: 0.03, ap: 0.25, ae: 15, fvc: 80, ffz: 0.025, dvc: 28, dfn: 0.08, ivc: 80, ifn: 0.045, tvc: 3, rvc: 12, rfn: 0.12, bvc: 75, bfn: 0.05, lvc: 110, lf: 0.16, rho: 7.8, note: "Super duplex: ancora più severo del F51."},
     {n: "Lega di nichel 625/718", g: "Superleghe", vc: 35, fz: 0.025, ap: 0.2, ae: 10, fvc: 45, ffz: 0.02, dvc: 18, dfn: 0.06, ivc: 40, ifn: 0.04, tvc: 2, rvc: 8, rfn: 0.1, bvc: 40, bfn: 0.05, nohss: true, lvc: 50, lf: 0.15, rho: 8.3, note: "Solo metallo duro (meglio ceramica per sgrossare), refrigerazione ad alta pressione, usura rapida: sostituisci presto gli inserti."},
     {n: "Acciaio X153CrMoV12 (1.2379)", g: "Acciai per utensili", vc: 110, fz: 0.045, ap: 0.4, ae: 25, fvc: 140, ffz: 0.035, dvc: 55, dfn: 0.12, ivc: 130, ifn: 0.06, tvc: 7, rvc: 25, rfn: 0.16, bvc: 120, bfn: 0.07, lvc: 170, lf: 0.22, rho: 7.7, note: "Acciaio per lavorazioni a freddo ricotto (circa 250 HB). Temprato: vedi \"Temprato\"."},
-    {n: "K12", g: "Acciai per utensili", vc: 110, fz: 0.045, ap: 0.4, ae: 25, fvc: 140, ffz: 0.035, dvc: 55, dfn: 0.12, ivc: 130, ifn: 0.06, tvc: 7, rvc: 25, rfn: 0.16, bvc: 120, bfn: 0.07, lvc: 170, lf: 0.22, rho: 7.7, note: "DA VERIFICARE: ho usato gli stessi valori dell'acciaio X153CrMoV12 perche non conosco con certezza la designazione. Correggili con i dati della tua scheda materiale."},
+    {n: "K12", g: "Acciai per utensili", vc: 110, fz: 0.045, ap: 0.4, ae: 25, fvc: 140, ffz: 0.035, dvc: 55, dfn: 0.12, ivc: 130, ifn: 0.06, tvc: 7, rvc: 25, rfn: 0.16, bvc: 120, bfn: 0.07, lvc: 170, lf: 0.22, rho: 7.7, note: "Acciaio per lavorazioni a freddo ricotto: stessi valori del X153CrMoV12. Confrontali con la scheda del tuo fornitore."},
     {n: "Legno", g: "Altri", vc: 600, fz: 0.1, ap: 1, ae: 60, fvc: 700, ffz: 0.08, dvc: 150, dfn: 0.3, tvc: 30, rvc: 80, rfn: 0.4, bvc: 400, bfn: 0.1, rho: 0.7, note: "Router: fresa a 2 taglienti, aspirazione."},
-    {n: "Plastica", g: "Altri", vc: 350, fz: 0.1, ap: 0.5, ae: 55, fvc: 400, ffz: 0.08, dvc: 120, dfn: 0.2, ivc: 200, ifn: 0.08, tvc: 25, rvc: 60, rfn: 0.3, bvc: 300, bfn: 0.1, lvc: 300, lf: 0.2, rho: 1.2, note: "Evita il surriscaldamento: aria compressa o poco liquido, utensili ben affilati."}
+    {n: "Plastica", g: "Altri", vc: 350, fz: 0.1, ap: 0.5, ae: 55, fvc: 400, ffz: 0.08, dvc: 120, dfn: 0.2, ivc: 200, ifn: 0.08, tvc: 25, rvc: 60, rfn: 0.3, bvc: 300, bfn: 0.1, lvc: 300, lf: 0.2, rho: 1.2, note: "Evita il surriscaldamento: aria compressa o poco liquido, utensili ben affilati."},
+    // 2.65.0: aggiunti in fondo (il materiale scelto si ricorda per posizione)
+    {n: "AVP (11SMnPb37)", g: "Acciai al carbonio", vc: 240, fz: 0.06, ap: 0.8, ae: 45, fvc: 280, ffz: 0.05, dvc: 120, dfn: 0.2, ivc: 230, ifn: 0.08, tvc: 20, rvc: 65, rfn: 0.25, bvc: 210, bfn: 0.1, lvc: 300, lf: 0.3, rho: 7.85, note: "Acciaio automatico al piombo: truciolo corto, ottimo per barra e torneria."},
+    {n: "Ghisa grigia GG25", g: "Ghise", vc: 180, fz: 0.06, ap: 0.7, ae: 45, fvc: 200, ffz: 0.05, dvc: 100, dfn: 0.25, ivc: 180, ifn: 0.12, tvc: 15, rvc: 60, rfn: 0.3, bvc: 180, bfn: 0.12, lvc: 220, lf: 0.3, rho: 7.2, note: "A secco o con aspirazione: la polvere con l'emulsione fa pasta. Prima passata sotto la crosta di fusione."},
+    {n: "Ghisa sferoidale GGG50", g: "Ghise", vc: 150, fz: 0.055, ap: 0.6, ae: 40, fvc: 170, ffz: 0.045, dvc: 80, dfn: 0.2, ivc: 150, ifn: 0.1, tvc: 12, rvc: 50, rfn: 0.25, bvc: 160, bfn: 0.1, lvc: 180, lf: 0.25, rho: 7.1, note: "Più tenace della grigia: emulsione o aria."},
+    {n: "F44 (super austenitico 6Mo)", g: "Inox duplex", vc: 70, fz: 0.03, ap: 0.3, ae: 18, fvc: 85, ffz: 0.025, dvc: 30, dfn: 0.08, ivc: 85, ifn: 0.05, tvc: 4, rvc: 14, rfn: 0.13, bvc: 85, bfn: 0.05, lvc: 120, lf: 0.18, rho: 8, note: "Si incrudisce molto: avanzamento sempre deciso, refrigerazione abbondante."},
+    {n: "Titanio Ti6Al4V", g: "Superleghe", vc: 60, fz: 0.04, ap: 0.4, ae: 20, fvc: 75, ffz: 0.03, dvc: 40, dfn: 0.1, ivc: 50, ifn: 0.06, tvc: 5, rvc: 18, rfn: 0.15, bvc: 50, bfn: 0.08, lvc: 60, lf: 0.18, rho: 4.43, note: "Utensili affilati, emulsione ad alta pressione. I trucioli fini possono incendiarsi: tieni pulita la macchina."},
+    {n: "Rame (Cu-ETP)", g: "Rame e leghe", vc: 250, fz: 0.05, ap: 0.8, ae: 40, fvc: 280, ffz: 0.04, dvc: 100, dfn: 0.15, ivc: 180, ifn: 0.07, tvc: 20, rvc: 60, rfn: 0.2, bvc: 200, bfn: 0.08, lvc: 300, lf: 0.2, rho: 8.94, note: "Impasta e fa truciolo lungo: utensili lucidati e molto affilati."}
   ];
+  // 2.65.0: dati per gli altri utensili di tutti i giorni. hvc/hfn punta HSS-Co (fn per D10), svc/sfz fresa a inserti,
+  // xvc/xfz/xap fresa ad alto avanzamento (ap massimo in mm), lfv/lff inserto da tornio in finitura. INDICATIVI.
+  // Un materiale tuo senza questi campi usa quelli di serie con lo stesso nome, o una stima dai campi che ha.
+  const ALTRI_DATI = {
+    'Alluminio': [80, 0.2, 800, 0.12, 600, 1, 1.5, 800, 0.12], 'Ottone': [60, 0.18, 350, 0.15, 300, 1, 1.5, 450, 0.1], 'Bronzo': [35, 0.15, 250, 0.14, 200, 0.9, 1.2, 320, 0.1],
+    'Rame (Cu-ETP)': [40, 0.15, 300, 0.12, 250, 0.8, 1.2, 400, 0.1], 'Ferro (Fe360)': [28, 0.16, 280, 0.18, 220, 1.2, 1.5, 340, 0.12], 'AVP (11SMnPb37)': [32, 0.18, 300, 0.18, 230, 1.2, 1.5, 360, 0.12],
+    'C40': [25, 0.15, 250, 0.18, 200, 1.2, 1.5, 300, 0.12], 'TR bonificato (30-40 HRC)': [15, 0.1, 180, 0.15, 160, 1, 1.2, 230, 0.1], 'Temprato (45-55 HRC)': [0, 0, 90, 0.08, 90, 0.6, 0.5, 130, 0.08],
+    'AISI 303': [16, 0.12, 210, 0.16, 170, 0.9, 1, 260, 0.1], 'AISI 304/304L': [12, 0.1, 180, 0.15, 150, 0.8, 1, 220, 0.1], 'AISI 316/316L': [10, 0.08, 160, 0.14, 130, 0.7, 1, 200, 0.1],
+    'AISI 420': [14, 0.1, 180, 0.15, 150, 0.8, 1, 240, 0.1], 'AISI 430': [16, 0.12, 200, 0.15, 160, 0.8, 1, 250, 0.1], 'AISI 17-4 PH': [9, 0.07, 140, 0.12, 110, 0.6, 0.8, 180, 0.1],
+    'F51 (duplex 2205)': [8, 0.06, 120, 0.12, 100, 0.6, 0.8, 160, 0.1], 'F44 (super austenitico 6Mo)': [7, 0.06, 100, 0.12, 85, 0.5, 0.8, 150, 0.1], 'F55 (super duplex 2507)': [6, 0.05, 90, 0.1, 80, 0.5, 0.7, 140, 0.08],
+    'Lega di nichel 625/718': [0, 0, 40, 0.1, 35, 0.4, 0.5, 70, 0.08], 'Titanio Ti6Al4V': [10, 0.08, 60, 0.12, 55, 0.6, 0.8, 80, 0.1], 'Acciaio X153CrMoV12 (1.2379)': [12, 0.1, 160, 0.15, 140, 0.9, 1.2, 200, 0.1], 'K12': [12, 0.1, 160, 0.15, 140, 0.9, 1.2, 200, 0.1],
+    'Ghisa grigia GG25': [25, 0.2, 220, 0.2, 180, 1.2, 1.5, 280, 0.15], 'Ghisa sferoidale GGG50': [20, 0.16, 180, 0.18, 160, 1, 1.5, 230, 0.12], 'Legno': [80, 0.25, 0, 0, 0, 0, 0, 0, 0], 'Plastica': [50, 0.15, 400, 0.15, 0, 0, 0, 400, 0.1]
+  };
+  const CAMPI_ALTRI = ['hvc', 'hfn', 'svc', 'sfz', 'xvc', 'xfz', 'xap', 'lfv', 'lff'];
+  MATERIALI.forEach(m => { const a = ALTRI_DATI[m.n]; if (a) CAMPI_ALTRI.forEach((k, i) => { if (a[i] > 0) m[k] = a[i]; }); });
+  /** I dati degli altri utensili di un materiale: i suoi, quelli di serie con lo stesso nome, o una stima. */
+  function altriDati(m) {
+    const s = ALTRI_DATI[m.n], o = {};
+    const stima = { hvc: m.nohss ? 0 : m.dvc * 0.25, hfn: m.dfn * 0.8, svc: m.vc * 1.35, sfz: Math.min(0.2, m.fz * 3.2), xvc: m.vc * 1.15, xfz: Math.min(1.2, m.fz * 18), xap: Math.min(1.5, Math.max(0.5, m.ap * 2)), lfv: m.lvc * 1.25, lff: m.lf * 0.45 };
+    CAMPI_ALTRI.forEach((k, i) => { o[k] = m[k] > 0 ? m[k] : s ? s[i] : stima[k]; });
+    return o;
+  }
 
   // ----- formule di base -----
   const giri = (vc, d) => vc * 1000 / (Math.PI * d);           // n [giri/min] da Vc [m/min] e D [mm]
@@ -79,11 +108,14 @@
   // ----- dati di taglio per tipo di utensile (stesse regole del programma parametrico) -----
   const UTENSILI = [
     ['fresa', 'Fresa metallo duro (sgrossatura)'], ['fresaFin', 'Fresa metallo duro (finitura)'],
-    ['puntaMD', 'Punta in metallo duro'], ['puntaIns', 'Punta a inserti'], ['centrino', 'Centrino'],
+    ['fresaIns', 'Fresa a inserti (spianatura, spallamento)'], ['altoAv', 'Fresa ad alto avanzamento'],
+    ['puntaMD', 'Punta in metallo duro'], ['puntaHSS', 'Punta HSS-Co'], ['puntaIns', 'Punta a inserti'], ['centrino', 'Centrino'],
     ['alesatore', 'Alesatore'], ['bareno', 'Bareno'], ['maschio', 'Maschio'], ['lamatore', 'Lamatore'], ['smussatore', 'Smussatore 90°'],
-    ['filettaFresa', 'Fresa per filettare'], ['inserto', 'Inserto da tornio']
+    ['filettaFresa', 'Fresa per filettare'], ['inserto', 'Inserto da tornio (sgrossatura)'], ['insertoFin', 'Inserto da tornio (finitura)'],
+    ['insertoFil', 'Inserto per filettare al tornio'], ['lamaGole', 'Lama per gole e troncatura']
   ];
-  const giriArrot = (vc, d, nmax) => Math.min(nmax || 24000, Math.max(100, Math.round(1000 * vc / (Math.PI * d) / 10) * 10));
+  /** Giri da scrivere nel programma: arrotondati a 10 sopra i 100, interi sotto (un pezzo o un alesatore grande gira piano). */
+  const giriArrot = (vc, d, nmax) => { const n = 1000 * vc / (Math.PI * d); return Math.min(nmax || 24000, n >= 100 ? Math.round(n / 10) * 10 : Math.max(1, Math.round(n))); };
   /**
    * Giri e avanzamenti di partenza per un utensile in un materiale.
    * p = {tipo, d, z, passo (maschio), nmax}. Ritorna {vc, n, fz|fn, f (mm/min), ap, ae, testo} oppure null.
@@ -99,6 +131,19 @@
     switch (p.tipo) {
       case 'puntaMD': case 'centrino':
         return perGiro(m.dvc, Math.max(0.02, m.dfn * d / 10), 'Vc della punta in metallo duro, fn per D10 adattato al diametro');
+      case 'puntaHSS': {
+        const a = altriDati(m);
+        return a.hvc > 0 ? perGiro(a.hvc, Math.max(0.02, a.hfn * Math.min(3, d / 10)), 'Punta in acciaio super rapido al cobalto, fn per D10 adattato al diametro') : null;
+      }
+      case 'fresaIns': case 'altoAv': {
+        const a = altriDati(m), alto = p.tipo === 'altoAv', vc = alto ? a.xvc : a.svc, k = Math.min(1, d / 25);   // sotto D25 il dente e piu debole: fz e ap calano col diametro
+        const fz = (alto ? a.xfz : a.sfz) * (alto ? k : Math.sqrt(k));
+        if (!(vc > 0 && fz > 0)) return null;
+        r.vc = vc; r.fz = fz; r.n = giriArrot(vc, d, p.nmax); r.f = Math.round(fz * z * r.n);
+        r.ap = alto ? a.xap * Math.max(0.3, k) : Math.min(4, Math.max(0.3, m.ap * 3)); r.ae = d * (alto ? 0.6 : 0.7);
+        r.testo = alto ? 'Alto avanzamento: passata bassa e avanzamento grande, solo con macchina e fissaggio rigidi' : 'Fresa a inserti: conta gli inserti come taglienti';
+        return r;
+      }
       case 'puntaIns':
         return perGiro(m.ivc > 0 ? m.ivc : m.dvc, Math.max(0.02, (m.ifn > 0 ? m.ifn : m.dfn) * d / 10),
           m.ivc > 0 ? 'Vc della punta a inserti' : 'Senza dati per la punta a inserti: quelli della punta in metallo duro');
@@ -114,6 +159,18 @@
         if (!(m.lvc > 0)) return null;
         r.vc = m.lvc; r.fn = m.lf; r.n = giriArrot(m.lvc, d, p.nmax); r.f = Math.round(m.lf * r.n); r.testo = 'Sgrossatura con inserto';
         return r;
+      case 'insertoFin': {
+        const a = altriDati(m);
+        if (!(m.lvc > 0) || !(a.lfv > 0)) return null;
+        r.vc = a.lfv; r.fn = a.lff; r.n = giriArrot(a.lfv, d, p.nmax); r.f = Math.round(a.lff * r.n); r.testo = 'Finitura con inserto'; return r;
+      }
+      case 'insertoFil': {
+        if (!(m.lvc > 0)) return null;
+        r.vc = Math.round(m.lvc * 0.5); r.fn = p.passo > 0 ? p.passo : 1; r.n = giriArrot(r.vc, d, p.nmax); r.f = Math.round(r.fn * r.n); r.testo = 'Avanzamento = passo x giri'; return r;
+      }
+      case 'lamaGole':
+        if (!(m.lvc > 0)) return null;
+        r.vc = Math.round(m.lvc * 0.6); r.fn = Math.max(0.03, m.lf * 0.3); r.n = giriArrot(r.vc, d, p.nmax); r.f = Math.round(r.fn * r.n); r.testo = 'Vc della tornitura x0,6, avanzamento x0,3'; return r;
       case 'maschio': {
         const passo = p.passo > 0 ? p.passo : 1;
         r.vc = m.tvc; r.fn = passo; r.n = giriArrot(m.tvc, d, p.nmax); r.f = Math.round(passo * r.n); r.testo = 'Avanzamento = passo x giri';
@@ -142,7 +199,7 @@
    */
   function leggiMateriali(testo) {
     let a;
-    try { a = JSON.parse(String(testo || '').trim().replace(/^﻿/, '')); } catch (e) { return { errore: 'Il testo non e un JSON valido: copia tutto, dalla prima { all\'ultima }.' }; }
+    try { a = JSON.parse(String(testo || '').trim().replace(/^﻿/, '')); } catch (e) { return { errore: 'Il testo non è un JSON valido: copia tutto, dalla prima { all\'ultima }.' }; }
     if (a && !Array.isArray(a)) a = a.materiali || a.mats || (a.prog && a.prog.mats);
     if (!Array.isArray(a) || !a.length) return { errore: 'Nel testo non trovo la lista dei materiali.' };
     const NUM = ['vc', 'fz', 'ap', 'ae', 'dvc', 'dfn', 'tvc', 'rvc', 'rfn', 'bvc', 'bfn', 'ivc', 'ifn', 'fvc', 'ffz', 'lvc', 'lf', 'rho'];
@@ -165,6 +222,7 @@
       const manca = NUM.filter(k => k !== 'rho' && !['ivc', 'ifn', 'fvc', 'ffz', 'lvc', 'lf'].includes(k) && !(m[k] > 0));
       if (manca.length) return { errore: n + ': mancano ' + manca.join(', ') + '.' };
       if (x.nohss) m.nohss = true;
+      for (const k of CAMPI_ALTRI) { const v = num(x[k]); if (v > 0) m[k] = v; }
       m.note = String(x.note || serie.note || '');
       out.push(m);
     }
@@ -209,11 +267,12 @@
     const t = ((m && m.g) || '') + ' ' + ((m && m.n) || '');
     if (/allumin/i.test(t)) return 800;
     if (/rame|ottone|bronzo/i.test(t)) return 1000;
+    if (/titanio/i.test(t)) return 1700;
+    if (/ghis/i.test(t)) return /sferoid/i.test(t) ? 1500 : 1100;
     if (/superleghe|nichel/i.test(t)) return 3000;
     if (/temprat|utensili|420|1\.2379|X153/i.test(t)) return 3200;
     if (/duplex/i.test(t)) return 2800;
     if (/inox|AISI|17-4/i.test(t)) return 2400;
-    if (/K12|ghisa/i.test(t)) return 1100;
     if (/legno|plastic/i.test(t)) return 400;
     return 2000;
   }
@@ -436,7 +495,12 @@
     return null;
   }
 
+  /** Testo per i programmi della macchina: solo caratteri semplici (molti controlli non leggono accenti e simboli). Città Ø20 -> Citta D20 */
+  const ascii = s => String(s === undefined || s === null ? '' : s).replace(/[Øø⌀]/g, 'D').replace(/[×✕]/g, 'x').replace(/°/g, 'gr').replace(/[–—]/g, '-').replace(/[’‘]/g, ' ').replace(/€/g, 'E')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss').replace(/[^\x20-\x7e]/g, '');
+
   const Officina = {
+    ascii, giriArrot, altriDati, CAMPI_ALTRI,
     leggiTolleranza, campoNonValido, num, MATERIALI, UTENSILI, datiTaglio, leggiMateriali, peso, triangolo, giri, vcDaGiri, fzPerDiametro, fresatura, tornitura, foratura,
     FILETTI_GROSSI, FILETTI_FINI, filetto, passateFiletto,
     tolleranza, CAMPI_FORI, CAMPI_ALBERI, LIMITI, IT, GRADI_IT, barraSeno, ingranaggio, divisore, DILATAZIONE, dilatazione, kcMateriale, potenzaTaglio, tempoTaglio,

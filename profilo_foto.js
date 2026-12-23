@@ -341,7 +341,7 @@
         if (d < dm) { dm = d; b = i; }
       });
       if (b >= 0 && dm <= 0.3 * grande + 20 && f.v > 0) fiss.push({ f, i: b });
-      else dubbi.push('Una quota assegnata a mano (' + (f.testo || f.v) + ') non trova piu il suo tratto: assegnala di nuovo.');
+      else dubbi.push('Una quota assegnata a mano (' + (f.testo || f.v) + ') non trova più il suo tratto: assegnala di nuovo.');
     });
     const dellaFiss = (kind, i) => fiss.find(x => x.f.kind === kind && x.i === i);
     // la scala: con due o piu quote assegnate a mano vale quella che ricavano (le hai scelte tu); con una sola vale solo se
@@ -513,7 +513,7 @@
       if (t.tipo === 'arco') {
         const R = pos(t.r), corda = Math.hypot(l, (d2 - (i === 0 ? d2 : d)) / 2);
         if (!(R > 0)) return { errore: 'Tratto ' + n + ' (arco): manca il raggio.' };
-        if (R < corda / 2 - 1e-9) return { errore: 'Tratto ' + n + ' (arco): il raggio R' + R + ' e troppo piccolo per una corda di ' + r3(corda) + ' mm (serve almeno ' + r3(corda / 2) + ').' };
+        if (R < corda / 2 - 1e-9) return { errore: 'Tratto ' + n + ' (arco): il raggio R' + R + ' è troppo piccolo per una corda di ' + r3(corda) + ' mm (serve almeno ' + r3(corda / 2) + ').' };
         p.tratto = t.verso === 'convesso' ? 'ccw' : 'cw'; p.r = R;
       }
       ['fil', 'gola', 'golaProf'].forEach(k => { if (Number(t[k]) > 0) p[k] = Number(t[k]); });
@@ -529,7 +529,7 @@
     { let k = 1; L.forEach((t, i) => { if (i > 0 && t.tipo === 'cil' && Math.abs(pos(t.d) - pos(L[i - 1].d)) > 1e-9) k++; k++; fineTratto.push(k); }); }
     const lavori = [];
     if (opz.testa && pos(opz.testa.a) > 0) lavori.push({ k: 1, tipo: 'smusso', a: pos(opz.testa.a), ang: Number(opz.testa.ang) || 45 });
-    spigoli.forEach(s => { const k = fineTratto[s.dopo]; if (k === undefined || k >= punti.length - 1) { avvisi.push('Spigolo dopo il tratto ' + (s.dopo + 1) + ': non c\'e uno spigolo (e la fine del profilo).'); return; } lavori.push(Object.assign({ k }, s)); });
+    spigoli.forEach(s => { const k = fineTratto[s.dopo]; if (k === undefined || k >= punti.length - 1) { avvisi.push('Spigolo dopo il tratto ' + (s.dopo + 1) + ': non c\'è uno spigolo (è la fine del profilo).'); return; } lavori.push(Object.assign({ k }, s)); });
     // dal fondo all'inizio: gli smussi con l'angolo aggiungono un punto e spostano gli indici dopo
     lavori.sort((a, b) => b.k - a.k).forEach(s => {
       const P = punti[s.k];
@@ -543,7 +543,7 @@
       const verso = (u, w, dist) => { const dz = w.z - u.z, dr = (w.x - u.x) / 2, L0 = Math.hypot(dz, dr) || 1; return { z: dz / L0 * dist, r: dr / L0 * dist }; };
       let lin, lout;
       if (lungoAsse(A, P) && radiale(P, B)) { lin = a; lout = rad; } else if (radiale(A, P) && lungoAsse(P, B)) { lin = rad; lout = a; }
-      else { P.smusso = a; avvisi.push('Smusso ' + a + 'x' + ang + '° al punto ' + (s.k + 1) + ': lo spigolo non e tra un tratto dritto e una spalla, fatto a 45°.'); return; }
+      else { P.smusso = a; avvisi.push('Smusso ' + a + 'x' + ang + '° al punto ' + (s.k + 1) + ': lo spigolo non è tra un tratto dritto e una spalla, fatto a 45°.'); return; }
       const vi = verso(P, A, lin), vo = verso(P, B, lout);
       const P1 = { x: r3(P.x + 2 * vi.r), z: r3(P.z + vi.z) }, P2 = Object.assign({}, P, { x: r3(P.x + 2 * vo.r), z: r3(P.z + vo.z) });
       ['fil', 'gola', 'golaProf', 'filNome', 'filFam', 'toll'].forEach(k => { if (P[k] !== undefined) { P1[k] = P[k]; delete P2[k]; } });

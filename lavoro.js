@@ -107,7 +107,7 @@
       if (!pos(dg)) return { errore: 'Scrivi il diametro del grezzo.' };
       const pr = puntiTornio(L.tratti, { dg, smussoTesta: L.smussoTesta });
       if (pr.errore) return { errore: pr.errore };
-      if (pr.dMax > dg + 1e-9) return { errore: 'Il pezzo (Ø' + r3(pr.dMax) + ') e piu grosso del grezzo (Ø' + dg + ').' };
+      if (pr.dMax > dg + 1e-9) return { errore: 'Il pezzo (Ø' + r3(pr.dMax) + ') è più grosso del grezzo (Ø' + dg + ').' };
       const p = O.pianificaProfilo(pr.punti, Object.assign({}, ctx, { dg }));
       if (p.errore) return { errore: p.errore };
       // sfacciatura, foro in asse e troncatura come nel ciclo dell'albero
@@ -129,13 +129,13 @@
       let internaF = [], filettoI = [];
       if (pos(di) && pos(li)) {
         if (!pos(dpF)) return { errore: 'La barenatura interna parte dal foro in asse: scrivi il diametro del foro.' };
-        if (di <= dpF) return { errore: 'La barenatura (Ø' + di + ') deve essere piu grande del foro (Ø' + dpF + ').' };
+        if (di <= dpF) return { errore: 'La barenatura (Ø' + di + ') deve essere più grande del foro (Ø' + dpF + ').' };
         if (di >= dg - 2) return { errore: 'La barenatura (Ø' + di + ') lascia troppo poca parete nel pezzo (Ø' + dg + ').' };
-        const tB = O.trovaT(tab, ['bareno'], 0, 7, nt);
+        const tB = O.trovaTornio(tab, 'sgrossaInt', 7, nt);
         // con il filetto interno la barenatura si ferma al nocciolo (il filetto toglie il resto)
         const FI = pos(num(I.fil)) ? O.datiFiletto({ fam: I.filFam, nome: I.filNome, d: di, p: num(I.fil) }) : null;
         const dBar = FI ? r3(FI.conico ? FI.d1 - li / 16 : FI.d1) : di;
-        if (FI && dBar <= dpF) return { errore: 'Il foro in asse (Ø' + dpF + ') e piu grande del nocciolo del filetto interno (Ø' + dBar + '): fai un foro piu piccolo.' };
+        if (FI && dBar <= dpF) return { errore: 'Il foro in asse (Ø' + dpF + ') è più grande del nocciolo del filetto interno (Ø' + dBar + '): fai un foro più piccolo.' };
         // altri tratti interni dopo il primo (cilindri o coni, sempre piu stretti verso il fondo): profilo interno completo
         const altri = (I.altri || []).filter(t => t && pos(num(t.d)) && pos(num(t.l)));
         if (altri.length) {
@@ -144,8 +144,8 @@
           P.push({ x: dBar, z: r3(-li) }); z = -li;
           for (let k = 0; k < altri.length; k++) {
             const t = altri[k], dt = num(t.d);
-            if (dt > d + 1e-9) return { errore: 'Tratto interno ' + (k + 2) + ' (Ø' + dt + ') piu largo di quello prima: un allargamento verso il fondo si fa con la gola interna.' };
-            if (dt <= dpF) return { errore: 'Tratto interno ' + (k + 2) + ' (Ø' + dt + '): deve essere piu grande del foro in asse (Ø' + dpF + ').' };
+            if (dt > d + 1e-9) return { errore: 'Tratto interno ' + (k + 2) + ' (Ø' + dt + ') più largo di quello prima: un allargamento verso il fondo si fa con la gola interna.' };
+            if (dt <= dpF) return { errore: 'Tratto interno ' + (k + 2) + ' (Ø' + dt + '): deve essere più grande del foro in asse (Ø' + dpF + ').' };
             if (t.tipo !== 'cono' && Math.abs(dt - d) > 1e-9) P.push({ x: dt, z });
             z = r3(z - num(t.l)); P.push({ x: dt, z }); d = dt;
           }
@@ -153,8 +153,8 @@
           internaF.push({ op: 'profiloInterno', titolo: 'Profilo interno ' + (altri.length + 1) + ' tratti T' + tB, c: Object.assign({}, base, { t: tB, dp: dpF, dg, punti: P, ap: 1, sx: 0.3, sz: 0.1, finitura: true, ff: r3(Math.max(0.05, (mt.lf || 0.2) * 0.3)), vc: r3((mt.lvc || 100) * 0.7), f: r3(Math.max(0.05, (mt.lf || 0.2) * 0.6)) }) });
         } else internaF.push({ op: 'interna', titolo: 'Barenatura interna Ø' + dBar + ' T' + tB, c: Object.assign({}, base, { t: tB, dp: dpF, di: dBar, dg, l: li, ap: 1, sx: FI ? 0 : 0.3, sz: 0.1, finitura: true, ff: r3(Math.max(0.05, (mt.lf || 0.2) * 0.3)), smusso: FI ? 0 : 0.5, vc: r3((mt.lvc || 100) * 0.7), f: r3(Math.max(0.05, (mt.lf || 0.2) * 0.6)) }) });
         if (FI) {
-          const tF = O.trovaT(tab, ['bareno', 'inserto'], 0, 8, nt), pF = FI.p;
-          const giri = Math.min(base.nmax, Math.max(100, Math.round(1000 * (mt.lvc || 100) * 0.4 / (Math.PI * di) / 10) * 10));
+          const tF = O.trovaTornio(tab, 'filettoInt', 8, nt), pF = FI.p;
+          const giri = O.giriArrot((mt.lvc || 100) * 0.4, di, base.nmax);
           const np = FI.hInt <= 0.65 ? 5 : FI.hInt <= 0.95 ? 6 : FI.hInt <= 1.25 ? 8 : FI.hInt <= 1.9 ? 10 : 12;
           filettoI.push({ op: 'filettoInt', titolo: 'Filetto interno ' + FI.nome + ' T' + tF, c: Object.assign({}, base, { t: tF, d: di, d2: FI.conico ? r3(di - li / 16) : di, d1: FI.d1, h: FI.hInt, ang: FI.ang, nomeFil: FI.nome, dg: di, p: pF, l: li, n: np, giri, vc: Math.round((mt.lvc || 100) * 0.4), f: pF, metodo: ctx.metodo || 'passate' }) });
           nt.testi.push('Filetto interno ' + FI.nome + ': la barenatura va al nocciolo Ø' + dBar + ', poi il filetto a ' + FI.ang + '°' + (FI.conico ? ' (conico 1:16)' : '') + '.');
@@ -167,7 +167,7 @@
         inAsse.push({ op: 'centrino', titolo: 'Centrino in asse T' + O.trovaT(tab, ['centrino'], 0, 2, nt), c: Object.assign({}, base, { t: O.trovaT(tab, ['centrino'], 0, 2, nt), dg, prof: r3(Math.min(dPunta, 10) / 2), giri: dtC.n || 1000, f: r3(dtC.fn || 0.08), vc: dtC.vc }) });
         if (tipoF === 'maschio') {
           const dtM = O.datiTaglio(mt, { tipo: 'maschio', d: dN, passo: pM, nmax: base.nmax }) || {};
-          const tM = O.trovaT(tab, ['maschio'], dN, 5, nt);
+          const tM = O.trovaT(tab, ['maschio'], dN, 12, nt, pM);
           dopoPunta.push({ op: 'maschiatura', titolo: 'Maschio in asse M' + dN + 'x' + pM + ' T' + tM, c: Object.assign({}, base, { t: tM, dg, p: pM, prof: profF, giri: dtM.n || 200, f: pM, vc: dtM.vc }) });
         } else if (tipoF === 'alesato') {
           const dtA = O.datiTaglio(mt, { tipo: 'alesatore', d: dN, nmax: base.nmax }) || {};
@@ -179,12 +179,12 @@
       // gola interna (a una distanza dalla faccia) e gola di scarico in fondo al filetto interno
       const golaI = [];
       if (internaF.length) {
-        const dBar = internaF[0].c.di || internaF[0].c.punti[0].x, tGI = O.trovaT(tab, ['bareno', 'inserto'], 0, 9, nt);
+        const dBar = internaF[0].c.di || internaF[0].c.punti[0].x, tGI = O.trovaTornio(tab, 'golaInt', 9, nt);
         const golaInt = (zDist, b, dF, titolo) => golaI.push({ op: 'golaInterna', titolo: titolo + ' T' + tGI, c: Object.assign({}, base, { t: tGI, dg, dp: dBar, dfondo: r3(dF), zg: r3(-zDist), b, w: Math.min(3, b), vc: r3((mt.lvc || 100) * 0.5), f: r3(Math.max(0.03, (mt.lf || 0.2) * 0.25)) }) });
         const G = I.gola || {};
         if (I.golaOn && pos(num(G.z)) && pos(num(G.b)) && pos(num(G.d))) {
           if (num(G.z) + num(G.b) > li + 1e-9) return { errore: 'La gola interna esce dal fondo della barenatura (profonda ' + li + ').' };
-          if (num(G.d) <= dBar) return { errore: 'Il fondo della gola interna (Ø' + num(G.d) + ') deve essere piu grande del foro (Ø' + dBar + ').' };
+          if (num(G.d) <= dBar) return { errore: 'Il fondo della gola interna (Ø' + num(G.d) + ') deve essere più grande del foro (Ø' + dBar + ').' };
           if (num(G.d) >= dg - 2) return { errore: 'La gola interna (Ø' + num(G.d) + ') lascia troppo poca parete.' };
           golaInt(num(G.z), num(G.b), num(G.d), 'Gola interna Ø' + num(G.d) + ' larga ' + num(G.b));
         }
@@ -201,7 +201,7 @@
         const dFaccia = pr.punti[1] ? pr.punti[1].x : dg;
         if (num(GF.dEst) > dFaccia - 1) return { errore: 'La gola frontale (Ø' + num(GF.dEst) + ') esce dalla faccia (Ø' + dFaccia + ').' };
         if (pos(dN) && num(GF.dInt) < (internaF.length ? (internaF[0].c.di || internaF[0].c.punti[0].x) : dPunta) + 1) return { errore: 'La gola frontale tocca il foro in asse: allarga il diametro interno della gola.' };
-        const tGF = O.trovaT(tab, ['inserto'], 0, 10, nt);
+        const tGF = O.trovaTornio(tab, 'golaFrontale', 10, nt);
         golaF.push({ op: 'golaFrontale', titolo: 'Gola frontale Ø' + num(GF.dInt) + '-' + num(GF.dEst) + ' T' + tGF, c: Object.assign({}, base, { t: tGF, dg, dInt: num(GF.dInt), dEst: num(GF.dEst), prof: num(GF.prof), w: Math.min(3, (num(GF.dEst) - num(GF.dInt)) / 2), q: 2, vc: r3((mt.lvc || 100) * 0.5), f: r3(Math.max(0.03, (mt.lf || 0.2) * 0.25)) }) });
       }
       p.note = (p.note || []).concat(nt.testi);
@@ -220,8 +220,8 @@
         const lenB = (F2.tratti || []).filter(t => t && pos(num(t.d)) && pos(num(t.l))).reduce((q, t) => q + num(t.l), 0);
         if (!pos(lTot)) fase2 = { errore: 'Lato B: scrivi la lunghezza finita del pezzo.' };
         else if (!pos(L1)) fase2 = { errore: 'Lato B: serve la troncatura o la lunghezza del grezzo.' };
-        else if (lTot >= L1) fase2 = { errore: 'Lato B: il pezzo tagliato e lungo ' + L1 + ' mm, la lunghezza finita (' + lTot + ') deve essere piu corta.' };
-        else if (pr.lunghezza + lenB > lTot + 1e-6) fase2 = { errore: 'Lato B: i tratti del lato A (' + r3(pr.lunghezza) + ' mm) e del lato B (' + r3(lenB) + ' mm) sono piu lunghi del pezzo finito (' + lTot + ' mm).' };
+        else if (lTot >= L1) fase2 = { errore: 'Lato B: il pezzo tagliato è lungo ' + L1 + ' mm, la lunghezza finita (' + lTot + ') deve essere più corta.' };
+        else if (pr.lunghezza + lenB > lTot + 1e-6) fase2 = { errore: 'Lato B: i tratti del lato A (' + r3(pr.lunghezza) + ' mm) e del lato B (' + r3(lenB) + ' mm) sono più lunghi del pezzo finito (' + lTot + ' mm).' };
         else if (!lenB) fase2 = { errore: 'Lato B: aggiungi almeno un tratto (diametro e lunghezza).' };
         else {
           const p2 = proponiLavoro({ modo: 'tornio', grezzo: { dg, lg: L1 }, tratti: F2.tratti, smussoTesta: F2.smussoTesta }, ctx);
@@ -229,7 +229,7 @@
           else {
             const sv = r3(L1 - lTot);
             p2.fasi.forEach(f => { f.chiave = 'B:' + f.chiave; if (f.op === 'sfacciatura') { f.c.s = sv; f.titolo = f.titolo.replace(/^Sfacciatura/, 'Sfacciatura a lunghezza ' + lTot + ' (' + sv + ' mm)'); } });
-            fase2 = { fasi: p2.fasi, note: ['Lato B: gira il pezzo, serralo sul lato A gia finito (griffe morbide), Z0 sulla faccia grezza meno ' + sv + ' mm.'].concat(p2.note || []), misure: p2.misure || [], punti: p2.punti, modo: 'tornio', L1, lTot, lenB };
+            fase2 = { fasi: p2.fasi, note: ['Lato B: gira il pezzo, serralo sul lato A già finito (griffe morbide), Z0 sulla faccia grezza meno ' + sv + ' mm.'].concat(p2.note || []), misure: p2.misure || [], punti: p2.punti, modo: 'tornio', L1, lTot, lenB };
           }
         }
       }

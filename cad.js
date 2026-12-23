@@ -80,7 +80,7 @@
       if (dDato > 0) { const t = O.trovaT(tab, ['fresa'], dDato, prop.t, note); return { d: dDato, z: (frese.find(u => Math.abs(Number(u.d) - dDato) < 0.05) || {}).z || prop.z, t }; }
       const u = frese.find(x => Number(x.d) <= max + 1e-9);
       if (u) return { d: Number(u.d), z: Number(u.z) || prop.z, t: Number(u.t) };
-      note.daControllare.add(prop.t); return { d: Math.max(1, Math.min(prop.d, Math.floor(max))), z: prop.z, t: prop.t };
+      const t = O.propostoLibero(tab, prop.t); note.daControllare.add(t); return { d: Math.max(1, Math.min(prop.d, Math.floor(max))), z: prop.z, t };
     };
     let nErrore = null;
     (modello.entita || []).forEach((e, k) => {
@@ -91,7 +91,7 @@
         const prof = num(lav.prof);
         const op = lav.op;
         if (op === 'isola') { if ((LAVORAZIONI[e.tipo] || []).includes('isola')) isole.push({ e, k }); return; }
-        if (!(LAVORAZIONI[e.tipo] || []).includes(op)) { nErrore = 'Elemento ' + (k + 1) + ': la lavorazione "' + (NOMI_LAV[op] || op) + '" non si puo fare su questo disegno.'; return; }
+        if (!(LAVORAZIONI[e.tipo] || []).includes(op)) { nErrore = 'Elemento ' + (k + 1) + ': la lavorazione "' + (NOMI_LAV[op] || op) + '" non si può fare su questo disegno.'; return; }
         // ----- fori -----
         if (op === 'foro' || op === 'maschio' || op === 'alesato') {
           const c = centroTondo(e, lav);
@@ -106,14 +106,14 @@
         // ----- asola -----
         if (op === 'asola') {
           const w = num(e.w);
-          if (!(w > 0) || !(prof > 0)) { nErrore = 'Elemento ' + (k + 1) + ': scrivi larghezza e profondita dell\'asola.'; return; }
+          if (!(w > 0) || !(prof > 0)) { nErrore = 'Elemento ' + (k + 1) + ': scrivi larghezza e profondità dell\'asola.'; return; }
           const u = utFresa(num(lav.d), w, { d: 6, z: 3, t: 7 });
           const dt = fresa(u.d, u.z);
           fasi.push({ op: 'asola', titolo: 'Asola ' + r3(w) + ' D' + u.d + ' T' + u.t, c: Object.assign({}, base, { t: u.t, d: u.d, n: dt.n, f: dt.f, x1: num(e.x1), y1: num(e.y1), x2: num(e.x2), y2: num(e.y2), w, prof, ap: (num(lav.ap) > 0 ? Math.min(num(lav.ap), prof) : Math.max(0.5, Math.min(dt.ap || 2, prof))) }) });
           return;
         }
-        if (!(prof > 0)) { nErrore = 'Elemento ' + (k + 1) + ': scrivi la profondita.'; return; }
-        if (prof > fz + 1e-9) note.testi.push('Elemento ' + (k + 1) + ': profondita ' + r3(prof) + ' oltre lo spessore del pezzo (' + r3(fz) + '): si taglia anche il piano di lavoro.');
+        if (!(prof > 0)) { nErrore = 'Elemento ' + (k + 1) + ': scrivi la profondità.'; return; }
+        if (prof > fz + 1e-9) note.testi.push('Elemento ' + (k + 1) + ': profondità ' + r3(prof) + ' oltre lo spessore del pezzo (' + r3(fz) + '): si taglia anche il piano di lavoro.');
         // ----- tasche -----
         if (op === 'tasca') {
           tasche.push({ e, k, lav, prof });
@@ -124,7 +124,7 @@
           let tratti;
           if (e.tipo === 'testo') tratti = O.tratteTesto ? O.tratteTesto(e) : [];
           else { const pr = profiloDi(e), g = O.costruisciProfilo && O.costruisciProfilo(pr.punti.map(p => ({ a: p.x, b: p.y, tratto: p.tratto, r: p.r, raccordo: p.raccordo, smusso: p.smusso })), pr.chiuso); if (!g || g.errore) { nErrore = 'Elemento ' + (k + 1) + ': ' + ((g && g.errore) || 'profilo non valido') + '.'; return; } const pl = O.polilineaProfilo(g.tratti, 0.1).map(q => [q.a, q.b]); tratti = [pl]; }
-          if (!tratti.length) { nErrore = 'Elemento ' + (k + 1) + ': non c\'e niente da incidere (scrivi il testo).'; return; }
+          if (!tratti.length) { nErrore = 'Elemento ' + (k + 1) + ': non c\'è niente da incidere (scrivi il testo).'; return; }
           const u = utFresa(num(lav.d), 6, { d: 1, z: 2, t: 12 }), dt = fresa(u.d, u.z);
           fasi.push({ op: 'incisione', titolo: 'Incisione D' + u.d + ' T' + u.t + ' prof. ' + r3(prof), c: Object.assign({}, base, { t: u.t, d: u.d, n: dt.n, f: Math.min(dt.f || 150, 300), tratti, prof, ap: Math.max(0.1, Math.min(dt.ap || 0.5, prof)) }) });
           return;
@@ -206,7 +206,7 @@
       const c = num(lav.smusso), pr = profiloDi(e);
       if (!pr || !pr.chiuso) { note.testi.push('Elemento ' + (k + 1) + ': lo smusso si fa solo sui profili chiusi.'); return; }
       const kk = Math.min(1, r3(prof - c - 0.2));
-      if (!(kk >= 0.2)) { note.testi.push('Elemento ' + (k + 1) + ': smusso C' + c + ' troppo grande per la profondita ' + prof + ': saltato.'); return; }
+      if (!(kk >= 0.2)) { note.testi.push('Elemento ' + (k + 1) + ': smusso C' + c + ' troppo grande per la profondità ' + prof + ': saltato.'); return; }
       const lato = lav.op === 'contorno' ? (lav.lato === 'interno' ? 'interno' : 'esterno') : 'interno';
       const dt = O.datiTaglio(mt, { tipo: 'smussatore', d: 16, nmax }) || {};
       const t = O.trovaT(tab, ['smussatore'], 0, 4, note);
@@ -214,20 +214,10 @@
       fasi.push({ op: 'profilo', smussoBordo: true, staccoFinale: stacco, titolo: 'Smusso C' + c + ' ' + (NOMI_LAV[lav.op] || lav.op).toLowerCase() + ' ' + (k + 1) + ' T' + t,
         c: Object.assign({}, base, { t, d: r3(2 * kk), utTipo: 'smussatore', n: dt.n || 3000, f: dt.f || 300, punti: pr.punti.map(p => Object.assign({}, p)), chiuso: true, lato, prof: r3(c + kk), ap: r3(c + kk) }) });
     });
-    if (smussi.length) note.testi.push('Smussi a 45° con lo smussatore a punta: la punta scende sotto lo smusso, la parte che taglia e a meta cono.');
+    if (smussi.length) note.testi.push('Smussi a 45° con lo smussatore a punta: la punta scende sotto lo smusso, la parte che taglia è a metà cono.');
     if (!fasi.length) return { errore: 'Nessuna lavorazione: scegli un elemento e aggiungi una lavorazione.' };
-    // due utensili diversi non possono avere lo stesso numero: si rinumera il secondo (i numeri della tabella restano)
-    const chiaveUt = f => { const tp = f.op === 'fori' ? f.tipoUt || 'puntaMD' : f.c.utTipo || 'fresa'; return tp + '|' + (tp === 'smussatore' ? 'S' : r3(Number(f.c.d))); };
-    const perT = new Map(), perChiave = new Map();
-    fasi.forEach(f => { const k = chiaveUt(f), t = Number(f.c.t); if (!perT.has(t)) { perT.set(t, k); if (!perChiave.has(k)) perChiave.set(k, t); } });
-    fasi.forEach(f => {
-      const k = chiaveUt(f), t = Number(f.c.t);
-      if (perT.get(t) === k) return;
-      let nt = perChiave.get(k);
-      if (nt === undefined) { nt = Math.max(6, ...Array.from(perT.keys())) + 1; perT.set(nt, k); perChiave.set(k, nt); }
-      f.c.t = nt; f.titolo = String(f.titolo).replace(/ T\d+$/, ' T' + nt);
-    });
-    note.daControllare = new Set(fasi.map(f => Number(f.c.t)).filter(t => !tab.some(u => Number(u.t) === t)));
+    O.rinumera(fasi, tab);
+    note.daControllare = O.mancano(fasi, tab);
     // il contorno esterno chiuso taglia il pezzo dal grezzo: va per ultimo
     const ordinate = O.ordinaFasi(fasi);
     ordinate.sort((a, b) => (a.staccoFinale ? 1 : 0) - (b.staccoFinale ? 1 : 0));
@@ -253,7 +243,7 @@
       const n = String(p && p.n || '').trim().toLowerCase();
       if (!n && !String(p && p.v || '').trim()) return;
       if (!nomeParametroValido(n)) { errori.push('Nome non valido: "' + (p && p.n) + '" (lettere e cifre, senza x, non pi/sqrt/sin...)'); return; }
-      if (Object.prototype.hasOwnProperty.call(PARAMETRI, n)) { errori.push('Il nome "' + n + '" e scritto due volte.'); return; }
+      if (Object.prototype.hasOwnProperty.call(PARAMETRI, n)) { errori.push('Il nome "' + n + '" è scritto due volte.'); return; }
       const v = espressione(p.v);
       if (!isFinite(v)) { errori.push('"' + n + '": valore non valido (' + p.v + ')'); return; }
       PARAMETRI[n] = v;
@@ -317,7 +307,7 @@
   /** Arco da tre punti (inizio, un punto sull'arco, fine). Ritorna {cx, cy, r, tratto:'ccw'|'cw', raggio (negativo se oltre 180 gradi), sweep (gradi), punti} o {errore}. */
   function arcoDa3Punti(p1, p2, p3) {
     const d = 2 * (p1.x * (p2.y - p3.y) + p2.x * (p3.y - p1.y) + p3.x * (p1.y - p2.y));
-    if (Math.abs(d) < 1e-9) return { errore: 'I tre punti sono su una linea: non c\'e un arco.' };
+    if (Math.abs(d) < 1e-9) return { errore: 'I tre punti sono su una linea: non c\'è un arco.' };
     const q1 = p1.x * p1.x + p1.y * p1.y, q2 = p2.x * p2.x + p2.y * p2.y, q3 = p3.x * p3.x + p3.y * p3.y;
     const cx = (q1 * (p2.y - p3.y) + q2 * (p3.y - p1.y) + q3 * (p1.y - p2.y)) / d, cy = (q1 * (p3.x - p2.x) + q2 * (p1.x - p3.x) + q3 * (p2.x - p1.x)) / d;
     const r = Math.hypot(p1.x - cx, p1.y - cy);
@@ -334,8 +324,8 @@
   /** Arco da centro, punto iniziale e punto che da la direzione della fine (si proietta sul cerchio). antiorario = verso. */
   function arcoCentroInizioFine(c, s, f, antiorario) {
     const r = dist2(c, s);
-    if (r < 1e-6) return { errore: 'Il punto iniziale e sul centro.' };
-    if (dist2(c, f) < 1e-6) return { errore: 'Il punto finale e sul centro.' };
+    if (r < 1e-6) return { errore: 'Il punto iniziale è sul centro.' };
+    if (dist2(c, f) < 1e-6) return { errore: 'Il punto finale è sul centro.' };
     const a1 = Math.atan2(s.y - c.y, s.x - c.x), a2 = Math.atan2(f.y - c.y, f.x - c.x), ccw = antiorario !== false;
     const sweep = ccw ? norm2pi(a2 - a1) : norm2pi(a1 - a2);
     if (sweep < 1e-6) return { errore: 'Inizio e fine sono nello stesso punto.' };
@@ -346,7 +336,7 @@
     const R = Math.abs(Number(raggio)), d = dist2(s, f);
     if (!(R > 0)) return { errore: 'Scrivi il raggio.' };
     if (d < 1e-6) return { errore: 'Inizio e fine sono nello stesso punto.' };
-    if (R < d / 2 - 1e-6) return { errore: 'Il raggio (' + R + ') e piu piccolo di meta della distanza tra i punti (' + r3(d / 2) + ').' };
+    if (R < d / 2 - 1e-6) return { errore: 'Il raggio (' + R + ') è più piccolo di metà della distanza tra i punti (' + r3(d / 2) + ').' };
     const tratto = orario ? 'cw' : 'ccw', lato = tratto === 'cw' ? -1 : 1 * (grande ? -1 : 1) * 1;
     void lato;
     const h = Math.sqrt(Math.max(0, R * R - d * d / 4)), m = { x: (s.x + f.x) / 2, y: (s.y + f.y) / 2 }, ux = (f.x - s.x) / d, uy = (f.y - s.y) / d;

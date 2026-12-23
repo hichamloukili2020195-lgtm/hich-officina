@@ -48,8 +48,8 @@
     }
     const tor = c.modo === 'tornio';
     let m;
-    if ((m = /^IF\s*\[(.*)\]\s*GOTO\s*(\d+)/.exec(t))) return { tipo: 'macro', frase: 'Macro: se [' + m[1] + '] e vero, salta alla riga N' + m[2] + '.' };
-    if ((m = /^WHILE\s*\[(.*)\]\s*DO\s*(\d+)/.exec(t))) return { tipo: 'macro', frase: 'Macro: ripete le righe fino a END ' + m[2] + ' finche [' + m[1] + '] e vero.' };
+    if ((m = /^IF\s*\[(.*)\]\s*GOTO\s*(\d+)/.exec(t))) return { tipo: 'macro', frase: 'Macro: se [' + m[1] + '] è vero, salta alla riga N' + m[2] + '.' };
+    if ((m = /^WHILE\s*\[(.*)\]\s*DO\s*(\d+)/.exec(t))) return { tipo: 'macro', frase: 'Macro: ripete le righe fino a END ' + m[2] + ' finché [' + m[1] + '] è vero.' };
     if ((m = /^GOTO\s*(\d+)/.exec(t))) return { tipo: 'macro', frase: 'Macro: salta alla riga N' + m[1] + '.' };
     if ((m = /^END\s*(\d+)/.exec(t))) return { tipo: 'macro', frase: 'Macro: fine del blocco ripetuto ' + m[1] + '.' };
     if ((m = /^#(\d+)\s*=\s*(.+)$/.exec(t))) return { tipo: 'macro', frase: 'Macro: mette ' + m[2] + ' nella variabile #' + m[1] + '.' };
@@ -60,15 +60,15 @@
     const moti = G.filter(g => g >= 0 && g <= 3);
     const dis = k => (v[k] !== undefined ? vis(v[k]) : null);
     const assi = (tor ? ['X', 'Z', 'U', 'W'] : ['X', 'Y', 'Z', 'A', 'B', 'C']).filter(a => v[a] !== undefined);
-    const dove = () => assi.map(a => (tor && a === 'X' ? 'X (diametro) ' : tor && a === 'U' ? 'U (diametro, in piu) ' : tor && a === 'W' ? 'W (in piu) ' : a + ' ') + vis(v[a])).join(', ');
+    const dove = () => assi.map(a => (tor && a === 'X' ? 'X (diametro) ' : tor && a === 'U' ? 'U (diametro, in più) ' : tor && a === 'W' ? 'W (in più) ' : a + ' ') + vis(v[a])).join(', ');
     const incr = c.inc || assi.some(a => a === 'U' || a === 'W');
     // tornio: G90 G92 G94 con X o Z (e senza G0-G3) sono cicli semplici, che restano attivi nelle righe dopo
     const conAssiT = tor && assi.length > 0 && !moti.length && !G.some(g => g === 32 || g === 33);
     const semplice = conAssiT ? [90, 92, 94].find(g => G.includes(g)) : undefined;
     const NOMI_SEMPLICI = { 90: 'Ciclo di tornitura', 92: 'Ciclo di filettatura', 94: 'Ciclo di sfacciatura' };
     const passataSemplice = (g, nuovo) => {
-      const xs = v.X !== undefined ? 'X (diametro) ' + vis(v.X) : v.U !== undefined ? 'U (diametro, in piu) ' + vis(v.U) : null;
-      const zs = v.Z !== undefined ? 'Z ' + vis(v.Z) : v.W !== undefined ? 'W (in piu) ' + vis(v.W) : null;
+      const xs = v.X !== undefined ? 'X (diametro) ' + vis(v.X) : v.U !== undefined ? 'U (diametro, in più) ' + vis(v.U) : null;
+      const zs = v.Z !== undefined ? 'Z ' + vis(v.Z) : v.W !== undefined ? 'W (in più) ' + vis(v.W) : null;
       const cosa = g === 94 ? (zs ? 'passata a ' + zs : 'passata') + (xs ? ' fino a ' + xs : '') : (xs ? 'passata a ' + xs : 'passata') + (zs ? ' fino a ' + zs : '');
       const r = v.R !== undefined ? ', conica R ' + vis(v.R) : '';
       const f = v.F !== undefined ? (g === 92 ? ', passo ' + vis(v.F) + ' mm' : ', avanzamento ' + vis(v.F) + ' mm/giro') : '';
@@ -107,7 +107,7 @@
         case 92: if (semplice === 92) { c.cicloT = 92; filetto = true; parti.push(passataSemplice(92, true)); } else parti.push(tor ? 'Limite massimo dei giri' + (v.S ? ': ' + vis(v.S) + ' giri/min' : '') : 'Imposta l\'origine con le quote scritte'); break;
         case 94: if (semplice === 94) { c.cicloT = 94; parti.push(passataSemplice(94, true)); tipo = 'lavoro'; } else { c.perGiro = false; parti.push('Avanzamento in millimetri al minuto' + (v.F ? ': ' + vis(v.F) : '')); } break;
         case 95: c.perGiro = true; parti.push('Avanzamento in millimetri al giro' + (v.F ? ': ' + vis(v.F) : '')); break;
-        case 96: c.g96 = true; parti.push('Velocita di taglio costante' + (v.S ? ' a ' + vis(v.S) + ' m/min' : '') + ': i giri cambiano col diametro'); break;
+        case 96: c.g96 = true; parti.push('Velocità di taglio costante' + (v.S ? ' a ' + vis(v.S) + ' m/min' : '') + ': i giri cambiano col diametro'); break;
         case 97: c.g96 = false; parti.push('Giri costanti' + (v.S ? ': ' + vis(v.S) + ' giri/min' : '')); break;
         case 98: if (tor) { c.perGiro = false; parti.push('Avanzamento in millimetri al minuto' + (v.F ? ': ' + vis(v.F) : '')); } else parti.push('Nei cicli torna al piano di partenza'); break;
         case 99: if (tor) { c.perGiro = true; parti.push('Avanzamento in millimetri al giro' + (v.F ? ': ' + vis(v.F) : '')); } else parti.push('Nei cicli torna al piano R'); break;
@@ -144,7 +144,7 @@
       const S = dis('S');
       switch (mm) {
         case 0: parti.push('Stop programma: la macchina aspetta che premi Avvio'); break;
-        case 1: parti.push('Stop opzionale (si ferma solo se il tasto e attivo)'); break;
+        case 1: parti.push('Stop opzionale (si ferma solo se il tasto è attivo)'); break;
         case 2: parti.push('Fine del programma'); tipo = 'fine'; break;
         case 30: parti.push('Fine del programma e ritorno all\'inizio'); tipo = 'fine'; break;
         case 3: c.mand = 'orario'; parti.push('Accende il mandrino in senso orario' + (S && !c.g96 ? ' a ' + S + ' giri/min' : '')); break;
@@ -165,7 +165,7 @@
         default: { const k = schedaCodice('M' + mm, tor); parti.push(k ? k.t + ' (M' + mm + ')' : 'Funzione M' + mm + ' (dipende dalla macchina)'); }
       }
     });
-    if (v.S !== undefined && !M.some(x => x === 3 || x === 4) && !G.some(g => g === 50 || g === 92 || g === 96 || g === 97)) parti.push(c.g96 ? 'Velocita di taglio ' + vis(v.S) + ' m/min' : 'Giri del mandrino ' + vis(v.S) + ' al minuto');
+    if (v.S !== undefined && !M.some(x => x === 3 || x === 4) && !G.some(g => g === 50 || g === 92 || g === 96 || g === 97)) parti.push(c.g96 ? 'Velocità di taglio ' + vis(v.S) + ' m/min' : 'Giri del mandrino ' + vis(v.S) + ' al minuto');
 
     // ---- movimento ----
     const haXY = assi.some(a => a === 'X' || a === 'Y' || a === 'U');
@@ -263,7 +263,7 @@
     if (r && isFinite(r.tempo)) riass.push(['Tempo stimato', n(Math.round(r.tempo * 10) / 10) + ' min']);
     if (r && r.limiti) {
       const L = r.limiti, z = L.z, q = (a, k) => (a[k] === null || !isFinite(a[k]) ? null : n(a[k]));
-      if (q(z, 'minLavoro') !== null) riass.push(['Profondita massima', 'Z ' + q(z, 'minLavoro') + ' mm']);
+      if (q(z, 'minLavoro') !== null) riass.push(['Profondità massima', 'Z ' + q(z, 'minLavoro') + ' mm']);
       if (!tor && q(L.x, 'minLavoro') !== null) riass.push(['Zona lavorata', 'X ' + q(L.x, 'minLavoro') + ' / ' + q(L.x, 'maxLavoro') + ', Y ' + q(L.y, 'minLavoro') + ' / ' + q(L.y, 'maxLavoro') + ' mm']);
       if (tor && q(L.x, 'minLavoro') !== null) riass.push(['Diametri lavorati', 'da ' + q(L.x, 'minLavoro') + ' a ' + q(L.x, 'maxLavoro') + ' mm']);
     }

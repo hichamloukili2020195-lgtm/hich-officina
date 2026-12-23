@@ -37,7 +37,7 @@
       if (e) fUltimo = f;
       muovi('G1', x, y, z, e);
     };
-    { const k = O.campoNonValido(c); if (k) return err('Il valore di "' + k + '" non e valido (numero infinito, non numerico o enorme).'); }
+    { const k = O.campoNonValido(c); if (k) return err('Il valore di "' + k + '" non è valido (numero infinito, non numerico o enorme).'); }
     if (!pos(c.n)) return err('Giri mancanti.');
     if (!pos(c.f)) return err('Avanzamento mancante.');
     const fp = pos(c.fp) ? c.fp : Math.round(c.f * 0.3);
@@ -45,7 +45,7 @@
     const t = Math.max(1, Math.round(c.t || 1));
     const testa = () => {
       R.push('%');
-      R.push('O' + String(Math.max(1, Math.round(c.num || 1))).padStart(4, '0') + ' (' + String(c.nome || op).toUpperCase().replace(/[()]/g, '') + ')');
+      R.push('O' + String(Math.max(1, Math.round(c.num || 1))).padStart(4, '0') + ' (' + O.ascii(c.nome || op).toUpperCase().replace(/[()]/g, '') + ')');
       R.push('(CONTROLLARE IL PROGRAMMA PRIMA DI LAVORARE)');
       R.push('G21 G17 G40 G49 G80 G90');
       R.push('T' + t + ' M6');
@@ -98,7 +98,7 @@
       const { lx, ly, prof, ap, d } = c;
       if (!pos(lx) || !pos(ly)) return err('Misure del pezzo mancanti.');
       if (!pos(d)) return err('Diametro della fresa mancante.');
-      if (!pos(prof) || !pos(ap)) return err('Sovrametallo e profondita di passata mancanti.');
+      if (!pos(prof) || !pos(ap)) return err('Sovrametallo e profondità di passata mancanti.');
       const step = d * Math.min(0.9, Math.max(0.1, (c.ae > 0 ? c.ae : 70) / 100));
       const ys = [];
       let y = step - d / 2;
@@ -124,7 +124,7 @@
       const { lx, ly, prof, ap, d } = c;
       if (!pos(lx) || !pos(ly)) return err('Misure del pezzo mancanti.');
       if (!pos(d)) return err('Diametro della fresa mancante.');
-      if (!pos(prof) || !pos(ap)) return err('Profondita e profondita di passata mancanti.');
+      if (!pos(prof) || !pos(ap)) return err('Profondità e profondità di passata mancanti.');
       const s = c.sovra > 0 ? c.sovra : 0;
       const giro = rr => {
         // fuori dal pezzo in senso orario: fresatura concorde con mandrino M3
@@ -157,10 +157,10 @@
       const { cx = 0, cy = 0, lx, ly, prof, ap, d } = c;
       if (!pos(lx) || !pos(ly)) return err('Misure della tasca mancanti.');
       if (!pos(d)) return err('Diametro della fresa mancante.');
-      if (!pos(prof) || !pos(ap)) return err('Profondita e profondita di passata mancanti.');
+      if (!pos(prof) || !pos(ap)) return err('Profondità e profondità di passata mancanti.');
       const s = c.sovra > 0 ? c.sovra : 0;
       const a = lx / 2 - d / 2 - s, b = ly / 2 - d / 2 - s;
-      if (a < 0 || b < 0) return err('La fresa e troppo grande per la tasca.');
+      if (a < 0 || b < 0) return err('La fresa è troppo grande per la tasca.');
       const step = d * Math.min(0.9, Math.max(0.1, (c.ae > 0 ? c.ae : 50) / 100));
       const n = Math.ceil(Math.max(a, b) / step - 1e-9);
       const giri = [];
@@ -211,7 +211,7 @@
     } else if (op === 'fori') {
       const pti = c.punti || [];
       if (!pti.length) return err('Nessun foro: scrivi le coordinate o scegli uno schema.');
-      if (!pos(c.prof)) return err('Profondita mancante.');
+      if (!pos(c.prof)) return err('Profondità mancante.');
       const ciclo = c.ciclo || 'G81';
       testa();
       avvicina(pti[0][0], pti[0][1]);
@@ -238,7 +238,7 @@
       if (ciclo === 'G84') avvisi.push('Maschiatura: avanzamento = passo x giri. Su alcune macchine serve la maschiatura rigida prima del ciclo.');
     } else if (op === 'profilo') {
       if (!O.percorsoFresaProfilo) return err('Profili non disponibili.');
-      if (!pos(c.prof) || !pos(c.ap)) return err('Profondita e profondita di passata mancanti.');
+      if (!pos(c.prof) || !pos(c.ap)) return err('Profondità e profondità di passata mancanti.');
       const pr = O.percorsoFresaProfilo(Object.assign({}, c, { f: c.f, fp, zR, t }));
       if (pr.errore) return err(pr.errore);
       testa();
@@ -262,7 +262,7 @@
       // Gli angoli e le pareti si finiscono con un profilo interno (G41) con la stessa fresa.
       if (!O.costruisciProfilo) return err('Profili non disponibili.');
       if (!pos(c.d)) return err('Diametro della fresa mancante.');
-      if (!pos(c.prof) || !pos(c.ap)) return err('Profondita e profondita di passata mancanti.');
+      if (!pos(c.prof) || !pos(c.ap)) return err('Profondità e profondità di passata mancanti.');
       const pts = (c.punti || []).map(q => ({ a: Number(q.x), b: Number(q.y), tratto: q.tratto, r: Number(q.r), raccordo: Number(q.raccordo), smusso: Number(q.smusso) }));
       const g = O.costruisciProfilo(pts, true);
       if (g.errore) return err(g.errore);
@@ -313,7 +313,7 @@
         }
         if (iv.length) righe.push({ y, iv });
       });
-      if (!righe.length) return err('La fresa e troppo grande per la tasca.');
+      if (!righe.length) return err('La fresa è troppo grande per la tasca.');
       const collegaLibero = (x0, y0, x1, y1) => { const n = Math.max(2, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 0.25)); for (let i = 0; i <= n; i++) if (!libero(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n)) return false; return true; };
       // giro di pulizia lungo le pareti: il profilo spostato dentro di marg (vertici lungo la bisettrice), senza i punti
       // che finirebbero troppo vicini a una parete; i tratti che non si possono collegare restano separati
@@ -412,13 +412,13 @@
       coda();
       pezzo = { x0: xa - 10, y0: ya - 10, x1: xb + 10, y1: yb + 10, z0: -c.prof - 8, z1: 0, tasca: { x0: xa, y0: ya, x1: xb, y1: yb } };
       if (isole.length) avvisi.push(isole.length === 1 ? '1 isola risparmiata dentro la tasca.' : isole.length + ' isole risparmiate dentro la tasca.');
-      avvisi.push(righe.length + ' righe per livello piu un giro lungo le pareti, passo laterale ' + gc(step) + ' mm, a ' + gc(marg) + ' mm dalle pareti. Il resto lo toglie la finitura del profilo.');
-      avvisi.push('Discesa a rampa di 3° dentro le righe lunghe; nelle righe corte la discesa e dritta (la fresa deve tagliare al centro).');
+      avvisi.push(righe.length + ' righe per livello più un giro lungo le pareti, passo laterale ' + gc(step) + ' mm, a ' + gc(marg) + ' mm dalle pareti. Il resto lo toglie la finitura del profilo.');
+      avvisi.push('Discesa a rampa di 3° dentro le righe lunghe; nelle righe corte la discesa è dritta (la fresa deve tagliare al centro).');
     } else if (op === 'incisione') {
       // incisione: la fresa segue delle linee (testo, profili aperti) a profondita fissa, senza compensazione
-      if (!pos(c.prof)) return err('Profondita di incisione mancante.');
+      if (!pos(c.prof)) return err('Profondità di incisione mancante.');
       const T = (c.tratti || []).filter(tr => tr && tr.length > 1);
-      if (!T.length) return err('Non c\'e niente da incidere.');
+      if (!T.length) return err('Non c\'è niente da incidere.');
       const ap = pos(c.ap) ? Math.min(c.ap, c.prof) : c.prof, liv = livelli(c.prof, ap);
       testa();
       avvicina(T[0][0][0], T[0][0][1]);
@@ -443,10 +443,10 @@
     } else if (op === 'tascaCircolare') {
       const { cx = 0, cy = 0, dt, prof, ap, d } = c;
       if (!pos(dt) || !pos(d)) return err('Diametro della tasca e della fresa mancanti.');
-      if (!pos(prof) || !pos(ap)) return err('Profondita e passata mancanti.');
+      if (!pos(prof) || !pos(ap)) return err('Profondità e passata mancanti.');
       const s = c.sovra > 0 ? c.sovra : 0;
       const rf = dt / 2 - d / 2;
-      if (rf <= 0.05) return err('La fresa e troppo grande per la tasca.');
+      if (rf <= 0.05) return err('La fresa è troppo grande per la tasca.');
       const rr = Math.max(rf - s, 0.05);
       const step = d * Math.min(0.9, Math.max(0.1, (c.ae > 0 ? c.ae : 40) / 100));
       const re = Math.min(rr, d * 0.25);                 // raggio dell'elica di discesa
@@ -480,10 +480,10 @@
     } else if (op === 'asola') {
       const { x1 = 0, y1 = 0, x2, y2 = 0, w, prof, ap, d } = c;
       if (!isFinite(x2) || !pos(w) || !pos(d)) return err('Punti dell\'asola, larghezza e fresa mancanti.');
-      if (!pos(prof) || !pos(ap)) return err('Profondita e passata mancanti.');
-      if (w < d - 1e-9) return err('L\'asola e piu stretta della fresa.');
+      if (!pos(prof) || !pos(ap)) return err('Profondità e passata mancanti.');
+      if (w < d - 1e-9) return err('L\'asola è più stretta della fresa.');
       const L = Math.hypot(x2 - x1, y2 - y1);
-      if (L < 1e-6) return err('I due centri dell\'asola coincidono: e un foro, usa la tasca circolare.');
+      if (L < 1e-6) return err('I due centri dell\'asola coincidono: è un foro, usa la tasca circolare.');
       const ux = (x2 - x1) / L, uy = (y2 - y1) / L;
       const off = (w - d) / 2;
       const giri = [];
@@ -515,7 +515,7 @@
       rap(null, null, zR);
       coda();
       pezzo = { x0: Math.min(x1, x2) - w - 5, y0: Math.min(y1, y2) - w - 5, x1: Math.max(x1, x2) + w + 5, y1: Math.max(y1, y2) + w + 5, z0: -prof - 5, z1: 0 };
-      avvisi.push('Asola lunga ' + gc(L + w) + ' e larga ' + gc(w) + ': discesa a rampa sulla linea di mezzo' + (giri.length ? ', ' + giri.length + ' giri sul bordo.' : '.'));
+      avvisi.push('Asola lunga ' + gc(L + w) + ' è larga ' + gc(w) + ': discesa a rampa sulla linea di mezzo' + (giri.length ? ', ' + giri.length + ' giri sul bordo.' : '.'));
     } else if (op === 'filettoFresa') {
       const { cx = 0, cy = 0, D, p, prof, d } = c;
       const interno = c.tipoFil !== 'esterno';
@@ -572,12 +572,12 @@
   // Ordine di officina (lo stesso di serie del programma parametrico): spianatura, centrini, punte a inserti, forature,
   // lamature, fori a fresa, alesature, smusso d'imbocco e maschiatura, smussi, profili. Lo stesso utensile di seguito
   // non fa il cambio; un ordine che non si puo lavorare non si accetta.
-  const ORDINE = { spianatura: 0, centrino: 1, puntaIns: 2, puntaMD: 3, lamatore: 4, tascaCircolare: 5, alesatore: 6, bareno: 6,
+  const ORDINE = { spianatura: 0, centrino: 1, puntaIns: 2, puntaMD: 3, puntaHSS: 3, lamatore: 4, tascaCircolare: 5, alesatore: 6, bareno: 6,
     smussoMaschio: 7, maschio: 7.5, filettoFresa: 7.5, smussatore: 8, contorno: 9, profilo: 9, tasca: 9, tascaLibera: 8.5, asola: 9, incisione: 9.4, smussoBordo: 9.6 };
-  const NOME_FASE = { spianatura: 'Spianatura', centrino: 'Centrinatura', puntaIns: 'Punta a inserti', puntaMD: 'Foratura', lamatore: 'Lamatura',
+  const NOME_FASE = { spianatura: 'Spianatura', centrino: 'Centrinatura', puntaIns: 'Punta a inserti', puntaMD: 'Foratura', puntaHSS: 'Foratura', lamatore: 'Lamatura',
     tascaCircolare: 'Tasca circolare', alesatore: 'Alesatura', bareno: 'Barenatura', smussoMaschio: 'Smusso d\'imbocco', maschio: 'Maschiatura',
     filettoFresa: 'Filetto a fresa', smussatore: 'Smusso', contorno: 'Contornatura', profilo: 'Profilo', tasca: 'Tasca', tascaLibera: 'Tasca libera', asola: 'Asola', incisione: 'Incisione', smussoBordo: 'Smusso dei bordi' };
-  const PREFORO = ['puntaMD', 'puntaIns', 'tascaCircolare'];
+  const PREFORO = ['puntaMD', 'puntaHSS', 'puntaIns', 'tascaCircolare'];
   const DOPO_PREFORO = ['maschio', 'alesatore', 'bareno', 'filettoFresa', 'smussoMaschio'];
   /** Chiave dei punti di una fase (per sapere se due fasi lavorano gli stessi fori). */
   const chiavePunti = f => {
@@ -614,7 +614,7 @@
   /** Un programma solo con tutte le fasi: fasi = [{op, c, titolo, tipoUt}], comuni = {num, nome, numerare}. */
   function gcodeSequenza(fasi, comuni) {
     const err = e => ({ errore: e, righe: [], percorso: [], avvisi: [] });
-    if (!fasi.length) return err('La sequenza e vuota: aggiungi le lavorazioni.');
+    if (!fasi.length) return err('La sequenza è vuota: aggiungi le lavorazioni.');
     const errori = controllaFasi(fasi);
     if (errori.length) return err(errori.join(' '));
     const R = [], P = [], avvisi = [];
@@ -626,7 +626,7 @@
       const iT = r.righe.findIndex(l => /^T\d+ M6$/.test(l));
       const iFine = r.righe.lastIndexOf('M30');
       if (!R.length) R.push(...r.righe.slice(0, iT), 'G54');
-      R.push('(FASE ' + (i + 1) + ': ' + String(f.titolo || NOME_FASE[tipoFase(f, fasi)] || f.op).toUpperCase().replace(/[()']/g, ' ') + ')');
+      R.push('(FASE ' + (i + 1) + ': ' + O.ascii(f.titolo || NOME_FASE[tipoFase(f, fasi)] || f.op).toUpperCase().replace(/[()']/g, ' ') + ')');
       r.righe.slice(iT, iFine).forEach(l => {
         if (l === 'G54') return;
         if (/^T\d+ M6$/.test(l) && Number(l.slice(1).split(' ')[0]) === tPrima) return;   // stesso utensile: niente cambio
@@ -676,8 +676,8 @@
   const MACRO_MODELLI = [
     {
       id: 'forprof', nome: 'Foratura profonda', num: 9001,
-      desc: 'Foratura a beccate con risalita completa e scarico del truciolo, avanzamento che cala con la profondita.',
-      par: [['Z', 'Profondita finale (negativa)', -50], ['Q', 'Beccata', 5], ['R', 'Piano di partenza', 2], ['F', 'Avanzamento mm/min', 200]],
+      desc: 'Foratura a beccate con risalita completa e scarico del truciolo, avanzamento che cala con la profondità.',
+      par: [['Z', 'Profondità finale (negativa)', -50], ['Q', 'Beccata', 5], ['R', 'Piano di partenza', 2], ['F', 'Avanzamento mm/min', 200]],
       corpo: [
         '(FORATURA PROFONDA: Z=#26 Q=#17 R=#18 F=#9)',
         'IF [#26 GE 0] GOTO 90',
@@ -701,7 +701,7 @@
     {
       id: 'tasca', nome: 'Tasca circolare', num: 9002,
       desc: 'Tasca tonda a spirale di cerchi, dal centro verso il bordo, a passate in Z.',
-      par: [['D', 'Diametro tasca', 40], ['T', 'Diametro fresa', 10], ['Z', 'Profondita (negativa)', -10], ['Q', 'Passata in Z', 2], ['F', 'Avanzamento mm/min', 600]],
+      par: [['D', 'Diametro tasca', 40], ['T', 'Diametro fresa', 10], ['Z', 'Profondità (negativa)', -10], ['Q', 'Passata in Z', 2], ['F', 'Avanzamento mm/min', 600]],
       corpo: [
         '(TASCA CIRCOLARE AL PUNTO X Y ATTUALE)',
         '#110 = #5001 (X ATTUALE)',
@@ -726,7 +726,7 @@
         'END1',
         'G0 Z2.',
         'GOTO 99',
-        'N90 #3000 = 2 (FRESA PIU GRANDE DELLA TASCA)',
+        'N90 #3000 = 2 (FRESA Più GRANDE DELLA TASCA)',
         'N99 M99'
       ]
     },
@@ -794,7 +794,7 @@
     {
       id: 'scanalatura', nome: 'Scanalatura a passate', num: 9006,
       desc: 'Scanalatura dritta in X dal punto attuale, a passate in Z con andata e ritorno.',
-      par: [['X', 'Lunghezza in X (anche negativa)', 50], ['Z', 'Profondita (negativa)', -6], ['Q', 'Passata in Z', 1], ['F', 'Avanzamento mm/min', 400]],
+      par: [['X', 'Lunghezza in X (anche negativa)', 50], ['Z', 'Profondità (negativa)', -6], ['Q', 'Passata in Z', 1], ['F', 'Avanzamento mm/min', 400]],
       corpo: [
         '(SCANALATURA DAL PUNTO ATTUALE)',
         '#130 = #5001',
@@ -816,7 +816,7 @@
     {
       id: 'misura', nome: 'Misura con tastatore', num: 9007,
       desc: 'Tocca in Z al punto X Y attuale, confronta con la quota e la tolleranza, scrive l\'errore nella variabile scelta.',
-      par: [['Z', 'Quota nominale della superficie', 0], ['R', 'Distanza di partenza sopra la quota', 5], ['T', 'Tolleranza piu o meno', 0.05],
+      par: [['Z', 'Quota nominale della superficie', 0], ['R', 'Distanza di partenza sopra la quota', 5], ['T', 'Tolleranza più o meno', 0.05],
         ['F', 'Avanzamento di tastatura', 100], ['V', 'Variabile del risultato (500-999)', 510]],
       corpo: [
         '(MISURA IN Z AL PUNTO X Y ATTUALE)',
@@ -852,8 +852,8 @@
       ]
     },
     {
-      id: 'origini', nome: 'Griglia di pezzi su piu origini', num: 9009,
-      desc: 'Esegue lo stesso programma su piu pezzi montati, uno per origine da G54 in avanti.',
+      id: 'origini', nome: 'Griglia di pezzi su più origini', num: 9009,
+      desc: 'Esegue lo stesso programma su più pezzi montati, uno per origine da G54 in avanti.',
       par: [['A', 'Quante origini (da 1 a 6, da G54)', 4], ['S', 'Numero del programma del pezzo', 1001]],
       corpo: [
         '(RIPETE IL PROGRAMMA DEL PEZZO SU #1 ORIGINI DA G54)',
@@ -884,8 +884,8 @@
     (m.par || []).forEach(([l, desc, v], i) => {
       const L = String(l || '').trim().toUpperCase();
       if (!L) return;
-      if (!LETTERE_VAR[L]) errori.push('Parametro ' + (i + 1) + ': la lettera ' + L + ' non si puo usare (vanno ' + Object.keys(LETTERE_VAR).join(' ') + ').');
-      else if (usate[L]) errori.push('La lettera ' + L + ' e usata due volte.');
+      if (!LETTERE_VAR[L]) errori.push('Parametro ' + (i + 1) + ': la lettera ' + L + ' non si può usare (vanno ' + Object.keys(LETTERE_VAR).join(' ') + ').');
+      else if (usate[L]) errori.push('La lettera ' + L + ' è usata due volte.');
       usate[L] = true;
       const n = Number(String(v).replace(',', '.'));
       if (String(v).trim() === '' || isNaN(n)) errori.push('Parametro ' + L + ': manca il valore.');
@@ -893,8 +893,8 @@
     });
     const chiamata = 'G65 P' + String(num).padStart(4, '0') + (arg.length ? ' ' + arg.join(' ') : '');
     const legenda = (m.par || []).filter(p => LETTERE_VAR[String(p[0]).toUpperCase()])
-      .map(p => '(' + String(p[0]).toUpperCase() + ' = #' + LETTERE_VAR[String(p[0]).toUpperCase()] + ' ' + String(p[1] || '').toUpperCase().replace(/[()]/g, '') + ')');
-    const sotto = ['O' + String(num).padStart(4, '0') + ' (' + String(m.nome || 'MACRO').toUpperCase().replace(/[()]/g, '') + ')']
+      .map(p => '(' + String(p[0]).toUpperCase() + ' = #' + LETTERE_VAR[String(p[0]).toUpperCase()] + ' ' + O.ascii(p[1]).toUpperCase().replace(/[()]/g, '') + ')');
+    const sotto = ['O' + String(num).padStart(4, '0') + ' (' + O.ascii(m.nome || 'MACRO').toUpperCase().replace(/[()]/g, '') + ')']
       .concat(legenda, String(Array.isArray(m.corpo) ? m.corpo.join('\n') : m.corpo || '').split('\n').map(r => r.trimEnd()).filter(r => r !== ''));
     if (!sotto.some(r => /M99\b/.test(r))) sotto.push('M99');
     return { errori, chiamata, sotto };

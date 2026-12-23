@@ -11,14 +11,14 @@
     {
       id: 'fresa', t: 'Fresatura',
       campi: [selMat, { id: 'd', et: 'Diametro fresa', u: 'mm', v: 10 }, { id: 'z', et: 'Taglienti', u: 'z', v: 3 },
-        { id: 'vc', et: 'Velocita di taglio Vc', u: 'm/min', v: 180 }, { id: 'fz', et: 'Avanzamento al dente', u: 'mm', v: 0.04 },
-        { id: 'ap', et: 'Profondita ap', sub: 'facoltativa', u: 'mm', v: '' }, { id: 'ae', et: 'Larghezza ae', sub: 'facoltativa', u: 'mm', v: '' }],
+        { id: 'vc', et: 'Velocità di taglio Vc', u: 'm/min', v: 180 }, { id: 'fz', et: 'Avanzamento al dente', u: 'mm', v: 0.04 },
+        { id: 'ap', et: 'Profondità ap', sub: 'facoltativa', u: 'mm', v: '' }, { id: 'ae', et: 'Larghezza ae', sub: 'facoltativa', u: 'mm', v: '' }],
       mat: (m, v) => { const r = O.datiTaglio(m, { tipo: 'fresa', d: O.num(v.d) || 10, z: 1 }); return { vc: r.vc, fz: arrot(r.fz, 3) }; },
       ricalcolaMat: ['d'],
       calc(v) {
         if (!(v.d > 0 && v.vc > 0 && v.z > 0 && v.fz > 0)) return null;
         const r = O.fresatura(v);
-        return { gauge: ['Velocita mandrino (n)', fmt(r.n, 0), 'giri/min'],
+        return { gauge: ['Velocità mandrino (n)', fmt(r.n, 0), 'giri/min'],
           ris: [['Avanzamento al dente', fmt(v.fz, 3), 'mm/dente'], ['Avanzamento lineare', fmt(r.vf, 0), 'mm/min'],
             r.q !== undefined ? ['Truciolo asportato', fmt(r.q, 1), 'cm³/min'] : null] };
       },
@@ -26,33 +26,34 @@
     },
     {
       id: 'tornio', t: 'Tornitura',
-      campi: [selMat, { id: 'd', et: 'Diametro', u: 'mm', v: 50 }, { id: 'vc', et: 'Velocita di taglio Vc', u: 'm/min', v: 200 },
+      campi: [selMat, { id: 'd', et: 'Diametro', u: 'mm', v: 50 }, { id: 'vc', et: 'Velocità di taglio Vc', u: 'm/min', v: 200 },
         { id: 'f', et: 'Avanzamento', u: 'mm/giro', v: 0.2 }, { id: 'nmax', et: 'Giri massimi', u: 'giri/min', v: '', ph: () => A.imp().nmaxTornio },
-        { id: 'r', et: 'Raggio punta', u: 'mm', v: 0.8 }, { id: 'ap', et: 'Profondita ap', u: 'mm', v: 2 }, { id: 'l', et: 'Lunghezza di taglio', u: 'mm', v: 100 }],
+        { id: 'r', et: 'Raggio punta', u: 'mm', v: 0.8 }, { id: 'ap', et: 'Profondità ap', u: 'mm', v: 2 }, { id: 'l', et: 'Lunghezza di taglio', u: 'mm', v: 100 }],
       mat: m => (m.lvc > 0 ? { vc: m.lvc, f: m.lf } : {}),
       calc(v) {
         if (!(v.d > 0 && v.vc > 0 && v.f > 0)) return null;
         const r = O.tornitura(Object.assign({}, v, { nmax: v.nmax > 0 ? v.nmax : A.imp().nmaxTornio }));
-        return { gauge: ['Velocita mandrino (n)', fmt(r.n, 0), 'giri/min'],
+        return { gauge: ['Velocità mandrino (n)', fmt(r.n, 0), 'giri/min'],
           ris: [['Avanzamento', fmt(r.vf, 0), 'mm/min'], r.ra !== undefined ? ['Ra teorica', fmt(r.ra, 2), 'µm ' + O.rugositaN(r.ra)] : null,
             r.tempo !== undefined ? ['Tempo passata', fmt(r.tempo * 60, 0), 's'] : null, r.q !== undefined ? ['Truciolo', fmt(r.q, 1), 'cm³/min'] : null],
-          avviso: r.limitato ? 'Giri limitati al massimo: la Vc vera e ' + fmt(r.vcReale, 0) + ' m/min.' : '' };
+          avviso: r.limitato ? 'Giri limitati al massimo: la Vc vera è ' + fmt(r.vcReale, 0) + ' m/min.' : '' };
       },
-      nota: 'Ra teorica = f² / (32 · r): la finitura vera e sempre un po peggiore.'
+      nota: 'Ra teorica = f² / (32 · r): la finitura vera è sempre un po\' peggiore.'
     },
     {
       id: 'foro', t: 'Foratura',
-      campi: [selMat, { id: 'tipo', et: 'Punta', tipo: 'scelta', scelte: [['puntaMD', 'Metallo duro'], ['puntaIns', 'A inserti'], ['centrino', 'Centrino']] },
-        { id: 'd', et: 'Diametro punta', u: 'mm', v: 8.5 }, { id: 'vc', et: 'Velocita di taglio Vc', u: 'm/min', v: 80 },
-        { id: 'f', et: 'Avanzamento', u: 'mm/giro', v: 0.15 }, { id: 'prof', et: 'Profondita foro', u: 'mm', v: '' }],
-      mat: (m, v) => { const r = O.datiTaglio(m, { tipo: v.tipo || 'puntaMD', d: O.num(v.d) || 10 }); return { vc: r.vc, f: arrot(r.fn, 3) }; },
+      campi: [selMat, { id: 'tipo', et: 'Punta', tipo: 'scelta', scelte: [['puntaMD', 'Metallo duro'], ['puntaHSS', 'HSS-Co'], ['puntaIns', 'A inserti'], ['centrino', 'Centrino']] },
+        { id: 'd', et: 'Diametro punta', u: 'mm', v: 8.5 }, { id: 'vc', et: 'Velocità di taglio Vc', u: 'm/min', v: 80 },
+        { id: 'f', et: 'Avanzamento', u: 'mm/giro', v: 0.15 }, { id: 'prof', et: 'Profondità foro', u: 'mm', v: '' }],
+      mat: (m, v) => { const r = O.datiTaglio(m, { tipo: v.tipo || 'puntaMD', d: O.num(v.d) || 10 }); return r ? { vc: r.vc, f: arrot(r.fn, 3) } : {}; },
       ricalcolaMat: ['tipo', 'd'],
       calc(v, g) {
         if (!(v.d > 0 && v.vc > 0 && v.f > 0)) return null;
         const r = O.foratura(v);
-        const punta = g.tipo === 'puntaIns' ? 0 : v.d / (2 * Math.tan(70 * Math.PI / 180));   // 140 gradi
-        return { gauge: ['Velocita mandrino (n)', fmt(r.n, 0), 'giri/min'],
-          ris: [['Avanzamento', fmt(r.vf, 0), 'mm/min'], ['Altezza della punta 140°', fmt(punta, 2), 'mm'],
+        const mezzo = g.tipo === 'puntaHSS' ? 59 : g.tipo === 'centrino' ? 45 : 70;   // punta a 118, 90 o 140 gradi
+        const punta = g.tipo === 'puntaIns' ? 0 : v.d / (2 * Math.tan(mezzo * Math.PI / 180));
+        return { gauge: ['Velocità mandrino (n)', fmt(r.n, 0), 'giri/min'],
+          ris: [['Avanzamento', fmt(r.vf, 0), 'mm/min'], punta > 0 ? ['Altezza della punta ' + 2 * mezzo + '°', fmt(punta, 2), 'mm'] : null,
             v.prof > 0 ? ['Tempo', fmt((v.prof + punta) / r.vf * 60, 0), 's'] : null],
           avviso: v.prof > 5 * v.d && g.tipo !== 'puntaIns' ? 'Foro oltre 5 D: scarico del truciolo (ciclo a beccate) o punta lunga con refrigerante interno.' : '' };
       }
@@ -61,13 +62,13 @@
       id: 'maschio', t: 'Maschiatura',
       campi: [{ id: 'fil', et: 'Filetto', tipo: 'scelta', scelte: [['', '— scegli —']].concat(O.FILETTI_GROSSI.map(f => [f[0] + 'x' + f[1], 'M' + f[0] + ' x ' + f[1]]))
         .concat(O.FILETTI_FINI.map(f => [f[0] + 'x' + f[1], 'M' + f[0] + ' x ' + f[1] + ' fine'])) },
-      selMat, { id: 'd', et: 'Diametro nominale', u: 'mm', v: 10 }, { id: 'p', et: 'Passo', u: 'mm', v: 1.5 }, { id: 'vc', et: 'Velocita di taglio Vc', u: 'm/min', v: 10 }],
+      selMat, { id: 'd', et: 'Diametro nominale', u: 'mm', v: 10 }, { id: 'p', et: 'Passo', u: 'mm', v: 1.5 }, { id: 'vc', et: 'Velocità di taglio Vc', u: 'm/min', v: 10 }],
       mat: m => ({ vc: m.tvc }),
       scelta(id, v, f) { if (id === 'fil' && v.fil) { const [d, p] = v.fil.split('x'); f.metti('d', d); f.metti('p', p); } },
       calc(v) {
         if (!(v.d > 0 && v.p > 0)) return null;
         const f = O.filetto(v.d, v.p), n = v.vc > 0 ? O.giri(v.vc, v.d) : NaN;
-        return { gauge: ['Velocita mandrino (n)', fmt(n, 0), 'giri/min'],
+        return { gauge: ['Velocità mandrino (n)', fmt(n, 0), 'giri/min'],
           ris: [['Avanzamento', fmt(n * v.p, 0), 'mm/min'], ['Preforo maschio a taglio', fmt(f.preforo, 2), 'mm'],
             ['Preforo maschio a rullare', fmt(v.d - 0.45 * v.p, 2), 'mm'], ['Nocciolo madrevite D1', fmt(f.nocciolo, 3), 'mm']] };
       },
@@ -81,7 +82,7 @@
         if (!(v.d > 0 && v.p > 0 && v.n >= 1)) return null;
         const f = O.filetto(v.d, v.p), est = g.tipo !== 'int', h = est ? f.hEsterno : f.hInterno;
         const pas = O.passateFiletto(h, Math.round(v.n));
-        return { ris: [['Profondita radiale', fmt(h, 3), 'mm'], [est ? 'Diametro di fondo' : 'Si parte da D1', fmt(est ? v.d - 2 * h : f.nocciolo, 3), 'mm'], ['Diametro medio', fmt(f.medio, 3), 'mm']],
+        return { ris: [['Profondità radiale', fmt(h, 3), 'mm'], [est ? 'Diametro di fondo' : 'Si parte da D1', fmt(est ? v.d - 2 * h : f.nocciolo, 3), 'mm'], ['Diametro medio', fmt(f.medio, 3), 'mm']],
           html: '<div class="scorri"><table><tr><th>Passata</th><th>Prof.</th><th>Incremento</th><th>X</th></tr>' + pas.map((pr, i) => '<tr><td>' + (i + 1) + '</td><td>' + fmt(pr, 3) +
             '</td><td>' + fmt(i ? pr - pas[i - 1] : pr, 3) + '</td><td>' + fmt(est ? v.d - 2 * pr : f.nocciolo + 2 * pr, 3) + '</td></tr>').join('') + '</table></div>' };
       },
@@ -94,7 +95,7 @@
         if (!(v.D > 0 && v.dm >= 0 && v.l > 0) || v.dm > v.D) return null;
         const c = O.cono(v.D, v.dm, v.l);
         return { ris: [['Semiangolo', fmt(c.semiangolo, 4), '°'], ['Angolo del cono', fmt(c.angolo, 4), '°'],
-          ['Conicita', c.rapporto > 0 ? '1:' + fmt(1 / c.rapporto, 2) : '—'], ['Pendenza', fmt(c.rapporto / 2 * 100, 2), '%']] };
+          ['Conicità', c.rapporto > 0 ? '1:' + fmt(1 / c.rapporto, 2) : '—'], ['Pendenza', fmt(c.rapporto / 2 * 100, 2), '%']] };
       }
     },
     {
@@ -114,7 +115,7 @@
         { id: 'di', et: 'Diametro interno', u: 'mm', v: 30, se: v => v.forma === 'tubo' },
         { id: 'a', et: 'Larghezza', u: 'mm', v: 100, se: v => v.forma === 'piatto' }, { id: 'b', et: 'Spessore', u: 'mm', v: 20, se: v => v.forma === 'piatto' },
         { id: 's', et: 'Chiave (su piani)', u: 'mm', v: 30, se: v => v.forma === 'esagono' },
-        { id: 'l', et: 'Lunghezza', u: 'mm', v: 200 }, { id: 'rho', et: 'Densita', u: 'kg/dm³', v: 7.85 }],
+        { id: 'l', et: 'Lunghezza', u: 'mm', v: 200 }, { id: 'rho', et: 'Densità', u: 'kg/dm³', v: 7.85 }],
       mat: m => ({ rho: m.rho }),
       calc(v, g) {
         if (!(v.l > 0 && v.rho > 0)) return null;
@@ -135,7 +136,7 @@
       nota: 'Si usano i primi due dati scritti, in quest\'ordine: a e b, a e c, b e c, angolo e un lato.'
     },
     {
-      id: 'rugo', t: 'Rugosita e avanzamento',
+      id: 'rugo', t: 'Rugosità e avanzamento',
       campi: [{ id: 'ra', et: 'Ra voluta', u: 'µm', v: 1.6 }, { id: 'r', et: 'Raggio punta', u: 'mm', v: 0.8 }],
       calc(v) {
         if (!(v.ra > 0 && v.r > 0)) return null;
@@ -181,11 +182,11 @@
         if (!r) return null;
         return { gauge: ['Variazione di lunghezza', fmt(r.delta, 1), 'µm'], ris: [['Lunghezza a ' + fmt(v.t2) + ' °C', fmt(r.finale, 4), 'mm'], ['Coefficiente', fmt(a * 1e6, 1), '10⁻⁶/K']] };
       },
-      nota: 'Si misura a 20 °C: un pezzo di alluminio lungo 100 mm a 35 °C e piu lungo di 35 µm. Valori medi.'
+      nota: 'Si misura a 20 °C: un pezzo di alluminio lungo 100 mm a 35 °C è più lungo di 35 µm. Valori medi.'
     },
     {
       id: 'potenza', t: 'Potenza e coppia del mandrino',
-      campi: [selMat, { id: 'ap', et: 'Profondita di passata', u: 'mm', v: 5 }, { id: 'ae', et: 'Larghezza di passata', u: 'mm', v: 10 }, { id: 'vf', et: 'Avanzamento', u: 'mm/min', v: 800 },
+      campi: [selMat, { id: 'ap', et: 'Profondità di passata', u: 'mm', v: 5 }, { id: 'ae', et: 'Larghezza di passata', u: 'mm', v: 10 }, { id: 'vf', et: 'Avanzamento', u: 'mm/min', v: 800 },
         { id: 'n', et: 'Giri', u: 'giri/min', v: 3000 }, { id: 'kc', et: 'Forza specifica di taglio kc', u: 'N/mm²', v: 2000 }, { id: 'eta', et: 'Rendimento', v: 0.8 }],
       mat: m => ({ kc: O.kcMateriale(m) }),
       calc(v) {
@@ -193,7 +194,7 @@
         if (!r) return null;
         return { gauge: ['Potenza al mandrino', fmt(r.potenzaMandrino, 2), 'kW'], ris: [['Asportazione', fmt(r.asportazione, 2), 'cm³/min'], ['Potenza al tagliente', fmt(r.potenzaTaglio, 2), 'kW'], ['Coppia', fmt(r.coppia, 1), 'Nm']] };
       },
-      nota: 'Stima: P = ap · ae · vf · kc / 60 · 10⁶, divisa per il rendimento. kc dipende dal materiale e dallo spessore del truciolo: confrontala con la potenza e la coppia della macchina alla velocita usata.'
+      nota: 'Stima: P = ap · ae · vf · kc / 60 · 10⁶, divisa per il rendimento. kc dipende dal materiale e dallo spessore del truciolo: confrontala con la potenza e la coppia della macchina alla velocità usata.'
     },
     {
       id: 'tempo', t: 'Tempo di lavoro',
@@ -212,7 +213,7 @@
       calc(v, g) {
         const pol = leggiPollici(g.poll), ris = [];
         if (isFinite(pol)) ris.push([g.poll + '"', fmt(pol * 25.4, 4), 'mm']);
-        if (v.mm > 0) { ris.push([fmt(v.mm, 3) + ' mm', fmt(v.mm / 25.4, 4), 'pollici']); ris.push(['Frazione piu vicina', frazione(v.mm / 25.4)]); }
+        if (v.mm > 0) { ris.push([fmt(v.mm, 3) + ' mm', fmt(v.mm / 25.4, 4), 'pollici']); ris.push(['Frazione più vicina', frazione(v.mm / 25.4)]); }
         return ris.length ? { ris } : null;
       }
     }
@@ -300,21 +301,21 @@
         { id: 'mat', et: 'Materiale', tipo: 'scelta', scelte: () => A.sceltaMateriali() },
         { id: 'tipo', et: 'Utensile', tipo: 'scelta', scelte: O.UTENSILI },
         { id: 'd', et: 'Diametro', sub: 'del pezzo per l\'inserto da tornio', u: 'mm', v: 10 },
-        { id: 'z', et: 'Taglienti', u: 'z', v: 3, se: x => /^(fresa|fresaFin|filettaFresa)$/.test(x.tipo) },
-        { id: 'passo', et: 'Passo', u: 'mm', v: 1.5, se: x => x.tipo === 'maschio' }
+        { id: 'z', et: 'Taglienti', u: 'z', v: 3, se: x => /^(fresa|fresaFin|fresaIns|altoAv|filettaFresa)$/.test(x.tipo) },
+        { id: 'passo', et: 'Passo', u: 'mm', v: 1.5, se: x => x.tipo === 'maschio' || x.tipo === 'insertoFil' }
       ];
       const aggiorna = () => {
         f.aggiorna();
         const mt = A.materiale(v.mat || 0), n = A.numeri(v);
-        const nmax = v.tipo === 'inserto' ? A.imp().nmaxTornio : A.imp().nmaxFresa;
+        const nmax = /^(inserto|lamaGole)/.test(v.tipo) ? A.imp().nmaxTornio : A.imp().nmaxFresa;
         const r = O.datiTaglio(mt, { tipo: v.tipo, d: n.d, z: n.z, passo: n.passo, nmax });
         uscita.innerHTML = '';
         if (!r) { uscita.appendChild(A.info(n.d > 0 ? 'Per questo materiale non ci sono dati per questo utensile.' : 'Scrivi il diametro.')); }
         else {
-          uscita.appendChild(A.misuratore('Velocita mandrino (n)', fmt(r.n, 0), 'giri/min'));
-          uscita.appendChild(A.griglia([['Velocita di taglio', fmt(r.vc, 0), 'm/min'],
+          uscita.appendChild(A.misuratore('Velocità mandrino (n)', fmt(r.n, 0), 'giri/min'));
+          uscita.appendChild(A.griglia([['Velocità di taglio', fmt(r.vc, 0), 'm/min'],
             r.fz !== undefined ? ['Avanzamento al dente', fmt(r.fz, 3), 'mm/dente'] : ['Avanzamento al giro', fmt(r.fn, 3), 'mm/giro'],
-            ['Avanzamento', fmt(r.f, 0), 'mm/min'], r.ap !== undefined ? ['Profondita ap', fmt(r.ap, 1), 'mm'] : null,
+            ['Avanzamento', fmt(r.f, 0), 'mm/min'], r.ap !== undefined ? ['Profondità ap', fmt(r.ap, 1), 'mm'] : null,
             r.ae !== undefined ? ['Passo laterale ae', fmt(r.ae, 1), 'mm'] : null]));
           uscita.appendChild(A.info('<b>' + A.esc(mt.n) + '</b>: ' + A.esc(r.testo) + '. ' + A.esc(mt.note || '') +
             (r.n >= nmax ? ' <b>Giri limitati al massimo delle impostazioni (' + nmax + ').</b>' : '')));
@@ -323,7 +324,7 @@
         if (mt && n.d > 0) {
           let h = '<div class="sez">Tutti gli utensili, D' + fmt(n.d) + ' in ' + A.esc(mt.n) + '</div><div class="pannello" style="padding:4px 8px"><div class="scorri"><table><tr><th>Utensile</th><th>Vc</th><th>Giri</th><th>Avanz.</th></tr>';
           for (const [t, nome] of O.UTENSILI) {
-            const x = O.datiTaglio(mt, { tipo: t, d: n.d, z: n.z > 0 ? n.z : 3, passo: n.passo > 0 ? n.passo : 1, nmax: t === 'inserto' ? A.imp().nmaxTornio : A.imp().nmaxFresa });
+            const x = O.datiTaglio(mt, { tipo: t, d: n.d, z: n.z > 0 ? n.z : 3, passo: n.passo > 0 ? n.passo : 1, nmax: /^(inserto|lamaGole)/.test(t) ? A.imp().nmaxTornio : A.imp().nmaxFresa });
             if (!x) continue;
             h += '<tr><td>' + A.esc(nome) + '</td><td>' + fmt(x.vc, 0) + '</td><td>' + fmt(x.n, 0) + '</td><td>' + fmt(x.f, 0) + ' <small>mm/min</small></td></tr>';
           }
@@ -344,7 +345,7 @@
     if (S.mat === undefined || S.mat === '') S.mat = String(Math.min(4, Math.max(0, A.materiali().length - 1)));
     if (!O.UTENSILI.some(u => u[0] === S.tipo)) S.tipo = 'fresa';
     if (S.d === undefined || S.d === '') S.d = '10';
-    const scheda = el('section', { class: 'rapido', id: 'rapido', 'aria-label': 'Calcolo rapido di velocita di taglio e avanzamento' });
+    const scheda = el('section', { class: 'rapido', id: 'rapido', 'aria-label': 'Calcolo rapido di velocità di taglio e avanzamento' });
     const corpo = el('div', { class: 'rapido-corpo' });
     const ris = el('div', { class: 'rapido-ris', 'aria-live': 'polite' });
     const dopo = () => { A.salva(); aggiorna(); };
@@ -356,15 +357,19 @@
     };
     const campi = el('div', { class: 'rapido-campi' });
     const aggiorna = () => {
-      const tipo = S.tipo, mt = A.materiale(S.mat || 0), nmax = tipo === 'inserto' ? A.imp().nmaxTornio : A.imp().nmaxFresa;
-      const fresa = /^(fresa|fresaFin|filettaFresa)$/.test(tipo);
+      const tipo = S.tipo, mt = A.materiale(S.mat || 0), nmax = /^(inserto|lamaGole)/.test(tipo) ? A.imp().nmaxTornio : A.imp().nmaxFresa;
+      const fresa = /^(fresa|fresaFin|fresaIns|altoAv|filettaFresa)$/.test(tipo);
       const d = O.num(S.d), z = O.num(S.z) > 0 ? O.num(S.z) : 3, passo = O.num(S.passo) > 0 ? O.num(S.passo) : 1.5;
       campi.innerHTML = '';
-      campi.append(sel('rapido-mat', 'Materiale', A.sceltaMateriali(), S.mat, v => { S.mat = v; dopo(); }),
-        sel('rapido-tipo', 'Utensile', O.UTENSILI, tipo, v => { S.tipo = v; dopo(); }),
-        A.campoNum(S, 'd', tipo === 'inserto' ? 'Diametro del pezzo' : 'Diametro', 'mm', () => { A.salva(); risultato(); }));
+      const ut = sel('rapido-tipo', 'Utensile', O.UTENSILI, tipo, v => { S.tipo = v; dopo(); });
+      ut.classList.add('intero');
+      campi.append(ut, sel('rapido-mat', 'Materiale', A.sceltaMateriali(), S.mat, v => { S.mat = v; dopo(); }),
+        A.campoNum(S, 'd', /^(inserto|lamaGole)/.test(tipo) ? 'Diametro del pezzo' : 'Diametro', 'mm', () => { A.salva(); risultato(); }));
+      // diametri di tutti i giorni con un tocco
+      const comuni = /^(inserto|lamaGole)/.test(tipo) ? [20, 30, 40, 50, 60, 80, 100] : /^(fresaIns|altoAv)$/.test(tipo) ? [16, 20, 25, 32, 40, 50, 63, 80] : tipo === 'puntaIns' ? [16, 18, 20, 22, 25, 30, 32, 40] : /maschio/.test(tipo) ? [4, 5, 6, 8, 10, 12, 16, 20] : [3, 4, 5, 6, 8, 10, 12, 16, 20];
+      campi.appendChild(el('div', { class: 'cn' }, [el('div', { class: 'chips una-riga', role: 'group', 'aria-label': 'Diametri comuni' }, comuni.map(n => el('button', { class: 'chip piccola' + (d === n ? ' attiva' : ''), 'data-d': String(n), testo: 'Ø' + n, onclick: () => { S.d = String(n); if (tipo === 'maschio' && O.passoGrosso && O.passoGrosso(n)) S.passo = String(O.passoGrosso(n)); dopo(); } })))]));
       if (fresa) campi.appendChild(el('div', { class: 'cn' }, [el('span', { class: 'cn-et', testo: 'Taglienti' }), el('div', { class: 'chips', role: 'group', 'aria-label': 'Numero di taglienti' }, [1, 2, 3, 4, 5, 6].map(n => el('button', { class: 'chip' + (z === n ? ' attiva' : ''), 'data-z': String(n), testo: String(n), onclick: () => { S.z = String(n); dopo(); } })))]));
-      if (tipo === 'maschio') campi.appendChild(A.campoNum(S, 'passo', 'Passo del filetto', 'mm', () => { A.salva(); risultato(); }));
+      if (tipo === 'maschio' || tipo === 'insertoFil') campi.appendChild(A.campoNum(S, 'passo', 'Passo del filetto', 'mm', () => { A.salva(); risultato(); }));
       risultato();
       function risultato() {
         const r = O.datiTaglio(mt, { tipo, d: O.num(S.d), z, passo, nmax });
@@ -379,7 +384,7 @@
       }
     };
     corpo.append(campi, ris);
-    scheda.append(el('div', { class: 'rapido-testa' }, [el('b', { testo: 'Velocita di taglio e avanzamento' }), el('button', { class: 'rapido-apri', id: 'rapido-completo', 'aria-label': 'Apri la calcolatrice completa', testo: 'Completa', onclick: () => A.vai('utensili') })]), corpo,
+    scheda.append(el('div', { class: 'rapido-testa' }, [el('b', { testo: 'Velocità di taglio e avanzamento' }), el('button', { class: 'rapido-apri', id: 'rapido-completo', 'aria-label': 'Apri la calcolatrice completa', testo: 'Completa', onclick: () => A.vai('utensili') })]), corpo,
       el('p', { class: 'leggenda rapido-nota', testo: 'Valori di partenza: adattali a macchina e fissaggio.' }));
     aggiorna();
     return scheda;
@@ -448,7 +453,7 @@
         uscita.appendChild(A.griglia([['Foro ' + v.foro, fmt(a.min, 3) + ' / ' + fmt(a.max, 3), 'mm'], ['Albero ' + v.alb, fmt(b.min, 3) + ' / ' + fmt(b.max, 3), 'mm'],
           ['Accoppiamento', tipo], [tipo === 'Interferenza' ? 'Interferenza' : 'Gioco', (gMin > 0 ? '+' : '') + fmt(gMin, 1) + ' … ' + (gMax > 0 ? '+' : '') + fmt(gMax, 1), 'µm']]));
         uscita.appendChild(el('div', { class: 'pannello pieno', style: 'margin-top:10px', html: disegnoAccoppiamento(a, b, v.foro, v.alb) }));
-        uscita.appendChild(A.info(tipo === 'Gioco' ? 'Per un accoppiamento con gioco si usano H7/g6 o simili.' : tipo === 'Interferenza' ? 'Montaggio a pressa o a caldo.' : 'Puo venire con gioco o con interferenza: montaggio con il martello di plastica.'));
+        uscita.appendChild(A.info(tipo === 'Gioco' ? 'Per un accoppiamento con gioco si usano H7/g6 o simili.' : tipo === 'Interferenza' ? 'Montaggio a pressa o a caldo.' : 'Può venire con gioco o con interferenza: montaggio con il martello di plastica.'));
       };
       const f = A.modulo(pan, campi, v, aggiorna);
       aggiorna();

@@ -37,14 +37,14 @@
     const err = e => ({ errore: e, righe: [], percorso: [], avvisi: [] });
     const pos = v => v > 0;
     const tx = v => String(Math.round(v * 1000) / 1000).replace('.', ',');   // numeri nei messaggi
-    { const k = campoNonValido(c); if (k) return err('Il valore di "' + k + '" non e valido (numero infinito, non numerico o enorme).'); }
+    { const k = campoNonValido(c); if (k) return err('Il valore di "' + k + '" non è valido (numero infinito, non numerico o enorme).'); }
     if (!pos(c.dg)) return err('Diametro del grezzo mancante.');
     if (!pos(c.nmax)) return err('Giri massimi mancanti.');
 
     const sic = c.dg + 2;             // diametro di sicurezza
     const zSic = 2;
     R.push('%');
-    R.push('O' + String(Math.max(1, Math.round(c.num || 1))).padStart(4, '0') + ' (' + String(c.nome || op).toUpperCase().replace(/[()]/g, '') + ')');
+    R.push('O' + String(Math.max(1, Math.round(c.num || 1))).padStart(4, '0') + ' (' + O.ascii(c.nome || op).toUpperCase().replace(/[()]/g, '') + ')');
     R.push('(CONTROLLARE IL PROGRAMMA PRIMA DI LAVORARE)');
     R.push('G21 G18 G40 G99');
     R.push('T' + pad2(c.t || 1) + pad2(c.t || 1));
@@ -78,7 +78,7 @@
       const sg = O.sgrossaTornio(poli, o.dg, o.ap, o.sx || 0, o.sz || 0, zIn, p0.a + (o.sz || 0));
       const aCiclo = o.metodo === 'ciclo';
       if (!sg.monotono) {
-        if (sg.tasche && !aCiclo) avvisi.push('Il profilo ha gole: la sgrossatura le scava a tasche, un livello alla volta (la lama deve entrare nella gola: controlla che sia piu stretta della larghezza della gola).');
+        if (sg.tasche && !aCiclo) avvisi.push('Il profilo ha gole: la sgrossatura le scava a tasche, un livello alla volta (la lama deve entrare nella gola: controlla che sia più stretta della larghezza della gola).');
         else if (sg.tasche) avvisi.push('ATTENZIONE: il profilo ha gole e il ciclo G71 (tipo I) non le scava: la finitura le farebbe in una passata sola. Scegli "A passate" (le scava a tasche) oppure fai le gole a parte.');
         else avvisi.push('ATTENZIONE: il profilo ha sottosquadri: la sgrossatura non li scava e la finitura li farebbe in una passata sola. Toglili dal profilo e fai la gola a parte.');
       }
@@ -147,8 +147,8 @@
       const { dg, df, l, ap, sx = 0, sz = 0, smusso = 0 } = c;
       if (!pos(df) || df >= dg) return err('Il diametro finito deve essere minore del grezzo.');
       if (!pos(l)) return err('Lunghezza mancante.');
-      if (!pos(ap)) return err('Profondita di passata mancante.');
-      if (!pos(c.vc) || !pos(c.f)) return err('Velocita di taglio e avanzamento mancanti.');
+      if (!pos(ap)) return err('Profondità di passata mancante.');
+      if (!pos(c.vc) || !pos(c.f)) return err('Velocità di taglio e avanzamento mancanti.');
       if (c.metodo === 'ciclo') {
         avvioG96();
         va(sic, 2, true, refrig.trim());
@@ -195,8 +195,8 @@
       }
     } else if (op === 'sfacciatura') {
       const { dg, s, ap } = c;
-      if (!pos(s) || !pos(ap)) return err('Sovrametallo e profondita mancanti.');
-      if (!pos(c.vc) || !pos(c.f)) return err('Velocita di taglio e avanzamento mancanti.');
+      if (!pos(s) || !pos(ap)) return err('Sovrametallo e profondità mancanti.');
+      if (!pos(c.vc) || !pos(c.f)) return err('Velocità di taglio e avanzamento mancanti.');
       avvioG96();
       va(sic, s + 1, true, refrig.trim());
       let passate = 0;
@@ -225,8 +225,8 @@
       const { dg, dfondo, zg, b, w } = c;
       if (!pos(dfondo) || dfondo >= dg) return err('Il diametro del fondo deve essere minore del grezzo.');
       if (!pos(b) || !pos(w)) return err('Larghezza della gola e dell\'utensile mancanti.');
-      if (w > b + 1e-9) return err('L\'utensile e piu largo della gola.');
-      if (!pos(c.vc) || !pos(c.f)) return err('Velocita di taglio e avanzamento mancanti.');
+      if (w > b + 1e-9) return err('L\'utensile è più largo della gola.');
+      if (!pos(c.vc) || !pos(c.f)) return err('Velocità di taglio e avanzamento mancanti.');
       if (zg > 0) return err('La Z della gola deve essere 0 o negativa.');
       avvioG96();
       va(dg + 1, zSic, true, refrig.trim());
@@ -293,14 +293,14 @@
         R.push('G76 X' + gc(d2 - 2 * h) + ' Z' + gc(-l) + (conico ? ' R' + gc((dIn - d2) / 2) : '') + ' P' + Math.round(h * 1000) + ' Q' + Math.round(h / Math.sqrt(np) * 1000) + ' F' + gc(p));
         avvisi.push('Ciclo fisso G76 (P e Q in millesimi di mm, una passata di finitura, angolo ' + ang + '°).');
       } else passate();
-      avvisi.push((c.nomeFil ? 'Filetto ' + c.nomeFil : trap ? 'Trapezio' : 'Metrico') + (Math.abs(d2 - d) > 1e-9 ? ' conico (D' + gc(d) + ' a Z0, D' + gc(d2) + ' a Z' + gc(-l) + ')' : '') + ': profondita radiale ' + gc(h) + ' mm in ' + np + ' passate + 1 a vuoto.');
+      avvisi.push((c.nomeFil ? 'Filetto ' + c.nomeFil : trap ? 'Trapezio' : 'Metrico') + (Math.abs(d2 - d) > 1e-9 ? ' conico (D' + gc(d) + ' a Z0, D' + gc(d2) + ' a Z' + gc(-l) + ')' : '') + ': profondità radiale ' + gc(h) + ' mm in ' + np + ' passate + 1 a vuoto.');
       if (trap) avvisi.push('Trapezio: inserto con il profilo a 30°, passate leggere; con passi grandi meglio l\'entrata sul fianco.');
       avvisi.push('Lascia una gola di scarico o tieni conto della rampa di uscita del filetto.');
     } else if (op === 'interna') {
       const { dp, di, l, ap, sx = 0, sz = 0, smusso = 0 } = c;
       if (!pos(dp) || !pos(di) || di <= dp) return err('Il diametro finito deve essere maggiore del preforo.');
-      if (!pos(l) || !pos(ap)) return err('Lunghezza e profondita di passata mancanti.');
-      if (!pos(c.vc) || !pos(c.f)) return err('Velocita di taglio e avanzamento mancanti.');
+      if (!pos(l) || !pos(ap)) return err('Lunghezza e profondità di passata mancanti.');
+      if (!pos(c.vc) || !pos(c.f)) return err('Velocità di taglio e avanzamento mancanti.');
       avvioG96();
       const dentro = Math.max(dp - 1, 0);
       va(dentro, zSic, true, refrig.trim());
@@ -334,8 +334,8 @@
     } else if (op === 'profiloInterno') {
       // profilo interno a tratti (dall'imbocco verso il fondo, diametri che non crescono): passate e finitura con G41
       const { dp, ap, sx = 0, sz = 0 } = c;
-      if (!pos(dp) || !pos(ap)) return err('Foro di partenza e profondita di passata mancanti.');
-      if (!pos(c.vc) || !pos(c.f)) return err('Velocita di taglio e avanzamento mancanti.');
+      if (!pos(dp) || !pos(ap)) return err('Foro di partenza e profondità di passata mancanti.');
+      if (!pos(c.vc) || !pos(c.f)) return err('Velocità di taglio e avanzamento mancanti.');
       if (!O.trattiTornio) return err('Profili non disponibili.');
       const g = O.trattiTornio(c.punti || []);
       if (g.errore) return err(g.errore);
@@ -373,7 +373,7 @@
       avvisi.push(passate + ' passate interne e finitura del profilo con G41. Controlla che il bareno entri nel foro e che lo stelo non tocchi il fondo.');
     } else if (op === 'foratura') {
       const { dpunta, prof, q } = c;
-      if (!pos(dpunta) || !pos(prof)) return err('Diametro della punta e profondita mancanti.');
+      if (!pos(dpunta) || !pos(prof)) return err('Diametro della punta e profondità mancanti.');
       if (!pos(c.f)) return err('Avanzamento mancante.');
       const giriF = Math.round(c.giri || 0);
       if (!pos(giriF)) return err('Giri al minuto mancanti.');
@@ -398,11 +398,11 @@
         R.push('G74 Z' + gc(-prof) + ' Q' + Math.round(passo * 1000) + ' F' + gc(c.f));
         avvisi.push('Ciclo fisso G74 (Q in millesimi di mm).');
       } else fora();
-      avvisi.push(beccate + ' beccate fino a Z' + gc(-prof) + ' (profondita della punta, cono compreso).');
+      avvisi.push(beccate + ' beccate fino a Z' + gc(-prof) + ' (profondità della punta, cono compreso).');
     } else if (op === 'centrino' || op === 'alesaturaAsse' || op === 'maschiatura') {
       // in asse: centrino, alesatore (entra e esce in lavoro), maschio (G32 avanti, M4, G32 indietro)
       const prof = c.prof, giriF = Math.round(c.giri || 0);
-      if (!pos(prof)) return err('Profondita mancante.');
+      if (!pos(prof)) return err('Profondità mancante.');
       if (!pos(giriF)) return err('Giri al minuto mancanti.');
       if (giriF > c.nmax) return err('I giri superano il massimo impostato.');
       const zA = op === 'maschiatura' ? Math.max(5, 3 * (c.p || 1)) : zSic;
@@ -428,9 +428,9 @@
       // gola sulla faccia: lama assiale, X sul diametro esterno della lama, Z sullo spigolo che tocca la faccia
       const { dInt, dEst, prof, w } = c;
       if (!pos(dInt) || !pos(dEst) || dEst <= dInt) return err('Il diametro esterno della gola deve essere maggiore di quello interno.');
-      if (!pos(prof) || !pos(w)) return err('Profondita della gola e larghezza della lama mancanti.');
-      if (dEst - dInt < 2 * w - 1e-9) return err('La lama (' + gc(w) + ' mm) e piu larga della gola (' + gc((dEst - dInt) / 2) + ' mm).');
-      if (!pos(c.vc) || !pos(c.f)) return err('Velocita di taglio e avanzamento mancanti.');
+      if (!pos(prof) || !pos(w)) return err('Profondità della gola e larghezza della lama mancanti.');
+      if (dEst - dInt < 2 * w - 1e-9) return err('La lama (' + gc(w) + ' mm) è più larga della gola (' + gc((dEst - dInt) / 2) + ' mm).');
+      if (!pos(c.vc) || !pos(c.f)) return err('Velocità di taglio e avanzamento mancanti.');
       avvioG96();
       const xx = [], passo = 0.8 * w, xUlt = dInt + 2 * w;
       for (let x = dEst; x > xUlt + 1e-9; x -= 2 * passo) xx.push(x);
@@ -455,10 +455,10 @@
     } else if (op === 'golaInterna') {
       // gola dentro il foro: si entra al diametro del foro, si affonda verso l'esterno
       const { dp, dfondo, zg, b, w } = c;
-      if (!pos(dp) || !pos(dfondo) || dfondo <= dp) return err('Il fondo della gola interna deve essere piu grande del foro.');
+      if (!pos(dp) || !pos(dfondo) || dfondo <= dp) return err('Il fondo della gola interna deve essere più grande del foro.');
       if (!pos(b) || !pos(w) || w > b + 1e-9) return err('Larghezza della gola e della lama non valide.');
       if (!(zg < 0)) return err('La gola interna deve stare dentro il foro (Z negativa).');
-      if (!pos(c.vc) || !pos(c.f)) return err('Velocita di taglio e avanzamento mancanti.');
+      if (!pos(c.vc) || !pos(c.f)) return err('Velocità di taglio e avanzamento mancanti.');
       avvioG96();
       const dentro = dp - 1, passo = 0.8 * w, zUlt = zg - (b - w), zz = [];
       for (let z = zg; z > zUlt + 1e-9; z -= passo) zz.push(z);
@@ -512,8 +512,8 @@
       } else passate();
       avvisi.push((c.nomeFil ? 'Filetto interno ' + c.nomeFil + ': ' : '') + 'si parte dal nocciolo D1 ' + gc(d1) + ' fino al diametro ' + gc(d) + (conico ? ' (conico, Ø' + gc(d2) + ' in fondo)' : '') + ', ' + np + ' passate + 1 a vuoto.');
     } else if (op === 'profilo') {
-      if (!pos(c.ap)) return err('Profondita di passata mancante.');
-      if (!pos(c.vc) || !pos(c.f)) return err('Velocita di taglio e avanzamento mancanti.');
+      if (!pos(c.ap)) return err('Profondità di passata mancante.');
+      if (!pos(c.vc) || !pos(c.f)) return err('Velocità di taglio e avanzamento mancanti.');
       if (!Array.isArray(c.punti) || c.punti.length < 2) return err('Scrivi almeno due punti del profilo.');
       avvioG96();
       va(sic, Number(c.punti[0].z) + 2, true, refrig.trim());
@@ -525,7 +525,7 @@
       if (!pos(w)) return err('Larghezza della lama mancante.');
       if (!(zt <= 0)) return err('La Z del taglio deve essere 0 o negativa.');
       if (dfin >= dg) return err('Il diametro finale deve essere minore del grezzo.');
-      if (!pos(c.vc) || !pos(c.f)) return err('Velocita di taglio e avanzamento mancanti.');
+      if (!pos(c.vc) || !pos(c.f)) return err('Velocità di taglio e avanzamento mancanti.');
       avvioG96();
       va(dg + 2, zSic, true, refrig.trim());
       va(null, zt, true);

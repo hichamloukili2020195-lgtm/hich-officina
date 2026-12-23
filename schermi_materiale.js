@@ -8,7 +8,7 @@
   function datiUtensile(r, v, t) {
     v = v || {};
     const tab = A.tabellaUt ? A.tabellaUt() : [];
-    const coni = { centrino: 1, smussatore: 1, puntaMD: 0.6, puntaIns: 0.6 };   // cono della punta: altezza per mm di raggio
+    const coni = { centrino: 1, smussatore: 1, puntaMD: 0.6, puntaHSS: 0.6, puntaIns: 0.6 };   // cono della punta: altezza per mm di raggio
     if (v.utensiliD && Number(v.utensiliD[t]) > 0) { const u0 = tab.find(x => Number(x.t) === Number(t)); return { d: Number(v.utensiliD[t]), l: u0 ? num(u0.l) : 0, cono: coni[(v.utensiliTipo || {})[t]] || 0 }; }   // dal lavoro guidato: il diametro e quello della fase
     const u = tab.find(x => Number(x.t) === Number(t) && Number(x.d) > 0);
     if (u) return { d: Number(u.d), l: num(u.l), cono: coni[u.tipo] || 0 };

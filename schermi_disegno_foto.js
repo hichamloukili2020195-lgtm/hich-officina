@@ -6,7 +6,7 @@
   'use strict';
   const A = window.App, O = A.O, el = A.el, fmt = A.fmt;
   const col = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim() || '#888';
-  const NOMI = { diametro: 'Diametro', lunghezza: 'Lunghezza', filetto: 'Filetto', fori: 'Fori ripetuti', gruppoFori: 'Fori (richiamo)', smusso: 'Smusso', raggio: 'Raggio', tolleranza: 'Tolleranza', angolo: 'Angolo', cava: 'Fresatura (larghezza x profondita)', lamatura: 'Lamatura', profondita: 'Profondita' };
+  const NOMI = { diametro: 'Diametro', lunghezza: 'Lunghezza', filetto: 'Filetto', fori: 'Fori ripetuti', gruppoFori: 'Fori (richiamo)', smusso: 'Smusso', raggio: 'Raggio', tolleranza: 'Tolleranza', angolo: 'Angolo', cava: 'Fresatura (larghezza x profondità)', lamatura: 'Lamatura', profondita: 'Profondità' };
   const svg = d => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
 
   /** Rimpicciolisce una foto (data URL) per la lettura: al massimo 2000 pixel sul lato lungo. */
@@ -35,11 +35,11 @@
       const lista = el('div', { class: 'dd-lista' });
       const proposta = el('div', { class: 'dd-proposta' });
       const barraFoto = el('div', { class: 'pulsanti dd-barra' });
-      const bAggiungi = el('button', { class: 'pul sec', id: 'dd-aggiungi', html: svg('<path d="M12 5v14M5 12h14"/>') + 'Aggiungi una quota', onclick: () => { aggiungi = !aggiungi; bAggiungi.classList.toggle('attiva', aggiungi); stato.textContent = aggiungi ? 'Tocca la foto dove c\'e la quota da aggiungere.' : ''; } });
+      const bAggiungi = el('button', { class: 'pul sec', id: 'dd-aggiungi', html: svg('<path d="M12 5v14M5 12h14"/>') + 'Aggiungi una quota', onclick: () => { aggiungi = !aggiungi; bAggiungi.classList.toggle('attiva', aggiungi); stato.textContent = aggiungi ? 'Tocca la foto dove c\'è la quota da aggiungere.' : ''; } });
       // due modi: ripassare il profilo sulla foto (consigliato) oppure controllare le quote una per una
       if (!S.vista) S.vista = 'profilo';
       const schede = el('div', { class: 'schede dd-schede' });
-      [['profilo', 'Ripassa il profilo'], ['quote', 'Solo le quote']].forEach(([k, t]) => schede.appendChild(el('button', { id: 'dd-vista-' + k, 'data-id': k, testo: t, onclick: () => { S.vista = k; A.salva(); tutto(); } })));
+      [['profilo', 'Profilo del pezzo'], ['quote', 'Solo le quote']].forEach(([k, t]) => schede.appendChild(el('button', { id: 'dd-vista-' + k, 'data-id': k, testo: t, onclick: () => { S.vista = k; A.salva(); tutto(); } })));
       const profBox = el('div', { class: 'dd-profilo' }), quoteBox = el('div', { class: 'dd-quote' });
       quoteBox.append(el('div', { class: 'dd-foto' }, [tela]), barraFoto, lista, proposta);
       m.append(A.pulsantiFoto({ id: 'f-disegno', dopo: f => carica(f[0]) }), schede, stato, profBox, quoteBox);
@@ -67,7 +67,7 @@
         const dato = S.foto ? await A.Foto.prendi(S.foto) : null;
         if (!dato) return;
         if (!A.ANDROID || !A.ANDROID.leggiImmagine) {
-          stato.textContent = 'La lettura automatica e nell\'app Android. Qui tocca "Aggiungi una quota" e poi la foto, e scrivi la quota.';
+          stato.textContent = 'La lettura automatica è nell\'app Android. Qui tocca "Aggiungi una quota" e poi la foto, e scrivi la quota.';
           return;
         }
         stato.textContent = 'Leggo il disegno…';
@@ -122,7 +122,7 @@
           const t = await A.chiedi('Scrivi la quota', { nota: 'Per esempio Ø20 h6, 25, M8x1.25, 4xØ8.5, 1x45°, R2' });
           if (!t || !String(t).trim()) { stato.textContent = ''; return; }
           const Q = O.quoteDaRighe([{ t: String(t), x: x / b.width - 0.03, y: y / b.height - 0.015, w: 0.06, h: 0.03, r: 0 }], 1, 1);
-          if (!Q.length) { A.avviso('Non e una quota che conosco: ' + t); return; }
+          if (!Q.length) { A.avviso('Non è una quota che conosco: ' + t); return; }
           const base = Math.max(0, ...S.quote.map(q => q.id)) + 1;
           Q.forEach((q, k) => S.quote.push(Object.assign(q, { id: base + k, stato: 'ok', aMano: true })));
           stato.textContent = 'Quota aggiunta.';
@@ -139,7 +139,7 @@
         const inp = el('input', { type: 'text', value: q.testo, 'aria-label': 'Quota ' + (i + 1), id: 'dd-q-' + q.id, autocomplete: 'off', spellcheck: 'false' });
         inp.addEventListener('change', () => {
           const Q = O.quoteDaTesto(inp.value);
-          if (!Q.length) { A.avviso('Non e una quota che conosco: ' + inp.value); inp.value = q.testo; return; }
+          if (!Q.length) { A.avviso('Non è una quota che conosco: ' + inp.value); inp.value = q.testo; return; }
           const nuova = Q.find(z => z.tipo === 'gruppoFori') || Q.find(z => z.tipo === 'fori') || Q.find(z => z.tipo === 'diametro') || Q.find(z => z.tipo === 'filetto') || Q[0];
           ['valore', 'd', 'p', 'n', 'toll', 'filetto', 'passo', 'foro', 'lamD', 'lamProf', 'prof', 'passante', 'equidistanti', 'a180', 'spina', 'larghezza'].forEach(k => delete q[k]);
           Object.assign(q, nuova, { stato: 'ok' });
@@ -179,7 +179,7 @@
         const F = M.foro;
         box.appendChild(el('div', { class: 'pf-tc-tratto' }, [el('div', { class: 'pf-tc-titolo' }, [el('b', { testo: 'Foro in asse (dalla testa)' })]),
           el('div', { class: 'chips' }, [['foro', 'Liscio'], ['maschio', 'Filettato (maschio)'], ['alesato', 'Alesato']].map(([v, s]) => el('button', { type: 'button', class: 'chip' + ((F.tipo || 'foro') === v ? ' attiva' : ''), 'data-foro': v, testo: s, onclick: () => { F.tipo = v; if (v === 'maschio' && !(O.num(F.passo) > 0) && O.num(F.d) > 0) F.passo = O.passoGrosso(O.num(F.d)); fissa(); mostraProposta(); } }))),
-          el('div', { class: 'pf-tc-campi' }, [campo(F, 'd', F.tipo === 'maschio' ? 'Filetto M (Ø)' : 'Diametro Ø (vuoto = niente)', 'mm', 'dd-foro-d'), F.tipo === 'maschio' ? campo(F, 'passo', 'Passo', 'mm', 'dd-foro-p') : null, campo(F, 'prof', 'Profondita (vuoto = 2 x Ø)', 'mm', 'dd-foro-prof')])]));
+          el('div', { class: 'pf-tc-campi' }, [campo(F, 'd', F.tipo === 'maschio' ? 'Filetto M (Ø)' : 'Diametro Ø (vuoto = niente)', 'mm', 'dd-foro-d'), F.tipo === 'maschio' ? campo(F, 'passo', 'Passo', 'mm', 'dd-foro-p') : null, campo(F, 'prof', 'Profondità (vuoto = 2 x Ø)', 'mm', 'dd-foro-prof')])]));
         return box;
       };
       const mostraProposta = () => {

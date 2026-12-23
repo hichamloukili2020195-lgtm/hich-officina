@@ -148,7 +148,7 @@
       if (t.tipo === 'L') {
         const m = { a: (t.p.a + t.q.a) / 2, b: (t.p.b + t.q.b) / 2 };
         tratti = [{ tipo: 'L', p: m, q: t.q }].concat(tratti.slice(k + 1), tratti.slice(0, k), [{ tipo: 'L', p: t.p, q: m }]);
-      } else avvisi.push('Profilo chiuso senza tratti dritti: l\'entrata e sul primo arco.');
+      } else avvisi.push('Profilo chiuso senza tratti dritti: l\'entrata è sul primo arco.');
     }
     const r = (c.d || 10) / 2, L = Math.max(r * 2, 4);
     const P0 = tratti[0].p, PN = tratti[tratti.length - 1].q;
@@ -178,7 +178,7 @@
       if (comp) mosse.push({ g: 1, x: B.a + nOut.a * 2, y: B.b + nOut.b * 2, extra: 'G40' });
       mosse.push({ g: 0, z: (c.zR || 2) });
     });
-    if (comp) avvisi.push('Compensazione ' + comp + ' D' + (c.t || 1) + ': nel correttore il raggio della fresa (piu il sovrametallo per sgrossare). La simulazione mostra il profilo, non il centro fresa.');
+    if (comp) avvisi.push('Compensazione ' + comp + ' D' + (c.t || 1) + ': nel correttore il raggio della fresa (più il sovrametallo per sgrossare). La simulazione mostra il profilo, non il centro fresa.');
     return { mosse, avvisi, errore: null, comp, livelli: nl, tratti };
   }
 

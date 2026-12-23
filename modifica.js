@@ -60,7 +60,7 @@
       if (k !== 1) { n.h = r3(num(e.h) * k); if (num(e.spazio)) n.spazio = r3(num(e.spazio) * k); }
     }
     else if (e.tipo === 'asola') { const a = P({ x: e.x1, y: e.y1 }), b = P({ x: e.x2, y: e.y2 }); n.x1 = a[0]; n.y1 = a[1]; n.x2 = b[0]; n.y2 = b[1]; n.w = r3(num(e.w) * k); }
-    else return { errore: 'Questo elemento non si puo trasformare.' };
+    else return { errore: 'Questo elemento non si può trasformare.' };
     return n;
   }
 
@@ -68,7 +68,7 @@
   function serieLineare(e, dx, dy, n) {
     n = Math.round(n);
     if (!(n >= 2) || n > 500) return { errore: 'Il numero di elementi deve essere tra 2 e 500.' };
-    if (Math.hypot(dx, dy) < 1e-9) return { errore: 'Il passo e zero: le copie sarebbero una sopra l\'altra.' };
+    if (Math.hypot(dx, dy) < 1e-9) return { errore: 'Il passo è zero: le copie sarebbero una sopra l\'altra.' };
     const out = [];
     for (let i = 1; i < n; i++) { const c = trasforma(e, { tipo: 'sposta', dx: dx * i, dy: dy * i }); if (c.errore) return c; out.push(c); }
     return out;
@@ -135,23 +135,23 @@
     const fuori = lato === 'fuori' || lato === 'sx' ? (lato === 'fuori' ? 1 : 0) : 0;
     if (e.tipo === 'cerchio') {
       const r = num(e.r) + (lato === 'fuori' || lato === 'sx' ? d : -d);
-      if (!(r > 1e-6)) return { errore: 'Il cerchio verso l\'interno sparisce: la distanza e troppo grande.' };
+      if (!(r > 1e-6)) return { errore: 'Il cerchio verso l\'interno sparisce: la distanza è troppo grande.' };
       const n = copia(e); delete n.id; n.r = r3(r); return n;
     }
     if (e.tipo === 'rett') {
       const k = lato === 'fuori' || lato === 'sx' ? d : -d, x0 = Math.min(num(e.x0), num(e.x1)), x1 = Math.max(num(e.x0), num(e.x1)), y0 = Math.min(num(e.y0), num(e.y1)), y1 = Math.max(num(e.y0), num(e.y1));
-      if (x1 - x0 + 2 * k <= 1e-6 || y1 - y0 + 2 * k <= 1e-6) return { errore: 'Il rettangolo verso l\'interno sparisce: la distanza e troppo grande.' };
+      if (x1 - x0 + 2 * k <= 1e-6 || y1 - y0 + 2 * k <= 1e-6) return { errore: 'Il rettangolo verso l\'interno sparisce: la distanza è troppo grande.' };
       const n = copia(e); delete n.id; n.x0 = r3(x0 - k); n.y0 = r3(y0 - k); n.x1 = r3(x1 + k); n.y1 = r3(y1 + k); n.r = r3(Math.max(0, (num(e.r) || 0) + k)); return n;
     }
     if (e.tipo === 'asola') {
       const w = num(e.w) + 2 * (lato === 'fuori' || lato === 'sx' ? d : -d);
-      if (!(w > 1e-6)) return { errore: 'L\'asola verso l\'interno sparisce: la distanza e troppo grande.' };
+      if (!(w > 1e-6)) return { errore: 'L\'asola verso l\'interno sparisce: la distanza è troppo grande.' };
       const n = copia(e); delete n.id; n.w = r3(w); return n;
     }
     if (e.tipo !== 'poli') return { errore: 'Questo elemento non ha una parallela.' };
     const pr = O.profiloCAD(e);
     const g = O.costruisciProfilo(pr.punti.map(p => ({ a: p.x, b: p.y, tratto: p.tratto, r: p.r, raccordo: p.raccordo, smusso: p.smusso })), pr.chiuso);
-    if (g.errore || !g.tratti.length) return { errore: g.errore || 'Il profilo non e valido.' };
+    if (g.errore || !g.tratti.length) return { errore: g.errore || 'Il profilo non è valido.' };
     // verso: s = +1 a sinistra del percorso, -1 a destra
     let s;
     if (pr.chiuso) { const ccw = areaFirmata(g.tratti) > 0; s = (lato === 'fuori') === ccw ? -1 : 1; }
@@ -164,7 +164,7 @@
         el.push({ tipo: 'L', p: { a: t.p.a + nx, b: t.p.b + ny }, q: { a: t.q.a + nx, b: t.q.b + ny } });
       } else {
         const r2 = t.r + (t.cw ? 1 : -1) * s * d;
-        if (!(r2 > 1e-6)) return { errore: 'Un arco di raggio ' + r3(t.r) + ' sparisce con questa distanza: usa una distanza piu piccola.' };
+        if (!(r2 > 1e-6)) return { errore: 'Un arco di raggio ' + r3(t.r) + ' sparisce con questa distanza: usa una distanza più piccola.' };
         const k = r2 / t.r, pt = a => ({ a: t.c.a + (a.a - t.c.a) * k, b: t.c.b + (a.b - t.c.b) * k });
         el.push({ tipo: 'A', p: pt(t.p), q: pt(t.q), c: t.c, cw: t.cw, r: r2, originale: t });
       }
@@ -176,7 +176,7 @@
       const A = el[i], B = el[(i + 1) % n], atteso = { x: (A.q.a + B.p.a) / 2, y: (A.q.b + B.p.b) / 2 };
       let cand = interElementi(A, B);
       if (Math.hypot(A.q.a - B.p.a, A.q.b - B.p.b) < 1e-6) cand = [{ x: A.q.a, y: A.q.b }];
-      if (!cand.length) return { errore: 'La parallela non si chiude in un angolo (distanza troppo grande?). Prova una distanza piu piccola.' };
+      if (!cand.length) return { errore: 'La parallela non si chiude in un angolo (distanza troppo grande?). Prova una distanza più piccola.' };
       cand.sort((u, v) => Math.hypot(u.x - atteso.x, u.y - atteso.y) - Math.hypot(v.x - atteso.x, v.y - atteso.y));
       giunti.push(cand[0]);
     }
@@ -191,7 +191,7 @@
         if (t.originale) { const o = t.originale, ao1 = Math.atan2(o.p.b - o.c.b, o.p.a - o.c.a), ao2 = Math.atan2(o.q.b - o.c.b, o.q.a - o.c.a), so = o.cw ? norma(ao1 - ao2) : norma(ao2 - ao1); if (Math.abs(sweep - so) > Math.PI) t.rovesciato = true; }
       }
     });
-    if (el.some(t => t.rovesciato)) return { errore: 'Un arco si rovescia con questa distanza: usa una distanza piu piccola.' };
+    if (el.some(t => t.rovesciato)) return { errore: 'Un arco si rovescia con questa distanza: usa una distanza più piccola.' };
     const nu = { tipo: 'poli', chiuso: pr.chiuso, punti: puntiDaTratti(el, pr.chiuso), lav: copia(e.lav || []) };
     if (e.layer) nu.layer = e.layer;
     return nu;
@@ -204,9 +204,9 @@
     if (!(valore >= 0)) return { errore: 'Scrivi un valore maggiore di zero (0 per togliere).' };
     const n = copia(e); delete n.id;
     if (e.tipo === 'rett') {
-      if (tipo === 'smusso') return { errore: 'Lo smusso del rettangolo non c\'e: trasformalo in profilo (Modifica) oppure usa il raccordo.' };
+      if (tipo === 'smusso') return { errore: 'Lo smusso del rettangolo non c\'è: trasformalo in profilo (Modifica) oppure usa il raccordo.' };
       const w = Math.abs(num(e.x1) - num(e.x0)), h = Math.abs(num(e.y1) - num(e.y0));
-      if (valore * 2 > Math.min(w, h) + 1e-9) return { errore: 'Il raccordo e troppo grande per il rettangolo (massimo ' + r3(Math.min(w, h) / 2) + ' mm).' };
+      if (valore * 2 > Math.min(w, h) + 1e-9) return { errore: 'Il raccordo è troppo grande per il rettangolo (massimo ' + r3(Math.min(w, h) / 2) + ' mm).' };
       n.r = r3(valore); return n;
     }
     if (e.tipo !== 'poli') return { errore: 'Raccordi e smussi si fanno sui profili e sui rettangoli.' };
@@ -236,7 +236,7 @@
    */
   function tagliaEstendi(A, fine, B) {
     const t = trattoTerminale(A, fine);
-    if (!t) return { errore: 'Si puo tagliare o estendere solo l\'estremo retto di un profilo aperto.' };
+    if (!t) return { errore: 'Si può tagliare o estendere solo l\'estremo retto di un profilo aperto.' };
     const G = O.geometriaCAD([Object.assign({}, B, { id: 1 })], 0);
     const P = A.punti, a = { x: num(P[t.j].x), y: num(P[t.j].y) }, b = { x: num(P[t.i].x), y: num(P[t.i].y) };
     const L = Math.hypot(b.x - a.x, b.y - a.y);
@@ -288,7 +288,7 @@
     const P = e.punti, n = P.length;
     const prec = i > 0 ? i - 1 : (e.chiuso ? n - 1 : -1);
     if (!(i >= 0 && i < n) || prec < 0) return { errore: 'Scegli un vertice che abbia un segmento prima di se (non il primo punto di un profilo aperto).' };
-    if (P[i].tratto === 'cw' || P[i].tratto === 'ccw') return { errore: 'Questo tratto e un arco: cambia il raggio o i punti.' };
+    if (P[i].tratto === 'cw' || P[i].tratto === 'ccw') return { errore: 'Questo tratto è un arco: cambia il raggio o i punti.' };
     const a = { x: num(P[prec].x), y: num(P[prec].y) }, b = { x: num(P[i].x), y: num(P[i].y) };
     let dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy);
     if (o.orienta === 'H' || o.orienta === 'V') { const L0 = L; dx = o.orienta === 'H' ? (dx < 0 ? -L0 : L0) : 0; dy = o.orienta === 'V' ? (dy < 0 ? -L0 : L0) : 0; }
