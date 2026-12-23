@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nome">Lathely</string>
+    <color name="smalto">#1d5c4d</color>
+    <style name="Lathely" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/smalto</item>
+        <item name="android:colorAccent">#ff6a2b</item>
+    </style>
+</resources>
