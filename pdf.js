@@ -84,7 +84,7 @@
     testo((M + 4) * PT, (M + CART - 9) * PT, titolo, 14, true);
     const righe = (opz.righe || []).slice(0, 5);
     righe.forEach((r, i) => testo((M + 4) * PT, (M + CART - 18 - i * 6) * PT, r, 9));
-    testo((M + 4) * PT, (M + 3) * PT, 'Scala ' + (scala >= 1 ? scala + ':1' : '1:' + Math.round(1 / scala)) + '  -  Hich-Officina' + (opz.data ? '  -  ' + opz.data : '') + '  -  quote in mm, da controllare', 7);
+    testo((M + 4) * PT, (M + 3) * PT, 'Scala ' + (scala >= 1 ? scala + ':1' : '1:' + Math.round(1 / scala)) + '  -  Hich-Officina' + (opz.data ? '  -  ' + opz.data : '') + '  -  ' + (typeof self !== 'undefined' && self.Lingua ? self.Lingua.t('quote in mm, da controllare') : 'quote in mm, da controllare'), 7);
     if (opz.qr && opz.qr.m) {
       const n = opz.qr.n, mod = Math.min(1.1, (CART - 4) / (n + 2)), lato = mod * n;
       const qx = PW - M - 3 - lato, qy = M + 2;

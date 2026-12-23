@@ -51,6 +51,8 @@
     (figli || []).forEach(f => { if (f) e.appendChild(typeof f === 'string' ? document.createTextNode(f) : f); });
     return e;
   };
+  /** Traduzione scelta dal codice: testo sul canvas, o parola con piu significati (senso). */
+  const tx = (s, senso) => (window.Lingua ? window.Lingua.tx(s, senso) : s);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   /** Numero da leggere: virgola della lingua, senza il punto delle migliaia (in officina 22.932 si legge 22,932). */
   function fmt(x, dec) {
@@ -481,7 +483,7 @@
   function mailSegnalazione(schermata) {
     const a = window.CONTATTO || '';
     const sch = schermata || (typeof attuale !== 'undefined' && attuale) || 'home';
-    const corpo = 'Cosa non va (scrivi qui sotto):\n\n\n\n--- non cancellare ---\nVersione: ' + App.VERSIONE + '\nSchermata: ' + sch + '\nTelefono: ' + (navigator.userAgent || '').replace(/\s+/g, ' ').slice(0, 160) + '\nSchermo: ' + window.innerWidth + 'x' + window.innerHeight;
+    const corpo = ('Cosa non va (scrivi qui sotto):\n\n\n\n--- non cancellare ---\nVersione: ' + App.VERSIONE + '\nSchermata: ' + sch + '\nTelefono: ' + (navigator.userAgent || '').replace(/\s+/g, ' ').slice(0, 160) + '\nSchermo: ' + window.innerWidth + 'x' + window.innerHeight).split('\n').map(r => tx(r)).join('\n');
     return 'mailto:' + a + '?subject=' + encodeURIComponent('Hich-Officina ' + App.VERSIONE + ': segnalazione') + '&body=' + encodeURIComponent(corpo);
   }
 
@@ -490,9 +492,9 @@
     migra, hash, chiedi, conferma, SCHEMA,
     persPost: i => ({ cambio: i.ppCambio, m8: i.ppM8, m9: i.ppM9, fine: i.ppFine, g43: i.ppG43 !== false, percento: i.ppPercento !== false, commenti: i.ppCommenti, decimali: i.ppDec, passoN: i.ppPasso, iniziali: i.ppIni, finali: i.ppFin }),
     condividiBin,
-    O, $, el, esc, fmt, arrot, icona, mem, salva, sezione, imp, IMPOSTAZIONI_SERIE, applicaTema, materiali, materiale, sceltaMateriali,
+    O, $, el, esc, tx, fmt, arrot, icona, mem, salva, sezione, imp, IMPOSTAZIONI_SERIE, applicaTema, materiali, materiale, sceltaMateriali,
     avviso, modulo, numeri, ANDROID, misuratore, griglia, info, vuoto, copia, scarica, scaricaBin, condividi, condividiFile, salvaIn, stampa, scegliTesto, Foto, riduciFoto, pulsantiFoto, schermoPieno, ruotaSchermo, campoNum, chiudiTastierino, mailSegnalazione,
-    schermi: {}, param: {}, VERSIONE: '2.65.0'
+    schermi: {}, param: {}, VERSIONE: '2.66.0'
   };
   window.App = App;
 

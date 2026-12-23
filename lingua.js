@@ -14,8 +14,9 @@
     const d = L.dizionari[lingua] || {}, esatte = new Map(), modelli = [];
     Object.keys(d).forEach(k => {
       if (k.indexOf('{}') < 0 && k.indexOf('{*}') < 0) { esatte.set(k, d[k]); return; }
-      // {} = un numero (anche con segno e decimali); {*} = un pezzo di testo qualunque (si traduce a sua volta)
-      const re = new RegExp('^' + k.split(/(\{\*\}|\{\})/).map(p => (p === '{}' ? '([-+]?\\d+(?:[.,]\\d+)?)' : p === '{*}' ? '([\\s\\S]+?)' : p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))).join('') + '$');
+      // {} = un numero (anche con segno e decimali); {*} = un pezzo di testo qualunque (si traduce a sua volta) ma dentro
+      // una frase sola: le frasi unite da "; " si traducono una per una
+      const re = new RegExp('^' + k.split(/(\{\*\}|\{\})/).map(p => (p === '{}' ? '([-+]?\\d+(?:[.,]\\d+)?)' : p === '{*}' ? '((?:(?!; )[\\s\\S])+?)' : p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))).join('') + '$');
       modelli.push({ re, val: d[k], lung: k.length });
     });
     modelli.sort((a, b) => b.lung - a.lung);   // il modello piu specifico prima
@@ -37,23 +38,40 @@
   function tr(core, c, prof) {
     if (c.esatte.has(core)) return c.esatte.get(core);
     if (prof > 4) return null;
-    const r = trModelli(core, c, prof);
-    if (r !== null || core.length < 40 || prof > 2) return r;
+    // la stessa frase con il punto, il punto e virgola o i due punti in fondo: vince il modello piu specifico (piu lungo)
+    const fine = /^([\s\S]*[^.;:])([.;:]+)$/.exec(core);
+    if (fine && c.esatte.has(fine[1])) return c.esatte.get(fine[1]) + fine[2];
+    const r = trModelli(core, c, prof), r1 = fine ? trModelli(fine[1], c, prof) : null;
+    if (r && !(r1 && r1.lung > r.lung)) return r.testo;
+    if (r1) return r1.testo + fine[2];
+    if (core.length < 16 || prof > 2) return null;
     // un testo lungo fatto di piu frasi (note unite una dopo l'altra): si traduce frase per frase, quelle senza traduzione restano
-    const pezzi = core.split(/((?<=[.!?;])\s+|\s+·\s+)/);
+    const pezzi = core.split(/; /.test(core) ? /((?<=;) )/ : /((?<=[.!?])\s+|\s+·\s+)/);
     if (pezzi.length < 3) return null;
     let fatte = 0;
     const out = pezzi.map((p, i) => { if (i % 2) return p; const x = /[A-Za-zÀ-ÿ]{2}/.test(p) ? tr(p, c, prof + 1) : null; if (x !== null) { fatte++; return x; } return p; });
     return fatte ? out.join('') : null;
   }
+  /** Numeri e coordinate dentro una frase tradotta (0,25  X 10,5, Z -3): la virgola dei decimali diventa punto. */
+  const decimali = p => (/^(?:[A-Z] ?)?[-+]?\d*(?:[.,]\d+)?(?:, [A-Z] ?[-+]?\d*(?:[.,]\d+)?)*$/.test(p) ? p.replace(/(\d),(\d)/g, '$1.$2') : p);
   function trModelli(core, c, prof) {
     for (const mo of c.modelli) {
       const g = mo.re.exec(core);
       if (!g) continue;
       let i = 1;
-      return mo.val.replace(/\{\*?\}/g, () => { const p = g[i++]; if (p === undefined) return ''; const r2 = /[A-Za-zÀ-ÿ]{2}/.test(p) ? tr(p, c, prof + 1) : null; return r2 === null ? p : r2; });
+      return { lung: mo.lung, testo: mo.val.replace(/\{\*?\}/g, () => { const p = g[i++]; if (p === undefined) return ''; const r2 = /[A-Za-zÀ-ÿ]{2}/.test(p) ? tr(p, c, prof + 1) : null; return r2 === null ? decimali(p) : r2; }) };
     }
     return null;
+  }
+
+  /** Una pagina HTML da stampare (foglio di attrezzaggio): si traducono i testi tra i tag, non lo stile. */
+  function html(s) {
+    if (L.corrente === 'it') return s;
+    let stile = false;
+    return String(s).split(/(<[^>]*>)/).map(p => {
+      if (p[0] === '<') { if (/^<style/i.test(p)) stile = true; else if (/^<\/style/i.test(p)) stile = false; return p.replace('<html lang="it"', '<html lang="' + L.corrente + '"'); }
+      return stile || !p ? p : t(p.replace(/&#39;/g, "'")).replace(/'/g, '&#39;');
+    }).join('');
   }
 
   // ----- lo schermo: un osservatore traduce i testi e gli attributi che compaiono -----
@@ -109,7 +127,9 @@
     return l;
   }
 
-  L.t = t; L.imposta = imposta; L.locale = () => LOCALE[L.corrente] || 'it-IT';
+  /** Testi disegnati dall'app (canvas) o con piu significati: tx('Annulla', 'modifica') usa la voce 'Annulla @modifica' (Undo), non quella generale (Cancel). */
+  const tx = (s, senso) => { if (L.corrente === 'it') return s; const k = s + ' @' + senso, r = senso ? t(k) : k; return r === k ? t(s) : r; };
+  L.t = t; L.tx = tx; L.html = html; L.imposta = imposta; L.locale = () => LOCALE[L.corrente] || 'it-IT';
   /** Registra un dizionario (chiamato da lingua_xx.js). */
   L.registra = (lingua, d) => { L.dizionari[lingua] = Object.assign(L.dizionari[lingua] || {}, d); delete comp[lingua]; };
   L.compila = compila;

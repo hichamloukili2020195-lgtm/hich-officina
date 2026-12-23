@@ -196,7 +196,7 @@
         S.entita.forEach((e, k) => {
           if (!e.lav || !e.lav.length || nascosta(e)) return;
           const b = O.limitiCAD([e]); if (!b) return;
-          const t = (k + 1) + ' ' + e.lav.map(l => O.CAD_NOMI_LAV[l.op]).join(' + ');
+          const t = (k + 1) + ' ' + e.lav.map(l => A.tx(O.CAD_NOMI_LAV[l.op])).join(' + ');
           const px = X((b.x0 + b.x1) / 2), py = Y(b.y1) - 8;
           const w = g.measureText(t).width + 10;
           g.fillStyle = col('--pannello'); g.globalAlpha = 0.9; g.fillRect(px - w / 2, py - 14, w, 17); g.globalAlpha = 1;
@@ -251,7 +251,7 @@
           g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); g.setLineDash([]);
           g.lineWidth = 2.4; segnoAggancio(g, x, y, mirino.tipo);
           const NOMI = { punto: 'estremo', centro: 'centro', intersezione: 'intersezione', medio: 'punto medio', tangente: 'tangente', perpendicolare: 'perpendicolare', oriz: 'orizzontale', vert: 'verticale', griglia: '' };
-          const nm = NOMI[mirino.tipo] || '';
+          const nm = A.tx(NOMI[mirino.tipo] || '');
           lettura.textContent = 'X' + fmt(mirino.x, 3) + '  Y' + fmt(mirino.y, 3) + (nm ? '  · ' + nm : '');
           if (nm && ['punto', 'centro', 'intersezione', 'medio', 'tangente', 'perpendicolare'].includes(mirino.tipo)) { g.font = '700 11px system-ui'; const w = g.measureText(nm).width + 10; g.fillStyle = col('--pannello'); g.globalAlpha = 0.92; g.fillRect(x + 14, y - 30, w, 18); g.globalAlpha = 1; g.fillStyle = col('--avviso'); g.textAlign = 'left'; g.fillText(nm, x + 19, y - 17); }
         }
@@ -628,7 +628,7 @@
           aggiornaDg(); disegna();
         };
         const azioniDg = el('div', { class: 'cad-dg-az' }, [
-          el('button', { class: 'chip', id: 'cad-dg-annulla', testo: 'Annulla', onclick: () => { annulla(); aggiornaDg(); } }),
+          el('button', { class: 'chip', id: 'cad-dg-annulla', testo: A.tx('Annulla', 'modifica'), onclick: () => { annulla(); aggiornaDg(); } }),
           el('button', { class: 'chip', id: 'cad-dg-fine', testo: 'Fine profilo', onclick: () => { chiudiProfilo(false); aggiornaDg(); } }),
           el('button', { class: 'chip', id: 'cad-dg-chiudi', testo: 'Chiudi profilo', onclick: () => { chiudiProfilo(true); aggiornaDg(); } })]);
         const mostraAz = () => { const inProfilo = !!(nuova && nuova.punti.length); azioniDg.querySelector('#cad-dg-fine').hidden = azioniDg.querySelector('#cad-dg-chiudi').hidden = !inProfilo; azioniDg.querySelector('#cad-dg-chiudi').disabled = !(nuova && nuova.punti.length > 2); };
@@ -646,7 +646,7 @@
         arco = null; chiudiDigita();
         S.strum = id; tratto = null; pick = null; A.salva(); if (id !== 'sel' && id !== 'fin') { sel = null; selV = null; multi = []; } aggiorna();
       } })));
-      const bUndo = el('button', { class: 'cad-b', id: 'cad-annulla', 'aria-label': 'Annulla', html: icoSvg('<path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 0 12"/>') + '<span>Annulla</span>', onclick: annulla });
+      const bUndo = el('button', { class: 'cad-b', id: 'cad-annulla', 'aria-label': A.tx('Annulla', 'modifica'), html: icoSvg('<path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 0 12"/>') + '<span>' + A.tx('Annulla', 'modifica') + '</span>', onclick: annulla });
       const bRedo = el('button', { class: 'cad-b', id: 'cad-ripeti', 'aria-label': 'Ripeti', html: icoSvg('<path d="M15 7l5 5-5 5"/><path d="M20 12H10a6 6 0 0 0 0 12"/>') + '<span>Ripeti</span>', onclick: ripeti });
       const bFine = el('button', { class: 'cad-b cad-fine', id: 'cad-fine', 'aria-label': 'Fine del profilo', html: icoSvg('<path d="M5 13l4 4L19 7"/>') + '<span>Fine</span>', onclick: () => chiudiProfilo(false) });
       const bChiudi = el('button', { class: 'cad-b cad-fine', id: 'cad-chiudi', 'aria-label': 'Chiudi il profilo', html: icoSvg('<path d="M5 5h14v14H5z"/>') + '<span>Chiudi</span>', onclick: () => chiudiProfilo(true) });
@@ -752,7 +752,7 @@
           else if (st.op === 'taglia' || st.op === 'angolo') {
             F.push(el('div', { class: 'cad-mod-righe' }, [['inizio', 'Inizio'], ['fine', 'Fine']].map(([k, t]) => chip((st.op === 'angolo' ? 'Questo: ' : 'Estremo: ') + t, st.fine === k, () => { st.fine = k; ridisegnaForm(); }, 'cad-mod-fine-' + k))));
             if (st.op === 'angolo') F.push(el('div', { class: 'cad-mod-righe' }, [['inizio', 'Inizio'], ['fine', 'Fine']].map(([k, t]) => chip('Altro: ' + t, st.fineB === k, () => { st.fineB = k; ridisegnaForm(); }, 'cad-mod-fineB-' + k))));
-            F.push(el('p', { class: 'aiuto', testo: st.op === 'taglia' ? 'Dopo Applica tocca l\'elemento che taglia: l\'estremo si ferma li (accorcia o allunga).' : 'Dopo Applica tocca l\'altro profilo aperto: i due estremi si incontrano nell\'angolo.' }));
+            F.push(el('p', { class: 'aiuto', testo: st.op === 'taglia' ? 'Dopo Applica tocca l\'elemento che taglia: l\'estremo si ferma lì (accorcia o allunga).' : 'Dopo Applica tocca l\'altro profilo aperto: i due estremi si incontrano nell\'angolo.' }));
           }
           else if (st.op === 'quota') {
             const ee = unica && unica.tipo === 'poli' ? unica : null, i = selV;
@@ -959,7 +959,8 @@
         });
         if (S.quote) { g.font = '600 22px monospace'; g.fillStyle = '#1d3fbf'; g.textAlign = 'center'; O.quoteCAD(L).forEach(d => { const mx0 = d.tipo === 'lin' ? (d.x0 + d.x1) / 2 : d.x0, my0 = d.tipo === 'lin' ? (d.y0 + d.y1) / 2 : d.y0; g.fillText(d.testo, px(mx0) + (d.lato === 'destra' ? 34 : 0), py(my0) + (d.lato === 'sotto' ? 28 : -10)); }); }
         g.font = '600 24px sans-serif'; g.fillStyle = '#333'; g.textAlign = 'left';
-        g.fillText('Hich-Officina - ' + intestazione().righe[0] + ' - spessore ' + (S.fz || '-') + ' mm - quote in mm, da controllare', marg, H - 24);
+        const tr = t => (window.Lingua ? window.Lingua.t(t) : t);
+        g.fillText('Hich-Officina - ' + tr(intestazione().righe[0]) + ' - ' + tr('spessore ' + (S.fz || '-') + ' mm') + ' - ' + tr('quote in mm, da controllare'), marg, H - 24);
         if (cond === true) A.condividiBin('disegno.png', c.toDataURL('image/png').split(',')[1], 'image/png'); else A.scaricaBin('disegno.png', c.toDataURL('image/png').split(',')[1], 'image/png');
       };
       let qrBox = null;

@@ -44,7 +44,7 @@
         if (!(R >= corda / 2 - 1e-6)) return { errore: 'Tratto ' + (i + 1) + ': raggio troppo piccolo (almeno ' + r3(corda / 2) + ').', punti: [] };
         p.tratto = t.forma === 'incavato' ? 'cw' : 'ccw'; p.r = R;
       }
-      if (t.tipo === 'cil') { if (pos(num(t.fil))) { p.fil = num(t.fil); if (t.filFam) p.filFam = t.filFam; if (t.filNome) p.filNome = t.filNome; } if (pos(num(t.gola))) p.gola = num(t.gola); if (pos(num(t.golaProf))) p.golaProf = num(t.golaProf); if (t.toll && String(t.toll).trim()) p.toll = String(t.toll).trim(); if (pos(num(t.zig))) { p.zig = num(t.zig); if (t.zigTipo) p.zigTipo = t.zigTipo; } if (pos(num(t.rett))) p.rett = num(t.rett); }
+      if ((t.tipo || 'cil') === 'cil') { if (pos(num(t.fil))) { p.fil = num(t.fil); if (t.filFam) p.filFam = t.filFam; if (t.filNome) p.filNome = t.filNome; } if (pos(num(t.gola))) p.gola = num(t.gola); if (pos(num(t.golaProf))) p.golaProf = num(t.golaProf); if (t.toll && String(t.toll).trim()) p.toll = String(t.toll).trim(); if (pos(num(t.zig))) { p.zig = num(t.zig); if (t.zigTipo) p.zigTipo = t.zigTipo; } if (pos(num(t.rett))) p.rett = num(t.rett); }
       spigolo(p, t.spigolo);
       P.push(p);
       d = p.x;
@@ -224,7 +224,7 @@
         else if (pr.lunghezza + lenB > lTot + 1e-6) fase2 = { errore: 'Lato B: i tratti del lato A (' + r3(pr.lunghezza) + ' mm) e del lato B (' + r3(lenB) + ' mm) sono più lunghi del pezzo finito (' + lTot + ' mm).' };
         else if (!lenB) fase2 = { errore: 'Lato B: aggiungi almeno un tratto (diametro e lunghezza).' };
         else {
-          const p2 = proponiLavoro({ modo: 'tornio', grezzo: { dg, lg: L1 }, tratti: F2.tratti, smussoTesta: F2.smussoTesta }, ctx);
+          const p2 = proponiLavoro(Object.assign({}, F2, { modo: 'tornio', grezzo: { dg, lg: L1 }, troncatura: false, fase2: null }), ctx);
           if (p2.errore) fase2 = { errore: 'Lato B: ' + p2.errore };
           else {
             const sv = r3(L1 - lTot);

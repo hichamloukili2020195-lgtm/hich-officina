@@ -515,7 +515,7 @@
       rap(null, null, zR);
       coda();
       pezzo = { x0: Math.min(x1, x2) - w - 5, y0: Math.min(y1, y2) - w - 5, x1: Math.max(x1, x2) + w + 5, y1: Math.max(y1, y2) + w + 5, z0: -prof - 5, z1: 0 };
-      avvisi.push('Asola lunga ' + gc(L + w) + ' è larga ' + gc(w) + ': discesa a rampa sulla linea di mezzo' + (giri.length ? ', ' + giri.length + ' giri sul bordo.' : '.'));
+      avvisi.push('Asola lunga ' + gc(L + w) + ' e larga ' + gc(w) + ': discesa a rampa sulla linea di mezzo' + (giri.length ? ', ' + giri.length + ' giri sul bordo.' : '.'));
     } else if (op === 'filettoFresa') {
       const { cx = 0, cy = 0, D, p, prof, d } = c;
       const interno = c.tipoFil !== 'esterno';

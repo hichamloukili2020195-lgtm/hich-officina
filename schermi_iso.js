@@ -271,8 +271,7 @@
         fixDi(x) ? el('button', { class: 'pul sec piccolo', testo: fixDi(x).etichetta, onclick: () => extra.correggi(O.applicaCorrezioni(r.righe.join('\n'), [fixDi(x)])) }) : null]));
     });
     m.appendChild(lista);
-    if (fix.length > 1) m.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul', testo: 'Correggi tutto (' + fix.length + ')', onclick: () => extra.correggi(O.applicaCorrezioni(r.righe.join('\n'), fix)) }),
-      el('span', { class: 'nota', testo: 'Cambia solo il testo del programma: rileggilo prima di usarlo.' })]));
+    if (fix.length > 1) m.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul', testo: 'Correggi tutto (' + fix.length + ')', onclick: () => extra.correggi(O.applicaCorrezioni(r.righe.join('\n'), fix)) })]), el('p', { class: 'nota', testo: 'Cambia solo il testo del programma: rileggilo prima di usarlo.' }));
     else if (fix.length === 1) m.appendChild(el('p', { class: 'nota', testo: 'La correzione cambia solo il testo del programma: rileggilo prima di usarlo.' }));
   }
   A.mostraControllo = mostraControllo;

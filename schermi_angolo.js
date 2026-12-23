@@ -77,8 +77,8 @@
         const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, v.W, v.H);
         if (!st.img) {
           g.fillStyle = col('--tenue'); g.font = '14px system-ui'; g.textAlign = 'center';
-          g.fillText('Scatta la foto del pezzo, dritta e vicina,', v.W / 2, v.H / 2 - 10);
-          g.fillText('con i due lati ben visibili', v.W / 2, v.H / 2 + 12);
+          g.fillText(A.tx('Scatta la foto del pezzo, dritta e vicina,'), v.W / 2, v.H / 2 - 10);
+          g.fillText(A.tx('con i due lati ben visibili'), v.W / 2, v.H / 2 + 12);
           return;
         }
         g.drawImage(st.img, v.X(0), v.Y(0), st.W * v.sc, st.H * v.sc);

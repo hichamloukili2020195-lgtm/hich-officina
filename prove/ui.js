@@ -1734,9 +1734,22 @@ const server = http.createServer((q, r) => {
   await pg.click('#lav-fase2'); await pg.waitForTimeout(120);
   ok((await pg.evaluate(() => App.lavoroStato.S.tornio.fase2.on)) && await pg.$('#lav-agg-b'), 'lato B acceso');
   await pg.evaluate(() => { const F = App.lavoroStato.S.tornio.fase2; F.lTot = 60; F.tratti = [{ tipo: 'cil', d: 25, l: 15 }]; App.lavoroStato.tutto(); });
+  // 2.66.0: il lato B ha le stesse scelte del lato A (filetto, gola, foro) e si vede nel disegno
+  await pg.click('.lav-card[data-i="B0"] .lav-card-apri'); await pg.waitForTimeout(100);
+  await pg.click('.lav-card[data-i="B0"] .chips[aria-label="Gola"] .chip:text-is("4 mm")'); await pg.waitForTimeout(100);
+  await pg.click('.lav-card[data-i="B0"] .chips[aria-label="Tolleranza"] .chip:text-is("h6")'); await pg.waitForTimeout(100);
+  await pg.evaluate(() => { const F = App.lavoroStato.S.tornio.fase2; F.foroD = 10; F.foroP = 12; F.tratti[0].fil = 1.5; App.lavoroStato.tutto(); }); await pg.waitForTimeout(100);
+  ok(await pg.$('#lav-gola-front-b') && (await pg.textContent('.lav-card[data-i="B0"]')).includes('h6'), 'scelte del lato B');
+  await pg.click('#lav-agg-b'); await pg.waitForTimeout(100);
+  ok((await pg.getAttribute('.lav-card[data-i="B1"] .lav-card-apri', 'aria-expanded')) === 'true', 'tratto B2 aperto');
+  await pg.click('[aria-label="Elimina B2"]'); await pg.waitForTimeout(100); await pg.click('#lav-ripristina'); await pg.waitForTimeout(100);
+  ok((await pg.evaluate(() => [App.lavoroStato.S.tornio.fase2.tratti.length, App.lavoroStato.S.tornio.tratti.length])).join() === '2,2', 'ripristino sul lato B');
+  await pg.click('[aria-label="Elimina B2"]'); await pg.waitForTimeout(100);
+  if (dirFoto) await pg.screenshot({ path: path.join(dirFoto, '37-lato-b.png') });
   await pg.click('.chips[aria-label="Smusso sul pezzo che cade"] .chip:text-is("C1")'); await pg.waitForTimeout(80);
   await pg.click('#lav-avanti'); await pg.waitForTimeout(200);
   ok((await pg.textContent('#schermo')).includes('Lato B (pezzo girato)') && (await pg.$$eval('.lav-latob .lav-fase', x => x.length)) >= 2, 'lavorazioni del lato B');
+  { const fb = await pg.$$eval('.lav-latob .lav-fase', x => x.map(e => e.dataset.chiave)); ok(fb.some(k => /Filetto/i.test(k)) && fb.some(k => /Foratura|Punta|Foro/i.test(k)), 'filetto e foro sul lato B: ' + fb); }
   ok((await pg.$$eval('.lav-fase', x => x.map(e => e.dataset.chiave))).some(k => /^Smusso C1 e troncatura/.test(k)), 'smusso prima della troncatura');
   await pg.click('#lav-avanti'); await pg.waitForTimeout(200);
   ok(await pg.$('#lav-simula-b') && await pg.$('#lav-programma-b'), 'pulsanti del lato B');

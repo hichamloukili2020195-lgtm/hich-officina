@@ -98,7 +98,7 @@
         tela.width = Math.round(W * dpr); tela.height = Math.round(H * dpr);
         const g = tela.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
         zone.length = 0;
-        if (!img) { g.fillStyle = col('--tenue'); g.font = '14px system-ui'; g.textAlign = 'center'; g.fillText('Fai una foto del disegno, dritta e senza riflessi', W / 2, H / 2); return; }
+        if (!img) { g.fillStyle = col('--tenue'); g.font = '14px system-ui'; g.textAlign = 'center'; g.fillText(A.tx('Fai una foto del disegno, dritta e senza riflessi'), W / 2, H / 2); return; }
         g.drawImage(img, 0, 0, W, H);
         S.quote.forEach((q, i) => {
           const x = (q.x - q.w / 2) * W, y = (q.y - q.h / 2) * H, w = Math.max(14, q.w * W), h = Math.max(12, q.h * H);
@@ -208,8 +208,11 @@
             const M = pezzoCorr(p), n = v => { const x = O.num(v); return x > 0 ? x : ''; };
             const tratti = M.tratti.filter(t => n(t.d) > 0).map(t => { const o = { tipo: 'cil', d: n(t.d), l: n(t.l) }; if (n(t.fil)) o.fil = n(t.fil); if (n(t.gola)) o.gola = n(t.gola); if (t.toll) o.toll = String(t.toll).trim(); if (t.spigolo) o.spigolo = String(t.spigolo).trim().toUpperCase(); return o; });
             const lTot = tratti.reduce((s, t) => s + (Number(t.l) || 0), 0);
-            L.tornio = { grezzo: { dg: barraDi(M), lg: Math.ceil(lTot + 15) }, tratti, smussoTesta: M.smussoTesta === undefined ? 'C0.5' : M.smussoTesta, troncatura: true, scelte: {} };
-            if (n(M.foro.d)) { L.tornio.foroD = n(M.foro.d); L.tornio.foroTipo = M.foro.tipo || 'foro'; if (M.foro.tipo === 'maschio') L.tornio.foroPasso = n(M.foro.passo) || O.passoGrosso(n(M.foro.d)); if (n(M.foro.prof)) L.tornio.foroP = n(M.foro.prof); }
+            // dopo il diametro piu grande si cala: il resto si fa dal lato B, con il pezzo girato
+            const lati = O.dividiLati(tratti);
+            L.tornio = { grezzo: { dg: barraDi(M), lg: Math.ceil(lTot + 15) }, tratti: lati.a, smussoTesta: M.smussoTesta === undefined ? 'C0.5' : M.smussoTesta, troncatura: true, scelte: {} };
+            if (lati.b.length) L.tornio.fase2 = { on: true, lTot: lati.lTot, tratti: lati.b, smussoTesta: 'C0.5' };
+            if (n(M.foro.d)) { L.tornio.foroD = n(M.foro.d); L.tornio.foroTipo = M.foro.tipo || 'foro'; if (M.foro.tipo === 'maschio') L.tornio.foroPasso = n(M.foro.passo) || O.passoGrosso(n(M.foro.d)); if (M.foro.tipo === 'alesato') L.tornio.foroToll = String(M.foro.toll || 'H7'); if (n(M.foro.prof)) L.tornio.foroP = n(M.foro.prof); }
           }
           else L.fresa = { grezzo: p.grezzo, forme: p.forme, scelte: {} };
           L.passo = 1; L.aperta = null; L.usato = true; L.daDisegno = true;

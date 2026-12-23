@@ -70,7 +70,7 @@
       const W = tela.clientWidth || 340, H = img ? Math.round(W * ih(img) / iw(img)) : 160, dpr = window.devicePixelRatio || 1;
       tela.style.height = H + 'px'; tela.width = Math.round(W * dpr); tela.height = Math.round(H * dpr);
       const g = tela.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
-      if (!img) { g.fillStyle = col('--tenue'); g.font = '14px system-ui'; g.textAlign = 'center'; g.fillText('Fai una foto del disegno, dritta e senza riflessi', W / 2, H / 2); return; }
+      if (!img) { g.fillStyle = col('--tenue'); g.font = '14px system-ui'; g.textAlign = 'center'; g.fillText(A.tx('Fai una foto del disegno, dritta e senza riflessi'), W / 2, H / 2); return; }
       const t = daFoto(img, W), X = x => t.ox + x * t.s, Y = y => t.oy + y * t.s;
       g.drawImage(img, t.ox, t.oy, iw(img) * t.s, ih(img) * t.s);
       g.fillStyle = 'rgba(11,18,32,0.18)'; g.fillRect(0, 0, W, H);

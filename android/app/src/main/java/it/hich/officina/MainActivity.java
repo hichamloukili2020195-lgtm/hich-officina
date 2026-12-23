@@ -309,6 +309,17 @@ public class MainActivity extends Activity {
     }
 
 
+    /** Quanto si legge bene: le cifre lette, pesate con la sicurezza del riconoscimento. */
+    private static float leggibile(Text t) {
+        float s = 0;
+        for (Text.TextBlock b : t.getTextBlocks()) for (Text.Line l : b.getLines()) {
+            int cifre = 0;
+            for (char ch : l.getText().toCharArray()) if (ch >= '0' && ch <= '9') cifre++;
+            s += cifre * l.getConfidence();
+        }
+        return s;
+    }
+
     /** Le righe lette con la posizione sulla foto (in pixel della foto). rot = 90 se lette sulla foto girata. */
     private static void aggiungiRighe(Text t, int rot, int H, JSONArray out, List<float[]> giaBox, List<String> giaTesto) throws Exception {
         for (Text.TextBlock b : t.getTextBlocks()) for (Text.Line l : b.getLines()) {
@@ -402,11 +413,23 @@ public class MainActivity extends Activity {
                     JSONArray righe = new JSONArray();
                     List<float[]> box = new ArrayList<>();
                     List<String> testi = new ArrayList<>();
-                    aggiungiRighe(Tasks.await(tr.process(InputImage.fromBitmap(bmp, 0))), 0, H, righe, box, testi);
+                    Text dritta = Tasks.await(tr.process(InputImage.fromBitmap(bmp, 0)));
+                    // foto capovolta: si legge anche girata di 180 gradi e si tiene il verso che si legge meglio
+                    Matrix c = new Matrix();
+                    c.postRotate(180);
+                    Bitmap sotto = Bitmap.createBitmap(bmp, 0, 0, W, H, c, true);
+                    Text rovescia = Tasks.await(tr.process(InputImage.fromBitmap(sotto, 0)));
+                    boolean capovolta = leggibile(rovescia) > 1.3f * leggibile(dritta) + 1f;
+                    if (capovolta) { bmp = sotto; dritta = rovescia; }
+                    aggiungiRighe(dritta, 0, H, righe, box, testi);
                     Matrix m = new Matrix();
                     m.postRotate(90);
                     Bitmap girata = Bitmap.createBitmap(bmp, 0, 0, W, H, m, true);
                     aggiungiRighe(Tasks.await(tr.process(InputImage.fromBitmap(girata, 0))), 90, H, righe, box, testi);
+                    if (capovolta) for (int i = 0; i < righe.length(); i++) {   // le posizioni tornano quelle della foto com'e
+                        JSONObject z = righe.getJSONObject(i);
+                        z.put("x", W - z.getDouble("x") - z.getDouble("w")); z.put("y", H - z.getDouble("y") - z.getDouble("h"));
+                    }
                     JSONObject o = new JSONObject();
                     o.put("w", W); o.put("h", H); o.put("righe", righe);
                     rispostaRighe(o.toString(), null);

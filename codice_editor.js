@@ -55,7 +55,7 @@
       const box = el('div', { class: 'ed-box' });
       sopra.after(box);
       const modo = () => (typeof opz.modo === 'function' ? opz.modo() : opz.modo) || 'auto';
-      const bAnn = el('button', { type: 'button', class: 'chip', id: 'ed-annulla', 'aria-label': 'Annulla', html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg>Annulla' });
+      const bAnn = el('button', { type: 'button', class: 'chip', id: 'ed-annulla', 'aria-label': A.tx('Annulla', 'modifica'), html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg>' + A.tx('Annulla', 'modifica') });
       const bRip = el('button', { type: 'button', class: 'chip', id: 'ed-ripeti', 'aria-label': 'Ripeti', html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 000 12h3"/></svg>Ripeti' });
       const stato = el('span', { class: 'ed-stato' });
       const ed = window.EditorCodice.crea({

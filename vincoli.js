@@ -37,7 +37,7 @@
     if (e.tipo === 'poli') {
       const k = e.punti.length;
       if (!(c.i >= 0 && c.i < k)) return { errore: 'Vertice non valido.' };
-      if (SEGMENTO.includes(c.t) && prec(e, c.i) < 0) return { errore: 'Scegli un vertice che abbia un segmento prima di se.' };
+      if (SEGMENTO.includes(c.t) && prec(e, c.i) < 0) return { errore: 'Scegli un vertice che abbia un segmento prima di sé.' };
       if (c.t === 'H') n.vinc = n.vinc.filter(q => !(q.t === 'V' && q.i === c.i));
       if (c.t === 'V') n.vinc = n.vinc.filter(q => !(q.t === 'H' && q.i === c.i));
       if (c.t === 'RAG' && !(e.punti[c.i].tratto === 'cw' || e.punti[c.i].tratto === 'ccw')) return { errore: 'Il tratto che arriva a questo punto non è un arco.' };

@@ -8,27 +8,28 @@
     const interruttore = (...a) => K.interruttore(...a), chips = (...a) => K.chips(...a);
     const { num, r1, svg, IC, FORME, NOMI_FORMA, MASCHI, nuovaForma } = A.lavoroComune;
     // ----- passo 2: forma -----
-    const testa = (i, icona, titolo, sotto, n) => el('div', { class: 'lav-card-testa' }, [
-      el('button', { class: 'lav-card-apri', 'aria-expanded': i === K.scelta ? 'true' : 'false', onclick: () => { K.scelta = K.scelta === i ? null : i; S.aperta = K.scelta; A.salva(); tutto(); } }, [el('span', { class: 'num', testo: String(i + 1) }), el('span', { class: 'ic', html: svg(icona) }), el('span', { class: 't' }, [el('b', { testo: titolo }), el('small', { testo: sotto })])]),
+    const testa = (i, icona, titolo, sotto, n, lato) => { const q = (lato || '') + i, et = (lato || '') + (i + 1); return el('div', { class: 'lav-card-testa' }, [
+      el('button', { class: 'lav-card-apri', 'aria-expanded': q === String(K.scelta) ? 'true' : 'false', onclick: () => { K.scelta = q === String(K.scelta) ? null : lato ? q : i; S.aperta = K.scelta; A.salva(); tutto(); } }, [el('span', { class: 'num', testo: et }), el('span', { class: 'ic', html: svg(icona) }), el('span', { class: 't' }, [el('b', { testo: titolo }), el('small', { testo: sotto })])]),
       el('div', { class: 'lav-card-az' }, [
-        el('button', { class: 'icona-pul', 'aria-label': 'Sposta su ' + (i + 1), html: svg(IC.su), disabled: i === 0, onclick: () => sposta(i, -1) }),
-        el('button', { class: 'icona-pul', 'aria-label': 'Sposta giù ' + (i + 1), html: svg(IC.giu), disabled: i === n - 1, onclick: () => sposta(i, 1) }),
-        el('button', { class: 'icona-pul', 'aria-label': 'Elimina ' + (i + 1), html: A.icona('cestino'), onclick: () => togli(i) })])]);
-    const lista = () => (S.modo === 'tornio' ? L().tratti : L().forme);
-    const sposta = (i, d) => { const a = lista(), j = i + d; if (j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; K.scelta = j; S.aperta = j; A.salva(); tutto(); };
-    const togli = i => { const a = lista(); const via = a.splice(i, 1)[0]; S.ultimoTolto = { modo: S.modo, i, x: via }; K.scelta = null; S.aperta = null; A.salva(); tutto(); A.avviso('Eliminato. Premi Ripristina per riaverlo'); };
+        el('button', { class: 'icona-pul', 'aria-label': 'Sposta su ' + et, html: svg(IC.su), disabled: i === 0, onclick: () => sposta(i, -1, lato) }),
+        el('button', { class: 'icona-pul', 'aria-label': 'Sposta giù ' + et, html: svg(IC.giu), disabled: i === n - 1, onclick: () => sposta(i, 1, lato) }),
+        el('button', { class: 'icona-pul', 'aria-label': 'Elimina ' + et, html: A.icona('cestino'), onclick: () => togli(i, lato) })])]); };
+    const lista = lato => (S.modo !== 'tornio' ? L().forme : lato ? L().fase2.tratti : L().tratti);
+    const sposta = (i, d, lato) => { const a = lista(lato), j = i + d; if (j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; K.scelta = lato ? lato + j : j; S.aperta = K.scelta; A.salva(); tutto(); };
+    const togli = (i, lato) => { const a = lista(lato); const via = a.splice(i, 1)[0]; S.ultimoTolto = { modo: S.modo, i, x: via, lato: lato || '' }; K.scelta = null; S.aperta = null; A.salva(); tutto(); A.avviso('Eliminato. Premi Ripristina per riaverlo'); };
     const descriviTratto = t => {
       const d = fmt(num(t.d), 3), l = fmt(num(t.l), 3);
       const base = t.tipo === 'cono' ? 'Cono fino a Ø' + d + ' · L ' + l : t.tipo === 'arco' ? 'Arco R' + fmt(num(t.r), 2) + ' fino a Ø' + d + ' · L ' + l : 'Ø ' + d + ' · L ' + l;
       const extra = [num(t.fil) > 0 ? 'filetto ' + (t.filNome || 'M' + d + 'x' + fmt(num(t.fil), 2)) : '', num(t.gola) > 0 ? 'gola ' + fmt(num(t.gola), 2) : '', t.toll || '', t.spigolo || ''].filter(Boolean).join(' · ');
       return [base, extra];
     };
-    const passoFormaTornio = () => {
-      const T = L();
-      T.tratti.forEach((t, i) => {
+    /** Le schede dei tratti: lato A ('' ) o lato B ('B'), con le stesse scelte. */
+    const schedeTratti = (tratti, lato) => {
+      tratti.forEach((t, i) => {
+        const q = lato + i, aperta = q === String(K.scelta);
         const [tit, sotto] = descriviTratto(t);
-        const card = el('div', { class: 'lav-card' + (i === K.scelta ? ' aperta' : ''), 'data-i': i }, [testa(i, IC[t.tipo] || IC.cil, tit, sotto || 'Tocca per scegliere filetto, gola, tolleranza, spigolo', T.tratti.length)]);
-        if (i === K.scelta) {
+        const card = el('div', { class: 'lav-card' + (aperta ? ' aperta' : ''), 'data-i': q }, [testa(i, IC[t.tipo] || IC.cil, tit, sotto || 'Tocca per scegliere filetto, gola, tolleranza, spigolo', tratti.length, lato)]);
+        if (aperta) {
           const ed = el('div', { class: 'lav-card-corpo' });
           const ri = () => { A.salva(); tutto(); };
           const agg = (k, fine) => { A.salva(); disegna(); const tt = card.querySelector('.t b'); if (tt) tt.textContent = descriviTratto(t)[0]; if (fine) tutto(); };
@@ -38,9 +39,9 @@
           ed.appendChild(campi);
           if (t.tipo === 'arco') ed.appendChild(chips([['bombato', 'Bombato'], ['incavato', 'Incavato']], t.forma || 'bombato', v => { t.forma = v; ri(); }, 'Forma dell\'arco'));
           if ((t.tipo || 'cil') === 'cil') {
-            ed.appendChild(A.sceltaFiletto(t, { id: 'lav-fil-' + i, d: num(t.d), cambia: F => {
+            ed.appendChild(A.sceltaFiletto(t, { id: 'lav-fil-' + q, d: num(t.d), cambia: F => {
               if (!F) { delete t.fil; delete t.filFam; delete t.filNome; ri(); return; }
-              t.d = F.d; t.fil = F.p; t.filFam = F.fam; t.filNome = F.nome; if (!t.gola && i < T.tratti.length - 1) t.gola = Math.max(3, Math.round(2 * F.p * 10) / 10); ri();
+              t.d = F.d; t.fil = F.p; t.filFam = F.fam; t.filNome = F.nome; if (!t.gola && i < tratti.length - 1) t.gola = Math.max(3, Math.round(2 * F.p * 10) / 10); ri();
             } }));
             ed.append(el('div', { class: 'lav-et', testo: 'Gola di scarico alla fine' }), chips([['', 'No'], [3, '3 mm'], [4, '4 mm'], [5, '5 mm'], [6, '6 mm'], [8, '8 mm'], [10, '10 mm']], t.gola || '', v => { if (v) t.gola = v; else { delete t.gola; delete t.golaProf; } ri(); }, 'Gola'));
             if (num(t.gola) > 0 && !(num(t.fil) > 0)) ed.append(el('div', { class: 'lav-et', testo: 'Profondità della gola (sul raggio)' }), chips([['', '0,5'], [1, '1'], [1.5, '1,5'], [2, '2'], [3, '3']], t.golaProf || '', v => { if (v) t.golaProf = v; else delete t.golaProf; ri(); }, 'Profondità della gola'));
@@ -50,7 +51,7 @@
             ed.append(el('div', { class: 'lav-et', testo: 'Sovrametallo per la rettifica (sul diametro)' }), chips([['', 'No'], [0.2, '0,2'], [0.3, '0,3'], [0.5, '0,5']], t.rett || '', v => { if (v) t.rett = v; else delete t.rett; ri(); }, 'Rettifica'));
             const tutte = [];
             ['d', 'e', 'f', 'g', 'h', 'js', 'k', 'm', 'n', 'p'].forEach(l => ['5', '6', '7', '8', '9', '10', '11', '12', '13', '14'].forEach(g => tutte.push(l + g)));
-            const altre = el('select', { class: 'lav-altra-toll', 'aria-label': 'Altra tolleranza', id: 'lav-altra-toll-' + i }, [el('option', { value: '', testo: 'Altra tolleranza…' })].concat(tutte.map(c => el('option', { value: c, testo: c }))));
+            const altre = el('select', { class: 'lav-altra-toll', 'aria-label': 'Altra tolleranza', id: 'lav-altra-toll-' + q }, [el('option', { value: '', testo: 'Altra tolleranza…' })].concat(tutte.map(c => el('option', { value: c, testo: c }))));
             altre.value = tutte.includes(t.toll) ? t.toll : '';
             altre.addEventListener('change', () => { if (altre.value) t.toll = altre.value; else delete t.toll; ri(); });
             ed.appendChild(el('div', { class: 'ctrl' }, [altre]));
@@ -60,15 +61,9 @@
         }
         corpo.appendChild(card);
       });
-      corpo.appendChild(el('button', { class: 'lav-aggiungi', id: 'lav-agg-tratto', html: svg(IC.piu) + 'Aggiungi un tratto', onclick: () => {
-        const u = T.tratti[T.tratti.length - 1];
-        if (u && num(u.fil) > 0 && !(num(u.gola) > 0)) u.gola = Math.max(3, Math.round(2 * num(u.fil) * 10) / 10);   // filetto contro uno spallamento: gola di scarico
-        T.tratti.push({ tipo: 'cil', d: u ? Math.min(num(T.grezzo.dg) || 40, num(u.d) + 6) : 20, l: 10 });
-        K.scelta = T.tratti.length - 1; S.aperta = K.scelta; A.salva(); tutto();
-        setTimeout(() => { const i = corpo.querySelector('.lav-card.aperta input'); if (i) i.focus(); }, 50);
-      } }));
-      corpo.appendChild(el('div', { class: 'sez', testo: 'Testa e fine' }));
-      corpo.append(el('div', { class: 'lav-et', testo: 'Smusso sulla testa' }), chips([['', 'Vivo'], ['C0.5', 'C0,5'], ['C1', 'C1'], ['C2', 'C2']], T.smussoTesta === undefined ? 'C0.5' : T.smussoTesta, v => { T.smussoTesta = v; A.salva(); tutto(); }, 'Smusso di testa'));
+    };
+    /** Foro in asse, barenatura, filetto e gole interne, gola frontale: T e il lato A oppure il lato B (suf = '-b'). */
+    const foroEInterni = (T, suf) => {
       const agg2 = (k, f) => { A.salva(); if (f) tutto(); };
       const box = el('div', { class: 'lav-campi' }, [A.campoNum(T, 'foroD', T.foroTipo === 'maschio' ? 'Foro filettato M' : 'Foro in asse Ø (vuoto = no)', 'mm', agg2)].concat(num(T.foroD) > 0 ? [A.campoNum(T, 'foroP', 'Profondità del foro', 'mm', agg2)] : []));
       corpo.append(box);
@@ -89,32 +84,47 @@
             I.altri.forEach((t, k) => corpo.appendChild(el('div', { class: 'lav-punto' }, [el('span', { class: 'n', testo: 'I' + (k + 2) }), A.campoNum(t, 'd', t.tipo === 'cono' ? 'Ø alla fine' : 'Ø', 'mm', agg2), A.campoNum(t, 'l', 'Lunghezza', 'mm', agg2),
               el('button', { class: 'chip' + (t.tipo === 'cono' ? ' attiva' : ''), testo: t.tipo === 'cono' ? 'Cono' : 'Cilindro', onclick: () => { t.tipo = t.tipo === 'cono' ? 'cil' : 'cono'; A.salva(); tutto(); } }),
               el('button', { class: 'icona-pul', 'aria-label': 'Togli il tratto interno ' + (k + 2), html: svg(IC.x), onclick: () => { I.altri.splice(k, 1); A.salva(); tutto(); } })])));
-            corpo.append(el('button', { class: 'pul sec', id: 'lav-agg-int', html: svg(IC.piu) + 'Tratto interno più in fondo', onclick: () => { const u = I.altri[I.altri.length - 1]; const dPrec = u ? num(u.d) : num(I.di); I.altri.push({ tipo: 'cil', d: Math.max(num(T.foroD) + 2, dPrec - 6), l: 8 }); A.salva(); tutto(); } }));
-            const filI = A.sceltaFiletto(I, { id: 'lav-fil-int', d: num(I.di), cambia: F => { if (!F) { delete I.fil; delete I.filFam; delete I.filNome; } else { I.di = F.d; I.fil = F.p; I.filFam = F.fam; I.filNome = F.nome; } A.salva(); tutto(); } });
+            corpo.append(el('button', { class: 'pul sec', id: 'lav-agg-int' + suf, html: svg(IC.piu) + 'Tratto interno più in fondo', onclick: () => { const u = I.altri[I.altri.length - 1]; const dPrec = u ? num(u.d) : num(I.di); I.altri.push({ tipo: 'cil', d: Math.max(num(T.foroD) + 2, dPrec - 6), l: 8 }); A.salva(); tutto(); } }));
+            const filI = A.sceltaFiletto(I, { id: 'lav-fil-int' + suf, d: num(I.di), cambia: F => { if (!F) { delete I.fil; delete I.filFam; delete I.filNome; } else { I.di = F.d; I.fil = F.p; I.filFam = F.fam; I.filNome = F.nome; } A.salva(); tutto(); } });
             const etI = filI.querySelector('.lav-et'); if (etI) etI.textContent = etI.textContent.replace(/^Filetto/, 'Filetto interno');
             corpo.append(filI);
-            if (num(I.fil) > 0) corpo.append(interruttore('Gola di scarico in fondo al filetto', I.scarico !== false, v => { I.scarico = v; A.salva(); tutto(); }, 'lav-scarico-int'));
-            corpo.append(interruttore('Gola interna', !!I.golaOn, v => { I.golaOn = v; I.gola = I.gola || { z: 5, b: 3, d: r1(num(I.di) + 3) }; A.salva(); tutto(); }, 'lav-gola-int'));
+            if (num(I.fil) > 0) corpo.append(interruttore('Gola di scarico in fondo al filetto', I.scarico !== false, v => { I.scarico = v; A.salva(); tutto(); }, 'lav-scarico-int' + suf));
+            corpo.append(interruttore('Gola interna', !!I.golaOn, v => { I.golaOn = v; I.gola = I.gola || { z: 5, b: 3, d: r1(num(I.di) + 3) }; A.salva(); tutto(); }, 'lav-gola-int' + suf));
             if (I.golaOn) { I.gola = I.gola || {}; corpo.append(el('div', { class: 'lav-campi' }, [A.campoNum(I.gola, 'z', 'Distanza dalla faccia', 'mm', agg2), A.campoNum(I.gola, 'b', 'Larghezza', 'mm', agg2), A.campoNum(I.gola, 'd', 'Ø del fondo', 'mm', agg2)])); }
           }
         }
       }
-      corpo.append(interruttore('Gola frontale sulla faccia', !!T.golaFrontOn, v => { T.golaFrontOn = v; const d0 = num((T.tratti[0] || {}).d) || 30; T.golaFront = T.golaFront || { dInt: r1(d0 * 0.5), dEst: r1(d0 * 0.75), prof: 2 }; A.salva(); tutto(); }, 'lav-gola-front'));
+      corpo.append(interruttore('Gola frontale sulla faccia', !!T.golaFrontOn, v => { T.golaFrontOn = v; const d0 = num((T.tratti[0] || {}).d) || 30; T.golaFront = T.golaFront || { dInt: r1(d0 * 0.5), dEst: r1(d0 * 0.75), prof: 2 }; A.salva(); tutto(); }, 'lav-gola-front' + suf));
       if (T.golaFrontOn) { T.golaFront = T.golaFront || {}; corpo.append(el('div', { class: 'lav-campi' }, [A.campoNum(T.golaFront, 'dInt', 'Ø interno', 'mm', agg2), A.campoNum(T.golaFront, 'dEst', 'Ø esterno', 'mm', agg2), A.campoNum(T.golaFront, 'prof', 'Profondità', 'mm', agg2)])); }
-      corpo.append( interruttore('Troncatura alla fine', !!T.troncatura, v => { T.troncatura = v; A.salva(); tutto(); }, 'lav-tronca'));
+    };
+    const passoFormaTornio = () => {
+      const T = L();
+      schedeTratti(T.tratti, '');
+      corpo.appendChild(el('button', { class: 'lav-aggiungi', id: 'lav-agg-tratto', html: svg(IC.piu) + 'Aggiungi un tratto', onclick: () => {
+        const u = T.tratti[T.tratti.length - 1];
+        if (u && num(u.fil) > 0 && !(num(u.gola) > 0)) u.gola = Math.max(3, Math.round(2 * num(u.fil) * 10) / 10);   // filetto contro uno spallamento: gola di scarico
+        T.tratti.push({ tipo: 'cil', d: u ? Math.min(num(T.grezzo.dg) || 40, num(u.d) + 6) : 20, l: 10 });
+        K.scelta = T.tratti.length - 1; S.aperta = K.scelta; A.salva(); tutto();
+        setTimeout(() => { const i = corpo.querySelector('.lav-card.aperta input'); if (i) i.focus(); }, 50);
+      } }));
+      corpo.appendChild(el('div', { class: 'sez', testo: 'Testa e fine' }));
+      corpo.append(el('div', { class: 'lav-et', testo: 'Smusso sulla testa' }), chips([['', 'Vivo'], ['C0.5', 'C0,5'], ['C1', 'C1'], ['C2', 'C2']], T.smussoTesta === undefined ? 'C0.5' : T.smussoTesta, v => { T.smussoTesta = v; A.salva(); tutto(); }, 'Smusso di testa'));
+      foroEInterni(T, '');
+      corpo.append(interruttore('Troncatura alla fine', !!T.troncatura, v => { T.troncatura = v; A.salva(); tutto(); }, 'lav-tronca'));
       if (T.troncatura) corpo.append(el('div', { class: 'lav-et', testo: 'Smusso sul pezzo che cade' }), chips([['', 'No'], [0.5, 'C0,5'], [1, 'C1'], [2, 'C2']], T.troncaSmusso || '', v => { if (v) T.troncaSmusso = v; else delete T.troncaSmusso; A.salva(); tutto(); }, 'Smusso sul pezzo che cade'));
       // seconda fase: pezzo girato (lato B)
       corpo.appendChild(el('div', { class: 'sez', testo: 'Lato B (pezzo girato)' }));
+      const agg2 = (k, f) => { A.salva(); if (f) tutto(); };
       T.fase2 = T.fase2 || { on: false, tratti: [] };
       const F2 = T.fase2;
       corpo.append(interruttore('Seconda fase: giro il pezzo e lavoro l\'altro lato', !!F2.on, v => { F2.on = v; if (v && !(num(F2.lTot) > 0)) { const lA = (T.tratti || []).reduce((q, t) => q + (num(t.l) || 0), 0); F2.lTot = Math.round(lA + 15); } if (v && !F2.tratti.length) F2.tratti.push({ tipo: 'cil', d: Math.max(5, (num((T.tratti[0] || {}).d) || 20)), l: 10 }); if (v) T.troncatura = true; A.salva(); tutto(); }, 'lav-fase2'));
       if (F2.on) {
         corpo.append(el('p', { class: 'leggenda', testo: 'Dopo la troncatura il pezzo si gira e si serra sul lato A. Il lato B parte dalla faccia nuova (Z0), i tratti vanno verso il lato A.' }),
           el('div', { class: 'lav-campi' }, [A.campoNum(F2, 'lTot', 'Lunghezza finita del pezzo', 'mm', agg2)]));
-        F2.tratti.forEach((t, k) => corpo.appendChild(el('div', { class: 'lav-punto' }, [el('span', { class: 'n', testo: 'B' + (k + 1) }), A.campoNum(t, 'd', 'Ø', 'mm', agg2), A.campoNum(t, 'l', 'Lunghezza', 'mm', agg2),
-          el('button', { class: 'icona-pul', 'aria-label': 'Togli il tratto B' + (k + 1), html: svg(IC.x), disabled: F2.tratti.length <= 1, onclick: () => { F2.tratti.splice(k, 1); A.salva(); tutto(); } })])));
-        corpo.append(el('button', { class: 'pul sec', id: 'lav-agg-b', html: svg(IC.piu) + 'Tratto del lato B', onclick: () => { const u = F2.tratti[F2.tratti.length - 1]; F2.tratti.push({ tipo: 'cil', d: u ? num(u.d) + 6 : 20, l: 10 }); A.salva(); tutto(); } }),
+        schedeTratti(F2.tratti, 'B');
+        corpo.append(el('button', { class: 'lav-aggiungi', id: 'lav-agg-b', html: svg(IC.piu) + 'Aggiungi un tratto del lato B', onclick: () => { const u = F2.tratti[F2.tratti.length - 1]; if (u && num(u.fil) > 0 && !(num(u.gola) > 0)) u.gola = Math.max(3, Math.round(2 * num(u.fil) * 10) / 10); F2.tratti.push({ tipo: 'cil', d: u ? Math.min(num(T.grezzo.dg) || 40, num(u.d) + 6) : 20, l: 10 }); K.scelta = 'B' + (F2.tratti.length - 1); S.aperta = K.scelta; A.salva(); tutto(); } }),
           el('div', { class: 'lav-et', testo: 'Smusso sulla testa del lato B' }), chips([['', 'Vivo'], ['C0.5', 'C0,5'], ['C1', 'C1'], ['C2', 'C2']], F2.smussoTesta === undefined ? 'C0.5' : F2.smussoTesta, v => { F2.smussoTesta = v; A.salva(); tutto(); }, 'Smusso di testa lato B'));
+        foroEInterni(F2, '-b');
       }
     };
     const passoFormaFresa = () => {
@@ -265,7 +275,7 @@
           A.param.listato = { righe: r2.righe, iso: r2.righe.slice(), nome: (r2.righe[1] || 'O0002').split(' ')[0], tipo: 'tornio', avvisi: F2.note.concat(r2.avvisi) };
           if (dove === 'simula') {
             const g = L().grezzo || {};
-            A.param.sim = { testo: r2.righe.join('\n'), modo: 'tornio', nome: A.param.listato.nome, ingombri: { gtd: g.dg, gtl: F2.L1, gts: r1(F2.L1 - F2.lTot), spMandrino: Math.min(F2.L1 - 3, F2.lenB + 10), bersaglio: { tipo: 'tornio', punti: F2.punti, fasi: F2.fasi.map(f => ({ op: f.op, c: f.c })) } } };
+            A.param.sim = { testo: r2.righe.join('\n'), modo: 'tornio', nome: A.param.listato.nome, ingombri: { gtd: g.dg, gtl: F2.L1, gts: r1(F2.L1 - F2.lTot), spMandrino: Math.min(F2.L1 - 3, F2.lenB + 10), utensiliD: Object.fromEntries(F2.fasi.filter(f => f.op === 'foratura' && Number(f.c.dpunta) > 0).map(f => [f.c.t, Number(f.c.dpunta)])), bersaglio: { tipo: 'tornio', punti: F2.punti, fasi: F2.fasi.map(f => ({ op: f.op, c: f.c })) } } };
           }
           A.vai(dove);
         };
@@ -299,6 +309,6 @@
       corpo.appendChild(el('p', { class: 'leggenda lav-fiducia', testo: 'Programma indicativo: controllalo e provalo a vuoto prima di lavorare.' }));
     };
 
-    return { passoFormaTornio, passoFormaFresa, passoLavorazioni, passoProgramma };
+    return { lista, passoFormaTornio, passoFormaFresa, passoLavorazioni, passoProgramma };
   };
 })();

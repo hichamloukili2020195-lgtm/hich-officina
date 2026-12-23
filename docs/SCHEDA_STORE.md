@@ -127,6 +127,7 @@ L'autore non riceve niente, ma il componente che legge il testo dalle foto manda
 
 ## Immagini
 - Icona 512x512: `icone/icona-512.png`.
-- Schermate del telefono: `docs/store/1-...8-*.png` (1080x1920, 8 schermate).
-- Immagine di presentazione 1024x500: `docs/store/presentazione-1024x500.png`.
-- Si rifanno con `node tools/negozio.js` (scrive in `docs/store`).
+- Schermate del telefono (1080x1920, 8, con il titolo): italiano `docs/store/1-...8-*.png`, inglese `docs/store/en/1-...8-*.png`.
+- Immagine di presentazione 1024x500: `docs/store/presentazione-1024x500.png` e `docs/store/en/presentazione-1024x500.png`.
+- Nella Play Console: Scheda dello Store, aggiungi la traduzione inglese (en-US) e carica lì testi e immagini della cartella `en`.
+- Si rifanno con `node tools/negozio.js` (scrive in `docs/store` e `docs/store/en`).

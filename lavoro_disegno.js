@@ -53,7 +53,8 @@
       const T = L(), dg = num(T.grezzo.dg) || 40;
       const pr = O.puntiTornio(T.tratti, { dg, smussoTesta: T.smussoTesta });
       const lung = pr.errore ? (num(T.grezzo.lg) || 50) : Math.max(pr.lunghezza, 10);
-      const zMin = -lung - 6, zMax = 4, rMax = dg / 2 + 3;
+      const F2 = T.fase2 && T.fase2.on && num(T.fase2.lTot) > (pr.lunghezza || 0) ? T.fase2 : null, lTot = F2 ? num(F2.lTot) : 0;   // lato B: si disegna il pezzo intero
+      const zMin = -Math.max(lung, lTot) - 6, zMax = 4, rMax = dg / 2 + 3;
       const sc = Math.min((W - 24) / (zMax - zMin), (H - 56) / (2 * rMax));
       const largo = (zMax - zMin) * sc, X = z => (W + largo) / 2 - (zMax - z) * sc, Y = r => H / 2 - r * sc;
       trasf = { tor: true, X, Y };
@@ -63,25 +64,33 @@
       if (pr.errore) { quota(g, pr.errore, W / 2, H / 2, col('--errore')); return; }
       const gt = O.trattiTornio(pr.punti.map(p => Object.assign({}, p)));
       const poli = gt.errore ? pr.punti.map(p => ({ a: p.z, b: p.x / 2 })) : O.polilineaProfilo(gt.tratti, 0.25);
-      [1, -1].forEach(k => {
+      let poliB = [];
+      if (F2) {
+        const pb = O.puntiTornio(F2.tratti, { smussoTesta: F2.smussoTesta });
+        if (!pb.errore) { const gb = O.trattiTornio(pb.punti.map(p => Object.assign({}, p))); poliB = (gb.errore ? pb.punti.map(p => ({ a: p.z, b: p.x / 2 })) : O.polilineaProfilo(gb.tratti, 0.25)).map(p => ({ a: -lTot - p.a, b: p.b })); }
+        const zA = -pr.lunghezza, zB = -lTot + (pb.errore ? 0 : pb.lunghezza);
+        if (zA - zB > 0.01) { g.fillStyle = col('--accento'); g.globalAlpha = 0.2; g.fillRect(X(zB), Y(dg / 2), X(zA) - X(zB), dg * sc); g.globalAlpha = 1; }   // la parte che resta del grezzo
+      }
+      [poli, poliB].filter(q => q.length).forEach(poli => [1, -1].forEach(k => {
         g.fillStyle = col('--accento'); g.globalAlpha = 0.2;
         g.beginPath(); g.moveTo(X(poli[0].a), Y(0)); poli.forEach(p => g.lineTo(X(p.a), Y(k * p.b))); g.lineTo(X(poli[poli.length - 1].a), Y(0)); g.closePath(); g.fill(); g.globalAlpha = 1;
         g.strokeStyle = gt.errore ? col('--errore') : col('--accento2'); g.lineWidth = k > 0 ? 2.4 : 1.2; g.globalAlpha = k > 0 ? 1 : 0.5;
         g.beginPath(); poli.forEach((p, i) => (i ? g.lineTo(X(p.a), Y(k * p.b)) : g.moveTo(X(p.a), Y(k * p.b)))); g.stroke(); g.globalAlpha = 1;
-      });
+      }));
       // tratti: zona toccabile, quote, filetti
-      let z = 0;
-      T.tratti.forEach((t, i) => {
+      const segna = (tratti, lato) => { let z = 0; tratti.forEach((t, n) => {
+        const i = lato ? lato + n : n;
         const d = num(t.d), l = num(t.l); if (!(d > 0 && l > 0)) return;
         const za = z, zb = z - l; z = zb;
-        const x0 = X(za), x1 = X(zb);
+        const Z = lato ? q => X(-lTot - q) : X, x0 = Z(za), x1 = Z(zb);
         zone.push({ x0: Math.min(x0, x1), x1: Math.max(x0, x1), y0: 0, y1: H, i });
         if (i === K.scelta) { g.fillStyle = col('--avviso'); g.globalAlpha = 0.18; g.fillRect(Math.min(x0, x1), 0, Math.abs(x1 - x0), H); g.globalAlpha = 1; }
-        if (num(t.fil) > 0 && t.tipo === 'cil') { g.strokeStyle = col('--ok'); g.lineWidth = 1.2; g.beginPath(); for (let zz = za, k = 0; zz > zb + (num(t.gola) || 0); zz -= Math.max(num(t.fil), 3 / sc) / 2, k++) { const y = Y(d / 2 - (k % 2 ? Math.min(0.6 * num(t.fil), d * 0.15) : 0)); k ? g.lineTo(X(zz), y) : g.moveTo(X(zz), y); } g.stroke(); }
+        if (num(t.fil) > 0 && (t.tipo || 'cil') === 'cil') { g.strokeStyle = col('--ok'); g.lineWidth = 1.2; g.beginPath(); for (let zz = za, k = 0; zz > zb + (num(t.gola) || 0); zz -= Math.max(num(t.fil), 3 / sc) / 2, k++) { const y = Y(d / 2 - (k % 2 ? Math.min(0.6 * num(t.fil), d * 0.15) : 0)); k ? g.lineTo(Z(zz), y) : g.moveTo(Z(zz), y); } g.stroke(); }
         if (Math.abs(x1 - x0) > 34) quota(g, 'Ø' + fmt(d, 2) + (t.toll ? ' ' + t.toll : '') + (num(t.fil) > 0 ? ' ' + (t.filNome || 'M') : ''), (x0 + x1) / 2, Y(d / 2) - 10, i === K.scelta ? col('--avviso') : null);
         if (Math.abs(x1 - x0) > 24) quota(g, fmt(l, 2), (x0 + x1) / 2, Y(-d / 2) + 12, col('--tenue'));
-        g.fillStyle = i === K.scelta ? col('--avviso') : col('--tenue'); g.font = '700 10px system-ui'; g.fillText(String(i + 1), (x0 + x1) / 2, H - 4);
-      });
+        g.fillStyle = i === K.scelta ? col('--avviso') : col('--tenue'); g.font = '700 10px system-ui'; g.fillText((lato || '') + (n + 1), (x0 + x1) / 2, H - 4);
+      }); };
+      segna(T.tratti, ''); if (F2) segna(F2.tratti, 'B');
     };
     const disegnaFresa = (g, W, H) => {
       const F = L(), lx = num(F.grezzo.lx) || 100, ly = num(F.grezzo.ly) || 60;

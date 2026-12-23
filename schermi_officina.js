@@ -161,7 +161,7 @@
       m.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul sec', id: 'pezzo-qr', html: A.icona('galleria') + 'Etichetta con codice QR', onclick: () => etichettaQR(p) }),
         el('button', { class: 'pul sec', id: 'pezzo-condividi', html: A.icona('condividi') + 'Condividi la scheda', onclick: () => {
           const righe = [p.nome || 'Pezzo', p.cliente ? 'Cliente: ' + p.cliente : '', p.commessa ? 'Commessa: ' + p.commessa : '', p.stato ? 'Stato: ' + ((STATI.find(x => x[0] === p.stato) || [])[1] || p.stato) : '', p.quantita ? 'Quantità: ' + p.quantita : '', p.disegno ? 'Disegno / codice: ' + p.disegno : '', p.materiale ? 'Materiale: ' + p.materiale : '', p.grezzo ? 'Grezzo: ' + p.grezzo : '', p.origine ? 'Origine: ' + p.origine : '', p.fissaggio ? 'Fissaggio: ' + p.fissaggio : '', p.note ? 'Note: ' + p.note : '', 'Programmi: ' + (p.programmi || []).map(id => ((A.mem.salvati || []).find(x => x.id === id) || {}).nome).filter(Boolean).join(', ')].filter(Boolean);
-          A.condividi('scheda-' + String(p.nome || 'pezzo').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.txt', righe.join('\n') + '\n\n(Dati indicativi: controllali prima di lavorare)');
+          A.condividi('scheda-' + String(p.nome || 'pezzo').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.txt', righe.concat('', '(Dati indicativi: controllali prima di lavorare)').map(r => (window.Lingua ? window.Lingua.t(r) : r)).join('\n'));
         } })]));
       // programmi collegati
       m.appendChild(el('div', { class: 'sez', testo: 'Programmi' }));
@@ -359,7 +359,8 @@
       F.sort((a, b) => ord.indexOf(DIDA.includes(a.dida) ? a.dida : '') - ord.indexOf(DIDA.includes(b.dida) ? b.dida : ''));
       h += '<h2>Foto</h2><div class="foto">' + F.map(f => '<figure class="fg"><img src="' + f.src + '" alt="' + esc(f.dida || 'Foto') + '">' + (f.dida ? '<figcaption>' + esc(f.dida) + '</figcaption>' : '') + '</figure>').join('') + '</div>';
     }
-    return h + '</body></html>';
+    h += '</body></html>';
+    return window.Lingua ? window.Lingua.html(h) : h;
   }
   async function foglio(p) {
     const salvati = A.mem.salvati || [];

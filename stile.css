@@ -313,6 +313,7 @@ body.contrasto small,body.contrasto .leggenda{color:var(--testo)}
 .chips.fam .chip{flex:0 0 auto}
 .fil-testa{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 0}
 .fil-testa b{font-size:1.05rem}
+.fil-testa+.leggenda{margin-top:6px}
 .tab-fil td.evid{color:var(--accento2);font-weight:700}
 .tab-fil td:first-child,.tab-fil th:first-child{position:sticky;left:0;background:var(--pannello)}
 .badge{display:inline-block;padding:2px 8px;border-radius:99px;background:var(--pannello2,rgba(127,127,127,.18));font-size:.75rem;color:var(--tenue)}

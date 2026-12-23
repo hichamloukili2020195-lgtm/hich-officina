@@ -92,7 +92,7 @@
       const chips = el('div', { class: 'chips d-strum' });
       if (S.modo !== 'mano') S.modo = 'punti';
       const [cPunti, cMano] = [['punti', 'Tocca: punti e linee'], ['mano', 'A mano libera']].map(([id, t]) => { const b = el('button', { class: 'chip', 'data-id': id, testo: t, onclick: () => { S.modo = id; A.salva(); tutto(); } }); chips.appendChild(b); return b; });
-      const bAnnulla = el('button', { class: 'chip', testo: '↶ Annulla', 'aria-label': 'Annulla', onclick: () => { if (!storia.length) return; futuro.push(JSON.stringify(S.punti)); S.punti = JSON.parse(storia.pop()); sel = selL = null; A.salva(); tutto(); } });
+      const bAnnulla = el('button', { class: 'chip', testo: '↶ ' + A.tx('Annulla', 'modifica'), 'aria-label': A.tx('Annulla', 'modifica'), onclick: () => { if (!storia.length) return; futuro.push(JSON.stringify(S.punti)); S.punti = JSON.parse(storia.pop()); sel = selL = null; A.salva(); tutto(); } });
       const bRipeti = el('button', { class: 'chip', testo: '↷ Ripeti', 'aria-label': 'Ripeti', onclick: () => { if (!futuro.length) return; storia.push(JSON.stringify(S.punti)); S.punti = JSON.parse(futuro.pop()); sel = selL = null; A.salva(); tutto(); } });
       const bCancella = el('button', { class: 'chip', testo: 'Cancella tutto', onclick: () => { ricorda(); S.punti = []; sel = selL = null; A.salva(); tutto(); } });
       chips.append(bAnnulla, bRipeti, bCancella);

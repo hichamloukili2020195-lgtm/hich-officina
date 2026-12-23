@@ -2,6 +2,19 @@
 
 Hich-Officina: una voce per versione, la piu recente in alto.
 
+## 2.66.0 - Lato B completo, disegni letti meglio, inglese completo
+**Errori corretti**
+- Lavoro guidato (tornio): "Ripristina l'ultimo eliminato" non faceva niente. Ora rimette il tratto, anche sul lato B.
+- Lato B: filetti e gole scritti sui tratti si perdevano nel programma.
+- Pulsante "Correggi tutto" schiacciato e titolo delle tabelle sopra la descrizione. Accenti mancanti nelle schede dei codici.
+**Novità**
+- Lato B del tornio come il lato A: tratti con cono, arco, filetto, gola, tolleranza e spigolo, foro in asse e lavorazioni interne. Il disegno mostra il pezzo finito intero.
+- Dal disegno al pezzo: le quote prese dalla stessa origine diventano le lunghezze dei tratti; Ø con tolleranza maiuscola (H7) è un foro e diventa alesato; un pezzo più stretto alle due estremità si divide da solo in lato A e lato B; le foto capovolte si leggono.
+- Inglese completo: controllo, correzioni, spiegazione riga per riga, note dei calcoli, schede dei codici G e M, foglio di attrezzaggio; decimali con il punto nelle spiegazioni.
+- Immagini nuove per il negozio, in italiano e in inglese.
+- Prove: lato B con foro, filetto e ripristino, quote dalla stessa origine, divisione dei lati, testi inglesi di controllo, spiegazioni e codici senza parole italiane.
+- Non provato: telefono vero (foto capovolte comprese), macchina reale.
+
 ## 2.65.0 - Pronti per il lancio: errori, grafica e facilità d'uso
 **Errori corretti**
 - Giri: non scendevano mai sotto 100, quindi un pezzo grande al tornio o un alesatore grande riceveva giri troppo alti (Ø300 a Vc 50: 53 giri, non 100). Ora sono quelli giusti.

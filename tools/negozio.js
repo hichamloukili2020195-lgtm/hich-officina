@@ -1,4 +1,5 @@
-// Schermate per la scheda del negozio (1080x1920) e immagine di presentazione (1024x500) in docs/store.
+// Schermate per la scheda del negozio (1080x1920, con il titolo sopra il telefono) e immagine di presentazione (1024x500):
+// italiano in docs/store, inglese in docs/store/en. Le due lingue si fanno insieme.
 // Si lancia con: node tools/negozio.js   (serve il browser di prova di Playwright, gia installato)
 'use strict';
 const http = require('http'), fs = require('fs'), path = require('path');
@@ -20,80 +21,105 @@ const ALBERO = ['%', 'O0102 (ALBERO)', 'G21 G18 G99', 'T0101', 'G50 S2500', 'G96
   'G0 X40 Z2', 'G1 X44 Z0 F.1', 'G1 X45 Z-.5', 'G1 Z-30', 'G1 X50', 'G1 Z-45', 'G1 X60', 'G0 X100 Z50', 'M30', '%'].join('\n');
 const DIFETTI = ['%', 'O0103 (PIASTRA)', 'G21 G90 G17', '(PUNTA 8.5)', 'T1 M6', 'S1200 M3', 'G0 X10 Y10', 'G43 H1 Z50', 'G83 X10 Y10 Z-12 R2 Q4 F150', 'X40', 'G0 Z100', 'T2', 'G0 X0 Y0', 'M5', '%'].join('\n');
 
-(async () => {
-  await new Promise(ok => server.listen(0, ok));
-  const url = 'http://127.0.0.1:' + server.address().port + '/app.html';
-  fs.mkdirSync(uscita, { recursive: true });
-  const b = await chromium.launch();
-  const ctx = await b.newContext({ viewport: { width: 360, height: 640 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
+// titolo e sottotitolo di ogni schermata
+const TITOLI = {
+  it: { '1-home': ['Giri e avanzamenti in un attimo', '26 materiali, frese, punte, inserti'], '2-disegna-e-lavora': ['Dal disegno al programma', 'Fresa e tornio, in 4 passi'],
+    '3-simulazione-3d-fresa': ['Vedi il pezzo prima di tagliare', 'Simulazione 3D con asportazione'], '4-simulazione-3d-tornio': ['Anche il tornio in 3D', 'Il truciolo via, passata per passata'],
+    '5-controllo-correzioni': ['Trova gli errori prima della macchina', 'E li corregge con un tocco'], '6-spiegazione-programma': ['Ogni riga spiegata', 'Capisci qualsiasi programma ISO'],
+    '7-cad-fresa': ['CAD con il dito', 'Disegni, tasche, fori e percorsi'], '8-filetti': ['Tutte le tabelle in tasca', 'Filetti, tolleranze, coni, durezze'], pres: ['Dal disegno al programma CNC,<br>con simulazione 3D.', 'Fresa e tornio · Senza account · Funziona senza rete'] },
+  en: { '1-home': ['Speeds and feeds in a moment', '26 materials, end mills, drills, inserts'], '2-disegna-e-lavora': ['From drawing to program', 'Mill and lathe, in 4 steps'],
+    '3-simulazione-3d-fresa': ['See the part before you cut', '3D simulation with material removal'], '4-simulazione-3d-tornio': ['The lathe in 3D too', 'Chips away, pass by pass'],
+    '5-controllo-correzioni': ['Find errors before the machine does', 'And fix them with one tap'], '6-spiegazione-programma': ['Every line explained', 'Understand any G-code program'],
+    '7-cad-fresa': ['CAD with your finger', 'Drawings, pockets, holes and toolpaths'], '8-filetti': ['All the tables in your pocket', 'Threads, tolerances, tapers, hardness'], pres: ['From drawing to CNC program,<br>with 3D simulation.', 'Mill and lathe · No account · Works offline'] }
+};
+const dati = f => 'data:image/png;base64,' + fs.readFileSync(f).toString('base64');
+
+async function serie(b, url, lingua, dir) {
+  const T = TITOLI[lingua], errori = [], scatti = [];
+  fs.mkdirSync(dir, { recursive: true });
+  const ctx = await b.newContext({ viewport: { width: 390, height: 760 }, deviceScaleFactor: 2.4, isMobile: true, hasTouch: true, locale: lingua === 'it' ? 'it-IT' : 'en-US', serviceWorkers: 'block' });
   const pg = await ctx.newPage();
-  const errori = [];
-  pg.on('pageerror', e => errori.push(e.message));
-  const vai = async h => { await pg.evaluate(x => { location.hash = x; }, h); await pg.waitForTimeout(250); await pg.evaluate(() => window.scrollTo(0, 0)); };
-  const foto = async nome => { await pg.waitForTimeout(250); await pg.evaluate(() => document.querySelectorAll('.sim-hint').forEach(e => { e.style.display = 'none'; })); await pg.screenshot({ path: path.join(uscita, nome + '.png') }); console.log('fatto', nome); };
-  const apri = async (testo, campi) => {
+  pg.setDefaultTimeout(8000);
+  pg.on('pageerror', e => errori.push(lingua + ': ' + e.message));
+  const vai = async h => { await pg.evaluate(x => { location.hash = x; }, h); await pg.waitForTimeout(300); await pg.evaluate(() => window.scrollTo(0, 0)); };
+  const foto = async nome => { await pg.waitForTimeout(300); await pg.evaluate(() => document.querySelectorAll('.sim-hint,.avviso-box').forEach(e => { e.style.display = 'none'; })); scatti.push([nome, (await pg.screenshot()).toString('base64')]); };
+  const su = async (sel, px) => { await pg.$eval(sel, e => e.scrollIntoView({ block: 'start' })); await pg.evaluate(p => window.scrollBy(0, -p), px || 80); };
+  const controlla = async (testo, campi) => {
     await vai('apri');
     await pg.fill('#f-testo', testo);
-    if (campi) { await pg.click('summary:has-text("Grezzo e staffe")'); for (const [id, v] of Object.entries(campi)) await pg.fill('#f-' + id, v); }
-    await pg.click('text=Controlla e simula'); await pg.waitForTimeout(300);
+    await pg.evaluate(() => { const d = document.querySelector('.carta-det'); if (d) d.open = true; });
+    for (const id of ['glx', 'gly', 'glz', 'gtd', 'gtl', 'gts']) if (await pg.$('#f-' + id)) await pg.fill('#f-' + id, (campi || {})[id] || '');
+    await pg.click('button.pul:has-text("' + (lingua === 'it' ? 'Controlla e simula' : 'Check and simulate') + '")'); await pg.waitForTimeout(400);
   };
-  const simula = async () => { await pg.click('button.pul:text-is("Simula")'); await pg.waitForTimeout(400); await pg.click('[aria-label="Alla fine"]'); await pg.waitForTimeout(400); };
+  const simula = async () => { await pg.click('button.pul:text-is("' + (lingua === 'it' ? 'Simula' : 'Simulate') + '")'); await pg.waitForTimeout(500); await pg.click('.schede button[data-id="iso"]'); await pg.waitForTimeout(500); };
+  const aMeta = async k => { await pg.$eval('#f-passo', (e, q) => { e.value = Math.round(e.max * q); e.dispatchEvent(new Event('input', { bubbles: true })); }, k); await pg.waitForTimeout(600); };
 
-  await pg.goto(url); await pg.waitForTimeout(400);
-  await pg.evaluate(() => { const m = JSON.parse(localStorage.getItem('hich-officina-v2') || '{}'); m.benvenuto = true; localStorage.setItem('hich-officina-v2', JSON.stringify(m)); });
-  await pg.reload(); await pg.waitForTimeout(400);
+  await pg.goto(url); await pg.waitForTimeout(500);
+  await pg.evaluate(() => { App.mem.benvenuto = true; App.salva(); }); await pg.reload(); await pg.waitForTimeout(600);
 
-  await vai('home'); await foto('1-home');
+  await vai('home'); await pg.evaluate(() => window.scrollTo(0, 130)); await foto('1-home');
 
-  await apri(FRESA, { glx: '80', gly: '60', glz: '15' }); await simula();
-  await pg.$eval('#f-passo', e => { e.value = Math.round(e.max * 0.93); e.dispatchEvent(new Event('input')); }); await pg.waitForTimeout(300);
-  await foto('2-simulazione-3d-fresa');
+  // il lavoro guidato con un albero di esempio (due prese, filetto, tolleranza)
+  await pg.evaluate(() => { const L = App.sezione('lavoro'); L.modo = 'tornio'; L.usato = true; L.passo = 1; L.aperta = 0;
+    L.tornio = { grezzo: { dg: 45, lg: 110 }, smussoTesta: 'C1', troncatura: true, scelte: {}, tratti: [{ tipo: 'cil', d: 20, l: 20, fil: 2.5, filNome: 'M20x2,5', filFam: 'M', gola: 5, spigolo: 'C1' }, { tipo: 'cil', d: 30, l: 25, toll: 'h6', spigolo: 'C0.5' }, { tipo: 'cil', d: 40, l: 20 }], fase2: { on: true, lTot: 85, smussoTesta: 'C0.5', tratti: [{ tipo: 'cil', d: 25, l: 20, toll: 'k6' }] } }; App.salva(); });
+  await vai('lavoro'); await foto('2-disegna-e-lavora');
 
-  await apri(ALBERO, { gtd: '60', gtl: '70', gts: '1' }); await simula();
-  await pg.click('.schede button[data-id="iso"]'); await pg.waitForTimeout(500);
-  await foto('3-simulazione-3d-tornio');
+  await controlla(FRESA, { glx: '80', gly: '60', glz: '15' }); await simula(); await aMeta(0.93); await foto('3-simulazione-3d-fresa');
+  await controlla(ALBERO, { gtd: '60', gtl: '70', gts: '1' }); await simula(); await aMeta(1);
 
-  await vai('apri');
-  await pg.fill('#f-testo', DIFETTI);
-  await pg.click('summary:has-text("Grezzo e staffe")');
-  for (const id of ['glx', 'gly', 'glz', 'gtd', 'gtl', 'gts']) await pg.fill('#f-' + id, '');
-  await pg.click('text=Controlla e simula'); await pg.waitForTimeout(300);
-  await pg.$eval('.controllo-esito', e => e.scrollIntoView({ block: 'start' })); await pg.evaluate(() => window.scrollBy(0, -70));
-  await foto('4-controllo-correzioni');
-  await pg.click('button:has-text("Correggi tutto")'); await pg.waitForTimeout(400);
-  await pg.click('.spiega-blocco >> nth=1 >> summary'); await pg.waitForTimeout(150);
-  await pg.$eval('.spiega-blocco[open]', e => e.scrollIntoView({ block: 'start' })); await pg.evaluate(() => window.scrollBy(0, -80));
-  await foto('5-spiegazione-programma');
+  await foto('4-simulazione-3d-tornio');
+
+  await controlla(DIFETTI, {}); await su('.controllo-esito'); await foto('5-controllo-correzioni');
+  await controlla(ALBERO, { gtd: '60', gtl: '70', gts: '1' });
+  await pg.evaluate(() => { document.querySelectorAll('.spiega-blocco').forEach((d, i) => { d.open = i === 1; }); }); await pg.waitForTimeout(150);
+  await su('.spiega-blocco[open]'); await foto('6-spiegazione-programma');
 
   await vai('cad');
   await pg.evaluate(() => { const c = App.cadStato; c.S.entita = [
     { id: 1, tipo: 'rett', x0: 0, y0: 0, x1: 80, y1: 50, r: 5, lav: [{ op: 'contorno', prof: 12, lato: 'esterno' }] },
-    { id: 2, tipo: 'cerchio', cx: 15, cy: 25, r: 4.25, lav: [{ op: 'foro', passante: true }] },
-    { id: 3, tipo: 'poli', chiuso: true, punti: [{ x: 30, y: 10 }, { x: 55, y: 10 }, { x: 55, y: 25 }, { x: 42, y: 40 }, { x: 30, y: 25 }], lav: [{ op: 'tasca', prof: 5 }] }]; c.S.prossimo = 4; c.S.fz = '15'; c.aggiorna(); });
-  await pg.click('#cad-percorso'); await pg.waitForTimeout(300);
-  await pg.evaluate(() => window.scrollTo(0, 0));
-  await foto('6-cad-fresa');
+    { id: 2, tipo: 'cerchio', cx: 12, cy: 12, r: 4.25, lav: [{ op: 'foro', passante: true }] }, { id: 3, tipo: 'cerchio', cx: 68, cy: 12, r: 4.25, lav: [{ op: 'foro', passante: true }] },
+    { id: 4, tipo: 'cerchio', cx: 12, cy: 38, r: 4.25, lav: [{ op: 'foro', passante: true }] }, { id: 5, tipo: 'cerchio', cx: 68, cy: 38, r: 4.25, lav: [{ op: 'foro', passante: true }] },
+    { id: 6, tipo: 'rett', x0: 24, y0: 13, x1: 56, y1: 37, r: 6, lav: [{ op: 'tasca', prof: 5 }] }]; c.S.prossimo = 7; c.S.fz = '15'; c.aggiorna(); });
+  await pg.click('#cad-percorso'); await pg.waitForTimeout(200); await pg.evaluate(() => window.scrollTo(0, 0)); await foto('7-cad-fresa');
 
-  await vai('tolleranze'); await pg.selectOption('#f-acc', 'H7/p6').catch(() => {}); await foto('7-tolleranze');
   await vai('tabelle'); await pg.click('#schermo .chips.fam .chip[data-id="g"]'); await foto('8-filetti');
-
   await ctx.close();
+
+  // ----- le immagini finali: titolo sopra, telefono sotto -----
+  const p2 = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+  for (const [nome, png] of scatti) {
+    const [t, s] = T[nome];
+    await p2.setContent(`<!doctype html><meta charset="utf-8"><style>*{box-sizing:border-box}body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:Inter,Roboto,"DejaVu Sans",Arial,sans-serif;text-align:center;background:radial-gradient(ellipse at 50% 18%,#1f55c4 0%,#10275a 46%,#070f22 100%)}
+    h1{margin:92px 60px 0;font-size:68px;line-height:1.1;letter-spacing:-1.5px;color:#fff;text-wrap:balance}p{margin:24px 60px 0;font-size:36px;color:#bcd0f5}
+    .z{position:absolute;left:0;right:0;top:0;height:378px;display:flex;flex-direction:column;justify-content:center}.z h1{margin-top:20px}
+    .tel{position:absolute;left:123px;top:388px;width:834px;height:1600px;border-radius:64px;border:15px solid #05090f;outline:3px solid #35507f;overflow:hidden;background:#000;box-shadow:0 40px 90px rgba(0,0,0,.6)}.tel img{width:100%;display:block}</style>
+    <div class="z"><h1>${t}</h1><p>${s}</p></div><div class="tel"><img src="data:image/png;base64,${png}"></div>`);
+    await p2.waitForTimeout(120);
+    await p2.screenshot({ path: path.join(dir, nome + '.png') });
+  }
   // ----- immagine di presentazione 1024x500 -----
-  const img = f => 'data:image/png;base64,' + fs.readFileSync(path.resolve(uscita, f)).toString('base64');
-  const icona = 'data:image/png;base64,' + fs.readFileSync(path.join(radice, 'icone', 'icona-192.png')).toString('base64');
-  const html = `<!doctype html><meta charset="utf-8"><style>
+  const scatto = n => 'data:image/png;base64,' + scatti.find(x => x[0] === n)[1];
+  await p2.setViewportSize({ width: 1024, height: 500 });
+  await p2.setContent(`<!doctype html><meta charset="utf-8"><style>
   *{box-sizing:border-box}body{margin:0;width:1024px;height:500px;overflow:hidden;font-family:Inter,Roboto,Arial,sans-serif;color:#e8eef8;background:radial-gradient(ellipse at 80% 40%,#1c4aa8 0%,#0f2554 45%,#08122a 100%);position:relative}
-  .t{position:absolute;left:56px;top:70px;width:520px}.t img{width:96px;height:96px;border-radius:22px;display:block}
+  .t{position:absolute;left:56px;top:70px;width:500px}.t img{width:96px;height:96px;border-radius:22px;display:block}
   h1{font-size:62px;margin:34px 0 8px;letter-spacing:-1px;color:#fff}.s{font-size:27px;line-height:1.3;color:#b9cdf0}.p{margin-top:26px;font-size:17px;color:#8fb0e6}
-  .tel{position:absolute;width:262px;height:470px;border-radius:30px;border:7px solid #0a1020;overflow:hidden;background:#000;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+  .tel{position:absolute;width:240px;height:470px;border-radius:30px;border:7px solid #0a1020;overflow:hidden;background:#000;box-shadow:0 18px 40px rgba(0,0,0,.5)}
   .tel img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
-  .a{left:548px;top:36px;transform:rotate(-4deg)}.c{left:790px;top:84px;transform:rotate(4deg)}</style>
-  <div class="t"><img src="${icona}"><h1>Hich-Officina</h1><div class="s">Dal disegno al programma CNC,<br>con simulazione 3D.</div><div class="p">Fresa e tornio · Senza account · Funziona senza rete</div></div>
-  <div class="tel a"><img src="${img('2-simulazione-3d-fresa.png')}"></div><div class="tel c"><img src="${img('3-simulazione-3d-tornio.png')}"></div>`;
-  const p2 = await b.newPage({ viewport: { width: 1024, height: 500 }, deviceScaleFactor: 1 });
-  await p2.setContent(html); await p2.waitForTimeout(300);
-  await p2.screenshot({ path: path.join(uscita, 'presentazione-1024x500.png') });
-  console.log('fatto presentazione');
+  .a{left:560px;top:36px;transform:rotate(-4deg)}.c{left:796px;top:84px;transform:rotate(4deg)}</style>
+  <div class="t"><img src="${dati(path.join(radice, 'icone', 'icona-192.png'))}"><h1>Hich-Officina</h1><div class="s">${T.pres[0]}</div><div class="p">${T.pres[1]}</div></div>
+  <div class="tel a"><img src="${scatto('3-simulazione-3d-fresa')}"></div><div class="tel c"><img src="${scatto('4-simulazione-3d-tornio')}"></div>`);
+  await p2.waitForTimeout(300);
+  await p2.screenshot({ path: path.join(dir, 'presentazione-1024x500.png') });
+  await p2.close(); console.log('fatto ' + lingua + ': ' + (scatti.length + 1) + ' immagini');
+  return errori;
+}
+
+(async () => {
+  await new Promise(ok => server.listen(0, ok));
+  const url = 'http://127.0.0.1:' + server.address().port + '/app.html';
+  const b = await chromium.launch();
+  const errori = (await Promise.all([serie(b, url, 'it', uscita), serie(b, url, 'en', path.join(uscita, 'en'))])).flat();
   await b.close(); server.close();
   if (errori.length) { console.error('ERRORI:\n' + errori.join('\n')); process.exit(1); }
 })().catch(e => { console.error(e); process.exit(1); });

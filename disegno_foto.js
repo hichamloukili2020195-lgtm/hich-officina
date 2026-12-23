@@ -179,7 +179,7 @@
     opz = opz || {};
     const Q = valide(quote), dubbi = [], usate = new Set();
     const D = Q.filter(q => (q.tipo === 'diametro' && q.valore > 0) || (q.tipo === 'filetto' && q.d > 0));
-    if (!D.length) return { errore: 'Nel disegno non ho trovato diametri (Ø) ne filetti (M): aggiungili o correggili.' };
+    if (!D.length) return { errore: 'Nel disegno non ho trovato diametri (Ø) né filetti (M): aggiungili o correggili.' };
     // l'asse del pezzo: la direzione in cui i diametri sono piu sparsi
     const spread = k => Math.max(...D.map(q => q[k])) - Math.min(...D.map(q => q[k]));
     const asse = D.length < 2 || spread('x') >= spread('y') ? 'x' : 'y';
@@ -189,6 +189,14 @@
     const interni = new Set();
     let foro = null;
     D.forEach(q => { if (q.tipo !== 'filetto') return; const g = D.find(z => z.tipo === 'diametro' && z.valore > q.d + 1e-6 && Math.abs(pos(z) - pos(q)) < 0.06 && Math.abs(z[asse === 'x' ? 'y' : 'x'] - q[asse === 'x' ? 'y' : 'x']) < 0.15); if (g) { interni.add(q.id); if (!foro) foro = { tipo: 'maschio', d: q.d, passo: q.p }; dubbi.push('Il ' + q.testo + ' sta dentro il Ø' + g.valore + ': lo prendo come foro filettato interno, non come un tratto. Controlla la profondità sul disegno.'); usate.add(q.id); } });
+    // una tolleranza maiuscola (H7) e di un foro: Ø12 H7 e il foro in asse, non un tratto
+    const esterni = D.filter(q => !interni.has(q.id) && !/^[A-Z]/.test(q.toll || ''));
+    if (esterni.length) D.forEach(q => {
+      if (interni.has(q.id) || q.tipo !== 'diametro' || !/^[A-Z]/.test(q.toll || '')) return;
+      interni.add(q.id); usate.add(q.id);
+      if (!foro && q.valore <= 32) { foro = { tipo: 'alesato', d: q.valore, toll: q.toll }; dubbi.push('Ø' + q.valore + ' ' + q.toll + ' è un foro (tolleranza maiuscola): lo metto in asse, alesato. Controlla la profondità.'); }
+      else dubbi.push('Ø' + q.valore + ' ' + q.toll + ' è un foro: aggiungi la barenatura interna in Disegna e lavora.');
+    });
     let fila = D.filter(q => !interni.has(q.id)).sort((a, b) => pos(a) - pos(b)).map(q => ({ q, d: q.tipo === 'filetto' ? q.d : q.valore, fil: q.tipo === 'filetto' ? q.p : 0, toll: q.toll || '', pos: pos(q) }));
     const unite = [];
     fila.forEach(f => {
@@ -230,6 +238,16 @@
       const qui = libere.filter(q => !presa.has(q.id) && q[asse] >= a && q[asse] <= b).sort((u, v) => Math.abs(u[asse] - f.pos) - Math.abs(v[asse] - f.pos));
       if (qui.length) { f.l = qui[0].valore; f.lId = qui[0].id; presa.add(qui[0].id); usate.add(qui[0].id); }
     });
+    // quote dalla stessa origine (20, 50, 100 tutte dalla testa): il testo sta a meta di ognuna, quindi la posizione cresce
+    // in proporzione al valore. Le lunghezze dei tratti sono le differenze.
+    const serie = lungo.slice().sort((u, v) => u.valore - v.valore), nS = serie.length;
+    if (fila.length >= 3 && nS === fila.length && isFinite(totale) && serie.every((q, i) => !i || q.valore > serie[i - 1].valore)) {
+      const a = serie[0], z = serie[nS - 1], k = (z[asse] - a[asse]) / (z.valore - a.valore), verso = testaAllaFine ? -1 : 1;
+      if (k * verso > 0 && serie.every(q => Math.abs(a[asse] + k * (q.valore - a.valore) - q[asse]) < 0.035)) {
+        fila.forEach((f, i) => { f.l = r3(serie[i].valore - (i ? serie[i - 1].valore : 0)); f.lId = serie[i].id; f.calcolata = true; usate.add(serie[i].id); });
+        dubbi.push('Le lunghezze partono tutte dalla stessa origine (la testa): i tratti sono le differenze. Controllale.');
+      }
+    }
     // una sola lunghezza mancante: dal totale
     const senza = fila.filter(f => !(f.l > 0));
     if (senza.length === 1 && isFinite(totale) && fila.length > 1) {
@@ -256,10 +274,30 @@
       if (i < fila.length - 1 && fila[i + 1].d > f.d) t.spigolo = smussi[1] ? 'C' + smussi[1].valore : raggi[0] ? 'R' + raggi[0].valore : '';
       return t;
     });
-    for (let i = 1; i < tratti.length; i++) if (tratti[i].d < tratti[i - 1].d) { dubbi.push('Il Ø' + tratti[i].d + ' è più piccolo del Ø' + tratti[i - 1].d + ' che viene prima: serve una seconda presa, oppure la testa è dall\'altra parte (Inverti).'); break; }
+    for (let i = 1; i < tratti.length; i++) if (tratti[i].d < tratti[i - 1].d) {
+      const lati = dividiLati(tratti);
+      dubbi.push('Il Ø' + tratti[i].d + ' è più piccolo del Ø' + tratti[i - 1].d + ' che viene prima: ' + (lati.strozzato ? 'è stretto tra due diametri più grandi, si fa come gola larga; oppure la testa è dall\'altra parte (Inverti).' : 'si lavora dal lato B, con il pezzo girato (lo preparo io); oppure la testa è dall\'altra parte (Inverti).'));
+      break;
+    }
     const dMax = Math.max(...tratti.map(t => t.d));
     const lTot = tratti.reduce((s, t) => s + (Number(t.l) || 0), 0);
     return { tratti, grezzo: { dg: barraPer(dMax), lg: Math.ceil(lTot + 15) }, smussoTesta, dubbi, asse, usate: Array.from(usate), testaAllaFine, foro };
+  }
+
+  /**
+   * Un albero che dopo il diametro piu grande torna a calare si fa in due prese: i tratti fino al piu grande dal lato A,
+   * gli altri dal lato B, letti dalla nuova testa. Ritorna {a, b, lTot, strozzato (c'e un tratto stretto tra due piu grandi)}.
+   */
+  function dividiLati(tratti) {
+    const T = (tratti || []).map(t => Object.assign({}, t)), d = t => Number(t.d) || 0, tutto = { a: T, b: [], lTot: r3(T.reduce((s, t) => s + (Number(t.l) || 0), 0)), strozzato: false };
+    if (T.length < 2) return tutto;
+    const dMax = Math.max(...T.map(d)); let iMax = 0;
+    T.forEach((t, i) => { if (d(t) === dMax) iMax = i; });
+    for (let i = 1; i < T.length; i++) if (i <= iMax ? d(T[i]) < d(T[i - 1]) : d(T[i]) > d(T[i - 1])) return Object.assign(tutto, { strozzato: true });
+    if (iMax === T.length - 1) return tutto;
+    const b = T.slice(iMax + 1).reverse();
+    b.forEach((t, i) => { delete t.gola; if (Number(t.fil) > 0 && (i === b.length - 1 || d(b[i + 1]) > d(t))) t.gola = Math.max(3, Math.round(2 * Number(t.fil) * 10) / 10); });
+    return Object.assign(tutto, { a: T.slice(0, iMax + 1), b });
   }
 
   /**
@@ -347,7 +385,7 @@
     return d >= 2 && f === 0 ? 'tornio' : f > 0 || d <= 1 ? 'fresa' : 'tornio';
   }
 
-  const DisegnoFoto = { quoteDaTesto, quoteDaRighe, proponiTornio, proponiFresa, modoDalDisegno, materialeDa, barraPer };
+  const DisegnoFoto = { quoteDaTesto, quoteDaRighe, dividiLati, proponiTornio, proponiFresa, modoDalDisegno, materialeDa, barraPer };
   Object.assign(O, DisegnoFoto);
   if (typeof module !== 'undefined' && module.exports) module.exports = O;
 })(typeof self !== 'undefined' ? self : this);

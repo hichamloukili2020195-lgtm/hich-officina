@@ -287,7 +287,7 @@
     if (e.tipo !== 'poli') return { errore: 'Le quote dei segmenti si cambiano sui profili.' };
     const P = e.punti, n = P.length;
     const prec = i > 0 ? i - 1 : (e.chiuso ? n - 1 : -1);
-    if (!(i >= 0 && i < n) || prec < 0) return { errore: 'Scegli un vertice che abbia un segmento prima di se (non il primo punto di un profilo aperto).' };
+    if (!(i >= 0 && i < n) || prec < 0) return { errore: 'Scegli un vertice che abbia un segmento prima di sé (non il primo punto di un profilo aperto).' };
     if (P[i].tratto === 'cw' || P[i].tratto === 'ccw') return { errore: 'Questo tratto è un arco: cambia il raggio o i punti.' };
     const a = { x: num(P[prec].x), y: num(P[prec].y) }, b = { x: num(P[i].x), y: num(P[i].y) };
     let dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy);
