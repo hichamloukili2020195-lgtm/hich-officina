@@ -135,8 +135,13 @@
           if (!iso) { A.avviso('La ripartenza legge solo il programma ISO'); return; }
           A.param.riparti = { testo: iso.join('\n'), nome: L.nome, modo: L.tipo === 'tornio' ? 'tornio' : L.tipo ? 'fresa' : 'auto' }; A.sezione('riparti').riga = ''; A.vai('riparti');
         } })]));
-      if (L.tipo !== 'tornio') m.appendChild(el('div', { class: 'pulsanti' }, [
-        el('button', { class: 'pul sec', id: 'l-serie', html: A.icona('tabella') + 'Più pezzi sulla tavola', onclick: () => {
+      m.appendChild(el('div', { class: 'pulsanti' }, [
+        el('button', { class: 'pul sec', id: 'l-blocco', html: A.icona('modifica') + 'Modifica in blocco', onclick: () => {
+          const iso = L.iso && !L.modificato ? L.iso : (!L.ling || L.ling === 'iso' ? L.righe : null);
+          if (!iso) { A.avviso('Modifica in blocco legge solo il programma ISO'); return; }
+          A.param.trasforma = { testo: iso.join('\n'), nome: L.nome, modo: L.tipo === 'tornio' ? 'tornio' : L.tipo ? 'fresa' : 'auto' }; A.vai('trasforma');
+        } }),
+        L.tipo === 'tornio' ? null : el('button', { class: 'pul sec', id: 'l-serie', html: A.icona('tabella') + 'Più pezzi', onclick: () => {
           const iso = L.iso && !L.modificato ? L.iso : (!L.ling || L.ling === 'iso' ? L.righe : null);
           if (!iso) { A.avviso('Più pezzi legge solo il programma ISO'); return; }
           A.param.serie = { testo: iso.join('\n'), nome: L.nome, modo: L.tipo ? 'fresa' : 'auto' }; const q = A.sezione('serie'); q.px = q.py = ''; A.vai('serie');

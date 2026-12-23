@@ -261,6 +261,52 @@
     return { barre: B.map(b => ({ pezzi: b.pezzi, avanzo: Math.max(0, b.resto) })), nPezzi: L.length, usato: tot / (B.length * barra) * 100, totale: tot };
   }
 
-  Object.assign(O, { treFili, medio6g, eccentrico, poligonoDalTondo, coppiaVite, centroTrePunti, storto, taglioBarre, CASI_CORRETTORE: CASI, correttore, conicita, puntiRipartenza, puntoPrima, ripartiDa, contaPezzo, statoSerie, pezziPerTagliente });
+  /** Fresa a sfera: diametro che taglia davvero alla profondita ap, cresta che resta con il passo ae, passo per la cresta voluta h (mm). */
+  function fresaSfera(D, ap, ae, h) {
+    if (!(D > 0)) return null; const R = D / 2, r = {};
+    if (ap > 0) r.dEff = ap >= R ? D : 2 * Math.sqrt(ap * (D - ap));
+    if (ae > 0) { if (ae >= D) return { errore: 'Il passo laterale è più grande della fresa.' }; r.cresta = R - Math.sqrt(R * R - ae * ae / 4); }
+    if (h > 0) { if (h >= R) return { errore: 'La cresta voluta è più grande del raggio.' }; r.passo = 2 * Math.sqrt(h * (D - h)); }
+    return r;
+  }
+  /** Passata laterale piu stretta di mezza fresa: il truciolo e piu sottile dell'avanzamento al dente. k = quanto aumentare fz per averlo giusto. */
+  function truciolo(D, ae, fz) {
+    if (!(D > 0 && ae > 0 && fz > 0) || ae > D) return null;
+    const k = ae >= D / 2 ? 1 : 1 / Math.sqrt(1 - Math.pow(1 - 2 * ae / D, 2));
+    return { k, vero: fz / k, fz: fz * k, angolo: Math.acos(1 - 2 * ae / D) * 180 / Math.PI };
+  }
+  /** Catena di quote: una per riga, "50 ±0,1", "-20 h9". Nominale, caso peggiore e caso probabile (somma dei quadrati). */
+  function catenaQuote(testo) {
+    let nom = 0, sup = 0, inf = 0, q2 = 0, medio = 0, n = 0;
+    for (const riga of String(testo || '').split(/\n/)) {
+      if (!riga.trim()) continue;
+      const m = /^\s*([+-])?\s*(\d+(?:[.,]\d+)?)(?:\s+(.*)|(\s*(?:±|[a-zA-Z]).*))?$/.exec(riga); if (!m) return { errore: 'Riga non capita: "' + riga.trim() + '". Scrivi per esempio 50 ±0,1 oppure -20 h9.' };
+      const s = m[1] === '-' ? -1 : 1, v = O.num(m[2]), t = O.leggiTolleranza(v, m[3] || m[4] || ''); if (t.errore) return { errore: riga.trim() + ': ' + t.errore };
+      const a = s > 0 ? t.sup : -t.inf, b = s > 0 ? t.inf : -t.sup; nom += s * v; sup += a; inf += b; medio += (a + b) / 2; q2 += Math.pow((a - b) / 2, 2); n++;
+    }
+    if (n < 2) return { errore: 'Scrivi almeno due quote, una per riga.' };
+    const c = nom + medio, d = Math.sqrt(q2); return { n, nominale: r3(nom), max: r3(nom + sup), min: r3(nom + inf), probMax: r3(c + d), probMin: r3(c - d) };
+  }
+  /** Bonta di una serie di misure: media, scarto tipo, Cp, Cpk, quanto correggere. */
+  function capacita(testo, nominale, toll) {
+    const L = String(testo || '').split(/[\s;]+/).filter(Boolean).map(x => O.num(x)); if (L.some(x => !isFinite(x))) return { errore: 'Una misura non è un numero: scrivile separate da uno spazio o una per riga.' };
+    if (L.length < 5) return { errore: 'Scrivi almeno 5 misure (meglio 25 o più).' };
+    const t = O.leggiTolleranza(nominale, toll); if (t.errore) return { errore: t.errore }; if (!(t.sup > t.inf)) return { errore: 'Scrivi la tolleranza: H7, ±0,05 oppure +0,1 -0,05.' };
+    const n = L.length, su = nominale + t.sup, giu = nominale + t.inf, media = L.reduce((a, x) => a + x, 0) / n, s = Math.sqrt(L.reduce((a, x) => a + (x - media) * (x - media), 0) / (n - 1));
+    const zero = s < 1e-9, cp = zero ? Infinity : (su - giu) / (6 * s), cpk = zero ? (media <= su && media >= giu ? Infinity : -Infinity) : Math.min(su - media, media - giu) / (3 * s);
+    return { n, media, s, min: Math.min(...L), max: Math.max(...L), su, giu, cp, cpk, sposta: (su + giu) / 2 - media, fuori: L.filter(x => x > su + 1e-9 || x < giu - 1e-9).length, stato: cpk >= 1.33 ? 'buona' : cpk >= 1 ? 'limite' : 'scarsa' };
+  }
+  /**
+   * Preventivo: prezzo a pezzo per una quantita. c = {kg, prezzoKg, ciclo (min), attrezz (min per il lotto), oraria, utensili, esterne (euro a pezzo), scarto (%), ricarico (%)}.
+   * I costi del pezzo crescono con lo scarto; l'attrezzaggio si divide per i pezzi buoni.
+   */
+  function preventivo(c, pezzi) {
+    const p = x => { const v = O.num(x); return v > 0 ? v : 0; }, n = Math.max(1, Math.round(p(pezzi)) || 1), scarto = Math.min(90, p(c.scarto));
+    const materiale = p(c.kg) * p(c.prezzoKg), lavoro = p(c.ciclo) / 60 * p(c.oraria), attrezzaggio = p(c.attrezz) / 60 * p(c.oraria) / n, altro = p(c.utensili) + p(c.esterne);
+    const persi = (materiale + lavoro + altro) * (1 / (1 - scarto / 100) - 1), costo = materiale + lavoro + altro + persi + attrezzaggio, prezzo = costo * (1 + p(c.ricarico) / 100);
+    return { pezzi: n, materiale, lavoro, attrezzaggio, altro, persi, costo, prezzo, totale: prezzo * n, ore: (p(c.ciclo) * n / (1 - scarto / 100) + p(c.attrezz)) / 60 };
+  }
+
+  Object.assign(O, { fresaSfera, truciolo, catenaQuote, capacita, preventivo, treFili, medio6g, eccentrico, poligonoDalTondo, coppiaVite, centroTrePunti, storto, taglioBarre, CASI_CORRETTORE: CASI, correttore, conicita, puntiRipartenza, puntoPrima, ripartiDa, contaPezzo, statoSerie, pezziPerTagliente });
   if (typeof module !== 'undefined' && module.exports) module.exports = O;
 })(typeof self !== 'undefined' ? self : this);

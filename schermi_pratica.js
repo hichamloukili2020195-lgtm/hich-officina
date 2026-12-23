@@ -152,6 +152,90 @@
     }
   };
 
+  // ----- modifica in blocco -----
+  const COSE = [['specchia', 'Specchia (pezzo destro o sinistro)'], ['sposta', 'Sposta lo zero'], ['ruota', 'Ruota'], ['taglio', 'Giri e avanzamenti in %'], ['utensile', 'Cambia numero utensile'], ['righe', 'Righe N']];
+  A.schermi.trasforma = {
+    titolo: 'Modifica in blocco',
+    render(m) {
+      const v = A.sezione('trasforma'), P = A.param.trasforma;
+      if (!P) { scegliProgramma(m, 'Cambia tutto il programma in un colpo: specchio, spostamento, rotazione, percentuale di giri e avanzamenti, numero utensile, righe N. L\'app controlla che i movimenti tornino.', 'tra-usa', () => true, P2 => { A.param.trasforma = P2; A.salva(); A.ridisegna(); }); return; }
+      const tornio = P.modo === 'tornio' || P.modo !== 'fresa' && O.eseguiISO(P.testo, { modo: 'auto' }).modo === 'tornio', cose = tornio ? COSE.filter(c => !/specchia|ruota/.test(c[0])) : COSE;
+      if (!cose.some(c => c[0] === v.cosa)) v.cosa = cose[0][0];
+      m.appendChild(el('div', { class: 'pulsanti' }, [el('span', { class: 'sez', style: 'flex:1;margin:0;align-self:center', testo: P.nome || 'Programma' }),
+        el('button', { class: 'pul sec', style: 'flex:0 0 auto;width:auto', testo: 'Cambia programma', onclick: () => { A.param.trasforma = null; A.ridisegna(); } })]));
+      if ((P.fatte || []).length) m.appendChild(A.info('Già fatto: ' + esc(P.fatte.join(', ')) + '.'));
+      const pan = el('div', { class: 'pannello' }), esito = el('div', { id: 'tra-esito' }); m.append(pan, esito);
+      const e = q => x => x.cosa === q, prima = P.testo.split('\n'); let attesa = 0;
+      const fai = () => {
+        esito.innerHTML = '';
+        const r = O.modificaBlocco(P.testo, Object.assign({ modo: tornio ? 'tornio' : 'fresa', nmax: tornio ? A.imp().nmaxTornio : A.imp().nmaxFresa }, v));
+        if (r.errore) { esito.appendChild(A.info(esc(r.errore), 'avviso')); return; }
+        esito.appendChild(A.griglia([['Righe cambiate', String(r.cambiate.length), 'su ' + r.righe.length], ['Tempo di lavoro', fmt(r.tempo, 1), 'min, prima ' + fmt(r.tempoPrima, 1)]]));
+        esito.appendChild(el('div', { class: 'esito grande buona', testo: 'Controllato: i movimenti tornano.' }));
+        r.avvisi.forEach(t => esito.appendChild(A.info(esc(t), 'avviso')));
+        const es = r.cambiate.slice(0, 40);
+        esito.appendChild(el('div', { class: 'pannello', style: 'padding:4px 8px', id: 'tra-righe', html: '<div class="scorri"><table><tr><th>Riga</th><th>Prima</th><th>Dopo</th></tr>' + es.map(i => '<tr><td>' + (i + 1) + '</td><td>' + esc(prima[i]) + '</td><td>' + esc(r.righe[i]) + '</td></tr>').join('') + '</table></div>' + (r.cambiate.length > es.length ? '<p class="leggenda">Altre ' + (r.cambiate.length - es.length) + ' righe cambiate.</p>' : '') }));
+        const tipo = tornio ? 'tornio' : 'fresa';
+        esito.append(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul', id: 'tra-apri', html: A.icona('codice') + 'Apri il programma', onclick: () => { A.param.listato = { righe: r.righe, iso: r.righe.slice(), nome: P.nome || 'O0001', tipo, avvisi: r.avvisi }; A.vai('listato'); } }),
+          el('button', { class: 'pul sec', testo: 'Simula', onclick: () => { A.param.sim = { testo: r.righe.join('\n'), modo: tipo, titolo: P.nome }; A.vai('simula'); } })]),
+          el('div', { class: 'pulsanti' }, [el('button', { class: 'pul sec', id: 'tra-ancora', html: A.icona('piu') + 'Tieni e fai un\'altra modifica', onclick: () => { A.param.trasforma = { testo: r.righe.join('\n'), nome: P.nome, modo: tipo, fatte: (P.fatte || []).concat(COSE.find(c => c[0] === v.cosa)[1]) }; A.ridisegna(); } })]));
+      };
+      const f = A.modulo(pan, [{ id: 'cosa', et: 'Cosa cambiare', tipo: 'scelta', scelte: cose },
+        { id: 'asse', et: 'Specchia', tipo: 'scelta', scelte: [['X', 'Destra e sinistra (X cambia segno)'], ['Y', 'Sopra e sotto (Y cambia segno)']], se: e('specchia') }, { id: 'c', et: 'Intorno alla quota', sub: '0 = intorno allo zero pezzo', u: 'mm', v: 0, se: e('specchia') },
+        { id: 'dx', et: 'X', sub: tornio ? 'sul diametro' : '', u: 'mm', v: 0, se: e('sposta') }, { id: 'dy', et: 'Y', u: 'mm', v: 0, se: x => !tornio && x.cosa === 'sposta' }, { id: 'dz', et: 'Z', u: 'mm', v: 0, se: e('sposta') },
+        { id: 'gradi', et: 'Ruota di', sub: 'antiorario, intorno allo zero pezzo', tipo: 'scelta', scelte: [['90', '90°'], ['180', '180°'], ['270', '270° (90° orario)']], se: e('ruota') },
+        { id: 'kf', et: 'Avanzamenti', sub: '100 = come adesso', u: '%', v: 100, se: e('taglio') }, { id: 'ks', et: 'Giri', sub: '100 = come adesso', u: '%', v: 100, se: e('taglio') },
+        { id: 'da', et: 'Numero di adesso', u: 'T', v: 1, se: e('utensile') }, { id: 'a', et: 'Numero nuovo', u: 'T', v: '', se: e('utensile') },
+        { id: 'come', et: 'Numeri di riga', tipo: 'scelta', scelte: [['metti', 'Metti N10, N20...'], ['togli', 'Togli i numeri N']], se: e('righe') }, { id: 'passo', et: 'Di quanto in quanto', v: 10, se: x => x.cosa === 'righe' && x.come !== 'togli' }],
+      v, () => { if (f) f.aggiorna(); clearTimeout(attesa); attesa = setTimeout(fai, 120); });
+      fai();
+    }
+  };
+
+  // ----- costo del pezzo -----
+  A.schermi.costo = {
+    titolo: 'Costo del pezzo',
+    render(m) {
+      const v = A.sezione('costo'), pan = el('div', { class: 'pannello' }), p2 = el('div', { class: 'pannello' }), p3 = el('div', { class: 'pannello' }), esito = el('div', { id: 'cos-esito' });
+      if (v.oraria === undefined) v.oraria = String(A.imp().costoOra || 60);
+      const eu = x => x.toLocaleString(window.Lingua ? window.Lingua.locale() : 'it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: false }), euro = x => eu(x) + ' €';
+      const conti = () => {
+        const n = A.numeri(v), kg = O.peso(v.forma || 'tondo', n, n.rho), c = Object.assign({}, v, { kg });
+        return { kg, c, r: O.preventivo(c, v.pezzi) };
+      };
+      const fai = () => {
+        const { kg, c, r } = conti(); esito.innerHTML = '';
+        esito.appendChild(A.misuratore('Prezzo a pezzo', eu(r.prezzo), '€'));
+        esito.appendChild(A.griglia([['Totale', eu(r.totale), '€ per ' + r.pezzi], ['Costo vivo', eu(r.costo), '€ a pezzo'], ['Materiale', eu(r.materiale), kg > 0 ? '€, ' + fmt(kg, kg < 10 ? 3 : 1) + ' kg' : '€'], ['Lavorazione', eu(r.lavoro), '€'], ['Attrezzaggio', eu(r.attrezzaggio), '€ a pezzo'], r.altro ? ['Utensili ed esterni', eu(r.altro), '€'] : null, r.persi ? ['Scarto', eu(r.persi), '€'] : null, ['Ore macchina', fmt(r.ore, 1), 'h']]));
+        const Q = [...new Set([1, 5, 10, 50, 100, 500, r.pezzi])].sort((a, b) => a - b);
+        esito.appendChild(el('div', { class: 'pannello', style: 'margin-top:10px;padding:4px 8px', html: '<div class="scorri"><table id="cos-tab"><tr><th>Pezzi</th><th>Prezzo a pezzo</th><th>Totale</th></tr>' + Q.map(q => { const x = O.preventivo(c, q); return '<tr' + (q === r.pezzi ? ' style="font-weight:700"' : '') + '><td>' + q + '</td><td>' + euro(x.prezzo) + '</td><td>' + euro(x.totale) + '</td></tr>'; }).join('') + '</table></div>' }));
+      };
+      const F = [];
+      const cambia = () => { F.forEach(f => f && f.aggiorna()); fai(); };
+      m.append(esito, el('div', { class: 'sez', testo: 'Tempi e quantità' }), pan);
+      const usa = (testo, tipo) => { const R = O.eseguiISO(testo, { modo: tipo === 'tornio' ? 'tornio' : 'fresa' }); if (!(R.tempo > 0)) { A.avviso('Da questo programma non riesco a leggere il tempo'); return; } const t = R.tempo + 0.2 * new Set(R.utensili.map(u => u.t)).size; F[0].metti('ciclo', String(Math.round(t * 10) / 10)); v.ciclo = String(Math.round(t * 10) / 10); A.salva(); cambia(); A.avviso('Tempo preso dal programma'); };
+      F.push(A.modulo(pan, [{ id: 'pezzi', et: 'Pezzi', v: 10 }, { id: 'ciclo', et: 'Tempo per pezzo', sub: 'col carico e lo scarico', u: 'min', v: 5 }, { id: 'attrezz', et: 'Attrezzaggio', sub: 'una volta per tutto il lotto', u: 'min', v: 60 }, { id: 'oraria', et: 'Costo orario', u: '€/h' }], v, cambia));
+      const salvati = (A.mem.salvati || []).slice(0, 30);
+      if (salvati.length) {
+        const sel = el('select', { id: 'cos-prog', 'aria-label': 'Prendi il tempo da un programma salvato' }, [el('option', { value: '', testo: 'Prendi il tempo da un programma salvato' })].concat(salvati.map((p, i) => el('option', { value: String(i), testo: p.nome + (p.titolo ? ' · ' + p.titolo : '') }))));
+        sel.addEventListener('change', () => { const p = salvati[Number(sel.value)]; if (sel.value !== '' && p) usa((p.iso || p.righe).join('\n'), p.tipo); sel.value = ''; });
+        pan.after(el('div', { class: 'pannello' }, [el('div', { class: 'riga-campo' }, [sel])]));
+      }
+      m.append(el('div', { class: 'sez', testo: 'Materiale' }), p2, el('div', { class: 'sez', testo: 'Altri costi' }), p3);
+      const fo = q => x => (x.forma || 'tondo') === q;
+      F.push(A.modulo(p2, [{ id: 'mat', et: 'Materiale', tipo: 'scelta', scelte: () => A.sceltaMateriali('— scegli —') }, { id: 'forma', et: 'Grezzo', tipo: 'scelta', scelte: [['tondo', 'Tondo'], ['tubo', 'Tubo'], ['piatto', 'Piatto / blocco'], ['esagono', 'Esagono']] },
+        { id: 'd', et: 'Diametro', u: 'mm', v: 50, se: x => fo('tondo')(x) || fo('tubo')(x) }, { id: 'di', et: 'Diametro interno', u: 'mm', v: 30, se: fo('tubo') }, { id: 'a', et: 'Larghezza', u: 'mm', v: 100, se: fo('piatto') }, { id: 'b', et: 'Spessore', u: 'mm', v: 20, se: fo('piatto') }, { id: 's', et: 'Chiave (su piani)', u: 'mm', v: 30, se: fo('esagono') },
+        { id: 'l', et: 'Lunghezza', sub: 'col taglio e il sovrametallo', u: 'mm', v: 60 }, { id: 'rho', et: 'Densità', u: 'kg/dm³', v: 7.85 }, { id: 'prezzoKg', et: 'Prezzo del materiale', u: '€/kg', v: 2 }], v, id => { if (id === 'mat') { const mt = v.mat !== '' ? A.materiale(v.mat) : null; if (mt && mt.rho > 0) F[1].metti('rho', String(mt.rho)); } cambia(); }));
+      F.push(A.modulo(p3, [{ id: 'utensili', et: 'Utensili consumati', u: '€ a pezzo', v: 0.5 }, { id: 'esterne', et: 'Lavori esterni', sub: 'trattamento, rettifica...', u: '€ a pezzo', v: 0 }, { id: 'scarto', et: 'Scarto previsto', u: '%', v: 2 }, { id: 'ricarico', et: 'Ricarico', sub: 'guadagno e spese generali', u: '%', v: 20 }], v, cambia));
+      m.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul sec', id: 'cos-invia', html: A.icona('condividi') + 'Condividi', onclick: () => {
+        const { kg, r } = conti(), T = x => (window.Lingua ? window.Lingua.tx(x) : x);
+        A.condividi('costo-pezzo.txt', [T('Pezzi') + ': ' + r.pezzi, T('Prezzo a pezzo') + ': ' + euro(r.prezzo), T('Totale') + ': ' + euro(r.totale), T('Materiale') + ': ' + euro(r.materiale) + (kg > 0 ? ' (' + fmt(kg, 3) + ' kg)' : ''), T('Lavorazione') + ': ' + euro(r.lavoro), T('Attrezzaggio') + ': ' + euro(r.attrezzaggio)].join('\n'));
+      } })]));
+      m.appendChild(A.info('Stima da controllare: il prezzo del materiale e il costo orario sono i tuoi.'));
+      fai();
+    }
+  };
+
   // ----- problemi e rimedi -----
   A.schermi.rimedi = {
     titolo: 'Problemi e rimedi',

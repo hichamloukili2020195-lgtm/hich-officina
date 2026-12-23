@@ -2442,10 +2442,38 @@ prova('più pezzi sulla tavola: griglia e origini, stessi tagli, un cambio per u
   assert.ok(n >= 6);
   // il primo rapido senza Y: ogni pezzo la riscrive, l'utensile arriva da un altro pezzo; i giri cambiati dentro si rimettono
   const t = 'O7 (PROVA)\nG21 G90 G54\nT1 M6\nS900 M3\nG0 X0 Y5.\nG43 H1 Z50.\nG1 Z-1. F100\nS1200 M3\nG1 X10.\nG0 Z50.\nM5\nT2 M6\nS500 M3\nG0 X20.\nG43 H2 Z50.\nG1 Z-2. F80\nG0 Z20.\nM5\nM30', r = O.ripetiPezzi(t, { come: 'griglia', nx: 2, ny: 1, px: 40 });
-  assert.ok(!r.errore, r.errore); const q = r.righe.join('\n'); assert.ok(/G0 Y5\. X60\./.test(q) && /\(PEZZO 2\)\nS900 M3\nG0 X40\. Y5\./.test(q) && /\(PEZZO 2\)\nG0 Z50\.\nG0 Y5\. X60/.test(q), q); assert.strictEqual(r.righe[0], 'O7 (2 PEZZI PROVA)');
+  assert.ok(!r.errore, r.errore); const q = r.righe.join('\n'); assert.ok(/G0 Y5\. X60\./.test(q) && /\(PEZZO 2\)\nS900 M3\nG0 X40 Y5\./.test(q) && /\(PEZZO 2\)\nG0 Z50\.\nG0 Y5\. X60/.test(q), q); assert.strictEqual(r.righe[0], 'O7 (2 PEZZI PROVA)');
   const e = (x, o) => O.ripetiPezzi(x, o || { nx: 2, px: 50 }).errore || '';
   assert.ok(/G68/.test(e(t.replace('G1 X10.', 'G68 R10.\nG1 X10.'))) && /variabili/.test(e(t.replace('X10.', 'X#1'))) && /almeno 2/.test(e(t, { nx: 1, ny: 1 })) && /G59/.test(e(t, { come: 'origini', n: 7 })) && /passo in X/.test(e(t, { nx: 2 })) && /M30/.test(e(t.replace('M30', ''))) && /G91/.test(e(t.replace('G1 X10.', 'G91 G1 X10.\nG90'))));
   O.ripetiPezzi('G21 G90 G54\nT1 M6\nS900 M3\nG43 H1\nG0 X0 Y0\nG1 Z-1. F100\nM30', { nx: 2, px: 50 });   // nessun movimento prima del G43
   assert.ok(/può toccare/.test(O.ripetiPezzi(t, { nx: 2, px: 5 }).avvisi[0]));
+});
+// ===== 2.70.0 =====
+prova('modifica in blocco: su tutti i lavori i movimenti tornano, senza segnalazioni', () => {
+  O.MODELLI_LAVORO.forEach(M => {
+    const P = O.proponiLavoro(Object.assign({ modo: M.modo, scelte: {} }, M.dati()), { mat: MT67, tab: [], nmax: 3000 }), r = O.programmaLavoro(P, {}, { num: 1, nome: 'P' }).righe, t = r.join('\n'), T = Number(/T(\d+)/.exec(t)[1].slice(0, 2)), C = [{ cosa: 'sposta', dx: '10,5', dy: -3, dz: -2 }, { cosa: 'taglio', kf: 80, ks: 90 }, { cosa: 'utensile', da: T, a: 21 }, { cosa: 'righe', come: 'metti', passo: 10 }];
+    if (M.modo === 'fresa') C.push({ cosa: 'specchia', asse: 'X' }, { cosa: 'specchia', asse: 'Y', c: 30 }, { cosa: 'ruota', gradi: 90 }, { cosa: 'ruota', gradi: 180 }, { cosa: 'ruota', gradi: 270 });
+    C.forEach(o => { const x = O.modificaBlocco(t, Object.assign({ modo: M.modo }, o)), n = M.id + ' ' + JSON.stringify(o); assert.ok(!x.errore, n + ' ' + x.errore); assert.ok(x.cambiate.length, n); assert.ok(!O.controllaISO(x.righe.join('\n'), { modo: M.modo }).segnalazioni.some(q => q.livello === 'errore'), n); });
+    // andata e ritorno: due specchi, quattro quarti di giro, N messi e tolti
+    if (M.modo === 'fresa') { const g = (q, o) => O.modificaBlocco(q, Object.assign({ modo: 'fresa' }, o)).righe.join('\n'), m = { cosa: 'specchia', asse: 'X' }, q = { cosa: 'ruota', gradi: 90 }, z = x => x.replace(/-0\./g, '0.'), par = x => z(x).split('\n').map(l => l.split(' ').sort().join(' ')).join('\n');
+      assert.strictEqual(z(g(g(t, m), m)), z(t)); assert.strictEqual(par(g(g(g(g(t, q), q), q), q)), par(t)); assert.strictEqual(g(g(t, { cosa: 'righe', come: 'metti' }), { cosa: 'righe', come: 'togli' }), t); }
+  });
+});
+prova('modifica in blocco: archi, correzione, maschi, punto decimale, casi rifiutati', () => {
+  const f = (t, o, modo) => O.modificaBlocco(t, Object.assign({ modo: modo || 'fresa' }, o)), T = 'G21 G90 G54\nT2 M6\nS1000 M3\nG0 X10 Y0 (X10 T2)\nG43 H2 Z5.\nG1 Z-1. F100\nG1 G41 D2 X20. F150.5\nG3 X30. Y10. I0. J10.\nG4 X0.5\nG1 G40 X40.\nG0 Z5.\nG98 G84 X5. Y5. Z-10. R2. F1250\nG80\nG91 G28 Z0.\nM30';
+  const s = f(T, { cosa: 'specchia', asse: 'X' }).righe; assert.ok(s.includes('G0 X-10 Y0 (X10 T2)') && s.includes('G1 G42 D2 X-20. F150.5') && s.includes('G2 X-30. Y10. I0. J10.') && s.includes('G4 X0.5') && s.includes('G91 G28 Z0.'), s.join('\n'));
+  const c = f(T, { cosa: 'taglio', kf: 50, ks: 120 }).righe; assert.ok(c.includes('S1200 M3') && c.includes('G98 G84 X5. Y5. Z-10. R2. F1500') && c.includes('G1 Z-1. F50') && c.includes('G1 G41 D2 X20. F75.25'), c.join('\n'));
+  const m = f(T, { cosa: 'taglio', kf: 100, ks: 200, nmax: 1500 }); assert.ok(m.righe.includes('S1500 M3') && /Giri fermati/.test(m.avvisi[0]) && m.righe.some(r => /G84.*F1875/.test(r)));
+  const u = f(T, { cosa: 'utensile', da: 2, a: 12 }).righe; assert.ok(u.includes('T12 M6') && u.includes('G43 H12 Z5.') && u.includes('G1 G41 D12 X20. F150.5') && u.includes('G0 X10 Y0 (X10 T12)'));
+  assert.ok(/libero/.test(f(T + '\nT3 M6', { cosa: 'utensile', da: 2, a: 2 }).errore) && /non c'è/.test(f(T, { cosa: 'utensile', da: 9, a: 3 }).errore) && /G68/.test(f(T.replace('G80', 'G80\nG68 R10.'), { cosa: 'specchia', asse: 'X' }).errore) && /variabili/.test(f(T.replace('X40.', 'X#1'), { cosa: 'sposta', dx: 1 }).errore) && /percentuali/.test(f(T, { cosa: 'taglio', kf: 0, ks: 100 }).errore));
+  const L = 'G21 G99\nT0303\nG97 S500 M3\nG0 X22. Z5.\nG76 P020060 Q100 R0.05\nG76 X16.93 Z-20. P1534 Q300 F2.5\nG0 X50. Z50.\nM30', l = f(L, { cosa: 'taglio', kf: 50, ks: 80 }, 'tornio').righe; assert.ok(l.includes('S400 M3') || l.includes('G97 S400 M3')); assert.ok(l.includes('G76 X16.93 Z-20. P1534 Q300 F2.5'), 'il passo del filetto non cambia');
+  assert.ok(f(L, { cosa: 'utensile', da: 3, a: 8 }, 'tornio').righe.includes('T0808') && /fresa/.test(f(L, { cosa: 'specchia' }, 'tornio').errore) && /richiama/.test(f('G71 U2. R1.\nG71 P10 Q20 U0.5 F0.2\nN10 G0 X10.\nN20 G1 Z-5.\nM30', { cosa: 'righe', come: 'togli' }, 'tornio').errore));
+});
+prova('calcoli nuovi: sfera, truciolo, catena di quote, Cp e Cpk, preventivo', () => {
+  const s = O.fresaSfera(10, 0.5, 0.4, 0.005); vicino(s.dEff, 4.3589, 1e-3); vicino(s.cresta, 0.0040016, 1e-6); vicino(s.passo, 0.44710, 1e-4); assert.strictEqual(O.fresaSfera(10, 6).dEff, 10); assert.ok(O.fresaSfera(10, 1, 12).errore);
+  const t = O.truciolo(10, 1, 0.05); vicino(t.k, 1.66667, 1e-4); vicino(t.fz, 0.083333, 1e-5); assert.strictEqual(O.truciolo(10, 5, 0.05).k, 1); assert.strictEqual(O.truciolo(10, 12, 0.05), null);
+  const c = O.catenaQuote('80 ±0,1\n-25 ±0,05\n-30 h9'); assert.deepStrictEqual([c.nominale, c.max, c.min], [25, 25.202, 24.85]); assert.ok(c.probMax < c.max && c.probMin > c.min); assert.ok(O.catenaQuote('abc\n2').errore && O.catenaQuote('5').errore); assert.strictEqual(O.catenaQuote('10 +0,1 -0,2\n+5').min, 14.8);
+  const k = O.capacita('9,9 10 10,1 10 10', 10, '±0,3'); vicino(k.media, 10, 1e-9); vicino(k.s, 0.0707107, 1e-6); vicino(k.cp, 1.41421, 1e-4); assert.strictEqual(k.stato, 'buona'); assert.strictEqual(O.capacita('1 1 1 1 1', 1, 'H7').cpk, Infinity); assert.ok(O.capacita('1 2', 1, 'H7').errore && O.capacita('1 2 3 4 x', 1, 'H7').errore && O.capacita('1 2 3 4 5', 1, '').errore);
+  const p = O.preventivo({ kg: 1, prezzoKg: '2,5', ciclo: 6, attrezz: 60, oraria: 60, utensili: 0.5, esterne: 0, scarto: 0, ricarico: 20 }, 10); vicino(p.materiale, 2.5); vicino(p.lavoro, 6); vicino(p.attrezzaggio, 6); vicino(p.costo, 15); vicino(p.prezzo, 18); vicino(p.totale, 180); assert.ok(isFinite(O.preventivo({}, '').prezzo) && O.preventivo({ kg: NaN, ciclo: 5, oraria: 60, scarto: 50 }, 1).persi === 5);
 });
 console.log(process.exitCode ? 'PROVE FALLITE' : 'OK ' + n + ' prove');

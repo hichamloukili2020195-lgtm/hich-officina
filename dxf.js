@@ -58,7 +58,7 @@
       if (!q) return;
       if (!q.chiuso && q.v.length === 2 && !q.v[0].b) { g(0, 'LINE'); g(8, L); g(10, f4(q.v[0].x)); g(20, f4(q.v[0].y)); g(30, 0); g(11, f4(q.v[1].x)); g(21, f4(q.v[1].y)); g(31, 0); return; }
       g(0, 'POLYLINE'); g(8, L); g(66, 1); g(10, 0); g(20, 0); g(30, 0); g(70, q.chiuso ? 1 : 0);
-      q.v.forEach(p => { g(0, 'VERTEX'); g(8, L); g(10, f4(p.x)); g(20, f4(p.y)); g(30, 0); if (p.b) g(42, f4(p.b)); });
+      q.v.forEach(p => { g(0, 'VERTEX'); g(8, L); g(10, f4(p.x)); g(20, f4(p.y)); g(30, 0); if (p.b) g(42, String(Math.round(p.b * 1e8) / 1e8)); });
       g(0, 'SEQEND'); g(8, L);
     });
     g(0, 'ENDSEC'); g(0, 'EOF');

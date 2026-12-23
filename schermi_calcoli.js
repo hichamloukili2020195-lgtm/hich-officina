@@ -290,6 +290,49 @@
           html: '<div class="scorri"><table><tr><th>Barre</th><th>Tagli</th><th>Avanzo</th></tr>' + G.map(q => '<tr><td>' + q.n + '</td><td style="white-space:normal">' + q.t + '</td><td>' + fmt(q.a, 0) + ' mm</td></tr>').join('') + '</table></div>' };
       },
       nota: 'Prima i pezzi lunghi, ognuno nella barra dove avanza meno: di solito è la soluzione migliore o a una barra dalla migliore.'
+    },
+    {
+      id: 'sfera', t: 'Fresa a sfera',
+      campi: [{ id: 'd', et: 'Diametro fresa', u: 'mm', v: 10 }, { id: 'ap', et: 'Profondità di passata', u: 'mm', v: 0.5 }, { id: 'ae', et: 'Passo laterale', u: 'mm', v: 0.4 }, { id: 'vc', et: 'Velocità di taglio Vc', u: 'm/min', v: 150 },
+        { id: 'h', et: 'Cresta voluta', sub: 'facoltativa: trova il passo', u: 'µm', v: 5 }],
+      calc(v) {
+        const r = O.fresaSfera(v.d, v.ap, v.ae, v.h / 1000); if (!r || r.errore) return r;
+        const n = r.dEff && v.vc > 0 ? v.vc * 1000 / (Math.PI * r.dEff) : NaN, max = A.imp().nmaxFresa;
+        return { gauge: r.dEff ? ['Diametro che taglia', fmt(r.dEff, 2), 'mm'] : null, ris: [n > 0 ? ['Giri per la Vc', fmt(Math.min(n, max), 0), 'giri/min'] : null, r.cresta >= 0 ? ['Cresta che resta', fmt(r.cresta * 1000, 1), 'µm'] : null, r.passo ? ['Passo per la cresta voluta', fmt(r.passo, 3), 'mm'] : null],
+          avviso: n > max ? 'Servirebbero ' + fmt(n, 0) + ' giri: la macchina arriva a ' + fmt(max, 0) + '. La Vc vera è ' + fmt(max * Math.PI * r.dEff / 1000, 0) + ' m/min.' : '' };
+      },
+      nota: 'Con poca profondità la sfera taglia vicino alla punta, su un diametro piccolo: i giri vanno calcolati su quello.'
+    },
+    {
+      id: 'truciolo', t: 'Passata laterale leggera',
+      campi: [{ id: 'd', et: 'Diametro fresa', u: 'mm', v: 10 }, { id: 'ae', et: 'Larghezza di passata', u: 'mm', v: 1 }, { id: 'fz', et: 'Spessore del truciolo voluto', sub: 'l\'avanzamento al dente della tabella', u: 'mm', v: 0.05 }, { id: 'z', et: 'Taglienti', u: 'z', v: 3 }, { id: 'n', et: 'Giri', u: 'giri/min', v: 5000 }],
+      calc(v) {
+        if (v.ae > v.d) return { errore: 'La passata è più larga della fresa.' };
+        const r = O.truciolo(v.d, v.ae, v.fz); if (!r) return null;
+        return { gauge: ['Avanzamento al dente', fmt(r.fz, 3), 'mm'], ris: [['Rispetto alla tabella', 'x ' + fmt(r.k, 2), ''], v.z > 0 && v.n > 0 ? ['Avanzamento', fmt(r.fz * v.z * v.n, 0), 'mm/min'] : null, ['Senza correzione il truciolo è', fmt(r.vero, 3), 'mm'], ['Angolo di presa', fmt(r.angolo, 0), '°']],
+          avviso: r.k > 3 ? 'Aumento molto grande: arrivaci per gradi e controlla rugosità e macchina.' : '' };
+      },
+      nota: 'Se la fresa prende meno di metà diametro il truciolo viene più sottile: la fresa striscia invece di tagliare. Si aumenta l\'avanzamento.'
+    },
+    {
+      id: 'catena', t: 'Catena di quote',
+      campi: [{ id: 'q', et: 'Quote, una per riga', sub: 'col meno quelle da togliere; tolleranza ±0,1 o h9', tipo: 'area', mono: true, righe: 5, v: '80 ±0,1\n-25 ±0,05\n-30 h9' }],
+      calc(v, g) {
+        const r = O.catenaQuote(g.q); if (r.errore) return r;
+        return { gauge: ['Quota che risulta', fmt(r.nominale, 3), 'mm'], ris: [['Massimo', fmt(r.max, 3), 'mm'], ['Minimo', fmt(r.min, 3), 'mm'], ['Campo in tutto', fmt(r.max - r.min, 3), 'mm'], ['Caso probabile', fmt(r.probMin, 3) + ' … ' + fmt(r.probMax, 3), 'mm']] };
+      },
+      nota: 'Massimo e minimo valgono sempre. Il caso probabile vale per le serie, quando le quote variano ognuna per conto suo.'
+    },
+    {
+      id: 'cpk', t: 'Bontà della serie (Cp e Cpk)',
+      campi: [{ id: 'nom', et: 'Quota nominale', u: 'mm', v: 30 }, { id: 'toll', et: 'Tolleranza', sub: 'h7, ±0,05 oppure +0,1 -0,05', tipo: 'testo', v: '±0,05' }, { id: 'mis', et: 'Misure prese', sub: 'separate da spazio o una per riga', tipo: 'area', mono: true, righe: 5, v: '30,01 30,02 29,99 30,00 30,01\n30,02 30,01 30,00 30,01 29,99' }],
+      calc(v, g) {
+        const r = O.capacita(g.mis, v.nom, g.toll); if (r.errore) return r;
+        const c = x => (x === Infinity ? '> 10' : x === -Infinity ? '< 0' : fmt(Math.min(x, 99), 2));
+        return { gauge: ['Cpk', c(r.cpk), r.stato === 'buona' ? 'buona' : r.stato === 'limite' ? 'al limite' : 'non basta'], ris: [['Cp', c(r.cp), ''], ['Media', fmt(r.media, 4), 'mm'], ['Scarto tipo', fmt(r.s, 4), 'mm'], ['Misure', String(r.n), 'da ' + fmt(r.min, 3) + ' a ' + fmt(r.max, 3)], ['Per centrare sposta di', (r.sposta > 0 ? '+' : '') + fmt(r.sposta, 4), 'mm'], ['Fuori tolleranza', String(r.fuori), '']],
+          avviso: r.stato === 'buona' ? '' : r.cp >= 1.33 ? 'La macchina è precisa ma la quota non è centrata: basta il correttore.' : 'Le misure variano troppo: guarda utensile, serraggio e temperatura prima del correttore.' };
+      },
+      nota: 'Cpk da 1,33 in su: serie sicura. Con meno di 25 misure il risultato è solo indicativo.'
     }
   ];
   function leggiPollici(s) {
@@ -345,11 +388,11 @@
   A.calcolatore = calcolatore;
 
   // i calcolatori divisi per gruppo: pochi tasti alla volta, tutti in vista
-  const GRUPPI = [['taglio', 'Taglio', ['utensile', 'fresa', 'tornio', 'foro', 'maschio', 'filetto', 'rugo', 'potenza', 'tempo']],
-    ['banco', 'Banco', ['treFili', 'eccentrico', 'chiave', 'seno', 'centro3', 'coppia', 'ingr', 'barre', 'peso']],
+  const GRUPPI = [['taglio', 'Taglio', ['utensile', 'fresa', 'tornio', 'foro', 'maschio', 'filetto', 'sfera', 'truciolo', 'rugo', 'potenza', 'tempo']],
+    ['banco', 'Banco', ['treFili', 'eccentrico', 'chiave', 'seno', 'centro3', 'coppia', 'ingr', 'barre', 'peso', 'catena', 'cpk']],
     ['geo', 'Geometria', ['triangolo', 'cono', 'cerchio', 'pollici', 'dilat']]];
   // sul tasto il nome corto, sopra i campi quello intero
-  const BREVE = { filetto: 'Filettatura', rugo: 'Rugosità', potenza: 'Potenza', tempo: 'Tempo', treFili: 'Tre fili', eccentrico: 'Eccentrico', chiave: 'Esagono', seno: 'Barra seno', centro3: 'Tre punti', coppia: 'Viti', ingr: 'Ingranaggi', barre: 'Barre', peso: 'Peso', triangolo: 'Triangolo', cerchio: 'Fori su cerchio', pollici: 'Pollici', dilat: 'Dilatazione' };
+  const BREVE = { filetto: 'Filettatura', rugo: 'Rugosità', sfera: 'Sfera', truciolo: 'Passata leggera', catena: 'Catena quote', cpk: 'Cp e Cpk', potenza: 'Potenza', tempo: 'Tempo', treFili: 'Tre fili', eccentrico: 'Eccentrico', chiave: 'Esagono', seno: 'Barra seno', centro3: 'Tre punti', coppia: 'Viti', ingr: 'Ingranaggi', barre: 'Barre', peso: 'Peso', triangolo: 'Triangolo', cerchio: 'Fori su cerchio', pollici: 'Pollici', dilat: 'Dilatazione' };
   const gruppoDi = id => (GRUPPI.find(g => g[2].includes(id)) || GRUPPI[0])[0];
   A.schermi.calcoli = {
     titolo: 'Calcolatrice di taglio',

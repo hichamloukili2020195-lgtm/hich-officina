@@ -2,6 +2,18 @@
 
 Hich-Officina: una voce per versione, la piu recente in alto.
 
+## 2.70.0 - Modifica in blocco, costo del pezzo e calcoli per la serie
+**Errori corretti**
+- Una copia di sicurezza rovinata, o una memoria del telefono danneggiata, poteva rompere le schermate, anche la home, senza rimedio. Ora i dati che non tornano si scartano e il resto si salva.
+- DXF: gli archi molto larghi si salvavano con il raggio arrotondato (differenze di qualche centesimo).
+- Più pezzi sulla tavola: i numeri scritti senza punto restano senza punto, perché certe macchine leggono X50 e X50. in modo diverso.
+**Novità**
+- Modifica in blocco (Controlla, o dal listato): specchia per il pezzo destro o sinistro, sposta lo zero, ruota, giri e avanzamenti in percentuale, numero utensile, righe N. L'app simula prima e dopo e controlla che i movimenti tornino; i filetti restano al passo giusto.
+- Costo del pezzo (Calcola): materiale dal peso, tempo anche da un programma salvato, attrezzaggio, scarto e ricarico, con la tabella dei prezzi per quantità.
+- Calcolatrice: fresa a sfera (diametro che taglia e cresta), passata laterale leggera, catena di quote, Cp e Cpk della serie.
+- Prove: memoria rovinata a caso su tutte le schermate, file DXF a caso.
+- Non provato: telefono vero, macchina reale.
+
 ## 2.69.0 - Più pezzi sulla tavola e linguaggi delle macchine corretti
 **Errori corretti** (importante: chi usa i programmi nel linguaggio a dialogo o a cicli li rifaccia)
 - Linguaggio a dialogo: gli archi si perdevano e la correzione raggio usciva sempre R0. Ora ci sono archi, eliche e RL/RR; dopo il cambio utensile le quote si riscrivono e i fori partono dalla quota giusta.
