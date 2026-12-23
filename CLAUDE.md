@@ -39,7 +39,7 @@ manuale. Rispondi in modo breve.
   (`prove/tappeto.js`: migliaia di combinazioni, senza NaN e senza segnalazioni), pezzi a caso (`prove/pezzi.js [quanti] [seme]`:
   programma simulato e confrontato col disegno), disegni del CAD a caso (`prove/disegni.js`), programmi scritti a mano a caso
   (`prove/mano.js`), programmi rovinati (`prove/rovinati.js`), file DXF a caso
-  (`prove/dxf.js`), curve e blocchi dei DXF (`prove/curve.js`), entrate nei profili chiusi (`prove/entrate.js`), memoria del telefono rovinata (`prove/memoria.js [seme] [secondi]`), interfaccia toccata a caso (`prove/scimmia.js [seme] [secondi]`), interfaccia (`prove/ui.js`, serve il
+  (`prove/dxf.js`), curve e blocchi dei DXF (`prove/curve.js`), entrate nei profili chiusi (`prove/entrate.js`), fresa contro pareti e isole (`prove/affondi.js`), memoria del telefono rovinata (`prove/memoria.js [seme] [secondi]`), interfaccia toccata a caso (`prove/scimmia.js [seme] [secondi]`), interfaccia (`prove/ui.js`, serve il
   browser di prova gia installato: se manca viene saltata).
 - `prove/ritraduci.js` rilegge i linguaggi delle macchine e confronta ogni movimento con l'ISO (lo usano pezzi, disegni, mano e prove).
 - Il lavoro automatico dell'APK lancia tutte le prove: se una fallisce non si costruisce l'APK.

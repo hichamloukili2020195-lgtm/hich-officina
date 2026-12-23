@@ -2024,6 +2024,13 @@ const server = http.createServer((q, r) => {
     ok(await pg.evaluate(() => { const S = App.cadStato.S; return S.entita.map(e => e.tipo + ':' + e.layer).join() === 'poli:Tasca,cerchio:Fori,cerchio:Fori,poli:Aiuto' && S.nascosti.join() === 'Aiuto'; }), 'DXF importato al posto del disegno di prova');
     ok(await pg.evaluate(() => { const n = document.querySelector('#cad-dxf-note'); return !n.hidden && /TEXT/.test(n.textContent) && /Aiuto/.test(n.textContent) && document.documentElement.scrollWidth <= innerWidth; }), 'note del DXF');
     await pg.evaluate(() => document.querySelector('#cad-dxf-note button').click()); ok(await pg.evaluate(() => document.querySelector('#cad-dxf-note').hidden), 'note chiuse');
+    // linee che quasi si toccano: un tasto le unisce; la fresa che passa e il tasto per usarla
+    const lin = (a, b, c, d) => gd(0, 'LINE', 8, 'P', 10, a, 20, b, 11, c, 21, d), aperto = gd(0, 'SECTION', 2, 'ENTITIES') + lin(200, 0, 240, 0) + lin(240.05, 0, 240, 30) + lin(240, 30.08, 200, 30) + lin(200, 29.95, 200, 0.04) + gd(0, 'ENDSEC', 0, 'EOF');
+    const [sc2] = await Promise.all([pg.waitForEvent('filechooser'), pg.evaluate(() => { App.cadStato.sel = null; App.cadStato.multi = []; App.cadStato.aggiorna(); document.querySelector('#cad-dxf-imp').click(); })]); await sc2.setFiles({ name: 'aperto.dxf', mimeType: 'application/dxf', buffer: Buffer.from(aperto) }); await pg.waitForTimeout(300);
+    ok(/quasi si toccano: 4/.test(await pg.evaluate(() => document.querySelector('#cad-dxf-note').textContent)), 'nota linee aperte'); await pg.evaluate(() => document.querySelector('#cad-dxf-chiudi').click()); await pg.waitForTimeout(150);
+    ok(await pg.evaluate(() => { const L = App.cadStato.S.entita.filter(e => e.layer === 'P'); return L.length === 1 && L[0].chiuso && L[0].punti.length === 4; }), 'profilo chiuso');
+    await pg.evaluate(() => { const e = App.cadStato.S.entita.find(x => x.layer === 'P'); e.punti.forEach(p => { p.raccordo = 3; }); e.lav = [{ op: 'contorno', lato: 'interno', prof: 3, d: 12 }]; App.cadStato.S.strum = 'sel'; App.cadStato.multi = []; App.cadStato.sel = e.id; App.cadStato.aggiorna(); }); await pg.waitForTimeout(500);
+    ok(/che passa: D6/.test(await pg.evaluate(() => document.querySelector('.cad-fresa-max').textContent)), 'fresa piu grande che passa'); await pg.evaluate(() => document.querySelector('.cad-fresa-max .chip').click()); await pg.waitForTimeout(100); ok(await pg.evaluate(() => App.cadStato.S.entita.find(x => x.layer === 'P').lav[0].d === 6), 'usa la fresa che passa');
   }
 
   // ===== 2.39.0: parametri, tocca sul disegno, quota segmento, quote, PDF, PNG, QR =====

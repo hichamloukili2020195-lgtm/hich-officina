@@ -2508,6 +2508,38 @@ prova('entrata nei profili interni: mai nel materiale, avviso se la fresa e trop
   // il rettangolo di sempre non cambia: meta del lato lungo, entrata in diagonale
   const M = O.percorsoFresaProfilo(c([{ x: 0, y: 0 }, { x: 100, y: 0 }, { x: 100, y: 80 }, { x: 0, y: 80 }], 10)).mosse; assert.deepStrictEqual([M[0].x, M[0].y, M[3].x, M[3].y], [40, 10, 50, 0]);
   const e = { id: 1, tipo: 'poli', chiuso: true, punti: ell(20, 0.45), lav: [{ op: 'tasca', prof: 3 }] }, fin = l => O.pianificaCAD({ fz: 10, entita: [Object.assign({}, e, { lav: [l] })] }, { mat: MT67, tab: [], nmax: 8000 }).fasi.filter(f => f.op === 'profilo')[0].c.d;
-  assert.ok(fin({ op: 'tasca', prof: 3 }) <= 8.2 && fin({ op: 'contorno', prof: 3, lato: 'interno' }) <= 8.2 && fin({ op: 'contorno', prof: 3, lato: 'interno', d: 10 }) === 10);
+  assert.ok(fin({ op: 'tasca', prof: 3 }) <= 8.2 && fin({ op: 'contorno', prof: 3, lato: 'interno' }) <= 8.2 );
+  const no = O.pianificaCAD({ fz: 10, entita: [Object.assign({}, e, { lav: [{ op: 'contorno', prof: 3, lato: 'interno', d: 10 }] })] }, { mat: MT67, tab: [], nmax: 8000 }); assert.ok(/D10 non passa/.test(no.errore) && /Al massimo D8/.test(no.errore), no.errore);
+});
+// ===== 2.72.0: isole vicine, canali stretti =====
+prova('isole vicine alla parete: la fresa non morde, ripresa con una piu piccola, rifiuto con quella scritta a mano', () => {
+  const E = (cx, d) => [{ id: 1, tipo: 'rett', x0: 0, y0: 0, x1: 80, y1: 60, r: 8, lav: [Object.assign({ op: 'tasca', prof: 3 }, d ? { d } : {})] }, { id: 2, tipo: 'cerchio', cx, cy: 30, r: 8, lav: [{ op: 'isola' }] }], pia = (cx, d) => O.pianificaCAD({ fz: 10, entita: E(cx, d) }, { mat: MT67, tab: [], nmax: 8000 });
+  const lontana = pia(40); assert.ok(!lontana.errore && lontana.fasi.length === 3 && lontana.fasi.every(f => f.c.d === 8));
+  const vicina = pia(13); assert.ok(!vicina.errore, vicina.errore); assert.deepStrictEqual(vicina.fasi.map(f => f.c.d), [8, 5, 5, 5]); assert.strictEqual(vicina.fasi[1].c.gia, 8); assert.ok(vicina.note.some(t => /dove la fresa D8 non passa si finisce con una D5/.test(t)), vicina.note.join());
+  const r = O.gcodeSequenza(vicina.fasi, { num: 1, nome: 'P' }); assert.ok(!r.errore && !r.avvisi.some(t => /Attenzione/.test(t)));
+  // la ripresa lavora solo accanto all'isola, non lungo tutte le pareti
+  O.eseguiISO(O.gcodeFresa('tascaLibera', vicina.fasi[1].c).righe.join('\n'), { modo: 'fresa' }).segmenti.filter(q => q.z < 0 || q.z0 < 0).forEach(q => assert.ok(q.x < 16 && q.y > 12 && q.y < 48, JSON.stringify([q.x, q.y])));
+  assert.ok(/D8 non passa.*Al massimo D5/.test(pia(13, 8).errore)); assert.ok(/nemmeno una da 1 mm/.test(pia(8.4).errore)); assert.ok(/esce dalla tasca/.test(pia(4).errore));
+  // una rientranza piu stretta della fresa in un contorno esterno
+  const cava = d => O.pianificaCAD({ fz: 10, entita: [{ id: 1, tipo: 'poli', chiuso: true, punti: [[0, 0], [80, 0], [80, 50], [46, 50], [46, 30], [40, 30], [40, 50], [0, 50]].map(p => ({ x: p[0], y: p[1] })), lav: [Object.assign({ op: 'contorno', lato: 'esterno', prof: 3 }, d ? { d } : {})] }] }, { mat: MT67, tab: [], nmax: 8000 });
+  assert.ok(cava().fasi[0].c.d <= 6 && cava(6).fasi[0].c.d === 6 && /Al massimo D6/.test(cava(10).errore));
+  // una riga che passa giusto sulla punta di un'isola
+  const M = O.pareti([[[69.4, 15.5], [75.9, 5.2], [79.6, 14.9], [73.5, 21.7], [69.4, 15.5]].map(p => ({ a: p[0], b: p[1] }))]); assert.ok(M.dentro(0, 75, 14.9) && !M.dentro(0, 81, 14.9) && !M.dentro(0, 60, 14.9)); vicino(M.dist(75.9, 4.2, 3), 1, 1e-9); assert.strictEqual(M.dist(75.9, -4.2, 3), Infinity);
+});
+prova('chiudere i profili che quasi si toccano; la fresa piu grande che passa', () => {
+  let s = 5; const c = () => { s = s * 16807 % 2147483647; return s / 2147483647; }, arr = x => Math.round(x * 1000) / 1000;
+  const area = P => { const g = O.costruisciProfilo(P.map(p => ({ a: p.x, b: p.y, tratto: p.tratto, r: p.r })), true); assert.ok(!g.errore, g.errore); return Math.abs(O.areaProfilo(O.polilineaProfilo(g.tratti, 0.1))); };
+  for (let giro = 0; giro < 150; giro++) {
+    const n = 4 + Math.floor(c() * 5), P = []; for (let k = 0; k < n; k++) { const a = k / n * 6.283, r = 20 + c() * 30; P.push({ x: arr(r * Math.cos(a)), y: arr(r * Math.sin(a)) }); }
+    P.forEach((p, k) => { const b = P[(k + n - 1) % n]; if (c() < 0.4) { p.tratto = c() < 0.5 ? 'cw' : 'ccw'; p.r = arr(Math.hypot(p.x - b.x, p.y - b.y) * (0.9 + c())); } });
+    // ogni lato da solo, coi capi spostati fino a 0,1 mm, a volte girato, in ordine sparso
+    const sp = p => ({ x: arr(p.x + (c() - 0.5) * 0.14), y: arr(p.y + (c() - 0.5) * 0.14) });
+    const E = P.map((p, k) => { const a = sp(P[(k + n - 1) % n]), b = sp(p); return c() < 0.5 ? [a, Object.assign(b, p.tratto ? { tratto: p.tratto, r: p.r } : {})] : [b, Object.assign(a, p.tratto ? { tratto: p.tratto === 'cw' ? 'ccw' : 'cw', r: p.r } : {})]; }).sort(() => c() - 0.5).map((punti, k) => ({ id: k + 1, tipo: 'poli', chiuso: false, punti, lav: [] }));
+    const prima = JSON.stringify(E), q = O.chiudiProfili(E, 0.5); assert.strictEqual(JSON.stringify(E), prima, 'non tocca il disegno di partenza');
+    assert.strictEqual(q.entita.length, 1); assert.ok(q.entita[0].chiuso && q.entita[0].punti.length === n && q.uniti === n && q.salto <= 0.2, JSON.stringify(q)); assert.ok(Math.abs(area(q.entita[0].punti) - area(P)) < area(P) * 0.02 + 3, area(q.entita[0].punti) + ' ' + area(P));
+  }
+  const lontani = [{ id: 1, tipo: 'poli', chiuso: false, punti: [{ x: 0, y: 0 }, { x: 10, y: 0 }], lav: [] }, { id: 2, tipo: 'poli', chiuso: false, punti: [{ x: 11, y: 0 }, { x: 20, y: 5 }], lav: [] }]; assert.strictEqual(O.chiudiProfili(lontani, 0.5).uniti, 0); assert.strictEqual(O.chiudiProfili(lontani, 0.5).entita, lontani);
+  const t = { id: 1, tipo: 'rett', x0: 0, y0: 0, x1: 80, y1: 60, r: 8, lav: [{ op: 'tasca', prof: 3 }] }, is = { id: 2, tipo: 'cerchio', cx: 13, cy: 30, r: 8, lav: [{ op: 'isola' }] };
+  assert.strictEqual(O.fresaMaxCAD([t], t, t.lav[0]), 16); assert.strictEqual(O.fresaMaxCAD([t, is], t, t.lav[0]), 5); assert.strictEqual(O.fresaMaxCAD([t, Object.assign({}, is, { cx: 8.3 })], t, t.lav[0]), null); assert.strictEqual(O.fresaMaxCAD([t], t, { op: 'contorno', lato: 'esterno' }), 20); assert.strictEqual(O.fresaMaxCAD([], is, { op: 'foro' }), undefined);
 });
 console.log(process.exitCode ? 'PROVE FALLITE' : 'OK ' + n + ' prove');

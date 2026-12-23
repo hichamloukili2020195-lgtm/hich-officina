@@ -39,6 +39,7 @@ passo('programmi rovinati', () => esegui(['prove/rovinati.js', '1500', '1'], { t
 passo('file DXF a caso', () => esegui(['prove/dxf.js', '20000', '1']));
 passo('curve e blocchi DXF a caso', () => esegui(['prove/curve.js', '6000', '1']));
 passo('entrate nei profili a caso', () => esegui(['prove/entrate.js', '400', '77']));
+passo('la fresa non morde il pezzo', () => esegui(['prove/affondi.js', '400', '1']));
 passo('memoria rovinata', () => {
   try { require.resolve('playwright'); } catch (e) { return { ok: true, nota: 'saltata: manca il browser di prova' }; }
   return esegui(['prove/memoria.js', '1', '40'], { timeout: 180000 });

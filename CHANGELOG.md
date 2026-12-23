@@ -2,6 +2,20 @@
 
 Hich-Officina: una voce per versione, la piu recente in alto.
 
+## 2.72.0 - Isole e canali stretti senza sorprese
+**Errori corretti**
+- Tasche con isole: la finitura non guardava le altre pareti e, con un'isola vicina alla parete o a un'altra isola, la fresa poteva tagliare il pezzo anche di diversi millimetri. Ora il percorso vero della fresa si controlla contro tutte le pareti.
+- Contorni con una rientranza più stretta della fresa: la fresa ci entrava lo stesso. Ora l'app sceglie una fresa che passa.
+- Se la fresa scritta a mano non passa, il programma non si crea e l'app dice il diametro massimo.
+- Isola a cavallo della parete della tasca: prima si tagliava via con un avviso soltanto, ora l'app si ferma.
+**Novità**
+- Ripresa della tasca: dove la prima fresa non arriva si passa con una più piccola, solo lì, e poi si finisce.
+- Contorno e tasca nel CAD: sotto i dati c'è la fresa più grande che passa, con il tasto per usarla.
+- Chiudi i profili: unisce le linee che quasi si toccano (meno di 0,5 mm), come succede con certi DXF.
+- Il calcolo delle tasche con le isole è molto più veloce.
+- Prove: a ogni rilascio la fresa si controlla contro pareti e isole su centinaia di disegni a caso.
+- Non provato: telefono vero, macchina reale.
+
 ## 2.71.0 - DXF completi e entrate sicure
 **Errori corretti**
 - Profili interni stretti (ellissi, poligoni a punta): l'entrata con G41 poteva cominciare dentro il materiale. Ora, se nel punto di sempre la fresa non ci sta, si entra dove c'è spazio o perpendicolari alla parete; se la fresa è troppo grande l'app lo dice.

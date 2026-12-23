@@ -125,6 +125,35 @@
     return 2 * raggioStretto((area(polilinea(g.tratti, 1)) > 0) === (lato === 'interno') ? g.tratti : inverti(g.tratti), 'G41');
   }
 
+  // ----- pareti a quadretti: distanza e dentro/fuori senza guardare ogni volta tutti i lati -----
+  /** anelli = lista di polilinee [{a, b}...]. dist(x, y, R): distanza dalla parete piu vicina se e entro R, altrimenti Infinity. dentro(k, x, y): dentro l'anello k. */
+  function pareti(anelli) {
+    const C = 4, Q = new Map(), fasce = anelli.map(() => new Map()), kc = (i, j) => i * 100003 + j;
+    anelli.forEach((P, k) => {
+      for (let n = P.length, i = 0, j = n - 1; i < n; j = i++) {
+        const a = P[j], b = P[i], s = [a.a, a.b, b.a - a.a, b.b - a.b], l2 = s[2] * s[2] + s[3] * s[3]; s.push(l2, b.b);   // la fine del lato com'e scritta: rifatta con la somma puo cambiare all'ultima cifra
+        const j0 = Math.floor(Math.min(a.b, b.b) / C), j1 = Math.floor(Math.max(a.b, b.b) / C);
+        for (let v = j0; v <= j1; v++) {
+          if (a.b !== b.b) { if (!fasce[k].has(v)) fasce[k].set(v, []); fasce[k].get(v).push(s); }
+          // le colonne toccate dal lato dentro questa fascia
+          let xa = Math.min(a.a, b.a), xb = Math.max(a.a, b.a);
+          if (j1 > j0) { const u = y => a.a + s[2] * Math.max(0, Math.min(1, (y - a.b) / s[3])), x1 = u(v * C), x2 = u((v + 1) * C); xa = Math.min(x1, x2); xb = Math.max(x1, x2); }
+          for (let w = Math.floor((xa - 1e-6) / C), z = Math.floor((xb + 1e-6) / C); w <= z; w++) { const c = kc(w, v); if (!Q.has(c)) Q.set(c, []); Q.get(c).push(s); }
+        }
+      }
+    });
+    const dist = (x, y, R) => {
+      let m = R * R; const i1 = Math.floor((x + R) / C), j1 = Math.floor((y + R) / C); let trovato = false;
+      for (let i = Math.floor((x - R) / C); i <= i1; i++) for (let j = Math.floor((y - R) / C); j <= j1; j++) {
+        const L = Q.get(kc(i, j)); if (!L) continue;
+        for (let k = 0; k < L.length; k++) { const s = L[k], px = x - s[0], py = y - s[1]; let t = s[4] > 0 ? (px * s[2] + py * s[3]) / s[4] : 0; t = t < 0 ? 0 : t > 1 ? 1 : t; const dx = px - t * s[2], dy = py - t * s[3], d = dx * dx + dy * dy; if (d <= m) { m = d; trovato = true; } }
+      }
+      return trovato ? Math.sqrt(m) : Infinity;
+    };
+    const dentro = (k, x, y) => { const L = fasce[k].get(Math.floor(y / C)); let d = false; if (L) for (const s of L) if ((s[1] > y) !== (s[5] > y) && x < s[2] * (y - s[1]) / s[3] + s[0]) d = !d; return d; };
+    return { dist, dentro };
+  }
+
   // ----- fresa -----
   /**
    * Righe di movimento del profilo per la fresa (dopo testa e avvicinamento): G41/G42 con entrata e uscita.
@@ -166,7 +195,13 @@
       if (perp) return { P0, PN, dirOut, nIn, nOut, perp, A: add(P0, nIn, L), B: add(PN, nOut, L) };   // dritta verso la parete
       return { P0, PN, dirOut, nIn, nOut, A: comp ? add(add(P0, dirIn, -L), nIn, L) : add(P0, dirIn, -L), B: comp ? add(add(PN, dirOut, L), nOut, L) : add(PN, dirOut, L) };
     };
-    let L = Math.max(r * 2, 4), E;
+    let L = Math.max(r * 2, 4), E, senzaEntrata = false;
+    // le altre pareti da non toccare: le isole (dentro = false: materiale) o la parete della tasca (dentro = true)
+    const fine = T => { const o = [T[0].p]; T.forEach(t => puntiTratto(t, t.tipo === 'A' ? Math.max(0.1, Math.sqrt(0.024 * Math.hypot(t.p.a - t.c.a, t.p.b - t.c.b))) : 1).forEach(q => o.push(q))); return o; };   // corda a 0,003 mm dall'arco
+    const Pz = comp ? fine(giro0) : [], altre = comp ? (c.ostacoli || []).map(o => { const q = costruisci((o.punti || []).map(p => ({ a: Number(p.x), b: Number(p.y), tratto: p.tratto, r: Number(p.r), raccordo: Number(p.raccordo), smusso: Number(p.smusso) })), true); return q.errore ? null : { P: fine(q.tratti), dentro: !!o.dentro }; }).filter(Boolean) : [];
+    const muri = comp ? pareti((chiuso ? [Pz] : []).concat(altre.map(o => o.P))) : null, versi = (chiuso ? [c.lato === 'interno'] : []).concat(altre.map(o => o.dentro)), vista = r + 5;
+    /** Quanto spazio resta tra la fresa col centro in q e la parete piu vicina (negativo: morde; oltre 5 mm non serve saperlo). */
+    const spazio = q => { const d = Math.min(muri.dist(q.a, q.b, vista), vista); return versi.every((v, k) => muri.dentro(k, q.a, q.b) === v) ? d - r : -d - r; };
     if (chiuso) {
       // si parte a meta del tratto dritto piu lungo (o dal primo arco)
       let k = 0, best = -1;
@@ -175,16 +210,6 @@
       let spostata = false;
       if (comp) {
         // entrando e uscendo il centro della fresa deve stare a un raggio dal pezzo e dalla parte giusta: se li non ci sta, si cerca un altro punto
-        const Pz = polilinea(giro0, 0.2), interno = c.lato === 'interno';
-        const spazio = q => {
-          let m = Infinity, d = false;
-          for (let i = 0, j = Pz.length - 1; i < Pz.length; j = i++) {
-            const a = Pz[i], b = Pz[j], x = b.a - a.a, y = b.b - a.b, l = x * x + y * y, u = l > 0 ? Math.max(0, Math.min(1, ((q.a - a.a) * x + (q.b - a.b) * y) / l)) : 0, h = Math.hypot(q.a - a.a - u * x, q.b - a.b - u * y);
-            if (h < m) m = h;
-            if ((a.b > q.b) !== (b.b > q.b) && q.a < x * (q.b - a.b) / y + a.a) d = !d;
-          }
-          return d === interno ? m - r : -m - r;
-        };
         const libero = e => {
           const C0 = add(e.P0, e.nIn, r), C1 = add(e.PN, e.nOut, r), B1 = add(add(e.B, e.nOut, r / Math.SQRT2), e.dirOut, -r / Math.SQRT2), F = add(e.B, e.nOut, 2); let m = Infinity;
           for (const [a, b] of e.perp ? [[e.A, C0], [C1, e.B]] : [[e.A, C0], [C1, B1], [B1, F]]) for (let i = 0; i <= 5; i++) { m = Math.min(m, spazio({ a: a.a + (b.a - a.a) * i / 5, b: a.b + (b.b - a.b) * i / 5 })); if (m < -0.02) return m; }
@@ -198,12 +223,13 @@
             if (scelta) break;
           }
           if (scelta) { tratti = scelta.T; E = scelta.e; L = scelta.lu; spostata = true; avvisi.push(scelta.e.perp ? 'Poco spazio: entrata e uscita perpendicolari alla parete.' : 'Entrata e uscita spostate dove la fresa ha spazio.'); }
-          else avvisi.push('Attenzione: con la fresa D' + gc(2 * r) + ' non c\'è spazio per entrare senza toccare il pezzo. Usa una fresa più piccola.');
+          else { senzaEntrata = true; avvisi.push('Attenzione: con la fresa D' + gc(2 * r) + ' non c\'è spazio per entrare senza toccare il pezzo. Usa una fresa più piccola.'); }
         }
       }
       if (!dritto && !spostata) avvisi.push('Profilo chiuso senza tratti dritti: l\'entrata è sul primo arco.');
     } else E = attacco(tratti, L);
-    if (comp) { const rc = raggioStretto(giro0, comp); if (rc < r - 1e-3) avvisi.push('Attenzione: c\'è un arco interno R' + gc(rc) + ', più stretto della fresa D' + gc(2 * r) + ': la macchina va in allarme o rovina il pezzo. Usa una fresa fino a D' + gc(Math.floor(20 * rc) / 10) + '.'); }
+    let stretto = false;
+    if (comp) { const rc = raggioStretto(giro0, comp); stretto = rc < r - 1e-3; if (stretto) avvisi.push('Attenzione: c\'è un arco interno R' + gc(rc) + ', più stretto della fresa D' + gc(2 * r) + ': la macchina va in allarme o rovina il pezzo. Usa una fresa fino a D' + gc(Math.floor(20 * rc) / 10) + '.'); }
     const { P0, A, B, nOut } = E;
     const mosse = [];
     const livelli = [];
@@ -224,8 +250,18 @@
       if (comp && !E.perp) mosse.push({ g: 1, x: B.a + nOut.a * 2, y: B.b + nOut.b * 2, extra: 'G40' });
       mosse.push({ g: 0, z: (c.zR || 2) });
     });
+    // il centro fresa vero (con gli angoli tagliati come fa la macchina) contro tutte le pareti: canali piu stretti della fresa, isole vicine
+    let morso = 0;
+    if (comp && O.centroFresa && (chiuso || altre.length)) {
+      const g = []; let u = null;
+      const via = (q, k) => { if (u) g.push({ x0: u.a, y0: u.b, x: q.a, y: q.b, t: 1, comp: k ? (comp === 'G41' ? 41 : 42) : 0 }); u = q; };
+      via(E.A); via(E.P0, 1); tratti.forEach(t => puntiTratto(t, 0.5).forEach(q => via(q, 1)));
+      if (E.perp) via(E.B); else { via(E.B, 1); via(add(E.B, E.nOut, 2)); }
+      O.centroFresa(g, r).forEach(s => { const n = Math.max(1, Math.ceil(Math.hypot(s.x - s.x0, s.y - s.y0) / 0.5)); for (let i = 1; i <= n; i++) morso = Math.max(morso, -spazio({ a: s.x0 + (s.x - s.x0) * i / n, b: s.y0 + (s.y - s.y0) * i / n })); });
+      if (morso > 0.05 && !stretto && !senzaEntrata) avvisi.push('Attenzione: la fresa D' + gc(2 * r) + ' non passa in un punto stretto: entra nel pezzo di ' + gc(Math.round(morso * 100) / 100) + ' mm. Usa una fresa più piccola.');
+    }
     if (comp) avvisi.push('Compensazione ' + comp + ' D' + (c.t || 1) + ': nel correttore il raggio della fresa (più il sovrametallo per sgrossare). La simulazione mostra il profilo, non il centro fresa.');
-    return { mosse, avvisi, errore: null, comp, livelli: nl, tratti };
+    return { mosse, avvisi, errore: null, comp, livelli: nl, tratti, morso, senzaEntrata, stretto };
   }
 
   // ----- tornio -----
@@ -307,7 +343,7 @@
     return R;
   }
 
-  const Profilo = { costruisciProfilo: costruisci, polilineaProfilo: polilinea, areaProfilo: area, percorsoFresaProfilo: percorsoFresa, fresaMassima, trattiTornio, sgrossaTornio, righeTornio, centroArco };
+  const Profilo = { costruisciProfilo: costruisci, polilineaProfilo: polilinea, areaProfilo: area, percorsoFresaProfilo: percorsoFresa, fresaMassima, pareti, trattiTornio, sgrossaTornio, righeTornio, centroArco };
   Object.assign(O, Profilo);
   if (typeof module !== 'undefined' && module.exports) module.exports = O;
 })(typeof self !== 'undefined' ? self : this);

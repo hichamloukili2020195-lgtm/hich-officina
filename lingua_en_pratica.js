@@ -514,7 +514,6 @@
   "Poco spazio: entrata e uscita perpendicolari alla parete.": "Little room: lead-in and lead-out perpendicular to the wall.",
   "Attenzione: con la fresa D{} non c'è spazio per entrare senza toccare il pezzo. Usa una fresa più piccola.": "Warning: with cutter D{} there is no room to enter without touching the part. Use a smaller cutter.",
   "Attenzione: c'è un arco interno R{}, più stretto della fresa D{}: la macchina va in allarme o rovina il pezzo. Usa una fresa fino a D{}.": "Warning: there is an inside arc R{}, tighter than cutter D{}: the machine will alarm or damage the part. Use a cutter up to D{}.",
-  "Elemento {}: finitura della tasca con fresa D{}, per gli archi stretti (R{}).": "Element {}: pocket finishing with cutter D{}, for the tight arcs (R{}).",
   "Il disegno ha troppi elementi (più di {}): esporta solo il pezzo che serve.": "The drawing has too many elements (more than {}): export only the part you need.",
   "Elementi del foglio di stampa saltati: {}.": "Elements of the paper sheet skipped: {}.",
   "Ellissi e spline trasformate in archi, entro 0,005 mm: {}.": "Ellipses and splines turned into arcs, within 0.005 mm: {}.",
@@ -529,7 +528,26 @@
   "Sopra il pannello resta scritto quello che non è stato letto (quote, testi) e se il file era in pollici. I layer spenti nel file restano nascosti.": "Above the panel you find what was not read (dimensions, text) and whether the file was in inches. Layers that are off in the file stay hidden.",
   "Controlla due o tre quote, poi tocca un profilo e aggiungi la lavorazione.": "Check two or three dimensions, then tap a profile and add the operation.",
   "Una tasca ellittica diventa un profilo di archi entro 0,005 mm: si lavora come le altre, con la fresa scelta sul raggio più stretto.": "An elliptical pocket becomes a profile of arcs within 0.005 mm: it is machined like the others, with the cutter chosen on the tightest radius.",
-  "Se un profilo resta aperto, nel file le linee non si toccano: chiudilo nel programma di disegno o con gli strumenti del CAD.": "If a profile stays open, the lines in the file do not touch: close it in your drawing program or with the CAD tools."
+  // 2.72.0: isole, canali stretti, profili da chiudere
+  "Attenzione: la fresa D{} non passa in un punto stretto: entra nel pezzo di {} mm. Usa una fresa più piccola.": "Warning: cutter D{} does not fit in a narrow spot: it cuts into the part by {} mm. Use a smaller cutter.",
+  "Elemento {}: la fresa D{} non passa in un punto stretto, e nemmeno una da 1 mm. Controlla il disegno: pareti o isole troppo vicine.": "Element {}: cutter D{} does not fit in a narrow spot, and neither does a 1 mm one. Check the drawing: walls or islands too close.",
+  "Elemento {}: la fresa D{} non passa in un punto stretto e morderebbe il pezzo. Al massimo D{}.": "Element {}: cutter D{} does not fit in a narrow spot and would cut into the part. At most D{}.",
+  "Elemento {}: la fresa D{} non passa in un punto stretto e morderebbe il pezzo. Al massimo D{}, oppure togli i raccordi più piccoli della fresa.": "Element {}: cutter D{} does not fit in a narrow spot and would cut into the part. At most D{}, or remove the fillets smaller than the cutter.",
+  "Elemento {}: dove la fresa D{} non passa si finisce con una D{}.": "Element {}: where cutter D{} does not fit, a D{} finishes the job.",
+  "Elemento {}: l'isola esce dalla tasca. Disegnala tutta dentro, oppure falla parte del profilo della tasca.": "Element {}: the island sticks out of the pocket. Draw it fully inside, or make it part of the pocket profile.",
+  "Ripresa: si passa solo dove la fresa D{} non arrivava.": "Rest milling: only where cutter D{} could not reach.",
+  "Ripresa tasca D{} T{}": "Pocket rest milling D{} T{}",
+  "Niente da riprendere.": "Nothing left to machine.",
+  "Nessuna fresa da 1 mm in su passa: pareti o isole troppo vicine.": "No cutter from 1 mm up fits: walls or islands too close.",
+  "Passa anche una fresa D20.": "Even a D20 cutter fits.",
+  "Fresa più grande che passa: D{}": "Largest cutter that fits: D{}",
+  "Usa D{}": "Use D{}",
+  "Linee che quasi si toccano: {}, al massimo {} mm. Premi Chiudi i profili.": "Lines that almost touch: {}, {} mm at most. Press Close the profiles.",
+  "Chiudi i profili": "Close the profiles",
+  "Chiudi i profili aperti": "Close the open profiles",
+  "Niente da chiudere: le estremità distano più di 0,5 mm.": "Nothing to close: the ends are more than 0.5 mm apart.",
+  "Unite {} estremità, distanza massima {} mm": "{} ends joined, largest gap {} mm",
+  "Se le linee quasi si toccano (meno di 0,5 mm) premi Chiudi i profili. Se distano di più, manca un pezzo del disegno.": "If the lines almost touch (less than 0.5 mm) press Close the profiles. If they are further apart, a piece of the drawing is missing."
   };
   const O = typeof module !== 'undefined' && module.exports ? require('./rimedi.js') : r.Officina;
   O.RIMEDI.forEach(p => { const e = RIM[p.id]; if (!e) return; D[p.t] = e[0]; p.r.forEach((x, i) => { if (e[i + 1]) { D[x[0]] = e[i + 1][0]; D[x[1]] = e[i + 1][1]; } }); });

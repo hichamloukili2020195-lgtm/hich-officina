@@ -290,28 +290,27 @@
         if (gi.errore) return err('Isola: ' + gi.errore);
         isole.push(O.polilineaProfilo(gi.tratti, 0.3));
       }
-      const dentroPoli = (P, x, y) => {
-        let in_ = false;
-        for (let i = 0, j = P.length - 1; i < P.length; j = i++) {
-          const a = P[i], b = P[j];
-          if ((a.b > y) !== (b.b > y) && x < (b.a - a.a) * (y - a.b) / (b.b - a.b) + a.a) in_ = !in_;
-        }
-        return in_;
-      };
-      const dentro = (x, y) => dentroPoli(poli, x, y) && !isole.some(P => dentroPoli(P, x, y));
-      const distPoli = (P, x, y) => {
-        let m = Infinity;
-        for (let i = 1; i < P.length; i++) {
-          const a = P[i - 1], b = P[i], dx = b.a - a.a, dy = b.b - a.b, l2 = dx * dx + dy * dy;
-          const t = l2 > 0 ? Math.max(0, Math.min(1, ((x - a.a) * dx + (y - a.b) * dy) / l2)) : 0;
-          m = Math.min(m, Math.hypot(x - a.a - t * dx, y - a.b - t * dy));
-        }
-        return m;
-      };
-      const distanza = (x, y) => { let m = distPoli(poli, x, y); isole.forEach(P => { m = Math.min(m, distPoli(P, x, y)); }); return m; };
-      const libero = (x, y) => dentro(x, y) && distanza(x, y) >= marg - 1e-6;
+      const riprende = c.gia > c.d;
+      const muri = O.pareti([poli].concat(isole)), vista = marg + 0.5;
+      const dentro = (x, y) => muri.dentro(0, x, y) && !isole.some((P, k) => muri.dentro(k + 1, x, y));
+      const distanza = (x, y) => muri.dist(x, y, vista);   // oltre "vista" non serve sapere quanto
+      const libero = (x, y) => distanza(x, y) >= marg - 1e-6 && dentro(x, y);
       const xa = minimo(poli.map(q => q.a)), xb = massimo(poli.map(q => q.a)), ya = minimo(poli.map(q => q.b)), yb = massimo(poli.map(q => q.b));
       const step = c.d * Math.min(0.9, Math.max(0.1, (c.ae > 0 ? c.ae : 50) / 100)), ds = 0.25;
+      // ripresa (c.gia = diametro della fresa che ha gia sgrossato, c.giaAe = il suo passo): si rifa il percorso di quella e si passa
+      // solo dove non ha tolto materiale. I 0,35 mm accanto alle pareti non contano: li toglie la finitura.
+      let fatto = null;
+      if (riprende) {
+        const g = gcodeFresa('tascaLibera', Object.assign({}, c, { d: c.gia, ae: c.giaAe || c.ae, gia: 0 }));
+        if (!g.errore) fatto = O.pareti(g.percorso.filter(q => !q.rapido && q.z < -c.prof + 1e-6 && q.z0 < -c.prof + 1e-6).map(q => [{ a: q.x0, b: q.y0 }, { a: q.x, b: q.y }]));
+      }
+      const tolto = (x, y) => fatto.dist(x, y, c.gia / 2 + 0.01) < Infinity, rBordo = Math.max(0, c.d / 2 - 0.35);
+      const serve = (x, y) => {
+        if (!fatto) return true;
+        if (!tolto(x, y)) return true;
+        for (let i = 0; i < 12; i++) if (!tolto(x + rBordo * Math.cos(i * Math.PI / 6), y + rBordo * Math.sin(i * Math.PI / 6))) return true;
+        return false;
+      };
       const righe = [];
       const yy = [];
       for (let y = ya + marg; y <= yb - marg + 1e-9; y += step) yy.push(y);
@@ -321,13 +320,13 @@
         const iv = [];
         let inizio = null;
         for (let x = xa; x <= xb + 1e-9; x += ds) {
-          const ok = libero(x, y);
+          const ok = libero(x, y) && serve(x, y);
           if (ok && inizio === null) inizio = x;
           if ((!ok || x + ds > xb + 1e-9) && inizio !== null) { const fine = ok ? x : x - ds; if (fine - inizio > 0.01 || iv.length === 0 && fine >= inizio) iv.push([inizio, fine]); inizio = null; }
         }
         if (iv.length) righe.push({ y, iv });
       });
-      if (!righe.length) return err('La fresa è troppo grande per la tasca.');
+      if (!righe.length) return err(riprende ? 'Niente da riprendere.' : 'La fresa è troppo grande per la tasca.');
       const collegaLibero = (x0, y0, x1, y1) => { const n = Math.max(2, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 0.25)); for (let i = 0; i <= n; i++) if (!libero(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n)) return false; return true; };
       // giro di pulizia lungo le pareti: il profilo spostato dentro di marg (vertici lungo la bisettrice), senza i punti
       // che finirebbero troppo vicini a una parete; i tratti che non si possono collegare restano separati
@@ -393,7 +392,14 @@
         out.push(pt[pt.length - 1]);
         return out;
       };
-      const giriPulizia = percorsi.map(semplifica).filter(q => q.length > 1);
+      const soloDoveServe = q => {
+        if (!fatto) return [q];
+        const fitti = [q[0]], out = []; let cor = [];
+        for (let i = 1; i < q.length; i++) { const n = Math.max(1, Math.ceil(Math.hypot(q[i][0] - q[i - 1][0], q[i][1] - q[i - 1][1]) / 0.5)); for (let k = 1; k <= n; k++) fitti.push([q[i - 1][0] + (q[i][0] - q[i - 1][0]) * k / n, q[i - 1][1] + (q[i][1] - q[i - 1][1]) * k / n]); }
+        fitti.forEach(p => { if (serve(p[0], p[1])) cor.push(p); else { if (cor.length > 1) out.push(cor); cor = []; } }); if (cor.length > 1) out.push(cor);
+        return out;
+      };
+      const giriPulizia = percorsi.map(semplifica).flatMap(soloDoveServe).map(semplifica).filter(q => q.length > 1);
       testa();
       avvicina((giriPulizia[0] || [[righe[0].iv[0][0], righe[0].y]])[0][0], (giriPulizia[0] || [[righe[0].iv[0][0], righe[0].y]])[0][1]);
       let zPrima = 0;
@@ -442,6 +448,7 @@
       coda();
       pezzo = { x0: xa - 10, y0: ya - 10, x1: xb + 10, y1: yb + 10, z0: -c.prof - 8, z1: 0, tasca: { x0: xa, y0: ya, x1: xb, y1: yb } };
       if (isole.length) avvisi.push(isole.length === 1 ? '1 isola risparmiata dentro la tasca.' : isole.length + ' isole risparmiate dentro la tasca.');
+      if (riprende) avvisi.push('Ripresa: si passa solo dove la fresa D' + gc(c.gia) + ' non arrivava.');
       avvisi.push(righe.length + ' righe per livello più un giro lungo le pareti, passo laterale ' + gc(step) + ' mm, a ' + gc(marg) + ' mm dalle pareti. Il resto lo toglie la finitura del profilo.');
       avvisi.push('Discesa a rampa di 3° dentro le righe lunghe; nelle righe corte la discesa è dritta (la fresa deve tagliare al centro).');
     } else if (op === 'incisione') {

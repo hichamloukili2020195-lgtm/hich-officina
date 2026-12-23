@@ -1030,3 +1030,5 @@ nav#barra{background:linear-gradient(180deg,color-mix(in srgb,var(--pannello) 88
 .tipo-linea span{hyphens:auto;overflow-wrap:break-word}
 .chips.avvolte{flex-wrap:wrap;overflow:visible;gap:8px 6px}
 .chips.avvolte .chip{padding:8px 12px}
+.cad-fresa-max{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 2px 2px;color:var(--tenue);font-size:.92rem}
+.cad-fresa-max:empty{display:none}

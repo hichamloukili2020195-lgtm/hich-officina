@@ -900,6 +900,12 @@
       // DXF: il messaggio passa in fretta, quello che c'e da sapere resta scritto sopra il pannello
       const notaDxf = el('div', { id: 'cad-dxf-note', hidden: true });
       if (pannello.parentNode) pannello.parentNode.insertBefore(notaDxf, pannello); else m.append(notaDxf);
+      /** Unisce i profili aperti con le estremita a meno di mezzo millimetro. */
+      const chiudiAperti = () => {
+        const q = O.chiudiProfili(S.entita, 0.5); if (!q.uniti) { A.avviso('Niente da chiudere: le estremità distano più di 0,5 mm.'); return; }
+        ricorda(); S.entita = q.entita; sel = null; selV = null; multi = []; anteprima = null; A.salva(); aggiorna(); disegna();
+        A.avviso('Unite ' + q.uniti + ' estremità, distanza massima ' + fmt(q.salto) + ' mm');
+      };
       const importaDXF = () => {
         A.scegliTesto(testo => {
           const r = O.leggiDXF(testo);
@@ -912,7 +918,9 @@
           if (r.spenti.length) S.nascosti = [...new Set((S.nascosti || []).concat(r.spenti))];   // i layer spenti nel file restano nascosti
           S.strum = 'sel'; sel = null; multi = ids.length > 1 ? ids.filter(i => !nascosta(trovaE(i))) : []; A.salva(); aggiorna(); adatta(); disegna();
           notaDxf.innerHTML = ''; notaDxf.hidden = !r.avvisi.length;
-          if (r.avvisi.length) notaDxf.append(A.info(r.avvisi.map(t => '<span>' + A.esc(t) + '</span>').join('<br>'), 'avviso'), el('div', { class: 'pulsanti' }, [el('button', { class: 'pul sec', testo: 'Ho letto', onclick: () => { notaDxf.hidden = true; } })]));
+          const qc = O.chiudiProfili(S.entita, 0.5); if (qc.uniti) r.avvisi.push('Linee che quasi si toccano: ' + qc.uniti + ', al massimo ' + fmt(qc.salto) + ' mm. Premi Chiudi i profili.');
+          notaDxf.hidden = !r.avvisi.length;
+          if (r.avvisi.length) notaDxf.append(A.info(r.avvisi.map(t => '<span>' + A.esc(t) + '</span>').join('<br>'), 'avviso'), el('div', { class: 'pulsanti' }, (qc.uniti ? [el('button', { class: 'pul', id: 'cad-dxf-chiudi', testo: 'Chiudi i profili', onclick: () => { chiudiAperti(); notaDxf.hidden = true; } })] : []).concat([el('button', { class: 'pul sec', testo: 'Ho letto', onclick: () => { notaDxf.hidden = true; } })])));
           A.avviso(ids.length + ' elementi letti dal DXF. Controlla le quote.');
         }, '.dxf,.DXF,text/plain,application/dxf,image/vnd.dxf');
       };
@@ -1058,6 +1066,7 @@
         pannello.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul', id: 'cad-condividi-pannello', html: A.icona('condividi') + 'Condividi PDF, DXF, immagine o programma', onclick: () => apriCondividi() })]));
         pannello.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul sec', id: 'cad-pdf', testo: 'Esporta PDF', onclick: () => esportaPDF() }), el('button', { class: 'pul sec', id: 'cad-png', testo: 'Esporta PNG', onclick: () => esportaPNG() }), el('button', { class: 'pul sec', id: 'cad-qr', testo: 'QR del programma', onclick: () => mostraQR() })]));
         pannello.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul sec', id: 'cad-dxf-imp', testo: 'Importa DXF', onclick: () => importaDXF() }), el('button', { class: 'pul sec', id: 'cad-dxf-esp', testo: 'Esporta DXF', onclick: () => esportaDXF() })]));
+        if (S.entita.filter(x => x.tipo === 'poli' && !x.chiuso).length) pannello.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul sec', id: 'cad-chiudi', testo: 'Chiudi i profili aperti', onclick: () => chiudiAperti() })]));
         pannello.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul sec', testo: 'Carica un disegno di prova', onclick: () => { ricorda(); S.entita = ESEMPIO(); S.prossimo = 10; sel = null; anteprima = null; adattato = false; A.salva(); aggiorna(); adatta(); disegna(); } })]));
       };
       /** Il pannello dell'entita scelta: dati, punti, lavorazioni. */
@@ -1124,7 +1133,7 @@
         const casella = el('div', { class: 'cad-lav ' + l.op });
         const testa = el('div', { class: 'cad-lav-testa' }, [el('b', { testo: O.CAD_NOMI_LAV[l.op] }), el('button', { class: 'icona-pul', 'aria-label': 'Togli la lavorazione ' + O.CAD_NOMI_LAV[l.op], html: A.icona('cestino'), onclick: () => { ricorda(); e.lav.splice(i, 1); anteprima = null; A.salva(); aggiorna(); } })]);
         const v = { prof: l.prof === undefined ? '' : String(l.prof), lato: l.lato || 'esterno', d: l.d === undefined ? '' : String(l.d), passante: !!l.passante, passo: l.passo || '', toll: l.toll || '', smusso: l.smusso === undefined ? '' : String(l.smusso), ap: l.ap === undefined ? '' : String(l.ap) };
-        const campi = [];
+        const campi = []; let mostraMax = () => {};
         if (l.op === 'contorno') {
           const aperto = e.tipo === 'poli' && !e.chiuso;
           campi.push({ id: 'lato', et: 'Fresa', tipo: 'scelta', scelte: aperto ? [['sinistra', 'A sinistra della linea (G41)'], ['destra', 'A destra della linea (G42)'], ['centro', 'Sulla linea, senza compensazione']] : [['esterno', 'Fuori dal disegno (il pezzo è dentro)'], ['interno', 'Dentro il disegno'], ['centro', 'Sulla linea, senza compensazione']] },
@@ -1151,8 +1160,20 @@
           if (campi.some(c => c.id === 'smusso')) l.smusso = v.smusso === '' ? undefined : num(v.smusso);
           if (campi.some(c => c.id === 'ap')) l.ap = v.ap === '' || !(num(v.ap) > 0) ? undefined : num(v.ap);
           if (e.tipo === 'punto' && /^(foro|maschio|alesato)$/.test(l.op)) S.ultimoForo = JSON.parse(JSON.stringify(l));
-          anteprima = null; A.salva(); if (id === 'passante') aggiorna();
+          anteprima = null; A.salva(); mostraMax(); if (id === 'passante') aggiorna();
         });
+        // la fresa piu grande che passa: si calcola con calma, dopo aver mostrato il pannello
+        if (l.op === 'contorno' || l.op === 'tasca') {
+          const riga = el('div', { class: 'cad-fresa-max' }); casella.appendChild(riga); let timer = null;
+          mostraMax = () => { clearTimeout(timer); timer = setTimeout(() => {
+            if (!riga.isConnected) return; let d; try { d = O.fresaMaxCAD(vis(), e, l); } catch (x) { d = undefined; } riga.innerHTML = '';
+            if (d === undefined) return;
+            if (d === null) { riga.appendChild(A.info('Nessuna fresa da 1 mm in su passa: pareti o isole troppo vicine.', 'avviso')); return; }
+            riga.appendChild(el('span', { testo: d >= 20 ? 'Passa anche una fresa D20.' : 'Fresa più grande che passa: D' + fmt(d) }));
+            if (num(l.d) > d) riga.appendChild(el('button', { class: 'chip', testo: 'Usa D' + fmt(d), onclick: () => { ricorda(); l.d = d; anteprima = null; A.salva(); aggiorna(); } }));
+          }, 60); };
+          mostraMax();
+        }
         casella.prepend(testa);
         return casella;
       };

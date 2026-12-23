@@ -61,6 +61,57 @@
   }
   const rettangolo = e => { const p = profiloDi(e).punti; return { x0: p[0].x, y0: p[0].y, x1: p[2].x, y1: p[2].y, r: num(e.r) || 0 }; };
 
+  const poliDi = e => { const pr = profiloDi(e); if (!pr || !O.costruisciProfilo) return null; const g = O.costruisciProfilo(pr.punti.map(p => ({ a: p.x, b: p.y, tratto: p.tratto, r: p.r, raccordo: p.raccordo, smusso: p.smusso })), true); return g.errore ? null : O.polilineaProfilo(g.tratti, 0.3); };
+  const dentroP = (P, x, y) => { let d = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const a = P[i], b = P[j]; if ((a.b > y) !== (b.b > y) && x < (b.a - a.a) * (y - a.b) / (b.b - a.b) + a.a) d = !d; } return d; };
+  // ----- che fresa passa -----
+  /** La fresa d passa in tutti i profili L ({punti, chiuso, lato, ostacoli}) senza mordere e senza archi troppo stretti? */
+  const passa = (d, L) => L.every(c => { const q = O.percorsoFresaProfilo(Object.assign({}, c, { d, t: 1, prof: 1, ap: 1, f: 100, fp: 50 })); return !!q.errore || (q.morso <= 0.1 && !q.senzaEntrata && !q.stretto); });
+  /** La fresa piu grande fino a max che passa (misure intere, poi mezzi millimetri sotto i 3), oppure null. */
+  function piuGrande(max, L) {
+    const D = []; for (let d = Math.floor(max); d >= 3; d--) D.push(d); [2.5, 2, 1.5, 1].forEach(d => { if (d <= max) D.push(d); });
+    if (!D.length || !passa(D[D.length - 1], L)) return null;
+    let su = 0, giu = D.length - 1; while (su < giu) { const m = (su + giu) >> 1; if (passa(D[m], L)) giu = m; else su = m + 1; }
+    return D[giu];
+  }
+  /** I profili da finire in una tasca: la parete guarda le isole, ogni isola guarda la parete e le altre isole. */
+  const giriTasca = (punti, isole) => [{ punti, chiuso: true, lato: 'interno', ostacoli: isole.map(p => ({ punti: p, dentro: false })) }].concat(isole.map((p, i) => ({ punti: p, chiuso: true, lato: 'esterno', ostacoli: [{ punti, dentro: true }].concat(isole.filter((q, z) => z !== i).map(q => ({ punti: q, dentro: false }))) })));
+  /** Fresa piu grande (fino a 20) che passa in un contorno chiuso o in una tasca del disegno, isole comprese. null = nessuna; undefined = non si applica. */
+  function fresaMaxCAD(entita, e, lav) {
+    if (!lav || !['contorno', 'tasca'].includes(lav.op) || !['poli', 'rett', 'cerchio'].includes(e.tipo) || (e.tipo === 'poli' && !e.chiuso) || lav.lato === 'centro' && lav.op === 'contorno') return undefined;
+    const pr = profiloDi(e), F = pr && poliDi(e); if (!F) return undefined;
+    const lato = lav.op === 'tasca' || lav.lato === 'interno' ? 'interno' : 'esterno';
+    if (lav.op === 'contorno') return piuGrande(20, [{ punti: pr.punti, chiuso: true, lato }]);
+    const isole = (entita || []).filter(x => x.id !== e.id && (x.lav || []).some(l => l.op === 'isola') && (x.tipo !== 'poli' || x.chiuso)).filter(x => { const P = poliDi(x); return P && P.some(q => dentroP(F, q.a, q.b)); }).map(x => profiloDi(x).punti);
+    return piuGrande(20, giriTasca(pr.punti, isole));
+  }
+
+  // ----- profili aperti che quasi si toccano (disegni presi da fuori) -----
+  /**
+   * Unisce i profili aperti con le estremita a meno di tol e chiude quelli che tornano al punto di partenza.
+   * Ritorna {entita, uniti (quante giunzioni), salto (la piu larga, mm)}: le entita non toccate restano le stesse.
+   */
+  function chiudiProfili(entita, tol) {
+    const giro = P => P.map((p, k) => { const o = P[P.length - 1 - k], s = k ? P[P.length - k] : null, q = Object.assign({}, o); delete q.tratto; delete q.r; if (s && s.tratto) { q.tratto = s.tratto === 'ccw' ? 'cw' : s.tratto === 'cw' ? 'ccw' : s.tratto; q.r = s.r; } return q; });
+    const lung = (p, q) => Math.hypot(num(p.x) - num(q.x), num(p.y) - num(q.y)), adatta = (q, da) => { if (q.tratto && q.tratto !== 'retta' && Math.abs(num(q.r)) < lung(q, da) / 2) q.r = Math.sign(num(q.r)) * Math.ceil(lung(q, da) * 500000) / 1e6; };
+    const buona = e => e.tipo === 'poli' && !e.chiuso && e.punti.length >= 2 && !(e.vinc || []).length;
+    const L = (entita || []).map(e => (buona(e) ? Object.assign({}, e, { punti: e.punti.map(p => Object.assign({}, p)) }) : e)), via = new Set(); let uniti = 0, salto = 0;
+    L.forEach((e, i) => {
+      if (!buona(e) || via.has(i)) return;
+      for (;;) {
+        const P = e.punti, a = P[0], b = P[P.length - 1], cap = P.length > 2 ? lung(a, b) : Infinity; let m = { d: tol + 1e-9 };
+        L.forEach((f, j) => { if (j === i || via.has(j) || !buona(f)) return; const p = f.punti[0], q = f.punti[f.punti.length - 1]; [[b, p, 0], [b, q, 1], [a, q, 2], [a, p, 3]].forEach(([u, v, k]) => { const d = lung(u, v); if (d < m.d) m = { d, j, k }; }); });
+        if (cap <= tol && cap <= m.d) {   // torna al principio: si chiude
+          const u = P.pop(); if (u.tratto) { a.tratto = u.tratto; a.r = u.r; adatta(a, P[P.length - 1]); } e.chiuso = true; uniti++; salto = Math.max(salto, cap); break;
+        }
+        if (m.j === undefined) break;
+        const f = L[m.j], Q = m.k === 1 || m.k === 3 ? giro(f.punti) : f.punti; via.add(m.j); uniti++; salto = Math.max(salto, m.d);
+        if (m.k < 2) { adatta(Q[1], b); e.punti = P.concat(Q.slice(1)); } else { const u = Q[Q.length - 1]; if (u.tratto) { u.x = a.x; u.y = a.y; adatta(u, Q[Q.length - 2]); } else { u.x = a.x; u.y = a.y; } e.punti = Q.concat(P.slice(1)); }
+        if (!(e.lav || []).length && (f.lav || []).length) e.lav = f.lav;
+      }
+    });
+    return { entita: uniti ? L.filter((e, i) => !via.has(i)) : entita, uniti, salto: r3(salto) };
+  }
+
   /**
    * Dalle entita alle fasi. modello = {fz (spessore), entita:[{id, tipo, ..., lav:[{op, prof, d, lato, passante, passo, toll, smusso}]}]}
    * ctx = {mat, tab, nmax, zSic, zR, refrig, g43}
@@ -83,6 +134,14 @@
       const t = O.propostoLibero(tab, prop.t); note.daControllare.add(t); return { d: Math.max(1, Math.min(prop.d, Math.floor(max))), z: prop.z, t };
     };
     let nErrore = null;
+    /** Fresa che passa dappertutto: quella scelta se va bene, altrimenti la piu grande che passa. Con il diametro scritto a mano si ferma e dice il massimo. */
+    const chePassa = (u, L, k, scritto, prop) => {
+      if (passa(u.d, L)) return u;
+      const d = piuGrande(u.d - 1e-6, L);
+      if (!d) { nErrore = 'Elemento ' + (k + 1) + ': la fresa D' + u.d + ' non passa in un punto stretto, e nemmeno una da 1 mm. Controlla il disegno: pareti o isole troppo vicine.'; return u; }
+      if (scritto) { nErrore = 'Elemento ' + (k + 1) + ': la fresa D' + u.d + ' non passa in un punto stretto e morderebbe il pezzo. Al massimo D' + d + (L.some(c => O.fresaMassima(c.punti, c.lato) < u.d - 2e-3) ? ', oppure togli i raccordi più piccoli della fresa.' : '.'); return u; }
+      return utFresa(0, d, prop);
+    };
     (modello.entita || []).forEach((e, k) => {
       if (nErrore) return;
       const lista = e.lav || [];
@@ -137,9 +196,11 @@
           if (pr.chiuso && (lato === 'sinistra' || lato === 'destra')) lato = 'esterno';
           const dMax = e.tipo === 'rett' ? Math.min(Math.abs(num(e.x1) - num(e.x0)), Math.abs(num(e.y1) - num(e.y0))) : 20;
           const dArco = pr.chiuso ? O.fresaMassima(pr.punti, lato) : Infinity;   // la fresa proposta entra anche negli archi interni piu stretti
-          const u = utFresa(num(lav.d), Math.min(lato === 'interno' ? Math.min(dMax / 2, 20) : 20, dArco >= 1 ? dArco : 20), { d: 10, z: 4, t: 9 });
-          const dt = fresa(u.d, u.z);
           const punti = pr.punti.map(p => Object.assign({}, p));
+          let u = utFresa(num(lav.d), Math.min(lato === 'interno' ? Math.min(dMax / 2, 20) : 20, dArco >= 1 ? dArco : 20), { d: 10, z: 4, t: 9 });
+          if (pr.chiuso && lato !== 'centro') u = chePassa(u, [{ punti, chiuso: true, lato }], k, num(lav.d) > 0, { d: 10, z: 4, t: 9 });
+          if (nErrore) return;
+          const dt = fresa(u.d, u.z);
           fasi.push({ op: 'profilo', staccoFinale: pr.chiuso && lato === 'esterno', titolo: 'Contorno ' + (lato === 'interno' ? 'interno' : lato === 'esterno' ? 'esterno' : lato) + ' D' + u.d + ' T' + u.t,
             c: Object.assign({}, base, { t: u.t, d: u.d, n: dt.n, f: dt.f, punti, chiuso: pr.chiuso, lato, prof, ap: (num(lav.ap) > 0 ? Math.min(num(lav.ap), prof) : Math.max(0.5, Math.min(dt.ap || 2, prof))) }) });
         }
@@ -147,14 +208,15 @@
     });
     if (nErrore) return { errore: nErrore };
     // isole: profili chiusi che restano in piedi dentro una tasca (la tasca diventa "libera")
-    const poliDi = e => { const pr = profiloDi(e); if (!pr || !O.costruisciProfilo) return null; const g = O.costruisciProfilo(pr.punti.map(p => ({ a: p.x, b: p.y, tratto: p.tratto, r: p.r, raccordo: p.raccordo, smusso: p.smusso })), true); return g.errore ? null : O.polilineaProfilo(g.tratti, 0.3); };
-    const dentroP = (P, x, y) => { let d = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const a = P[i], b = P[j]; if ((a.b > y) !== (b.b > y) && x < (b.a - a.a) * (y - a.b) / (b.b - a.b) + a.a) d = !d; } return d; };
     tasche.forEach(t => {
       if (!['poli', 'rett', 'cerchio'].includes(t.e.tipo) || (t.e.tipo === 'poli' && !t.e.chiuso)) return;
       const fuori = poliDi(t.e); if (!fuori) return;
       const dentro = isole.filter(i => i.e.id !== t.e.id && (i.e.tipo !== 'poli' || i.e.chiuso) && (() => { const P = poliDi(i.e); return P && P.length > 2 && P.every(q => dentroP(fuori, q.a, q.b)); })());
       if (dentro.length) { t.libera = true; t.isole = dentro; dentro.forEach(i => { i.usata = true; }); }
     });
+    // un'isola a cavallo della parete verrebbe tagliata via dalla tasca
+    isole.filter(i => !i.usata).forEach(i => { const P = poliDi(i.e); if (P && !nErrore && tasche.some(t => { if (!['poli', 'rett', 'cerchio'].includes(t.e.tipo) || t.e.id === i.e.id || (t.e.tipo === 'poli' && !t.e.chiuso)) return false; const F = poliDi(t.e); return F && P.some(q => dentroP(F, q.a, q.b)); })) nErrore = 'Elemento ' + (i.k + 1) + ': l\'isola esce dalla tasca. Disegnala tutta dentro, oppure falla parte del profilo della tasca.'; });
+    if (nErrore) return { errore: nErrore };
     isole.filter(i => !i.usata).forEach(i => note.testi.push('Elemento ' + (i.k + 1) + ': l\'isola non sta dentro nessuna tasca, resta solo disegnata.'));
     // fori: stessi gruppi del ciclo della piastra (centrino, punta, smusso, maschio / alesatore, a fresa se grandi)
     const gruppi = Array.from(gruppiFori.values());
@@ -193,16 +255,23 @@
       if ((t.e.tipo === 'poli' && !t.e.chiuso) || (pr.punti.length < 3 && t.e.tipo !== 'cerchio')) { nErrore = 'Elemento ' + (t.k + 1) + ': la tasca vuole un profilo chiuso.'; return; }
       const b = limiti([t.e]);
       const max = Math.min(b.x1 - b.x0, b.y1 - b.y0) / 2;
-      const u = utFresa(num(t.lav.d), Math.min(max, 12), { d: 8, z: 3, t: 7 });
-      const dt = fresa(u.d, u.z);
-      const ap = num(t.lav.ap) > 0 ? Math.min(num(t.lav.ap), t.prof) : Math.max(0.5, Math.min(dt.ap || 2, t.prof));
-      const punti = pr.punti.map(p => Object.assign({}, p));
-      fasi.push({ op: 'tascaLibera', titolo: 'Tasca libera D' + u.d + ' T' + u.t, c: Object.assign({}, base, { t: u.t, d: u.d, n: dt.n, f: dt.f, punti, prof: t.prof, ap, ae: dt.ae, sovra: 0.2, isole: (t.isole || []).map(i => profiloDi(i.e).punti.map(p => Object.assign({}, p))) }) });
-      // archi piu stretti della fresa: la finitura si fa con una piu piccola, a passate (negli angoli trova materiale)
-      const dArco = O.fresaMassima(punti, 'interno'), piccola = !(num(t.lav.d) > 0) && dArco >= 1 && dArco < u.d - 1e-6, v = piccola ? utFresa(0, dArco, { d: 6, z: 3, t: 8 }) : u, dv = piccola ? fresa(v.d, v.z) : dt;
-      if (piccola) note.testi.push('Elemento ' + (t.k + 1) + ': finitura della tasca con fresa D' + v.d + ', per gli archi stretti (R' + r3(dArco / 2) + ').');
-      fasi.push({ op: 'profilo', titolo: 'Finitura tasca D' + v.d + ' T' + v.t, c: Object.assign({}, base, { t: v.t, d: v.d, n: dv.n, f: dv.f, punti: punti.map(p => Object.assign({}, p)), chiuso: true, lato: 'interno', prof: t.prof, ap: piccola ? Math.max(0.2, Math.min(dv.ap || 1, v.d / 2, t.prof)) : ap, soloFondo: !piccola }) });
-      (t.isole || []).forEach(i => fasi.push({ op: 'profilo', titolo: 'Finitura isola D' + u.d + ' T' + u.t, c: Object.assign({}, base, { t: u.t, d: u.d, n: dt.n, f: dt.f, punti: profiloDi(i.e).punti.map(p => Object.assign({}, p)), chiuso: true, lato: 'esterno', prof: t.prof, ap, soloFondo: true }) }));
+      const scritto = num(t.lav.d) > 0, punti = pr.punti.map(p => Object.assign({}, p)), copia = L => L.map(p => Object.assign({}, p));
+      const isole = (t.isole || []).map(i => profiloDi(i.e).punti.map(p => Object.assign({}, p)));
+      const giri = giriTasca(punti, isole);
+      let u = utFresa(num(t.lav.d), Math.min(max, 12), { d: 8, z: 3, t: 7 });
+      const dArco = O.fresaMassima(punti, 'interno'), v0 = !scritto && dArco >= 1 && dArco < u.d - 1e-6 ? utFresa(0, dArco, { d: 6, z: 3, t: 8 }) : u;
+      const v = chePassa(v0, giri, t.k, scritto, { d: 6, z: 3, t: 8 }); if (nErrore) return;
+      const passate = q => { const dt = fresa(q.d, q.z); return Object.assign({}, base, { t: q.t, d: q.d, n: dt.n, f: dt.f, punti: copia(punti), prof: t.prof, ap: num(t.lav.ap) > 0 ? Math.min(num(t.lav.ap), t.prof) : Math.max(q.d < u.d ? 0.2 : 0.5, Math.min(dt.ap || 2, q.d < u.d ? q.d / 2 : t.prof, t.prof)), ae: dt.ae, sovra: 0.2, isole: isole.map(copia) }); };
+      if (!scritto && v.d < u.d - 1e-6 && O.gcodeFresa('tascaLibera', passate(u)).errore) u = v;   // la fresa grande non entra per niente
+      const piccola = v.d < u.d - 1e-6, dt = fresa(v.d, v.z), sg = passate(u), ap = piccola ? passate(v).ap : sg.ap;
+      fasi.push({ op: 'tascaLibera', titolo: 'Tasca libera D' + u.d + ' T' + u.t, c: sg });
+      if (piccola) {
+        // dove la prima fresa non arrivava si riprende con quella piccola, poi si finisce
+        const rip = Object.assign(passate(v), { gia: u.d, giaAe: sg.ae }), prova = O.gcodeFresa('tascaLibera', rip);
+        if (!prova.errore) fasi.push({ op: 'tascaLibera', titolo: 'Ripresa tasca D' + v.d + ' T' + v.t, c: rip });
+        note.testi.push('Elemento ' + (t.k + 1) + ': dove la fresa D' + u.d + ' non passa si finisce con una D' + v.d + '.');
+      }
+      giri.forEach((g, i) => fasi.push({ op: 'profilo', titolo: (i ? 'Finitura isola D' : 'Finitura tasca D') + v.d + ' T' + v.t, c: Object.assign({}, base, { t: v.t, d: v.d, n: dt.n, f: dt.f, punti: copia(g.punti), chiuso: true, lato: g.lato, prof: t.prof, ap, soloFondo: !piccola, ostacoli: g.ostacoli }) }));
     });
     if (nErrore) return { errore: nErrore };
     // smussi dei bordi (tasche, asole, contorni) con lo smussatore a 90°: punta sotto lo smusso di k, percorso spostato di k
@@ -453,7 +522,7 @@
     return { x: r3(migliore.x), y: r3(migliore.y), tipo: migliore.tipo };
   }
 
-  const Cad = { impostaParametri, nomeParametroValido, parametriCAD: () => Object.assign({}, PARAMETRI), CAD_LAVORAZIONI: LAVORAZIONI, CAD_NOMI_LAV: NOMI_LAV, profiloCAD: profiloDi, limitiCAD: limiti, pianificaCAD, espressione, puntoDaTesto, arcoDa3Punti, arcoCentroInizioFine, arcoInizioFineRaggio, poligonoRegolare, geometriaCAD, agganciCAD };
+  const Cad = { impostaParametri, nomeParametroValido, parametriCAD: () => Object.assign({}, PARAMETRI), CAD_LAVORAZIONI: LAVORAZIONI, CAD_NOMI_LAV: NOMI_LAV, profiloCAD: profiloDi, limitiCAD: limiti, pianificaCAD, fresaMaxCAD, chiudiProfili, espressione, puntoDaTesto, arcoDa3Punti, arcoCentroInizioFine, arcoInizioFineRaggio, poligonoRegolare, geometriaCAD, agganciCAD };
   Object.assign(O, Cad);
   if (typeof module !== 'undefined' && module.exports) module.exports = O;
 })(typeof self !== 'undefined' ? self : this);
