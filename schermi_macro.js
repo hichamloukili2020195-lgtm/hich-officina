@@ -48,11 +48,11 @@
       const P = A.param.macro || { nuova: true };
       let mc;
       if (P.i !== undefined && mie()[P.i]) mc = copiaProfonda(mie()[P.i]);
-      else if (P.modello) { const md = O.MACRO_MODELLI.find(x => x.id === P.modello); mc = copiaProfonda({ nome: md.nome, num: md.num, desc: md.desc, par: md.par, corpo: md.corpo.join('\n') }); }
+      else if (P.modello) { const md = O.MACRO_MODELLI.find(x => x.id === P.modello); mc = O.macroDaModello(md); }
       else {
         const usati = mie().map(x => Number(x.num));
         let num = 9101; while (usati.includes(num)) num++;
-        mc = { nome: 'Nuova macro', num, desc: '', par: [['A', 'Primo parametro', 10]], corpo: '(SCRIVI QUI IL SOTTOPROGRAMMA)\n(USA #1 PER A, #2 PER B, ...)\nM99' };
+        mc = O.macroDaModello({ nome: 'Nuova macro', num, desc: '', par: [['A', 'Primo parametro', 10]], corpo: ['(SCRIVI QUI IL SOTTOPROGRAMMA)', '(USA #1 PER A, #2 PER B, ...)', 'M99'] });
       }
       if (!Array.isArray(mc.corpo)) mc.corpo = String(mc.corpo || '');
       else mc.corpo = mc.corpo.join('\n');
@@ -74,7 +74,7 @@
           el('button', { class: 'pul sec', html: A.icona('copia') + 'Sottoprogramma', onclick: () => A.copia(['%'].concat(r.sotto, ['%']).join('\n'), 'Sottoprogramma') })]));
         uscita.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul', html: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Simula con questi valori', onclick: () => {
           if (r.errori.length) { A.avviso('Correggi prima gli errori'); return; }
-          const testo = ['%', 'O0001 (PROVA DELLA MACRO)', 'G90 G17 G0 X0 Y0 Z50', r.chiamata, 'M30', '%'].concat(r.sotto, ['%']).join('\n');
+          const testo = ['%', 'O0001 (' + O.com('Prova della macro') + ')', 'G90 G17 G0 X0 Y0 Z50', r.chiamata, 'M30', '%'].concat(r.sotto, ['%']).join('\n');
           A.param.sim = { testo, modo: 'fresa', titolo: 'Macro ' + mc.nome, macro: true }; A.vai('simula');
         } })]));
         uscita.appendChild(el('div', { class: 'sez', testo: 'Anteprima' }));

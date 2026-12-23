@@ -949,7 +949,7 @@
         const modello = { fz: num(S.fz), entita: JSON.parse(JSON.stringify(vis())).map(e => { e.lav = (e.lav || []).map(l => Object.assign({}, l, { prof: num(l.prof), d: num(l.d), smusso: num(l.smusso), passo: num(l.passo) })); return e; }) };
         const p = O.pianificaCAD(modello, { mat: A.materiale(S.mat || 0), tab: A.tabellaUt ? A.tabellaUt() : [], nmax: I.nmaxFresa, zSic: I.zSic, zR: I.zR, refrig: I.refrig, g43: I.g43 });
         if (p.errore) return { errore: p.errore };
-        const r = O.gcodeSequenza(p.fasi, { num: I.numProg, nome: 'DISEGNO', numerare: I.numerare });
+        const r = O.gcodeSequenza(p.fasi, { num: I.numProg, nome: O.com('Disegno'), numerare: I.numerare });
         if (r.errore) return { errore: r.errore };
         return { testo: r.righe.join('\n') + '\n', righe: r.righe.length };
       };
@@ -1185,7 +1185,7 @@
         const modello = { fz: num(S.fz), entita: JSON.parse(JSON.stringify(vis())).map(e => { e.lav = (e.lav || []).map(l => Object.assign({}, l, { prof: num(l.prof), d: num(l.d), smusso: num(l.smusso), passo: num(l.passo) })); return e; }) };
         const p = O.pianificaCAD(modello, { mat: A.materiale(S.mat || 0), tab: A.tabellaUt ? A.tabellaUt() : [], nmax: I.nmaxFresa, zSic: I.zSic, zR: I.zR, refrig: I.refrig, g43: I.g43 });
         if (p.errore) { msg.appendChild(el('p', { class: 'errore', role: 'alert', testo: p.errore })); return; }
-        const r = O.gcodeSequenza(p.fasi, { num: I.numProg, nome: 'DISEGNO', numerare: I.numerare });
+        const r = O.gcodeSequenza(p.fasi, { num: I.numProg, nome: O.com('Disegno'), numerare: I.numerare });
         if (r.errore) { msg.appendChild(el('p', { class: 'errore', role: 'alert', testo: r.errore })); return; }
         if (!crea) {
           anteprima = r.percorso; disegna();

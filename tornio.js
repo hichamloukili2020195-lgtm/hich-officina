@@ -12,6 +12,7 @@
     if (s === '-0.') s = '0.';
     return s;
   }
+  const leg = v => gc(v).replace(/\.$/, '');   // numero per le note (senza il punto finale dell'ISO)
   const pad2 = t => String(Math.max(0, Math.round(t))).padStart(2, '0');
 
   /**
@@ -46,7 +47,7 @@
     const zSic = 2;
     R.push('%');
     R.push('O' + String(Math.max(1, Math.round(c.num || 1))).padStart(4, '0') + ' (' + O.ascii(c.nome || op).toUpperCase().replace(/[()]/g, '') + ')');
-    R.push('(CONTROLLARE IL PROGRAMMA PRIMA DI LAVORARE)');
+    R.push('(' + O.com('Controllare il programma prima di lavorare') + ')');
     R.push('G21 G18 G40 G99');
     R.push('T' + pad2(c.t || 1) + pad2(c.t || 1));
     const refrig = c.refrig === false ? '' : ' M8';
@@ -134,7 +135,7 @@
         R.push('G40');
         x0 = o.dg + 2; z0 = zIn;
         avvisi.push('Cicli fissi G71 (sgrossatura) e G70 (finitura) con il profilo da N100 a N200.');
-      } else { corpo(); if (o.finitura) { R.push('(FINITURA)'); fin(); } }
+      } else { corpo(); if (o.finitura) { R.push('(' + O.com('Finitura') + ')'); fin(); } }
       avvisi.push(sg.passate.length + ' passate di sgrossatura. Finitura con G42: nel correttore il raggio della punta e il suo quadrante.');
       return null;
     };
@@ -172,7 +173,7 @@
       }
       if (c.finitura) {
         const ff = pos(c.ff) ? c.ff : c.f / 2;
-        R.push('(FINITURA)');
+        R.push('(' + O.com('Finitura') + ')');
         if (pos(c.tf) && c.tf !== c.t) {
           va(c.xCambio || sic + 20, c.zCambio || 50, true);
           R.push('T' + pad2(c.tf) + pad2(c.tf));
@@ -286,7 +287,7 @@
       const prof = passateFiletto(h, np);
       prof.push(h);   // passata a vuoto
       const passate = () => prof.forEach((pr, i) => {
-        if (i === np) R.push('(PASSATA A VUOTO)');
+        if (i === np) R.push('(' + O.com('Passata a vuoto') + ')');
         va(dIn - 2 * pr, null, true);
         va(d2 - 2 * pr, -l, false, 'F' + gc(p));
         R[R.length - 1] = R[R.length - 1].replace(/^G1/, c.codFiletto || 'G32');
@@ -301,7 +302,7 @@
         avvisi.push('Ciclo fisso G76 (P e Q in millesimi di mm, una passata di finitura, angolo ' + ang + '°).');
       } else passate();
       if (zs < 0) { va(xV, null, true); va(null, zSic, true); }
-      avvisi.push((c.nomeFil ? 'Filetto ' + c.nomeFil : trap ? 'Trapezio' : 'Metrico') + (Math.abs(d2 - d) > 1e-9 ? ' conico (D' + gc(d) + ' a Z0, D' + gc(d2) + ' a Z' + gc(-l) + ')' : '') + ': profondità radiale ' + gc(h) + ' mm in ' + np + ' passate + 1 a vuoto.');
+      avvisi.push((c.nomeFil ? 'Filetto ' + c.nomeFil : trap ? 'Trapezio' : 'Metrico') + (Math.abs(d2 - d) > 1e-9 ? ' conico (D' + leg(d) + ' a Z0, D' + leg(d2) + ' a Z' + leg(-l) + ')' : '') + ': profondità radiale ' + leg(h) + ' mm in ' + np + ' passate + 1 a vuoto.');
       if (trap) avvisi.push('Trapezio: inserto con il profilo a 30°, passate leggere; con passi grandi meglio l\'entrata sul fianco.');
       avvisi.push('Lascia una gola di scarico o tieni conto della rampa di uscita del filetto.');
     } else if (op === 'interna') {
@@ -326,7 +327,7 @@
       }
       if (c.finitura) {
         const ff = pos(c.ff) ? c.ff : c.f / 2;
-        R.push('(FINITURA)');
+        R.push('(' + O.com('Finitura') + ')');
         if (smusso > 0) {
           va(di + 2 * smusso + 2, 1, true);
           va(di, -smusso, false, 'F' + gc(ff));
@@ -370,7 +371,7 @@
       }
       if (c.finitura) {
         const ff = pos(c.ff) ? c.ff : c.f / 2, p0 = g.tratti[0].p;
-        R.push('(FINITURA)');
+        R.push('(' + O.com('Finitura') + ')');
         va(p0.b * 2, zSic, true);
         va(null, p0.a, false, 'F' + gc(ff));
         R[R.length - 1] = R[R.length - 1].replace(/^G1/, 'G1 G41');
@@ -406,7 +407,7 @@
         R.push('G74 Z' + gc(-prof) + ' Q' + Math.round(passo * 1000) + ' F' + gc(c.f));
         avvisi.push('Ciclo fisso G74 (Q in millesimi di mm).');
       } else fora();
-      avvisi.push(beccate + ' beccate fino a Z' + gc(-prof) + ' (profondità della punta, cono compreso).');
+      avvisi.push(beccate + ' beccate fino a Z' + leg(-prof) + ' (profondità della punta, cono compreso).');
     } else if (op === 'centrino' || op === 'alesaturaAsse' || op === 'maschiatura') {
       // in asse: centrino, alesatore (entra e esce in lavoro), maschio (G32 avanti, M4, G32 indietro)
       const prof = c.prof, giriF = Math.round(c.giri || 0);
@@ -505,7 +506,7 @@
       const prof = passateFiletto(h, np);
       prof.push(h);
       const passate = () => prof.forEach((pr, i) => {
-        if (i === np) R.push('(PASSATA A VUOTO)');
+        if (i === np) R.push('(' + O.com('Passata a vuoto') + ')');
         va(nIn + 2 * pr, null, true);
         va(nFin + 2 * pr, -l, false, 'F' + gc(p));
         R[R.length - 1] = R[R.length - 1].replace(/^G1/, c.codFiletto || 'G32');
@@ -518,7 +519,7 @@
         R.push('G76 X' + gc(d2) + ' Z' + gc(-l) + (conico ? ' R' + gc((nIn - nFin) / 2) : '') + ' P' + Math.round(h * 1000) + ' Q' + Math.round(h / Math.sqrt(np) * 1000) + ' F' + gc(p));
         avvisi.push('Ciclo fisso G76 interno (P e Q in millesimi di mm, angolo ' + ang + '°).');
       } else passate();
-      avvisi.push((c.nomeFil ? 'Filetto interno ' + c.nomeFil + ': ' : '') + 'si parte dal nocciolo D1 ' + gc(d1) + ' fino al diametro ' + gc(d) + (conico ? ' (conico, Ø' + gc(d2) + ' in fondo)' : '') + ', ' + np + ' passate + 1 a vuoto.');
+      avvisi.push((c.nomeFil ? 'Filetto interno ' + c.nomeFil + ': ' : '') + 'si parte dal nocciolo D1 ' + leg(d1) + ' fino al diametro ' + leg(d) + (conico ? ' (conico, Ø' + leg(d2) + ' in fondo)' : '') + ', ' + np + ' passate + 1 a vuoto.');
     } else if (op === 'profilo') {
       if (!pos(c.ap)) return err('Profondità di passata mancante.');
       if (!pos(c.vc) || !pos(c.f)) return err('Velocità di taglio e avanzamento mancanti.');
@@ -544,7 +545,7 @@
       // smusso sul pezzo che cade: prima una gola poco profonda, poi lo spigolo destro della lama fa lo smusso
       const cS = pos(c.smusso) ? c.smusso : 0, dS = pos(c.dSmusso) ? c.dSmusso : dg;
       if (cS > 0) {
-        R.push('(SMUSSO ' + tx(cS) + ' SUL PEZZO)');
+        R.push('(' + O.com('Smusso ' + tx(cS) + ' sul pezzo') + ')');
         va(dS - 2 * cS - 1, null, false, 'F' + gc(c.f));
         va(x, null, true);
         va(null, zt + cS, true);
@@ -571,7 +572,7 @@
       } else tronca();
       va(dg + 2, null, true);
       va(null, zSic, true);
-      avvisi.push('Troncatura a Z' + gc(zt) + ' (fianco DESTRO della lama), beccate di ' + gc(q) + ' mm sul raggio fino a ' + (dfin > 0 ? 'D' + gc(dfin) : 'oltre il centro') + '. Vicino al centro i giri arrivano al massimo: tieni basso il limite.');
+      avvisi.push('Troncatura a Z' + leg(zt) + ' (fianco DESTRO della lama), beccate di ' + leg(q) + ' mm sul raggio fino a ' + (dfin > 0 ? 'D' + leg(dfin) : 'oltre il centro') + '. Vicino al centro i giri arrivano al massimo: tieni basso il limite.');
     } else {
       return err('Lavorazione sconosciuta.');
     }

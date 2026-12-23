@@ -201,7 +201,7 @@
       lista.innerHTML = R.length ? '<table class="dati"><tr><th>Famiglia</th><th>EN</th><th>N. materiale</th><th>USA</th></tr>' + R.map(r => '<tr><td>' + esc(r.famiglia) + (r.nota ? '<br><small>' + esc(r.nota) + '</small>' : '') + '</td><td><b>' + esc(r.en) + '</b></td><td>' + esc(r.numero) + '</td><td>' + esc(r.usa) + '</td></tr>').join('') + '</table>' : '<p class="vuoto">Niente trovato.</p>';
     };
     cerca.addEventListener('input', () => { S.cercaEq = cerca.value; A.salva(); disegna(); });
-    corpo.append(cerca, lista, A.info('Equivalenze <b>indicative</b>: la composizione non coincide sempre al decimale. Per un lavoro serio vale il certificato del materiale.'));
+    corpo.append(el('div', { class: 'ctrl', style: 'margin-bottom:10px' }, [cerca]), lista, A.info('Equivalenze <b>indicative</b>: la composizione non coincide sempre al decimale. Per un lavoro serio vale il certificato del materiale.'));
     disegna();
   }
 

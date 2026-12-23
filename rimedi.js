@@ -121,7 +121,10 @@
     const Q = piana(testo || '').split(/\s+/).filter(x => x.length > 1);
     return RIMEDI.filter(p => !op || p.op.includes(op)).map(p => {
       const tit = piana(p.t + ' ' + p.parole), tutto = tit + ' ' + piana((p.en || '') + ' ' + p.r.map(x => x.join(' ')).join(' '));
-      return { p, v: Q.length ? (Q.every(q => tutto.includes(q)) ? 1 + Q.filter(q => tit.includes(q)).length : 0) : 1 };
+      const intera = (t, q) => t.split(/[^a-z0-9]+/).includes(q), en = piana(p.enT || '');
+      // vince la parola intera nel titolo ("tap" = maschio, non "taper" = cono), poi un pezzo di parola nel titolo, poi il resto del testo
+      const punti = q => (intera(tit, q) || intera(en, q) ? 4 : tit.includes(q) ? 2 : intera(tutto, q) ? 1 : 0);
+      return { p, v: Q.length ? (Q.every(q => tutto.includes(q)) ? 1 + Q.reduce((s, q) => s + punti(q), 0) : 0) : 1 };
     }).filter(x => x.v > 0).sort((a, b) => b.v - a.v).map(x => x.p);
   }
   Object.assign(O, { RIMEDI, OP_RIMEDI, cercaRimedi });

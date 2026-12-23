@@ -2,6 +2,17 @@
 
 Hich-Officina: una voce per versione, la piu recente in alto.
 
+## 2.73.1 - Simulazione dei contorni e inglese completo
+**Errori corretti**
+- Simulazione: nel lavoro guidato il contorno esterno con compensazione (G41) si vedeva tagliato troppo, come se la fresa entrasse nel pezzo. Il programma era giusto, era sbagliato il disegno. Ora il raggio della fresa è quello vero, anche nei programmi scritti a mano con il diametro nel commento dell'utensile.
+- App in inglese: nomi delle lavorazioni, note, tabella utensili, elenco dei pezzi, urti con la morsa e macro pronte restavano in parte in italiano.
+- Problemi e rimedi: la ricerca mette prima la parola intera nel titolo.
+- Pezzi e materiali: il campo di ricerca era piccolo, ora è largo quanto lo schermo.
+**Novità**
+- I commenti dentro i programmi ISO sono nella lingua scelta nell'app.
+- Simulazione: il tasto di avvio diventa "Metti in pausa" per chi usa la lettura dello schermo.
+- Non provato: telefono vero, macchina reale.
+
 ## 2.73.0 - Sedi, misure e fine della serie
 **Errori corretti**
 - Lavoro guidato, fresa: cambiando i giri del maschio l'avanzamento restava quello di prima, quindi il passo era sbagliato e il maschio si poteva rompere. Ora l'avanzamento segue i giri.

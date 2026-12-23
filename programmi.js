@@ -3,7 +3,7 @@
 (function (radice) {
   'use strict';
   const O = typeof module !== 'undefined' && module.exports ? require('./calcoli.js') : radice.Officina;
-  const gc = O.gc;
+  const gc = O.gc, leg = v => gc(v).replace(/\.$/, '');   // leg: numero per le note (senza il punto finale dell'ISO)
   const pos = v => v > 0;
   // minimo e massimo con un ciclo: con migliaia di punti Math.min(...) puo superare la pila
   const minimo = a => a.reduce((m, v) => (v < m ? v : m), Infinity), massimo = a => a.reduce((m, v) => (v > m ? v : m), -Infinity);
@@ -48,7 +48,7 @@
     const testa = () => {
       R.push('%');
       R.push('O' + String(Math.max(1, Math.round(c.num || 1))).padStart(4, '0') + ' (' + O.ascii(c.nome || op).toUpperCase().replace(/[()]/g, '') + ')');
-      R.push('(CONTROLLARE IL PROGRAMMA PRIMA DI LAVORARE)');
+      R.push('(' + O.com('Controllare il programma prima di lavorare') + ')');
       R.push('G21 G17 G40 G49 G80 G90');
       R.push('T' + t + ' M6');
       R.push('G54');
@@ -122,7 +122,7 @@
       }
       coda();
       pezzo = { x0: 0, y0: 0, x1: lx, y1: ly, z0: -Math.max(prof * 3, 5), z1: zTop };
-      avvisi.push(ys.length + ' passate per livello, passo laterale ' + gc(step) + ' mm. Origine nello spigolo in basso a sinistra.');
+      avvisi.push(ys.length + ' passate per livello, passo laterale ' + leg(step) + ' mm. Origine nello spigolo in basso a sinistra.');
     } else if (op === 'contorno') {
       const { lx, ly, prof, ap, d } = c;
       if (!pos(lx) || !pos(ly)) return err('Misure del pezzo mancanti.');
@@ -145,7 +145,7 @@
         rap(null, null, zR);
       }
       if (s > 0 && c.finitura) {
-        R.push('(FINITURA)');
+        R.push('(' + O.com('Finitura') + ')');
         const r1 = d / 2;
         rap(...ingresso(r1), null); rap(null, null, zR);
         lav(null, null, -prof, fp);
@@ -211,7 +211,7 @@
         zPrima = z;
       }
       if (s > 0 && c.finitura) {
-        R.push('(FINITURA)');
+        R.push('(' + O.com('Finitura') + ')');
         const A = lx / 2 - d / 2, B = ly / 2 - d / 2;
         if (!rAng) lav(cx + A, cy - B, null, c.f);
         rett(A, B, 0);
@@ -221,7 +221,7 @@
       coda();
       pezzo = { x0: cx - lx / 2 - 10, y0: cy - ly / 2 - 10, x1: cx + lx / 2 + 10, y1: cy + ly / 2 + 10, z0: -prof - 8, z1: 0,
         tasca: { x0: cx - lx / 2, y0: cy - ly / 2, x1: cx + lx / 2, y1: cy + ly / 2 } };
-      avvisi.push((n + 1) + ' giri per livello, discesa a rampa di 3°. Raggio negli spigoli = ' + (rAng ? gc(rAng) + ' (con archi).' : 'raggio della fresa (' + gc(d / 2) + ').'));
+      avvisi.push((n + 1) + ' giri per livello, discesa a rampa di 3°. Raggio negli spigoli = ' + (rAng ? leg(rAng) + ' (con archi).' : 'raggio della fresa (' + leg(d / 2) + ').'));
     } else if (op === 'fori') {
       const pti = c.punti || [];
       if (!pti.length) return err('Nessun foro: scrivi le coordinate o scegli uno schema.');
@@ -248,7 +248,7 @@
       const xs = pti.map(p => p[0]), ys = pti.map(p => p[1]);
       const m = Math.max(10, (c.d || 5) * 2);
       pezzo = { x0: minimo(xs) - m, y0: minimo(ys) - m, x1: massimo(xs) + m, y1: massimo(ys) + m, z0: Math.min(pz - 5, -10), z1: 0 };
-      avvisi.push(pti.length + ' fori con ' + ciclo + ', piano R' + gc(zR) + ', ritorno al piano iniziale (G98).');
+      avvisi.push(pti.length + ' fori con ' + ciclo + ', piano R' + leg(zR) + ', ritorno al piano iniziale (G98).');
       if (ciclo === 'G84') avvisi.push('Maschiatura: avanzamento = passo x giri. Su alcune macchine serve la maschiatura rigida prima del ciclo.');
     } else if (op === 'profilo') {
       if (!O.percorsoFresaProfilo) return err('Profili non disponibili.');
@@ -448,8 +448,8 @@
       coda();
       pezzo = { x0: xa - 10, y0: ya - 10, x1: xb + 10, y1: yb + 10, z0: -c.prof - 8, z1: 0, tasca: { x0: xa, y0: ya, x1: xb, y1: yb } };
       if (isole.length) avvisi.push(isole.length === 1 ? '1 isola risparmiata dentro la tasca.' : isole.length + ' isole risparmiate dentro la tasca.');
-      if (riprende) avvisi.push('Ripresa: si passa solo dove la fresa D' + gc(c.gia) + ' non arrivava.');
-      avvisi.push(righe.length + ' righe per livello più un giro lungo le pareti, passo laterale ' + gc(step) + ' mm, a ' + gc(marg) + ' mm dalle pareti. Il resto lo toglie la finitura del profilo.');
+      if (riprende) avvisi.push('Ripresa: si passa solo dove la fresa D' + leg(c.gia) + ' non arrivava.');
+      avvisi.push(righe.length + ' righe per livello più un giro lungo le pareti, passo laterale ' + leg(step) + ' mm, a ' + leg(marg) + ' mm dalle pareti. Il resto lo toglie la finitura del profilo.');
       avvisi.push('Discesa a rampa di 3° dentro le righe lunghe; nelle righe corte la discesa è dritta (la fresa deve tagliare al centro).');
     } else if (op === 'incisione') {
       // incisione: la fresa segue delle linee (testo, profili aperti) a profondita fissa, senza compensazione
@@ -476,7 +476,7 @@
       coda();
       const xs = tutti.map(q => q[0]), ys = tutti.map(q => q[1]);
       pezzo = { x0: minimo(xs) - 5, y0: minimo(ys) - 5, x1: massimo(xs) + 5, y1: massimo(ys) + 5, z0: -c.prof - 5, z1: 0 };
-      avvisi.push(T.length + (T.length === 1 ? ' linea' : ' linee') + ' da incidere a ' + gc(c.prof) + ' mm, ' + liv.length + (liv.length === 1 ? ' passata' : ' passate') + ' per linea.');
+      avvisi.push(T.length + (T.length === 1 ? ' linea' : ' linee') + ' da incidere a ' + leg(c.prof) + ' mm, ' + liv.length + (liv.length === 1 ? ' passata' : ' passate') + ' per linea.');
     } else if (op === 'tascaCircolare') {
       const { cx = 0, cy = 0, dt, prof, ap, d } = c;
       if (!pos(dt) || !pos(d)) return err('Diametro della tasca e della fresa mancanti.');
@@ -505,7 +505,7 @@
         zPrima = z;
       }
       if (s > 0 && c.finitura) {
-        R.push('(FINITURA)');
+        R.push('(' + O.com('Finitura') + ')');
         lav(cx + rf, cy, null, c.f);
         arco(false, cx + rf, cy, null, cx, cy, c.f);
         lav(cx, cy, null, c.f);
@@ -552,7 +552,7 @@
       rap(null, null, zR);
       coda();
       pezzo = { x0: Math.min(x1, x2) - w - 5, y0: Math.min(y1, y2) - w - 5, x1: Math.max(x1, x2) + w + 5, y1: Math.max(y1, y2) + w + 5, z0: -prof - 5, z1: 0 };
-      avvisi.push('Asola lunga ' + gc(L + w) + ' e larga ' + gc(w) + ': discesa a rampa sulla linea di mezzo' + (giri.length ? ', ' + giri.length + ' giri sul bordo.' : '.'));
+      avvisi.push('Asola lunga ' + leg(L + w) + ' e larga ' + leg(w) + ': discesa a rampa sulla linea di mezzo' + (giri.length ? ', ' + giri.length + ' giri sul bordo.' : '.'));
     } else if (op === 'filettoFresa') {
       const { cx = 0, cy = 0, D, p, prof, d } = c;
       const interno = c.tipoFil !== 'esterno';
@@ -592,7 +592,7 @@
       rap(null, null, zR);
       coda();
       pezzo = { x0: cx - D, y0: cy - D, x1: cx + D, y1: cy + D, z0: -prof - 5, z1: 0, tasca: interno ? { x0: cx - f.nocciolo / 2, y0: cy - f.nocciolo / 2, x1: cx + f.nocciolo / 2, y1: cy + f.nocciolo / 2 } : null };
-      avvisi.push('Filetto M' + String(D).replace('.', ',') + 'x' + String(p).replace('.', ',') + (interno ? ' interno' : ' esterno') + ' destro, ' + np + ' passate radiali, ' + giriElica + ' giri d\'elica. Fresa a un profilo con passo ' + gc(p) + '; centro a raggio ' + gc(rFin) + ': correggi con il raggio nel correttore se serve.');
+      avvisi.push('Filetto M' + String(D).replace('.', ',') + 'x' + String(p).replace('.', ',') + (interno ? ' interno' : ' esterno') + ' destro, ' + np + ' passate radiali, ' + giriElica + ' giri d\'elica. Fresa a un profilo con passo ' + leg(p) + '; centro a raggio ' + leg(rFin) + ': correggi con il raggio nel correttore se serve.');
     } else {
       return err('Lavorazione sconosciuta.');
     }
@@ -663,7 +663,7 @@
       const iT = r.righe.findIndex(l => /^T\d+ M6$/.test(l));
       const iFine = r.righe.lastIndexOf('M30');
       if (!R.length) R.push(...r.righe.slice(0, iT), 'G54');
-      R.push('(FASE ' + (i + 1) + ': ' + O.ascii(f.titolo || NOME_FASE[tipoFase(f, fasi)] || f.op).toUpperCase().replace(/[()']/g, ' ') + ')');
+      R.push('(' + O.com('Fase') + ' ' + (i + 1) + ': ' + O.com(f.titolo || NOME_FASE[tipoFase(f, fasi)] || f.op) + ')');
       r.righe.slice(iT, iFine).forEach(l => {
         if (l === 'G54') return;
         if (/^T\d+ M6$/.test(l) && Number(l.slice(1).split(' ')[0]) === tPrima) return;   // stesso utensile: niente cambio
@@ -940,7 +940,12 @@
     return { errori, chiamata, sotto };
   }
 
-  const Prog = { gcodeFresa: O.conLimite(gcodeFresa), gcodeSequenza: O.conLimite(gcodeSequenza), ordinaFasi, controllaFasi, tipoFase, NOME_FASE, ORDINE_FASI: ORDINE, schemaFori, MACRO_MODELLI, LETTERE_VAR, scriviMacro };
+  /** Una macro nuova da un modello, con nome, descrizioni e commenti nella lingua scelta (poi restano dell'utente). */
+  function macroDaModello(md) {
+    const T = s => { const Q = (typeof self !== 'undefined' ? self : globalThis).Officina, f = O.traduci || (Q && Q.traduci); return f && s ? f(String(s)) : s; };
+    return { nome: T(md.nome), num: md.num, desc: T(md.desc), par: md.par.map(p => [p[0], T(p[1]), p[2]]), corpo: md.corpo.map(x => x.replace(/\(([^()]*)\)/g, (_, c) => '(' + O.com(c) + ')')).join('\n') };
+  }
+  const Prog = { macroDaModello, gcodeFresa: O.conLimite(gcodeFresa), gcodeSequenza: O.conLimite(gcodeSequenza), ordinaFasi, controllaFasi, tipoFase, NOME_FASE, ORDINE_FASI: ORDINE, schemaFori, MACRO_MODELLI, LETTERE_VAR, scriviMacro };
   Object.assign(O, Prog);
   if (typeof module !== 'undefined' && module.exports) module.exports = O;
 })(typeof self !== 'undefined' ? self : this);

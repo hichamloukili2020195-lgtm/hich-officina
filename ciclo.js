@@ -353,7 +353,7 @@
       if (r.errore) return err('Fase ' + (i + 1) + ' (' + f.titolo + '): ' + r.errore);
       const iT = r.righe.findIndex(l => /^T\d{4}$/.test(l)), iFine = r.righe.lastIndexOf('M30');
       if (!R.length) R.push(...r.righe.slice(0, iT));
-      R.push('(FASE ' + (i + 1) + ': ' + O.ascii(f.titolo || f.op).toUpperCase().replace(/[()']/g, ' ') + ')');
+      R.push('(' + O.com('Fase') + ' ' + (i + 1) + ': ' + O.com(f.titolo || f.op) + ')');
       r.righe.slice(iT, iFine).forEach(l => { if (/^T\d{4}$/.test(l) && Number(l.slice(1, 3)) === tPrima) return; R.push(l); });
       tPrima = Number(f.c.t);
       r.percorso.forEach(q => P.push(q));
@@ -364,7 +364,7 @@
     const righe = R.slice();
     let fase = 0;
     for (let i = 0; i < righe.length; i++) {
-      if (/^\(FASE /.test(R[i])) fase++;
+      if (/^\((FASE|STEP) /.test(R[i])) fase++;
       righe[i] = R[i].replace(/\b([PQ])(100|200)\b/g, (m0, a, n) => a + (Number(n) + fase * 1000)).replace(/^N(100|200)\b/, (m0, n) => 'N' + (Number(n) + fase * 1000));
     }
     return { righe, percorso: P, avvisi };

@@ -619,7 +619,7 @@
           const I = A.imp();
           const pr = O.pianificaProfilo(S.punti, { mat: A.materiale(S.mat || 0), tab: A.tabellaUt ? A.tabellaUt() : [], dg: num(S.dg), nmax: I.nmaxTornio, codLimite: I.codLimite, codFiletto: I.codFiletto, refrig: I.refrig });
           if (pr.errore) { A.avviso(pr.errore); return; }
-          const r = O.gcodeSequenzaTornio(pr.fasi, { num: I.numProg, nome: 'PROFILO' });
+          const r = O.gcodeSequenzaTornio(pr.fasi, { num: I.numProg, nome: O.com('Profilo') });
           if (r.errore) { A.avviso(r.errore); return; }
           A.param.listato = { righe: r.righe, iso: r.righe.slice(), nome: (r.righe[1] || 'O0001').split(' ')[0], tipo: 'tornio', avvisi: pr.note.concat(pr.fasi.map((f, k) => (k + 1) + '. ' + f.titolo)) };
           A.vai('listato');

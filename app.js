@@ -752,7 +752,7 @@
 
   // ----- avvio (dopo che tutti gli script hanno registrato le schermate) -----
   document.addEventListener('DOMContentLoaded', () => {
-    if (window.Lingua) window.Lingua.imposta(imp().lingua);   // prima di disegnare: la pagina nasce nella lingua scelta
+    if (window.Lingua) { window.Lingua.imposta(imp().lingua); O.traduci = s => window.Lingua.t(s); }   // prima di disegnare: la pagina nasce nella lingua scelta (anche i commenti dei programmi)
     applicaTema();
     document.querySelectorAll('[data-ic]').forEach(s => { s.outerHTML = icona(s.dataset.ic); });
     $('b-indietro').innerHTML = icona('indietro');

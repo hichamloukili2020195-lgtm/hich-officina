@@ -1733,6 +1733,28 @@ const server = http.createServer((q, r) => {
   const fl = await pg.$eval('.anteprima-foglio', f => f.srcdoc);
   ok(fl.includes('Sequenza delle lavorazioni') && fl.includes('Serraggio e origine') && /serve almeno \d+ mm/.test(fl) && fl.includes('vista dall'), 'foglio del lavoro guidato: sequenza, schema e sporgenza minima');
 
+  // ===== 2.73.1: il contorno con G41 non deve mangiare il pezzo nella simulazione del lavoro guidato =====
+  for (const id of ['piastraTasca', 'piastraFori', 'staffa', 'flangia']) {
+    await vai('lavoro'); await pg.waitForTimeout(80);
+    await pg.click('.lav-passi button[data-passo="0"]'); await pg.waitForTimeout(60);
+    await pg.click('.lav-macchina[data-modo="fresa"]'); await pg.waitForTimeout(60);
+    await pg.click('.lav-modelli [data-modello="' + id + '"]'); await pg.waitForTimeout(80);
+    const si = await pg.$('.di-conferma button.pul:not(.sec)'); if (si) { await si.click(); await pg.waitForTimeout(80); }
+    await pg.click('.lav-passi button[data-passo="3"]'); await pg.waitForTimeout(120);
+    await pg.click('#lav-simula'); await pg.waitForTimeout(300);
+    const tc = await pg.textContent('#schermo');
+    ok(tc.includes('il pezzo simulato corrisponde al disegno') && !tc.includes('tagliato troppo'), id + ': la simulazione del lavoro guidato corrisponde al disegno');
+  }
+  // un programma scritto a mano con G41 e il diametro nel commento: il raggio e quello del commento
+  {
+    const cella = await pg.evaluate(() => {
+      const t = ['O0001', 'G21 G17 G90 G40', 'T1 M6 (FRESA D10)', 'S3000 M3', 'G0 X-20. Y-20.', 'G0 Z2.', 'G1 Z-5. F300', 'G1 G41 D1 X0. Y0.', 'G1 Y60.', 'G1 X60.', 'G1 Y0.', 'G1 X-10.', 'G1 G40 X-20. Y-20.', 'G0 Z50.', 'M5', 'M30'].join('\n');
+      const r = App.O.eseguiISO(t, { modo: 'fresa' }), m = App.modelloMateriale(r, t, { glx: '60', gly: '60', glz: '5' }); m.vaiA(m.N);
+      const x = d => m.h[Math.floor(30 / m.cella) * m.nx + Math.floor(d / m.cella)]; return [x(1), x(4)];
+    });
+    ok(cella[0] === 0 && cella[1] === 0, 'G41 con il diametro nel commento: il pezzo resta intero: ' + cella);
+  }
+
   // ===== 2.34.0: velocita reale, righe, confronto col disegno, lato B, profilo interno =====
   await vai('lavoro'); await pg.waitForTimeout(100);
   await pg.click('.lav-passi button[data-passo="0"]'); await pg.click('.lav-macchina[data-modo="tornio"]');
@@ -1769,7 +1791,7 @@ const server = http.createServer((q, r) => {
   ok((await pg.textContent('#schermo')).includes('Confronto col disegno'), 'riassunto del confronto');
   // velocita reale e tempo
   ok((await pg.$$eval('#f-vel option', x => x.map(o => o.value))).includes('r1'), 'velocità reale');
-  await pg.selectOption('#f-vel', 'r20'); await pg.click('[aria-label="Dall\'inizio"]'); await pg.click('[aria-label="Avvia"]'); await pg.waitForTimeout(600); await pg.click('[aria-label="Pausa"]').catch(() => {});
+  await pg.selectOption('#f-vel', 'r20'); await pg.click('[aria-label="Dall\'inizio"]'); await pg.click('[aria-label="Avvia"]'); await pg.waitForTimeout(600); await pg.click('[aria-label="Metti in pausa"]').catch(() => {});
   ok(/Tempo \d+:\d\d \/ \d+:\d\d/.test(await pg.textContent('.chiamata')), 'tempo che scorre: ' + await pg.textContent('.chiamata'));
   // tocco su una riga del programma e riga dopo
   const kPrima = await pg.inputValue('#f-passo');

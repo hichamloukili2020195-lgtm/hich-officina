@@ -108,11 +108,11 @@
         const F = L.filter(p => (!V.stato || (p.stato || 'dafare') === V.stato) && (!q || [p.nome, p.disegno, p.materiale, p.cliente, p.commessa, p.note, p.grezzo].join(' ').toLowerCase().includes(q)));
         F.forEach(p => lista.appendChild(el('button', { class: 'elem', onclick: () => { A.param.pezzo = p.id; A.vai('pezzo'); } }, [
           el('span', { class: 'ic', html: A.icona('galleria') }), el('span', { class: 't' }, [el('b', { testo: p.nome || 'Pezzo' }),
-            el('small', { testo: [p.cliente, p.commessa ? 'comm. ' + p.commessa : '', p.disegno, p.materiale, (STATI.find(x => x[0] === (p.stato || 'dafare')) || [])[1], (p.programmi || []).length + ' programmi', (p.foto || []).length + ' foto'].filter(Boolean).join(' · ') })]),
+            el('small', { testo: [p.cliente, p.commessa ? 'comm. ' + p.commessa : '', p.disegno, p.materiale, (STATI.find(x => x[0] === (p.stato || 'dafare')) || [])[1], ((p.programmi || []).length === 1 ? '1 programma' : (p.programmi || []).length + ' programmi'), (p.foto || []).length + ' foto'].filter(Boolean).join(' · ') })]),
           el('span', { class: 'fine', html: A.icona('avanti') })])));
         if (L.length && !F.length) lista.appendChild(el('div', { class: 'vuoto', testo: 'Nessun pezzo corrisponde.' }));
       };
-      if (L.length > 3) m.appendChild(cerca);
+      if (L.length > 3) m.appendChild(el('div', { class: 'ctrl', style: 'margin-bottom:10px' }, [cerca]));
       if (L.length) { [['', 'Tutti']].concat(STATI).forEach(([k, t]) => chipStato.appendChild(el('button', { class: 'chip', 'data-id': k, testo: t, onclick: () => { V.stato = k; A.salva(); disegnaL(); } }))); m.appendChild(chipStato); }
       cerca.addEventListener('input', () => { V.q = cerca.value; A.salva(); disegnaL(); });
       disegnaL();
