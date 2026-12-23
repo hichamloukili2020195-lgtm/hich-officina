@@ -104,7 +104,7 @@
   function polilinea(tratti, passo) {
     if (!tratti.length) return [];
     const out = [tratti[0].p];
-    tratti.forEach(t => out.push(...puntiTratto(t, passo)));
+    tratti.forEach(t => puntiTratto(t, passo).forEach(q => out.push(q)));
     return out;
   }
   /** Area con segno (positiva = antiorario). */
@@ -224,7 +224,7 @@
         return out;
       };
       let lv = dg / 2, g = 0, ultimo = null;
-      while (lv > rMin + 1e-6 && g++ < 1000) {
+      while (lv > rMin + 1e-6) { O.basta(g++, O.MAX_PASSATE);
         lv = Math.max(lv - ap, rMin);
         intervalli(lv).forEach(([za, zb]) => {
           if (za >= zInizio - 1e-9 && za <= zInizio + 1e-9) {   // dalla testa: passata normale
@@ -234,7 +234,7 @@
       }
       return { passate, monotono, tasche: passate.some(q => q.tasca) };
     }
-    while (r > rMin + 1e-6 && k++ < 1000) {
+    while (r > rMin + 1e-6) { O.basta(k++, O.MAX_PASSATE);
       r = Math.max(r - ap, rMin);
       // primo punto, andando verso il mandrino, dove il profilo arriva al raggio r
       let zFine = P[P.length - 1].z;

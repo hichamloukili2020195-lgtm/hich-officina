@@ -180,6 +180,87 @@
   /** Pezzi che un tagliente puo fare: minuti di vita diviso i minuti di taglio per pezzo. */
   const pezziPerTagliente = (vitaMin, taglioMin) => (vitaMin > 0 && taglioMin > 0 ? Math.max(1, Math.floor(vitaMin / taglioMin + 1e-9)) : NaN);
 
-  Object.assign(O, { CASI_CORRETTORE: CASI, correttore, conicita, puntiRipartenza, puntoPrima, ripartiDa, contaPezzo, statoSerie, pezziPerTagliente });
+  // ----- calcoli da banco -----
+  // filetto metrico esterno: scostamento g e tolleranza grado 6 sul diametro medio (ISO 965, in micron)
+  const ES_G = { 0.5: 20, 0.6: 21, 0.7: 22, 0.75: 22, 0.8: 24, 1: 26, 1.25: 28, 1.5: 32, 1.75: 34, 2: 38, 2.5: 42, 3: 48, 3.5: 53, 4: 60, 4.5: 63, 5: 71, 5.5: 75, 6: 80 };
+  const R40 = [60, 63, 67, 71, 75, 80, 85, 90, 95, 100, 106, 112, 118, 125, 132, 140, 150, 160, 170, 180, 190, 200, 212, 224, 236, 250, 265, 280, 300, 315, 335, 355, 375, 400, 425, 450, 475, 500];
+  const GRADINI = [0.99, 1.4, 2.8, 5.6, 11.2, 22.4, 45, 90, 180, 355];
+  /** Limiti del diametro medio 6g: {d2, max, min}. */
+  function medio6g(d, p) {
+    const i = GRADINI.findIndex((g, k) => d > g && d <= GRADINI[k + 1]), d2 = d - 0.649519 * p;
+    if (i < 0) return null;
+    const td = 90 * Math.pow(p, 0.4) * Math.pow(Math.sqrt(GRADINI[i] * GRADINI[i + 1]), 0.1), es = ES_G[p] || Math.round(15 + 11 * p);
+    const T = p === 0.5 && i === 2 ? 75 : R40.reduce((a, b) => (Math.abs(Math.log(b / td)) < Math.abs(Math.log(a / td)) ? b : a));
+    return { d2, max: d2 - es / 1000, min: d2 - (es + T) / 1000 };
+  }
+  /** Misura sui tre fili di un filetto metrico 60° esterno. w vuoto = filo ideale; m = misura letta. */
+  function treFili(d, p, w, m) {
+    if (!(d > 0 && p > 0) || p > d / 2) return null;
+    const ideale = p / (2 * Math.cos(Math.PI / 6)), filo = w > 0 ? w : ideale, k = 3 * filo - 0.866025 * p, L = medio6g(d, p);
+    // il filo deve toccare i fianchi: ne dentro la cresta ne sul fondo
+    const r = { ideale, filo, adatto: filo >= 0.505 * p && filo <= 1.01 * p, d2: d - 0.649519 * p, nominale: d - 0.649519 * p + k };
+    if (L) Object.assign(r, { mMax: L.max + k, mMin: L.min + k, d2Max: L.max, d2Min: L.min });
+    if (m > 0) { r.d2Letto = m - k; if (L) r.esito = m > L.max + k + 5e-4 ? 'grosso' : m < L.min + k - 5e-4 ? 'piccolo' : 'buono'; }
+    return r;
+  }
+  /** Spessore sotto una griffa dell'autocentrante a 3 griffe per tornire eccentrico di e un pezzo di diametro d. */
+  function eccentrico(d, e) {
+    if (!(d > 0 && e > 0) || e >= d / 2) return null;
+    const r = d / 2; return { spessore: 1.5 * e - r + Math.sqrt(r * r - 0.75 * e * e), semplice: 1.5 * e, comparatore: 2 * e };
+  }
+  /** Poligono regolare (4, 6, 8 lati) dal tondo: s = misura tra i piani, d = tondo. Se manca uno si calcola dall'altro. */
+  function poligonoDalTondo(lati, s, d) {
+    const c = Math.cos(Math.PI / lati); if (!(lati >= 4) || !(s > 0 || d > 0)) return null;
+    const tondo = s > 0 ? s / c : d, piani = s > 0 ? s : d * c, barra = s > 0 && d > 0 ? d : tondo;
+    return { tondo, piani, lato: piani * Math.tan(Math.PI / lati), passata: (barra - piani) / 2, vivo: barra >= tondo - 1e-9 };
+  }
+  /** Coppia di serraggio indicativa (vite metrica, 90% dello snervamento), attrito mu nel filetto e sotto testa. */
+  function coppiaVite(d, p, classe, mu) {
+    const Rp = { '8.8': d > 16 ? 660 : 640, '10.9': 940, '12.9': 1100, '5.8': 420, 'A2-70': 450, 'A4-80': 600 }[classe];
+    if (!(d > 0 && p > 0 && mu > 0 && Rp) || p > d / 2) return null;
+    const d2 = d - 0.649519 * p, d3 = d - 1.226869 * p, ds = (d2 + d3) / 2, As = Math.PI / 4 * ds * ds;
+    const t = 2 * d2 / ds * (p / (Math.PI * d2) + 1.155 * mu), F = 0.9 * Rp * As / Math.sqrt(1 + 3 * t * t);
+    return { precarico: F / 1000, coppia: F * (0.159 * p + 0.577 * d2 * mu + 0.675 * d * mu) / 1000, sezione: As };
+  }
+  /** Centro e diametro da tre punti toccati sul foro o sul perno; dTasto > 0: diametro della sfera (dentro +, fuori -). */
+  function centroTrePunti(P, dTasto, dentro) {
+    const [a, b, c] = P; if (P.length !== 3 || P.some(q => !isFinite(q.x) || !isFinite(q.y))) return null;
+    const D = 2 * (a.x * (b.y - c.y) + b.x * (c.y - a.y) + c.x * (a.y - b.y));
+    if (Math.abs(D) < 1e-6) return { errore: 'I tre punti sono sulla stessa linea: toccane uno più lontano.' };
+    const q = u => u.x * u.x + u.y * u.y, x = (q(a) * (b.y - c.y) + q(b) * (c.y - a.y) + q(c) * (a.y - b.y)) / D, y = (q(a) * (c.x - b.x) + q(b) * (a.x - c.x) + q(c) * (b.x - a.x)) / D;
+    const d = 2 * Math.hypot(a.x - x, a.y - y) + (dTasto > 0 ? (dentro ? dTasto : -dTasto) : 0);
+    return d > 0 ? { x, y, d } : { errore: 'Il diametro viene negativo: controlla il diametro del tastatore.' };
+  }
+  /** Pezzo storto in morsa: differenza di lettura diff su una distanza l. */
+  const storto = (l, diff) => (l > 0 && isFinite(diff) && Math.abs(diff) < l ? { gradi: Math.asin(diff / l) * 180 / Math.PI, per100: diff / l * 100 } : null);
+  /**
+   * Taglio delle barre: elenco "lunghezza x quanti" per riga. Mette prima i pezzi lunghi, ognuno nella barra dove avanza meno.
+   * Ritorna {barre: [{pezzi: [..], avanzo}], nPezzi, usato (%), errore}.
+   */
+  function taglioBarre(elenco, barra, lama, presa) {
+    if (!(barra > 0)) return { errore: 'Scrivi la lunghezza della barra.' };
+    lama = lama > 0 ? lama : 0; const utile = barra - (presa > 0 ? presa : 0), L = [];
+    for (const r of String(elenco || '').split(/\n|;/)) {
+      if (!r.trim()) continue;
+      const m = /^\s*(\d+(?:[.,]\d+)?)\s*(?:mm)?\s*(?:[x*×]\s*|\s+)?(\d+)?\s*(?:pz|pezzi)?\s*$/i.exec(r);
+      if (!m) return { errore: 'Riga non capita: "' + r.trim() + '". Scrivi lunghezza x quantità, per esempio 120 x 8.' };
+      const l = O.num(m[1]), n = m[2] ? Number(m[2]) : 1;
+      if (l > utile) return { errore: 'Il pezzo da ' + tx(l) + ' mm non ci sta nella barra (utili ' + tx(utile) + ' mm).' };
+      if (!(l > 0) || L.length + n > 3000) return { errore: L.length + n > 3000 ? 'Troppi pezzi: al massimo 3000.' : 'Una lunghezza è zero.' };
+      for (let k = 0; k < n; k++) L.push(l);
+    }
+    if (!L.length) return { errore: 'Scrivi i pezzi, uno per riga: lunghezza x quantità.' };
+    L.sort((a, b) => b - a);
+    const B = [];
+    for (const l of L) {
+      let q = null; for (const b of B) if (b.resto >= l - 1e-9 && (!q || b.resto < q.resto)) q = b;
+      if (!q) { q = { pezzi: [], resto: utile }; B.push(q); }
+      q.pezzi.push(l); q.resto = r3(q.resto - l - lama);
+    }
+    const tot = L.reduce((a, l) => a + l, 0);
+    return { barre: B.map(b => ({ pezzi: b.pezzi, avanzo: Math.max(0, b.resto) })), nPezzi: L.length, usato: tot / (B.length * barra) * 100, totale: tot };
+  }
+
+  Object.assign(O, { treFili, medio6g, eccentrico, poligonoDalTondo, coppiaVite, centroTrePunti, storto, taglioBarre, CASI_CORRETTORE: CASI, correttore, conicita, puntiRipartenza, puntoPrima, ripartiDa, contaPezzo, statoSerie, pezziPerTagliente });
   if (typeof module !== 'undefined' && module.exports) module.exports = O;
 })(typeof self !== 'undefined' ? self : this);

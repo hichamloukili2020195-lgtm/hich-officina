@@ -28,6 +28,7 @@
       R.push(p.join(' '));
       const n = { x: x === null ? X : x, y: y === null ? Y : y, z: z === null ? Z : z };
       if (!isNaN(X) && !isNaN(Y) && !isNaN(Z)) P.push({ x0: X, y0: Y, z0: Z, x: n.x, y: n.y, z: n.z, rapido: g === 'G0' });
+      O.basta(R.length, O.MAX_MOVIMENTI);
       X = n.x; Y = n.y; Z = n.z;
     };
     const rap = (x, y, z, e) => muovi('G0', x, y, z, e);
@@ -38,6 +39,7 @@
       muovi('G1', x, y, z, e);
     };
     { const k = O.campoNonValido(c); if (k) return err('Il valore di "' + k + '" non è valido (numero infinito, non numerico o enorme).'); }
+    if (Array.isArray(c.punti) && op !== 'profilo' && c.punti.length > MAX_FORI) return err('Troppi fori: al massimo ' + MAX_FORI + ' in una lavorazione.');
     if (!pos(c.n)) return err('Giri mancanti.');
     if (!pos(c.f)) return err('Avanzamento mancante.');
     const fp = pos(c.fp) ? c.fp : Math.round(c.f * 0.3);
@@ -87,6 +89,7 @@
       let px = X, py = Y, pz = Z;
       for (let i = 1; i <= k; i++) {
         const a = a0 + d * i / k, nx = i === k ? x : cx + r0 * Math.cos(a), ny = i === k ? y : cy + r0 * Math.sin(a), nz = Z + (z1 - Z) * i / k;
+        O.basta(P.length, O.MAX_MOVIMENTI * 2);
         P.push({ x0: px, y0: py, z0: pz, x: nx, y: ny, z: nz, rapido: false });
         px = nx; py = ny; pz = nz;
       }
@@ -102,15 +105,15 @@
       const step = d * Math.min(0.9, Math.max(0.1, (c.ae > 0 ? c.ae : 70) / 100));
       const ys = [];
       let y = step - d / 2;
-      for (let k = 0; k < 1000; k++) { ys.push(y); if (y + d / 2 >= ly - 1e-9) break; y += step; }
+      for (let k = 0; ; k++) { O.basta(k, O.MAX_PASSATE); ys.push(y); if (y + d / 2 >= ly - 1e-9) break; y += step; }
       const xA = -d / 2 - 3, xB = lx + d / 2 + 3;
       testa();
       avvicina(xA, ys[0]);
       const zTop = c.zTop > 0 ? c.zTop : 0;   // sopra del grezzo (Z0 sulla faccia finita): si spiana da zTop a zTop - prof
       for (const z0 of livelli(prof, ap)) {
         const z = z0 + zTop;
-        rap(xA, ys[0], null); rap(null, null, z + zR);
-        lav(null, null, z, fp);
+        rap(xA, ys[0], null); rap(null, null, Math.max(z + zR, zR));
+        lav(null, null, z, c.f);   // si scende fuori dal pezzo: avanzamento pieno, mai in rapido sotto la faccia
         ys.forEach((yy, i) => {
           if (i) lav(null, yy, null, c.f);
           lav(i % 2 ? xA : xB, null, null, c.f);
@@ -161,7 +164,7 @@
       const s = c.sovra > 0 ? c.sovra : 0;
       const a = lx / 2 - d / 2 - s, b = ly / 2 - d / 2 - s;
       if (a < 0 || b < 0) return err('La fresa è troppo grande per la tasca.');
-      const step = d * Math.min(0.9, Math.max(0.1, (c.ae > 0 ? c.ae : 50) / 100));
+      const step = d * Math.min(0.8, Math.max(0.1, (c.ae > 0 ? c.ae : 50) / 100));   // oltre 0,8 negli angoli restano punte di materiale
       const n = Math.ceil(Math.max(a, b) / step - 1e-9);
       const giri = [];
       for (let i = n; i >= 0; i--) giri.push([Math.max(a - i * step, 0), Math.max(b - i * step, 0), s + i * step]);
@@ -342,6 +345,18 @@
         return percorsi;
       };
       // un giro di pulizia per la parete esterna e uno attorno a ogni isola (vertici lungo la bisettrice, a marg dal bordo)
+      /** Il primo punto libero del lato da a verso b, spostato di marg lungo la normale q. */
+      const estremo = (a, b, q) => {
+        const l = Math.hypot(b.a - a.a, b.b - a.b), P = u => [a.a + (b.a - a.a) * u + q[0] * marg, a.b + (b.b - a.b) * u + q[1] * marg];
+        if (l < 0.5) return null;
+        for (let k = 1, n = Math.ceil(l / 0.25); k <= n; k++) {
+          if (!libero(...P(k / n))) continue;
+          let no = (k - 1) / n, si = k / n;
+          for (let i = 0; i < 12; i++) { const m = (no + si) / 2; if (libero(...P(m))) si = m; else no = m; }
+          return P(si);
+        }
+        return null;
+      };
       const anello = (P, dentroVerso) => {
         const ccw = O.areaProfilo(P) > 0 ? dentroVerso : !dentroVerso, bordo = [];
         for (let i = 0; i < P.length - 1; i++) {
@@ -354,7 +369,11 @@
           nx /= ln; ny /= ln;
           const k = Math.min(3, 1 / Math.max(0.33, nx * n1[0] + ny * n1[1]));
           const x = cur.a + nx * marg * k, y = cur.b + ny * marg * k;
-          if (libero(x, y)) bordo.push([x, y]);
+          if (libero(x, y)) { bordo.push([x, y]); continue; }
+          // vertice che non ci sta (angolo stretto come la fresa): il lato prima arriva fin dove puo, quello dopo riparte da li
+          const f1 = estremo(cur, prec, n1), f2 = estremo(cur, suc, n2);
+          if (f1) bordo.push(f1);
+          if (f2 && !(f1 && Math.hypot(f1[0] - f2[0], f1[1] - f2[1]) < 0.02)) bordo.push(f2);
         }
         return unisci(bordo);
       };
@@ -644,7 +663,8 @@
         R.push(l);
       });
       tPrima = Number(f.c.t);
-      P.push(...r.percorso);
+      r.percorso.forEach(q => P.push(q));
+      O.basta(R.length, O.MAX_MOVIMENTI * 2);
       r.avvisi.forEach(a => avvisi.push('Fase ' + (i + 1) + ': ' + a));
       if (r.pezzo) pezzo = pezzo ? { x0: Math.min(pezzo.x0, r.pezzo.x0), y0: Math.min(pezzo.y0, r.pezzo.y0), x1: Math.max(pezzo.x1, r.pezzo.x1), y1: Math.max(pezzo.y1, r.pezzo.y1), z0: Math.min(pezzo.z0, r.pezzo.z0), z1: 0 } : Object.assign({}, r.pezzo, { tasca: null });
     }
@@ -654,20 +674,22 @@
     return { righe, percorso: P, pezzo, avvisi };
   }
 
-  /** Punti di foratura da uno schema. */
+  /** Punti di foratura da uno schema (al massimo MAX_FORI + 1: poi il programma risponde che sono troppi). */
+  const MAX_FORI = 5000;
   function schemaFori(s) {
     const out = [];
     if (s.tipo === 'griglia') {
       const nx = Math.max(1, Math.round(s.nx || 1)), ny = Math.max(1, Math.round(s.ny || 1));
       for (let j = 0; j < ny; j++) {
         const fila = [];
-        for (let i = 0; i < nx; i++) fila.push([(s.x0 || 0) + i * (s.px || 0), (s.y0 || 0) + j * (s.py || 0)]);
+        for (let i = 0; i < Math.min(nx, MAX_FORI + 1); i++) fila.push([(s.x0 || 0) + i * (s.px || 0), (s.y0 || 0) + j * (s.py || 0)]);
         if (j % 2) fila.reverse();   // a serpentina: meno strada
-        out.push(...fila);
+        fila.forEach(q => out.push(q));
+        if (out.length > MAX_FORI) return out;
       }
     } else if (s.tipo === 'cerchio') {
       const n = Math.max(1, Math.round(s.n || 1));
-      for (let k = 0; k < n; k++) {
+      for (let k = 0; k < Math.min(n, MAX_FORI + 1); k++) {
         const a = ((s.a || 0) + k * 360 / n) * Math.PI / 180;
         out.push([(s.cx || 0) + s.dc / 2 * Math.cos(a), (s.cy || 0) + s.dc / 2 * Math.sin(a)]);
       }
@@ -911,7 +933,7 @@
     return { errori, chiamata, sotto };
   }
 
-  const Prog = { gcodeFresa, gcodeSequenza, ordinaFasi, controllaFasi, tipoFase, NOME_FASE, ORDINE_FASI: ORDINE, schemaFori, MACRO_MODELLI, LETTERE_VAR, scriviMacro };
+  const Prog = { gcodeFresa: O.conLimite(gcodeFresa), gcodeSequenza: O.conLimite(gcodeSequenza), ordinaFasi, controllaFasi, tipoFase, NOME_FASE, ORDINE_FASI: ORDINE, schemaFori, MACRO_MODELLI, LETTERE_VAR, scriviMacro };
   Object.assign(O, Prog);
   if (typeof module !== 'undefined' && module.exports) module.exports = O;
 })(typeof self !== 'undefined' ? self : this);

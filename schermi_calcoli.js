@@ -216,6 +216,80 @@
         if (v.mm > 0) { ris.push([fmt(v.mm, 3) + ' mm', fmt(v.mm / 25.4, 4), 'pollici']); ris.push(['Frazione più vicina', frazione(v.mm / 25.4)]); }
         return ris.length ? { ris } : null;
       }
+    },
+    {
+      id: 'treFili', t: 'Filetto sui tre fili',
+      campi: [{ id: 'd', et: 'Diametro nominale', u: 'mm', v: 20 }, { id: 'p', et: 'Passo', u: 'mm', v: 2.5 }, { id: 'w', et: 'Diametro dei fili', sub: 'vuoto = filo ideale', u: 'mm', v: '' }, { id: 'm', et: 'Misura letta', sub: 'sopra i fili, facoltativa', u: 'mm', v: '' }],
+      calc(v) {
+        const r = O.treFili(v.d, v.p, v.w, v.m);
+        if (!r) return { errore: 'Scrivi diametro e passo del filetto.' };
+        const ris = [r.mMax ? ['Misura minima 6g', fmt(r.mMin, 3), 'mm'] : null, r.mMax ? ['Misura massima 6g', fmt(r.mMax, 3), 'mm'] : null, ['Filo ideale', fmt(r.ideale, 3), 'mm'], ['Misura senza tolleranza', fmt(r.nominale, 3), 'mm'], ['Diametro medio', fmt(r.d2, 3), 'mm']];
+        if (r.d2Letto) ris.push(['Diametro medio trovato', fmt(r.d2Letto, 3), 'mm']);
+        const E = { buono: 'Filetto buono: dentro la tolleranza 6g.', grosso: 'Filetto ancora grosso: togli ' + fmt(v.m - r.mMax, 3) + ' mm almeno, meglio ' + fmt(v.m - (r.mMax + r.mMin) / 2, 3) + ' mm sul diametro.', piccolo: 'Filetto troppo piccolo: è fuori tolleranza 6g.' }[r.esito];
+        return { gauge: r.mMax ? ['Misura sopra i fili (centro 6g)', fmt((r.mMax + r.mMin) / 2, 3), 'mm'] : ['Misura sopra i fili', fmt(r.nominale, 3), 'mm'], ris,
+          avviso: r.adatto ? E : 'Fili di questo diametro non toccano bene i fianchi: usa un filo vicino a ' + fmt(r.ideale, 2) + ' mm.' };
+      },
+      nota: 'Filetto metrico esterno a 60°, un filo da una parte e due dall\'altra, micrometro a piattelli. Limiti 6g secondo ISO 965.'
+    },
+    {
+      id: 'eccentrico', t: 'Eccentrico sulle 3 griffe',
+      campi: [{ id: 'd', et: 'Diametro serrato', u: 'mm', v: 50 }, { id: 'e', et: 'Eccentricità', sub: 'distanza tra i due assi', u: 'mm', v: 3 }],
+      calc(v) {
+        const r = O.eccentrico(v.d, v.e);
+        if (!r) return { errore: 'Scrivi il diametro e un\'eccentricità minore del raggio.' };
+        return { gauge: ['Spessore sotto una griffa', fmt(r.spessore, 2), 'mm'], ris: [['Il comparatore deve segnare', fmt(r.comparatore, 2), 'mm'], ['Formula rapida (1,5 x e)', fmt(r.semplice, 2), 'mm']] };
+      },
+      nota: 'Autocentrante a 3 griffe. Controlla col comparatore: se manca 0,1 mm di eccentricità aggiungi circa 0,15 mm di spessore. Giri bassi: il pezzo è sbilanciato.'
+    },
+    {
+      id: 'chiave', t: 'Esagono o quadro dal tondo',
+      campi: [{ id: 'n', et: 'Forma', tipo: 'scelta', scelte: [['6', 'Esagono'], ['4', 'Quadro'], ['8', 'Ottagono']], v: '6' }, { id: 's', et: 'Misura tra i piani', sub: 'la chiave', u: 'mm', v: 24 }, { id: 'd', et: 'Tondo che hai', sub: 'facoltativo', u: 'mm', v: '' }],
+      calc(v, g) {
+        const r = O.poligonoDalTondo(Number(g.n) || 6, v.s, v.d);
+        if (!r) return { errore: 'Scrivi la misura tra i piani oppure il tondo.' };
+        return { gauge: v.s > 0 ? ['Tondo minimo a spigoli vivi', fmt(r.tondo, 2), 'mm'] : ['Misura massima tra i piani', fmt(r.piani, 2), 'mm'], ris: [['Da togliere per ogni piano', fmt(r.passata, 3), 'mm'], ['Larghezza del piano', fmt(r.lato, 2), 'mm'], ['Angolo tra i piani', fmt(360 / (Number(g.n) || 6), 1), '°']],
+          avviso: r.passata < 0 ? 'Il tondo è più piccolo della misura tra i piani: non basta.' : r.vivo ? '' : 'Con questo tondo gli spigoli restano smussati.' };
+      },
+      nota: 'La passata si conta dal punto più alto del tondo, un piano per volta sul divisore.'
+    },
+    {
+      id: 'coppia', t: 'Coppia di serraggio viti',
+      campi: [{ id: 'fil', et: 'Vite', tipo: 'scelta', scelte: O.FILETTI_GROSSI.map(f => [f[0] + 'x' + f[1], 'M' + fmt(f[0]) + ' x ' + fmt(f[1])]), v: '10x1.5' }, { id: 'cl', et: 'Classe', tipo: 'scelta', scelte: [['5.8', '5.8'], ['8.8', '8.8'], ['10.9', '10.9'], ['12.9', '12.9'], ['A2-70', 'Inox A2-70'], ['A4-80', 'Inox A4-80']], v: '8.8' },
+        { id: 'mu', et: 'Stato della vite', tipo: 'scelta', scelte: [['0.14', 'Leggermente oliata'], ['0.12', 'Oliata'], ['0.1', 'Ingrassata'], ['0.18', 'Asciutta']], v: '0.14' }],
+      calc(v, g) {
+        const [d, p] = String(g.fil || '10x1.5').split('x').map(Number), r = O.coppiaVite(d, p, g.cl || '8.8', Number(g.mu) || 0.14);
+        if (!r) return null;
+        return { gauge: ['Coppia di serraggio', fmt(r.coppia, r.coppia < 20 ? 1 : 0), 'Nm'], ris: [['Forza che stringe', fmt(r.precarico, 1), 'kN'], ['Sezione resistente', fmt(r.sezione, 1), 'mm²']] };
+      },
+      nota: 'Valore massimo indicativo per viti intere in acciaio (90% dello snervamento). Per alluminio, ghisa o filetti corti stringi meno. Vale sempre quello che dice il costruttore della macchina.'
+    },
+    {
+      id: 'centro3', t: 'Centro da tre punti',
+      campi: [{ id: 'x1', et: 'Punto 1 X', u: 'mm', v: 0 }, { id: 'y1', et: 'Punto 1 Y', u: 'mm', v: 20 }, { id: 'x2', et: 'Punto 2 X', u: 'mm', v: 20 }, { id: 'y2', et: 'Punto 2 Y', u: 'mm', v: 0 }, { id: 'x3', et: 'Punto 3 X', u: 'mm', v: -20 }, { id: 'y3', et: 'Punto 3 Y', u: 'mm', v: 0 },
+        { id: 'dt', et: 'Diametro del tastatore', sub: 'facoltativo', u: 'mm', v: '' }, { id: 'lato', et: 'Hai toccato', tipo: 'scelta', scelte: [['in', 'Dentro un foro'], ['out', 'Fuori da un perno']], v: 'in' },
+        { id: 'l', et: 'Pezzo storto: distanza tra le letture', u: 'mm', v: '' }, { id: 'df', et: 'Differenza tra le letture', u: 'mm', v: '' }],
+      calc(v, g) {
+        const r = O.centroTrePunti([{ x: v.x1, y: v.y1 }, { x: v.x2, y: v.y2 }, { x: v.x3, y: v.y3 }], v.dt, g.lato !== 'out'), s = O.storto(v.l, v.df);
+        const storto = s ? [['Pezzo storto di', fmt(s.gradi, 4), '°'], ['Storto ogni 100 mm', fmt(s.per100, 3), 'mm']] : [];
+        if (!r) return s ? { ris: storto } : { errore: 'Scrivi X e Y dei tre punti.' };
+        if (r.errore) return { errore: r.errore, ris: storto };
+        return { ris: [['Centro X', fmt(r.x, 3), 'mm'], ['Centro Y', fmt(r.y, 3), 'mm'], ['Diametro', fmt(r.d, 3), 'mm']].concat(storto) };
+      },
+      nota: 'Tre punti ben distanti sul bordo, letti con la stessa altezza Z. Pezzo storto: tocca lo stesso lato in due punti e scrivi distanza e differenza; l\'angolo serve per raddrizzare il pezzo o per la rotazione G68.'
+    },
+    {
+      id: 'barre', t: 'Taglio delle barre',
+      campi: [{ id: 'L', et: 'Lunghezza della barra', u: 'mm', v: 3000 }, { id: 'lama', et: 'Larghezza del taglio', sub: 'lama della sega', u: 'mm', v: 2 }, { id: 'presa', et: 'Spezzone che si perde', sub: 'presa della morsa', u: 'mm', v: 50 },
+        { id: 'elenco', et: 'Pezzi: lunghezza x quantità, uno per riga', tipo: 'area', mono: true, righe: 5, v: '420 x 5\n255 x 8\n120 x 10' }],
+      calc(v, g) {
+        const r = O.taglioBarre(g.elenco, v.L, v.lama, v.presa);
+        if (r.errore) return { errore: r.errore };
+        const riga = b => { const m = new Map(); b.pezzi.forEach(l => m.set(l, (m.get(l) || 0) + 1)); return [...m].map(([l, n]) => n + ' x ' + fmt(l, 1)).join(' + '); }, G = [];
+        r.barre.forEach(b => { const t = riga(b), u = G[G.length - 1]; if (u && u.t === t) u.n++; else G.push({ t, n: 1, a: b.avanzo }); });   // barre uguali: una riga sola
+        return { gauge: ['Barre che servono', String(r.barre.length), ''], ris: [['Pezzi', String(r.nPezzi), ''], ['Materiale usato', fmt(r.usato, 1), '%'], ['Avanzo dell\'ultima barra', fmt(r.barre[r.barre.length - 1].avanzo, 0), 'mm']],
+          html: '<div class="scorri"><table><tr><th>Barre</th><th>Tagli</th><th>Avanzo</th></tr>' + G.map(q => '<tr><td>' + q.n + '</td><td style="white-space:normal">' + q.t + '</td><td>' + fmt(q.a, 0) + ' mm</td></tr>').join('') + '</table></div>' };
+      },
+      nota: 'Prima i pezzi lunghi, ognuno nella barra dove avanza meno: di solito è la soluzione migliore o a una barra dalla migliore.'
     }
   ];
   function leggiPollici(s) {
@@ -239,7 +313,7 @@
     if (!r) { uscita.appendChild(A.info('Compila i campi per vedere il risultato.')); return; }
     if (r.errore) uscita.appendChild(el('p', { class: 'errore', testo: r.errore }));
     if (r.gauge) uscita.appendChild(A.misuratore(...r.gauge));
-    if (r.ris && r.ris.filter(Boolean).length) uscita.appendChild(A.griglia(r.ris));
+    if (r.ris && r.ris.filter(Boolean).length) uscita.appendChild(A.griglia(r.ris.filter(Boolean)));
     if (r.avviso) uscita.appendChild(A.info(A.esc(r.avviso), 'avviso'));
     if (r.html) uscita.appendChild(el('div', { class: 'pannello', style: 'margin-top:10px;padding:4px 8px', html: r.html }));
   }
@@ -270,22 +344,32 @@
   }
   A.calcolatore = calcolatore;
 
+  // i calcolatori divisi per gruppo: pochi tasti alla volta, tutti in vista
+  const GRUPPI = [['taglio', 'Taglio', ['utensile', 'fresa', 'tornio', 'foro', 'maschio', 'filetto', 'rugo', 'potenza', 'tempo']],
+    ['banco', 'Banco', ['treFili', 'eccentrico', 'chiave', 'seno', 'centro3', 'coppia', 'ingr', 'barre', 'peso']],
+    ['geo', 'Geometria', ['triangolo', 'cono', 'cerchio', 'pollici', 'dilat']]];
+  // sul tasto il nome corto, sopra i campi quello intero
+  const BREVE = { filetto: 'Filettatura', rugo: 'Rugosità', potenza: 'Potenza', tempo: 'Tempo', treFili: 'Tre fili', eccentrico: 'Eccentrico', chiave: 'Esagono', seno: 'Barra seno', centro3: 'Tre punti', coppia: 'Viti', ingr: 'Ingranaggi', barre: 'Barre', peso: 'Peso', triangolo: 'Triangolo', cerchio: 'Fori su cerchio', pollici: 'Pollici', dilat: 'Dilatazione' };
+  const gruppoDi = id => (GRUPPI.find(g => g[2].includes(id)) || GRUPPI[0])[0];
   A.schermi.calcoli = {
     titolo: 'Calcolatrice di taglio',
     render(m) {
-      const chips = el('div', { class: 'chips' });
+      const chips = el('div', { class: 'chips avvolte' }), schede = el('div', { class: 'schede', id: 'calc-gruppi' });
       const corpo = el('div');
-      m.append(chips, corpo);
+      m.append(schede, chips, corpo);
       const apri = id => {
-        const c = CALC.find(x => x.id === id) || CALC[0];
+        const c = CALC.find(x => x.id === id) || CALC[0], g = gruppoDi(c.id);
         A.mem.calc = c.id; A.salva();
+        schede.querySelectorAll('button').forEach(b => b.classList.toggle('attiva', b.dataset.id === g));
+        chips.innerHTML = '';
+        CALC.filter(x => gruppoDi(x.id) === g).forEach(x => chips.appendChild(el('button', { class: 'chip', 'data-id': x.id, testo: BREVE[x.id] || x.t, title: x.t, onclick: () => apri(x.id) })));
         chips.querySelectorAll('.chip').forEach(b => b.classList.toggle('attiva', b.dataset.id === c.id));
         corpo.innerHTML = '';
+        if (BREVE[c.id]) corpo.appendChild(el('div', { class: 'sez', testo: c.t }));
         if (c.speciale) c.speciale(corpo); else calcolatore(corpo, c);
       };
-      CALC.forEach(c => chips.appendChild(el('button', { class: 'chip', 'data-id': c.id, testo: c.t, onclick: () => apri(c.id) })));
+      GRUPPI.forEach(([g, t, L]) => schede.appendChild(el('button', { 'data-id': g, testo: t, onclick: () => { if (gruppoDi(A.mem.calc) !== g) apri(L[0]); } })));
       apri(A.mem.calc || 'utensile');
-      const att = chips.querySelector('.attiva'); if (att && att.scrollIntoView) try { att.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) { /* niente */ }
     }
   };
   A.CALC = CALC;

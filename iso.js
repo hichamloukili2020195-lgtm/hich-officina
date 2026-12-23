@@ -367,7 +367,8 @@
         const pr = profiloPQ(Math.round(w.P), Math.round(w.Q), riga);
         if (!pr || !O.sgrossaTornio) return false;
         const zLim = pr.pts.length > 1 && Math.abs(pr.pts[1].b - pr.pts[0].b) < 1e-9 ? pr.pts[1].a : pr.pts[0].a;
-        const sg = O.sgrossaTornio(pr.pts.slice(1), x0, ap, (w.U || 0) * sc, (w.W || 0) * sc, z0, zLim + (w.W || 0) * sc);
+        let sg;
+        try { sg = O.sgrossaTornio(pr.pts.slice(1), x0, ap, (w.U || 0) * sc, (w.W || 0) * sc, z0, zLim + (w.W || 0) * sc); } catch (e) { if (!e.troppoLungo) throw e; avvisa('la passata del ciclo G71 è troppo piccola: più di ' + O.MAX_PASSATE + ' passate', riga, 'errore'); return true; }
         if (w.F !== undefined) st.f = w.F;
         sg.passate.forEach(pa => {
           if (pa.tasca) return;   // il G71 (tipo I) non scava le gole

@@ -1,6 +1,6 @@
 {
   "name": "hich-officina",
-  "version": "2.67.0",
+  "version": "2.68.0",
   "description": "App per officina: calcoli di taglio, programmi ISO, macro, simulazione",
   "private": true,
   "license": "UNLICENSED",
@@ -9,6 +9,9 @@
     "calcoli": "node prove/prove.js",
     "tappeto": "node prove/tappeto.js",
     "pezzi": "node prove/pezzi.js 250 1",
+    "disegni": "node prove/disegni.js 60 1",
+    "mano": "node prove/mano.js 200 1",
+    "scimmia": "node prove/scimmia.js 1 45",
     "interfaccia": "node prove/ui.js"
   }
 }

@@ -89,10 +89,10 @@
       else if (f.tipo === 'foro') punto(num(f.x), num(f.y), f);
       else if (f.tipo === 'foriCerchio') {
         const n = Math.max(1, Math.round(num(f.n) || 1));
-        for (let k = 0; k < n; k++) { const a = ((num(f.a0) || 0) + k * 360 / n) * Math.PI / 180; punto(num(f.cx) + num(f.dc) / 2 * Math.cos(a), num(f.cy) + num(f.dc) / 2 * Math.sin(a), f); }
+        for (let k = 0; k < Math.min(n, 501); k++) { const a = ((num(f.a0) || 0) + k * 360 / n) * Math.PI / 180; punto(num(f.cx) + num(f.dc) / 2 * Math.cos(a), num(f.cy) + num(f.dc) / 2 * Math.sin(a), f); }
       } else if (f.tipo === 'foriGriglia') {
         const nx = Math.max(1, Math.round(num(f.nx) || 1)), ny = Math.max(1, Math.round(num(f.ny) || 1));
-        for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) punto(num(f.x0) + i * (num(f.px) || 0), num(f.y0) + j * (num(f.py) || 0), f);
+        for (let j = 0; j < Math.min(ny, 501); j++) for (let i = 0; i < nx && E.length < 2000; i++) punto(num(f.x0) + i * (num(f.px) || 0), num(f.y0) + j * (num(f.py) || 0), f);
       } else if (f.tipo === 'profilo') {
         E.push({ id: id++, tipo: 'poli', chiuso: f.chiuso !== false, punti: (f.punti || []).map(p => ({ x: num(p.x), y: num(p.y), raccordo: num(p.raccordo) || 0, smusso: num(p.smusso) || 0 })), lav: [{ op: f.lav === 'tasca' ? 'tasca' : 'contorno', prof: num(f.prof), lato: f.lato || 'esterno', d: num(f.du), smusso: num(f.smusso) || 0 }] });
       }
@@ -122,8 +122,31 @@
    * Il lavoro completo: modo 'fresa'|'tornio', grezzo, forma; ctx come per i piani (mat, tab, nmax...).
    * Ritorna {fasi (tutte, con chiave e acceso), errore, note, misure}.
    */
+  /** Misure fuori da ogni macchina da officina (di solito uno zero o una virgola di troppo): si dice subito quale. */
+  function misureEnormi(L) {
+    const v = x => String(x).replace('.', ','), g = L.grezzo || {}, troppo = (nome, x, max) => (Math.abs(num(x)) > max ? { errore: nome + ' ' + v(num(x)) + ' è troppo grande (massimo ' + max + '): controlla la misura.' } : null);
+    let e = null; const vedi = (nome, x, max) => { e = e || troppo(nome, x, max); };
+    if (L.modo === 'tornio') {
+      vedi('Diametro del grezzo', g.dg, 2000); vedi('Lunghezza del grezzo', g.lg, 5000);
+      (L.tratti || []).concat((L.fase2 && L.fase2.tratti) || []).forEach((t, i) => { vedi('Tratto ' + (i + 1) + ': Ø', t && t.d, 2000); vedi('Tratto ' + (i + 1) + ': lunghezza', t && t.l, 5000); });
+      return e;
+    }
+    vedi('Lunghezza', g.lx, 5000); vedi('Larghezza', g.ly, 5000); vedi('Spessore', g.lz, 1000); vedi('Sovrametallo in Z', g.sovraZ, 200);
+    (L.forme || []).forEach((f, i) => {
+      if (!f) return;
+      const n = f.tipo === 'foriCerchio' ? num(f.n) : f.tipo === 'foriGriglia' ? Math.max(1, num(f.nx) || 1) * Math.max(1, num(f.ny) || 1) : 1;
+      if (f.spenta) return;
+      const chiede = { tasca: ['cx', 'cy', 'lx', 'ly'], tascaTonda: ['cx', 'cy', 'dt'], asola: ['x1', 'y1', 'x2', 'y2', 'w'], foro: ['x', 'y', 'd'], foriCerchio: ['cx', 'cy', 'dc', 'n', 'd'], foriGriglia: ['x0', 'y0', 'nx', 'ny', 'd'] }[f.tipo] || [];
+      const vuoto = chiede.find(k => !isFinite(num(f[k])));
+      if (vuoto) e = e || { errore: 'Forma ' + (i + 1) + ': manca una misura (' + ({ lx: 'lunghezza', ly: 'larghezza', dt: 'diametro', d: 'diametro', w: 'larghezza', dc: 'diametro del cerchio', n: 'numero di fori', nx: 'fori in X', ny: 'fori in Y', cx: 'centro X', cy: 'centro Y' }[vuoto] || vuoto.toUpperCase()) + ').' };
+      ['lx', 'ly', 'dt', 'dc', 'w', 'd'].forEach(k => vedi('Forma ' + (i + 1) + ': misura', f[k], 5000));
+      if (n > 500) e = e || { errore: 'Forma ' + (i + 1) + ': ' + v(n) + ' fori sono troppi (massimo 500).' };
+    });
+    return e;
+  }
   function proponiLavoro(L, ctx) {
-    const g = L.grezzo || {};
+    const g = L.grezzo || {}, enorme = misureEnormi(L);
+    if (enorme) return enorme;
     if (L.modo === 'tornio') {
       const dg = num(g.dg);
       if (!pos(dg)) return { errore: 'Scrivi il diametro del grezzo.' };
@@ -364,7 +387,7 @@
     return { tempoPezzo: tempo, lavorazione: lav, materiale: mat, pezzo: lav + mat, pezzi: n, lotto: (lav + mat) * n, tempoLotto: tempo * n };
   }
 
-  const Lavoro = { utensiliFasi, puntiTornio, entitaFresa, proponiLavoro, programmaLavoro, passateDi, passateFilettoLavoro, MODELLI_LAVORO: MODELLI, costoPezzo };
+  const Lavoro = { utensiliFasi, puntiTornio, entitaFresa, proponiLavoro: O.conLimite(proponiLavoro), programmaLavoro, passateDi, passateFilettoLavoro, MODELLI_LAVORO: MODELLI, costoPezzo };
   Object.assign(O, Lavoro);
   if (typeof module !== 'undefined' && module.exports) module.exports = O;
 })(typeof self !== 'undefined' ? self : this);

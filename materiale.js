@@ -158,7 +158,9 @@
     const m = { tipo: 'tornio', N, collisioni: [], note: [], ipotizzato: false, vuoto: false, utensili: {} };
     let maxX = 0, zMaxF = -Infinity, zMinF = Infinity;
     S.forEach(s => { if (s.rapido) return; maxX = Math.max(maxX, Math.abs(s.x0), Math.abs(s.x)); zMaxF = Math.max(zMaxF, s.z0, s.z); zMinF = Math.min(zMinF, s.z0, s.z); });
-    if (!isFinite(zMinF) || maxX <= 0) { m.vuoto = true; m.vaiA = () => {}; return m; }
+    // solo foratura in asse (tutto a X0): il pezzo c'e lo stesso, largo il grezzo oppure due volte e mezzo la punta
+    if (isFinite(zMinF) && maxX <= 0) maxX = 2.5 * Math.max(4, ...Array.from(new Set(S.filter(s => !s.rapido).map(s => s.t))).map(t => (opz.foro && Number(opz.foro(t))) || 0));
+    if (!isFinite(zMinF)) { m.vuoto = true; m.vaiA = () => {}; return m; }
     const G = opz.grezzo || {};
     let R, zTop, zBot;
     if (G.d > 0) { R = G.d / 2; } else { R = maxX / 2; m.ipotizzato = true; }
@@ -318,6 +320,7 @@
     if (m.tipo === 'fresa' && b.tipo === 'fresa') {
       const { nx, ny, cella, x0, y0, lz } = m, tgt = new Float32Array(nx * ny), tol = new Float32Array(nx * ny).fill(TOLL), bordo = new Float32Array(nx * ny).fill(Infinity), ign = new Float32Array(nx * ny);
       const zone = [];   // {P (poligono chiuso), fuori (contorno esterno), z, smusso}
+      const isole = [];  // restano in piedi dentro la tasca
       const coni = [];   // fori ciechi fatti a punta: sul fondo resta il cono, che non e un errore
       const poli = e => { const pr = O.profiloCAD ? O.profiloCAD(e) : null; if (!pr || !pr.chiuso) return null; const g = O.costruisciProfilo(pr.punti.map(q => ({ a: q.x, b: q.y, tratto: q.tratto, r: q.r, raccordo: q.raccordo, smusso: q.smusso })), true); if (g.errore) return null; const P = O.polilineaProfilo(g.tratti, 0.3); if (P.length && (P[0].a !== P[P.length - 1].a || P[0].b !== P[P.length - 1].b)) P.push(P[0]); return P; };
       const cerchio = (cx, cy, r) => { const P = []; for (let k = 0; k <= 64; k++) { const t = k / 64 * 2 * Math.PI; P.push({ a: cx + r * Math.cos(t), b: cy + r * Math.sin(t) }); } return P; };
@@ -331,19 +334,21 @@
           if (Number(l.lamD) > 0) zone.push({ P: cerchio(cx, cy, Number(l.lamD) / 2), z: -(Number(l.lamProf) || d * 0.6), smusso: 0 });
           return;
         }
+        if (l.op === 'isola') { const P = poli(e); if (P) isole.push(P); return; }
         if (!(prof > 0)) return;
         const P = poli(e); if (!P) return;
         if (l.op === 'contorno') zone.push({ P, fuori: (l.lato || 'esterno') === 'esterno', z: -prof, smusso: sm, solo: l.lato === 'interno' ? false : undefined });
-        else zone.push({ P, z: -prof, smusso: sm });
+        else zone.push({ P, z: -prof, smusso: sm, tasca: true });
       }));
       if (!zone.length) return false;
       for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
         const x = x0 + (i + 0.5) * cella, y = y0 + (j + 0.5) * cella, k = j * nx + i;
         let z = 0, vicino = Infinity;
+        const isola = isole.some(P => { const d = distPoli(x, y, P); if (d < cella + TOLL) ign[k] = 1; return dentroPoli(x, y, P); });
         zone.forEach(q => {
           const dentro = dentroPoli(x, y, q.P), d = distPoli(x, y, q.P);
           if (d < q.smusso + cella + TOLL) ign[k] = 1;
-          if ((q.fuori ? !dentro : dentro) && q.z < z) z = q.z;
+          if ((q.fuori ? !dentro : dentro) && q.z < z && !(isola && q.tasca)) z = q.z;
           vicino = Math.min(vicino, d);
         });
         coni.forEach(q => { if (Math.hypot(x - q.cx, y - q.cy) <= q.r && q.t > tol[k]) tol[k] = q.t; });

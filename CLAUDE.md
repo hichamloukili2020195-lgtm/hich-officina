@@ -36,7 +36,8 @@ manuale. Rispondi in modo breve.
 ## Prove
 - `node prove/tutte.js` (= `npm test`): sintassi, versione coerente, pagine del sito aggiornate, calcoli (`prove/prove.js`), prova a tappeto
   (`prove/tappeto.js`: migliaia di combinazioni, senza NaN e senza segnalazioni), pezzi a caso (`prove/pezzi.js [quanti] [seme]`:
-  programma simulato e confrontato col disegno), interfaccia (`prove/ui.js`, serve il
+  programma simulato e confrontato col disegno), disegni del CAD a caso (`prove/disegni.js`), programmi scritti a mano a caso
+  (`prove/mano.js`), interfaccia toccata a caso (`prove/scimmia.js [seme] [secondi]`), interfaccia (`prove/ui.js`, serve il
   browser di prova gia installato: se manca viene saltata).
 - Il lavoro automatico dell'APK lancia calcoli e tappeto: se falliscono non si costruisce l'APK.
 

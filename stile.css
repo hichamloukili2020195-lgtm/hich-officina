@@ -1028,3 +1028,5 @@ nav#barra{background:linear-gradient(180deg,color-mix(in srgb,var(--pannello) 88
 .chip{max-width:100%}
 .lav-chips .chip,.lav-mat .chip{white-space:normal}
 .tipo-linea span{hyphens:auto;overflow-wrap:break-word}
+.chips.avvolte{flex-wrap:wrap;overflow:visible;gap:8px 6px}
+.chips.avvolte .chip{padding:8px 12px}

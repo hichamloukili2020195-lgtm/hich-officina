@@ -30,6 +30,7 @@
       if (extra) parti.push(extra);
       if (parti.length === 1) return;
       R.push(parti.join(' '));
+      O.basta(P.length, O.MAX_MOVIMENTI);
       P.push({ x0, z0, x: x === null ? x0 : x, z: z === null ? z0 : z, rapido });
       if (x !== null) x0 = x;
       if (z !== null) z0 = z;
@@ -161,7 +162,7 @@
       va(sic, zSic, true, refrig.trim());
       const xFin = df + sx, zFin = -(l - sz);
       let x = dg, passate = 0;
-      while (x > xFin + 1e-9 && passate < 500) {
+      while (x > xFin + 1e-9) { O.basta(passate, O.MAX_PASSATE);
         x = Math.max(x - 2 * ap, xFin);
         va(x, null, true);
         va(null, zFin, false, 'F' + gc(c.f));
@@ -202,7 +203,7 @@
       let passate = 0;
       const sfaccia = () => {
         let z = s;
-        while (z > 1e-9 && passate < 500) {
+        while (z > 1e-9) { O.basta(passate, O.MAX_PASSATE);
           z = Math.max(z - ap, 0);
           va(null, z, true);
           va(-0.8, null, false, 'F' + gc(c.f));
@@ -313,7 +314,7 @@
       va(dentro, zSic, true, refrig.trim());
       const xFin = di - sx, zFin = -(l - sz);
       let x = dp, passate = 0;
-      while (x < xFin - 1e-9 && passate < 500) {
+      while (x < xFin - 1e-9) { O.basta(passate, O.MAX_PASSATE);
         const xPrec = x;
         x = Math.min(x + 2 * ap, xFin);
         va(x, null, true);
@@ -352,7 +353,7 @@
       va(dentro, zSic, true, refrig.trim());
       const rMax = Math.max(...poli.map(q => q.b));
       let x = dp, passate = 0;
-      while (x < 2 * rMax - sx - 1e-9 && passate < 500) {
+      while (x < 2 * rMax - sx - 1e-9) { O.basta(passate, O.MAX_PASSATE);
         const xPrec = x;
         x = Math.min(x + 2 * ap, 2 * rMax - sx);
         // fin dove il profilo (meno il sovrametallo) e almeno largo come la passata
@@ -391,7 +392,7 @@
       let beccate = 0;
       const fora = () => {
         let z = 0; beccate = 0;
-        while (z > -prof + 1e-9 && beccate < 500) {
+        while (z > -prof + 1e-9) { O.basta(beccate, O.MAX_PASSATE);
           const zN = Math.max(z - passo, -prof);
           if (z < 0) va(null, z + 0.5, true);
           va(null, zN, false, 'F' + gc(c.f));
@@ -447,7 +448,7 @@
       const affonda = () => xx.forEach(x => {
         va(x, null, true);
         let z = 0, k = 0;
-        while (z > -prof + 1e-9 && k++ < 200) { const zn = Math.max(z - q, -prof); if (z < 0) va(null, z + 0.3, true); va(null, zn, false, 'F' + gc(c.f)); va(null, 1, true); z = zn; }
+        while (z > -prof + 1e-9) { O.basta(k++, O.MAX_PASSATE); const zn = Math.max(z - q, -prof); if (z < 0) va(null, z + 0.3, true); va(null, zn, false, 'F' + gc(c.f)); va(null, 1, true); z = zn; }
       });
       if (c.metodo === 'ciclo') {
         va(null, 1, true);
@@ -554,7 +555,7 @@
         avvisi.push('Smusso ' + tx(cS) + 'x45° sul pezzo prima di troncare (con lo spigolo destro della lama).');
       }
       const tronca = () => {
-        while (x > fine + 1e-9 && k++ < 1000) {
+        while (x > fine + 1e-9) { O.basta(k++, O.MAX_PASSATE);
           const xn = Math.max(x - 2 * q, fine);
           va(xn, null, false, 'F' + gc(c.f));
           if (xn > fine + 1e-9) { va(xn + 1, null, true); va(xn, null, true); }
@@ -584,6 +585,6 @@
     return { righe: R, percorso: P.filter(s => !isNaN(s.x0) && !isNaN(s.z0)), avvisi };
   }
 
-  Object.assign(O, { gc, gcodeTornio });
+  Object.assign(O, { gc, gcodeTornio: O.conLimite(gcodeTornio) });
   if (typeof module !== 'undefined' && module.exports) module.exports = O;
 })(typeof self !== 'undefined' ? self : this);

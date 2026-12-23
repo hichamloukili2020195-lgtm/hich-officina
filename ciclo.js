@@ -356,7 +356,7 @@
       R.push('(FASE ' + (i + 1) + ': ' + O.ascii(f.titolo || f.op).toUpperCase().replace(/[()']/g, ' ') + ')');
       r.righe.slice(iT, iFine).forEach(l => { if (/^T\d{4}$/.test(l) && Number(l.slice(1, 3)) === tPrima) return; R.push(l); });
       tPrima = Number(f.c.t);
-      P.push(...r.percorso);
+      r.percorso.forEach(q => P.push(q));
       r.avvisi.forEach(a => avvisi.push('Fase ' + (i + 1) + ': ' + a));
     }
     R.push('M30', '%');

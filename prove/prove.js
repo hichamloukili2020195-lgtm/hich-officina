@@ -2347,4 +2347,51 @@ prova('contapezzi: avvisa prima e quando il tagliente e finito', () => {
   O.contaPezzo(C); O.contaPezzo(C); s = O.statoSerie(C); assert.strictEqual(s.daCambiare.length, 1); O.contaPezzo(C, -1); assert.strictEqual(O.statoSerie(C).daCambiare.length, 0);
   const z = {}; O.contaPezzo(z, -1); assert.strictEqual(z.fatti, 0); assert.strictEqual(O.pezziPerTagliente(15, 2), 7);
 });
+// ===== 2.68.0 =====
+prova('misure assurde o mancanti: messaggio chiaro e subito, mai un programma a meta o con NaN', () => {
+  const ctx = { mat: MT67, tab: [], nmax: 3000 }, F = O.MODELLI_LAVORO.find(m => m.id === 'piastraTasca') || O.MODELLI_LAVORO.find(m => m.modo === 'fresa'), T = O.MODELLI_LAVORO.find(m => m.modo === 'tornio'), t0 = Date.now();
+  const con = (M, fn) => { const L = Object.assign({ modo: M.modo, scelte: {} }, M.dati()); fn(L); return O.proponiLavoro(L, ctx).errore || ''; };
+  assert.ok(/Lunghezza 99999 è troppo grande \(massimo 5000\)/.test(con(F, L => { L.grezzo.lx = '99999'; })));
+  assert.ok(/Diametro del grezzo 99999 è troppo grande/.test(con(T, L => { L.grezzo.dg = '99999'; })));
+  const forma = f => con(F, L => { L.forme = [f]; });
+  assert.ok(/99999 fori sono troppi/.test(forma({ tipo: 'foriCerchio', cx: 40, cy: 30, dc: 30, n: 99999, d: 5, a: 0, p: 5 })));
+  assert.ok(/Forma 1: manca una misura \(X2\)/.test(forma({ tipo: 'asola', x1: 10, y1: 10, x2: '', y2: 10, w: 10, p: 3 })));
+  const base = { n: 1000, f: 200, t: 1, zSic: 50, zR: 2, d: 10, ap: 1, ae: 50, prof: 5 };
+  for (const r of [O.gcodeFresa('spianatura', Object.assign({}, base, { lx: 99999, ly: 99999, ap: 0.001 })), O.gcodeTornio('sgrossatura', { dg: 1000, df: 10, l: 50, ap: 0.01, nmax: 2000, vc: 200, f: 0.2, t: 1 })]) assert.ok(/troppo lungo/.test(r.errore) && !r.righe.length, r.errore);
+  const buco = O.gcodeFresa('asola', Object.assign({}, base, { x1: 0, y1: 0, x2: NaN, y2: 0, w: 12 })); assert.ok(buco.errore && !buco.righe.length);
+  assert.ok(O.eseguiISO('G21 G18 G99\nT0101\nG96 S200 M3\nG0 X100. Z2.\nG71 U0.001 R0.5\nG71 P1 Q2 U0.4 W0.1 F0.2\nN1 G0 X20.\nG1 Z-30.\nN2 X100.\nM30', { modo: 'tornio' }));
+  assert.ok(Date.now() - t0 < 5000, 'lento: ' + (Date.now() - t0));
+});
+prova('spianatura: si scende fuori dal pezzo in lavoro, mai in rapido sotto la faccia', () => {
+  const r = O.gcodeFresa('spianatura', { n: 1000, f: 400, t: 1, zSic: 50, zR: 2, d: 40, lx: 100, ly: 60, prof: 9, ap: 3, ae: 70 }); assert.ok(!r.errore);
+  assert.ok(!r.percorso.some(s => s.rapido && s.z < 0) && !O.controllaISO(r.righe.join('\n'), { modo: 'fresa' }).segnalazioni.some(x => /rapido/.test(x.testo)));
+});
+prova('tasca libera: il giro lungo le pareti c\'e anche con gli angoli stretti come la fresa', () => {
+  const P = [[10, 10], [90, 10], [90, 70], [10, 70]].map(q => ({ x: q[0], y: q[1], raccordo: 8 })), r = O.gcodeFresa('tascaLibera', { n: 1000, f: 400, t: 1, zSic: 50, zR: 2, d: 16, ae: 80, prof: 4, ap: 4, sovra: 0.2, punti: P });
+  // la parete di sinistra (centro fresa a 18,2) va percorsa tutta
+  assert.ok(r.percorso.some(s => !s.rapido && Math.abs(s.x - 18.2) < 0.03 && Math.abs(s.x0 - 18.2) < 0.03 && Math.abs(s.y - s.y0) > 40), 'manca la passata sulla parete');
+});
+prova('simulazione: le isole non sono materiale da togliere, la sola foratura si vede', () => {
+  const lato = (a, b, c, d) => [{ x: a, y: b }, { x: c, y: b }, { x: c, y: d }, { x: a, y: d }], c = { n: 1000, f: 400, t: 1, zSic: 50, zR: 2, d: 8, ae: 50, prof: 4, ap: 4, sovra: 0, punti: lato(10, 10, 90, 70), isole: [lato(40, 30, 60, 50)] };
+  const S = O.eseguiISO(O.gcodeFresa('tascaLibera', c).righe.join('\n'), { modo: 'fresa' }).segmenti, m = O.creaMateriale({ modo: 'fresa', S, utensile: () => ({ d: 8, l: 0, cono: 0 }), foro: () => 8, morsa: { sp: 0 }, grezzo: { lx: 100, ly: 80, lz: 20 } });
+  const rett = (a, b, x, y, op) => ({ tipo: 'rett', x0: a, y0: b, x1: x, y1: y, r: op === 'tasca' ? 4 : 0, lav: [{ op, prof: 4 }] });
+  assert.ok(O.preparaBersaglio(m, { tipo: 'fresa', lz: 20, entita: [rett(10, 10, 90, 70, 'tasca'), rett(40, 30, 60, 50, 'isola')] })); m.vaiA(m.N);
+  const k = O.confrontaMateriale(m); assert.ok(k.resta < 10 && k.troppo < 10, JSON.stringify([k.resta, k.troppo]));
+  const f = O.eseguiISO(O.gcodeTornio('foratura', { dg: 50, nmax: 3000, vc: 100, f: 0.1, t: 1, dpunta: 20, prof: 40, q: 10, giri: 800 }).righe.join('\n'), { modo: 'tornio' }).segmenti;
+  const q = O.creaMateriale({ modo: 'tornio', S: f, utensile: () => ({ d: 20, l: 0, cono: 0.364 }), foro: () => 20, cono: () => 0.364, largo: () => 3, mandrino: { sp: 0 }, grezzo: null });
+  assert.ok(!q.vuoto && q.R > 10); q.vaiA(q.N); assert.ok(q.occ.some(x => !x), 'il foro si vede');
+});
+prova('calcoli da banco: tre fili e 6g, eccentrico, poligono, coppia, tre punti, barre', () => {
+  // valori della norma: diametro medio 6g massimo e minimo
+  [[6, 1, 5.324, 5.212], [8, 1.25, 7.16, 7.042], [10, 1.5, 8.994, 8.862], [12, 1.75, 10.829, 10.679], [20, 2.5, 18.334, 18.164], [30, 3.5, 27.674, 27.462]].forEach(([d, p, a, b]) => { const m = O.medio6g(d, p); vicino(m.max, a, 1e-3); vicino(m.min, b, 1e-3); });
+  const r = O.treFili(20, 2.5); vicino(r.ideale, 1.4434, 1e-3); vicino(r.nominale, 20.541, 2e-3); assert.deepStrictEqual([20.6, 20.4, 20.2].map(m => O.treFili(20, 2.5, '', m).esito), ['grosso', 'buono', 'piccolo']); assert.ok(!O.treFili(20, 2.5, 3).adatto && O.treFili(0, 2) === null);
+  // eccentrico: rifatto con la geometria, le altre due griffe a 120 gradi toccano alla stessa distanza dal centro
+  const e = O.eccentrico(50, 3), g = 1.5 + Math.sqrt(625 - 6.75); vicino(e.spessore, g - (25 - 3), 1e-9); assert.ok(O.eccentrico(50, 30) === null);
+  vicino(O.poligonoDalTondo(6, 24).tondo, 27.713, 1e-3); vicino(O.poligonoDalTondo(4, '', 20).piani, 14.142, 1e-3); assert.ok(O.poligonoDalTondo(6, 24, 26).vivo === false && O.poligonoDalTondo(6, 24, 20).passata < 0);
+  vicino(O.coppiaVite(10, 1.5, '8.8', 0.12).coppia, 46, 1); vicino(O.coppiaVite(12, 1.75, '10.9', 0.12).coppia, 117, 2);
+  const c = O.centroTrePunti([{ x: 13, y: 7 }, { x: -7, y: 7 }, { x: 3, y: 17 }], 4, true); vicino(c.x, 3); vicino(c.y, 7); vicino(c.d, 24); assert.ok(/stessa linea/.test(O.centroTrePunti([{ x: 0, y: 0 }, { x: 1, y: 1 }, { x: 2, y: 2 }]).errore));
+  vicino(O.storto(100, 0.5).gradi, 0.28648, 1e-4);
+  const b = O.taglioBarre('1000 x 4; 33,5 x 2\n900', 3000, 2, 50); assert.strictEqual(b.nPezzi, 7); assert.ok(b.barre.every(q => q.pezzi.reduce((a, l) => a + l, 0) + 2 * (q.pezzi.length - 1) <= 2950)); assert.strictEqual(b.barre.reduce((a, q) => a + q.pezzi.length, 0), 7);
+  assert.ok(/non ci sta/.test(O.taglioBarre('4000', 3000, 2).errore) && /Riga non capita/.test(O.taglioBarre('a x 3', 3000).errore) && O.taglioBarre('', 3000).errore);
+});
 console.log(process.exitCode ? 'PROVE FALLITE' : 'OK ' + n + ' prove');

@@ -2,6 +2,22 @@
 
 Hich-Officina: una voce per versione, la piu recente in alto.
 
+## 2.68.0 - Caccia agli errori e calcoli da banco
+**Errori corretti** (trovati con disegni, programmi e tocchi a caso)
+- Una misura scritta male (per esempio 99999) poteva bloccare il lavoro guidato, anche riaprendo l'app. Ora esce un messaggio che dice quale misura correggere.
+- Tornio: con passate molto piccole il programma si fermava a metà senza dirlo. Ora l'app avvisa e non dà un programma incompleto.
+- Una misura lasciata vuota non può più finire nel programma come testo sbagliato.
+- Spianatura: dalla seconda passata la fresa scendeva in rapido sotto la faccia (fuori dal pezzo). Ora scende in lavoro.
+- Tasca libera: con angoli stretti come la fresa mancava il giro lungo le pareti e restavano creste per la finitura.
+- Tasca rettangolare: con passo laterale oltre l'80% restavano punte di materiale negli angoli.
+- Simulazione: le isole erano segnate come materiale da togliere; un programma con la sola foratura al tornio non si vedeva.
+- Se una schermata va in errore c'è il tasto per azzerare i suoi campi.
+**Novità**
+- Calcoli da banco: filetto sui tre fili con limiti 6g, eccentrico sulle 3 griffe, esagono o quadro dal tondo, coppia di serraggio viti, centro da tre punti, taglio delle barre.
+- Calcolatrice divisa in tre gruppi (Taglio, Banco, Geometria): tutti i tasti in vista.
+- Prove: a ogni rilascio anche disegni a caso, programmi a mano a caso e interfaccia toccata a caso.
+- Non provato: telefono vero, macchina reale.
+
 ## 2.67.0 - Funzioni da bordo macchina e lavoro guidato più sicuro
 **Errori corretti** (trovati provando migliaia di pezzi a caso: programma, simulazione, confronto col disegno)
 - Tornio: gole e filetti dietro a un diametro più grosso ci passavano dentro in rapido. Ora l'utensile arriva da sopra, e il filetto parte subito prima del tratto da filettare. Se non c'è spazio l'app lo dice.

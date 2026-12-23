@@ -130,13 +130,19 @@ const server = http.createServer((q, r) => {
 
   // calcolatrice: ogni chip da un risultato
   await vai('calcoli');
-  const chips = await pg.$$eval('.chips .chip', x => x.map(c => c.dataset.id));
-  for (const c of chips) {
-    await pg.click('.chips .chip[data-id="' + c + '"]');
-    const n = await pg.$$eval('#schermo .ris, #schermo .misuratore', x => x.length);
-    ok(n > 0, 'nessun risultato in ' + c);
-    await largo('calcoli ' + c);
+  let quantiCalc = 0;
+  for (const g of ['taglio', 'banco', 'geo']) {
+    await pg.click('#calc-gruppi [data-id="' + g + '"]');
+    const chips = await pg.$$eval('.chips .chip', x => x.map(c => c.dataset.id));
+    for (const c of chips) {
+      await pg.click('.chips .chip[data-id="' + c + '"]'); quantiCalc++;
+      const n = await pg.$$eval('#schermo .ris, #schermo .misuratore', x => x.length);
+      ok(n > 0, 'nessun risultato in ' + c);
+      await largo('calcoli ' + c);
+    }
   }
+  ok(quantiCalc === await pg.evaluate(() => App.CALC.length), 'ogni calcolatore sta in un gruppo: ' + quantiCalc);
+  await pg.click('#calc-gruppi [data-id="taglio"]');
   await pg.click('.chips .chip[data-id="fresa"]');
   await pg.selectOption('#f-mat', { label: 'Alluminio' });
   ok(await pg.inputValue('#f-vc') === '500', 'materiale non applicato');
@@ -916,26 +922,27 @@ const server = http.createServer((q, r) => {
   // ===== 2.23.0: funzioni d'officina =====
   {
     await vai('calcoli'); await pg.waitForTimeout(60);
-    const ids = await pg.$$eval('.chips button.chip[data-id]', x => x.map(b => b.dataset.id));
+    const ids = await pg.evaluate(() => App.CALC.map(c => c.id));
+    await pg.click('#calc-gruppi [data-id="banco"]');
     ok(['seno', 'ingr', 'dilat', 'potenza', 'tempo'].every(i => ids.includes(i)), 'calcolatori nuovi: ' + ids.join());
     await pg.click('.chips button.chip[data-id][data-id="seno"]'); await pg.waitForTimeout(60);
     await pg.selectOption('#f-L', '200'); await pg.fill('#f-ang', '30'); await pg.waitForTimeout(60);
     ok((await pg.textContent('#schermo')).includes('100'), 'barra seno 200 mm a 30 gradi = 100: ' + (await pg.textContent('#schermo')).slice(0, 160));
     await pg.fill('#f-ang', ''); await pg.fill('#f-h', '50'); await pg.selectOption('#f-L', '100'); await pg.waitForTimeout(60);
     ok((await pg.textContent('#schermo')).includes('30'), 'angolo dall\'altezza');
-    await pg.click('.chips button.chip[data-id][data-id="ingr"]'); await pg.waitForTimeout(60);
+    await pg.click('#calc-gruppi [data-id="banco"]'); await pg.click('.chips button.chip[data-id][data-id="ingr"]'); await pg.waitForTimeout(60);
     await pg.fill('#f-m', '2'); await pg.fill('#f-z', '30'); await pg.fill('#f-z2', '60'); await pg.waitForTimeout(60);
     let t = await pg.textContent('#schermo');
     ok(t.includes('64') && t.includes('55') && t.includes('90'), 'ingranaggio m2 z30: esterno 64, fondo 55, interasse 90');
     await pg.fill('#f-z', '36'); await pg.waitForTimeout(60);
     ok((await pg.textContent('#schermo')).includes('1 giro e 1/9'), 'divisore 40:1 su 36 = 1 giro e 1/9');
-    await pg.click('.chips button.chip[data-id][data-id="dilat"]'); await pg.waitForTimeout(60);
+    await pg.click('#calc-gruppi [data-id="geo"]'); await pg.click('.chips button.chip[data-id][data-id="dilat"]'); await pg.waitForTimeout(60);
     await pg.selectOption('#f-mt', 'Alluminio'); await pg.fill('#f-L', '100'); await pg.fill('#f-t2', '35'); await pg.waitForTimeout(60);
     ok((await pg.textContent('#schermo')).includes('34,5'), 'dilatazione alluminio 100 mm a 35 gradi: 34,5 micrometri');
-    await pg.click('.chips button.chip[data-id][data-id="potenza"]'); await pg.waitForTimeout(60);
+    await pg.click('#calc-gruppi [data-id="taglio"]'); await pg.click('.chips button.chip[data-id][data-id="potenza"]'); await pg.waitForTimeout(60);
     await pg.selectOption('#f-mat', { label: 'Alluminio' }); await pg.waitForTimeout(60);
     ok((await pg.inputValue('#f-kc')) === '800', 'kc dal materiale: ' + (await pg.inputValue('#f-kc')));
-    await pg.click('.chips button.chip[data-id][data-id="tempo"]'); await pg.waitForTimeout(60);
+    await pg.click('#calc-gruppi [data-id="taglio"]'); await pg.click('.chips button.chip[data-id][data-id="tempo"]'); await pg.waitForTimeout(60);
     ok((await pg.textContent('#schermo')).includes('1,2'), 'tempo di lavoro 120 mm a 300 mm/min su 3 passate = 1,2 min');
     await vai('tabelle'); await pg.click('#schermo .chips:not(.fam) .chip:text-is("Coni")'); await pg.waitForTimeout(60);
     t = await pg.textContent('#schermo');
@@ -2604,6 +2611,13 @@ const server = http.createServer((q, r) => {
     await p.click('#corr-fatto'); ok((await p.inputValue('#f-usura')) === '-0,026' && (await p.inputValue('#f-misurata')) === '', 'correttore: tiene il nuovo valore');
     await vai('rimedi'); await p.fill('#f-rimedi', 'punta rotta'); ok((await p.$eval('#rim-lista details', e => e.dataset.id)) === 'puntaRotta', 'rimedi: ricerca');
     await p.fill('#f-rimedi', ''); await p.click('[data-op="m"]'); ok((await p.$$('#rim-lista details')).length === 2, 'rimedi: maschiatura'); await largo('rimedi');
+    // calcoli da banco: tre fili con la misura letta, barre con una riga sbagliata
+    await vai('calcoli'); await p.click('#calc-gruppi [data-id="banco"]'); await p.click('.chip[data-id="treFili"]'); await p.fill('#f-m', '20,6');
+    ok(/ancora grosso/.test(await p.textContent('#schermo')), 'tre fili: quanto manca'); await p.fill('#f-m', '20,4'); ok(/Filetto buono/.test(await p.textContent('#schermo')), 'tre fili: buono');
+    await p.click('.chip[data-id="barre"]'); await p.fill('#f-elenco', '1000 x 4'); ok(/2 x 1000/.test(await p.textContent('#schermo')), 'barre: tagli'); await p.fill('#f-elenco', 'ciao'); ok(/Riga non capita/.test(await p.textContent('#schermo')), 'barre: riga sbagliata');
+    // una schermata rotta da un dato impossibile si puo sempre rimettere a posto
+    await p.evaluate(() => { App.schermi.rotta = { titolo: 'Rotta', render() { if ((App.mem.rotta || {}).x) throw new Error('prova'); } }; App.mem.rotta = { x: 1 }; });
+    const zitto = errori.length; await vai('rotta'); ok(await p.$('#b-ripara'), 'schermata rotta: tasto per azzerare'); await p.click('#b-ripara'); ok(!(await p.$('.errore')) && !(await p.evaluate(() => App.mem.rotta)), 'schermata rimessa a posto'); errori.length = Math.min(errori.length, zitto);
     await vai('contapezzi'); await p.fill('#f-daFare', '5'); await p.fill('#f-nome', 'T1 sgrossatura'); await p.fill('#f-vita', '2'); await p.click('#cp-agg'); await p.click('#cp-piu'); await p.click('#cp-piu');
     ok(/Cambia il tagliente: T1 sgrossatura/.test(await p.textContent('#cp-conto')) && /di 5/.test(await p.textContent('#cp-conto')), 'contapezzi: avviso tagliente'); await largo('contapezzi');
     ok((await p.$eval('#cp-utensili small', e => e.getBoundingClientRect().height)) < 40, 'contapezzi: la riga dell\'utensile si legge');

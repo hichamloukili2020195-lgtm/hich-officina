@@ -494,7 +494,7 @@
     condividiBin,
     O, $, el, esc, tx, fmt, arrot, icona, mem, salva, sezione, imp, IMPOSTAZIONI_SERIE, applicaTema, materiali, materiale, sceltaMateriali,
     avviso, modulo, numeri, ANDROID, misuratore, griglia, info, vuoto, copia, scarica, scaricaBin, condividi, condividiFile, salvaIn, stampa, scegliTesto, Foto, riduciFoto, pulsantiFoto, schermoPieno, ruotaSchermo, campoNum, chiudiTastierino, mailSegnalazione,
-    schermi: {}, param: {}, VERSIONE: '2.67.0'
+    schermi: {}, param: {}, VERSIONE: '2.68.0'
   };
   window.App = App;
 
@@ -549,7 +549,12 @@
       const R = mem.recenti = (mem.recenti || []).filter(x => x !== id); R.unshift(id); if (R.length > 5) R.length = 5; salva();
     }
     const main = $('schermo'); main.innerHTML = '';
-    try { s.render(main); } catch (e) { main.appendChild(el('p', { class: 'errore', testo: 'Errore in questa schermata: ' + e.message })); console.error(e); }
+    try { s.render(main); } catch (e) {
+      main.appendChild(el('p', { class: 'errore', testo: 'Errore in questa schermata: ' + e.message })); console.error(e);
+      // i campi scritti in questa schermata si possono azzerare: programmi, pezzi e utensili salvati non si toccano
+      const chiave = { calcoli: 'valori' }[id] || id, dati = mem[chiave];
+      if (dati && typeof dati === 'object' && !Array.isArray(dati)) main.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul', id: 'b-ripara', testo: 'Azzera i campi di questa schermata', onclick: () => { delete mem[chiave]; salva(); mostra(); } })]));
+    }
     window.scrollTo(0, 0);
   }
   function preferito(id) {

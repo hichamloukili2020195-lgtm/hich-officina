@@ -495,13 +495,20 @@
     return null;
   }
 
+  // Programmi senza fine (una misura scritta male, una passata minuscola): ci si ferma con un messaggio, mai a meta delle passate e mai con il telefono bloccato.
+  const TROPPO_LUNGO = 'Programma troppo lungo: troppe passate o troppi movimenti. Controlla le misure, la profondità di passata e il numero di fori.';
+  const MAX_MOVIMENTI = 150000, MAX_PASSATE = 2000;
+  const basta = (quanti, massimo) => { if (quanti > massimo) { const e = new Error(TROPPO_LUNGO); e.troppoLungo = true; throw e; } };
+  /** La stessa funzione, che restituisce l'errore "troppo lungo" invece di fermarsi. Un programma con un numero mancante dentro non esce mai. */
+  const conLimite = fn => function () { try { const r = fn.apply(this, arguments); return r && r.righe && r.righe.some(l => /NaN|undefined|Infinity/.test(l)) ? Object.assign(r, { errore: 'Manca una misura in questa lavorazione: riempi i campi vuoti.', righe: [], percorso: [] }) : r; } catch (e) { if (e && e.troppoLungo) return { errore: e.message, righe: [], percorso: [], avvisi: [] }; throw e; } };
+
   /** Testo per i programmi della macchina: solo caratteri semplici (molti controlli non leggono accenti e simboli). Città Ø20 -> Citta D20 */
   const ascii = s => String(s === undefined || s === null ? '' : s).replace(/[Øø⌀]/g, 'D').replace(/[×✕]/g, 'x').replace(/°/g, 'gr').replace(/[–—]/g, '-').replace(/[’‘]/g, ' ').replace(/€/g, 'E')
     .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss').replace(/[^\x20-\x7e]/g, '');
 
   const Officina = {
     ascii, giriArrot, altriDati, CAMPI_ALTRI,
-    leggiTolleranza, campoNonValido, num, MATERIALI, UTENSILI, datiTaglio, leggiMateriali, peso, triangolo, giri, vcDaGiri, fzPerDiametro, fresatura, tornitura, foratura,
+    leggiTolleranza, campoNonValido, TROPPO_LUNGO, MAX_MOVIMENTI, MAX_PASSATE, basta, conLimite, num, MATERIALI, UTENSILI, datiTaglio, leggiMateriali, peso, triangolo, giri, vcDaGiri, fzPerDiametro, fresatura, tornitura, foratura,
     FILETTI_GROSSI, FILETTI_FINI, filetto, passateFiletto,
     tolleranza, CAMPI_FORI, CAMPI_ALBERI, LIMITI, IT, GRADI_IT, barraSeno, ingranaggio, divisore, DILATAZIONE, dilatazione, kcMateriale, potenzaTaglio, tempoTaglio,
     cono, foriSuCerchio, rugositaN
