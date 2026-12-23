@@ -2,6 +2,7 @@
 // node prove/disegni.js [quanti] [seme]
 'use strict';
 const O = require('../programmi.js');
+const { confronta } = require('./ritraduci.js');
 ['profilo','iso','spiega','materiale','post','ciclo','filetti','cad','lavoro'].forEach(f=>require('../' + f + '.js'));
 let seme=(Number(process.argv[3])||1)*7919;const caso=()=>{seme|=0;seme=seme+0x6D2B79F5|0;let t=Math.imul(seme^seme>>>15,1|seme);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const tra=(a,b)=>Math.round(a+caso()*(b-a)),uno=l=>l[Math.floor(caso()*l.length)],si=p=>caso()<p;const mt=O.MATERIALI.find(m=>m.n=='C40');
@@ -18,6 +19,7 @@ for(let i=0;i<N;i++){seme=((Number(process.argv[3])||1)*100003+i*7919)|0;const t
  const P=O.pianificaCAD({fz:lz,entita:E},{mat:mt,tab:[],nmax:12000});const L=JSON.stringify(E);
  if(P.errore){rif.set(P.errore,(rif.get(P.errore)||0)+1);continue}
  const r=O.gcodeSequenza(P.fasi.map(f=>({op:f.op,c:f.c,titolo:f.titolo,tipoUt:f.tipoUt})),{num:1,nome:'P'});if(r.errore){segna(tipo+' errore '+r.errore.replace(/\d+/g,'#'),r.errore,L);continue}
+ confronta(r.righe,'fresa').forEach(d=>segna(tipo+' linguaggio '+d.slice(0,40),d.slice(0,400),L));
  const t=r.righe.join('\n'),C=O.controllaISO(t,{modo:'fresa'});C.segnalazioni.filter(x=>x.livello!='nota').forEach(x=>segna(tipo+' segn '+x.testo.replace(/[\d.,-]+/g,'#'),x.testo+' '+r.righe[x.riga],L));
  let S=O.eseguiISO(t,{modo:'fresa'}).segmenti;const ud={},ut={};P.fasi.forEach(f=>{ud[f.c.t]=f.c.d;ut[f.c.t]=f.tipoUt||''});if(S.some(q=>q.comp))S=O.centroFresa(S,t=>(ud[t]||0)/2);
  const m=O.creaMateriale({modo:'fresa',S,utensile:t=>({d:ud[t],l:0,cono:0}),foro:()=>8,morsa:{sp:0},grezzo:{lx:104,ly:104,lz,x0:-52,y0:-52}});

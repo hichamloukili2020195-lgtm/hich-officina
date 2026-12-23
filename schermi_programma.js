@@ -210,7 +210,7 @@
     if (tab === 'fori') {
       const tipo = v.tipoUt || 'puntaMD';
       const giri = giriDa(n.vc, n.d, I.nmaxFresa);
-      const avanz = tipo === 'maschio' ? Math.round((n.passo || 0) * giri) : Math.round((n.fn || 0) * giri);
+      const avanz = tipo === 'maschio' ? Math.round((n.passo || 0) * giri * 1000) / 1000 : Math.round((n.fn || 0) * giri);
       if (!(giri > 0)) return { errore: 'Scrivi la velocità di taglio Vc e il diametro.', righe: [], percorso: [], avvisi: [] };
       if (!(avanz > 0)) return { errore: tipo === 'maschio' ? 'Scrivi il passo del maschio.' : 'Scrivi l\'avanzamento al giro.', righe: [], percorso: [], avvisi: [] };
       const punti = O.schemaFori(Object.assign({}, n, { tipo: v.schema || 'cerchio', testo: v.testo, n: n.nf }));
@@ -294,7 +294,7 @@
     const comuni = { zSic: I.zSic, zR: I.zR, refrig: I.refrig, g43: I.g43, fineZ: O.num(I.fineZ) };
     const fase = (tipoUt, d, prof, t, extra, titolo) => {
       const dt = O.datiTaglio(mt, { tipo: tipoUt, d, passo: n.passo, nmax: I.nmaxFresa }) || {};
-      const giri = dt.n || 500, f = tipoUt === 'maschio' ? Math.round((n.passo || 1) * giri) : dt.f || 100;
+      const giri = dt.n || 500, f = tipoUt === 'maschio' ? Math.round((n.passo || 1) * giri * 1000) / 1000 : dt.f || 100;
       return { op: 'fori', tipoUt, titolo: titolo + ' T' + t, c: Object.assign({}, comuni, { t, n: giri, f, punti, prof, d, ciclo: cicloAuto(tipoUt, prof, d), q: d }, extra || {}) };
     };
     const c = n.d < 10 ? 0.5 : 1;

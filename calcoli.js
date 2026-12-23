@@ -166,14 +166,14 @@
       }
       case 'insertoFil': {
         if (!(m.lvc > 0)) return null;
-        r.vc = Math.round(m.lvc * 0.5); r.fn = p.passo > 0 ? p.passo : 1; r.n = giriArrot(r.vc, d, p.nmax); r.f = Math.round(r.fn * r.n); r.testo = 'Avanzamento = passo x giri'; return r;
+        r.vc = Math.round(m.lvc * 0.5); r.fn = p.passo > 0 ? p.passo : 1; r.n = giriArrot(r.vc, d, p.nmax); r.f = Math.round(r.fn * r.n * 1000) / 1000; r.testo = 'Avanzamento = passo x giri'; return r;
       }
       case 'lamaGole':
         if (!(m.lvc > 0)) return null;
         r.vc = Math.round(m.lvc * 0.6); r.fn = Math.max(0.03, m.lf * 0.3); r.n = giriArrot(r.vc, d, p.nmax); r.f = Math.round(r.fn * r.n); r.testo = 'Vc della tornitura x0,6, avanzamento x0,3'; return r;
       case 'maschio': {
         const passo = p.passo > 0 ? p.passo : 1;
-        r.vc = m.tvc; r.fn = passo; r.n = giriArrot(m.tvc, d, p.nmax); r.f = Math.round(passo * r.n); r.testo = 'Avanzamento = passo x giri';
+        r.vc = m.tvc; r.fn = passo; r.n = giriArrot(m.tvc, d, p.nmax); r.f = Math.round(passo * r.n * 1000) / 1000; r.testo = 'Avanzamento = passo x giri';
         return r;
       }
       case 'filettaFresa': {

@@ -153,6 +153,12 @@
   }
 
   // ============================== TORNIO ==============================
+  /** Tratto di movimento che sta tra lo e hi: da t0 a t1 (0..1). Fuori dal pezzo non si taglia niente: inutile provarci passo per passo. */
+  const dentroFascia = (a, b, lo, hi, q) => {
+    if (Math.abs(b - a) < 1e-12) { if (a < lo || a > hi) q[1] = -1; return; }
+    const u = (lo - a) / (b - a), v = (hi - a) / (b - a);
+    q[0] = Math.max(q[0], Math.min(u, v)); q[1] = Math.min(q[1], Math.max(u, v));
+  };
   function creaTornio(S, opz) {
     const N = S.length, T = Object.assign({ rn: 0.4, W: 3, H: 10 }, opz.tornio || {});
     const m = { tipo: 'tornio', N, collisioni: [], note: [], ipotizzato: false, vuoto: false, utensili: {} };
@@ -209,7 +215,8 @@
       if (!golaS[i] && !(W < 1) && radiale && esce && Math.abs(z1 - z0) < 0.05 && !golaIntT.has(s.t)) for (let q = r0; q <= r1; q += cella) if (pieno(z1 - cella, q)) { if (pieno(z1 + 0.5, q + 2 * cella) && pieno(z1 + 0.5, r1 - cella) && !pieno(z1, r0 - 2 * cella)) golaIntT.add(s.t); break; }
       if (!golaS[i]) golaS[i] = radiale && esce && golaIntT.has(s.t) ? 2 : 1;
       const golaInt = golaS[i] === 2, dAsse = opz.foro ? opz.foro(s.t) : 8, cAsse = opz.cono ? Number(opz.cono(s.t)) || 0 : 0;
-      for (let p = 0; p <= passi; p++) {
+      const Mg = Math.max(W, T.W) + T.H + rn + cAsse * dAsse + 2, q = [0, 1]; dentroFascia(z0, z1, zBot - Mg, zTop + Mg, q); dentroFascia(s.x0, s.x, -2 * (R + Mg), 2 * (R + Mg), q);
+      for (let p = Math.max(0, Math.floor(q[0] * passi) - 1), pf = Math.min(passi, Math.ceil(q[1] * passi) + 1); q[0] <= q[1] && p <= pf; p++) {
         const t = p / passi, z = z0 + t * (z1 - z0), r = Math.abs(s.x0 + t * (s.x - s.x0)) / 2;   // passa anche per il centro (X negativa)
         // si tolgono solo le celle col centro oltre la punta (niente materiale tolto sotto la quota programmata)
         if (radiale) {
@@ -238,8 +245,9 @@
     };
     const rapidoDentro = (s) => {
       if (s.z > s.z0 && Math.abs(s.x0) < 0.05 && Math.abs(s.x) < 0.05) return null;   // la punta risale dal suo foro
-      const L = Math.hypot(s.z - s.z0, (s.x - s.x0) / 2), passi = Math.max(1, Math.ceil(L / (cella * 0.8)));
-      for (let p = 0; p <= passi; p++) {
+      const L = Math.hypot(s.z - s.z0, (s.x - s.x0) / 2), passi = Math.max(1, Math.ceil(L / (cella * 0.8))), q = [0, 1];
+      dentroFascia(s.z0, s.z, zBot - 1, zTop + 1, q); dentroFascia(s.x0, s.x, -2 * (R + 1), 2 * (R + 1), q);
+      for (let p = Math.max(0, Math.floor(q[0] * passi) - 1), pf = Math.min(passi, Math.ceil(q[1] * passi) + 1); q[0] <= q[1] && p <= pf; p++) {
         const t = p / passi, z = s.z0 + t * (s.z - s.z0), r = Math.abs(s.x0 + t * (s.x - s.x0)) / 2;
         // dentro il materiale davvero (non sulla superficie appena lavorata): pieno anche un po' intorno
         const e = 0.25;
@@ -291,6 +299,9 @@
   function creaMateriale(opz) {
     const S = opz.S || [];
     if (S.length > MAX_SEG) return { tipo: 'troppo', N: S.length, collisioni: [], note: ['Programma molto lungo (' + S.length + ' movimenti): il materiale non viene simulato.'], vaiA: () => {} };
+    // una quota scritta male (X9999999) farebbe un pezzo di chilometri: il telefono si bloccherebbe
+    const fuori = S.find(s => !(Math.abs(s.x) <= 20000 && Math.abs(s.y || 0) <= 20000 && Math.abs(s.z) <= 20000));
+    if (fuori) return { tipo: 'troppo', N: S.length, collisioni: [], note: ['Riga ' + (fuori.riga + 1) + ': quota impossibile. Il materiale non viene simulato: correggi il numero.'], vaiA: () => {} };
     return opz.modo === 'tornio' ? creaTornio(S, opz) : creaFresa(S, opz);
   }
 

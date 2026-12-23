@@ -61,22 +61,25 @@
   };
 
   // ----- ripartenza -----
+  /** Incolla, file o programmi salvati: la scelta iniziale di Riparti e di Più pezzi. */
+  function scegliProgramma(m, spiega, id, quali, fatto) {
+    const salvati = (A.mem.salvati || []).filter(quali).slice(0, 6), pan = el('div', { class: 'pannello' });
+    m.appendChild(A.info(spiega));
+    const usa = (testo, nome, tipo) => { if (!String(testo || '').trim()) { A.avviso('Incolla prima il programma'); return; } fatto({ testo, nome: nome || '', modo: tipo === 'tornio' ? 'tornio' : tipo ? 'fresa' : 'auto' }); };
+    m.appendChild(pan);
+    const t = {}, f = A.modulo(pan, [{ id: 'testo', et: 'Programma', tipo: 'area', righe: 7, mono: true }], t);
+    m.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul', id, testo: 'Usa questo', onclick: () => usa(t.testo) }),
+      el('button', { class: 'pul sec', html: A.icona('salvati') + 'Scegli un file', onclick: () => A.scegliTesto(x => { f.metti('testo', x); t.testo = x; usa(x); }) })]));
+    if (!salvati.length) return;
+    m.appendChild(el('div', { class: 'sez', testo: 'Programmi salvati' }));
+    m.appendChild(el('div', { class: 'elenco' }, salvati.map(p => el('button', { class: 'elem', onclick: () => usa((p.iso || p.righe).join('\n'), p.nome, p.tipo) }, [el('span', { class: 't' }, [el('b', { testo: p.nome }), el('small', { testo: p.titolo || p.data || '' })])]))));
+  }
   A.schermi.riparti = {
     titolo: 'Riparti da metà',
     render(m) {
       const v = A.sezione('riparti'), P = A.param.riparti;
       if (!P) {
-        const salvati = (A.mem.salvati || []).slice(0, 6), pan = el('div', { class: 'pannello' });
-        m.appendChild(A.info('Utensile rotto o macchina ferma? Scegli il programma e la riga: l\'app prepara la ripartenza con utensile, giri, origine e avvicinamento.'));
-        const usa = (testo, nome, tipo) => { if (!String(testo).trim()) { A.avviso('Incolla prima il programma'); return; } A.param.riparti = { testo, nome: nome || '', modo: tipo === 'tornio' ? 'tornio' : tipo ? 'fresa' : 'auto' }; v.riga = ''; A.salva(); A.ridisegna(); };
-        m.appendChild(pan);
-        const t = {}, f = A.modulo(pan, [{ id: 'testo', et: 'Programma', tipo: 'area', righe: 7, mono: true }], t);
-        m.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul', id: 'rip-usa', testo: 'Usa questo', onclick: () => usa(t.testo) }),
-          el('button', { class: 'pul sec', html: A.icona('salvati') + 'Scegli un file', onclick: () => A.scegliTesto(x => { f.metti('testo', x); t.testo = x; usa(x); }) })]));
-        if (salvati.length) {
-          m.appendChild(el('div', { class: 'sez', testo: 'Programmi salvati' }));
-          m.appendChild(el('div', { class: 'elenco' }, salvati.map(p => el('button', { class: 'elem', onclick: () => usa((p.iso || p.righe).join('\n'), p.nome, p.tipo) }, [el('span', { class: 't' }, [el('b', { testo: p.nome }), el('small', { testo: p.titolo || p.data || '' })])]))));
-        }
+        scegliProgramma(m, 'Utensile rotto o macchina ferma? Scegli il programma e la riga: l\'app prepara la ripartenza con utensile, giri, origine e avvicinamento.', 'rip-usa', () => true, P2 => { A.param.riparti = P2; v.riga = ''; A.salva(); A.ridisegna(); });
         return;
       }
       const righe = P.testo.replace(/\r/g, '').split('\n'), Q = O.puntiRipartenza(P.testo, { modo: P.modo });
@@ -113,6 +116,39 @@
       Q.punti.forEach(p => lista.appendChild(el('button', { class: 'elem', 'data-riga': p.riga, style: p.tipo === 'rapido' ? 'margin-left:18px;width:calc(100% - 18px)' : '', onclick: () => { scegli(p); esito.scrollIntoView({ block: 'start' }); } }, [
         el('span', { class: 't' }, [el('b', { testo: p.tipo === 'utensile' ? titoloDi(p) : righe[p.riga].trim() }), el('small', { testo: (p.tipo === 'utensile' ? 'Inizio utensile' : 'Dentro l\'utensile') + ' · riga ' + (p.riga + 1) })])])));
       mostra();
+    }
+  };
+
+  // ----- più pezzi sulla tavola -----
+  A.schermi.serie = {
+    titolo: 'Più pezzi sulla tavola',
+    render(m) {
+      const v = A.sezione('serie'), P = A.param.serie;
+      if (!P) { scegliProgramma(m, 'Dal programma di fresa di un pezzo a quello di tutta la tavola: ogni utensile lavora tutti i pezzi, poi si cambia.', 'ser-usa', p => p.tipo !== 'tornio', P2 => { A.param.serie = P2; v.px = v.py = ''; A.salva(); A.ridisegna(); }); return; }
+      m.appendChild(el('div', { class: 'pulsanti' }, [el('span', { class: 'sez', style: 'flex:1;margin:0;align-self:center', testo: P.nome || 'Programma' }),
+        el('button', { class: 'pul sec', style: 'flex:0 0 auto;width:auto', testo: 'Cambia programma', onclick: () => { A.param.serie = null; A.ridisegna(); } })]));
+      const pan = el('div', { class: 'pannello' }), esito = el('div', { id: 'ser-esito' }); m.append(pan, esito);
+      const griglia = x => x.come !== 'origini';
+      // il passo proposto: la zona dove passa la fresa piu un po' di spazio
+      const prova = O.ripetiPezzi(P.testo, { come: 'griglia', nx: 2, ny: 2, px: 1000, py: 1000, modo: P.modo }), passo = l => (prova.largo ? String(Math.ceil((prova.largo[l] + 10) / 10) * 10) : '');
+      if (!v.px) v.px = passo('x'); if (!v.py) v.py = passo('y');
+      let attesa = 0;
+      const fai = () => {
+        esito.innerHTML = '';
+        const r = O.ripetiPezzi(P.testo, { come: griglia(v) ? 'griglia' : 'origini', nx: v.nx, ny: v.ny, px: v.px, py: v.py, n: v.n, modo: P.modo });
+        if (r.errore) { esito.appendChild(A.info(esc(r.errore), 'avviso')); return; }
+        esito.appendChild(A.misuratore('Pezzi per carico', String(r.pezzi), ''));
+        esito.appendChild(A.griglia([['Tempo di lavoro di tutti', fmt(r.tempo, 1), 'min'], ['Tempo per pezzo', fmt(r.tempo / r.pezzi, 1), 'min'], ['Cambi utensile', String(r.cambi), 'invece di ' + r.cambiSingoli], ['Righe', String(r.righe.length), '']]));
+        esito.appendChild(el('div', { class: 'esito grande buona', testo: 'Controllato: ogni pezzo ha gli stessi tagli del programma di partenza.' }));
+        r.avvisi.forEach(t => esito.appendChild(A.info(esc(t), /può toccare/.test(t) ? 'avviso' : '')));
+        const apri = dove => { A.param.listato = { righe: r.righe, iso: r.righe.slice(), nome: (r.righe[1] || 'O0001').split(' ')[0], tipo: 'fresa', avvisi: r.avvisi }; if (dove === 'simula') A.param.sim = { testo: r.righe.join('\n'), modo: 'fresa', titolo: r.pezzi + ' pezzi' }; A.vai(dove); };
+        esito.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul', id: 'ser-apri', html: A.icona('codice') + 'Apri il programma', onclick: () => apri('listato') }),
+          griglia(v) ? el('button', { class: 'pul sec', testo: 'Simula', onclick: () => apri('simula') }) : null]));
+      };
+      const f = A.modulo(pan, [{ id: 'come', et: 'Come sono messi', tipo: 'scelta', scelte: [['griglia', 'A passo fisso, uno zero solo'], ['origini', 'Ognuno con la sua origine (G54, G55...)']] },
+        { id: 'nx', et: 'Pezzi in X', v: 2, se: griglia }, { id: 'ny', et: 'Pezzi in Y', v: 1, se: griglia }, { id: 'px', et: 'Passo in X', sub: 'da un pezzo al successivo', u: 'mm', se: griglia }, { id: 'py', et: 'Passo in Y', u: 'mm', se: griglia },
+        { id: 'n', et: 'Numero di pezzi', sub: 'al massimo 6', v: 2, se: x => !griglia(x) }], v, () => { if (f) f.aggiorna(); clearTimeout(attesa); attesa = setTimeout(fai, 120); });
+      fai();
     }
   };
 

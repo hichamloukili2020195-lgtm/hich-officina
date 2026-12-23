@@ -24,7 +24,7 @@ manuale. Rispondi in modo breve.
 - `app.js` base dell'interfaccia (schermate a pila con `#nome`, memoria, moduli). `schermi_*.js` le schermate (`schermi_iso.js`
   listato e apertura, `schermi_simula.js` simulazione; `schermi_lavoro.js` lavoro guidato con `lavoro_disegno.js` e
   `lavoro_passi.js`; `schermi_pratica.js` correttore di usura, ripartenza, problemi e rimedi, contapezzi, con i conti in
-  `officina.js` e i testi in `rimedi.js`). `codice_editor.js` editor dei programmi. `pro.js` cosa e a pagamento (Hich-Officina Pro) e la schermata di acquisto;
+  `officina.js`, più pezzi sulla tavola in `serie.js` e i testi in `rimedi.js`). `codice_editor.js` editor dei programmi. `pro.js` cosa e a pagamento (Hich-Officina Pro) e la schermata di acquisto;
   il blocco c'e solo con `window.Android.proStato` (APK con `Acquisti.java`), mai sul sito, e solo se la costruzione ha
   `PRO_BLOCCO=1` (variabile del repository: senza, tutto aperto per i tester). `lingua.js` + `lingua_en.js` cambio lingua (dizionario italiano -> inglese: ogni testo nuovo va aggiunto; `LINGUA_MANCA=1 node prove/lingua.js` elenca i mancanti). `stile.css`. Ogni script nuovo va in `app.html` e nella lista di `sw.js`.
 - `contatto.js` si GENERA con `node tools/sito.js` da `sito.json` (l'indirizzo di contatto non va scritto a mano nel codice).
@@ -37,9 +37,10 @@ manuale. Rispondi in modo breve.
 - `node prove/tutte.js` (= `npm test`): sintassi, versione coerente, pagine del sito aggiornate, calcoli (`prove/prove.js`), prova a tappeto
   (`prove/tappeto.js`: migliaia di combinazioni, senza NaN e senza segnalazioni), pezzi a caso (`prove/pezzi.js [quanti] [seme]`:
   programma simulato e confrontato col disegno), disegni del CAD a caso (`prove/disegni.js`), programmi scritti a mano a caso
-  (`prove/mano.js`), interfaccia toccata a caso (`prove/scimmia.js [seme] [secondi]`), interfaccia (`prove/ui.js`, serve il
+  (`prove/mano.js`), programmi rovinati (`prove/rovinati.js`), interfaccia toccata a caso (`prove/scimmia.js [seme] [secondi]`), interfaccia (`prove/ui.js`, serve il
   browser di prova gia installato: se manca viene saltata).
-- Il lavoro automatico dell'APK lancia calcoli e tappeto: se falliscono non si costruisce l'APK.
+- `prove/ritraduci.js` rilegge i linguaggi delle macchine e confronta ogni movimento con l'ISO (lo usano pezzi, disegni, mano e prove).
+- Il lavoro automatico dell'APK lancia tutte le prove: se una fallisce non si costruisce l'APK.
 
 ## Rilascio (una fase = un rilascio)
 1. Modifiche e prove verdi. Versione nuova in `app.js` (`VERSIONE`), `sw.js`, `package.json`, voce in `CHANGELOG.md`.

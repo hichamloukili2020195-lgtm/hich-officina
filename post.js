@@ -49,7 +49,8 @@
     if (ling === 'personalizzato') return personalizzato(righe, (opz && opz.pers) || {});
     if (righe.some(r => /\bG65\b|#|WHILE|GOTO/.test(r))) return { errore: 'Le macro restano in ISO: il post traduce i programmi generati dall\'app.', righe: [] };
     const nome = O.ascii((opz && opz.nome) || 'PEZZO').toUpperCase().replace(/[^A-Z0-9_]/g, '_').slice(0, 24) || 'PEZZO';
-    return ling === 'cicli' ? cicli(righe, modo, nome) : dialogo(righe, nome, opz || {});
+    const r = ling === 'cicli' ? cicli(righe, modo, nome) : dialogo(righe, nome, opz || {}), male = r.righe.find(t => /NaN|undefined|Infinity/.test(t));
+    return male ? { errore: 'Nel programma ISO manca un numero (' + male.trim().slice(0, 40).replace(/NaN|undefined|Infinity/g, '?') + '): non si può tradurre. Qui sotto resta il programma ISO.', righe: [] } : r;
   }
 
   // ----- ISO personalizzato: l'ISO dell'app con le regole della tua macchina -----
@@ -66,7 +67,7 @@
     const passo = Math.max(0, Number(pers.passoN) || 0);
     const righeDi = t => String(t || '').split(/\r?\n/).map(x => x.trim()).filter(Boolean);
     const ini = righeDi(pers.iniziali), fin = righeDi(pers.finali);
-    const fmtN = (v) => { const x = Number(v); if (!isFinite(x)) return v; let t = x.toFixed(dec); if (t.indexOf('.') >= 0) t = t.replace(/0+$/, '').replace(/\.$/, ''); return t === '-0' ? '0' : t; };
+    const fmtN = (v) => { const x = Number(v); if (!isFinite(x)) return v; let t = x.toFixed(dec); if (t.indexOf('.') >= 0) t = t.replace(/0+$/, '').replace(/\.$/, ''); if (t === '-0') t = '0'; return /\./.test(String(v)) && !/\./.test(t) ? t + '.' : t; };   // X50. resta X50.: senza punto certe macchine leggono 0,05
     const out = [];
     let nome = false, finito = false;
     for (const r0 of righe) {
@@ -103,6 +104,9 @@
     return { righe: num, estensione: null, avvisi };
   }
 
+  /** Dal piano R del ciclo ISO: superficie da cui parte il foro e distanza di sicurezza (R2 = superficie Z0 e 2 mm). */
+  const piano = r => (r > 0 ? { sdis: r, sup: 0 } : { sdis: 2, sup: r === undefined ? 0 : r - 2 });
+
   // ----- ISO con cicli a nome -----
   function cicli(righe, modo, nome) {
     const out = [], avvisi = [];
@@ -116,28 +120,30 @@
       const gs = p.G.map(g => Math.round(g));
       if (gs.includes(21)) { out.push(tornio ? 'G18 G90 G71 G40 G95 DIAMON' : 'G17 G90 G71 G40'); continue; }
       if (p.T !== undefined && !gs.length && p.M.includes(6)) { out.push('T' + numero(p.T) + ' D1'); out.push('M6'); continue; }
-      if (p.T !== undefined && tornio) { const t = Math.floor(p.T / 100) || p.T; out.push('T' + t + ' D' + (p.T % 100 || 1)); continue; }
+      if (p.T !== undefined && tornio) { const t = Math.floor(p.T / 100) || p.T; const c = p.T % 100; out.push('T' + t + ' D' + (c && c !== t ? c : 1)); continue; }   // T0404 = utensile 4, primo tagliente
       if (gs.includes(50) && tornio) { lims = p.S; continue; }
       if (gs.includes(43)) { z = p.Z; out.push('G0 Z' + numero(p.Z) + (p.M.includes(8) ? ' M8' : '')); continue; }
       if (gs.includes(96)) { s = p.S; out.push('G96 S' + numero(p.S) + (lims ? ' LIMS=' + numero(lims) : '') + (p.M.length ? ' ' + p.M.map(m => 'M' + m).join(' ') : '')); continue; }
       if (gs.includes(97) || (p.S !== undefined && !gs.length)) { s = p.S; out.push(r.replace(/\.(?=\s|$)/g, '')); continue; }
-      if (tornio && gs.some(g => g >= 70 && g <= 76) && !avvisi.some(t => /cicli fissi del tornio/.test(t))) avvisi.push('I cicli fissi del tornio (G70-G76) restano scritti come nel programma ISO: con questo linguaggio scegli il programma a passate.');
-      const ciclo = !tornio || !gs.some(g => g >= 70 && g <= 76) ? gs.find(g => [73, 81, 82, 83, 84, 85, 86].includes(g)) : undefined;
+      // qui G70 e G71 vogliono dire pollici e millimetri: un ciclo lasciato com'e sarebbe pericoloso
+      if (tornio && gs.some(g => g >= 70 && g <= 76)) return { errore: 'I cicli fissi del tornio (G70-G76) non esistono in questo linguaggio: rifai il programma scegliendo "Passate scritte una per una". Qui sotto resta il programma ISO.', righe: [] };
+      if (gs.includes(4)) { out.push('G4 F' + numero(p.X !== undefined ? p.X : (p.P || 0) / 1000)); continue; }
+      const ciclo = !tornio ? gs.find(g => [73, 81, 82, 83, 84, 85, 86].includes(g)) : undefined;
       if (ciclo) {
-        const rtp = z !== null ? z : 50, sdis = p.R || 2, dp = p.Z;
+        const rtp = z !== null ? z : 50, { sdis, sup } = piano(p.R), dp = p.Z;
         const ff = p.F !== undefined ? p.F : f;
         if (ff) out.push('F' + numero(ff));
         let c;
-        if (ciclo === 81) c = 'CYCLE81(' + [rtp, 0, sdis, dp].map(numero).join(', ') + ')';
-        else if (ciclo === 82) c = 'CYCLE82(' + [rtp, 0, sdis, dp].map(numero).join(', ') + ', , ' + numero((p.P || 300) / 1000) + ')';
+        if (ciclo === 81) c = 'CYCLE81(' + [rtp, sup, sdis, dp].map(numero).join(', ') + ')';
+        else if (ciclo === 82) c = 'CYCLE82(' + [rtp, sup, sdis, dp].map(numero).join(', ') + ', , ' + numero((p.P || 300) / 1000) + ')';
         else if (ciclo === 83 || ciclo === 73) {
           const q = p.Q || 2;
-          c = 'CYCLE83(' + [rtp, 0, sdis, dp].map(numero).join(', ') + ', , ' + numero(-q) + ', , ' + numero(q) + ', 0, 0, 1, ' + (ciclo === 83 ? 1 : 0) + ')';
+          c = 'CYCLE83(' + [rtp, sup, sdis, dp].map(numero).join(', ') + ', , ' + numero(sup - q) + ', , ' + numero(q) + ', 0, 0, 1, ' + (ciclo === 83 ? 1 : 0) + ')';
         } else if (ciclo === 84) {
           const pit = s && ff ? ff / s : 1;
-          c = 'CYCLE84(' + [rtp, 0, sdis, dp].map(numero).join(', ') + ', , 0, 3, , ' + numero(pit) + ', 0, ' + numero(s || 100) + ', ' + numero(s || 100) + ')';
+          c = 'CYCLE84(' + [rtp, sup, sdis, dp].map(numero).join(', ') + ', , 0, 3, , ' + numero(pit) + ', 0, ' + numero(s || 100) + ', ' + numero(s || 100) + ')';
         } else {
-          c = 'CYCLE85(' + [rtp, 0, sdis, dp].map(numero).join(', ') + ', , 0, ' + numero(ff || 100) + ', ' + numero(ff || 100) + ')';
+          c = 'CYCLE85(' + [rtp, sup, sdis, dp].map(numero).join(', ') + ', , 0, ' + numero(ff || 100) + ', ' + numero(ff || 100) + ')';
           if (ciclo === 86) avvisi.push('G86 tradotto con CYCLE85 (uscita in avanzamento).');
         }
         out.push('MCALL ' + c);
@@ -153,21 +159,21 @@
       if (p.F !== undefined) f = p.F;
       if (p.Z !== undefined) z = p.Z;
       // il resto (G0 G1 G54 M3 M5 M8 M9 M30, posizioni nei cicli) resta com'e, senza il punto finale dei numeri
-      out.push(testo.replace(/(\d)\.(?=\s|$)/g, '$1') + (commento ? ' ; ' + commento : ''));
+      out.push(testo.replace(/(\d)\.(?=\s|$)/g, '$1').replace(/^((?:N\d+ )?G0?[23]\b.*) R(?=\d)/, '$1 CR=') + (commento ? ' ; ' + commento : ''));
     }
     return { righe: out, estensione: '.MPF', avvisi, nomeFile: nome + '.MPF' };
   }
 
   // ----- dialogo a testo -----
   const CICLI_DIALOGO = {
-    foratura: (q) => ['CYCL DEF 200 FORATURA ~', 'Q200=' + segno(q.sdis) + ' ;DISTANZA DI SICUREZZA ~', 'Q201=' + segno(q.dp) + ' ;PROFONDITà ~',
+    foratura: (q) => ['CYCL DEF 200 FORATURA ~', 'Q200=' + segno(q.sdis) + ' ;DISTANZA DI SICUREZZA ~', 'Q201=' + segno(q.dp - q.sup) + ' ;PROFONDITà ~',
       'Q206=' + segno(q.f) + ' ;AVANZAMENTO IN PROFONDITà ~', 'Q202=' + segno(q.passo) + ' ;PROFONDITà INCREMENTO ~', 'Q210=+0 ;TEMPO ATTESA SOPRA ~',
-      'Q203=+0 ;COORD. SUPERFICIE ~', 'Q204=' + segno(q.sic2) + ' ;2. DISTANZA SICUREZZA ~', 'Q211=' + segno(q.sosta) + ' ;TEMPO ATTESA SOTTO'],
-    alesatura: (q) => ['CYCL DEF 201 ALESATURA ~', 'Q200=' + segno(q.sdis) + ' ;DISTANZA DI SICUREZZA ~', 'Q201=' + segno(q.dp) + ' ;PROFONDITà ~',
+      'Q203=' + segno(q.sup) + ' ;COORD. SUPERFICIE ~', 'Q204=' + segno(q.sic2) + ' ;2. DISTANZA SICUREZZA ~', 'Q211=' + segno(q.sosta) + ' ;TEMPO ATTESA SOTTO'],
+    alesatura: (q) => ['CYCL DEF 201 ALESATURA ~', 'Q200=' + segno(q.sdis) + ' ;DISTANZA DI SICUREZZA ~', 'Q201=' + segno(q.dp - q.sup) + ' ;PROFONDITà ~',
       'Q206=' + segno(q.f) + ' ;AVANZAMENTO IN PROFONDITà ~', 'Q211=+0 ;TEMPO ATTESA SOTTO ~', 'Q208=' + segno(q.f) + ' ;AVANZAMENTO DI RITORNO ~',
-      'Q203=+0 ;COORD. SUPERFICIE ~', 'Q204=' + segno(q.sic2) + ' ;2. DISTANZA SICUREZZA'],
-    maschiatura: (q) => ['CYCL DEF 207 MASCHIATURA RIGIDA ~', 'Q200=' + segno(q.sdis) + ' ;DISTANZA DI SICUREZZA ~', 'Q201=' + segno(q.dp) + ' ;PROFONDITà ~',
-      'Q239=' + segno(q.pitch) + ' ;PASSO FILETTATURA ~', 'Q203=+0 ;COORD. SUPERFICIE ~', 'Q204=' + segno(q.sic2) + ' ;2. DISTANZA SICUREZZA']
+      'Q203=' + segno(q.sup) + ' ;COORD. SUPERFICIE ~', 'Q204=' + segno(q.sic2) + ' ;2. DISTANZA SICUREZZA'],
+    maschiatura: (q) => ['CYCL DEF 207 MASCHIATURA RIGIDA ~', 'Q200=' + segno(q.sdis) + ' ;DISTANZA DI SICUREZZA ~', 'Q201=' + segno(q.dp - q.sup) + ' ;PROFONDITà ~',
+      'Q239=' + segno(q.pitch) + ' ;PASSO FILETTATURA ~', 'Q203=' + segno(q.sup) + ' ;COORD. SUPERFICIE ~', 'Q204=' + segno(q.sic2) + ' ;2. DISTANZA SICUREZZA']
   };
   function dialogo(righe, nome, opz) {
     const out = [], avvisi = [];
@@ -186,7 +192,7 @@
       b('BLK FORM 0.1 Z X' + segno(blk.x0) + ' Y' + segno(blk.y0) + ' Z' + segno(blk.z0));
       b('BLK FORM 0.2 X' + segno(blk.x1) + ' Y' + segno(blk.y1) + ' Z' + segno(blk.z1));
     }
-    let X = null, Y = null, Z = null, Fm = null, t = null, s = null, mAttese = [], inCiclo = false, zIn = null;
+    let origine = 0, comp = 'R0', X = null, Y = null, Z = null, Fm = null, t = null, s = null, mAttese = [], inCiclo = false, zIn = null;
     const mStr = () => { if (!mAttese.length) return ''; let m = [...new Set(mAttese)]; if (m.includes(30)) m = [30]; if (m.includes(3) && m.includes(8)) m = m.filter(k => k !== 3 && k !== 8).concat(13); mAttese = []; return ' ' + m.map(k => 'M' + k).join(' '); };
     const L = (x, y, z, rapido, f) => {
       let c = 'L';
@@ -195,9 +201,28 @@
       if (z !== undefined && z !== Z) { c += ' Z' + segno(z); Z = z; }
       if (c === 'L' && !mAttese.length) return;
       if (c === 'L') c += ' Z' + segno(Z === null ? 50 : Z);
-      c += ' R0 ' + (rapido ? 'FMAX' : (f && f !== Fm ? 'F' + numero(f) : (Fm ? 'F' + numero(Fm) : 'F100')));
+      c += ' ' + comp + ' ' + (rapido ? 'FMAX' : (f && f !== Fm ? 'F' + numero(f) : (Fm ? 'F' + numero(Fm) : 'F100')));
       if (!rapido && f) Fm = f;
       b(c + mStr());
+    };
+    /** Arco: centro con CC, poi C (nel piano) o CP con angolo e Z incrementali (elica). La compensazione attiva resta. */
+    const arco = (p, orario) => {
+      const x = p.X === undefined ? X : p.X, y = p.Y === undefined ? Y : p.Y, z = p.Z === undefined ? Z : p.Z, F = p.F || Fm || 100;
+      let cx, cy;
+      if (p.R !== undefined) {
+        const dx = x - X, dy = y - Y, d = Math.hypot(dx, dy), h = Math.sqrt(Math.max(0, p.R * p.R - d * d / 4)) * ((orario ? 1 : -1) * (p.R < 0 ? -1 : 1));
+        cx = X + dx / 2 + h * dy / d; cy = Y + dy / 2 - h * dx / d;
+      } else { cx = X + (p.I || 0); cy = Y + (p.J || 0); }
+      if (![x, y, cx, cy].every(Number.isFinite)) return false;
+      b('CC X' + segno(cx) + ' Y' + segno(cy));
+      const coda = ' DR' + (orario ? '-' : '+') + ' F' + numero(F);
+      if (z !== Z) {
+        let a = (Math.atan2(y - cy, x - cx) - Math.atan2(Y - cy, X - cx)) * 180 / Math.PI;
+        if (orario) { while (a >= -1e-3) a -= 360; } else while (a <= 1e-3) a += 360;
+        b('CP IPA' + segno(a) + ' IZ' + segno(z - Z) + coda + mStr());
+      } else b('C X' + segno(x) + ' Y' + segno(y) + coda + mStr());
+      X = x; Y = y; Z = z; Fm = F;
+      return true;
     };
     for (const r of righe) {
       if (r === '%') continue;
@@ -206,10 +231,14 @@
       if (!testo) { if (commento) b('; ' + commento.replace(/[~]/g, '')); continue; }
       const gs = p.G.map(g => Math.round(g));
       if (gs.includes(21)) continue;
-      if (gs.includes(54)) { b('; ORIGINE: PRESET ATTIVO (G54 NEL PROGRAMMA ISO)'); continue; }
+      { const o = gs.find(g => g >= 54 && g <= 59);
+        if (o && origine && origine !== o) return { errore: 'Il programma usa più origini (G' + origine + ', G' + o + '): in questo linguaggio usa i pezzi a passo fisso con uno zero solo. Qui sotto resta il programma ISO.', righe: [] };
+        if (o) { if (!origine) b('; ORIGINE: PRESET ATTIVO (G' + o + ' NEL PROGRAMMA ISO)'); origine = o; continue; } }
       if (p.T !== undefined && p.M.includes(6)) { t = p.T; continue; }
       if (p.S !== undefined && !gs.length) {
         s = p.S;
+        if (mAttese.length && Z !== null) L(undefined, undefined, undefined, true);   // M5 e M9 prima del cambio, mai insieme all'M3 dell'utensile nuovo
+        X = Y = Z = null;   // dopo il cambio le quote si riscrivono tutte
         b('TOOL CALL ' + numero(t || 1) + ' Z S' + numero(s));
         if (p.M.includes(3)) mAttese.push(3);
         continue;
@@ -218,7 +247,7 @@
       const ciclo = gs.find(g => [73, 81, 82, 83, 84, 85, 86].includes(g));
       if (ciclo) {
         const f = p.F !== undefined ? p.F : Fm || 100;
-        const q = { sdis: p.R || 2, dp: p.Z, f, passo: (ciclo === 83 || ciclo === 73) ? (p.Q || 2) : Math.abs(p.Z), sic2: (Z !== null ? Z : 50) - 0, sosta: ciclo === 82 ? (p.P || 300) / 1000 : 0, pitch: s ? f / s : 1 };
+        const q = Object.assign(piano(p.R), { dp: p.Z, f, passo: (ciclo === 83 || ciclo === 73) ? (p.Q || 2) : Math.abs(p.Z - piano(p.R).sup), sic2: (Z !== null ? Z : 50) - piano(p.R).sup, sosta: ciclo === 82 ? (p.P || 300) / 1000 : 0, pitch: s ? f / s : 1 });
         const righeC = ciclo === 84 ? CICLI_DIALOGO.maschiatura(q) : (ciclo === 85 || ciclo === 86) ? CICLI_DIALOGO.alesatura(q) : CICLI_DIALOGO.foratura(q);
         b(righeC[0]); righeC.slice(1).forEach(cont);
         if (ciclo === 73) avvisi.push('G73 tradotto con il ciclo 200 (scarico completo del truciolo).');
@@ -229,7 +258,13 @@
       }
       if (gs.includes(80)) { inCiclo = false; continue; }
       if (inCiclo && (p.X !== undefined || p.Y !== undefined) && !gs.length) { mAttese.push(99); L(p.X, p.Y, undefined, true); continue; }
-      if (gs.includes(0) || gs.includes(1)) {
+      if (gs.includes(41)) comp = 'RL'; else if (gs.includes(42)) comp = 'RR'; else if (gs.includes(40)) comp = 'R0';
+      if (gs.includes(2) || gs.includes(3)) {
+        if (p.M.length) mAttese.push(...p.M);
+        if (!arco(p, gs.includes(2))) return { errore: 'Riga che non si può tradurre in questo linguaggio: ' + r + '. Qui sotto resta il programma ISO.', righe: [] };
+        continue;
+      }
+      if (gs.includes(0) || gs.includes(1) || (!gs.some(g => g !== 40 && g !== 41 && g !== 42) && [p.X, p.Y, p.Z].some(v => v !== undefined))) {
         const rap = gs.includes(0);
         if (p.M.length) mAttese.push(...p.M);
         if (X === null && p.X === undefined && rap) { L(p.X, p.Y, p.Z, true); continue; }
@@ -242,7 +277,8 @@
         mAttese.push(...ms);
         continue;
       }
-      avvisi.push('Riga non tradotta: ' + r);
+      // un programma con una riga in meno taglia un altro pezzo: meglio niente
+      return { errore: 'Riga che non si può tradurre in questo linguaggio: ' + r + '. Qui sotto resta il programma ISO.', righe: [] };
     }
     if (mAttese.length) L(undefined, undefined, undefined, true);
     b('END PGM ' + nome + ' MM');

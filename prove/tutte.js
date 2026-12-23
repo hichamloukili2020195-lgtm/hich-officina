@@ -35,6 +35,7 @@ passo('pezzi a caso', () => esegui(['prove/pezzi.js', '250', '1']));
 // disegni del CAD a caso (tasche, isole, contorni) e programmi scritti a mano con opzioni a caso
 passo('disegni a caso', () => esegui(['prove/disegni.js', '60', '1']));
 passo('programmi a mano a caso', () => esegui(['prove/mano.js', '200', '1']));
+passo('programmi rovinati', () => esegui(['prove/rovinati.js', '1500', '1'], { timeout: 180000 }));
 passo('interfaccia toccata a caso', () => {
   try { require.resolve('playwright'); } catch (e) { return { ok: true, nota: 'saltata: manca il browser di prova' }; }
   return esegui(['prove/scimmia.js', '2', '40'], { timeout: 180000 });

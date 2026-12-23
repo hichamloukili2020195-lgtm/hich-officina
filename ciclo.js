@@ -270,7 +270,7 @@
       const dPre = tipo === 'maschio' ? fil.preforo : tipo === 'alesato' ? r3(d - (d <= 10 ? 0.2 : 0.3)) : d;
       const fase = (tipoUt, dd, pr, t, extra, titolo) => {
         const dt = O.datiTaglio(mt, { tipo: tipoUt, d: dd, passo, nmax }) || {};
-        const giri = dt.n || 500, f = tipoUt === 'maschio' ? Math.round(passo * giri) : dt.f || 100;
+        const giri = dt.n || 500, f = tipoUt === 'maschio' ? Math.round(passo * giri * 1000) / 1000 : dt.f || 100;
         const ciclo = tipoUt === 'maschio' ? 'G84' : tipoUt === 'alesatore' ? 'G85' : tipoUt === 'smussatore' ? 'G82' : (/^punta(MD|HSS)$/.test(tipoUt) && pr > 3 * dd ? 'G83' : 'G81');
         return { op: 'fori', tipoUt, titolo: titolo + ' T' + t, c: Object.assign({}, base, { t, n: giri, f, punti, prof: r3(pr), d: dd, ciclo, q: dd }, extra || {}) };
       };

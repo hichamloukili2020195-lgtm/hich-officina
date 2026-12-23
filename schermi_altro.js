@@ -125,9 +125,9 @@
     linguaggi(S) {
       const STATO = {
         iso: { fa: 'G0-G3, G17-G19, G40-G43, G54, G65, G73, G80-G89, G32/G33, G50, G71/G70/G74/G75/G76 (tornio), M3-M9, M30, macro con variabili', non: 'cicli fissi del tornio G72, G73, G90, G92, G94; tastatura G31 solo simulata', prova: 'Letto e simulato dall\'app; non provato su una macchina' },
-        cicli: { fa: 'T D M6, G17 G90 G71 G40, G96 con LIMS, G33 K, MCALL CYCLE81-85 con parametri, commenti con ;', non: 'macro, cicli fissi del tornio (G71...), profili in programma', prova: 'Tradotto in modo meccanico, mai provato su un controllo vero: i parametri dei cicli vanno controllati sul manuale della macchina' },
+        cicli: { fa: 'T D M6, G17 G90 G71 G40, archi con I J o CR, G96 con LIMS, G33 K, G4 F, MCALL CYCLE81-85 con parametri, commenti con ;', non: 'macro, cicli fissi del tornio (G71...), profili in programma', prova: 'Tradotto in modo meccanico, mai provato su un controllo vero: i parametri dei cicli vanno controllati sul manuale della macchina' },
         personalizzato: { fa: 'il testo ISO dell\'app con le tue regole: cambio utensile, refrigerante, fine programma, righe iniziali e finali, commenti, decimali, numeri di riga (si scrivono in Impostazioni)', non: 'non cambia i cicli e non traduce in altri linguaggi', prova: 'Dipende dalle regole che scrivi tu: provalo a vuoto la prima volta' },
-        dialogo: { fa: 'BEGIN PGM, BLK FORM, TOOL CALL, L X Y Z R0 F, CYCL DEF 200 (foratura), 201 (alesatura), 207 (maschiatura rigida), M99', non: 'tornio, G41/G42 (RL/RR), archi, macro, profili con raccordi', prova: 'Tradotto in modo meccanico, mai provato su un controllo vero: nomi dei cicli e riga finale da verificare' }
+        dialogo: { fa: 'BEGIN PGM, BLK FORM, TOOL CALL, L X Y Z con R0 RL RR, archi CC e C, eliche CP, CYCL DEF 200 (foratura), 201 (alesatura), 207 (maschiatura rigida), M99', non: 'tornio, macro, più origini nello stesso programma', prova: 'Tradotto in modo meccanico, mai provato su un controllo vero: nomi dei cicli e riga finale da verificare' }
       };
       const b2 = { n: 3000, f: 600, t: 3, zSic: 50, zR: 2 };
       const g = O.gcodeFresa('fori', Object.assign({ punti: O.schemaFori({ tipo: 'cerchio', dc: 60, n: 3 }), prof: 12, ciclo: 'G83', q: 4, d: 8 }, b2));

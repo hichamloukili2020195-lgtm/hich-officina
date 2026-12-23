@@ -4,6 +4,7 @@
 'use strict';
 const O = require('../programmi.js');
 ['profilo', 'iso', 'spiega', 'materiale', 'post', 'ciclo', 'filetti', 'cad', 'lavoro'].forEach(f => require('../' + f + '.js'));
+const { confronta } = require('./ritraduci.js');   // gli altri linguaggi devono fare gli stessi movimenti
 const quanti = Number(process.argv[2]) || 400, seme0 = Number(process.argv[3]) || 1;
 let seme = 1;
 const caso = () => { seme |= 0; seme = seme + 0x6D2B79F5 | 0; let t = Math.imul(seme ^ seme >>> 15, 1 | seme); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
@@ -85,6 +86,7 @@ function verifica(L, P, lato, met) {
   if (/NaN|undefined|Infinity/.test(testo)) return segna(nome + 'NaN nel programma', L, '');
   const R = O.eseguiISO(testo, { modo: L.modo }), C = O.controllaISO(testo, { modo: L.modo });
   C.segnalazioni.filter(x => x.livello !== 'nota').forEach(x => segna(nome + 'segnalazione: ' + x.testo.replace(/-?\d+([.,]\d+)?/g, '#'), L, 'riga ' + x.riga + ' ' + r.righe[x.riga]));
+  confronta(r.righe, L.modo).forEach(d => segna(nome + 'linguaggio ' + d.replace(/-?\d+([.,]\d+)?/g, '#').slice(0, 70), L, d.slice(0, 500)));
   const g = L.grezzo, { d: uD, tipo: uT, largo } = O.utensiliFasi(L.modo, P.fasi);
   const ut = t => uD[t] > 0 ? { d: uD[t], l: 0, cono: CONI[uT[t]] || 0 } : null;
   let S = R.segmenti, m, b;

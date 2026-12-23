@@ -3,6 +3,7 @@
 'use strict';
 const O = require('../programmi.js');
 ['profilo','iso','spiega','materiale','post','ciclo','filetti','cad','lavoro'].forEach(f=>require('../' + f + '.js'));
+const { confronta } = require('./ritraduci.js');
 let seme=1;const S0=Number(process.argv[3])||1;const caso=()=>{seme|=0;seme=seme+0x6D2B79F5|0;let t=Math.imul(seme^seme>>>15,1|seme);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const tra=(a,b)=>Math.round(a+caso()*(b-a)),uno=l=>l[Math.floor(caso()*l.length)],si=p=>caso()<p;
 const G=new Map();const segna=(k,d,L)=>{const g=G.get(k)||{n:0,es:[]};g.n++;g.es.push([d,JSON.stringify(L)]);G.set(k,g)};let ok=0;const rif=new Map();
@@ -26,6 +27,7 @@ for(let i=0;i<(Number(process.argv[2])||100);i++){seme=(S0*100003+i*7919)|0;let 
   if(op==='interna')P=[{x:0,z:0},{x:dg,z:0},{x:dg,z:-90}];
   b={tipo:'tornio',punti:P,fasi:[]};if(['interna','gola','troncatura','foratura'].includes(op))b.fasi.push({op,c});if(op==='interna')b.fasi.unshift({op:'foratura',c:{prof:c.l+15,dpunta:c.dp}});extra=op+' '+m}
  const r=modo==='fresa'?O.gcodeFresa(op,c):O.gcodeTornio(op,c);if(r.errore){rif.set(op+': '+r.errore,(rif.get(op+': '+r.errore)||0)+1);continue}
+ confronta(r.righe,modo).forEach(d=>segna(op+' linguaggio '+d.slice(0,40),d.slice(0,400),c));
  const t=r.righe.join('\n'),C=O.controllaISO(t,{modo});C.segnalazioni.filter(x=>x.livello!='nota').forEach(x=>segna(extra+' segn '+x.testo.replace(/[\d.,-]+/g,'#'),r.righe[x.riga],c));
  let S=O.eseguiISO(t,{modo}).segmenti;if(S.some(q=>q.comp))S=O.centroFresa(S,()=>c.d/2);
  if(op==='interna'){const pre=O.gcodeTornio('foratura',{dg:c.dg,nmax:3000,vc:100,f:.1,t:9,dpunta:c.dp,prof:c.l+15,giri:500,metodo:'passate'});S=O.eseguiISO(pre.righe.join('\n'),{modo}).segmenti.concat(S)}

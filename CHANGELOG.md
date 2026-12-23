@@ -2,6 +2,20 @@
 
 Hich-Officina: una voce per versione, la piu recente in alto.
 
+## 2.69.0 - Più pezzi sulla tavola e linguaggi delle macchine corretti
+**Errori corretti** (importante: chi usa i programmi nel linguaggio a dialogo o a cicli li rifaccia)
+- Linguaggio a dialogo: gli archi si perdevano e la correzione raggio usciva sempre R0. Ora ci sono archi, eliche e RL/RR; dopo il cambio utensile le quote si riscrivono e i fori partono dalla quota giusta.
+- Linguaggio a cicli: archi con il raggio, sosta in secondi, correttore D1. I cicli fissi del tornio (G70-G76) lì non esistono: ora l'app lo dice invece di dare un programma che non funziona.
+- Regole personali: il punto decimale resta (X50. e non X50, che certe macchine leggono 0,05).
+- Una riga che non si può tradurre ferma la traduzione: niente programmi incompleti.
+- Maschiatura: avanzamento esatto, passo per giri, senza arrotondare.
+- Simulazione: una quota impossibile, un ciclo che non finisce mai o movimenti lontanissimi dal pezzo bloccavano l'app. Ora dice la riga da correggere.
+- Lettura dalla foto: nel linguaggio a dialogo si perdevano le righe del centro dei cerchi.
+**Novità**
+- Più pezzi sulla tavola: dal programma di fresa di un pezzo a quello di tutta la tavola, a passo fisso o ognuno con la sua origine (da G54 a G59). Ogni utensile lavora tutti i pezzi prima del cambio: 6 utensili su 6 pezzi fanno 6 cambi invece di 36. L'app controlla che ogni pezzo abbia gli stessi tagli.
+- Prove: ogni programma tradotto si rilegge e si confronta con l'ISO, movimento per movimento; programmi rovinati a caso.
+- Non provato: telefono vero, macchina reale.
+
 ## 2.68.0 - Caccia agli errori e calcoli da banco
 **Errori corretti** (trovati con disegni, programmi e tocchi a caso)
 - Una misura scritta male (per esempio 99999) poteva bloccare il lavoro guidato, anche riaprendo l'app. Ora esce un messaggio che dice quale misura correggere.

@@ -135,6 +135,12 @@
           if (!iso) { A.avviso('La ripartenza legge solo il programma ISO'); return; }
           A.param.riparti = { testo: iso.join('\n'), nome: L.nome, modo: L.tipo === 'tornio' ? 'tornio' : L.tipo ? 'fresa' : 'auto' }; A.sezione('riparti').riga = ''; A.vai('riparti');
         } })]));
+      if (L.tipo !== 'tornio') m.appendChild(el('div', { class: 'pulsanti' }, [
+        el('button', { class: 'pul sec', id: 'l-serie', html: A.icona('tabella') + 'Più pezzi sulla tavola', onclick: () => {
+          const iso = L.iso && !L.modificato ? L.iso : (!L.ling || L.ling === 'iso' ? L.righe : null);
+          if (!iso) { A.avviso('Più pezzi legge solo il programma ISO'); return; }
+          A.param.serie = { testo: iso.join('\n'), nome: L.nome, modo: L.tipo ? 'fresa' : 'auto' }; const q = A.sezione('serie'); q.px = q.py = ''; A.vai('serie');
+        } })]));
       if (L.avvisi && L.avvisi.length) m.appendChild(A.info(esc(L.avvisi.join(' '))));
       m.appendChild(A.info('Controlla sempre il programma in simulazione o a vuoto prima di lavorare.', 'avviso'));
     }

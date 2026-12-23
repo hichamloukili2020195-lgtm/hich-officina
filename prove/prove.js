@@ -13,6 +13,7 @@ require('../dxf.js');
 require('../qr.js');
 require('../pdf.js');
 require('../lavoro.js');
+require('../serie.js');
 require('../profilo_foto.js');
 require('../codici.js');
 require('../ciclo.js');
@@ -255,7 +256,7 @@ prova('post-processor: cicli a nome', () => {
   assert.ok(O.postProcessor(m.righe, { linguaggio: 'cicli' }).righe.some(x => /^MCALL CYCLE84\(.*, 1.25, 0, 500, 500\)$/.test(x)));
   const t = O.gcodeTornio('sgrossatura', Object.assign({ dg: 40, df: 30, l: 50, ap: 3 }, base));
   const rt = O.postProcessor(t.righe, { linguaggio: 'cicli', modo: 'tornio', nome: 'albero' });
-  assert.ok(rt.righe.includes('G96 S200 LIMS=3000 M3') && rt.righe.includes('T2 D2'));
+  assert.ok(rt.righe.includes('G96 S200 LIMS=3000 M3') && rt.righe.includes('T2 D1'));
   const fil = O.gcodeTornio('filetto', Object.assign({ dg: 20, d: 20, p: 2.5, l: 30, n: 3, giri: 800 }, base));
   assert.ok(O.postProcessor(fil.righe, { linguaggio: 'cicli', modo: 'tornio' }).righe.includes('G33 Z-30 K2.5'));
 });
@@ -2393,5 +2394,58 @@ prova('calcoli da banco: tre fili e 6g, eccentrico, poligono, coppia, tre punti,
   vicino(O.storto(100, 0.5).gradi, 0.28648, 1e-4);
   const b = O.taglioBarre('1000 x 4; 33,5 x 2\n900', 3000, 2, 50); assert.strictEqual(b.nPezzi, 7); assert.ok(b.barre.every(q => q.pezzi.reduce((a, l) => a + l, 0) + 2 * (q.pezzi.length - 1) <= 2950)); assert.strictEqual(b.barre.reduce((a, q) => a + q.pezzi.length, 0), 7);
   assert.ok(/non ci sta/.test(O.taglioBarre('4000', 3000, 2).errore) && /Riga non capita/.test(O.taglioBarre('a x 3', 3000).errore) && O.taglioBarre('', 3000).errore);
+});
+// ===== 2.69.0 =====
+prova('linguaggi delle macchine: archi, eliche, G41, cambi utensile e fori uguali al programma ISO', () => {
+  const { confronta } = require('./ritraduci.js'), c = { n: 3000, f: 600, t: 1, zSic: 50, zR: 2, d: 10, ae: 50, prof: 6, ap: 3, sovra: 0.2, finitura: true, refrig: true, lx: 60, ly: 40, cx: 0, cy: 0, r: 8, dt: 40, x1: 0, y1: 0, x2: 40, y2: 10, w: 14, D: 20, p: 2.5, np: 1, tipoFil: 'interno', chiuso: true, lato: 'interno', q: 2,
+    punti: [{ x: 0, y: 0, raccordo: 8 }, { x: 60, y: 0, raccordo: 8 }, { x: 60, y: 40 }, { x: 0, y: 40, smusso: 3 }] };
+  for (const op of ['spianatura', 'contorno', 'tasca', 'tascaCircolare', 'tascaLibera', 'asola', 'profilo', 'filettoFresa']) { const r = O.gcodeFresa(op, Object.assign({}, c)); assert.ok(!r.errore, op + r.errore); assert.deepStrictEqual(confronta(r.righe, 'fresa'), [], op); }
+  for (const lato of ['esterno', 'sinistra', 'destra']) assert.deepStrictEqual(confronta(O.gcodeFresa('profilo', Object.assign({}, c, { lato, chiuso: lato === 'esterno' })).righe, 'fresa'), [], lato);
+  for (const ciclo of ['G81', 'G82', 'G83', 'G73', 'G84', 'G85', 'G86']) assert.deepStrictEqual(confronta(O.gcodeFresa('fori', Object.assign({}, c, { ciclo, punti: [[0, 0], [10, 0], [20, 5]] })).righe, 'fresa'), [], ciclo);
+  O.MODELLI_LAVORO.forEach(M => { const P = O.proponiLavoro(Object.assign({ modo: M.modo, scelte: {} }, M.dati()), { mat: MT67, tab: [], nmax: 3000 }); assert.deepStrictEqual(confronta(O.programmaLavoro(P, {}, { num: 1, nome: 'P' }).righe, M.modo), [], M.id); });
+  const D = O.postProcessor(O.gcodeFresa('profilo', Object.assign({}, c)).righe, { linguaggio: 'dialogo', modo: 'fresa' }).righe.join('\n'); assert.ok(/ RL F600/.test(D) && /CC X\+8 Y\+8\n\d+ C X\+8 Y\+0 DR\+/.test(D), D);
+  const T = O.postProcessor(['T0404', 'G2 X30. Z-5. R2.', 'G4 X0.5', 'M30'], { linguaggio: 'cicli', modo: 'tornio' }).righe; assert.deepStrictEqual(T, ['T4 D1', 'G2 X30 Z-5 CR=2', 'G4 F0.5', 'M30']);
+});
+prova('linguaggi delle macchine: quello che non si traduce non esce a meta', () => {
+  assert.ok(/Passate scritte/.test(O.postProcessor(['G71 U2. R0.5', 'M30'], { linguaggio: 'cicli', modo: 'tornio' }).errore));
+  for (const r of ['G68 X0 Y0 R45.', 'G2 X5.']) { const t = O.postProcessor(['G21 G90', 'T1 M6', 'S900 M3', r, 'M30'], { linguaggio: 'dialogo', modo: 'fresa' }); assert.ok(t.errore && !t.righe.length, r); }
+  assert.ok(/più origini/.test(O.postProcessor(['T1 M6', 'S900 M3', 'G54', 'G0 X0 Y0', 'G55', 'G0 X0 Y0', 'M30'], { linguaggio: 'dialogo', modo: 'fresa' }).errore));
+  // regole personali: X50. resta con il punto
+  assert.ok(O.postProcessor(['G0 X50. Y-3.10', 'M30'], { linguaggio: 'personalizzato', modo: 'fresa', pers: {} }).righe.includes('G0 X50. Y-3.1'));
+});
+prova('maschiatura: avanzamento esatto (passo x giri), non arrotondato', () => { const d = O.datiTaglio(MT67, { tipo: 'maschio', d: 8, passo: 1.25, nmax: 8000 }); vicino(d.f / d.n, 1.25, 1e-5); });
+prova('simulazione: una quota impossibile non blocca il telefono', () => {
+  for (const modo of ['fresa', 'tornio']) { const t0 = Date.now(), m = O.creaMateriale({ modo, S: O.eseguiISO('G0 X10 Z5\nG1 Z-1 F100\nG1 X9999999.\nM30', { modo }).segmenti, utensile: () => null, foro: () => 8 }); assert.ok(m.tipo === 'troppo' && /Riga 3: quota impossibile/.test(m.note[0]) && Date.now() - t0 < 500); }
+});
+prova('simulazione del tornio: movimenti lontanissimi dal pezzo non la rallentano', () => {
+  const L = ['G21 G99', 'T0101', 'G97 S900 M3']; for (let k = 0; k < 4000; k++) L.push('G1 X' + (k % 2 ? 0 : 50) + '. Z' + (k % 2 ? -10 : 1500) + '. F0.2'); L.push('M30');
+  const S = O.eseguiISO(L.join('\n'), { modo: 'tornio' }).segmenti, t0 = Date.now(), m = O.creaMateriale({ modo: 'tornio', S, utensile: () => null, foro: () => 8, grezzo: { d: 60, l: 100 } }); m.vaiA(m.N); assert.ok(Date.now() - t0 < 4000, 'ms ' + (Date.now() - t0)); assert.ok(m.occ.some(x => !x));
+});
+prova('ciclo WHILE che non finisce: lo dice subito, senza riempire la memoria', () => {
+  const r = O.eseguiISO('G21 G90\nS900 M3\n#2=0\nWHILE[#2LT10]DO1\nG1 X[#2*2] F100\nG2 X10 Y10 R20\nG1 X0 Y0\nEND1\nM30', { modo: 'fresa' });
+  assert.ok(r.avvisi.some(x => /Riga 4: ciclo infinito/.test(x)) && r.segmenti.length < 500, r.avvisi.join('|'));
+  // un ciclo giusto, anche dentro un sottoprogramma ripetuto, non viene fermato
+  const b = O.eseguiISO('G21 G90\nS900 M3\nM98 P5 L3\nM30\nO5\n#2=0\nWHILE[#2LT4]DO1\n#2=#2+1\nG1 X[#2] F100\nG1 X0\nEND1\nM99', { modo: 'fresa' }); assert.strictEqual(b.segmenti.length, 24); assert.ok(!b.avvisi.some(x => /infinito/.test(x)));
+  assert.ok(O.eseguiISO('N5 G1 X10 F100\nG2 X0 Y0 R20\nGOTO 5\nM30', { modo: 'fresa' }).segmenti.length < 100);
+});
+prova('più pezzi sulla tavola: griglia e origini, stessi tagli, un cambio per utensile', () => {
+  let n = 0;
+  O.MODELLI_LAVORO.filter(M => M.modo === 'fresa').forEach(M => {
+    const P = O.proponiLavoro(Object.assign({ modo: 'fresa', scelte: {} }, M.dati()), { mat: MT67, tab: [], nmax: 3000 }), t = O.programmaLavoro(P, {}, { num: 1, nome: 'P' }).righe.join('\n'), cambi = (t.match(/M6/g) || []).length, taglio = q => O.eseguiISO(q, { modo: 'fresa' }).segmenti.filter(s => !s.rapido);
+    for (const o of [{ come: 'griglia', nx: '3', ny: '2', px: '160', py: '-120,5' }, { come: 'origini', n: 4 }]) {
+      const r = O.ripetiPezzi(t, o); assert.ok(!r.errore, M.id + ' ' + r.errore); n++;
+      const q = r.righe.join('\n'); assert.strictEqual((q.match(/M6/g) || []).length, cambi); assert.strictEqual(taglio(q).length, taglio(t).length * r.pezzi);
+      assert.ok(!O.controllaISO(q, { modo: 'fresa' }).segnalazioni.some(x => x.livello === 'errore'));
+      if (o.nx) { const x = taglio(q).map(s => s.x), x0 = taglio(t).map(s => s.x); vicino(Math.max(...x) - Math.max(...x0), 320, 1e-6); } else assert.ok(['G54', 'G55', 'G56', 'G57'].every(g => r.righe.filter(l => l === g).length >= cambi));
+    }
+  });
+  assert.ok(n >= 6);
+  // il primo rapido senza Y: ogni pezzo la riscrive, l'utensile arriva da un altro pezzo; i giri cambiati dentro si rimettono
+  const t = 'O7 (PROVA)\nG21 G90 G54\nT1 M6\nS900 M3\nG0 X0 Y5.\nG43 H1 Z50.\nG1 Z-1. F100\nS1200 M3\nG1 X10.\nG0 Z50.\nM5\nT2 M6\nS500 M3\nG0 X20.\nG43 H2 Z50.\nG1 Z-2. F80\nG0 Z20.\nM5\nM30', r = O.ripetiPezzi(t, { come: 'griglia', nx: 2, ny: 1, px: 40 });
+  assert.ok(!r.errore, r.errore); const q = r.righe.join('\n'); assert.ok(/G0 Y5\. X60\./.test(q) && /\(PEZZO 2\)\nS900 M3\nG0 X40\. Y5\./.test(q) && /\(PEZZO 2\)\nG0 Z50\.\nG0 Y5\. X60/.test(q), q); assert.strictEqual(r.righe[0], 'O7 (2 PEZZI PROVA)');
+  const e = (x, o) => O.ripetiPezzi(x, o || { nx: 2, px: 50 }).errore || '';
+  assert.ok(/G68/.test(e(t.replace('G1 X10.', 'G68 R10.\nG1 X10.'))) && /variabili/.test(e(t.replace('X10.', 'X#1'))) && /almeno 2/.test(e(t, { nx: 1, ny: 1 })) && /G59/.test(e(t, { come: 'origini', n: 7 })) && /passo in X/.test(e(t, { nx: 2 })) && /M30/.test(e(t.replace('M30', ''))) && /G91/.test(e(t.replace('G1 X10.', 'G91 G1 X10.\nG90'))));
+  O.ripetiPezzi('G21 G90 G54\nT1 M6\nS900 M3\nG43 H1\nG0 X0 Y0\nG1 Z-1. F100\nM30', { nx: 2, px: 50 });   // nessun movimento prima del G43
+  assert.ok(/può toccare/.test(O.ripetiPezzi(t, { nx: 2, px: 5 }).avvisi[0]));
 });
 console.log(process.exitCode ? 'PROVE FALLITE' : 'OK ' + n + ' prove');

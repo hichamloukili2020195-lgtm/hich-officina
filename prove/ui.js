@@ -2615,6 +2615,14 @@ const server = http.createServer((q, r) => {
     await vai('calcoli'); await p.click('#calc-gruppi [data-id="banco"]'); await p.click('.chip[data-id="treFili"]'); await p.fill('#f-m', '20,6');
     ok(/ancora grosso/.test(await p.textContent('#schermo')), 'tre fili: quanto manca'); await p.fill('#f-m', '20,4'); ok(/Filetto buono/.test(await p.textContent('#schermo')), 'tre fili: buono');
     await p.click('.chip[data-id="barre"]'); await p.fill('#f-elenco', '1000 x 4'); ok(/2 x 1000/.test(await p.textContent('#schermo')), 'barre: tagli'); await p.fill('#f-elenco', 'ciao'); ok(/Riga non capita/.test(await p.textContent('#schermo')), 'barre: riga sbagliata');
+    // più pezzi: dal listato, griglia 3 x 2, apri
+    await p.evaluate(() => { const O = App.O, M = O.MODELLI_LAVORO.find(m => m.id === 'piastraFori'), P = O.proponiLavoro(Object.assign({ modo: M.modo, scelte: {} }, M.dati()), { mat: O.MATERIALI[4], tab: [], nmax: 3000 });
+      const r = O.programmaLavoro(P, {}, { num: 1, nome: 'P' }); App.param.listato = { righe: r.righe, iso: r.righe.slice(), nome: 'O0001', tipo: 'fresa', avvisi: [] }; App.vai('listato'); });
+    await p.waitForTimeout(200); await largo('listato con i tasti'); await p.click('#l-serie'); await p.waitForTimeout(200); await p.fill('#f-nx', '3'); await p.fill('#f-ny', '2'); await p.waitForTimeout(300);
+    ok(/invece di 36/.test(await p.textContent('#ser-esito')) && Number(await p.inputValue('#f-px')) > 100, 'più pezzi: cambi e passo proposto'); await largo('più pezzi');
+    await p.fill('#f-px', ''); await p.waitForTimeout(250); ok(/Scrivi il passo in X/.test(await p.textContent('#ser-esito')), 'più pezzi: passo mancante'); await p.fill('#f-px', '200'); await p.waitForTimeout(250);
+    await p.click('#ser-apri'); await p.waitForTimeout(200); ok(await p.evaluate(() => location.hash === '#listato' && /6 PEZZI/.test(App.param.listato.righe[1])), 'più pezzi: apre il programma');
+    await p.selectOption('#f-ling', 'dialogo'); await p.waitForTimeout(150); ok(/BEGIN PGM/.test(await p.textContent('.listato')), 'più pezzi nel linguaggio della macchina');
     // una schermata rotta da un dato impossibile si puo sempre rimettere a posto
     await p.evaluate(() => { App.schermi.rotta = { titolo: 'Rotta', render() { if ((App.mem.rotta || {}).x) throw new Error('prova'); } }; App.mem.rotta = { x: 1 }; });
     const zitto = errori.length; await vai('rotta'); ok(await p.$('#b-ripara'), 'schermata rotta: tasto per azzerare'); await p.click('#b-ripara'); ok(!(await p.$('.errore')) && !(await p.evaluate(() => App.mem.rotta)), 'schermata rimessa a posto'); errori.length = Math.min(errori.length, zitto);

@@ -23,6 +23,7 @@
   "profilo del G71 con gole: il ciclo G71 (tipo I) non le scava e la simulazione le lascia piene; per scavarle usa la sgrossatura a passate": "G71 profile with grooves: cycle G71 (type I) does not cut them and the simulation leaves them full; to cut them use pass-by-pass roughing",
   "G72 con un profilo non piano: la simulazione fa solo le passate fino alla faccia più alta": "G72 with a non-flat profile: the simulation only makes the passes down to the highest face",
   "G73: dal punto di partenza (X{}) al profilo ci sono {} mm sul raggio, ma lo spostamento U è {} mm: se il grezzo è una barra la prima passata entra di circa {} mm. G73 è per grezzi già sagomati (fusi, forgiati); da barra metti U circa {} o sgrossa con G71": "G73: from the start point (X{}) to the profile there are {} mm on the radius, but the shift U is {} mm: if the stock is a bar the first pass cuts about {} mm deep. G73 is for pre-shaped stock (castings, forgings); from bar set U to about {} or rough with G71",
+  "ciclo infinito: a ogni giro le variabili restano uguali e non si esce mai. Mi fermo.": "endless loop: the variables stay the same on every pass and it never exits. I stop.",
   "troppi blocchi eseguiti: forse un ciclo infinito. Mi fermo.": "too many blocks run: maybe an endless loop. I stop.",
   "assegnazione non capita": "assignment not understood",
   "GOTO {}: etichetta N{} non trovata": "GOTO {}: label N{} not found",

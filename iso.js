@@ -510,7 +510,7 @@
       }
       st.x = x0; st.z = z0;
     }
-    const passiMax = opz.maxPassi || 200000;
+    const passiMax = opz.maxPassi || 200000, MAX_TRATTI = 500000;   // oltre, un telefono finisce la memoria
     let pc = 0, passi = 0;
     // si parte dalla prima riga dopo l'intestazione del primo programma
     const etichetta = (n, da) => {
@@ -522,10 +522,18 @@
       for (let k = inizio; k < fine; k++) { const m = /^\s*N(\d+)/i.exec(P.righe[k]); if (m && Number(m[1]) === n) return k; }
       return -1;
     };
+    // si torna indietro dalla stessa riga con le stesse variabili (e la stessa posizione, se il programma la legge): non si esce mai.
+    // Inutile rifare il giro migliaia di volte: su un telefono finisce la memoria.
+    const giri = new Map(), leggePos = P.righe.some(r => /#\s*(5\d{3}|\[)/.test(r));
+    const giroUguale = (da, a) => {
+      const stato = JSON.stringify([globali, locali, pila, cicliWhile, leggePos ? [st.x, st.y, st.z] : 0]);
+      if (giri.get(da) === stato) { avvisa('ciclo infinito: a ogni giro le variabili restano uguali e non si esce mai. Mi fermo.', a, 'errore'); return true; }
+      giri.set(da, stato); return false;
+    };
     const cicliWhile = [];   // {fine: indice riga END, inizio}
     try {
       while (pc < P.righe.length && !st.finito) {
-        if (++passi > passiMax) { avvisa('troppi blocchi eseguiti: forse un ciclo infinito. Mi fermo.'); break; }
+        if (++passi > passiMax || segmenti.length > MAX_TRATTI) { avvisa('troppi blocchi eseguiti: forse un ciclo infinito. Mi fermo.'); break; }
         if (g70 && pc === g70.fine + 1) { pc = g70.ritorno; g70 = null; }   // finitura G70 finita: si torna dopo il G70
         const riga = pc;
         const raw = P.righe[pc];
@@ -554,7 +562,7 @@
         }
         if ((m = /^IF\s*\[(.*)\]\s*GOTO\s*(.+)$/.exec(t))) {
           const c = espr(pezzi('[' + m[1] + ']'), { i: 0 }, leggiVar);
-          if (c) { const n = Math.round(espr(pezzi(m[2]), { i: 0 }, leggiVar)); const k = etichetta(n, riga); if (k < 0) throw errore('GOTO ' + n + ': etichetta N' + n + ' non trovata'); pc = k; }
+          if (c) { const n = Math.round(espr(pezzi(m[2]), { i: 0 }, leggiVar)); const k = etichetta(n, riga); if (k < 0) throw errore('GOTO ' + n + ': etichetta N' + n + ' non trovata'); pc = k; if (k <= riga && giroUguale(riga, k)) break; }
           continue;
         }
         if ((m = /^IF\s*\[(.*)\]\s*THEN\s*(.+)$/.exec(t))) {
@@ -571,7 +579,7 @@
         }
         if ((m = /^GOTO\s*(.+)$/.exec(t))) {
           const n = Math.round(espr(pezzi(m[1]), { i: 0 }, leggiVar)); const k = etichetta(n, riga);
-          if (k < 0) throw errore('GOTO ' + n + ': etichetta N' + n + ' non trovata'); pc = k; continue;
+          if (k < 0) throw errore('GOTO ' + n + ': etichetta N' + n + ' non trovata'); pc = k; if (k <= riga && giroUguale(riga, k)) break; continue;
         }
         if ((m = /^WHILE\s*\[(.*)\]\s*DO\s*(\d+)$/.exec(t))) {
           const c = espr(pezzi('[' + m[1] + ']'), { i: 0 }, leggiVar);
@@ -588,7 +596,10 @@
         }
         if ((m = /^END\s*(\d+)$/.exec(t))) {
           const w = cicliWhile.pop();
-          if (w) pc = w.inizio;
+          if (w) {
+            if (giroUguale(riga, w.inizio)) break;
+            pc = w.inizio;
+          }
           continue;
         }
         if (/^DO\s*\d+$/.test(t)) continue;
@@ -932,7 +943,7 @@
       const primaN = prima.toUpperCase().replace(/^\d{1,5}\s+(?=[A-Z%(#:;])/, '');
       if (senzaNumero !== r) numeri++;
       r = senzaNumero;
-      if (!/^(%|[O:]\d+|\(|;)/.test(r) && !/[GMXYZUWFSTNIJKRPQ#]-?[\d.#[]/.test(r) && !/^(IF|WHILE|END|GOTO|DO|L |TOOL|CYCL|BEGIN|BLK|MCALL|CYCLE)/.test(r)) { tolte++; return; }
+      if (!/^(%|[O:]\d+|\(|;)/.test(r) && !/[GMXYZUWFSTNIJKRPQ#][-+]?[\d.#[]/.test(r) && !/^(IF|WHILE|END|GOTO|DO|L |TOOL|CYCL|BEGIN|BLK|MCALL|CYCLE)/.test(r)) { tolte++; return; }
       if (r.replace(/\s+/g, '') !== primaN.replace(/\s+/g, '')) righe.push({ riga: out.length, prima, dopo: r, dubbia });
       out.push(r);
     });

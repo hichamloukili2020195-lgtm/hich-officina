@@ -20,6 +20,8 @@ const controlla = (nome, r, modo) => {
     const ok = O.LINGUAGGI[l] && O.LINGUAGGI[l][modo];
     if (!ok) return;
     const t = O.postProcessor(r.righe, { linguaggio: l, modo, nome });
+    // i cicli fissi del tornio in quel linguaggio non ci sono: il rifiuto e giusto, un programma a meta no
+    if (l === 'cicli' && /G70-G76/.test(t.errore || '') && !t.righe.length && r.righe.some(q => /^G7[0-6]\b/.test(q))) return;
     if (t.errore) dice(nome + ' post ' + l + ': ' + t.errore); else if (/NaN|undefined/.test(t.righe.join('\n'))) dice(nome + ' post ' + l + ': NaN');
   });
 };
