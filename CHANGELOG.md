@@ -2,6 +2,18 @@
 
 Hich-Officina: una voce per versione, la piu recente in alto.
 
+## 2.71.0 - DXF completi e entrate sicure
+**Errori corretti**
+- Profili interni stretti (ellissi, poligoni a punta): l'entrata con G41 poteva cominciare dentro il materiale. Ora, se nel punto di sempre la fresa non ci sta, si entra dove c'è spazio o perpendicolari alla parete; se la fresa è troppo grande l'app lo dice.
+- Archi interni più stretti della fresa: l'app non diceva niente. Ora avvisa e, quando la fresa la propone lei, ne sceglie una che ci passa; la finitura della tasca si fa con una fresa più piccola.
+- DXF: gli archi vicini ai 180° (teste delle asole inclinate) perdevano qualche centesimo; gli estremi appena diversi non sempre si univano; i pezzi disegnati due volte si contavano due volte.
+- Importa DXF: il disegno di prova non si mescola più con il file, e quello che non è stato letto resta scritto.
+**Novità**
+- DXF: si leggono ellissi, spline e blocchi (ripetuti, ruotati, specchiati, uno dentro l'altro). Le curve diventano archi tangenti entro 0,005 mm.
+- DXF: si riconoscono i layer spenti, il foglio di stampa, le unità più comuni e i cerchi disegnati in due metà.
+- Prove: curve e blocchi a caso confrontati con la formula, entrate a caso controllate una per una.
+- Non provato: telefono vero, macchina reale, file di ogni programma di disegno.
+
 ## 2.70.0 - Modifica in blocco, costo del pezzo e calcoli per la serie
 **Errori corretti**
 - Una copia di sicurezza rovinata, o una memoria del telefono danneggiata, poteva rompere le schermate, anche la home, senza rimedio. Ora i dati che non tornano si scartano e il resto si salva.

@@ -136,7 +136,8 @@
           if (!pr.chiuso && (lato === 'esterno' || lato === 'interno')) lato = 'sinistra';
           if (pr.chiuso && (lato === 'sinistra' || lato === 'destra')) lato = 'esterno';
           const dMax = e.tipo === 'rett' ? Math.min(Math.abs(num(e.x1) - num(e.x0)), Math.abs(num(e.y1) - num(e.y0))) : 20;
-          const u = utFresa(num(lav.d), lato === 'interno' ? Math.min(dMax / 2, 20) : 20, { d: 10, z: 4, t: 9 });
+          const dArco = pr.chiuso ? O.fresaMassima(pr.punti, lato) : Infinity;   // la fresa proposta entra anche negli archi interni piu stretti
+          const u = utFresa(num(lav.d), Math.min(lato === 'interno' ? Math.min(dMax / 2, 20) : 20, dArco >= 1 ? dArco : 20), { d: 10, z: 4, t: 9 });
           const dt = fresa(u.d, u.z);
           const punti = pr.punti.map(p => Object.assign({}, p));
           fasi.push({ op: 'profilo', staccoFinale: pr.chiuso && lato === 'esterno', titolo: 'Contorno ' + (lato === 'interno' ? 'interno' : lato === 'esterno' ? 'esterno' : lato) + ' D' + u.d + ' T' + u.t,
@@ -197,7 +198,10 @@
       const ap = num(t.lav.ap) > 0 ? Math.min(num(t.lav.ap), t.prof) : Math.max(0.5, Math.min(dt.ap || 2, t.prof));
       const punti = pr.punti.map(p => Object.assign({}, p));
       fasi.push({ op: 'tascaLibera', titolo: 'Tasca libera D' + u.d + ' T' + u.t, c: Object.assign({}, base, { t: u.t, d: u.d, n: dt.n, f: dt.f, punti, prof: t.prof, ap, ae: dt.ae, sovra: 0.2, isole: (t.isole || []).map(i => profiloDi(i.e).punti.map(p => Object.assign({}, p))) }) });
-      fasi.push({ op: 'profilo', titolo: 'Finitura tasca D' + u.d + ' T' + u.t, c: Object.assign({}, base, { t: u.t, d: u.d, n: dt.n, f: dt.f, punti: punti.map(p => Object.assign({}, p)), chiuso: true, lato: 'interno', prof: t.prof, ap, soloFondo: true }) });
+      // archi piu stretti della fresa: la finitura si fa con una piu piccola, a passate (negli angoli trova materiale)
+      const dArco = O.fresaMassima(punti, 'interno'), piccola = !(num(t.lav.d) > 0) && dArco >= 1 && dArco < u.d - 1e-6, v = piccola ? utFresa(0, dArco, { d: 6, z: 3, t: 8 }) : u, dv = piccola ? fresa(v.d, v.z) : dt;
+      if (piccola) note.testi.push('Elemento ' + (t.k + 1) + ': finitura della tasca con fresa D' + v.d + ', per gli archi stretti (R' + r3(dArco / 2) + ').');
+      fasi.push({ op: 'profilo', titolo: 'Finitura tasca D' + v.d + ' T' + v.t, c: Object.assign({}, base, { t: v.t, d: v.d, n: dv.n, f: dv.f, punti: punti.map(p => Object.assign({}, p)), chiuso: true, lato: 'interno', prof: t.prof, ap: piccola ? Math.max(0.2, Math.min(dv.ap || 1, v.d / 2, t.prof)) : ap, soloFondo: !piccola }) });
       (t.isole || []).forEach(i => fasi.push({ op: 'profilo', titolo: 'Finitura isola D' + u.d + ' T' + u.t, c: Object.assign({}, base, { t: u.t, d: u.d, n: dt.n, f: dt.f, punti: profiloDi(i.e).punti.map(p => Object.assign({}, p)), chiuso: true, lato: 'esterno', prof: t.prof, ap, soloFondo: true }) }));
     });
     if (nErrore) return { errore: nErrore };

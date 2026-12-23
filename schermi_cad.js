@@ -58,7 +58,9 @@
       m.appendChild(radice);
 
       // ----- vista -----
-      const dim = () => ({ W: cv.clientWidth || 340, H: cv.clientHeight || 300 });
+      let dimF = null;                              // mentre si disegna le misure dello schermo si leggono una volta sola
+      const misura = () => ({ W: cv.clientWidth || 340, H: cv.clientHeight || 300 });
+      const dim = () => dimF || misura();
       const X = x => dim().W / 2 + (x - vista.cx) * vista.sc, Y = y => dim().H / 2 - (y - vista.cy) * vista.sc;
       const mx = px => vista.cx + (px - dim().W / 2) / vista.sc, my = py => vista.cy - (py - dim().H / 2) / vista.sc;
       const adatta = () => {
@@ -129,8 +131,9 @@
         else g.arc(x, y, 7, 0, 7);
         g.stroke();
       };
-      const disegna = () => {
-        const { W, H } = dim();
+      const disegna = () => { dimF = misura(); try { disegnaTutto(); } finally { dimF = null; } };
+      const disegnaTutto = () => {
+        const { W, H } = dim(), memoCol = {}, col = n => memoCol[n] || (memoCol[n] = getComputedStyle(document.documentElement).getPropertyValue(n).trim() || '#888');
         const dpr = window.devicePixelRatio || 1;
         if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
         const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
@@ -894,15 +897,23 @@
         nomi.forEach(n => { const nasc = S.nascosti.includes(n); barraLayer.appendChild(el('button', { class: 'chip' + (nasc ? '' : ' attiva'), 'data-layer': n, 'aria-pressed': String(!nasc), 'aria-label': 'Layer ' + n + (nasc ? ' nascosto' : ' visibile'), testo: (nasc ? '○ ' : '● ') + n, onclick: () => { S.nascosti = nasc ? S.nascosti.filter(x => x !== n) : S.nascosti.concat([n]); if (trovaE(sel) && nascosta(trovaE(sel))) { sel = null; selV = null; } multi = multi.filter(i => !nascosta(trovaE(i) || {})); A.salva(); aggiorna(); } })); });
         barraLayer.hidden = false;
       };
-      // DXF
+      // DXF: il messaggio passa in fretta, quello che c'e da sapere resta scritto sopra il pannello
+      const notaDxf = el('div', { id: 'cad-dxf-note', hidden: true });
+      if (pannello.parentNode) pannello.parentNode.insertBefore(notaDxf, pannello); else m.append(notaDxf);
       const importaDXF = () => {
         A.scegliTesto(testo => {
           const r = O.leggiDXF(testo);
           if (r.errore) { A.avviso(r.errore); return; }
           ricorda();
+          // il disegno di prova, se nessuno l'ha toccato, lascia il posto al file
+          if (JSON.stringify(S.entita) === JSON.stringify(ESEMPIO())) { S.entita = []; S.prossimo = 1; S.nascosti = []; }
+          anteprima = null;
           const ids = r.entita.map(e => { if (!e.lav || !e.lav.length) e.lav = e.tipo === 'poli' ? [] : e.tipo === 'cerchio' ? [{ op: 'foro', passante: true }] : e.tipo === 'punto' ? [{ op: 'foro', passante: true, d: 6.8 }] : []; if (e.layer === '0') delete e.layer; return aggiungiE(e); });
-          S.strum = 'sel'; sel = null; multi = ids.length > 1 ? ids : []; A.salva(); aggiorna(); adatta(); disegna();
-          A.avviso(ids.length + ' elementi letti dal DXF' + (r.avvisi.length ? '. ' + r.avvisi.join(' ') : '') + '. Controlla le quote.');
+          if (r.spenti.length) S.nascosti = [...new Set((S.nascosti || []).concat(r.spenti))];   // i layer spenti nel file restano nascosti
+          S.strum = 'sel'; sel = null; multi = ids.length > 1 ? ids.filter(i => !nascosta(trovaE(i))) : []; A.salva(); aggiorna(); adatta(); disegna();
+          notaDxf.innerHTML = ''; notaDxf.hidden = !r.avvisi.length;
+          if (r.avvisi.length) notaDxf.append(A.info(r.avvisi.map(t => '<span>' + A.esc(t) + '</span>').join('<br>'), 'avviso'), el('div', { class: 'pulsanti' }, [el('button', { class: 'pul sec', testo: 'Ho letto', onclick: () => { notaDxf.hidden = true; } })]));
+          A.avviso(ids.length + ' elementi letti dal DXF. Controlla le quote.');
         }, '.dxf,.DXF,text/plain,application/dxf,image/vnd.dxf');
       };
       const esportaDXF = cond => {
@@ -1032,10 +1043,12 @@
         pannello.append(el('div', { class: 'sez', testo: 'Elementi (' + S.entita.length + ')' }));
         const el0 = el('div', { class: 'elenco-linee' });
         if (!S.entita.length) el0.appendChild(el('div', { class: 'vuoto', testo: 'Il disegno è vuoto: scegli uno strumento e disegna.' }));
-        S.entita.forEach((x, k) => el0.appendChild(el('div', { class: 'linea-riga' + (x.id === sel ? ' attiva' : '') }, [
+        const MOSTRA = 150;   // con i disegni grandi l'elenco si ferma qui: gli altri si toccano sul disegno
+        S.entita.slice(0, MOSTRA).forEach((x, k) => el0.appendChild(el('div', { class: 'linea-riga' + (x.id === sel ? ' attiva' : '') }, [
           el('button', { class: 'linea-testo', onclick: () => { S.strum = 'sel'; sel = x.id; selV = null; aggiorna(); } }, [el('span', { testo: (k + 1) + '. ' + NOME_E[x.tipo] + ' ' + (x.lav && x.lav.length ? '· ' + x.lav.map(l => O.CAD_NOMI_LAV[l.op]).join(' + ') : '· senza lavorazione') })]),
           el('button', { class: 'icona-pul', 'aria-label': 'Elimina ' + NOME_E[x.tipo] + ' ' + (k + 1), html: A.icona('cestino'), onclick: () => { ricorda(); S.entita = S.entita.filter(y => y.id !== x.id); if (sel === x.id) sel = null; anteprima = null; A.salva(); aggiorna(); } })])));
         pannello.appendChild(el0);
+        if (S.entita.length > MOSTRA) pannello.appendChild(A.info('Altri ' + (S.entita.length - MOSTRA) + ' elementi: toccali sul disegno.'));
         // crea
         const msg = el('div', { id: 'cad-msg' });
         pannello.append(msg, el('div', { class: 'pulsanti' }, [

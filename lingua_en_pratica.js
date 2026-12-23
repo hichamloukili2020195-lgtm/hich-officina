@@ -347,7 +347,7 @@
   "BEGIN PGM, BLK FORM, TOOL CALL, L X Y Z con R0 RL RR, archi CC e C, eliche CP, CYCL DEF 200 (foratura), 201 (alesatura), 207 (maschiatura rigida), M99": "BEGIN PGM, BLK FORM, TOOL CALL, L X Y Z with R0 RL RR, CC and C arcs, CP helices, CYCL DEF 200 (drilling), 201 (reaming), 207 (rigid tapping), M99",
   "tornio, macro, più origini nello stesso programma": "lathe, macros, several work offsets in one program",
   "Da un pezzo a tutta la tavola: griglia o più origini, un cambio solo per utensile": "From one part to the whole table: grid or several work offsets, one change per tool",
-  "Dal listato premi Più pezzi sulla tavola, oppure apri Controlla, Più pezzi sulla tavola e scegli il programma di un pezzo.": "From the listing press Several parts on the table, or open Check, Several parts on the table and choose the single-part program.",
+  "Dal listato premi Più pezzi, oppure apri Controlla, Più pezzi sulla tavola e scegli il programma di un pezzo.": "From the listing press Several parts on the table, or open Check, Several parts on the table and choose the single-part program.",
   "A passo fisso: quanti pezzi in X e in Y e la distanza da uno al successivo. Si azzera solo il primo pezzo.": "Fixed pitch: how many parts in X and Y and the distance from one to the next. Only the first part is zeroed.",
   "Oppure ognuno con la sua origine: fino a 6 pezzi da G54 a G59, azzerati uno per uno.": "Or each with its own work offset: up to 6 parts from G54 to G59, zeroed one by one.",
   "L'app fa lavorare a ogni utensile tutti i pezzi prima del cambio e controlla che i tagli siano gli stessi.": "The app makes each tool machine all the parts before the change and checks that the cuts are the same.",
@@ -508,7 +508,28 @@
   "Aggiungi utensili, lavori esterni, scarto e ricarico.": "Add tools, outside work, scrap and markup.",
   "La tabella dice il prezzo a pezzo per 1, 5, 10, 50, 100 e 500 pezzi.": "The table gives the price per part for 1, 5, 10, 50, 100 and 500 parts.",
   "Con 60 minuti di attrezzaggio un pezzo solo costa molto più di dieci: si vede subito nella tabella.": "With 60 minutes of setup a single part costs much more than ten: the table shows it at once.",
-  "Modifica in blocco legge solo il programma ISO": "Bulk edit only reads the ISO program"
+  "Modifica in blocco legge solo il programma ISO": "Bulk edit only reads the ISO program",
+  // 2.71.0: DXF completi, entrate sicure
+  "Entrata e uscita spostate dove la fresa ha spazio.": "Lead-in and lead-out moved where the cutter has room.",
+  "Poco spazio: entrata e uscita perpendicolari alla parete.": "Little room: lead-in and lead-out perpendicular to the wall.",
+  "Attenzione: con la fresa D{} non c'è spazio per entrare senza toccare il pezzo. Usa una fresa più piccola.": "Warning: with cutter D{} there is no room to enter without touching the part. Use a smaller cutter.",
+  "Attenzione: c'è un arco interno R{}, più stretto della fresa D{}: la macchina va in allarme o rovina il pezzo. Usa una fresa fino a D{}.": "Warning: there is an inside arc R{}, tighter than cutter D{}: the machine will alarm or damage the part. Use a cutter up to D{}.",
+  "Elemento {}: finitura della tasca con fresa D{}, per gli archi stretti (R{}).": "Element {}: pocket finishing with cutter D{}, for the tight arcs (R{}).",
+  "Il disegno ha troppi elementi (più di {}): esporta solo il pezzo che serve.": "The drawing has too many elements (more than {}): export only the part you need.",
+  "Elementi del foglio di stampa saltati: {}.": "Elements of the paper sheet skipped: {}.",
+  "Ellissi e spline trasformate in archi, entro 0,005 mm: {}.": "Ellipses and splines turned into arcs, within 0.005 mm: {}.",
+  "Elementi doppi, uno sopra l'altro, tolti: {}.": "Duplicate elements, one over the other, removed: {}.",
+  "Layer spenti nel file, nascosti anche qui: {*}.": "Layers off in the file, hidden here too: {*}.",
+  "Nel file non ho trovato nulla che si possa leggere (rette, archi, cerchi, punti, polilinee, ellissi, spline, blocchi).": "I found nothing readable in the file (lines, arcs, circles, points, polylines, ellipses, splines, blocks).",
+  "Ho letto": "Got it",
+  "Altri {} elementi: toccali sul disegno.": "{} more elements: tap them on the drawing.",
+  "Aprire un disegno DXF": "Open a DXF drawing",
+  "Disegna, CAD fresa libero. Scendi sotto il disegno e premi Importa DXF.": "Draw, free mill CAD. Scroll below the drawing and press Import DXF.",
+  "Si leggono rette, archi, cerchi, punti, polilinee, ellissi, spline e blocchi, anche ripetuti, ruotati o specchiati. I pezzi che si toccano diventano un profilo solo.": "Lines, arcs, circles, points, polylines, ellipses, splines and blocks are read, even repeated, rotated or mirrored. Pieces that touch become a single profile.",
+  "Sopra il pannello resta scritto quello che non è stato letto (quote, testi) e se il file era in pollici. I layer spenti nel file restano nascosti.": "Above the panel you find what was not read (dimensions, text) and whether the file was in inches. Layers that are off in the file stay hidden.",
+  "Controlla due o tre quote, poi tocca un profilo e aggiungi la lavorazione.": "Check two or three dimensions, then tap a profile and add the operation.",
+  "Una tasca ellittica diventa un profilo di archi entro 0,005 mm: si lavora come le altre, con la fresa scelta sul raggio più stretto.": "An elliptical pocket becomes a profile of arcs within 0.005 mm: it is machined like the others, with the cutter chosen on the tightest radius.",
+  "Se un profilo resta aperto, nel file le linee non si toccano: chiudilo nel programma di disegno o con gli strumenti del CAD.": "If a profile stays open, the lines in the file do not touch: close it in your drawing program or with the CAD tools."
   };
   const O = typeof module !== 'undefined' && module.exports ? require('./rimedi.js') : r.Officina;
   O.RIMEDI.forEach(p => { const e = RIM[p.id]; if (!e) return; D[p.t] = e[0]; p.r.forEach((x, i) => { if (e[i + 1]) { D[x[0]] = e[i + 1][0]; D[x[1]] = e[i + 1][1]; } }); });

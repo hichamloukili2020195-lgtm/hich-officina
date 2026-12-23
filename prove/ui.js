@@ -2017,7 +2017,13 @@ const server = http.createServer((q, r) => {
     ok(/ENTITIES/.test(testoDxf) && /CIRCLE/.test(testoDxf) && /Fori/.test(testoDxf), 'DXF scritto con i layer');
     const lett = await pg.evaluate(t => { const r = App.O.leggiDXF(t); return { n: r.entita.length, errore: r.errore }; }, testoDxf);
     ok(!lett.errore && lett.n >= 5, 'DXF riletto: ' + JSON.stringify(lett));
-    ok(await pg.isVisible('#cad-dxf-imp') || true, 'pulsanti DXF nel pannello');
+    // importazione dal pannello: il disegno di prova lascia il posto al file, layer spento nascosto, note che restano, annulla
+    const gd = (...a) => a.join('\n') + '\n', fileDxf = gd(0, 'SECTION', 2, 'TABLES', 0, 'TABLE', 2, 'LAYER', 0, 'LAYER', 2, 'Aiuto', 70, 0, 62, -1, 0, 'ENDTAB', 0, 'ENDSEC', 0, 'SECTION', 2, 'BLOCKS', 0, 'BLOCK', 2, 'F', 10, 0, 20, 0, 0, 'CIRCLE', 8, '0', 10, 0, 20, 0, 40, 4, 0, 'ENDBLK', 0, 'ENDSEC', 0, 'SECTION', 2, 'ENTITIES', 0, 'ELLIPSE', 8, 'Tasca', 10, 40, 20, 30, 11, 20, 21, 0, 40, 0.5, 41, 0, 42, 6.283185307, 0, 'INSERT', 8, 'Fori', 2, 'F', 10, 5, 20, 5, 70, 2, 44, 70, 0, 'LINE', 8, 'Aiuto', 10, 0, 20, 0, 11, 80, 21, 60, 0, 'TEXT', 8, '0', 1, 'X', 0, 'ENDSEC', 0, 'EOF');
+    await pg.evaluate(() => { App.cadStato.sel = null; App.cadStato.multi = []; App.cadStato.S.strum = 'sel'; App.cadStato.aggiorna(); Array.from(document.querySelectorAll('button')).find(b => /Carica un disegno di prova/.test(b.textContent)).click(); }); await pg.waitForTimeout(100);
+    const [scelta] = await Promise.all([pg.waitForEvent('filechooser'), pg.evaluate(() => document.querySelector('#cad-dxf-imp').click())]); await scelta.setFiles({ name: 'prova.dxf', mimeType: 'application/dxf', buffer: Buffer.from(fileDxf) }); await pg.waitForTimeout(300);
+    ok(await pg.evaluate(() => { const S = App.cadStato.S; return S.entita.map(e => e.tipo + ':' + e.layer).join() === 'poli:Tasca,cerchio:Fori,cerchio:Fori,poli:Aiuto' && S.nascosti.join() === 'Aiuto'; }), 'DXF importato al posto del disegno di prova');
+    ok(await pg.evaluate(() => { const n = document.querySelector('#cad-dxf-note'); return !n.hidden && /TEXT/.test(n.textContent) && /Aiuto/.test(n.textContent) && document.documentElement.scrollWidth <= innerWidth; }), 'note del DXF');
+    await pg.evaluate(() => document.querySelector('#cad-dxf-note button').click()); ok(await pg.evaluate(() => document.querySelector('#cad-dxf-note').hidden), 'note chiuse');
   }
 
   // ===== 2.39.0: parametri, tocca sul disegno, quota segmento, quote, PDF, PNG, QR =====

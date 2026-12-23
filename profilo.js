@@ -117,6 +117,14 @@
     return tratti.slice().reverse().map(t => ({ tipo: t.tipo, p: t.q, q: t.p, c: t.c, cw: t.tipo === 'A' ? !t.cw : t.cw, r: t.r }));
   }
 
+  /** Raggio dell'arco piu stretto dalla parte della fresa (G41: archi antiorari, G42: orari). Infinity se non ce ne sono. */
+  const raggioStretto = (tratti, comp) => tratti.reduce((m, t) => (t.tipo === 'A' && t.cw === (comp === 'G42') ? Math.min(m, Math.hypot(t.p.a - t.c.a, t.p.b - t.c.b)) : m), Infinity);
+  /** Fresa piu grande che entra in tutti gli archi interni di un profilo chiuso. punti come nel disegno {x, y, tratto, r...}. */
+  function fresaMassima(punti, lato) {
+    const g = costruisci((punti || []).map(p => ({ a: Number(p.x), b: Number(p.y), tratto: p.tratto, r: Number(p.r), raccordo: Number(p.raccordo), smusso: Number(p.smusso) })), true); if (g.errore) return Infinity;
+    return 2 * raggioStretto((area(polilinea(g.tratti, 1)) > 0) === (lato === 'interno') ? g.tratti : inverti(g.tratti), 'G41');
+  }
+
   // ----- fresa -----
   /**
    * Righe di movimento del profilo per la fresa (dopo testa e avvicinamento): G41/G42 con entrata e uscita.
@@ -140,26 +148,63 @@
     } else comp = c.lato === 'sinistra' ? 'G41' : c.lato === 'destra' ? 'G42' : null;
     if (chiuso && c.lato !== 'esterno' && c.lato !== 'interno' && c.lato !== 'centro') return { errore: 'Profilo chiuso: scegli esterno, interno o centro.', mosse: [], avvisi };
     if (!chiuso && (c.lato === 'esterno' || c.lato === 'interno')) return { errore: 'Profilo aperto: scegli a sinistra, a destra o centro.', mosse: [], avvisi };
-    // per il chiuso si parte a meta del tratto piu lungo dritto (o del primo)
-    if (chiuso) {
-      let k = 0, best = -1;
-      tratti.forEach((t, i) => { const l = len(sub(t.q, t.p)); if (t.tipo === 'L' && l > best) { best = l; k = i; } });
-      const t = tratti[k];
-      if (t.tipo === 'L') {
-        const m = { a: (t.p.a + t.q.a) / 2, b: (t.p.b + t.q.b) / 2 };
-        tratti = [{ tipo: 'L', p: m, q: t.q }].concat(tratti.slice(k + 1), tratti.slice(0, k), [{ tipo: 'L', p: t.p, q: m }]);
-      } else avvisi.push('Profilo chiuso senza tratti dritti: l\'entrata è sul primo arco.');
-    }
-    const r = (c.d || 10) / 2, L = Math.max(r * 2, 4);
-    const P0 = tratti[0].p, PN = tratti[tratti.length - 1].q;
-    const dirIn = tratti[0].tipo === 'L' ? unit(sub(tratti[0].q, tratti[0].p)) : unit({ a: -(P0.b - tratti[0].c.b) * (tratti[0].cw ? -1 : 1), b: (P0.a - tratti[0].c.a) * (tratti[0].cw ? -1 : 1) });
-    const ultimoT = tratti[tratti.length - 1];
-    const dirOut = ultimoT.tipo === 'L' ? unit(sub(ultimoT.q, ultimoT.p)) : unit({ a: -(PN.b - ultimoT.c.b) * (ultimoT.cw ? -1 : 1), b: (PN.a - ultimoT.c.a) * (ultimoT.cw ? -1 : 1) });
+    const r = (c.d || 10) / 2, giro0 = tratti;
+    /** Il giro che parte e finisce a meta del tratto k (per gli archi, all'inizio se intero = true). */
+    const partiDa = (k, intero) => {
+      const t = giro0[k], altri = giro0.slice(k + 1).concat(giro0.slice(0, k)); if (intero) return [t].concat(altri);
+      let m = { a: (t.p.a + t.q.a) / 2, b: (t.p.b + t.q.b) / 2 };
+      if (t.tipo === 'A') { const a0 = Math.atan2(t.p.b - t.c.b, t.p.a - t.c.a), a1 = Math.atan2(t.q.b - t.c.b, t.q.a - t.c.a), g2 = 2 * Math.PI; let sw = ((t.cw ? a0 - a1 : a1 - a0) % g2 + g2) % g2; if (sw < 1e-9) sw = g2; const a = a0 + (t.cw ? -1 : 1) * sw / 2, R = Math.hypot(t.p.a - t.c.a, t.p.b - t.c.b); m = { a: t.c.a + R * Math.cos(a), b: t.c.b + R * Math.sin(a) }; }
+      return [Object.assign({}, t, { p: m })].concat(altri, [Object.assign({}, t, { q: m })]);
+    };
     // lato libero: a sinistra della direzione con G41, a destra con G42
     const fuori = (u, cmp) => (cmp === 'G42' ? { a: u.b, b: -u.a } : { a: -u.b, b: u.a });
-    const nIn = comp ? fuori(dirIn, comp) : { a: 0, b: 0 }, nOut = comp ? fuori(dirOut, comp) : { a: 0, b: 0 };
-    const A = comp ? add(add(P0, dirIn, -L), nIn, L) : add(P0, dirIn, -L);
-    const B = comp ? add(add(PN, dirOut, L), nOut, L) : add(PN, dirOut, L);
+    const attacco = (T, L, perp) => {
+      const P0 = T[0].p, ultimoT = T[T.length - 1], PN = ultimoT.q;
+      const dirIn = T[0].tipo === 'L' ? unit(sub(T[0].q, T[0].p)) : unit({ a: -(P0.b - T[0].c.b) * (T[0].cw ? -1 : 1), b: (P0.a - T[0].c.a) * (T[0].cw ? -1 : 1) });
+      const dirOut = ultimoT.tipo === 'L' ? unit(sub(ultimoT.q, ultimoT.p)) : unit({ a: -(PN.b - ultimoT.c.b) * (ultimoT.cw ? -1 : 1), b: (PN.a - ultimoT.c.a) * (ultimoT.cw ? -1 : 1) });
+      const nIn = comp ? fuori(dirIn, comp) : { a: 0, b: 0 }, nOut = comp ? fuori(dirOut, comp) : { a: 0, b: 0 };
+      if (perp) return { P0, PN, dirOut, nIn, nOut, perp, A: add(P0, nIn, L), B: add(PN, nOut, L) };   // dritta verso la parete
+      return { P0, PN, dirOut, nIn, nOut, A: comp ? add(add(P0, dirIn, -L), nIn, L) : add(P0, dirIn, -L), B: comp ? add(add(PN, dirOut, L), nOut, L) : add(PN, dirOut, L) };
+    };
+    let L = Math.max(r * 2, 4), E;
+    if (chiuso) {
+      // si parte a meta del tratto dritto piu lungo (o dal primo arco)
+      let k = 0, best = -1;
+      giro0.forEach((t, i) => { const l = len(sub(t.q, t.p)); if (t.tipo === 'L' && l > best) { best = l; k = i; } });
+      const dritto = giro0[k].tipo === 'L'; tratti = partiDa(k, !dritto); E = attacco(tratti, L);
+      let spostata = false;
+      if (comp) {
+        // entrando e uscendo il centro della fresa deve stare a un raggio dal pezzo e dalla parte giusta: se li non ci sta, si cerca un altro punto
+        const Pz = polilinea(giro0, 0.2), interno = c.lato === 'interno';
+        const spazio = q => {
+          let m = Infinity, d = false;
+          for (let i = 0, j = Pz.length - 1; i < Pz.length; j = i++) {
+            const a = Pz[i], b = Pz[j], x = b.a - a.a, y = b.b - a.b, l = x * x + y * y, u = l > 0 ? Math.max(0, Math.min(1, ((q.a - a.a) * x + (q.b - a.b) * y) / l)) : 0, h = Math.hypot(q.a - a.a - u * x, q.b - a.b - u * y);
+            if (h < m) m = h;
+            if ((a.b > q.b) !== (b.b > q.b) && q.a < x * (q.b - a.b) / y + a.a) d = !d;
+          }
+          return d === interno ? m - r : -m - r;
+        };
+        const libero = e => {
+          const C0 = add(e.P0, e.nIn, r), C1 = add(e.PN, e.nOut, r), B1 = add(add(e.B, e.nOut, r / Math.SQRT2), e.dirOut, -r / Math.SQRT2), F = add(e.B, e.nOut, 2); let m = Infinity;
+          for (const [a, b] of e.perp ? [[e.A, C0], [C1, e.B]] : [[e.A, C0], [C1, B1], [B1, F]]) for (let i = 0; i <= 5; i++) { m = Math.min(m, spazio({ a: a.a + (b.a - a.a) * i / 5, b: a.b + (b.b - a.b) * i / 5 })); if (m < -0.02) return m; }
+          return m;
+        };
+        if (libero(E) < -0.02) {
+          const passo = Math.max(1, Math.ceil(giro0.length / 48)), prove = giro0.map((t, i) => i).filter(i => giro0[i].tipo === 'L' ? len(sub(giro0[i].q, giro0[i].p)) > 0.5 : i % passo === 0);
+          let scelta = null;
+          for (const [lu, perp] of [[L], [1.5 * r], [1.1 * r], [2 * r, true], [1.5 * r, true], [1.1 * r, true]]) {
+            for (const tipo of ['L', 'A']) { prove.filter(i => giro0[i].tipo === tipo).forEach(i => { const T = partiDa(i), e = attacco(T, lu, perp), s = libero(e); if (s >= -0.02 && (!scelta || s > scelta.s + 1e-6)) scelta = { s, T, e, lu }; }); if (scelta) break; }
+            if (scelta) break;
+          }
+          if (scelta) { tratti = scelta.T; E = scelta.e; L = scelta.lu; spostata = true; avvisi.push(scelta.e.perp ? 'Poco spazio: entrata e uscita perpendicolari alla parete.' : 'Entrata e uscita spostate dove la fresa ha spazio.'); }
+          else avvisi.push('Attenzione: con la fresa D' + gc(2 * r) + ' non c\'è spazio per entrare senza toccare il pezzo. Usa una fresa più piccola.');
+        }
+      }
+      if (!dritto && !spostata) avvisi.push('Profilo chiuso senza tratti dritti: l\'entrata è sul primo arco.');
+    } else E = attacco(tratti, L);
+    if (comp) { const rc = raggioStretto(giro0, comp); if (rc < r - 1e-3) avvisi.push('Attenzione: c\'è un arco interno R' + gc(rc) + ', più stretto della fresa D' + gc(2 * r) + ': la macchina va in allarme o rovina il pezzo. Usa una fresa fino a D' + gc(Math.floor(20 * rc) / 10) + '.'); }
+    const { P0, A, B, nOut } = E;
     const mosse = [];
     const livelli = [];
     const nl = Math.max(1, Math.ceil(c.prof / (c.ap > 0 ? c.ap : c.prof) - 1e-9));
@@ -174,8 +219,9 @@
         if (t.tipo === 'L') mosse.push({ g: 1, x: t.q.a, y: t.q.b });
         else mosse.push({ g: t.cw ? 2 : 3, x: t.q.a, y: t.q.b, i: t.c.a - t.p.a, j: t.c.b - t.p.b, cx: t.c.a, cy: t.c.b });
       });
-      mosse.push({ g: 1, x: B.a, y: B.b });
-      if (comp) mosse.push({ g: 1, x: B.a + nOut.a * 2, y: B.b + nOut.b * 2, extra: 'G40' });
+      if (E.perp) mosse.push({ g: 1, x: B.a, y: B.b, extra: 'G40' });
+      else mosse.push({ g: 1, x: B.a, y: B.b });
+      if (comp && !E.perp) mosse.push({ g: 1, x: B.a + nOut.a * 2, y: B.b + nOut.b * 2, extra: 'G40' });
       mosse.push({ g: 0, z: (c.zR || 2) });
     });
     if (comp) avvisi.push('Compensazione ' + comp + ' D' + (c.t || 1) + ': nel correttore il raggio della fresa (più il sovrametallo per sgrossare). La simulazione mostra il profilo, non il centro fresa.');
@@ -261,7 +307,7 @@
     return R;
   }
 
-  const Profilo = { costruisciProfilo: costruisci, polilineaProfilo: polilinea, areaProfilo: area, percorsoFresaProfilo: percorsoFresa, trattiTornio, sgrossaTornio, righeTornio, centroArco };
+  const Profilo = { costruisciProfilo: costruisci, polilineaProfilo: polilinea, areaProfilo: area, percorsoFresaProfilo: percorsoFresa, fresaMassima, trattiTornio, sgrossaTornio, righeTornio, centroArco };
   Object.assign(O, Profilo);
   if (typeof module !== 'undefined' && module.exports) module.exports = O;
 })(typeof self !== 'undefined' ? self : this);

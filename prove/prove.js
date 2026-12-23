@@ -2476,4 +2476,38 @@ prova('calcoli nuovi: sfera, truciolo, catena di quote, Cp e Cpk, preventivo', (
   const k = O.capacita('9,9 10 10,1 10 10', 10, '±0,3'); vicino(k.media, 10, 1e-9); vicino(k.s, 0.0707107, 1e-6); vicino(k.cp, 1.41421, 1e-4); assert.strictEqual(k.stato, 'buona'); assert.strictEqual(O.capacita('1 1 1 1 1', 1, 'H7').cpk, Infinity); assert.ok(O.capacita('1 2', 1, 'H7').errore && O.capacita('1 2 3 4 x', 1, 'H7').errore && O.capacita('1 2 3 4 5', 1, '').errore);
   const p = O.preventivo({ kg: 1, prezzoKg: '2,5', ciclo: 6, attrezz: 60, oraria: 60, utensili: 0.5, esterne: 0, scarto: 0, ricarico: 20 }, 10); vicino(p.materiale, 2.5); vicino(p.lavoro, 6); vicino(p.attrezzaggio, 6); vicino(p.costo, 15); vicino(p.prezzo, 18); vicino(p.totale, 180); assert.ok(isFinite(O.preventivo({}, '').prezzo) && O.preventivo({ kg: NaN, ciclo: 5, oraria: 60, scarto: 50 }, 1).persi === 5);
 });
+// ===== 2.71.0: DXF completi, entrate sicure =====
+const gD = (...a) => a.join('\n') + '\n', fD = (ent, bl, tab) => (tab ? gD(0, 'SECTION', 2, 'TABLES', 0, 'TABLE', 2, 'LAYER') + tab + gD(0, 'ENDTAB', 0, 'ENDSEC') : '') + (bl ? gD(0, 'SECTION', 2, 'BLOCKS') + bl + gD(0, 'ENDSEC') : '') + gD(0, 'SECTION', 2, 'ENTITIES') + ent + gD(0, 'ENDSEC', 0, 'EOF');
+prova('DXF: ellisse e spline in archi, blocchi ripetuti, ruotati, specchiati e uno dentro l\'altro', () => {
+  const E = O.leggiDXF(fD(gD(0, 'ELLIPSE', 8, 'T', 10, 50, 20, 30, 11, 20, 21, 0, 40, 0.5, 41, 0, 42, 2 * Math.PI))).entita; assert.strictEqual(E.length, 1); assert.ok(E[0].chiuso && E[0].punti.every(p => p.tratto));
+  E[0].punti.forEach(p => assert.ok(Math.abs(Math.hypot((p.x - 50) / 20, (p.y - 30) / 10) - 1) < 1e-3, JSON.stringify(p)));
+  assert.strictEqual(O.leggiDXF(fD(gD(0, 'ELLIPSE', 8, 'T', 10, 5, 20, 3, 11, 0, 21, 7, 40, 1, 41, 0, 42, 6.283185307179586))).entita[0].r, 7);
+  // spline di grado 2 con i pesi: un quarto di cerchio esatto R10
+  const q = O.leggiDXF(fD(gD(0, 'SPLINE', 8, '0', 70, 12, 71, 2, 72, 6, 73, 3, 40, 0, 40, 0, 40, 0, 40, 1, 40, 1, 40, 1, 41, 1, 41, Math.SQRT1_2, 41, 1, 10, 10, 20, 0, 10, 10, 20, 10, 10, 0, 20, 10))).entita[0]; assert.ok(!q.chiuso); q.punti.forEach(p => vicino(Math.hypot(p.x, p.y), 10, 0.002)); q.punti.slice(1).forEach(p => vicino(p.r, 10, 0.03));
+  // solo punti di passaggio
+  const f = O.leggiDXF(fD(gD(0, 'SPLINE', 8, '0', 70, 8, 71, 3, 74, 3, 11, 0, 21, 0, 11, 10, 21, 5, 11, 20, 21, 0))).entita[0]; assert.ok(f.punti.length > 3 && Math.abs(f.punti[0].x) < 1e-9 && f.punti[f.punti.length - 1].x === 20);
+  const B = gD(0, 'BLOCK', 8, '0', 2, 'Foro', 70, 0, 10, 1, 20, 1, 0, 'CIRCLE', 8, '0', 10, 1, 20, 1, 40, 4, 0, 'ENDBLK', 8, '0') + gD(0, 'BLOCK', 8, '0', 2, 'COPPIA', 70, 0, 10, 0, 20, 0, 0, 'INSERT', 8, '0', 2, 'FORO', 10, 0, 20, 0, 0, 'INSERT', 8, '0', 2, 'foro', 10, 20, 20, 0, 0, 'ENDBLK', 8, '0');
+  const r = O.leggiDXF(fD(gD(0, 'INSERT', 8, 'Fori', 2, 'FORO', 10, 10, 20, 10, 70, 3, 71, 2, 44, 30, 45, 40) + gD(0, 'INSERT', 8, 'Due', 2, 'COPPIA', 10, 100, 20, 0, 50, 90) + gD(0, 'INSERT', 8, 'Due', 2, 'COPPIA', 10, 200, 20, 0, 41, -2, 42, 2), B)).entita;
+  assert.deepStrictEqual(r.map(e => [e.cx, e.cy, e.r, e.layer]), [[10, 10, 4, 'Fori'], [40, 10, 4, 'Fori'], [70, 10, 4, 'Fori'], [10, 50, 4, 'Fori'], [40, 50, 4, 'Fori'], [70, 50, 4, 'Fori'], [100, 0, 4, 'Due'], [100, 20, 4, 'Due'], [200, 0, 8, 'Due'], [160, 0, 8, 'Due']]);
+  // un blocco che chiama se stesso non blocca l'app
+  assert.ok(O.leggiDXF(fD(gD(0, 'INSERT', 8, '0', 2, 'A', 10, 0, 20, 0), gD(0, 'BLOCK', 2, 'A', 10, 0, 20, 0, 0, 'INSERT', 8, '0', 2, 'A', 10, 1, 20, 0, 70, 9, 71, 9, 44, 1, 45, 1, 0, 'POINT', 8, '0', 10, 0, 20, 0, 0, 'ENDBLK'))));
+});
+prova('DXF: layer spenti, foglio di stampa, doppi, cerchio in due meta, unita, arco vicino a 180 gradi', () => {
+  const r = O.leggiDXF(fD(gD(0, 'CIRCLE', 8, 'P', 10, 0, 20, 0, 40, 5) + gD(0, 'CIRCLE', 8, 'P', 10, 0, 20, 0, 40, 5) + gD(0, 'LINE', 8, 'Aiuto', 10, 0, 20, 0, 11, 9, 21, 9) + gD(0, 'LINE', 67, 1, 8, 'P', 10, 0, 20, 0, 11, 400, 21, 0) + gD(0, 'ARC', 8, 'P', 10, 30, 20, 0, 40, 6, 50, 0, 51, 180) + gD(0, 'ARC', 8, 'P', 10, 30, 20, 0, 40, 6, 50, 180, 51, 0) + gD(0, 'MTEXT', 8, 'P', 1, 'ciao'), '', gD(0, 'LAYER', 2, 'P', 70, 0, 62, 7, 0, 'LAYER', 2, 'Aiuto', 70, 0, 62, -3)));
+  assert.deepStrictEqual(r.entita.map(e => e.tipo), ['cerchio', 'poli', 'cerchio']); assert.deepStrictEqual([r.entita[2].cx, r.entita[2].cy, r.entita[2].r], [30, 0, 6]); assert.deepStrictEqual(r.spenti, ['Aiuto']); assert.ok(/doppi/.test(r.avvisi.join()) && /foglio di stampa/.test(r.avvisi.join()) && /MTEXT/.test(r.avvisi.join()));
+  const cm = O.leggiDXF(gD(0, 'SECTION', 2, 'HEADER', 9, '$INSUNITS', 70, 5, 0, 'ENDSEC') + fD(gD(0, 'CIRCLE', 8, '0', 10, 1, 20, 1, 40, 0.5))).entita[0]; assert.strictEqual(cm.r, 5);
+  // testa di un'asola inclinata: il centro non si sposta
+  const a = 37.3, A = O.leggiDXF(fD(gD(0, 'ARC', 8, '0', 10, 12.3456, 20, 7.8912, 40, 5, 50, a, 51, a + 180))).entita[0], [p, z] = A.punti, c = O.centroArco({ a: p.x, b: p.y }, { a: z.x, b: z.y }, z.r, z.tratto === 'cw'); assert.ok(Math.hypot(c.a - 12.3456, c.b - 7.8912) < 0.006, JSON.stringify([A.punti, c]));
+});
+prova('entrata nei profili interni: mai nel materiale, avviso se la fresa e troppo grande', () => {
+  const ell = (a, q) => O.leggiDXF(fD(gD(0, 'ELLIPSE', 8, '0', 10, 0, 20, 0, 11, a, 21, 0, 40, q, 41, 0, 42, 2 * Math.PI))).entita[0].punti, c = (punti, d) => ({ punti, chiuso: true, lato: 'interno', d, t: 1, prof: 3, ap: 3, f: 100, fp: 50 });
+  const den = (P, a, b, d) => { const M = O.percorsoFresaProfilo(P).mosse.filter(m => m.x !== undefined); return [M[0], M[M.length - 1]].every(m => Math.hypot(m.x / (a - d / 2), m.y / (b - d / 2)) <= 1.001); };
+  assert.ok(den(c(ell(20, 0.5), 4), 20, 10, 4)); assert.ok(den(c(ell(14, 0.95), 10), 14, 13.3, 10)); assert.ok(/perpendicolari/.test(O.percorsoFresaProfilo(c(ell(14, 0.95), 10)).avvisi.join()));
+  assert.ok(/non c'è spazio/.test(O.percorsoFresaProfilo(c(ell(20, 0.3), 14)).avvisi.join())); assert.ok(/arco interno R/.test(O.percorsoFresaProfilo(c(ell(20, 0.45), 10)).avvisi.join()));
+  vicino(O.fresaMassima([{ x: 0, y: 0 }, { x: 50, y: 0, raccordo: 3 }, { x: 50, y: 40 }, { x: 0, y: 40 }], 'interno'), 6, 1e-6); assert.strictEqual(O.fresaMassima([{ x: 0, y: 0 }, { x: 50, y: 0, raccordo: 3 }, { x: 50, y: 40 }, { x: 0, y: 40 }], 'esterno'), Infinity);
+  // il rettangolo di sempre non cambia: meta del lato lungo, entrata in diagonale
+  const M = O.percorsoFresaProfilo(c([{ x: 0, y: 0 }, { x: 100, y: 0 }, { x: 100, y: 80 }, { x: 0, y: 80 }], 10)).mosse; assert.deepStrictEqual([M[0].x, M[0].y, M[3].x, M[3].y], [40, 10, 50, 0]);
+  const e = { id: 1, tipo: 'poli', chiuso: true, punti: ell(20, 0.45), lav: [{ op: 'tasca', prof: 3 }] }, fin = l => O.pianificaCAD({ fz: 10, entita: [Object.assign({}, e, { lav: [l] })] }, { mat: MT67, tab: [], nmax: 8000 }).fasi.filter(f => f.op === 'profilo')[0].c.d;
+  assert.ok(fin({ op: 'tasca', prof: 3 }) <= 8.2 && fin({ op: 'contorno', prof: 3, lato: 'interno' }) <= 8.2 && fin({ op: 'contorno', prof: 3, lato: 'interno', d: 10 }) === 10);
+});
 console.log(process.exitCode ? 'PROVE FALLITE' : 'OK ' + n + ' prove');
