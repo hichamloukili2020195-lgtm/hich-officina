@@ -71,7 +71,7 @@
     canvas.addEventListener('pointermove', e => { const p = dita.get(e.pointerId); if (!p) return; if (dita.size === 1) { cam0.a -= (e.clientX - p[0]) * 0.008; cam0.b = Math.max(-1.3, Math.min(1.4, cam0.b + (e.clientY - p[1]) * 0.008)); } else { const o = [...dita.entries()].find(k => k[0] !== e.pointerId)[1], a = Math.hypot(p[0] - o[0], p[1] - o[1]), b = Math.hypot(e.clientX - o[0], e.clientY - o[1]); cam0.k = Math.max(0.3, Math.min(3, cam0.k * a / (b || 1))); } dita.set(e.pointerId, [e.clientX, e.clientY]); V.disegna(); });
     const via = e => dita.delete(e.pointerId); canvas.addEventListener('pointerup', via); canvas.addEventListener('pointercancel', via);
     canvas.addEventListener('wheel', e => { e.preventDefault(); cam0.k = Math.max(0.3, Math.min(3, cam0.k * (e.deltaY > 0 ? 1.1 : 0.9))); V.disegna(); }, { passive: false });
-    V.libera = () => { env.dispose(); ren.dispose(); if (ren.forceContextLoss) ren.forceContextLoss(); };
+    V.libera = () => { V.disegna = V.materiale = V.utensile = () => {}; env.dispose(); ren.dispose(); if (ren.forceContextLoss) ren.forceContextLoss(); };
     return V;
   };
 })(window);

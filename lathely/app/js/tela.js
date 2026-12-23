@@ -136,7 +136,7 @@
 
   /* ---------- disegno tecnico quotato (SVG) ---------- */
   L.disegno = function (p, o) {
-    o = o || {}; const c = L.contorno(p); if (c.el.length < 2) return ''; const W = o.w || 360, nq = p.tratti.length, D = Math.max(c.dmax, 1), sx = 16, dx = 26, basso = 15 * nq + 16, alto = 24;
+    o = o || {}; const c = L.contorno(p); if (c.el.length < 2 || p.tratti.some(t => !(t.l > 0))) return ''; const W = o.w || 360, nq = p.tratti.length, D = Math.max(c.dmax, 1), sx = 16, dx = 26, basso = 15 * nq + 16, alto = 24;
     const s = Math.min((W - sx - dx) / c.lun, (o.hmax || 190) / D), H = Math.round(D * s + alto + basso), cy = alto + D * s / 2, x0 = sx + ((W - sx - dx) - c.lun * s) / 2 + c.lun * s, X = z => +(x0 + z * s).toFixed(2), Y = d => +(cy - d / 2 * s).toFixed(2), it = v => String(+(+v).toFixed(3)).replace('.', ',');
     const g = [], prof = v => { let d = ''; c.el.forEach(e => { if (e.t === 'i') d += 'M' + X(0) + ' ' + Y(0) + 'L' + X(0) + ' ' + Y(v * e.x); else if (e.t === 'l') d += 'L' + X(e.z) + ' ' + Y(v * e.x); else d += 'A' + (e.r * s).toFixed(2) + ' ' + (e.r * s).toFixed(2) + ' 0 0 ' + ((e.cw ? 1 : 0) ^ (v < 0 ? 1 : 0)) + ' ' + X(e.z) + ' ' + Y(v * e.x); }); return d + 'L' + X(-c.lun) + ' ' + Y(0); };
     const taglia = []; c.gole.forEach(q => taglia.push(q));
