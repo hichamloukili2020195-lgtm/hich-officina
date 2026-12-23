@@ -269,7 +269,7 @@
     } else if (op === 'filetto') {
       const { d, p, l, n } = c;
       if (!pos(d) || !pos(p) || !pos(l)) return err('Diametro, passo e lunghezza mancanti.');
-      const np = Math.max(1, Math.round(n || 6));
+      const np = Math.max(1, Math.round(n || 6)); if (np > O.MAX_PAS_FIL) return err('Troppe passate di filettatura: al massimo ' + O.MAX_PAS_FIL + '.');
       const giriF = Math.round(c.giri || 0);
       if (!pos(giriF)) return err('Giri al minuto mancanti.');
       if (giriF > c.nmax) return err('I giri superano il massimo impostato.');
@@ -487,7 +487,7 @@
     } else if (op === 'filettoInt') {
       const { d, p, l, n } = c;
       if (!pos(d) || !pos(p) || !pos(l)) return err('Diametro, passo e lunghezza mancanti.');
-      const np = Math.max(1, Math.round(n || 6));
+      const np = Math.max(1, Math.round(n || 6)); if (np > O.MAX_PAS_FIL) return err('Troppe passate di filettatura: al massimo ' + O.MAX_PAS_FIL + '.');
       const giriF = Math.round(c.giri || 0);
       if (!pos(giriF)) return err('Giri al minuto mancanti.');
       if (giriF > c.nmax) return err('I giri superano il massimo impostato.');

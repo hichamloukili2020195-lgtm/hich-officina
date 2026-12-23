@@ -21,7 +21,7 @@ require('../disegno_foto.js');
 require('../iso.js'); require('../spiega.js'); require('../materiale.js');
 require('../post.js');
 require('../ciclo.js');
-require('../officina.js'); require('../rimedi.js');
+require('../officina.js'); require('../rimedi.js'); require('../norme.js');
 let n = 0;
 const prova = (nome, f) => { try { f(); n++; } catch (e) { console.error('FALLITA: ' + nome + '\n' + e.message); process.exitCode = 1; } };
 const vicino = (a, b, tol = 1e-6) => assert.ok(Math.abs(a - b) <= tol, a + ' invece di ' + b);
@@ -2541,5 +2541,55 @@ prova('chiudere i profili che quasi si toccano; la fresa piu grande che passa', 
   const lontani = [{ id: 1, tipo: 'poli', chiuso: false, punti: [{ x: 0, y: 0 }, { x: 10, y: 0 }], lav: [] }, { id: 2, tipo: 'poli', chiuso: false, punti: [{ x: 11, y: 0 }, { x: 20, y: 5 }], lav: [] }]; assert.strictEqual(O.chiudiProfili(lontani, 0.5).uniti, 0); assert.strictEqual(O.chiudiProfili(lontani, 0.5).entita, lontani);
   const t = { id: 1, tipo: 'rett', x0: 0, y0: 0, x1: 80, y1: 60, r: 8, lav: [{ op: 'tasca', prof: 3 }] }, is = { id: 2, tipo: 'cerchio', cx: 13, cy: 30, r: 8, lav: [{ op: 'isola' }] };
   assert.strictEqual(O.fresaMaxCAD([t], t, t.lav[0]), 16); assert.strictEqual(O.fresaMaxCAD([t, is], t, t.lav[0]), 5); assert.strictEqual(O.fresaMaxCAD([t, Object.assign({}, is, { cx: 8.3 })], t, t.lav[0]), null); assert.strictEqual(O.fresaMaxCAD([t], t, { op: 'contorno', lato: 'esterno' }), 20); assert.strictEqual(O.fresaMaxCAD([], is, { op: 'foro' }), undefined);
+});
+// ===== 2.73.0: sedi, posizione vera, blocchetti, emulsione, sporgenza, fine serie =====
+prova('lavoro guidato: giri, Vc e avanzamento corretti a mano vanno a segno, e il passo non si rompe', () => {
+  const mt = O.MATERIALI.find(m => m.n === 'C40'), C = (p, f, k) => { const r = O.programmaLavoro(p, { correzioni: { [f.chiave]: k } }, { num: 1, nome: 'A' }); assert.ok(!r.errore, f.op + ' ' + r.errore); return r; };
+  let maschi = 0;
+  O.MODELLI_LAVORO.filter(m => m.modo === 'fresa').forEach(m => { const p = O.proponiLavoro(Object.assign({ modo: 'fresa' }, m.dati()), { mat: mt, nmax: 8000 }); p.fasi.filter(f => /G84|G74/.test(f.c.ciclo)).forEach(f => { maschi++; const passo = f.c.f / f.c.n;
+    [{ n: 333 }, { f: 77 }, { n: 333, f: 77 }].forEach(k => { const L = C(p, f, k).righe, i = L.findIndex(l => /G84|G74/.test(l)), F = Number(/F([\d.]+)/.exec(L[i])[1]), n = Number(/S(\d+)/.exec(L.slice(0, i).reverse().find(l => /S\d/.test(l)))[1]); vicino(F / n, passo, 1e-3); assert.strictEqual(n, k.n || f.c.n); }); }); });
+  assert.ok(maschi > 0);
+  const p = O.proponiLavoro({ modo: 'tornio', grezzo: { dg: 40, lg: 80 }, tratti: [{ tipo: 'cil', d: 20, l: 25, fil: 2.5, gola: 4 }, { tipo: 'cil', d: 30, l: 20 }], troncatura: true, foroD: 8 }, { mat: mt, nmax: 3000 });
+  const base = C(p, p.fasi[0], {}).righe.join('\n'), S = (op, k) => C(p, p.fasi.find(f => f.op === op), k).righe;
+  p.fasi.forEach(f => assert.notStrictEqual(C(p, f, { vc: 37 }).righe.join('\n'), base, 'Vc senza effetto: ' + f.op));
+  assert.ok(S('foratura', { vc: 37 }).some(l => /S1470\b|S1472\b/.test(l)), 'giri della punta Ø8 a Vc 37'); assert.ok(S('foratura', { vc: 900 }).some(l => /S3000\b/.test(l)) && !S('foratura', { vc: 900 }).some(l => /G97 S(3[1-9]|[4-9]\d)\d\d\b/.test(l)), 'oltre il massimo si ferma al massimo');
+  const righe = L => L.filter(l => /G33|G32|G92|G76/.test(l)).length; assert.strictEqual(righe(S('filetto', { n: 777 })), righe(base.split('\n')), 'i giri non cambiano le passate'); assert.strictEqual(S('filetto', { f: 0.1 }).join('\n'), base, 'il passo del filetto non si tocca');
+});
+prova('troppe passate di filettatura: un messaggio, non un programma infinito', () => {
+  const b = { d: 20, p: 2.5, l: 20, t: 1, giri: 500, nmax: 3000, dg: 20, zSic: 5 };
+  ['filetto', 'filettoInt'].forEach(op => { assert.ok(/Troppe passate/.test(O.gcodeTornio(op, Object.assign({ n: 99999 }, b)).errore), op); const r = O.gcodeTornio(op, Object.assign({ n: 8 }, b)); assert.ok(!r.errore && r.righe.length < 80, op + ' ' + r.errore); });
+  assert.strictEqual(O.passateFiletto(1, 1e9).length, 200);
+});
+prova('sedi di viti, linguette e anelli elastici: valori noti e tabelle coerenti', () => {
+  const v = O.sedeVite(8); assert.deepStrictEqual([v.medio, v.lam, v.lamProf, v.svas], [9, 15, 8.6, 17.92]); assert.strictEqual(O.sedeVite(12).medio, 13.5); assert.strictEqual(O.sedeVite(7), null);
+  O.SEDI_VITI.forEach((x, i, L) => { assert.ok(x.d < x.fine && x.fine < x.medio && x.medio < x.largo && x.largo < x.testa && x.testa < x.lam && x.lamProf > x.altezza && (!x.svas || x.svas > x.testa), 'M' + x.d); if (i) ['fine', 'medio', 'largo', 'testa', 'lam'].forEach(k => assert.ok(x[k] > L[i - 1][k], 'M' + x.d + ' ' + k)); });
+  const q = O.linguetta(25); assert.deepStrictEqual([q.b, q.h, q.t1, q.t2, q.albero, q.mozzo], [8, 7, 4, 3.3, 21, 28.3]); vicino(q.segno, 12.5 - Math.sqrt(12.5 * 12.5 - 16), 0.001);
+  assert.strictEqual(O.linguetta(22).b, 6); assert.strictEqual(O.linguetta(22.1).b, 8); assert.strictEqual(O.linguetta(6).b, 2); assert.ok(O.linguetta(5.9).errore && O.linguetta(111).errore); assert.strictEqual(O.linguetta(NaN), null);
+  O.LINGUETTE.forEach(x => { const g = x.t1 + x.t2 - x.h; assert.ok(g > 0.1 && g < 0.5, 'gioco in testa ' + x.b + ': ' + g); });   // la linguetta non tocca il fondo del mozzo
+  const a = O.anello('albero', 30), f = O.anello('foro', 30); assert.deepStrictEqual([a.cava, a.m, a.s, a.toll], [28.6, 1.6, 1.5, 0.21]); assert.deepStrictEqual([f.cava, f.m, f.s], [31.4, 1.3, 1.2]); assert.ok(/29|32/.test(O.anello('albero', 31).errore)); assert.ok(O.anello('foro', 7).errore);
+  ['albero', 'foro'].forEach(t => O.ANELLI[t].forEach((x, i, L) => { const g = x.m - x.s; assert.ok(g > 0.09 && g < 0.16, t + x.d + ' anello e cava ' + g); assert.ok(x.foro ? x.cava > x.d : x.cava < x.d); assert.ok(x.prof >= 0.14 && x.prof <= 1.8, t + x.d); if (i) { assert.ok(x.d > L[i - 1].d && x.cava > L[i - 1].cava && x.s >= L[i - 1].s && x.toll >= L[i - 1].toll, t + x.d); } }));
+});
+prova('posizione vera, anche col massimo materiale', () => {
+  const r = O.posizioneVera(0.03, -0.04, 0.1); vicino(r.valore, 0.1, 1e-9); assert.ok(r.buono); assert.ok(!O.posizioneVera(0.04, 0.04, 0.1).buono);
+  const m = O.posizioneVera(0.04, 0.04, 0.1, { limite: 10, misurato: 10.03 }); vicino(m.zona, 0.13, 1e-9); assert.ok(m.buono); vicino(O.posizioneVera(0, 0, 0.1, { perno: true, limite: 10, misurato: 9.95 }).zona, 0.15, 1e-9);
+  assert.ok(O.posizioneVera(0, 0, 0.1, { limite: 10, misurato: 9.99 }).errore); assert.strictEqual(O.posizioneVera(0, 0, NaN).buono, null); assert.strictEqual(O.posizioneVera(NaN, 0, 1), null);
+});
+prova('blocchetti: somma esatta, ognuno una volta, pochi', () => {
+  assert.deepStrictEqual([112, 87, 47, 46].map(k => new Set(O.SERIE_BLOCCHETTI[k]).size), [112, 87, 47, 46]);
+  assert.deepStrictEqual(O.blocchetti(50, 87).blocchi, [50]); assert.strictEqual(O.blocchetti(38.268, 87).blocchi.length, 4); assert.strictEqual(O.blocchetti(10.0005, 112).resto, 0); assert.ok(O.blocchetti(0.3, 87).errore && O.blocchetti(301, 87).errore); assert.strictEqual(O.blocchetti(NaN, 87), null);
+  let s = 11; const c = () => (s = s * 16807 % 2147483647) / 2147483647;
+  for (let i = 0; i < 400; i++) { const k = [112, 87, 47, 46][i % 4], h = Math.round((5 + c() * 195) * 1000) / 1000, r = O.blocchetti(h, k); assert.ok(!r.errore, k + ' ' + h); const S = O.SERIE_BLOCCHETTI[k]; assert.strictEqual(r.blocchi.reduce((a, b) => a + Math.round(b * 1e4), 0), Math.round(r.somma * 1e4)); assert.ok(r.blocchi.every(b => S.includes(Math.round(b * 1e4))) && new Set(r.blocchi).size === r.blocchi.length); assert.ok(r.blocchi.length <= 7, k + ' ' + h + ' ' + r.blocchi); assert.ok(Math.abs(r.resto) <= (k === 47 ? 0.0025 : 0.0005) + 1e-9); }
+});
+prova('emulsione: rabbocco e correzione tornano al bilancio', () => {
+  const r = O.emulsione({ lettura: 3, fattore: 1.5, voluta: 7, litri: 100, pieno: 150 }); vicino(r.olio, 6, 1e-9); vicino(r.acqua, 44, 1e-9); vicino((4.5 + r.olio) / 150 * 100, 7, 1e-9); assert.strictEqual(r.stato, 'bassa');
+  const g = O.emulsione({ lettura: 10, voluta: 5, litri: 100 }); vicino(g.acqua, 100, 1e-9); const o = O.emulsione({ lettura: 4, voluta: 8, litri: 92 }); vicino((92 * 0.04 + o.olio) / (92 + o.olio), 0.08, 1e-9);
+  const t = O.emulsione({ lettura: 20, voluta: 5, litri: 100, pieno: 110 }); assert.ok(t.olio === 0 && t.finale > 18); assert.ok(O.emulsione({ lettura: 5, voluta: 7, litri: 100, pieno: 50 }).errore); assert.strictEqual(O.emulsione({ lettura: NaN }), null);
+});
+prova('sporgenza: trave a sbalzo', () => { const r = O.sporgenza(16, 64, 300, 'acciaio'), I = Math.PI * Math.pow(16, 4) / 64; vicino(r.flessione, 300 * 64 * 64 * 64 / (3 * 210000 * I), 1e-9); vicino(O.sporgenza(16, 51.2, 300, 'acciaio').flessione, r.meno20, 1e-9); assert.strictEqual(r.rapporto, 4); });
+prova('fine della serie col turno e ritmo dai tocchi', () => {
+  const D = (g, h, m) => new Date(2026, 11, g, h, m || 0), T = O.leggiTurno, ug = (a, b) => assert.strictEqual(a && a.getTime(), b.getTime(), String(a));   // 25/12/2026 e' venerdi
+  ug(O.fineSerie(600, D(25, 13), T('6-14'), 5), D(29, 7)); ug(O.fineSerie(600, D(25, 13), T('6-14'), 6), D(28, 7)); ug(O.fineSerie(60, D(25, 5), T('6:30-14:00'), 5), D(25, 7, 30)); ug(O.fineSerie(90, D(25, 13), null, 7), D(25, 14, 30));
+  ug(O.fineSerie(120, D(26, 1), T('22-6'), 5), D(26, 3)); ug(O.fineSerie(480, D(26, 1), T('22-6'), 5), D(29, 1)); assert.ok(T('boh').errore && T('6-99').errore); assert.strictEqual(T(''), null); assert.strictEqual(O.fineSerie(NaN, D(25, 1), null, 5), null);
+  const m = 60000; vicino(O.ritmo([0, 3 * m, 6 * m, 66 * m, 69 * m]), 3, 1e-9); assert.ok(isNaN(O.ritmo([0, 100, 200, 300, 400]))); assert.ok(isNaN(O.ritmo(['x', null, {}]))); assert.ok(isNaN(O.ritmo()));
 });
 console.log(process.exitCode ? 'PROVE FALLITE' : 'OK ' + n + ' prove');

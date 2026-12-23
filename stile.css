@@ -1032,3 +1032,9 @@ nav#barra{background:linear-gradient(180deg,color-mix(in srgb,var(--pannello) 88
 .chips.avvolte .chip{padding:8px 12px}
 .cad-fresa-max{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 2px 2px;color:var(--tenue);font-size:.92rem}
 .cad-fresa-max:empty{display:none}
+.disegno-norma{display:block;width:100%;max-width:430px;margin:0 auto;font-size:12px}
+.disegno-norma .p{fill:color-mix(in srgb,var(--accento) 16%,transparent);stroke:var(--testo);stroke-width:1.6;stroke-linejoin:round}
+.disegno-norma .q{fill:none;stroke:var(--accento2);stroke-width:1.2}
+.disegno-norma .g{fill:none;stroke:var(--tenue);stroke-width:.8;stroke-dasharray:3 3}
+.disegno-norma text{fill:var(--testo);font-weight:600}
+.tab-fil tr.attiva td{background:color-mix(in srgb,var(--accento) 22%,transparent)}

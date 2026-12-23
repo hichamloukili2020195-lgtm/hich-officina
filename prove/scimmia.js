@@ -43,6 +43,8 @@ const VALORI = ['', '0', '1', '2,5', '10', '12.7', '30', '50', '80', '100', '-5'
   while (Date.now() < fine) {
     schermo = schermi[k++ % schermi.length]; storia = [];
     if (k % 25 === 0) { await p.goto(url); }
+    // un tocco puo ricaricare la pagina (cambio lingua, copia ripristinata): si aspetta che l'app sia pronta; se non torna e' un guasto
+    if (!(await p.waitForFunction(() => window.App && document.querySelector('#schermo') && document.readyState === 'complete', null, { timeout: 8000 }).then(() => 1, () => 0))) { segna('l\'app non torna: ' + p.url()); await p.goto(url); }
     await semina(); await p.evaluate(h => { location.hash = h; }, schermo); await p.waitForTimeout(60);
     for (let i = 0, n = 6 + Math.floor(caso() * 14); i < n && Date.now() < fine; i++) {
       const r = [caso(), caso(), caso()], v = uno(VALORI), t0 = Date.now();

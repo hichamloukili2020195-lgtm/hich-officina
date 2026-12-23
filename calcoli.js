@@ -343,8 +343,9 @@
   }
 
   /** Profondita radiali cumulate di filettatura, passate a sezione costante (la prima piu profonda). */
+  const MAX_PAS_FIL = 200;   // oltre e' un errore di scrittura: il programma verrebbe lungo centinaia di migliaia di righe
   function passateFiletto(h, n) {
-    const out = [];
+    const out = []; n = Math.min(n, MAX_PAS_FIL);
     for (let i = 1; i <= n; i++) out.push(h * Math.sqrt(i / n));
     return out;
   }
@@ -509,7 +510,7 @@
   const Officina = {
     ascii, giriArrot, altriDati, CAMPI_ALTRI,
     leggiTolleranza, campoNonValido, TROPPO_LUNGO, MAX_MOVIMENTI, MAX_PASSATE, basta, conLimite, num, MATERIALI, UTENSILI, datiTaglio, leggiMateriali, peso, triangolo, giri, vcDaGiri, fzPerDiametro, fresatura, tornitura, foratura,
-    FILETTI_GROSSI, FILETTI_FINI, filetto, passateFiletto,
+    FILETTI_GROSSI, FILETTI_FINI, filetto, passateFiletto, MAX_PAS_FIL,
     tolleranza, CAMPI_FORI, CAMPI_ALBERI, LIMITI, IT, GRADI_IT, barraSeno, ingranaggio, divisore, DILATAZIONE, dilatazione, kcMateriale, potenzaTaglio, tempoTaglio,
     cono, foriSuCerchio, rugositaN
   };

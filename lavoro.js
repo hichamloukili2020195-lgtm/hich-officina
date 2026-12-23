@@ -209,15 +209,15 @@
       const inAsse = [], dopoPunta = [];
       if (pos(dN)) {
         const dtC = O.datiTaglio(mt, { tipo: 'centrino', d: 10, nmax: base.nmax }) || {};
-        inAsse.push({ op: 'centrino', titolo: 'Centrino in asse T' + O.trovaT(tab, ['centrino'], 0, 2, nt), c: Object.assign({}, base, { t: O.trovaT(tab, ['centrino'], 0, 2, nt), dg, prof: r3(Math.min(dPunta, 10) / 2), giri: dtC.n || 1000, f: r3(dtC.fn || 0.08), vc: dtC.vc }) });
+        inAsse.push({ op: 'centrino', titolo: 'Centrino in asse T' + O.trovaT(tab, ['centrino'], 0, 2, nt), c: Object.assign({}, base, { t: O.trovaT(tab, ['centrino'], 0, 2, nt), dg, prof: r3(Math.min(dPunta, 10) / 2), giri: dtC.n || 1000, f: r3(dtC.fn || 0.08), vc: dtC.vc, dVc: 10 }) });
         if (tipoF === 'maschio') {
           const dtM = O.datiTaglio(mt, { tipo: 'maschio', d: dN, passo: pM, nmax: base.nmax }) || {};
           const tM = O.trovaT(tab, ['maschio'], dN, 12, nt, pM);
-          dopoPunta.push({ op: 'maschiatura', titolo: 'Maschio in asse M' + dN + 'x' + pM + ' T' + tM, c: Object.assign({}, base, { t: tM, dg, p: pM, prof: profF, giri: dtM.n || 200, f: pM, vc: dtM.vc }) });
+          dopoPunta.push({ op: 'maschiatura', titolo: 'Maschio in asse M' + dN + 'x' + pM + ' T' + tM, c: Object.assign({}, base, { t: tM, dg, p: pM, prof: profF, giri: dtM.n || 200, f: pM, vc: dtM.vc, dVc: dN }) });
         } else if (tipoF === 'alesato') {
           const dtA = O.datiTaglio(mt, { tipo: 'alesatore', d: dN, nmax: base.nmax }) || {};
           const tA = O.trovaT(tab, ['alesatore'], dN, 6, nt), toll = L.foroToll || 'H7';
-          dopoPunta.push({ op: 'alesaturaAsse', titolo: 'Alesatore in asse Ø' + dN + ' ' + toll + ' T' + tA, c: Object.assign({}, base, { t: tA, dg, prof: profF, giri: dtA.n || 300, f: r3(dtA.fn || 0.15), vc: dtA.vc }) });
+          dopoPunta.push({ op: 'alesaturaAsse', titolo: 'Alesatore in asse Ø' + dN + ' ' + toll + ' T' + tA, c: Object.assign({}, base, { t: tA, dg, prof: profF, giri: dtA.n || 300, f: r3(dtA.fn || 0.15), vc: dtA.vc, dVc: dN }) });
           (p.misure = p.misure || []).push({ nome: 'Foro in asse Ø' + dN + ' ' + toll, nominale: String(dN), toll });
         }
       }
@@ -323,19 +323,22 @@
   }
   /** Profondita di ogni passata di un filetto (mm sul raggio, una per passata): per mostrarla all'operatore. */
   function passateFilettoLavoro(f, n) {
-    const c = f.c || {}, h = pos(num(c.h)) ? num(c.h) : 0.613343 * (num(c.p) || 1), np = Math.max(1, Math.round(n || c.n || 6));
+    const c = f.c || {}, h = pos(num(c.h)) ? num(c.h) : 0.613343 * (num(c.p) || 1), np = Math.min(O.MAX_PAS_FIL, Math.max(1, Math.round(n || c.n || 6)));
     const out = []; let prima = 0;
     for (let i = 1; i <= np; i++) { const pr = h * Math.sqrt(i / np); out.push(Math.round((pr - prima) * 1000) / 1000); prima = pr; }
     return out;
   }
+  /** Maschi e filetti: l'avanzamento viene dal passo e non si scrive a mano. */
+  const avanzamentoLegato = f => ['filetto', 'filettoInt', 'maschiatura'].includes(f.op) || /G(74|84)/.test(String((f.c || {}).ciclo || ''));
   function programmaLavoro(prop, scelte, comuni) {
     scelte = scelte || {};
     const sp = scelte.spente || {}, cor = scelte.correzioni || {};
     const fasi = prop.fasi.filter(f => !sp[f.chiave]).map(f => {
       const c = Object.assign({}, f.c), k = cor[f.chiave] || {};
-      if (pos(num(k.n))) { c.n = num(k.n); if (c.giri) c.giri = num(k.n); }
-      if (pos(num(k.f))) c.f = num(k.f);
-      if (pos(num(k.vc))) c.vc = num(k.vc);
+      const fil = f.op === 'filetto' || f.op === 'filettoInt', legato = avanzamentoLegato(f);   // nel filetto c.n sono le passate, non i giri
+      if (pos(num(k.vc))) { c.vc = num(k.vc); const D = num(c.dVc) || num(c.dpunta) || num(c.d); if (c.giri && pos(D)) c.giri = O.giriArrot(c.vc, D, num(c.nmax) || 3000); }
+      if (pos(num(k.n))) { if (c.giri) c.giri = num(k.n); if (!fil) { if (legato && !c.giri && pos(num(c.n))) c.f = Math.round(num(c.f) / num(c.n) * num(k.n) * 1000) / 1000; c.n = num(k.n); } }
+      if (pos(num(k.f)) && !legato) c.f = num(k.f);
       // spessore delle passate scelto dall'operatore: profondita di passata, passate del filetto, beccata della foratura
       if (pos(num(k.ap)) && pos(num(c.ap))) c.ap = num(k.ap);
       if (pos(num(k.np)) && (f.op === 'filetto' || f.op === 'filettoInt')) c.n = Math.max(1, Math.min(60, Math.round(num(k.np))));
@@ -387,7 +390,7 @@
     return { tempoPezzo: tempo, lavorazione: lav, materiale: mat, pezzo: lav + mat, pezzi: n, lotto: (lav + mat) * n, tempoLotto: tempo * n };
   }
 
-  const Lavoro = { utensiliFasi, puntiTornio, entitaFresa, proponiLavoro: O.conLimite(proponiLavoro), programmaLavoro, passateDi, passateFilettoLavoro, MODELLI_LAVORO: MODELLI, costoPezzo };
+  const Lavoro = { utensiliFasi, puntiTornio, entitaFresa, proponiLavoro: O.conLimite(proponiLavoro), programmaLavoro, avanzamentoLegato, passateDi, passateFilettoLavoro, MODELLI_LAVORO: MODELLI, costoPezzo };
   Object.assign(O, Lavoro);
   if (typeof module !== 'undefined' && module.exports) module.exports = O;
 })(typeof self !== 'undefined' ? self : this);

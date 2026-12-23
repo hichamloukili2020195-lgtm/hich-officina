@@ -189,7 +189,7 @@
     };
     ['HRC', 'HV', 'HB'].forEach(k => scale.appendChild(el('button', { class: 'chip', 'data-id': k, testo: k, onclick: () => { S.durScala = k; A.salva(); calcola(); } })));
     campo.addEventListener('input', () => { S.durValore = campo.value; A.salva(); calcola(); });
-    corpo.append(el('div', { class: 'sez', testo: 'Scala che conosci' }), scale, el('div', { class: 'sez', testo: 'Valore' }), campo, ris,
+    corpo.append(el('div', { class: 'sez', testo: 'Scala che conosci' }), scale, el('div', { class: 'sez', testo: 'Valore' }), el('div', { class: 'ctrl', style: 'margin-bottom:12px' }, [campo]), ris,
       A.info('Conversioni <b>indicative per acciai</b> (da 20 a 65 HRC); HB solo fino a 50 HRC; la resistenza è circa 3,45 x HB. Non vale per alluminio, ottone, ghisa o inox temprato: lì serve il certificato del materiale.'));
     calcola();
   }
@@ -211,16 +211,17 @@
       const S = A.sezione('tabelleVista');
       const chips = el('div', { class: 'chips' }), corpo = el('div');
       m.append(chips, corpo);
-      const nomi = { filetti: 'Filetti', tolleranze: 'Tolleranze', durezze: 'Durezze', equivalenze: 'Equivalenze materiali', rugosita: 'Rugosità', pollici: 'Pollici', coni: 'Coni', codici: 'Codici G e M', linguaggi: 'Linguaggi macchina' };
+      const norme = A.tabNorme || {}, nomi = { viti: 'Sedi viti', linguette: 'Linguette', anelli: 'Anelli elastici', filetti: 'Filetti', tolleranze: 'Tolleranze', durezze: 'Durezze', equivalenze: 'Equivalenze materiali', rugosita: 'Rugosità', pollici: 'Pollici', coni: 'Coni', codici: 'Codici G e M', linguaggi: 'Linguaggi macchina' };
       const mostra = k => {
-        S.tab = TAB[k] ? k : 'filetti'; A.salva();
+        S.tab = TAB[k] || norme[k] ? k : 'filetti'; A.salva();
         chips.querySelectorAll('.chip').forEach(b => b.classList.toggle('attiva', b.dataset.id === S.tab));
         corpo.innerHTML = '';
-        if (S.tab === 'filetti') filettiDom(S, corpo); else if (S.tab === 'durezze') durezzeDom(S, corpo); else if (S.tab === 'equivalenze') equivDom(S, corpo); else corpo.innerHTML = TAB[S.tab](S);
+        if (norme[S.tab]) norme[S.tab](S, corpo); else if (S.tab === 'filetti') filettiDom(S, corpo); else if (S.tab === 'durezze') durezzeDom(S, corpo); else if (S.tab === 'equivalenze') equivDom(S, corpo); else corpo.innerHTML = TAB[S.tab](S);
         corpo.querySelectorAll('[data-toll-l]').forEach(b => b.addEventListener('click', () => { S.tollL = b.dataset.tollL; S.toll = S.tollL + (S.tollG || '7'); mostra('tolleranze'); }));
         corpo.querySelectorAll('[data-toll-g]').forEach(b => b.addEventListener('click', () => { S.tollG = b.dataset.tollG; S.toll = (S.tollL || 'H') + S.tollG; mostra('tolleranze'); }));
       };
-      Object.keys(TAB).forEach(k => chips.appendChild(el('button', { class: 'chip', 'data-id': k, testo: nomi[k], onclick: () => mostra(k) })));
+      const ordine = Object.keys(TAB); ordine.splice(1, 0, ...Object.keys(norme));
+      ordine.forEach(k => chips.appendChild(el('button', { class: 'chip', 'data-id': k, testo: nomi[k], onclick: () => mostra(k) })));
       mostra(S.tab || 'filetti');
     }
   };

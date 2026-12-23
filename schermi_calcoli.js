@@ -80,6 +80,7 @@
         { id: 'd', et: 'Diametro nominale', u: 'mm', v: 20 }, { id: 'p', et: 'Passo', u: 'mm', v: 2.5 }, { id: 'n', et: 'Numero passate', v: 8 }],
       calc(v, g) {
         if (!(v.d > 0 && v.p > 0 && v.n >= 1)) return null;
+        if (v.n > O.MAX_PAS_FIL) return { errore: 'Troppe passate di filettatura: al massimo ' + O.MAX_PAS_FIL + '.' };
         const f = O.filetto(v.d, v.p), est = g.tipo !== 'int', h = est ? f.hEsterno : f.hInterno;
         const pas = O.passateFiletto(h, Math.round(v.n));
         return { ris: [['Profondità radiale', fmt(h, 3), 'mm'], [est ? 'Diametro di fondo' : 'Si parte da D1', fmt(est ? v.d - 2 * h : f.nocciolo, 3), 'mm'], ['Diametro medio', fmt(f.medio, 3), 'mm']],
@@ -148,11 +149,11 @@
     {
       id: 'seno', t: 'Barra seno',
       campi: [{ id: 'L', et: 'Interasse della barra', tipo: 'scelta', scelte: [['100', '100 mm'], ['200', '200 mm'], ['150', '150 mm'], ['300', '300 mm'], ['125', '125 mm (5")'], ['250', '250 mm (10")']], v: '100' },
-        { id: 'ang', et: 'Angolo da ottenere', sub: 'oppure scrivi l\'altezza sotto', u: '°', v: 30 }, { id: 'h', et: 'Altezza dei blocchetti', sub: 'per trovare l\'angolo', u: 'mm', v: '' }],
+        { id: 'ang', et: 'Angolo da ottenere', sub: 'oppure scrivi l\'altezza sotto', u: '°', v: 30 }, { id: 'h', et: 'Altezza dei blocchetti', sub: 'per trovare l\'angolo', u: 'mm', v: '' }, { id: 'serie', et: 'Cassetta dei blocchetti', tipo: 'scelta', scelte: () => A.SERIE_BLOCCHETTI, v: '87' }],
       calc(v, g) {
         const r = O.barraSeno(Number(g.L), v.ang, v.h);
         if (!r) return { errore: 'Scrivi un angolo tra 0° e 90°, oppure un\'altezza minore dell\'interasse.' };
-        return { gauge: [v.ang > 0 ? 'Altezza dei blocchetti' : 'Angolo', v.ang > 0 ? fmt(r.altezza, 4) : fmt(r.angolo, 4), v.ang > 0 ? 'mm' : '°'], ris: [['Altezza', fmt(r.altezza, 4), 'mm'], ['Angolo', fmt(r.angolo, 4), '°'], ['Errore per 0,01 mm di altezza', fmt(Math.abs(0.01 / Number(g.L) / Math.cos(r.angolo * Math.PI / 180)) * 180 / Math.PI * 3600, 1), '″']] };
+        return { gauge: [v.ang > 0 ? 'Altezza dei blocchetti' : 'Angolo', v.ang > 0 ? fmt(r.altezza, 4) : fmt(r.angolo, 4), v.ang > 0 ? 'mm' : '°'], ris: [['Altezza', fmt(r.altezza, 4), 'mm'], ['Angolo', fmt(r.angolo, 4), '°'], ['Blocchetti', A.rigaBlocchetti(r.altezza, g.serie) || '—', 'mm'], ['Errore per 0,01 mm di altezza', fmt(Math.abs(0.01 / Number(g.L) / Math.cos(r.angolo * Math.PI / 180)) * 180 / Math.PI * 3600, 1), '″']] };
       },
       nota: 'Altezza = interasse x seno(angolo). Il pezzo si appoggia sulla barra, i blocchetti sotto il rullo alto.'
     },
@@ -388,11 +389,12 @@
   A.calcolatore = calcolatore;
 
   // i calcolatori divisi per gruppo: pochi tasti alla volta, tutti in vista
-  const GRUPPI = [['taglio', 'Taglio', ['utensile', 'fresa', 'tornio', 'foro', 'maschio', 'filetto', 'sfera', 'truciolo', 'rugo', 'potenza', 'tempo']],
-    ['banco', 'Banco', ['treFili', 'eccentrico', 'chiave', 'seno', 'centro3', 'coppia', 'ingr', 'barre', 'peso', 'catena', 'cpk']],
+  const GRUPPI = [['taglio', 'Taglio', ['utensile', 'fresa', 'tornio', 'foro', 'maschio', 'filetto', 'sfera', 'truciolo', 'rugo', 'potenza', 'sporgenza', 'tempo']],
+    ['banco', 'Banco', ['eccentrico', 'chiave', 'coppia', 'ingr', 'barre', 'peso', 'emulsione']],
+    ['misura', 'Misura', ['posizione', 'blocchetti', 'seno', 'treFili', 'centro3', 'catena', 'cpk']],
     ['geo', 'Geometria', ['triangolo', 'cono', 'cerchio', 'pollici', 'dilat']]];
   // sul tasto il nome corto, sopra i campi quello intero
-  const BREVE = { filetto: 'Filettatura', rugo: 'Rugosità', sfera: 'Sfera', truciolo: 'Passata leggera', catena: 'Catena quote', cpk: 'Cp e Cpk', potenza: 'Potenza', tempo: 'Tempo', treFili: 'Tre fili', eccentrico: 'Eccentrico', chiave: 'Esagono', seno: 'Barra seno', centro3: 'Tre punti', coppia: 'Viti', ingr: 'Ingranaggi', barre: 'Barre', peso: 'Peso', triangolo: 'Triangolo', cerchio: 'Fori su cerchio', pollici: 'Pollici', dilat: 'Dilatazione' };
+  const BREVE = { filetto: 'Filettatura', rugo: 'Rugosità', sfera: 'Sfera', truciolo: 'Passata leggera', catena: 'Catena quote', cpk: 'Cp e Cpk', potenza: 'Potenza', tempo: 'Tempo', treFili: 'Tre fili', eccentrico: 'Eccentrico', chiave: 'Esagono', seno: 'Barra seno', centro3: 'Tre punti', coppia: 'Viti', ingr: 'Ingranaggi', barre: 'Barre', peso: 'Peso', triangolo: 'Triangolo', cerchio: 'Fori su cerchio', pollici: 'Pollici', dilat: 'Dilatazione', sporgenza: 'Sporgenza', emulsione: 'Emulsione', posizione: 'Posizione vera', blocchetti: 'Blocchetti' };
   const gruppoDi = id => (GRUPPI.find(g => g[2].includes(id)) || GRUPPI[0])[0];
   A.schermi.calcoli = {
     titolo: 'Calcolatrice di taglio',

@@ -2,6 +2,19 @@
 
 Hich-Officina: una voce per versione, la piu recente in alto.
 
+## 2.73.0 - Sedi, misure e fine della serie
+**Errori corretti**
+- Lavoro guidato, fresa: cambiando i giri del maschio l'avanzamento restava quello di prima, quindi il passo era sbagliato e il maschio si poteva rompere. Ora l'avanzamento segue i giri.
+- Lavoro guidato, tornio: la Vc corretta a mano su foratura, centrino, maschio, alesatore e filetto non cambiava i giri. Ora li cambia, fino al massimo della macchina.
+- Filettatura: un numero di passate enorme, scritto per sbaglio, bloccava l'app. Ora c'è un messaggio.
+**Novità**
+- Tabelle: sedi delle viti (foro passante, lamatura, svasatura), cave delle linguette e degli anelli elastici, con il disegno quotato. Si trovano anche dalla ricerca: M8, albero 30, foro 47.
+- Linguette: la quota da leggere col calibro e quanto scendere dopo che la fresa ha segnato tutta la larghezza.
+- Calcolatrice: posizione vera di un foro (anche col massimo materiale), blocchetti pianparalleli, emulsione del refrigerante, sporgenza e flessione dell'utensile. Nuovo gruppo Misura.
+- Barra seno: sotto l'altezza ci sono i blocchetti da mettere.
+- Contapezzi: a che ora finisce la serie, col tuo orario di lavoro, e il ritmo vero misurato dai tocchi.
+- Non provato: telefono vero, macchina reale. Le misure delle norme sono state confrontate con più fonti, non con il testo delle norme.
+
 ## 2.72.0 - Isole e canali stretti senza sorprese
 **Errori corretti**
 - Tasche con isole: la finitura non guardava le altre pareti e, con un'isola vicina alla parete o a un'altra isola, la fresa poteva tagliare il pezzo anche di diversi millimetri. Ora il percorso vero della fresa si controlla contro tutte le pareti.

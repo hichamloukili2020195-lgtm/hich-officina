@@ -485,6 +485,16 @@
     if (/^[GM]\s*\d{1,3}(\.\d)?$/.test(T) && O.cercaCodici) {
       O.cercaCodici(T).forEach(k => metti(k.c + ' · ' + O.MACCHINE_CODICI[k.m], k.t, () => A.apriCodice(k)));
     }
+    // sedi delle viti: M8 dice anche foro passante e lamatura; albero 30 / linguetta 30 / anello 30
+    const tabNorma = (k, dati) => () => { const V = A.sezione('tabelleVista'); V.tab = k; Object.assign(V, dati); A.salva(); A.vai('tabelle'); };
+    m = /^M\s*(\d+)$/.exec(T); const sv = m && O.sedeVite(Number(m[1]));
+    if (sv) metti('Sede della vite M' + sv.d, 'Passante ' + fmt(sv.medio) + ' · lamatura Ø' + fmt(sv.lam) + ' prof. ' + fmt(sv.lamProf) + (sv.svas ? ' · svasatura Ø' + fmt(sv.svas) : ''), tabNorma('viti', { vite: sv.d }));
+    m = /^(ALBERO|LINGUETTA|ANELLO|FORO|SHAFT|KEY|RING|BORE)\s+(\d+(?:\.\d+)?)$/.exec(T);
+    if (m) {
+      const D = Number(m[2]), foro = /FORO|BORE/.test(m[1]), li = !foro && !/ANELLO|RING/.test(m[1]) && O.linguetta(D), an = !/LINGUETTA|KEY/.test(m[1]) && O.anello(foro ? 'foro' : 'albero', D);
+      if (li && !li.errore) metti('Linguetta ' + li.b + ' x ' + li.h, 'Albero ' + fmt(D) + ' · t1 ' + fmt(li.t1) + ' · t2 ' + fmt(li.t2), tabNorma('linguette', { albero: String(D) }));
+      if (an && !an.errore) metti('Anello elastico ' + fmt(D), 'Cava Ø' + fmt(an.cava) + ' · larga ' + fmt(an.m), tabNorma('anelli', { anelloTipo: foro ? 'foro' : 'albero', anelloD: String(D) }));
+    }
     // durezze: 45 HRC, 392 HV, 286 HB
     m = /^(\d+(?:\.\d+)?)\s*(HRC|HV|HB)$/.exec(T);
     if (m && O.convertiDurezza) {

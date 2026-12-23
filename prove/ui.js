@@ -131,7 +131,7 @@ const server = http.createServer((q, r) => {
   // calcolatrice: ogni chip da un risultato
   await vai('calcoli');
   let quantiCalc = 0;
-  for (const g of ['taglio', 'banco', 'geo']) {
+  for (const g of ['taglio', 'banco', 'misura', 'geo']) {
     await pg.click('#calc-gruppi [data-id="' + g + '"]');
     const chips = await pg.$$eval('.chips .chip', x => x.map(c => c.dataset.id));
     for (const c of chips) {
@@ -925,6 +925,7 @@ const server = http.createServer((q, r) => {
     const ids = await pg.evaluate(() => App.CALC.map(c => c.id));
     await pg.click('#calc-gruppi [data-id="banco"]');
     ok(['seno', 'ingr', 'dilat', 'potenza', 'tempo'].every(i => ids.includes(i)), 'calcolatori nuovi: ' + ids.join());
+    await pg.click('#calc-gruppi [data-id="misura"]');
     await pg.click('.chips button.chip[data-id][data-id="seno"]'); await pg.waitForTimeout(60);
     await pg.selectOption('#f-L', '200'); await pg.fill('#f-ang', '30'); await pg.waitForTimeout(60);
     ok((await pg.textContent('#schermo')).includes('100'), 'barra seno 200 mm a 30 gradi = 100: ' + (await pg.textContent('#schermo')).slice(0, 160));
@@ -2625,9 +2626,9 @@ const server = http.createServer((q, r) => {
     await vai('rimedi'); await p.fill('#f-rimedi', 'punta rotta'); ok((await p.$eval('#rim-lista details', e => e.dataset.id)) === 'puntaRotta', 'rimedi: ricerca');
     await p.fill('#f-rimedi', ''); await p.click('[data-op="m"]'); ok((await p.$$('#rim-lista details')).length === 2, 'rimedi: maschiatura'); await largo('rimedi');
     // calcoli da banco: tre fili con la misura letta, barre con una riga sbagliata
-    await vai('calcoli'); await p.click('#calc-gruppi [data-id="banco"]'); await p.click('.chip[data-id="treFili"]'); await p.fill('#f-m', '20,6');
+    await vai('calcoli'); await p.click('#calc-gruppi [data-id="misura"]'); await p.click('.chip[data-id="treFili"]'); await p.fill('#f-m', '20,6');
     ok(/ancora grosso/.test(await p.textContent('#schermo')), 'tre fili: quanto manca'); await p.fill('#f-m', '20,4'); ok(/Filetto buono/.test(await p.textContent('#schermo')), 'tre fili: buono');
-    await p.click('.chip[data-id="barre"]'); await p.fill('#f-elenco', '1000 x 4'); ok(/2 x 1000/.test(await p.textContent('#schermo')), 'barre: tagli'); await p.fill('#f-elenco', 'ciao'); ok(/Riga non capita/.test(await p.textContent('#schermo')), 'barre: riga sbagliata');
+    await p.click('#calc-gruppi [data-id="banco"]'); await p.click('.chip[data-id="barre"]'); await p.fill('#f-elenco', '1000 x 4'); ok(/2 x 1000/.test(await p.textContent('#schermo')), 'barre: tagli'); await p.fill('#f-elenco', 'ciao'); ok(/Riga non capita/.test(await p.textContent('#schermo')), 'barre: riga sbagliata');
     // più pezzi: dal listato, griglia 3 x 2, apri
     await p.evaluate(() => { const O = App.O, M = O.MODELLI_LAVORO.find(m => m.id === 'piastraFori'), P = O.proponiLavoro(Object.assign({ modo: M.modo, scelte: {} }, M.dati()), { mat: O.MATERIALI[4], tab: [], nmax: 3000 });
       const r = O.programmaLavoro(P, {}, { num: 1, nome: 'P' }); App.param.listato = { righe: r.righe, iso: r.righe.slice(), nome: 'O0001', tipo: 'fresa', avvisi: [] }; App.vai('listato'); });
@@ -2654,6 +2655,16 @@ const server = http.createServer((q, r) => {
     ok(/Cambia il tagliente: T1 sgrossatura/.test(await p.textContent('#cp-conto')) && /di 5/.test(await p.textContent('#cp-conto')), 'contapezzi: avviso tagliente'); await largo('contapezzi');
     ok((await p.$eval('#cp-utensili small', e => e.getBoundingClientRect().height)) < 40, 'contapezzi: la riga dell\'utensile si legge');
     await p.reload(); ok((await p.evaluate(() => App.mem.contapezzi.fatti)) === 2, 'contapezzi: resta in memoria');
+    // 2.73.0: fine prevista, ritmo vero, tabelle delle sedi, calcolatori nuovi
+    await p.fill('#f-tempo', '4'); await p.fill('#f-turno', 'x'); ok(/Scrivi l'orario/.test(await p.textContent('#cp-conto')), 'orario sbagliato'); await p.fill('#f-turno', ''); ok(/Fine prevista(oggi|domani|\d)/.test(await p.textContent('#cp-conto')), 'fine prevista: ' + await p.textContent('#cp-conto'));
+    ok(!(await p.isVisible('#cp-ritmo')), 'senza tocchi veri niente ritmo'); await p.evaluate(() => { const o = Date.now(); App.mem.contapezzi.tocchi = [o - 9e5, o - 6e5, o - 3e5]; App.salva(); }); await p.click('#cp-piu'); ok(/Ritmo vero5/.test(await p.textContent('#cp-conto')), 'ritmo vero'); await p.click('#cp-ritmo'); ok((await p.inputValue('#f-tempo')) === '5' && !(await p.isVisible('#cp-ritmo')), 'usa il ritmo vero'); await largo('contapezzi con la fine');
+    await vai('tabelle'); await p.click('.chip[data-id="viti"]'); await p.click('.chip[data-id="10"]'); ok(/Lamatura.18prof. 10,6/.test((await p.textContent('#norma-vite')).replace('Ø', '.').replace('..', '.')) || /Ø18/.test(await p.textContent('#norma-vite')), 'sede M10'); await largo('sedi viti');
+    await p.click('.chip[data-id="linguette"]'); await p.fill('#f-albero', '40'); ok(/12 x 8/.test(await p.textContent('#norma-linguetta')) && (await p.$$('tr.attiva')).length === 1, 'linguetta 40'); await largo('linguette'); await p.fill('#f-albero', '200'); ok(/6 a 110/.test(await p.textContent('#norma-linguetta')), 'fuori tabella');
+    await p.click('.chip[data-id="anelli"]'); await p.click('.chip[data-id="foro"]'); await p.fill('#f-anelloD', '47'); ok(/49,5/.test(await p.textContent('#norma-anello')), 'anello nel foro 47'); await largo('anelli');
+    ok(await p.evaluate(() => ['M8', 'albero 30', 'foro 30', 'linguetta 30'].every(q => App.cerca(q).some(r => /Sede|Linguetta|Anello/.test(r.titolo)))), 'ricerca delle sedi');
+    await vai('calcoli'); await p.click('#calc-gruppi [data-id="misura"]'); await p.click('.chip[data-id="posizione"]'); ok(/0,1/.test(await p.textContent('.misuratore')) && /Buono/.test(await p.textContent('#schermo')), 'posizione vera');
+    await p.click('.chip[data-id="seno"]'); await p.fill('#f-ang', '10'); ok(/17,3648/.test(await p.textContent('#schermo')) && /\+ 1,/.test(await p.textContent('#schermo')), 'blocchetti sotto la barra seno'); await largo('barra seno');
+    await p.click('#calc-gruppi [data-id="taglio"]'); await p.click('.chip[data-id="filetto"]'); await p.fill('#f-n', '99999'); ok(/Troppe passate/.test(await p.textContent('#schermo')), 'passate enormi fermate');
     // dal listato: riparti, scegli la riga, apri il programma nuovo
     await p.evaluate(() => { const O = App.O, M = O.MODELLI_LAVORO.find(m => m.id === 'piastraFori'), P = O.proponiLavoro(Object.assign({ modo: M.modo, scelte: {} }, M.dati()), { mat: O.MATERIALI[4], tab: [], nmax: 12000, metodo: 'passate' });
       const r = O.programmaLavoro(P, {}, { num: 1, nome: 'P' }); App.param.listato = { righe: r.righe, iso: r.righe.slice(), nome: 'O0001', tipo: 'fresa', avvisi: [] }; App.vai('listato'); });

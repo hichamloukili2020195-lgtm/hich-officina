@@ -192,7 +192,7 @@
         const c = sc.correzioni[f.chiave] = sc.correzioni[f.chiave] || {};
         const tornio = K.prop.modo === 'tornio';
         const card = el('div', { class: 'lav-fase' + (on ? '' : ' spenta') + (f.chiave === S.faseScelta ? ' aperta' : ''), 'data-chiave': f.chiave }, [
-          el('div', { class: 'lav-fase-testa' }, [el('span', { class: 'num', testo: String(i + 1) }), el('span', { class: 't' }, [el('b', { testo: String(f.titolo).replace(/ T\d+$/, '') }), el('small', { testo: 'T' + f.c.t + (tornio ? ' · Vc ' + fmt(f.c.vc, 0) + ' · f ' + fmt(f.c.f, 3) : ' · S' + fmt(f.c.n, 0) + ' · F' + fmt(f.c.f, 0)) })]),
+          el('div', { class: 'lav-fase-testa' }, [el('span', { class: 'num', testo: String(i + 1) }), el('span', { class: 't' }, [el('b', { testo: String(f.titolo).replace(/ T\d+$/, '') }), el('small', { testo: 'T' + f.c.t + (tornio ? ' · Vc ' + fmt(f.c.vc, 0) + ' · f ' + fmt(f.c.f || f.c.p, 3) : ' · S' + fmt(f.c.n, 0) + ' · F' + fmt(f.c.f, 0)) })]),
             interruttore('', on, v => { if (v) delete sc.spente[f.chiave]; else sc.spente[f.chiave] = true; A.salva(); tutto(); }, null)])]);
         card.querySelector('.lav-int').setAttribute('aria-label', 'Lavorazione ' + (i + 1) + ' accesa');
         const testaF = card.querySelector('.lav-fase-testa');
@@ -200,9 +200,11 @@
         testaF.addEventListener('click', e => { if (e.target.closest('.lav-int')) return; scegliFase(f.chiave, card); });
         if (on) {
           const agg = () => { A.salva(); riassunto(); };
-          card.appendChild(el('div', { class: 'lav-campi due' }, tornio
+          const legato = O.avanzamentoLegato(f);   // maschi e filetti: decide il passo
+          card.appendChild(el('div', { class: 'lav-campi due' }, (tornio
             ? [A.campoNum(c, 'vc', 'Vc (vuoto = ' + fmt(f.c.vc, 0) + ')', 'm/min', agg), A.campoNum(c, 'f', 'Avanzamento (vuoto = ' + fmt(f.c.f, 3) + ')', 'mm/giro', agg)]
-            : [A.campoNum(c, 'n', 'Giri (vuoto = ' + fmt(f.c.n, 0) + ')', 'giri', agg), A.campoNum(c, 'f', 'Avanzamento (vuoto = ' + fmt(f.c.f, 0) + ')', 'mm/min', agg)]));
+            : [A.campoNum(c, 'n', 'Giri (vuoto = ' + fmt(f.c.n, 0) + ')', 'giri', agg), A.campoNum(c, 'f', 'Avanzamento (vuoto = ' + fmt(f.c.f, 0) + ')', 'mm/min', agg)]).slice(0, legato ? 1 : 2)));
+          if (legato) card.appendChild(el('p', { class: 'leggenda', testo: 'L\'avanzamento lo decide il passo: cambia da solo con i giri.' }));
           // spessore delle passate: profondita di passata, passate del filetto, beccata
           const PS = O.passateDi ? O.passateDi(f) : [];
           if (PS.length) {
@@ -299,7 +301,7 @@
         const note = '';   // la sequenza delle lavorazioni sta gia nel foglio
         const pz = { nome: S.modo === 'tornio' ? 'ALBERO' : 'PIASTRA', materiale: mt ? mt.n : '', grezzo: S.modo === 'tornio' ? 'barra Ø' + fmt(num(g.dg)) : fmt(num(g.lx)) + ' x ' + fmt(num(g.ly)) + ' x ' + fmt(num(g.lz)), origine: S.modo === 'tornio' ? 'Z0 sulla faccia di testa, X sull\'asse' : 'Spigolo in basso a sinistra, Z0 sulla faccia finita', misure: (K.prop.misure || []).map(x => ({ nome: x.nome, nominale: x.nominale, toll: x.toll })), note, foto: [], modo: S.modo,
           dim: S.modo === 'tornio' ? { dg: num(g.dg), lg: num(g.lg) || (K.prop.punti ? -Math.min(...K.prop.punti.map(q => Number(q.z))) + 5 : 0) } : { lx: num(g.lx), ly: num(g.ly), lz: num(g.lz) },
-          fasi: K.prop.fasi.filter(f => !((L().scelte || {}).spente || {})[f.chiave]).map(f => ({ titolo: String(f.titolo).replace(/ T\d+$/, ''), t: f.c.t, dati: S.modo === 'tornio' ? 'Vc ' + fmt(f.c.vc, 0) + ' · f ' + fmt(f.c.f, 3) : 'S' + fmt(f.c.n, 0) + ' · F' + fmt(f.c.f, 0) })) };
+          fasi: K.prop.fasi.filter(f => !((L().scelte || {}).spente || {})[f.chiave]).map(f => ({ titolo: String(f.titolo).replace(/ T\d+$/, ''), t: f.c.t, dati: S.modo === 'tornio' ? 'Vc ' + fmt(f.c.vc, 0) + ' · f ' + fmt(f.c.f || f.c.p, 3) : 'S' + fmt(f.c.n, 0) + ' · F' + fmt(f.c.f, 0) })) };
         const html = O.htmlFoglio(pz, [{ righe: r.righe, nome: pz.nome, tipo: S.modo }], []);
         A.param.foglio = { titolo: 'Attrezzaggio ' + pz.nome, html, nome: 'attrezzaggio-' + String(pz.nome).replace(/[^A-Za-z0-9_-]+/g, '_') + '.html' };
         A.vai('foglio');

@@ -261,19 +261,27 @@
   };
 
   // ----- contapezzi -----
+  const due = x => String(x).padStart(2, '0');
+  /** Data di fine come si dice in officina: oggi, domani o il giorno. */
+  const quando = d => { const o = new Date(), g = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(o.getFullYear(), o.getMonth(), o.getDate())) / 864e5), h = d.getHours() + ':' + due(d.getMinutes()); return g === 0 ? 'oggi ' + h : g === 1 ? 'domani ' + h : d.getDate() + '/' + due(d.getMonth() + 1) + ' ' + h; };
   const durata = min => { const h = Math.floor(min / 60), r = Math.round(min - h * 60); return h ? (r === 60 ? (h + 1) + ' h' : h + ' h ' + r + ' min') : r + ' min'; };
   A.schermi.contapezzi = {
     titolo: 'Contapezzi',
     render(m) {
       const v = A.sezione('contapezzi');
-      if (!Array.isArray(v.utensili)) v.utensili = [];
+      if (!Array.isArray(v.utensili)) v.utensili = []; if (!Array.isArray(v.tocchi)) v.tocchi = [];
+      const usa = el('button', { class: 'pul sec', id: 'cp-ritmo', type: 'button', testo: 'Usa il ritmo vero', hidden: true });
       const conto = el('div', { id: 'cp-conto' }), pan = el('div', { class: 'pannello' }), lista = el('div', { class: 'elenco', id: 'cp-utensili' });
-      const piu = n => { O.contaPezzo(v, n); A.salva(); A.vibra(n > 0 ? 20 : 8); disegna(); };
+      const piu = n => { O.contaPezzo(v, n); if (n > 0) v.tocchi = v.tocchi.concat(Date.now()).slice(-11); else v.tocchi.pop(); A.salva(); A.vibra(n > 0 ? 20 : 8); disegna(); };
       const disegna = () => {
         const s = O.statoSerie(v), fine = s.mancano === 0;
         conto.innerHTML = '';
         conto.appendChild(A.misuratore('Pezzi fatti', String(s.fatti), O.num(v.daFare) > 0 ? 'di ' + fmt(O.num(v.daFare), 0) : ''));
-        if (s.mancano >= 0) conto.appendChild(A.griglia([['Mancano', String(s.mancano), 'pezzi'], s.minuti >= 0 ? ['Tempo che manca', durata(s.minuti), ''] : null]));
+        // fine prevista (col turno) e ritmo vero, dai tocchi su +1
+        const tu = O.leggiTurno(v.turno), fi = s.mancano > 0 && s.minuti >= 0 && !(tu && tu.errore) ? O.fineSerie(s.minuti, new Date(), tu, v.giorni) : null, rit = O.ritmo(v.tocchi);
+        if (s.mancano >= 0 || rit > 0) conto.appendChild(A.griglia([s.mancano >= 0 ? ['Mancano', String(s.mancano), 'pezzi'] : null, s.minuti >= 0 ? ['Tempo che manca', durata(s.minuti), ''] : null, fi ? ['Fine prevista', quando(fi), ''] : null, rit > 0 ? ['Ritmo vero', fmt(rit, 1), 'min a pezzo'] : null].filter(Boolean)));
+        if (tu && tu.errore) conto.appendChild(el('p', { class: 'errore', testo: tu.errore }));
+        const t = O.num(v.tempo); usa.hidden = !(rit > 0 && !(Math.abs(rit - t) <= Math.max(0.1, t * 0.05)));
         if (s.daCambiare.length) conto.appendChild(el('div', { class: 'esito grande fuori', role: 'alert', testo: 'Cambia il tagliente: ' + s.daCambiare.map(u => u.nome).join(', ') }));
         else if (fine) conto.appendChild(el('div', { class: 'esito grande buona', testo: 'Serie finita.' }));
         lista.innerHTML = '';
@@ -286,7 +294,10 @@
       };
       m.append(conto, el('div', { class: 'pulsanti' }, [el('button', { class: 'pul', id: 'cp-piu', style: 'flex:3;padding:22px;font-size:20px', testo: '+1 pezzo', onclick: () => piu(1) }),
         el('button', { class: 'pul sec', id: 'cp-meno', 'aria-label': 'Togli un pezzo', testo: '−1', onclick: () => piu(-1) })]), pan);
-      A.modulo(pan, [{ id: 'daFare', et: 'Pezzi da fare' }, { id: 'tempo', et: 'Tempo per pezzo', sub: 'col carico e lo scarico', u: 'min' }], v, disegna);
+      const fp = A.modulo(pan, [{ id: 'daFare', et: 'Pezzi da fare' }, { id: 'tempo', et: 'Tempo per pezzo', sub: 'col carico e lo scarico', u: 'min' }, { id: 'turno', et: 'Orario di lavoro', sub: 'vuoto = giorno e notte', tipo: 'testo', ph: () => '6-14' },
+        { id: 'giorni', et: 'Giorni di lavoro', tipo: 'scelta', scelte: [['5', 'Da lunedì a venerdì'], ['6', 'Da lunedì a sabato'], ['7', 'Tutti i giorni']], v: '5' }], v, disegna);
+      usa.addEventListener('click', () => { const r = O.ritmo(v.tocchi); if (r > 0) { fp.metti('tempo', String(Math.round(r * 10) / 10)); A.salva(); disegna(); } });
+      pan.appendChild(usa);
       m.append(el('div', { class: 'sez', testo: 'Durata dei taglienti' }), lista);
       const n = {}, p2 = el('div', { class: 'pannello' }); m.appendChild(p2);
       const f = A.modulo(p2, [{ id: 'nome', et: 'Utensile', tipo: 'testo', ph: () => 'T1 sgrossatura' }, { id: 'vita', et: 'Dura', sub: 'pezzi per tagliente', u: 'pezzi' }], n);
@@ -294,7 +305,7 @@
         const vita = Math.floor(O.num(n.vita));
         if (!(vita > 0)) { A.avviso('Scrivi quanti pezzi dura il tagliente'); return; }
         v.utensili.push({ nome: String(n.nome || '').trim() || 'T' + (v.utensili.length + 1), vita, fatti: 0 }); A.salva(); f.metti('nome', ''); f.metti('vita', ''); disegna();
-      } }), el('button', { class: 'pul peric', id: 'cp-zero', testo: 'Azzera i pezzi', onclick: () => { const prima = v.fatti; v.fatti = 0; A.salva(); disegna(); A.avviso('Azzerati ' + (prima || 0) + ' pezzi. I taglienti restano.'); } })]));
+      } }), el('button', { class: 'pul peric', id: 'cp-zero', testo: 'Azzera i pezzi', onclick: () => { const prima = v.fatti; v.fatti = 0; v.tocchi = []; A.salva(); disegna(); A.avviso('Azzerati ' + (prima || 0) + ' pezzi. I taglienti restano.'); } })]));
       disegna();
     }
   };
