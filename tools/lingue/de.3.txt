@@ -1,0 +1,451 @@
+#84
+Werkstoff-Nr.
+Baustahl
+schweißbar, allgemeine Verwendung
+A{} (ähnlich)
+A{} gr.{} (ähnlich)
+Kohlenstoffstahl
+vergütet oder normalisiert
+Automatenstahl
+sehr gute Spanbarkeit
+Vergütungsstahl
+#85
+Einsatzstahl
+Wälzlagerstahl
+Werkzeugstahl
+gehärtet, schwer zu bearbeiten
+Formen
+Edelstahl austenitisch
+Edelstahl ferritisch
+Edelstahl martensitisch
+Grauguss
+Klasse {} (ähnlich)
+#86
+Kugelgraphitguss
+allgemeine Verwendung
+hohe Festigkeit
+seewasserfest, schweißbar
+Automatenlegierung
+C{} (ähnlich)
+Titan
+Grad {}
+Entsprechungen
+: die Zusammensetzung stimmt nicht immer auf die Nachkommastelle. Bei ernster Arbeit gilt das Werkstoffzeugnis.
+#87
+Buchstabe: Bohrungen groß, Wellen klein
+Toleranzgrad (IT)
+Durchmesser mm
+Ob. µm
+Unt. µm
+Alle IT-Grade (µm)
+Über / bis
+ISO {}, bis {} mm. Verfügbare Buchstaben: Bohrungen D E F G H JS, Wellen d e f g h js k m n p. Für die anderen Buchstaben (a, b, c, r, s, t, u...) braucht man die vollständigen Tabellen der Norm.
+Schruppen
+sorgfältiges Schlichten, Reiben
+#88
+Feinschleifen
+Morsekegel
+Ø an der Ebene
+Kegelverhältnis
+Halber Winkel °
+Winkel °
+Steilkegel {}:{} (Frässpindeln)
+Andere Kegel
+Metrischer Kegel {}:{}
+Kegel {}:{} (NPT-Rohre, Gas R)
+#89
+Kegel {}:{} (Kegelstifte)
+Der halbe Winkel wird am Oberschlitten der Drehmaschine eingestellt. Theoretische Werte: für Präzisionskegel gilt die Norm.
+G0-G3, G17-G19, G40-G43, G54, G65, G73, G80-G89, G32/G33, G50, G71/G70/G74/G75/G76 (Drehen), M3-M9, M30, Makros mit Variablen
+Festzyklen Drehen G72, G73, G90, G92, G94; Antasten G31 nur simuliert
+Von der App gelesen und simuliert; nicht an einer Maschine getestet
+Makros, Festzyklen Drehen (G71...), Konturen im Programm
+Mechanisch übersetzt, nie an einer echten Steuerung getestet: Zyklusparameter im Maschinenhandbuch prüfen
+BEGIN PGM, BLK FORM, TOOL CALL, L X Y Z mit R0 RL RR, Bögen CC und C, Helix CP, CYCL DEF 200 (Bohren), 201 (Reiben), 207 (starres Gewindebohren), M99
+Drehen, Makros, mehrere Nullpunkte im selben Programm
+Mechanisch übersetzt, nie an einer echten Steuerung getestet: Zyklusnamen und Schlusszeile prüfen
+#90
+der ISO-Text der App mit deinen Regeln: Werkzeugwechsel, Kühlmittel, Programmende, Anfangs- und Schlusszeilen, Kommentare, Nachkommastellen, Zeilennummern (in den Einstellungen)
+ändert die Zyklen nicht und übersetzt nicht in andere Sprachen
+Hängt von deinen Regeln ab: beim ersten Mal ohne Werkstück testen
+Jeder Code mit Erklärung, Buchstaben und Beispiel zum Simulieren:
+Prüfen, G- und M-Codes
+G-Codes
+(Fräsen)
+(Drehen)
+M-Codes
+Die Bedeutung kann je nach Maschine anders sein: es gilt das Maschinenhandbuch.
+#91
+Schnittgeschwindigkeit in m/min. Tippe auf einen Werkstoff, um alle Werte zu sehen und zu ändern.
+Aluminium und Leichtmetalle
+Kupfer und Legierungen
+Kohlenstoffstähle
+Gehärtete Stähle
+Edelstahl
+Edelstahl Duplex
+Superlegierungen
+Werkzeugstähle
+Andere
+#92
+Fräser {} · Bohrer {} · Gewindebohrer {} · Drehen —
+Gusseisen
+Meine Werkstofftabelle importieren
+Werkstoff hinzufügen
+Startwerte für beschichtete Hartmetallwerkzeuge (Gewindebohrer aus beschichtetem PM-HSS): typische Mittelwerte, an Maschine und Spannung anzupassen. Für eigene Werte: Meine Werkstofftabelle importieren.
+Werkstoffe importieren
+öffne in Hich-CAM die
+Werkstoffbibliothek
+und drücke
+: kopiere den ganzen Text. Bring ihn aufs Handy (zum Beispiel per E-Mail oder als Datei .json oder .txt), füge ihn unten ein oder wähle die Datei. Es sind dieselben Werte, die das parametrische Programm mit Werkstoffen aus Hich-CAM nutzt.
+#93
+JSON-Text der Werkstoffe
+Gruppe
+Fräser Schruppen: Vc
+Fräser Schruppen: fz für D{}
+Fräser: Zustelltiefe
+Fräser: seitliche Zustellung
+Fräser Schlichten: Vc
+leer = Schruppen
+Fräser Schlichten: fz für D{}
+VHM-Bohrer: Vc
+#94
+VHM-Bohrer: fn für D{}
+Wendeplattenbohrer: Vc
+leer = VHM-Bohrer
+Wendeplattenbohrer: fn für D{}
+HSS-Co-Bohrer: Vc
+leer = geschätzt
+HSS-Co-Bohrer: fn für D10
+Wendeplattenfräser: Vc
+Wendeplattenfräser: fz
+Hochvorschub: Vc
+#95
+Hochvorschub: fz
+Hochvorschub: ap maximal
+Gewindebohrer: Vc
+Reibahle: Vc
+Reibahle: fn
+Bohrstange: Vc
+Bohrstange: fn
+Drehen mit Platte: Vc
+Drehen: Vorschub
+Drehen Schlichten: Vc
+#96
+Drehen Schlichten: Vorschub
+Speichern
+Werkstoff löschen
+Öffne einen Bildschirm und tippe oben auf den Stern.
+Zurück zum Start
+ISO-Programm
+Kopieren
+Maschinensprache
+Im Programm suchen (z. B. T{}, G{}, Z-)
+Vorherige
+#97
+Nächste
+Datei .nc
+Speichern unter...
+An die Maschine senden
+Behalten
+Mehrere Teile
+Prüfe das Programm immer in der Simulation oder ohne Werkstück, bevor du arbeitest.
+Programm prüfen
+Aus Foto lesen
+Wird selbst erkannt
+#98
+Programm (hier einfügen)
+{} Zeile
+Zu prüfendes Programm
+Rohteil und Spannpratzen (optional)
+Ecke unten links bei X{} Y{}
+Dicke des Rohteils
+Z{} ist die Oberseite
+Drehen: Rohteildurchmesser
+damit man den Abtrag sieht
+Drehen: Rohteillänge
+#99
+von der Stirnfläche bis zum Ende
+Drehen: Aufmaß vorne
+wie weit das Rohteil über Z{} steht (wenn leer: {})
+Fräsen: Teil steht aus dem Schraubstock
+Höhe über den Backen (leer = kein Schraubstock)
+Fräsen: Ø des Werkzeughalters
+Kollisionen mit der Auskragung aus der Werkzeugtabelle (leer = {})
+Drehen: Auskragung aus dem Futter
+wie weit das Rohteil aus den Backen steht (leer = kein Futter)
+Pratzen: X{} Y{} X{} Y{} Höhe, eine pro Zeile
+#100
+Höhe über Z{} des oberen Teils
+Fräserradius, falls nicht in der Tabelle
+für Korrektur G{}/G{} und Kollisionen
+Simulation
+Von oben
+Von vorne
+Optionen der Simulation
+Fräsermitte (G{}/G{})
+Radius
+Fräserradius
+#101
+Material: ja
+Simulation des Wegs
+Zeit pro Werkzeug: tippen, um dorthin zu springen
+Fortschritt der Simulation
+Bedienung der Simulation
+Zum Anfang
+Vorige Zeile
+Zeile
+Schritt zurück
+Pause
+#102
+Schritt vor
+Nächste Zeile
+Zum Ende
+Geschwindigkeit
+Echt
+Angenommenes Rohteil: {} x {} x {} mm, Oberseite bei Z{}. Trage die echten Maße beim Rohteil ein für eine genauere Prüfung.
+Geschätzte Zeit
+Arbeitsmaße (min / max)
+Gesamtweg X
+Gesamtweg Z
+#103
+Bearbeitung
+Keine Fehler gefunden
+Radiuskorrektur G{}: die Simulation zeigt die programmierte Kontur; die Fräsermitte sieht man mit dem Radius
+Listing
+Was das Programm macht
+Maximale Tiefe
+Bearbeiteter Bereich
+Bohrungen
+{} (mit den Festzyklen)
+Spindeldrehzahl
+#104
+{} - {} U/min
+Das Programm endet mit M2 oder M30
+Bearbeitungen, Zeile für Zeile
+Vorbereitung
+Zeilen {}{}
+Zeilen {}{} · {} m Bearbeitung
+Die Sätze erklären, was jede Zeile sagt: seltenere Codes können auf einer anderen Steuerung etwas anderes bedeuten. Immer mit dem Maschinenhandbuch prüfen.
+Ohne Nullpunkte, Korrekturen und Festzyklen der Drehmaschine: der Weg ist der im Programm geschriebene, auf Werkzeugmitte.
+{}D-Ansicht: ziehen zum Drehen, zwei Finger zum Vergrößern
+Ein Finger: drehen · zwei Finger: Zoom · Doppeltipp: zurücksetzen
+#105
+Werkzeugweg zeigen oder ausblenden
+Weg: ja
+Farben: nach Werkzeug
+In Zyklen Rückzug auf die Ausgangsebene; Festzyklus G{}: einfaches Bohren am Punkt X {}, Y {} (Grund Z {}, R-Ebene {}, F {}). (Bewegung {} von {})
+Daten des Teils
+Kunde
+Auftrag / Bestellung
+Menge
+zu fertigende Teile
+Zeichnung / Code
+#106
+z. B. {} x {} x {} oder D{} x {}
+Nullpunkt
+Lage des Nullpunkts (Skizze auf dem Blatt)
+Ecke unten links
+Ecke oben links
+Mitte des Teils
+Spannung
+Schraubstock, Backen, Vorrichtung...
+Überstand aus der Spannung
+wie weit das Teil aus Schraubstock oder Backen steht
+#107
+Etikett mit QR-Code
+Blatt teilen
+Vom Teil entfernen
++ Gespeichertes Programm verknüpfen
+Fotos
+Zu prüfende Maße
+Maß
+Nennmaß
+Name des Maßes {}
+Nennmaß {}
+#108
+Toleranz {}
+Maß entfernen
+Maß hinzufügen
+Toleranz: H{}, g{}, ±{} oder {} {}.
+Maße prüfen
+Teil löschen
+Maßprüfung
+gemessen
+Korrektur
+Prüfung speichern
+#109
+Kopie wiederherstellen
+Was hast du gemessen
+Drehen: Außendurchmesser
+Drehen: Innendurchmesser (Bohrung)
+Drehen: Länge ab Stirnfläche
+Fräsen: Außenkontur (G41/G42)
+Fräsen: Tasche oder Bohrung (G41/G42)
+Fräsen: Tiefe
+Maß der Zeichnung
+Gemessenes Maß
+#110
+Aktueller Verschleiß
+der Wert in der Maschine
+Der Fräser arbeitet
+Auf beiden Seiten
+Nur auf einer Seite
+D in der Maschine ist
+Radius
+Gib das Maß der Zeichnung ein.
+Wird der Zylinder konisch?
+Durchmesser nahe der Stirn
+#111
+Durchmesser zum Futter hin
+Abstand der Messungen
+Werkzeug gebrochen oder Maschine steht? Wähle Programm und Zeile: die App bereitet den Wiedereinstieg mit Werkzeug, Drehzahl, Nullpunkt und Anfahren vor.
+Vom Fräsprogramm eines Teils zum ganzen Tisch: jedes Werkzeug bearbeitet alle Teile, dann wird gewechselt.
+Ändert das ganze Programm auf einmal: Spiegeln, Verschieben, Drehen, Prozent von Drehzahl und Vorschub, Werkzeugnummer, N-Zeilen. Die App prüft, ob die Bewegungen stimmen.
+Preis pro Teil
+Gesamt
+€ für {}
+Selbstkosten
+€ pro Teil
+#112
+Rüsten
+Werkzeuge und Fremdarbeit
+Ausschuss
+Maschinenstunden
+Teile
+Zeiten und Mengen
+einmal für das ganze Los
+Stundensatz
+Zeit aus einem gespeicherten Programm nehmen
+Rundmaterial
+#113
+Rohr
+Flach / Block
+Innendurchmesser
+Breite
+Schlüsselweite
+mit Sägeschnitt und Aufmaß
+Materialpreis
+Weitere Kosten
+Werkzeugverschleiß
+Fremdarbeiten
+#114
+Behandlung, Schleifen...
+Erwarteter Ausschuss
+Aufschlag
+Gewinn und Gemeinkosten
+Schätzung zum Prüfen: Materialpreis und Stundensatz sind deine.
+Suche: vibriert, Grat, Gewindebohrer...
+Einstiche
+Die Ursachen stehen in Reihenfolge: probiere die erste, ändere immer nur eine Sache.
+Vibrationen beim Drehen
+Werkzeug steht zu weit heraus
+#115
+Auskragung kürzen: bei Stahl höchstens 3-mal die Schaftseite, bei Bohrstangen 4-mal den Durchmesser.
+Langes und dünnes Teil
+Über 3-mal den Durchmesser den Reitstock nehmen, über 10-mal auch die Lünette.
+Schnitttiefe kleiner als der Eckenradius
+Mindestens so tief schneiden wie der Radius oder eine Platte mit kleinerem Radius nehmen.
+Drehzahl im Resonanzbereich
+Drehzahl um 10-20% ändern (meist senken) und den Vorschub etwas erhöhen.
+Spitze nicht auf Mitte
+Schneide auf Achshöhe bringen und prüfen, ob der Plattensitz sauber und fest ist.
+Vibrationen beim Fräsen
+#116
+Fräser zu lang
+So kurz wie möglich spannen und den größten passenden Durchmesser nehmen: halbe Auskragung heißt etwa 8-mal weniger Durchbiegung.
+Zu großer seitlicher Eingriff
+Erst die seitliche Zustellung (ae) senken, dann die Tiefe, vor allem in den Taschenecken.
+Drehzahl um 10-20% ändern und den Vorschub pro Zahn gleich lassen.
+Vorschub zu niedrig
+Wenn der Zahn reibt statt schneidet, Vorschub pro Zahn bis zum Tabellenwert erhöhen.
+Teil oder Halter bewegt sich
+Schraubstock, Parallelen, saubere Spannzange und verschlissenen Fräser prüfen. Ein Fräser mit ungleicher Teilung hilft.
+Raue Oberfläche beim Drehen
+#117
+Vorschub zu hoch für diesen Radius
+Mit halbem Vorschub sinkt die Rauheit auf ein Viertel. Bei Radius 0,8 und Vorschub 0,15 ist die theoretische Rauheit etwa Ra 0,9.
+Material klebt an der Schneide
+Schnittgeschwindigkeit erhöhen, schärfere Platte nehmen und gut kühlen.
+Platte verschlissen
+Platte drehen oder wechseln: der Freiflächenverschleiß darf 0,3 mm nicht überschreiten.
+Der Span verkratzt das Teil
+Anderen Spanbrecher nehmen oder Vorschub etwas erhöhen, damit er bricht. Den Strahl auf die Schneide richten.
+Falsches Aufmaß
+Zum Schlichten ein gleichmäßiges Aufmaß lassen, 0,2 bis 0,5 mm auf den Radius.
+#118
+Raue Oberfläche beim Fräsen
+Fräser läuft unrund
+Mit der Messuhr prüfen: über 0,02 mm Spannzange und Kegel reinigen oder den Halter wechseln.
+Fräser verschlissen
+Einen neuen Fräser nur fürs Schlichten aufheben.
+Schlichten mit zu viel Aufmaß
+0,1-0,3 mm stehen lassen und in einem Schnitt im Gleichlauf fertigen.
+Vorschub pro Zahn zu hoch
+Beim Schlichten auf etwa die Hälfte des Schruppvorschubs gehen und die Schnittgeschwindigkeit erhöhen.
+Späne werden zweimal geschnitten
+#119
+Mit Luft oder Kühlmittel die Tasche sauber halten.
+Grat an den Kanten
+Schneide verschlissen
+Eine runde Schneide drückt das Material statt zu schneiden: zum Schlichten wechseln.
+Werkzeug tritt an der Kante aus
+An einer Seite ein- und ausfahren, die später bearbeitet wird, oder die Fase zuletzt machen.
+Gegenlauffräsen
+Beim Schlichten im Gleichlauf arbeiten.
+Bohrer tritt mit vollem Vorschub aus
+Auf den letzten Millimetern der Durchgangsbohrung den Vorschub halbieren.
+#120
+Weiches Material
+Scharfe, polierte Schneiden nehmen und eine Fase von 0,2-0,5 mm ins Programm setzen.
+Die Platte verschleißt schnell
+Schnittgeschwindigkeit zu hoch
+Die häufigste Ursache: um 15-20% senken, die Standzeit kann sich verdoppeln.
+Plattensorte ungeeignet
+Buchstabe auf der Schachtel prüfen: P Stahl, M Edelstahl, K Guss, N Aluminium, S Titan und Nickel, H gehärtet.
+Die Schneide reibt und wird heiß: nicht unter 0,05 mm/U gehen.
+Verfestigte Schicht
+Bei Edelstahl und Superlegierungen nicht reibend stehen bleiben und die Schnitttiefe variieren.
+#121
+Zu wenig oder unterbrochenes Kühlmittel
+Dauerstrahl direkt auf die Schneide oder gar keiner: mit Unterbrechungen entstehen feine Risse.
+Die Platte bröckelt oder bricht
+Unterbrochener Schnitt
+Zähere Sorte nehmen, Vorschub beim Eintritt senken und die Ecke mit größerem Radius verstärken.
+Vorschub oder Tiefe zu hoch
+Um 20-30% senken und den Bereich auf der Plattenschachtel prüfen.
+Sitz beschädigt oder schmutzig
+Sitz reinigen, Unterlegplatte wechseln und die Schraube, wenn sie gedehnt ist.
+Vibrationen
+#122
+Zuerst die Vibrationen beseitigen: sie lassen auch die zähesten Platten bröckeln.
+Eintritt mit vollem Vorschub
+Über Rampe oder Bogen eintreten oder den ersten Millimeter mit halbem Vorschub.
+Schnittgeschwindigkeit zu niedrig
+Erhöhen: Aufbauschneiden entstehen fast immer beim langsamen Arbeiten.
+Werkzeug zu stumpf
+Polierte Schneiden mit großem Spanwinkel nehmen.
+Falsche Beschichtung für Aluminium
+Für Aluminium unbeschichtete oder speziell beschichtete Werkzeuge nehmen, nicht die für Stahl mit Aluminium in der Schicht.
+Zu wenig Schmierung
+#123
+Emulsionskonzentration erhöhen (8-10%) oder Schneidöl nehmen.
+Langer Span wickelt sich auf
+Erhöhen: der Span wird dicker und bricht.
+Spanbrecher ungeeignet
+Bei kleinen Tiefen den Schlicht-Spanbrecher, bei großen den Schrupp-Spanbrecher nehmen.
+Tiefe erhöhen oder kleineren Radius nehmen.
+Weiches Material oder Edelstahl
+Schnitt mit kurzen Pausen oder wechselndem Vorschub unterbrechen. Spindel stoppen, bevor du das Knäuel entfernst, nie mit den Händen.
+Bohrung schief oder zu groß
+Zentrierung fehlt
+#124
+Mit gleichem oder größerem Winkel als dem des Bohrers zentrieren.
+Bohrer schlecht geschliffen oder verschlissen
+Beide Schneiden müssen gleich sein: arbeitet eine mehr, wird die Bohrung zu groß.
+Bohrer läuft unrund
+Spannzange prüfen: höchstens 0,02 mm am VHM-Bohrer.
+Bohrer zu lang
+Den kürzesten möglichen Bohrer nehmen. Bei Bohrungen über 5 Durchmesser zuerst eine Pilotbohrung.
+Schräge Fläche
+Die Stelle vor dem Bohren mit einem Fräser planen.
+Der Bohrer bricht oder quietscht

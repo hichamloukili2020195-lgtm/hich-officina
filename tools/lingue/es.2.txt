@@ -1,0 +1,374 @@
+#50
+La app hace una al día: para poder volver atrás
+Los cálculos comparados con valores conocidos
+Datos
+Modificar velocidad de corte y avances
+Herramientas, macros y materiales (también para Hich-CAM)
+Uso, responsabilidad y datos
+Escribe qué falla: el correo sale con versión y pantalla
+Exportar mis datos
+Hich-Officina {}.{} · funciona también sin conexión. Los datos quedan en este teléfono. Los valores de corte son de partida: comprueba siempre los programas antes de trabajar.
+Simular
+#51
+Modificar
+¿Listo para la máquina?
+Bruto X
+Bruto Y
+Real x{}
+Herramientas
+Control del programa
+Mecanizados
+T{} fresado
+Fin
+#52
+Corta en línea recta hasta {*}
+{*} con avance {} mm/min
+Compartir la tabla
+1 programa
+{} fotos
+Nueva pieza
+Ninguna pieza coincide.
+Tolerancia
+Tiempo por pieza
+con carga y descarga
+#53
+Espesor
+{*}, desviación inferior
+{*}, núcleo de la tuerca
+Diámetro del bruto
+Crear el programa
+Gira la pantalla
+Arco
+Cilindro Ø{} largo {}
+Eliminar Rectángulo {}
+Eliminar Círculo {}
+#54
+Longitud X
+Anchura Y
+Agujeros {}
+Cajera {}
+Son los significados más comunes de los controles ISO: en cada máquina vale su manual. La primera vez prueba siempre en vacío.
+De la pieza al programa en {} pasos: bruto, forma, mecanizados, programa
+CAD fresa libre
+Perfiles, agujeros, cajeras y ranuras con el dedo; el programa y la simulación
+Dibujar un perfil (torno)
+CAD torno libre
+#55
+Con el dedo en la pantalla, con la vista {}D de la pieza
+Foto del plano: las cotas leídas y confirmadas se convierten en la pieza y el programa
+Ciclo de trabajo
+De la pieza (o de las cotas de un plano) al mecanizado completo
+Programa ISO a mano
+Fresado, taladrado y torneado con vista previa
+Modelos listos y macros personales con parámetros
+Controlar y simular un programa
+De una foto de la pantalla, de un archivo o pegado: errores, recorrido, tiempo
+Reanudar a mitad de programa
+#56
+Herramienta rota o máquina parada: herramienta, giro, origen y aproximación ya listos
+De una pieza a toda la mesa: rejilla o varios orígenes, un solo cambio por herramienta
+Reflejar, mover, girar, giro y avances en %, número de herramienta, líneas N
+Los programas guardados en este teléfono
+Ejemplos
+Programas de ejemplo para abrir y modificar
+Qué hace cada código, fresa y torno, con el ejemplo para simular
+Giro y avances por herramienta y material, roscas, peso...
+De la medida encontrada al valor para escribir en la máquina, X Z D H y conicidad
+Material, tiempo, preparación y precio por cantidad
+#57
+Vibraciones, rebaba, rugosidad, plaquitas y machos rotos: causas y qué probar
+ISO {}: agujeros, ejes, juego e interferencia
+Tablas y roscas
+Roscas, tolerancias, rugosidad, pulgadas
+Mide un lado inclinado y encuentra la fresa ({}°, {}°...)
+Velocidad de corte y avances por material
+Hoja de preparación, notas, fotos y control de medidas
+Contador de piezas y filos
+Cuenta las piezas de la serie y avisa cuándo cambiar el filo
+Tus herramientas: número T, diámetro, longitud, filos
+#58
+Las pantallas que has marcado con la estrella
+Cada función en pocos pasos, imprimible en PDF
+Cálculos y programas CNC
+Buscar: M{}, H{} {}, {}, G{}, T{}...
+Cálculo rápido de velocidad de corte y avance
+Velocidad de corte y avance
+Abrir la calculadora completa
+Completa
+Diámetros comunes
+Número de filos
+#59
+avance mm/min
+Valores de partida: adáptalos a la máquina y a la sujeción.
+Trabajo guiado, CAD, programa
+Simular, reanudar, guardados, códigos G y M
+Giro, tolerancias, correctores, soluciones
+Piezas, herramientas, favoritos, guía
+Ajuste
+H{}/g{} con juego preciso
+H{}/h{} deslizante
+H{}/f{} giratorio
+#60
+H{}/f{} giratorio amplio
+H{}/js{} incierto
+H{}/k{} incierto (bloqueado)
+H{}/m{} ligeramente forzado
+H{}/n{} forzado
+H{}/p{} a presión
+H{}/r{} a presión fuerte
+H{}/s{} en caliente
+H{}/d{} con mucho juego
+Elegir agujero y eje
+#61
+Clase del agujero
+Clase del eje
+Otra clase
+cualquier grado de IT{} a IT{}, ej. H{}, h{}, D{}: vale esta
+Medida tomada
+del agujero, o de la clase escrita arriba
+Campo de tolerancia del agujero
+Agujero {*}
+Eje g{}
+Juego
+#62
+Zonas de tolerancia
+Para un ajuste con juego se usan H{}/g{} o similares.
+Secuencia
+Vista previa del recorrido
+Vista de la pieza: azul trabajo, discontinua rápido.
+Estrategia
+Planeado
+Contorneado exterior
+Perfil libre (G{}/G{})
+Cajera circular en hélice
+#63
+Rosca con fresa
+De la tabla de herramientas
+— elige de la tabla —
+Fresa metal duro desbaste
+Fresa metal duro acabado
+Longitud pieza X
+Anchura pieza Y
+Sobremetal a quitar
+Datos de corte y programa
+según el material, se puede cambiar
+#64
+Avance por diente fz
+Profundidad de pasada ap
+Número herramienta T
+Número programa O
+Velocidad husillo S
+{} pasadas por nivel, paso lateral {} mm. Origen en la esquina inferior izquierda.
+Generar programa ISO
+Añadir a la secuencia
+nominal para el macho
+parte cilíndrica
+#65
+Añadir el cono de la punta
+Posición de los agujeros
+Paso en X
+Paso en Y
+Coordenadas, una por línea: X Y
+Ciclo
+Automático
+G{} taladrado
+G{} con pausa
+G{} con picoteo
+#66
+G{} rompeviruta
+G{} roscado con macho
+G{} escariado
+G{} mandrinado
+Picoteo Q
+Avance por vuelta
+{} agujeros con {*}, plano R{}, retorno al plano inicial (G98).
+{} agujeros {*}
+Agujero completo
+Sección de media pieza: azul trabajo, discontinua rápido.
+#67
+Desbaste exterior
+Perfil libre exterior
+Desbaste interior
+Refrentado
+Ranura
+Tronzado
+Taladrado en el eje
+Rosca exterior
+Rosca interior
+Diámetro bruto
+#68
+Diámetro acabado
+Longitud desde Z{}
+Pasada (en el radio)
+Sobremetal X (diám.)
+Sobremetal Z
+Pasada de acabado
+Avance de acabado
+Chaflán {}° en la cara
+Ciclo fijo de la máquina
+vacío = ajustes
+#69
+Giro al diámetro de trabajo
+Giro limitado al máximo de los ajustes: la Vc real es más baja.
+{} pasadas de desbaste.
+Sin compensación del radio de la punta: en chaflanes y conos la cota sale desplazada por el radio.
+F{} mm/vuelta
+máx {} rpm
+Vista previa de la secuencia
+Ningún mecanizado.
+En Fresado o Taladrado pulsa
+; en Taladrado está también
+#70
+(punto, broca, chaflán, macho o escariador).
+Orden de taller: planeado, puntos, brocas de plaquitas, taladros, lamados, agujeros con fresa, escariados, chaflán de entrada y roscado, chaflanes, perfiles. La misma herramienta seguida no hace el cambio; un macho o un escariador antes de su taladro previo no se acepta.
+Modelos
+Ninguna macro personal.
+Crea la tuya o parte de un modelo.
+Crear macro personalizada
+La macro se llama con
+y el número del subprograma; cada letra pasada llega como variable: A=#{} B=#{} C=#{} I=#{} J=#{} K=#{} D=#{} E=#{} F=#{} H=#{} M=#{} Q=#{} R=#{} S=#{} T=#{} U=#{} V=#{} W=#{} X=#{} Y=#{} Z=#{}. Comprueba que tu máquina tenga macros con variables.
+Taladrado profundo
+O{} · Taladrado con picoteo, salida completa y descarga de viruta, avance que baja con la profundidad.
+#71
+Cajera circular
+O{} · Cajera redonda en espiral de círculos, del centro al borde, por pasadas en Z.
+Centrado de agujero
+O{} · Encuentra el centro de un agujero con el palpador: toca en X+ X- Y+ Y- y escribe el centro en el origen elegido.
+Cambio de herramienta seguro
+O{} · Lleva Z arriba, para husillo y refrigerante, cambia la herramienta y llama a la corrección de longitud.
+Pausa condicional
+O{} · Para el programa cada N piezas (control de medida o cambio de plaquita) contando en la variable elegida.
+Ranurado por pasadas
+O{} · Ranura recta en X desde el punto actual, por pasadas en Z de ida y vuelta.
+#72
+Medida con palpador
+Toca en Z en el punto X Y actual, compara con la cota y la tolerancia, escribe el error en la variable elegida.
+Piezas en serie con contador
+Repite el programa de la pieza para todo el lote, para en el cambio de pieza y cuenta en la variable elegida.
+Rejilla de piezas en varios orígenes
+O{} · Ejecuta el mismo programa en varias piezas montadas, una por origen desde G{} en adelante.
+Creación de macro
+Nombre de la macro
+Número de subprograma
+O y P de la llamada
+#73
+Parámetros
+Letra
+Letra {}
+Descripción {}
+Valor {}
+Quitar parámetro
+Añadir parámetro
+Subprograma
+Líneas del subprograma (sin la línea O)
+Llamada
+#74
+Simular con estos valores
+Vista previa
+Guardar macro
+{} líneas
+Líneas del subprograma
+Planeado de bloque
+Aluminio, fresa de planear D{}
+Contorneado de pieza
+C{}, fresa D{} con acabado
+AISI {}, fresa D{}, rampa a {}°
+#75
+El ejemplo se abre en Nuevo programa ISO: cambia las medidas y genera el programa.
+Brida: 6 agujeros en círculo
+Broca de metal duro D9, ciclo automático
+Escariador, ciclo G85
+Agujero profundo con plaquitas
+Broca de plaquitas D25
+Eje con chaflán
+Desbaste y acabado D{} a D{}
+Rosca {*}
+Rosca exterior en {} pasadas
+#76
+Casquillo: agujero y mandrinado
+Taladrado D{} e interior a D{}
+Ranura de salida
+Ranura ancha {} con herramienta de {}
+Los programas quedan solo en este teléfono. Para tenerlos seguros usa Compartir o Archivo .nc.
+Alojamientos de tornillos
+Chavetas
+Anillos elásticos
+Durezas
+Equivalencias de materiales
+#77
+Conos
+Lenguajes de máquina
+Buscar: M{}, {}/{}, G {}/{}, Tr {}…
+Buscar una rosca
+Métrica M
+Métrica fina MF
+Gas G (cilíndrica)
+Gas R / Rc cónica
+Trapecial Tr
+Perfil {}°
+#78
+ISO {}, paso grueso. Taladro previo = D - P. El macho de laminación usa un agujero mayor (D - {} P).
+Ø nominal
+Taladro previo
+Laminación
+d{} medio
+D{} tuerca
+d{} tornillo
+{} medidas · cotas en mm · valores teóricos de base: vale la tabla del fabricante del macho o de la herramienta.
+Lamado y avellanado
+Agujero pasante
+#79
+Estrecho … ancho
+Lamado
+Cabeza cilíndrica
+alta {}
+Avellanado 90°
+Taladro previo del macho
+Lamado para tornillos de cabeza cilíndrica con hexágono interior, sin arandela. El avellanado es el diámetro teórico: con él la cabeza queda a ras o apenas por debajo.
+Tornillo
+Estrecho
+Medio
+#80
+Ancho
+Lamado Ø
+Avellanado Ø
+Diámetro del eje
+Chavetero
+Chaveta
+Chavetero en el eje t1
+Chavetero en el cubo t2
+Del fondo del chavetero al lado opuesto
+En el cubo, agujero más chavetero
+#81
+Baja después de la marca
+Ancho eje N9
+Ancho cubo JS9
+Fija P9
+Baja después de la marca: baja despacio hasta que la fresa marque todo el ancho del chavetero, pon a cero y baja esta cota. Vale para la fresa del mismo ancho que el chavetero, centrada en el eje.
+Eje
+t1 eje
+t2 cubo
+En eje
+En un agujero
+#82
+Diámetro del eje o del agujero
+Ranura del anillo elástico
+Diámetro de la ranura
+Ancho de la ranura
+Profundidad en el radio
+Espesor del anillo
+Anillos de tipo normal. El flanco que soporta la carga debe tener arista viva y ser perpendicular al eje.
+Ranura Ø
+Ancho m
+Anillo
+#83
+Tol. Ø
+Escala que conoces
+Valor de la dureza
+MPa aprox.
+Conversiones
+orientativas para aceros
+(de {} a {} HRC); HB solo hasta {} HRC; la resistencia es de unas {} x HB. No vale para aluminio, latón, fundición o inox templado: ahí hace falta el certificado del material.
+Buscar: C{}, {}, {}, aluminio...
+Buscar un material
+Familia

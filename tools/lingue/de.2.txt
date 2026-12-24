@@ -1,0 +1,374 @@
+#50
+Die App macht täglich eine: zum Zurückgehen
+Die Berechnungen im Vergleich mit bekannten Werten
+Daten
+Schnittgeschwindigkeit und Vorschübe ändern
+Werkzeuge, Makros und Werkstoffe (auch für Hich-CAM)
+Nutzung, Haftung und Daten
+Schreib, was nicht geht: die E-Mail enthält Version und Bildschirm
+Meine Daten exportieren
+Hich-Officina {}.{} · funktioniert auch ohne Netz. Die Daten bleiben auf diesem Handy. Die Schnittwerte sind Startwerte: Programme vor der Arbeit immer prüfen.
+Simulieren
+#51
+Ändern
+Bereit für die Maschine?
+Rohteil X
+Rohteil Y
+Echt x{}
+Werkzeuge
+Programmprüfung
+Bearbeitungen
+T{} Fräsen
+Ende
+#52
+Schneidet gerade bis {*}
+{*} mit Vorschub {} mm/min
+Tabelle teilen
+1 Programm
+{} Fotos
+Neues Teil
+Kein Teil passt.
+Toleranz
+Zeit pro Teil
+mit Laden und Entladen
+#53
+Dicke
+{*}, unteres Abmaß
+{*}, Kerndurchmesser Mutter
+Rohteildurchmesser
+Programm erstellen
+Bildschirm drehen
+Bogen
+Zylinder Ø{} Länge {}
+Rechteck {} löschen
+Kreis {} löschen
+#54
+Länge X
+Breite Y
+Bohrungen {}
+Tasche {}
+Das sind die üblichsten Bedeutungen der ISO-Steuerungen: für jede Maschine gilt ihr Handbuch. Beim ersten Mal immer ohne Werkstück testen.
+Vom Teil zum Programm in {} Schritten: Rohteil, Form, Bearbeitungen, Programm
+Freies Fräs-CAD
+Konturen, Bohrungen, Taschen und Langlöcher mit dem Finger; Programm und Simulation
+Profil zeichnen (Drehen)
+Freies Dreh-CAD
+#55
+Mit dem Finger am Bildschirm, mit {}D-Ansicht des Teils
+Foto der Zeichnung: gelesene und bestätigte Maße werden Teil und Programm
+Arbeitsplan
+Vom Teil (oder den Maßen einer Zeichnung) zur kompletten Bearbeitung
+ISO-Programm von Hand
+Fräsen, Bohren und Drehen mit Vorschau
+Fertige Vorlagen und eigene Makros mit Parametern
+Programm prüfen und simulieren
+Vom Foto des Bildschirms, aus einer Datei oder eingefügt: Fehler, Weg, Zeit
+Mitten im Programm wieder einsteigen
+#56
+Werkzeug gebrochen oder Maschine steht: Werkzeug, Drehzahl, Nullpunkt und Anfahren fertig
+Von einem Teil zum ganzen Tisch: Raster oder mehrere Nullpunkte, ein Wechsel pro Werkzeug
+Spiegeln, verschieben, drehen, Drehzahl und Vorschub in %, Werkzeugnummer, N-Zeilen
+Die auf diesem Handy gespeicherten Programme
+Beispiele
+Beispielprogramme zum Öffnen und Ändern
+Was jeder Code macht, Fräsen und Drehen, mit Beispiel zum Simulieren
+Drehzahl und Vorschub nach Werkzeug und Werkstoff, Gewinde, Gewicht...
+Vom gemessenen Maß zum Wert für die Maschine, X Z D H und Konizität
+Material, Zeit, Rüsten und Preis nach Menge
+#57
+Vibrationen, Grat, Rauheit, gebrochene Platten und Bohrer: Ursachen und was man probiert
+ISO {}: Bohrungen, Wellen, Spiel und Übermaß
+Tabellen und Gewinde
+Gewinde, Toleranzen, Rauheit, Zoll
+Miss eine schräge Seite und finde den Fräser ({}°, {}°...)
+Schnittgeschwindigkeit und Vorschub je Werkstoff
+Einrichteblatt, Notizen, Fotos und Maßkontrolle
+Teilezähler und Schneiden
+Zählt die Teile der Serie und meldet, wann die Schneide zu wechseln ist
+Deine Werkzeuge: T-Nummer, Durchmesser, Länge, Schneiden
+#58
+Die mit dem Stern markierten Bildschirme
+Jede Funktion in wenigen Schritten, als PDF druckbar
+CNC-Berechnungen und Programme
+Suche: M{}, H{} {}, {}, G{}, T{}...
+Schnelle Berechnung von Schnittgeschwindigkeit und Vorschub
+Schnittgeschwindigkeit und Vorschub
+Vollständigen Rechner öffnen
+Vollständig
+Übliche Durchmesser
+Anzahl Schneiden
+#59
+Vorschub mm/min
+Startwerte: an Maschine und Spannung anpassen.
+Geführte Arbeit, CAD, Programm
+Simulieren, wieder einsteigen, Gespeicherte, G- und M-Codes
+Drehzahl, Toleranzen, Korrekturen, Abhilfe
+Teile, Werkzeuge, Favoriten, Anleitung
+Passung
+H{}/g{} mit engem Spiel
+H{}/h{} Gleitsitz
+H{}/f{} Laufsitz
+#60
+H{}/f{} weiter Laufsitz
+H{}/js{} Übergangspassung
+H{}/k{} Übergangspassung (fest)
+H{}/m{} leicht gepresst
+H{}/n{} gepresst
+H{}/p{} Presssitz
+H{}/r{} fester Presssitz
+H{}/s{} Schrumpfsitz
+H{}/d{} mit viel Spiel
+Bohrung und Welle wählen
+#61
+Klasse der Bohrung
+Klasse der Welle
+Andere Klasse
+jeder Grad von IT{} bis IT{}, z. B. H{}, h{}, D{}: diese gilt
+Gemessenes Maß
+der Bohrung oder der oben geschriebenen Klasse
+Toleranzfeld der Bohrung
+Bohrung {*}
+Welle g{}
+Spiel
+#62
+Toleranzfelder
+Für eine Spielpassung nimmt man H{}/g{} oder ähnliche.
+Ablauf
+Vorschau des Wegs
+Ansicht des Teils: blau Bearbeitung, gestrichelt Eilgang.
+Strategie
+Planfräsen
+Außenkontur
+Freie Kontur (G{}/G{})
+Kreistasche in Helix
+#63
+Gewindefräsen
+Aus der Werkzeugtabelle
+— aus der Tabelle wählen —
+VHM-Fräser Schruppen
+VHM-Fräser Schlichten
+Teillänge X
+Teilbreite Y
+Abzutragendes Aufmaß
+Schnittdaten und Programm
+aus dem Werkstoff, änderbar
+#64
+Vorschub pro Zahn fz
+Zustelltiefe ap
+Werkzeugnummer T
+Programmnummer O
+Spindeldrehzahl S
+{} Schnitte pro Ebene, seitliche Zustellung {} mm. Nullpunkt an der Ecke unten links.
+ISO-Programm erzeugen
+Zum Ablauf hinzufügen
+Nennmaß für den Gewindebohrer
+zylindrischer Teil
+#65
+Bohrspitze dazurechnen
+Lage der Bohrungen
+Teilung in X
+Teilung in Y
+Koordinaten, eine pro Zeile: X Y
+Zyklus
+Automatisch
+G{} Bohren
+G{} mit Verweilzeit
+G{} Tieflochbohren
+#66
+G{} Spanbruch
+G{} Gewindebohren
+G{} Reiben
+G{} Ausdrehen
+Zustellung Q
+Vorschub pro Umdrehung
+{} Bohrungen mit {*}, R-Ebene {}, Rückzug auf die Ausgangsebene (G98).
+{} Bohrungen {*}
+Komplette Bohrung
+Schnitt des halben Teils: blau Bearbeitung, gestrichelt Eilgang.
+#67
+Schruppen außen
+Freies Profil außen
+Schruppen innen
+Plandrehen
+Einstich
+Abstechen
+Bohren in der Achse
+Außengewinde
+Innengewinde
+Rohdurchmesser
+#68
+Fertigdurchmesser
+Länge ab Z{}
+Zustellung (auf den Radius)
+Aufmaß X (Durchm.)
+Aufmaß Z
+Schlichtschnitt
+Schlichtvorschub
+Fase {}° am Ende
+Festzyklus der Maschine
+leer = Einstellungen
+#69
+Drehzahl am Arbeitsdurchmesser
+Drehzahl auf das Maximum der Einstellungen begrenzt: die echte Vc ist niedriger.
+{} Schruppschnitte.
+Ohne Schneidenradiuskorrektur: an Fasen und Kegeln weicht das Maß um den Radius ab.
+F{} mm/U
+max. {} U/min
+Vorschau des Ablaufs
+Keine Bearbeitung.
+Unter Fräsen oder Bohren drücke
+; unter Bohren gibt es auch
+#70
+(Zentrierer, Bohrer, Fase, Gewindebohrer oder Reibahle).
+Werkstattreihenfolge: Planen, Zentrieren, Wendeplattenbohrer, Bohren, Senkungen, gefräste Bohrungen, Reiben, Ansenken und Gewindebohren, Fasen, Konturen. Dasselbe Werkzeug nacheinander wird nicht gewechselt; ein Gewindebohrer oder eine Reibahle vor dem Kernloch wird nicht angenommen.
+Vorlagen
+Kein eigenes Makro.
+Erstelle dein eigenes oder nimm eine Vorlage.
+Eigenes Makro erstellen
+Das Makro wird aufgerufen mit
+und der Nummer des Unterprogramms; jeder übergebene Buchstabe kommt als Variable an: A=#{} B=#{} C=#{} I=#{} J=#{} K=#{} D=#{} E=#{} F=#{} H=#{} M=#{} Q=#{} R=#{} S=#{} T=#{} U=#{} V=#{} W=#{} X=#{} Y=#{} Z=#{}. Prüfe, ob deine Maschine Makros mit Variablen hat.
+Tieflochbohren
+O{} · Tieflochbohren mit vollem Rückzug und Spanabfuhr, Vorschub sinkt mit der Tiefe.
+#71
+Kreistasche
+O{} · Runde Tasche in Kreisspirale, von der Mitte zum Rand, in Z-Zustellungen.
+Bohrungsmitte finden
+O{} · Findet die Mitte einer Bohrung mit dem Taster: tastet X+ X- Y+ Y- an und schreibt die Mitte in den gewählten Nullpunkt.
+Sicherer Werkzeugwechsel
+O{} · Fährt Z hoch, stoppt Spindel und Kühlmittel, wechselt das Werkzeug und ruft die Längenkorrektur auf.
+Bedingte Pause
+O{} · Stoppt das Programm alle N Teile (Maßkontrolle oder Plattenwechsel) und zählt in der gewählten Variable.
+Nut in Zustellungen
+O{} · Gerade Nut in X ab dem aktuellen Punkt, in Z-Zustellungen hin und zurück.
+#72
+Messen mit Taster
+Tastet in Z am aktuellen Punkt X Y an, vergleicht mit Maß und Toleranz, schreibt den Fehler in die gewählte Variable.
+Serienteile mit Zähler
+Wiederholt das Teileprogramm für das ganze Los, stoppt zum Teilewechsel und zählt in der gewählten Variable.
+Raster von Teilen auf mehreren Nullpunkten
+O{} · Führt dasselbe Programm auf mehreren gespannten Teilen aus, eines pro Nullpunkt ab G{}.
+Makro erstellen
+Makroname
+Nummer des Unterprogramms
+O und P des Aufrufs
+#73
+Parameter
+Buchstabe
+Buchstabe {}
+Beschreibung {}
+Wert {}
+Parameter entfernen
+Parameter hinzufügen
+Unterprogramm
+Zeilen des Unterprogramms (ohne die O-Zeile)
+Aufruf
+#74
+Mit diesen Werten simulieren
+Vorschau
+Makro speichern
+{} Zeilen
+Zeilen des Unterprogramms
+Block planfräsen
+Aluminium, Planfräser D{}
+Kontur eines Teils
+C{}, Fräser D{} mit Schlichten
+AISI {}, Fräser D{}, Rampe {}°
+#75
+Das Beispiel öffnet sich unter Neues ISO-Programm: Maße ändern und Programm erzeugen.
+Flansch: 6 Bohrungen auf Kreis
+VHM-Bohrer D9, automatischer Zyklus
+Reibahle, Zyklus G85
+Tiefe Bohrung mit Wendeplatten
+Wendeplattenbohrer D25
+Welle mit Fase
+Schruppen und Schlichten D{} auf D{}
+Gewinde {*}
+Außengewinde in {} Schnitten
+#76
+Buchse: Bohren und Ausdrehen
+Bohren D{} und innen auf D{}
+Freistich
+Einstich breit {} mit Werkzeug {}
+Die Programme bleiben nur auf diesem Handy. Zum Sichern nutze Teilen oder Datei .nc.
+Schraubensenkungen
+Passfedern
+Sicherungsringe
+Härten
+Werkstoffvergleich
+#77
+Kegel
+Maschinensprachen
+Suche: M{}, {}/{}, G {}/{}, Tr {}…
+Gewinde suchen
+Metrisch M
+Metrisch fein MF
+Rohrgewinde G (zylindrisch)
+Rohrgewinde R / Rc kegelig
+Trapez Tr
+Profil {}°
+#78
+ISO {}, Regelgewinde. Kernloch = D - P. Der Gewindeformer braucht eine größere Bohrung (D - {} P).
+Ø Nennmaß
+Kernloch
+Formen
+d{} Flanke
+D{} Mutter
+d{} Schraube
+{} Größen · Maße in mm · theoretische Grundwerte: es gilt die Tabelle des Herstellers von Gewindebohrer oder Werkzeug.
+Senkungen
+Durchgangsbohrung
+#79
+Eng … weit
+Flachsenkung
+Zylinderkopf
+Höhe {}
+Senkung 90°
+Kernloch des Gewindebohrers
+Flachsenkung für Zylinderschrauben mit Innensechskant, ohne Scheibe. Die Senkung ist der theoretische Durchmesser: damit sitzt der Kopf bündig oder knapp darunter.
+Schraube
+Eng
+Mittel
+#80
+Weit
+Flachsenkung Ø
+Senkung Ø
+Wellendurchmesser
+Passfedernut
+Passfeder
+Nut in der Welle t1
+Nut in der Nabe t2
+Vom Nutgrund zur Gegenseite
+In der Nabe, Bohrung plus Nut
+#81
+Nach dem Ankratzen tiefer
+Breite Welle N9
+Breite Nabe JS9
+Fest P9
+Nach dem Ankratzen tiefer: langsam zustellen, bis der Fräser die ganze Nutbreite markiert, nullen und um dieses Maß tiefer gehen. Gilt für einen Fräser in Nutbreite, mittig zur Welle.
+Welle
+t1 Welle
+t2 Nabe
+Auf Welle
+In einer Bohrung
+#82
+Durchmesser der Welle oder Bohrung
+Nut des Sicherungsrings
+Nutdurchmesser
+Nutbreite
+Tiefe auf den Radius
+Ringdicke
+Ringe in Normalausführung. Die belastete Flanke muss scharfkantig und rechtwinklig zur Achse sein.
+Nut Ø
+Breite m
+Ring
+#83
+Tol. Ø
+Bekannte Skala
+Härtewert
+MPa ca.
+Umrechnungen
+Richtwerte für Stähle
+(von {} bis {} HRC); HB nur bis {} HRC; die Festigkeit beträgt etwa {} x HB. Gilt nicht für Aluminium, Messing, Guss oder gehärteten Edelstahl: dort braucht es das Werkstoffzeugnis.
+Suche: C{}, {}, {}, Aluminium...
+Werkstoff suchen
+Familie

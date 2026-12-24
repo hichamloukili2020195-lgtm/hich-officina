@@ -57,6 +57,7 @@
   /** Numero da leggere: virgola della lingua, senza il punto delle migliaia (in officina 22.932 si legge 22,932). */
   function fmt(x, dec) {
     if (x === null || x === undefined || !isFinite(x)) return '—';
+    if (Math.abs(x) >= 1e12) return '—';   // nessuna misura o costo vero e cosi grande: una virgola dimenticata
     return Number(x).toLocaleString(window.Lingua ? window.Lingua.locale() : 'it-IT', { minimumFractionDigits: 0, maximumFractionDigits: dec == null ? 2 : dec, useGrouping: false });
   }
   const arrot = (x, d) => Math.round(x * Math.pow(10, d)) / Math.pow(10, d);

@@ -11,7 +11,7 @@ if (!parte) {
   const { chromium } = require('playwright');
   const tipi = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webmanifest': 'application/manifest+json' };
   const server = http.createServer((q, r) => { const f = path.join(radice, decodeURIComponent(q.url.split('?')[0])); if (!f.startsWith(radice) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': tipi[path.extname(f)] || 'text/plain' }); fs.createReadStream(f).pipe(r); });
-  const VALORI = ['0', '-1', '1e9', '999999999', '0,0000001', '1e400', '12345678901234567890', '-99999', 'abc', '1/0'];
+  const VALORI = process.env.ESTREMI_TUTTI ? ['0', '-1', '1e9', '999999999', '0,0000001', '1e400', '12345678901234567890', '-99999', 'abc', '1/0'] : ['1e9', '0'];   // tutti i valori: ESTREMI_TUTTI=1 (un quarto d'ora)
   (async () => {
     await new Promise(ok => server.listen(0, ok));
     const url = 'http://127.0.0.1:' + server.address().port + '/app.html', b = await chromium.launch();
@@ -57,9 +57,9 @@ if (!parte) {
               // anche il tasto principale della schermata (calcola, crea il programma, simula)
               const B = [...document.querySelectorAll('#schermo button.pul:not(.sec):not(.peric)')].filter(e => e.offsetWidth && !e.disabled && !/copia|condividi|foto|pdf|stampa|salva|elimina|svuota/i.test(e.textContent)), qui = location.hash; if (B[0]) B[0].click();
               return new Promise(k => setTimeout(() => {
-                const s = document.querySelector('#schermo'), out = [], t = s.innerText || '', x = /[^\n]*(\bNaN\b|\bundefined\b|\[object |\bInfinity\b|∞|\de[+-]?\d\d)[^\n]*/.exec(t); if (x) out.push('testo: ' + x[0].slice(0, 120));
+                const s = document.querySelector('#schermo'), out = [], t = (s.innerText || '').split(v).join('…'), x = /[^\n]*(\bNaN\b|\bundefined\b|\[object |\bInfinity\b|∞|\de[+-]?\d\d)[^\n]*/.exec(t); if (x) out.push('testo: ' + x[0].slice(0, 120));
                 const e = s.querySelector('.errore'); if (e && /Errore in questa/.test(e.textContent)) out.push('schermata: ' + e.textContent.slice(0, 160));
-                if (document.documentElement.scrollWidth > innerWidth + 2) out.push('scorre in orizzontale');
+                if (document.documentElement.scrollWidth > innerWidth + 2) { const g = [...s.querySelectorAll('*')].filter(e => e.getBoundingClientRect().right > innerWidth + 2).pop(); out.push('scorre in orizzontale: ' + (g ? g.tagName + '.' + g.className + ' ' + g.textContent.slice(0, 40) : '')); }
                 const cambiata = location.hash !== qui; if (!cambiata) { const N = L(); vecchi.forEach((w, k) => { if ((tutti || k === i) && N[k]) metti(N[k], w); }); }
                 document.querySelectorAll('.velo').forEach(e => e.remove());
                 k({ nome, out, cambiata, campi: L().length });

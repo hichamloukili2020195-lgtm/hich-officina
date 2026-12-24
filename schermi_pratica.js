@@ -198,7 +198,7 @@
     render(m) {
       const v = A.sezione('costo'), pan = el('div', { class: 'pannello' }), p2 = el('div', { class: 'pannello' }), p3 = el('div', { class: 'pannello' }), esito = el('div', { id: 'cos-esito' });
       if (v.oraria === undefined) v.oraria = String(A.imp().costoOra || 60);
-      const eu = x => x.toLocaleString(window.Lingua ? window.Lingua.locale() : 'it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: false }), euro = x => eu(x) + ' €';
+      const eu = x => (Math.abs(x) >= 1e12 ? '—' : x.toLocaleString(window.Lingua ? window.Lingua.locale() : 'it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: false })), euro = x => eu(x) + ' €';
       const conti = () => {
         const n = A.numeri(v), kg = O.peso(v.forma || 'tondo', n, n.rho), c = Object.assign({}, v, { kg });
         return { kg, c, r: O.preventivo(c, v.pezzi) };

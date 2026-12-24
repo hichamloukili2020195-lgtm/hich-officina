@@ -1,0 +1,374 @@
+#50
+L'appli en fait une par jour : pour revenir en arrière
+Les calculs comparés à des valeurs connues
+Données
+Modifier vitesses de coupe et avances
+Outils, macros et matériaux (aussi pour Hich-CAM)
+Utilisation, responsabilité et données
+Écris ce qui ne va pas : l'e-mail part avec la version et l'écran
+Exporter mes données
+Hich-Officina {}.{} · fonctionne aussi hors ligne. Les données restent sur ce téléphone. Les valeurs de coupe sont des valeurs de départ : vérifie toujours les programmes avant d'usiner.
+Simuler
+#51
+Modifier
+Prêt pour la machine ?
+Brut X
+Brut Y
+Réel x{}
+Outils
+Contrôle du programme
+Usinages
+T{} fraisage
+Fin
+#52
+Coupe en ligne droite jusqu'à {*}
+{*} avec avance {} mm/min
+Partager la table
+1 programme
+{} photos
+Nouvelle pièce
+Aucune pièce ne correspond.
+Tolérance
+Temps par pièce
+avec chargement et déchargement
+#53
+Épaisseur
+{*}, écart inférieur
+{*}, noyau de l'écrou
+Diamètre du brut
+Créer le programme
+Tourne l'écran
+Arc
+Cylindre Ø{} long {}
+Supprimer Rectangle {}
+Supprimer Cercle {}
+#54
+Longueur X
+Largeur Y
+Trous {}
+Poche {}
+Ce sont les significations les plus courantes des commandes ISO : sur chaque machine, c'est son manuel qui fait foi. La première fois, essaie toujours à vide.
+De la pièce au programme en {} étapes : brut, forme, usinages, programme
+CAO fraise libre
+Profils, trous, poches et rainures au doigt ; le programme et la simulation
+Dessiner un profil (tour)
+CAO tour libre
+#55
+Au doigt sur l'écran, avec la vue {}D de la pièce
+Photo du plan : les cotes lues et confirmées deviennent la pièce et le programme
+Gamme d'usinage
+De la pièce (ou des cotes d'un plan) à l'usinage complet
+Programme ISO à la main
+Fraisage, perçage et tournage avec aperçu
+Modèles prêts et macros personnelles avec paramètres
+Contrôler et simuler un programme
+Depuis une photo de l'écran, un fichier ou collé : erreurs, parcours, temps
+Reprendre en cours de programme
+#56
+Outil cassé ou machine arrêtée : outil, broche, origine et approche déjà prêts
+D'une pièce à toute la table : grille ou plusieurs origines, un seul changement par outil
+Miroir, déplacer, tourner, broche et avances en %, numéro d'outil, lignes N
+Les programmes gardés sur ce téléphone
+Exemples
+Programmes d'exemple à ouvrir et modifier
+Ce que fait chaque code, fraise et tour, avec l'exemple à simuler
+Broche et avances par outil et matériau, filetages, poids...
+De la mesure trouvée à la valeur à écrire en machine, X Z D H et conicité
+Matière, temps, réglage et prix par quantité
+#57
+Vibrations, bavure, rugosité, plaquettes et tarauds cassés : causes et quoi essayer
+ISO {} : alésages, arbres, jeu et serrage
+Tables et filetages
+Filetages, tolérances, rugosité, pouces
+Mesure un côté incliné et trouve la fraise ({}°, {}°...)
+Vitesses de coupe et avances par matériau
+Fiche de réglage, notes, photos et contrôle des cotes
+Compteur de pièces et arêtes
+Compte les pièces de la série et prévient quand changer l'arête
+Tes outils : numéro T, diamètre, longueur, dents
+#58
+Les écrans que tu as marqués avec l'étoile
+Chaque fonction en peu d'étapes, imprimable en PDF
+Calculs et programmes CNC
+Chercher : M{}, H{} {}, {}, G{}, T{}...
+Calcul rapide de vitesse de coupe et d'avance
+Vitesse de coupe et avance
+Ouvrir la calculatrice complète
+Complète
+Diamètres courants
+Nombre de dents
+#59
+avance mm/min
+Valeurs de départ : adapte-les à la machine et au bridage.
+Travail guidé, CAO, programme
+Simuler, reprendre, enregistrés, codes G et M
+Broche, tolérances, correcteurs, remèdes
+Pièces, outils, favoris, guide
+Ajustement
+H{}/g{} à jeu précis
+H{}/h{} glissant
+H{}/f{} tournant
+#60
+H{}/f{} tournant large
+H{}/js{} incertain
+H{}/k{} incertain (bloqué)
+H{}/m{} légèrement serré
+H{}/n{} serré
+H{}/p{} à la presse
+H{}/r{} presse forte
+H{}/s{} à chaud
+H{}/d{} avec beaucoup de jeu
+Choisir alésage et arbre
+#61
+Classe de l'alésage
+Classe de l'arbre
+Autre classe
+tout degré de IT{} à IT{}, ex. H{}, h{}, D{} : c'est elle qui compte
+Mesure prise
+de l'alésage, ou de la classe écrite ci-dessus
+Zone de tolérance de l'alésage
+Alésage {*}
+Arbre g{}
+Jeu
+#62
+Zones de tolérance
+Pour un ajustement avec jeu, on utilise H{}/g{} ou similaires.
+Séquence
+Aperçu du parcours
+Vue de la pièce : bleu travail, pointillé rapide.
+Stratégie
+Surfaçage
+Contournage extérieur
+Profil libre (G{}/G{})
+Poche circulaire en hélice
+#63
+Filetage à la fraise
+Depuis la table d'outils
+— choisis dans la table —
+Fraise carbure ébauche
+Fraise carbure finition
+Longueur pièce X
+Largeur pièce Y
+Surépaisseur à enlever
+Données de coupe et programme
+selon le matériau, modifiable
+#64
+Avance par dent fz
+Profondeur de passe ap
+Numéro d'outil T
+Numéro de programme O
+Vitesse de broche S
+{} passes par niveau, pas latéral {} mm. Origine au coin en bas à gauche.
+Générer le programme ISO
+Ajouter à la séquence
+nominal pour le taraud
+partie cylindrique
+#65
+Ajouter le cône de la pointe
+Position des trous
+Pas en X
+Pas en Y
+Coordonnées, une par ligne : X Y
+Cycle
+Automatique
+G{} perçage
+G{} avec temporisation
+G{} avec débourrage
+#66
+G{} brise-copeaux
+G{} taraudage
+G{} alésage à l'alésoir
+G{} alésage à la barre
+Débourrage Q
+Avance par tour
+{} trous avec {*}, plan R{}, retour au plan initial (G98).
+{} trous {*}
+Trou complet
+Coupe de la demi-pièce : bleu travail, pointillé rapide.
+#67
+Ébauche extérieure
+Profil libre extérieur
+Ébauche intérieure
+Dressage
+Gorge
+Tronçonnage
+Perçage dans l'axe
+Filetage extérieur
+Filetage intérieur
+Diamètre brut
+#68
+Diamètre fini
+Longueur depuis Z{}
+Passe (au rayon)
+Surépaisseur X (diam.)
+Surépaisseur Z
+Passe de finition
+Avance de finition
+Chanfrein {}° en bout
+Cycle fixe de la machine
+vide = réglages
+#69
+Broche au diamètre de travail
+Broche limitée au maximum des réglages : la Vc réelle est plus basse.
+{} passes d'ébauche.
+Sans compensation du rayon de bec : sur chanfreins et cônes la cote sort décalée du rayon.
+F{} mm/tour
+max {} tr/min
+Aperçu de la séquence
+Aucun usinage.
+Dans Fraisage ou Perçage, appuie sur
+; dans Perçage il y a aussi
+#70
+(foret à centrer, foret, chanfrein, taraud ou alésoir).
+Ordre d'atelier : surfaçage, centrages, forets à plaquettes, perçages, lamages, trous à la fraise, alésages, chanfrein d'entrée et taraudage, chanfreins, profils. Le même outil à la suite ne fait pas le changement ; un taraud ou un alésoir avant son avant-trou n'est pas accepté.
+Modèles
+Aucune macro personnelle.
+Crée la tienne ou pars d'un modèle.
+Créer une macro personnalisée
+La macro s'appelle avec
+et le numéro du sous-programme ; chaque lettre passée arrive comme variable : A=#{} B=#{} C=#{} I=#{} J=#{} K=#{} D=#{} E=#{} F=#{} H=#{} M=#{} Q=#{} R=#{} S=#{} T=#{} U=#{} V=#{} W=#{} X=#{} Y=#{} Z=#{}. Vérifie que ta machine a les macros avec variables.
+Perçage profond
+O{} · Perçage avec débourrage, remontée complète et évacuation du copeau, avance qui baisse avec la profondeur.
+#71
+Poche circulaire
+O{} · Poche ronde en spirale de cercles, du centre vers le bord, par passes en Z.
+Centrage d'un trou
+O{} · Trouve le centre d'un trou avec le palpeur : touche en X+ X- Y+ Y- et écrit le centre dans l'origine choisie.
+Changement d'outil sûr
+O{} · Monte Z, arrête broche et arrosage, change l'outil et rappelle la correction de longueur.
+Pause conditionnelle
+O{} · Arrête le programme toutes les N pièces (contrôle de cote ou changement de plaquette) en comptant dans la variable choisie.
+Rainurage par passes
+O{} · Rainure droite en X depuis le point actuel, par passes en Z aller-retour.
+#72
+Mesure au palpeur
+Touche en Z au point X Y actuel, compare avec la cote et la tolérance, écrit l'erreur dans la variable choisie.
+Pièces en série avec compteur
+Répète le programme de la pièce pour tout le lot, s'arrête au changement de pièce et compte dans la variable choisie.
+Grille de pièces sur plusieurs origines
+O{} · Exécute le même programme sur plusieurs pièces montées, une par origine à partir de G{}.
+Création de macro
+Nom de la macro
+Numéro de sous-programme
+O et P de l'appel
+#73
+Paramètres
+Lettre
+Lettre {}
+Description {}
+Valeur {}
+Retirer le paramètre
+Ajouter un paramètre
+Sous-programme
+Lignes du sous-programme (sans la ligne O)
+Appel
+#74
+Simuler avec ces valeurs
+Aperçu
+Enregistrer la macro
+{} lignes
+Lignes du sous-programme
+Surfaçage d'un bloc
+Aluminium, fraise à surfacer D{}
+Contournage d'une pièce
+C{}, fraise D{} avec finition
+AISI {}, fraise D{}, rampe à {}°
+#75
+L'exemple s'ouvre dans Nouveau programme ISO : change les cotes et génère le programme.
+Bride : 6 trous en cercle
+Foret carbure D9, cycle automatique
+Alésoir, cycle G85
+Trou profond à plaquettes
+Foret à plaquettes D25
+Arbre avec chanfrein
+Ébauche et finition D{} à D{}
+Filetage {*}
+Filetage extérieur en {} passes
+#76
+Bague : perçage et alésage
+Perçage D{} et intérieur à D{}
+Gorge de dégagement
+Gorge large {} avec outil de {}
+Les programmes restent seulement sur ce téléphone. Pour les garder en sécurité, utilise Partager ou Fichier .nc.
+Logements de vis
+Clavettes
+Anneaux élastiques
+Duretés
+Équivalences de matériaux
+#77
+Cônes
+Langages machine
+Chercher : M{}, {}/{}, G {}/{}, Tr {}…
+Chercher un filetage
+Métrique M
+Métrique fin MF
+Gaz G (cylindrique)
+Gaz R / Rc conique
+Trapézoïdal Tr
+Profil {}°
+#78
+ISO {}, pas gros. Avant-trou = D - P. Le taraud à refouler demande un trou plus grand (D - {} P).
+Ø nominal
+Avant-trou
+Refoulement
+d{} moyen
+D{} écrou
+d{} vis
+{} tailles · cotes en mm · valeurs théoriques de base : c'est la table du fabricant du taraud ou de l'outil qui compte.
+Lamage et fraisure
+Trou de passage
+#79
+Serré … large
+Lamage
+Tête cylindrique
+haute {}
+Fraisure 90°
+Avant-trou du taraud
+Lamage pour vis à tête cylindrique à six pans creux, sans rondelle. La fraisure est le diamètre théorique : avec elle la tête reste à fleur ou juste en dessous.
+Vis
+Serré
+Moyen
+#80
+Large
+Lamage Ø
+Fraisure Ø
+Diamètre de l'arbre
+Rainure de clavette
+Clavette
+Rainure dans l'arbre t1
+Rainure dans le moyeu t2
+Du fond de rainure au côté opposé
+Dans le moyeu, alésage plus rainure
+#81
+Descente après la trace
+Largeur arbre N9
+Largeur moyeu JS9
+Bloquée P9
+Descente après la trace : descends doucement jusqu'à ce que la fraise marque toute la largeur de la rainure, mets à zéro et descends de cette cote. Valable pour une fraise de la largeur de la rainure, centrée sur l'arbre.
+Arbre
+t1 arbre
+t2 moyeu
+Sur arbre
+Dans un alésage
+#82
+Diamètre de l'arbre ou de l'alésage
+Gorge de l'anneau élastique
+Diamètre de la gorge
+Largeur de la gorge
+Profondeur au rayon
+Épaisseur de l'anneau
+Anneaux de type normal. Le flanc qui porte la charge doit être à arête vive et perpendiculaire à l'axe.
+Gorge Ø
+Largeur m
+Anneau
+#83
+Tol. Ø
+Échelle que tu connais
+Valeur de la dureté
+MPa environ
+Conversions
+indicatives pour aciers
+(de {} à {} HRC) ; HB seulement jusqu'à {} HRC ; la résistance vaut environ {} x HB. Pas valable pour aluminium, laiton, fonte ou inox trempé : là il faut le certificat du matériau.
+Chercher : C{}, {}, {}, aluminium...
+Chercher un matériau
+Famille
