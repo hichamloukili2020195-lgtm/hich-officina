@@ -7,6 +7,12 @@ const leggi = f => { const o = {}; fs.readFileSync(path.join(D, f), 'utf8').spli
 const it = leggi('it.txt'), solo = process.argv[2], PUNTO = ['en', 'ar', 'hi', 'zh', 'ja', 'ko'], conta = (s, re) => (s.match(re) || []).length; let guai = 0;
 // sigle uguali in tutte le lingue
 const UGUALI = [765, 795, 834, 1501, 1557, 2092, 2255, 2265, 2567, 3500];
+// arabo: codici, misure e conti sono isolati (U+2066 ... U+2069), altrimenti si leggono al contrario
+const isola = v => v.replace(/(?<![\d:])[-A-Za-z0-9#{+\u2212\u00b1\u2248\u00d8(,=][^\u0600-\u06ff<>\u00ab\u00bb\u00b7\u201c\u201d\u2026?!:]*/g, q => {
+  let p = q.replace(/\s+$/, ''), prima = ''; const conti = (s, c) => s.split(c).length - 1; while (/^[(,] ?/.test(p) && (conti(p, '(') !== conti(p, ')') || p[0] === ',' && !/^,[CR]\d/.test(p))) { prima += p[0]; p = p.slice(1); }
+  if (conti(p, ')') > conti(p, '(')) p = p.replace(/\)[^)]*$/, ''); if (/[.]$/.test(p) && !/(?:^|\s|,)[XZUWIKCR#=][^\s.]*[\d}]\.$/.test(p)) p = p.slice(0, -1); if (conti(p, '(') > conti(p, ')')) p = p.replace(/\([^(]*$/, ''); p = p.replace(/[\s,=]+$/, '').replace(/\s[\u00d7\u00f7\u2212+-]$|\/$/, ''); if (!/[\dA-Za-z}].*[^A-Za-z}]|[-+\u2212]/.test(p) || /^\{\d?\}$/.test(p)) return q;
+  return prima + '\u2066' + p + '\u2069' + q.slice(prima.length + p.length);
+});
 exports.controlla = function () {
   for (const f of fs.readdirSync(D).filter(f => f !== 'it.txt' && f !== 'salta.txt' && (!solo || f === solo + '.txt'))) {
     const k = f.slice(0, 2), t = leggi(f), righe = [], manca = [], dice = m => { guai++; console.log(k + ' ' + m); };
@@ -18,7 +24,7 @@ exports.controlla = function () {
       if (/[àèìòù]\b|\b(della|dello|delle|degli|perché|però)\b/i.test(v) && k !== 'fr' && k !== 'es') dice(n + ' sembra italiano: ' + v);
       // i codici ISO devono restare gli stessi
       const cod = s => (s.replace(/<[^>]+>/g, ' ').match(/(?<![\p{L}\d.])(?:[GMT]\d{2,}|[XZUWRPQF]-?\d+\.\d*)/gu) || []).sort().join(' '); if (cod(a) !== cod(v)) dice(n + ' codici: ' + cod(a) + ' / ' + cod(v));
-      if (PUNTO.includes(k)) v = v.replace(/(\d),(?=\d)/g, '$1.'); righe.push(JSON.stringify(a) + ':' + JSON.stringify(v));
+      if (PUNTO.includes(k)) v = v.replace(/(\d),(?=\d)/g, '$1.'); if (k === 'ar') v = isola(v); righe.push(JSON.stringify(a) + ':' + JSON.stringify(v));
     }
     if (manca.length && process.argv[3]) console.log(k + ' mancano ' + manca.slice(0,60).join(' ')); if (manca.length) dice('mancano ' + manca.length + ' testi (da ' + manca[0] + ')');
     fs.mkdirSync(OUT, { recursive: true }); fs.writeFileSync(path.join(OUT, k + '.js'), "L.dizionario('" + k + "',{\n" + righe.join(',\n') + '\n});\n'); console.log(k + ': ' + righe.length + ' testi');

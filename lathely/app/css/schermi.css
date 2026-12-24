@@ -39,3 +39,11 @@ html.grande .scheda>p{font-size:21px}html.grande .opz,html.grande .esito p,html.
 
 /* parole lunghe (tedesco, russo, turco): a capo con il trattino, mai fuori dal riquadro */
 b,small,h1,h2,h3,p,button,a,label,td,th,li{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:11 4 4}.crt,.crt *,pre,code,.num,input,textarea{hyphens:manual;-webkit-hyphens:manual}
+/* arabo: si legge da destra, ma programmi, numeri, disegni e pannello della macchina restano da sinistra */
+[dir=rtl] .codice,[dir=rtl] pre,[dir=rtl] textarea,[dir=rtl] .campo,[dir=rtl] .tastiera,[dir=rtl] .pannello,[dir=rtl] .quadro,[dir=rtl] .comandi,[dir=rtl] .tastierino,[dir=rtl] .risposta,[dir=rtl] svg,[dir=rtl] canvas,[dir=rtl] input[type=range],[dir=rtl] .pezzo{direction:ltr}
+[dir=rtl] .risultati b,[dir=rtl] .quote td,[dir=rtl] .tab td{unicode-bidi:plaintext;text-align:right}[dir=rtl] .ico.verso{transform:scaleX(-1)}
+/* scritture alte: piu aria sopra e sotto */
+:lang(ar) h1,:lang(ar) h2,:lang(ar) h3,:lang(hi) h1,:lang(hi) h2,:lang(hi) h3{line-height:1.3}:lang(ar) b,:lang(hi) b{line-height:1.35!important}:lang(ar) .crt b,:lang(hi) .crt b,:lang(ar) .regole b,:lang(hi) .regole b{line-height:1!important}
+/* cinese e giapponese vanno a capo ovunque, il coreano fra le parole */
+:lang(ko) *{word-break:keep-all;overflow-wrap:anywhere}
+[dir=rtl] svg text{unicode-bidi:plaintext}
