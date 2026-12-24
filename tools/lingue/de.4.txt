@@ -378,7 +378,7 @@ Drucken oder PDF
 Jede Funktion in wenigen Schritten, mit einem Beispiel. Die Taste oben druckt die Anleitung oder speichert sie als PDF.
 Drehzahl und Vorschub berechnen
 Ganz oben auf der Startseite: Werkstoff und Werkzeug wählen, Durchmesser (und Schneiden) eingeben: Drehzahl, Vorschub und Vc ablesen. "Vollständig" öffnet den Rechner mit allen Werkzeugen.
-Schnittdatenrechner, Reiter "Nach Werkzeug".
+Schnittdaten, Reiter "Nach Werkzeug".
 Wähle Werkstoff, Werkzeugart und Durchmesser.
 Lies Drehzahl, Schnittgeschwindigkeit, Vorschub und alle Werkzeuge des Werkstoffs in der Tabelle.
 Beispiel

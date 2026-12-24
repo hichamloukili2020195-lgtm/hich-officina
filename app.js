@@ -526,7 +526,7 @@
     condividiBin,
     O, $, el, esc, tx, fmt, arrot, icona, mem, salva, sezione, imp, IMPOSTAZIONI_SERIE, applicaTema, materiali, materiale, sceltaMateriali,
     avviso, modulo, passoRighe, numeri, ANDROID, misuratore, griglia, info, vuoto, copia, scarica, scaricaBin, condividi, condividiFile, salvaIn, stampa, scegliTesto, Foto, riduciFoto, pulsantiFoto, schermoPieno, ruotaSchermo, campoNum, chiudiTastierino, mailSegnalazione,
-    guasto, schermi: {}, param: {}, VERSIONE: '2.73.1'
+    guasto, schermi: {}, param: {}, VERSIONE: '2.74.0'
   };
   window.App = App;
 
@@ -552,6 +552,15 @@
   }
   // il blocco del browser si perde quando l'app va in background: si riprende al ritorno
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && accesoOra && !(window.Android && window.Android.schermoAcceso)) { accesoOra = false; schermoAcceso(true); } });
+  // titolo troppo lungo (certe lingue hanno parole lunghe): si rimpicciolisce finche sta intero in due righe, senza spezzare le parole
+  function adattaTitolo() {
+    const h = $('titolo'); if (!h) return;
+    h.style.fontSize = ''; h.style.overflowWrap = 'normal';
+    const lungo = () => h.scrollWidth > h.clientWidth + 1 || h.scrollHeight > h.clientHeight + 2;
+    for (let px = Math.floor(parseFloat(getComputedStyle(h).fontSize)); px >= 11 && lungo(); px--) h.style.fontSize = px + 'px';
+    h.style.overflowWrap = '';
+  }
+  window.addEventListener('resize', adattaTitolo);
   function mostra() {
     chiudiTastierino();
     document.querySelectorAll('.velo, .cerca-globale').forEach(v => { if (v._annulla) v._annulla(); else v.remove(); });   // niente finestre rimaste sopra un'altra schermata
@@ -561,7 +570,7 @@
     const s = App.schermi[id];
     attuale = id;
     document.body.classList.toggle('home', id === 'home');
-    $('titolo').textContent = s.titolo || 'Hich-Officina';
+    $('titolo').textContent = s.titolo || 'Hich-Officina'; requestAnimationFrame(adattaTitolo);   // dopo la traduzione
     const ind = $('b-indietro');
     ind.hidden = id === 'home';
     const azioni = $('azioni'); azioni.innerHTML = '';

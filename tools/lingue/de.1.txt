@@ -92,7 +92,7 @@ Vorgeschlagener Arbeitsablauf
 In der Mitte weitermachen
 Mehrere Teile auf dem Tisch
 Blockweise ändern
-Schnittdatenrechner
+Schnittdaten
 Verschleißkorrektur
 Toleranzen
 Teile und Aufspannung

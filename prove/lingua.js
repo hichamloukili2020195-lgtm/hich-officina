@@ -139,6 +139,18 @@ const server = http.createServer((q, r) => {
       ok(r.l <= 1, l + ' ' + s + ': la pagina scorre di lato di ' + r.l + ' px');
       ok(!r.e.length, l + ' ' + s + ': ' + r.e.join());
     }
+    // titoli interi e senza parole spezzate su un telefono stretto
+    { const largo = q.viewportSize(); await q.setViewportSize({ width: 340, height: 700 });
+      const rotti = await q.evaluate(async () => {
+        const out = [], h = document.querySelector('header h1');
+        for (const k of App.MENU.map(x => x[0]).concat(['impostazioni', 'note'])) {
+          location.hash = k; await new Promise(r => setTimeout(r, 60)); h.style.overflowWrap = 'normal';
+          if (h.scrollHeight > h.clientHeight + 2 || h.scrollWidth > h.clientWidth + 1) out.push(k + ': ' + h.textContent);
+          h.style.overflowWrap = '';
+        }
+        return out;
+      });
+      ok(!rotti.length, l + ', titoli tagliati: ' + rotti.join(' | ')); await q.setViewportSize(largo); }
     // i commenti nei programmi restano in lettere latine, i segnaposto non si vedono, il ciclo proposto funziona
     const g = await q.evaluate(() => {
       const O = App.O, M = O.MODELLI_LAVORO[4], P = O.proponiLavoro(Object.assign({ modo: M.modo, scelte: {} }, M.dati()), { mat: O.MATERIALI[4], tab: [], nmax: 3000 }), r = O.programmaLavoro(P, {}, { num: 1, nome: 'P' });

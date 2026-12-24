@@ -945,7 +945,7 @@ nav#barra{background:linear-gradient(180deg,color-mix(in srgb,var(--pannello) 82
 header h1{font-size:17.5px;line-height:1.16;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;text-wrap:balance;overflow-wrap:break-word;hyphens:manual}
 body.guanti header h1{font-size:19px}
 header{gap:2px}
-@media (max-width:359px){header h1{font-size:15px;letter-spacing:-.2px}#b-imp{display:none}}
+@media (max-width:359px){header h1{font-size:16px}#b-imp{display:none}}
 @media (max-width:480px){body.guanti #b-imp{display:none}body.guanti header .icona-pul{width:48px;height:48px}}
 /* lastre: la luce sfuma in pixel, cosi un pannello alto non diventa grigio in fondo */
 .pannello,.misuratore,.chiamata,.pro-riquadro .pro-stato{

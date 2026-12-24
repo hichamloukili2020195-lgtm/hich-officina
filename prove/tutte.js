@@ -58,6 +58,10 @@ passo('cambio lingua', () => {
   try { require.resolve('playwright'); } catch (e) { return { ok: true, nota: 'saltata: manca il browser di prova' }; }
   return esegui(['prove/lingua.js'], { timeout: 300000 });
 });
+passo('lingua senza rete', () => {
+  try { require.resolve('playwright'); } catch (e) { return { ok: true, nota: 'saltata: manca il browser di prova' }; }
+  return esegui(['prove/senza_rete.js'], { timeout: 120000 });
+});
 passo('fiducia: copie, annulla, controlli', () => {
   try { require.resolve('playwright'); } catch (e) { return { ok: true, nota: 'saltata: manca il browser di prova' }; }
   return esegui(['prove/fiducia.js'], { timeout: 300000 });
