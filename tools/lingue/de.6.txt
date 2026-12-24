@@ -1,0 +1,990 @@
+#192
+Zu Favoriten hinzugefügt
+Vorzeichen wechseln
+Nächstes Feld
+Eine Ziffer löschen
+Bestätigen
+Daten können auf diesem Handy nicht gespeichert werden: Sicherungskopie machen (Einstellungen)
+Suche
+Mindestens zwei Buchstaben eingeben: Programme, Teile, Werkstoffe, Gewinde, Toleranzen, G- und M-Codes, Werkzeuge, Härten, Seiten.
+Ziffernblock
+Aus Favoriten entfernen
+#193
+Komma
+Kopieren nicht möglich: Text gedrückt halten
+Drucken hier nicht verfügbar: Teilen benutzen
+Foto nicht lesbar
+Felder dieser Seite leeren
+Schritt {} von {}
+Ein Maß ist zu groß ({*}): Nullen und Komma prüfen.
+Zeile {}: {*}
+Bogen gegen den Uhrzeigersinn bis {*}
+Im Werkzeug · Zeile {}
+#194
+Werkzeuganfang · Zeile {}
+X (Durchmesser) {}
+X (Durchmesser) {}, Z {}
+Eilgang im Material: Werkzeug T{} erreicht X {} Z {}, wo noch Rohmaterial ist
+{*} mit Vorschub {} mm/U
+Wiederanlauf ab Zeile {}
+Wiederanlauf ab T{} · {*}
+Teil {}
+Schritt {}: {*}
+Wiederanlauf ab T{}
+#195
+Parameter {}: der Buchstabe {*} ist nicht erlaubt (möglich: {*}).
+Notiz des Programmierers: {*}
+In der ganzen App suchen
+Hauptnavigation
+Zyklus G{}: {*} im Punkt {*}
+Programm {*}
+T{} Drehen
+Nächster sicherer Punkt: Zeile {}.
+von {} bis {} mm
+Bearbeitung {} in der Zeichnung zeigen
+#196
+Bearbeitung {} eingeschaltet
+Programm wechseln
+fn {} mm/U
+X Punkt {}
+Z Punkt {}
+Radius R Punkt {}
+Fase C Punkt {}
+Programm öffnen
+Löschen
+Zum Löschen nochmals drücken
+#197
+statt {}
+Programm vor der Arbeit prüfen
+Wo du aufgehört hast
+Zeilennummer oder N120
+Oder wähle selbst, ab wo
+Geprüft: ab hier sind die Schnitte gleich wie im ganzen Programm.
+Die ersten Bewegungen im Einzelsatz mit niedrigem Eilgang fahren.
+Was ändern
+Nullpunkt verschieben
+Drehzahl und Vorschub in %
+#198
+Werkzeugnummer ändern
+N-Zeilen
+Spiegeln
+Rechts und links (X wechselt Vorzeichen)
+Oben und unten (Y wechselt Vorzeichen)
+Um das Maß
+0 = um den Werkstücknullpunkt
+Drehen um
+gegen den Uhrzeigersinn, um den Werkstücknullpunkt
+270° (90° im Uhrzeigersinn)
+#199
+Vorschübe
+100 = wie jetzt
+Jetzige Nummer
+Neue Nummer
+Zeilennummern
+N10, N20... setzen
+Schrittweite
+Rüsten {*}
+Einrichteblatt: {*}
+Abschnitt bis Punkt {}
+#200
+Wie sie liegen
+Fester Abstand, nur ein Nullpunkt
+Jedes mit eigenem Nullpunkt (G54, G55...)
+Teile in X
+Teile in Y
+von einem Teil zum nächsten
+höchstens 6
+Drehzahl (leer = {})
+Abstechen bei {} T{}
+Seite: {*}
+#201
+Zeile im Programm nicht gefunden.
+Schaltet die Werkzeuglängenkorrektur ein (Korrektur H{})
+Start
+{} Teile auf null gesetzt. Die Schneiden bleiben.
+Eigene Regeln auf den ISO-Text angewendet: erste Zeilen prüfen und im Leerlauf testen.
+Mitgelieferte Werkstoffe wiederherstellen
+Was nicht geht (hier unten schreiben):
+--- nicht löschen ---
+Version: {*}
+Handy: {*}
+#202
+Bildschirm: {*}
+Spannung und Nullpunkt
+Vorschau des Blatts
+Bei Drucken den Drucker oder "Als PDF speichern" wählen.
+AUSSERHALB: zu klein um {}
+am Durchmesser
+Vorschub (leer = {})
+Durchmesser eingeben.
+mindestens {} mm nötig
+min, vorher {}
+#203
+Kopie vom
+Schaltet die Spindel im Uhrzeigersinn mit {} U/min ein.
+Revolver vor dem Start in Wechselposition fahren.
+Teile pro Beladung
+Bearbeitungszeit für alle
+Werkzeugwechsel
+Zeilen
+Geprüft: jedes Teil hat dieselben Schnitte wie das Ausgangsprogramm.
+Zwischen den Teilen fährt der Fräser auf Z{}: Schraubstöcke und Pratzen müssen tiefer liegen.
+Mach ein Foto der Zeichnung, gerade und ohne Spiegelung
+#204
+Werkstoff gespeichert
+Vor der Arbeit im Leerlauf prüfen
+Werkzeugwechsel: T{} einsetzen.
+T-Nummer
+Platz im Magazin oder am Revolver
+z. B. Fräser {} Schneiden Aluminium
+Auskraglänge
+Spitzen- / Eckenradius
+Zum Bestätigen nochmals Löschen drücken
+Suchen: Name, Kunde, Auftrag, Code, Werkstoff, Notizen
+#205
+Ein Teil suchen
+Gespeichert hich-officina-copia{}{}{}.json
+Kopie wiederherstellen?
+Die jetzigen Daten auf diesem Handy werden ersetzt.
+Runter
+{} nach oben
+{} nach unten
+{} löschen
+Mach das Foto des Teils, gerade und nah,
+mit beiden Seiten gut sichtbar
+#206
+Felder ausfüllen, um das Ergebnis zu sehen.
+Kein Code gefunden. Versuche ein anderes Wort oder nimm den Maschinenfilter weg.
+Im Text finde ich keine Werkstoffliste.
+Zeit so eingeben: 6-14 oder 7:30-16:30.
+Bohrungen im Raster
+von {}
+Weitere {} geänderte Zeilen.
+Schritt
+Nur das erste Teil nullen: die anderen müssen im richtigen Abstand liegen.
+Zum Ablauf hinzugefügt ({} Bearbeitungen)
+#207
+Schlichten
+Das Lesen von Fotos geht in der Android-App (APK). Hier Text einfügen oder Datei wählen.
+Werkzeug gespeichert
+Ansicht von oben
+Z0 oben
+Nichts zu diesen Wörtern. Versuche nur ein Wort.
+Arbeitsbereich X
+Arbeitsbereich Z
+Montiert
+Durchmesser am Ende Ø
+#208
+Durchmesser Ø
+Toleranzfeld wie H7, g6, js6... eingeben
+X (Durchmesser)
+Das Programm hat einen Fehler: {*}
+Programm einfügen oder Datei wählen.
+Zuerst das Programm einfügen
+größer als das Rohteil
+Zustellung in Z (leer = {})
+Zustellung in Z: {} mm (Vorschlag aus dem Werkstoff).
+Gespeichert materiali{}{}{}.json
+#209
+{} Bearbeitungen, {} Werkzeuge.
+Das Senden an die Maschine geht aus der Android-App (APK)
+Der Text ist kein gültiges JSON: alles kopieren, von der ersten { bis zur letzten }.
+Tippe (oder ziehe) zum Zeichnen: das Fadenkreuz steht über dem Finger und der Punkt wird beim Abheben gesetzt. Für Rechteck, Kreis und Langloch: vom ersten zum zweiten Punkt ziehen oder zweimal tippen.
+Angenommenes Rohteil: Durchmesser {} mm (der größte bearbeitete), von Z{} bis Z{}. Gib das echte Rohteil für eine genauere Prüfung ein.
+Geänderte Zeilen
+Geprüft: die Bewegungen stimmen.
+Zeile
+Vorher
+Nachher
+#210
+Behalten und noch etwas ändern
+Keine eigenen Makros zum Exportieren
+Schaltet das Kühlmittel ein
+Stoppt die Spindel.
+Festzyklus G{}: {*} im Punkt {*}
+Prüfung gespeichert
+Gemachte Prüfungen
+Datum
+Spiegeln (rechtes oder linkes Teil)
+Kopie wiederhergestellt
+#211
+{*} durchgehend
+Zuerst die Fehler beheben
+ein Bogen G{}
+Bogen G{}
+Leerschnitt
+von {} bis {}
+Schaltet das Kühlmittel aus.
+AUSSERHALB: zu groß um {}
+Eingeben, um wie viel verschoben wird.
+Parameter {*}: der Wert fehlt.
+#212
+Scharf
+Gespeichert utensili{}{}{}.json
+Das Maß liegt {} mm neben dem Sollmaß: das ist kein Verschleiß. Werkzeug, Nullpunkt und Programm prüfen.
+Umdrehungen
+Linie löschen
+In der Mitte teilen
+In Bogen umwandeln
+Verschieben um
+Links
+Rechts
+#213
++ Insel
+Bleibt in einer Tasche stehen
+Taschen, Bohrungen und Profile
+Form hinzufügen
+Rechteckig, mit Eckenradius
+Runde Tasche
+Helixgefräst
+Glatt, Gewinde oder gerieben
+Bohrungen im Kreis
+Auf einem Lochkreis
+#214
+Reihen und Spalten
+Zwischen zwei Mittelpunkten
+Punkte, Kontur oder Tasche
+Minuten geschätzt
+Werkzeuge
+von {}
+Linie {}: Kegel von Ø{} auf Ø{}, Länge {} ({}°)
+Plandrehen T{}
+Schruppen und Schlichten des Profils T{}
+Planen ({} mm) D{} T{}
+#215
+Z-Achse vor dem Start nach oben fahren, weg vom Teil.
+Zeichen für Anfang oder Ende der Datei (%).
+Gemessen
+Bis Durchmesser Ø
++ Kontur
+Schneidet entlang der Linie mit G{}/G{}
+Nichts zu "{*}".
+Nichts zu "{*}". Versuche M10, H7 25, 316, G83, T5 oder den Namen eines Teils.
+In Gespeicherte Programme abgelegt
+{} mm · mindestens {} mm nötig
+#216
+vom Nullpunkt X{} Y{}
+Schnitt
+X als Durchmesser
+U/min (Vc konstant)
+Bearbeitete Durchmesser
+Das Lesen von Fotos geht in der Android-App (APK). Hier kannst du den Text der Maße einfügen.
+Gewindesteigung
+Bogen im Uhrzeigersinn bis {*}
+Die Zeile liegt vor dem ersten Werkzeug: von vorn beginnen.
+Kein Werkzeug.
+#217
+Füge deine hinzu: im neuen ISO-Programm wählst du sie dann, und T-Nummer, Durchmesser und Schneiden füllen sich.
+Eingeben, wie viele Teile die Schneide hält
++ Tasche
+Räumt das Innere aus
+Planen ({} mm) D{}
+Programm fertig
+Zeilen
+Material pro Teil
+pro Teil
+{} Teil
+#218
+Minuten gesamt
+Schätzung: Schnittzeit plus {} Minuten pro Werkzeugwechsel, zu {} €/h (in Einstellungen ändern). Die Materialkosten gibst du ein.
+Zu montierende Werkzeuge
+Programm als Richtwert: vor der Arbeit prüfen und im Leerlauf testen.
+Werkzeugtabelle leer
+Programm öffnen
+Backen
+Z0 Stirnfläche
+Achse X0
+Fehlen
+#219
+Zuerst Bearbeitungen hinzufügen
+Achtung: {*}
+Fräser {} · Bohrer {} · Gewindebohrer {} · Drehen {} m/min
+Bogen gegen den Uhrzeigersinn bis X {}, Y {}, Mitte im Abstand I {}, J {}.
+Zentrieren M{}x{} ({} Bohrungen) T{}
+Bohrer Ø{} für M{}x{} ({} Bohrungen) T{}
+Außenkontur D{} T{}
+Tasche {}x{} D{} T{}
+Hebt die Radiuskorrektur auf
+Zustellung in Z
+#220
+Kreis {}
+wenn nicht durchgehend
+Fase am Eintritt
+leer = automatisch
++ Gewinde
++ Gerieben
+Vorschlag nach den Werkstattregeln. Tippe eine Bearbeitung an, um ihren Weg in der Zeichnung zu sehen und Drehzahl, Vorschub und Schnitte zu ändern; schalte unnötige aus.
+Notizen ({})
+Vergütungsstahl, nicht vergütet (etwa 200 HB).
+Schlichtaufmaß
+#221
+Zentrierbohrer D{} T{}
+Fase {}x{}° T{}
+Zentrieren · S{} F{}
+Fase
+Wie in der Werkstatt ordnen
+Leeren
+Ende der Änderung
+Programm öffnen oder erzeugen, dann Simulieren drücken.
+Beispiel ausprobieren
+Ø{} durchgehend · {} Bohrungen
+#222
+oder der halbe Winkel
+Halber Winkel
+wenn der Ø leer ist
+Schneidet das Teil auf, um hineinzusehen
+Schnitt: nein
+Makro gespeichert
+{} von {}
+Name des Parameters {}
+Wert des Parameters {}
+Für diesen Werkstoff gibt es keine Daten für dieses Werkzeug.
+#223
+Keine Fehler, {} Warnungen
+{} Seiten
+Fase {}x{}° M{}x{} ({} Bohrungen) T{}
+Gewindebohrer M{}x{} ({} Bohrungen) T{}
+Die Werkzeugtabelle ist leer
+In den Zyklen Rückzug auf die Startebene
+Hebt den Festzyklus auf.
+Programmnummer: O{} ({*}). Unter diesem Namen findest du es an der Maschine.
+Gewölbt (konvex)
+Hohl (konkav)
+#224
+Rechteck {}
+Zeichnung teilen
+PDF der Zeichnung
+maßstäblich, mit Schriftfeld und Maßen
+PNG-Bild
+zum Ansehen am Handy
+DXF-Datei
+für ein anderes Zeichenprogramm
+der Text des berechneten Programms
+Vorlage verwenden?
+#225
+Die jetzige Zeichnung wird durch "{*}" ersetzt. Du kannst sie vorher mit einem Namen speichern.
+Vorlage verwenden
+M{}x{} durchgehend · {} Bohrungen
+Bearbeitungen
+Durchmesser des Teils
+Punkt {} X
+Punkt {} Y
+Bohrer D{} T{}
+Neues Makro
+Erster Parameter
+#226
+HIER DAS UNTERPROGRAMM SCHREIBEN
+#1 FUER A, #2 FUER B, ... BENUTZEN
+Nummer des Unterprogramms von 1 bis 9999.
+Arbeitsbereich Y
+Auskragung (Minimum)
+Kante am Ende der Linie:
+Material: nein
+Ziel (Toleranzmitte)
+{*} · Drehzahl auf Maximum begrenzt ({})
+Name
+#227
+Wert oder Formel
+T{} Gewinde
+Maße in mm, zu prüfen
+Punkt P{}: Ecke
+Dorthin mit
+einer Geraden
+Bogenradius
+Radius an der Ecke
+Fase an der Ecke
+Nächster Punkt
+#228
+Punkt löschen
+Schlichtschnitt (G{})
+Punkte des Profils (X Durchmesser, Z), von der Stirn zum Futter
+Anfang
+Radius R
+Fase C
+Gerade
+Punkt hinzufügen
+Der Abschnitt sagt, wie man zum Punkt kommt; Radius und Fase liegen an der Ecke des Punkts (zwischen zwei Geraden). Der erste Punkt ist der Beginn des Schlichtens (z. B. X{} Z{}).
+Mit dem Finger zeichnen und in {}D ansehen
+#229
+{} Teile
+Bohrer Ø{} für {*}
+Arbeitsebene XY (für Bögen und Korrektur)
+Hebt die Werkzeuglängenkorrektur auf
+Hebt den Festzyklus auf
+Absolutmaße (vom Werkstücknullpunkt gemessen)
+Nutzt den Werkstücknullpunkt G{}
+X links
+Y unten
+X rechts
+#230
+Y oben
+Eckenradius
++ Gravur
+Linien mit fester Tiefe mit kleinem Fräser
+Gelöscht. Zum Zurückholen Wiederherstellen drücken
+Außer Toleranz
+Durchmesser und eine Exzentrizität kleiner als der Radius eingeben.
+Status: {*}
+Menge: {*}
+(Richtwerte: vor der Arbeit prüfen)
+#231
+Zum Löschen des Teils nochmals drücken
+{} Programme
+Programm {*} · {*}
+Zahleneingabe
+Wähle ein Werkzeug
+Zahleneingabe schließen
+Dann hier den Punkt eingeben
+Löschen
+Profilende
+Profil schließen
+#232
+Maße des Teils eingeben (Länge, Breite, Dicke).
+Fase an den Kanten
+Zeit aus dem Programm
+Länge bei {} °C
+Maße des Teils fehlen.
+{} U/min
+Keine Maße.
+Im Teil hinzufügen: Name, Nennmaß und Toleranz.
+Grenzen
+Mitte
+#233
+So schreibt man es
+Beispiel kopieren
+Zeichne das Profil mit dem Finger von der Stirn (rechts) zum Futter: der Strich wird zu Geraden auf dem Raster. Tippe eine Linie oder einen Punkt an, um ihn zu ändern.
+Werkzeug {} mit Korrektur {}
+Drehzahlgrenze: {} U/min
+Konstante Schnittgeschwindigkeit {} m/min: die Drehzahl ändert sich mit dem Durchmesser
+Vorgeschlagener Ablauf: {} Bearbeitungen, {} Werkzeuge, etwa {} min
+Vorschau des Ablaufs
+Programmprüfung: keine Fehler. Die Daten kommen aus Werkstoffen und Werkzeugtabelle: Werkzeuge, Nullpunkte und Spannung vor der Arbeit prüfen.
+Teil mit den Prüfmaßen anlegen
+#234
+Kann mit Spiel oder Übermaß ausfallen: Montage mit dem Kunststoffhammer.
+Makrotest
+Werkzeuge nicht in der Tabelle: vorgeschlagene Nummern T{} T{} T{} T{}, zu prüfen.
+Werkstoff: {*}
+. Außenkontur mit Nullpunkt an der Ecke unten links, Gleichlauf. Scharfe Kanten.
+Das Profil ragt aus dem Rohteil (D{} über D{}).
+Schon gemacht: {*}.
+Willkommen
+Du zeichnest das Teil mit Maßen, die App schlägt die Bearbeitungen vor und schreibt das Programm. Sag mir deine Maschine:
+Beide
+#235
+Max. Drehzahl Fräsen
+Max. Drehzahl Drehen
+Mit einem Beispiel testen
+Überspringen
+Stufenbohren
+Außenkontur D{}
+Werkzeuge nicht in der Tabelle: vorgeschlagene Nummern T{}, zu prüfen.
+Drehzahl auf das Maximum der Einstellungen begrenzt ({}).
+Zu viel um
+Stangenlänge
+#236
+Schnittbreite
+Sägeblatt
+Verlorenes Reststück
+Griff des Schraubstocks
+Teile: Länge x Menge, eins pro Zeile
+Benötigte Stangen
+Verbrauchtes Material
+Rest der letzten Stange
+Schnitte
+Rest
+#237
+Zuerst die langen Teile, jedes in die Stange mit dem kleinsten Rest: meist die beste Lösung oder höchstens eine Stange davon entfernt.
+Programmänderung
+Bogen zum Punkt {}: Radius zu klein für den Abstand der Punkte.
+Gusseisen
+Kupfer
+Kunststoff (Nylon)
+Bezugstemperatur
+Teiletemperatur
+Längenänderung
+Koeffizient
+#238
+Gemessen wird bei {} °C: ein Aluminiumteil von {} mm ist bei {} °C um {} µm länger. Mittelwerte.
+Drehzahl auf Maximum begrenzt: echte Vc ist {} m/min.
+{*}: radiale Tiefe {} mm in {} Schnitten + 1 Leerschnitt.
+Nochmals drücken: die Änderungen gehen verloren
+Gemessenes Maß eingeben.
+Fräsermitte: ja
+Beispiel simulieren
+Schaltet die Spindel im Uhrzeigersinn ein
+Noch keine Linie: tippe in die Zeichnung oder nutze Hinzufügen.
+Dicke des Teils eingeben.
+#239
+Gespeichert disegno.png
+Gespeichert disegno.pdf
+Verlassen
+Außendurchmesser
+: Vorschub = Steigung x Drehzahl.
+Konizität über die Länge
+Je 100 mm
+End-X korrigieren
+Beim Schlichten das X am Schnittende um diesen Wert korrigiert eingeben. Ändert er sich von Teil zu Teil, ist es Durchbiegung oder Verschleiß: siehe Probleme und Abhilfe.
+Prozentwerte eingeben: 100 = wie jetzt, höchstens 500.
+#240
+Panzerrohrgewinde (Norm zurückgezogen, noch verbreitet). Außendurchmesser und Gänge pro Zoll.
+Gänge/"
+R Bogen Punkt {}
+Die Nullpunkte gehen bis G59: ab G{} passen höchstens {} Teile.
+Farben: Tiefe
+Gespeichert disegno.dxf
+Platte
+Welle p{}
+Übermaß
+Montage durch Pressen oder Erwärmen.
+#241
+Abstand zweier Bohrungen
+Winkel zwischen den Bohrungen
+Maximum
+Minimum
+Drahtdurchmesser
+leer = idealer Draht
+Gemessenes Maß
+über die Drähte, optional
+Maß über Drähte (Mitte 6g)
+Kleinstmaß 6g
+#242
+Größtmaß 6g
+Idealer Draht
+Maß ohne Toleranz
+Gewicht pro Meter
+Refraktometerwert
+Produktfaktor
+aus dem Datenblatt des Öls
+Gewünschte Konzentration
+Liter jetzt im Tank
+Liter bei vollem Tank
+#243
+leer = nicht nachfüllen
+Konzentration
+Zu mager
+Öl zugeben
+Wasser zugeben
+Nachfüllen mit
+Endkonzentration
+Nachfüllmischung getrennt ansetzen: zuerst Wasser, dann das Öl langsam unter Rühren, nie umgekehrt. Unter 4-5% kommen Rost und Bakterien; es gilt immer das Produktdatenblatt.
+Keine Fehler, {} Warnung
+Farben: Metall
+#244
+Vorschub mm/min
+Metrisch {}°
+Trapez {}°
+Durchmesser am Ende
+für Kegel; leer = zylindrisch
+Gewindelänge ab Z{}
+aus dem Werkstoff, die Hälfte vom Drehen
+Feste Drehzahl S
+Lass einen Freistich oder beachte die Auslauframpe des Gewindes.
+. Metrisch: radiale Tiefe {} mm in {} Schnitten + {} Leerschnitte. Lass einen Freistich oder beachte die Auslauframpe des Gewindes.
+#245
+Die Tabelle geht von 6 bis 110 mm Welle.
+Restzeit
+leer = die größte, die passt
+Linie {}: Zylinder Ø{} Länge {}
+was danach kommt, verschiebt sich
+Bearbeitungen an dieser Linie
+Freistich am Ende
+Gewindegruppe
+Metrisch Regel
+Metrisch Fein
+#246
+Kegeliges Rohrgewinde R
+Einstich am Linienende (Breite):
+Rändelung (Teilung):
+Schleifaufmaß (am Durchmesser):
+Zählvariable (500-999)
+Horizontal
+Ungültiger Name: "{*}" (Buchstaben und Ziffern, ohne x, nicht pi/sqrt/sin...)
+Gespeichert macro{}{}{}.json
+Toleranz nicht verstanden: H7, ±0,05 oder +0,1 -0,05 eingeben
+(Zeile {})
+#247
+Die jetzige Zeichnung wird durch "Platte mit Tasche" ersetzt. Du kannst sie vorher mit einem Namen speichern.
+Zentrieren M{}x{} ({} Bohrungen)
+Bohrer Ø{} für M{}x{} ({} Bohrungen)
+: Wendeplattenfräser: Platten als Schneiden zählen.
+Kein Programm: erzeuge oder öffne eins.
+Neues Programm
+Z rechte Flanke
+Einstichbreite
+Werkzeugbreite
+. {} Einstiche. Z bezieht sich auf die RECHTE Flanke des Werkzeugs.
+#248
+PDF gespeichert (ohne QR: {*})
+Tasche {}x{} D{}
+Schnittgeschwindigkeit Vc und Durchmesser eingeben.
+Zuerst ein Element (mit Auswählen) oder mehrere (mit Fenster) wählen.
+Werkzeuge nicht in der Tabelle: vorgeschlagene Nummern T{} T{}, zu prüfen.
+Vergleich mit der Zeichnung: ja
+Kernloch {} · Kern D{} {} · Flanke {}
+Teil · {*}
+Jedes Teil auf seinem Nullpunkt nullen, von G{} bis G{}, mit fast gleicher Z-Höhe.
+Abstechen mit Klinge {} breit (rechte Flanke bei Z{}).
+#249
+Tastvorschub
+TASTCODE UND VARIABLEN DEINER MASCHINE PRUEFEN
+Freistich auf Ø{} Breite {}
+Abstechen bei {}
+Weg: nein
+Amerikanisches Trapezgewinde in Zoll, Bewegungsschrauben.
+Vorschub pro Umdrehung eingeben.
+Kegelig {}:{}
+Amerikanische Rohre, Kegel {}:{} ({}°{}'). Der Durchmesser gilt am Gewindeanfang. NPTF hat dieselben Maße, dichtet aber ohne Dichtmittel. Kernloch für kegeligen Gewindebohrer, Richtwert.
+fz {} mm/Zahn · ap {} mm · ae {} mm · Drehzahl auf Maximum begrenzt ({})
+#250
+Außerhalb der Zeichnung (Teil ist innen)
+Innerhalb der Zeichnung
+Auf der Linie, ohne Korrektur
+leer = Wahl aus der Werkzeugtabelle
+leer = aus dem Werkstoff
+Auch ein Fräser D20 passt.
+Vorlage "{*}": Maße anpassen
+Alle Bearbeitungen sind aus.
+Rohteildurchmesser eingeben.
+Router: Fräser mit 2 Schneiden, Absaugung.
+#251
+Taschenlänge X
+Taschenbreite Y
+Nennmaß
+h7, ±0,05 oder +0,1 -0,05
+Genommene Maße
+mit Leerzeichen getrennt oder eins pro Zeile
+gut
+Mittelwert
+Standardabweichung
+Zum Zentrieren verschieben um
+#252
+Cpk ab 1,33: sichere Serie. Mit weniger als 25 Messungen nur ein Richtwert.
+Tasterdurchmesser
+optional
+Angetastet
+In einer Bohrung
+Außen an einem Zapfen
+Schiefes Teil: Abstand der Messungen
+Unterschied der Messungen
+Drei weit auseinander liegende Punkte am Rand, auf gleicher Z-Höhe. Schiefes Teil: dieselbe Seite an zwei Punkten antasten, Abstand und Unterschied eingeben; der Winkel dient zum Ausrichten oder für die Drehung G68.
+Maße, eins pro Zeile
+#253
+Minus vor die abzuziehenden; Toleranz ±0,1 oder h9
+Ergebnismaß
+Gesamtfeld
+Wahrscheinlicher Fall
+Größt- und Kleinstmaß gelten immer. Der wahrscheinliche Fall gilt für Serien, wenn jedes Maß für sich schwankt.
+Gefundener Flankendurchmesser
+{*} Tiefe {}
+T{} · Drehen
+Tiefe (negativ)
+Zahnvorschub fz eingeben.
+#254
+T{} · Fräsen
+Anzahl Teile in X und Y eingeben: insgesamt mindestens 2.
+Die Zeichnung ist leer: Werkzeug wählen und zeichnen.
+Beim Drehen setzt er mit S die höchste Spindeldrehzahl: unverzichtbar bei G96, weil die Drehzahl zur Mitte hin zu stark steigen würde.
+höchste Drehzahl pro Minute
+An manchen Steuerungen setzt G50 X.. Z.. den Nullpunkt: im Handbuch nachsehen.
+Programmnummer des Teils
+Etikett des Teils
+QR-Code des Teils
+Als Bild speichern
+#255
+Nullpunkt: {*}
+GUT ({} von der Mitte)
+{} von {} Teilen
+Noch {}
+Gewechselt
+Maß über 3000 mm: vielleicht eine falsch gelesene Zahl
+Gewindemessung
+Fase {}x{}° M{}x{} ({} Bohrungen)
+Gewindebohrer M{}x{} ({} Bohrungen)
+Den Vorschub bestimmt die Steigung: er ändert sich mit der Drehzahl.
+#256
+Zäher als Grauguss: Emulsion oder Luft.
+Mit 100% und 100% ändert sich nichts.
+Zwei Angaben eingeben: zwei Seiten, oder eine Seite und den Winkel (unter 90°). Die anderen leer lassen.
+Zum Leeren nochmals drücken
+Austenitisch: verfestigt sich, Werkzeug nicht im Schnitt anhalten und nicht reiben lassen.
+Das Programm nutzt mehrere Nullpunkte (G{}, G{}): in dieser Sprache Teile mit festem Abstand und einem Nullpunkt nehmen. Unten bleibt das ISO-Programm.
+Außerhalb: die Tabelle gilt von 20 bis 65 HRC.
+Reihenfolge der Bearbeitungen
+Schnittdaten
+Erledigt
+#257
+Linie {}: Bogen R{} gewölbt bis Ø{}, Länge {}
+In Gerade umwandeln
+R Bogen
+Zeile {}: Schnitt bei stehender Spindel: M{} oder M{} (oder S) fehlt
+Variablen am Ende
+Feingewinde (ISO 262): man schreibt M10x1. Kernloch = D - P.
+Vergleich mit der Zeichnung
+: das simulierte Teil entspricht der Zeichnung (Toleranz {} mm; Kanten, Fasen und Gewinde werden nicht verglichen).
+Anzahl Teile eingeben: mindestens 2.
+Radiuskorrektur rechts vom Profil
+#258
+Text zum Gravieren
+Text (Großbuchstaben, Ziffern und - . , : / + = ( ) % #)
+Buchstabenhöhe (mm)
+Tiefe (mm)
+Winkel (Grad)
+Text erstellen
+QR-Code des Programms
+Eine Zahl größer als null eingeben.
+Modul
+Zähnezahl
+#259
+Zähne des Gegenrads
+optional, für den Achsabstand
+Eingriffswinkel
+Übersetzung des Teilkopfs
+meist {}
+Teilkreisdurchmesser
+Außendurchmesser (zu drehen)
+Zahnhöhe
+Zahndicke
+Grundkreisdurchmesser
+#260
+Teilkopf {}:{} für {} Teilungen
+{} Umdrehung und {}/{} Umdrehung
+Geradverzahnung, normaler Zahn (Kopfhöhe = Modul). Der Teilkopf gibt den Bruchteil der Umdrehung: auf der Lochscheibe zählt man die passende Lochzahl.
+Nichts gefunden.
+Hält das Programm alle N Teile an (Maßkontrolle oder Plattenwechsel) und zählt in der gewählten Variable.
+Alle wie viel Teile
+PAUSE ALLE #3 TEILE, ZAEHLER #[#22]
+TEIL PRUEFEN
+ISO {}, zylindrisches Gewinde, nicht dichtend. Kernloch als Richtwert (D - {} P): es gilt der Hersteller des Gewindebohrers.
+Findet die Bohrungsmitte mit dem Taster: tastet X+ X- Y+ Y- an und schreibt die Mitte in den gewählten Nullpunkt.
+#261
+Ungefährer Bohrungsdurchmesser
+Zu schreibender Nullpunkt (54-59)
+ZENTRIEREN: TASTER IN DER BOHRUNG, UNTER DEM RAND
+DURCHMESSER IN X GEMESSEN: #121 - #122
+Rändelung {}
+Freistich Breite {} am Ende des Gewindes M{*}.
+Zyklus G{}: einfaches Bohren im Punkt X {}, Y {}. (Bewegung {} von {})
+Maß {}
+Linie {}: Absatz von Ø{} auf Ø{}
+Gravur
+#262
+Bohrerdurchmesser
+leer = aus der Tabelle
+: Vc vom Drehen x0,6, Vorschub x0,3.
+Schnittgeschwindigkeit Vc und Fräserdurchmesser eingeben.
+Verfestigt sich stark: immer kräftiger Vorschub, reichlich Kühlung.
+{} Umdrehungen pro Ebene, Rampe 3°. Eckenradius = Fräserradius ({}).
+Superduplex: noch anspruchsvoller als F51.
+Toleranzfeld H{}
+Oberes Abmaß
+Unteres Abmaß
+#263
+Gerade Nut in X ab dem aktuellen Punkt, in Z-Schnitten hin und her.
+Länge in X (auch negativ)
+NUT AB AKTUELLEM PUNKT
+T{} Drehen; T{} Drehen
+Länge eingeben
+S ist die Schnittgeschwindigkeit in Metern pro Minute: die Drehzahl ändert sich mit dem Durchmesser, so ist die Oberfläche überall gleich.
+Schnittgeschwindigkeit (m/min)
+Immer vorher mit der Drehzahlgrenze G50.
+Alle Maße und Vorschübe sind in Millimetern. Steht am Programmanfang.
+Der Schnitt ist breiter als der Fräser.
+#264
+Die Drehzahl übersteigt das eingestellte Maximum.
+Teile des Loses
+LOS: WIEDERHOLT DAS TEILEPROGRAMM #3 MAL
+TEIL WECHSELN UND START DRUECKEN
+LOS FERTIG
+Kernlochdurchmesser
+Außendurchmesser des Teils
+Fase {}° am Eintritt
+. {} Innenschnitte. Prüfen, ob die Bohrstange ins Kernloch passt und der Schaft nicht streift.
+Länge und Schnitttiefe fehlen.
+#265
+Fehler: {*}
+Vertikal
+Rohteil zu kurz zum Abstechen ({} mm nötig): kein Abstechen.
+Alle Maße und Vorschübe sind in Zoll. Steht am Programmanfang.
+Nicht mitten im Programm wechseln: die Korrekturen bleiben in ihren Einheiten.
+reicht nicht
+Die Maße schwanken zu stark: zuerst Werkzeug, Spannung und Temperatur ansehen, dann die Korrektur.
+: Schlichten mit Platte.
+Weg in der Zeichnung gezeigt ({} Bearbeitungen, {} Zeilen). Mit
+siehst du ihn in der Simulation.
+#266
+Tasche {}: Eckenradius {} kleiner als der des Fräsers ({}): die Ecken müssen nachgearbeitet werden.
+Nutzt den in der Nullpunkttabelle gespeicherten Nullpunkt: G54 der erste, dann G55, G56, G57, G58, G59. Jeder kann ein anderes Teil auf dem Tisch haben.
+Vorlage "Platte mit Tasche": Maße anpassen
+Art der Bohrung
+Glatt
+Gerieben
+Automatenstahl mit Blei: kurzer Span, ideal für Stange und Drehen.
+Zentrieren Ø{} ({} Bohrungen)
+Bohrer Ø{} für Ø{} ({} Bohrungen)
+Werkzeuge nicht in der Tabelle: vorgeschlagene Nummern T{} T{} T{}, zu prüfen.
+#267
+Dicke {} mm
+: fn an die Wurzel des Durchmessers angepasst. Vergütungsstahl, nicht vergütet (etwa {} HB).
+auch {} {}/{} oder {}/{}
+Millimeter
+Zoll
+Nächster Bruch
+Anfangsmitte X
+Anfangsmitte Y
+Endmitte X
+Endmitte Y
+#268
+Langlochbreite
+Langloch {} lang und {} breit: Rampe auf der Mittellinie, {} Umläufe am Rand.
+Tiefe und Schnitttiefe fehlen.
+Zu viele Teile: höchstens {}.
+Arbeitsebene ZX (für Bögen und Korrektur)
+Vorschub in Millimetern pro Umdrehung
+Gewinde mit Steigung {} mm bis {*}
+Angenommener Schraubstock: das Teil steht {} mm aus den Backen (Dicke minus 3 mm). Spannst du anders, gelten die Kollisionen mit dem Schraubstock nicht.
+Vergleich mit der Zeichnung (am Programmende)
+Material bleibt stehen
+#269
+Kontur {}x{} D{} T{}
+Planen vom Rohteil ({}) auf fertig ({}): Z0 auf der fertigen Fläche.
+Kontur bis 3 mm über dem Boden ({} mm): der Rest bleibt im Schraubstock.
+Im Ablauf ändern
+Senkung für Schraube M{}
+Durchgang {} · Senkung Ø{} Tiefe {} · Kegelsenkung Ø{}
+Programm von Hand in der Maschinensprache geändert: wird nicht mehr übersetzt.
+Durchmesser eingeben
+Schaltet das Kühlmittel ein (M7 ist an vielen Maschinen der Nebel).
+Ein Gewindeschnitt mit Rückzug: wiederholt sich mit dem neuen X. Beim Fräsen setzt G92 den Nullpunkt.
+#270
+Durchmesser des Schnitts
+Gewindeende
+Steigung
+G92 nur mit S (ohne X und Z) ist dagegen die Drehzahlgrenze, wie G50 S.
+Edelstahl A2-70
+Edelstahl A4-80
+Zustand der Schraube
+Leicht geölt
+Geölt
+Gefettet
+#271
+Trocken
+Anziehdrehmoment
+Klemmkraft
+Spannungsquerschnitt
+Richtwert für das Maximum bei Stahlschrauben (90% der Streckgrenze). Bei Aluminium, Guss oder kurzen Gewinden weniger anziehen. Es gilt immer die Angabe des Maschinenherstellers.
+Auftrag: {*}
+Mindestens zwei Profilpunkte eingeben.
+Tolerierte Durchmesser werden auf Toleranzmitte geschlichtet.
+Eckenradius
+Schmiert und macht lange Späne: polierte und sehr scharfe Werkzeuge.
+#272
+Radius oder Fase am Punkt {} an einem Bogen: nicht gemacht.
+Nennmaß der Fläche
+Startabstand über dem Maß
+Toleranz plus/minus
+Ergebnisvariable (500-999)
+MESSUNG IN Z AM AKTUELLEN PUNKT X Y
+Z ANGETASTET
+FEHLER
+MASS AUSSER TOLERANZ
+TOLERANZ FEHLT
+#273
+Zeile {}: Schnitt bei stehender Spindel: M{} oder M{} (oder S) fehlt · Zeile {}: G{} Antasten: simuliert, als träfe der Taster am Ende des Wegs
+Stange
+Stangendurchmesser
+Länge außerhalb des Futters
+Z{} auf der Stirnfläche, X als Durchmesser.
+Zapfen mit Gewinde
+Ø{} mit Gewinde M{}x{} und Freistich, Ø{} h{}, Ø{}
+Abgesetzte Welle
+Drei Durchmesser mit Fasen und Radius
+Buchse
+#274
+Ø{} mit Bohrung Ø{}, ausgedreht auf Ø{}
+Scheibe mit Bohrung
+Ø{} Dicke {} mit Mittelbohrung
+: Hochvorschub: kleine Schnitttiefe und großer Vorschub, nur bei steifer Maschine und Spannung.
+Nötig wären {} U/min: die Maschine schafft {}. Die echte Vc ist {} m/min.
+Vorschub F{} sehr hoch: prüfen (Zahl falsch gelesen?)
+Führt dasselbe Programm an mehreren gespannten Teilen aus, eins pro Nullpunkt ab G54.
+Wie viele Nullpunkte (1 bis 6, ab G54)
+WIEDERHOLT DAS TEILEPROGRAMM AN #1 NULLPUNKTEN AB G54
+NULLPUNKTE VON 1 BIS 6
+#275
+Whitworth Zoll, Feingewinde.
+Kein Werkzeugwechsel gefunden: T mit M6 (Fräsen) oder T0101 (Drehen) nötig.
+Ein Durchmesser ist größer als das Rohteil.
+Tieflochbohren mit vollem Rückzug und Entspanen, der Vorschub sinkt mit der Tiefe.
+Endtiefe (negativ)
+Zustellung
+Startebene
+TIEFLOCHBOHREN: Z=#26 Q=#17 R=#18 F=#9
+FALSCHE DATEN
+: HSS-Co-Bohrer, fn für D10 an den Durchmesser angepasst.
+#276
+Mit dem Datenblatt deines Lieferanten vergleichen.
+Das Programm stoppt: {*}
+{} Fehler und {} Warnung
+Buchstabe erwartet, gefunden: {*}
+Programmende fehlt (M{} oder M{})
+M{} am Ende einfügen
+Die Korrektur ändert nur den Programmtext: vor dem Benutzen nochmals lesen.
+Gegen den Uhrzeigersinn
+QR-Code
+{} Zeilen, {} Byte (Version {}). Mit dem Handyleser scannen, um den Programmtext zu übernehmen. Vor der Arbeit immer prüfen.
+#277
+Tolerierte Zylinder werden auf Toleranzmitte geschlichtet.
+Führt das Unterprogramm P aus (endet mit M99) und kehrt zur nächsten Zeile zurück. Mit L wird es mehrmals wiederholt.
+Nummer des Unterprogramms
+Die geschriebenen Achsen fahren über den geschriebenen Zwischenpunkt zum Maschinennullpunkt. Am Programmende oder vor dem Werkzeugwechsel.
+Zwischenpunkt (bei G91: 0 = wo du bist)
+Drehen: Zwischenpunkt inkremental X
+Drehen: Zwischenpunkt inkremental Z
+Bei G90 mit Z0 ist der Zwischenpunkt der Werkstücknullpunkt: zuerst würde er auf das Teil fahren. Deshalb schreibt man G91 G28 Z0.
+{} Einstiche. Z bezieht sich auf die RECHTE Flanke des Werkzeugs.
+Mindestens einen Durchmesser mit seiner Länge eingeben.
+#278
+Zu weite Auskragung für diesen Schaft: Rattern und Konus zu erwarten. Kürzen, dickeren oder steiferen Schaft nehmen oder weniger abtragen.
+Der Wert von "{*}" ist ungültig (unendlich, keine Zahl oder riesig).
+Keine Bohrung: Koordinaten eingeben oder ein Muster wählen.
+Eingeben, wo die Bohrungen sind.
+Radiuskorrektur links vom Profil (Korrektur D{})
+Art der Rändelung:
+Gerade
+Kreuz
+Alle Größen der Gruppe
+Alle Größen ({})…
+#279
+Keine Größe der Gruppe ist Ø{}: wählst du eine, ändert sich der Durchmesser des Abschnitts.
+Name der Arbeit
+Zum Beispiel die Zeichnungsnummer.
+Freistich von M{} T{}
+Vc {} · Steigung {}
+Runde Tasche in Kreisen von der Mitte zum Rand, in Z-Schnitten.
+Taschendurchmesser
+KREISTASCHE AM AKTUELLEN PUNKT X Y
+AKTUELLES X
+AKTUELLES Y
+#280
+RADIUS DER FRAESERMITTE
+SEITLICHE ZUSTELLUNG
+FRAESER GROESSER ALS DIE TASCHE
+der Halter von T{} (Ø{}, Auskragung {} mm) berührt das Teil bei Z {}
+Zu bildende Höhe
+Kasten
+Je weniger Endmaße, desto weniger Fehler. Flächen reinigen, durch Drehen ansprengen und vor dem Messen einige Minuten ruhen lassen.
+Rollenabstand
+Gewünschter Winkel
+oder unten die Höhe eingeben
+#281
+Höhe der Endmaße
+um den Winkel zu finden
+Endmaßkasten
+Höhe
+Winkel
+Fehler bei {} mm Höhe
+Höhe = Rollenabstand x Sinus(Winkel). Das Teil liegt auf dem Lineal, die Endmaße unter der oberen Rolle.
+Austenitisch mit Molybdän: schwerer zu bearbeiten als 304.
+Eingriff von Hand
+In diesem Programm gibt es nichts zu ändern.

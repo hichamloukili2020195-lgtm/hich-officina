@@ -5,7 +5,9 @@
 const fs = require('fs'), path = require('path');
 const rad = path.join(__dirname, '..'), dir = path.join(__dirname, 'lingue'), controlla = process.argv.includes('--controlla');
 const K = fs.readFileSync(path.join(dir, 'chiavi.txt'), 'utf8').trim().split('\n'), LINGUE = ['es', 'fr', 'de', 'tr', 'ru', 'ar', 'hi', 'zh', 'ja', 'ko'];
-const seg = s => (s.match(/\{[a-z*\d]?\}/g) || []).map(x => (/\d/.test(x) ? '{}' : x)).sort().join('');
+const pezzi = s => (s.match(/\{[a-z*\d]?\}/g) || []).sort();
+// coi numeri ({1} {2}...) conta che ci siano tutti, una volta sola; senza, che siano gli stessi
+const torna = (k, r) => { const a = pezzi(k), b = pezzi(r); return b.some(x => /\d/.test(x)) ? b.join('') === a.map((_, i) => '{' + (i + 1) + '}').join('') : a.join('') === b.join(''); };
 let guasti = 0; const err = t => { console.log(t); guasti++; };
 if (new Set(K).size !== K.length) err('chiavi.txt: testi ripetuti');
 const scrivi = (nome, testo) => { const f = path.join(rad, nome); if (controlla) { if (!fs.existsSync(f) || fs.readFileSync(f, 'utf8') !== testo) err(nome + ' da rifare: node tools/lingue.js'); } else fs.writeFileSync(f, testo); };
@@ -22,7 +24,7 @@ for (const l of LINGUE) {
       const m = /^#(\d+)$/.exec(r); if (m) { chiudi(); b = Number(m[1]); n = 0; continue; }
       const i = b * 10 + n; n++;
       if (r === '=' || i >= K.length) continue;
-      if (seg(r) !== seg(K[i])) err(f + ' #' + b + ': segnaposto diversi: ' + K[i] + ' => ' + r);
+      if (!torna(K[i], r)) err(f + ' #' + b + ': segnaposto diversi: ' + K[i] + ' => ' + r);
       v[i] = r;
     }
     chiudi();

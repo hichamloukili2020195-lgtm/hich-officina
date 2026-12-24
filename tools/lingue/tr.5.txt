@@ -148,3 +148,7 @@ Takımlar çok kısa
 Parça sıkılı ve çıkıntı doğru: ayaklar takıma değmiyor
 Z0 parçanın alnında, X çapta
 Geri al
+Ana sayfa
+Hesaplar
+Son kullanılanlar
+Son işe devam et

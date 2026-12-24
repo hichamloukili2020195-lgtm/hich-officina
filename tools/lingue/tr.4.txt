@@ -392,7 +392,7 @@ Freze, delme veya torna programı yapma
 Malzeme ve işlemi seç, sonra ölçüleri yaz.
 Vc ve ilerleme malzemeden dolar: düzeltebilirsin.
 "ISO programı oluştur": kopyala, paylaş, kaydet veya simüle et.
-Delme: çember D{} üzerinde {3} delikte M{1}x{2}: ön delik {5}, çevrim G{6}, devir ve ilerleme malzemeden.
+Delme: çember D{4} üzerinde {3} delikte M{1}x{2}: ön delik {5}, çevrim G{6}, devir ve ilerleme malzemeden.
 İlk sefer her zaman boşta dene.
 #161
 Bir programda birden çok işlem
