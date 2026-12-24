@@ -520,13 +520,14 @@
   const videoDi = (...id) => { const v = (window.CANALE && window.CANALE.video) || {}; return id.map(k => (Object.prototype.hasOwnProperty.call(v, k) ? v[k] : '')).find(Boolean) || ''; };
   /** Un link che apre l'indirizzo fuori (nell'APK lo apre il telefono). */
   const linkFuori = (url, attr, figli) => el('a', Object.assign({ href: url, target: '_blank', rel: 'noopener' }, attr), figli);
+  const LOGO_CANALE = '<img src="icone/canale.png" width="36" height="36" alt="" decoding="async">';   // il logo del canale dell'autore (non quello del servizio)
   /** L'invito al canale nella home: una volta sola, dopo tre giorni di uso; all'avvio dopo non torna piu. */
   let invitoOra = false;
   function invitoCanale() {
     if (!canale() || !mem.benvenuto || (mem.invitoCanale && !invitoOra) || !mem.primoUso || Date.now() - new Date(mem.primoUso + 'T12:00:00').getTime() < 3 * 86400000) return null;
     if (!mem.invitoCanale) { mem.invitoCanale = true; salva(); } invitoOra = true;
     const via = () => { invitoOra = false; box.remove(); };
-    const box = el('div', { class: 'info', id: 'h-canale' }, [el('div', { html: icona('video') }), el('div', {}, [el('div', { testo: 'Sul canale YouTube trovi i video dell\'app e della meccanica, in inglese.' }),
+    const box = el('div', { class: 'info', id: 'h-canale' }, [el('div', { class: 'logo-canale', html: LOGO_CANALE }), el('div', {}, [el('div', { testo: 'Sul canale YouTube trovi i video dell\'app e della meccanica, in inglese.' }),
       el('div', { class: 'pulsanti', style: 'margin:8px 0 0' }, [linkFuori(canale(), { class: 'pul', style: 'padding:9px', testo: 'Apri il canale', onclick: () => setTimeout(via, 0) }), el('button', { class: 'pul sec', style: 'padding:9px', testo: 'No, grazie', onclick: via })])])]);
     return box;
   }
@@ -542,8 +543,8 @@
     persPost: i => ({ cambio: i.ppCambio, m8: i.ppM8, m9: i.ppM9, fine: i.ppFine, g43: i.ppG43 !== false, percento: i.ppPercento !== false, commenti: i.ppCommenti, decimali: i.ppDec, passoN: i.ppPasso, iniziali: i.ppIni, finali: i.ppFin }),
     condividiBin,
     O, $, el, esc, tx, fmt, arrot, icona, mem, salva, sezione, imp, IMPOSTAZIONI_SERIE, applicaTema, materiali, materiale, sceltaMateriali,
-    avviso, modulo, passoRighe, numeri, ANDROID, misuratore, griglia, info, vuoto, copia, scarica, scaricaBin, condividi, condividiFile, salvaIn, stampa, scegliTesto, Foto, riduciFoto, pulsantiFoto, schermoPieno, ruotaSchermo, campoNum, chiudiTastierino, mailSegnalazione, canale, videoDi, linkFuori,
-    guasto, schermi: {}, param: {}, VERSIONE: '2.77.0'
+    avviso, modulo, passoRighe, numeri, ANDROID, misuratore, griglia, info, vuoto, copia, scarica, scaricaBin, condividi, condividiFile, salvaIn, stampa, scegliTesto, Foto, riduciFoto, pulsantiFoto, schermoPieno, ruotaSchermo, campoNum, chiudiTastierino, mailSegnalazione, canale, videoDi, linkFuori, LOGO_CANALE,
+    guasto, schermi: {}, param: {}, VERSIONE: '2.78.0'
   };
   window.App = App;
 

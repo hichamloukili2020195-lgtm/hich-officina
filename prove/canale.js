@@ -30,6 +30,7 @@ const URL_C = 'https://www.youtube.com/@canale-di-prova', URL_V = 'https://youtu
   let p = await apri(C, 1); assert.strictEqual(await quanti(p, '#h-canale'), 0, 'il primo giorno niente invito'); await p.context().close();
   p = await apri(C, 5);
   assert.strictEqual(await quanti(p, '#h-canale'), 1); if (foto) await p.screenshot({ path: path.join(foto, 'home.png') });
+  assert.ok(await p.locator('#h-canale img').evaluate(i => i.decode().then(() => i.naturalWidth > 0)), 'manca il logo del canale');
   await vai(p, 'calcoli'); await vai(p, 'home'); assert.strictEqual(await quanti(p, '#h-canale'), 1, 'resta finche non si tocca');
   await p.click('#h-canale button'); assert.strictEqual(await quanti(p, '#h-canale'), 0); await vai(p, 'calcoli'); await vai(p, 'home'); assert.strictEqual(await quanti(p, '#h-canale'), 0);
   await p.reload(); assert.strictEqual(await quanti(p, '#h-canale'), 0, 'mai una seconda volta');

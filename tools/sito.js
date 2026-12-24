@@ -46,7 +46,7 @@ ${corpo}
 <footer class="piede"><div class="largo">
   <p><b>Hich-Officina</b> ${esc(versione)}${cfg.nome ? ' · ' + esc(cfg.nome) : ''}</p>
   <p class="piccolo">I valori di taglio e i programmi sono di partenza e indicativi: vanno sempre controllati e provati a vuoto prima di lavorare. I nomi dei controlli citati nell'app indicano solo la compatibilità e appartengono ai rispettivi proprietari.</p>
-  <p class="piccolo"><a href="privacy.html">Privacy</a> · <a href="guida.html">Guida</a> · <a href="novita.html">Novità</a>${cfg.email ? ' · <a href="mailto:' + esc(cfg.email) + '">' + esc(cfg.email) + '</a>' : ''}${cfg.youtube ? ' · <a href="' + esc(cfg.youtube) + '" rel="noopener">Canale YouTube</a>' : ''}</p>
+  <p class="piccolo"><a href="privacy.html">Privacy</a> · <a href="guida.html">Guida</a> · <a href="novita.html">Novità</a>${cfg.email ? ' · <a href="mailto:' + esc(cfg.email) + '">' + esc(cfg.email) + '</a>' : ''}${cfg.youtube ? ' · <a href="' + esc(cfg.youtube) + '" rel="noopener"><img src="icone/canale.png" alt="" width="22" height="22" style="vertical-align:middle;border-radius:5px"> Canale YouTube</a>' : ''}</p>
 </div></footer>
 </body>
 </html>

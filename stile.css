@@ -74,7 +74,9 @@ nav#barra button.attiva{color:var(--accento2)}
   border-radius:12px;padding:12px 14px;cursor:pointer;color:var(--testo)}
 .voce:active{border-color:var(--accento)}
 a.voce,a.pul{text-decoration:none}
+a.pul{text-align:center}
 a.voce{color:inherit}
+.logo-canale img{display:block;width:36px;height:36px;border-radius:9px}
 .voce .ic{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--accento) 18%,transparent);color:var(--accento2);flex:0 0 auto}
 .voce .ic svg{width:22px;height:22px}
 .voce span.t{flex:1;min-width:0}

@@ -8,7 +8,7 @@ manuale. Rispondi in modo breve.
 - **Nomi di aziende, marchi e controlli**: mai, da nessuna parte (codice, interfaccia, README, commit). **Eccezioni**
   (decise dall'utente): i post-processor possono dire con quali controlli sono compatibili, solo come indicazione di
   compatibilita, senza loghi e senza versioni del linguaggio. E "YouTube" per il canale
-  dell'autore: solo come testo, senza logo.
+  dell'autore: solo come testo, senza logo (`icone/canale.png` e il logo del canale dell'autore, quello si puo usare).
 - **Mai programmi dei clienti** nelle prove o nel materiale pubblico.
 - **Niente librerie nuove senza chiedere.** Gia presenti: three.js (`three.min.js`, vista 3D), CodeMirror 6 (`editor.min.js`, editor dei
   programmi: si ricostruisce con `node tools/editor.js`), nell'APK il riconoscimento del testo del telefono e Google Play Billing. Licenze in `docs/LICENZE_TERZI.md`.

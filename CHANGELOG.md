@@ -2,6 +2,13 @@
 
 Hich-Officina: una voce per versione, la piu recente in alto.
 
+## 2.78.0 - Canale YouTube
+**Novità**
+- Link al canale YouTube dell'autore, con i video dell'app e della meccanica (in inglese): una voce nelle Impostazioni, un invito nella home una volta sola dopo tre giorni di uso, il link nel sito. Con il logo del canale.
+- Già pronto per i video delle singole funzioni: quando ci sono, una telecamera in alto nella schermata e un pulsante nella guida aprono il video giusto.
+- I video si aprono fuori dall'app: dentro l'app non cambia niente, non c'è pubblicità e funziona sempre senza rete. Aggiornate la privacy e le note legali.
+- Non provato: telefono vero. Le traduzioni nuove non sono state riviste da persone di madrelingua.
+
 ## 2.77.0 - Raccordi quasi piatti
 **Errori corretti**
 - Importante: con un raccordo su due lati quasi in linea l'arco poteva essere più corto di un millesimo. Nel programma usciva un G2/G3 con l'arrivo uguale alla partenza, che per la macchina è un giro completo dentro il pezzo. Ora questi archi si tolgono e i lati si uniscono. Vale per fresa, tornio e disegni del CAD. I programmi con raccordi fatti con le versioni precedenti vanno ricontrollati o rifatti.
