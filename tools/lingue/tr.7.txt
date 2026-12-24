@@ -169,7 +169,7 @@ Dil değiştirme
 Ayarlar, Dil: 12 dilden birini veya telefona uyan Otomatik i seç.
 Rakamlar 0-9 kalır ve ISO programları değişmez.
 Program açıklamaları her zaman aksansızdır, böylece tezgah okur.
-Bir metin henüz çevrilmediyse İngilizce görürsün.
+Bir çeviri yanlış geliyorsa Ayarlar’dan bildir.
 (sürüm {}.{}): {} program, {} makro, {} parça, {} takım, {} fotoğraf.
 İçeride
 F ilerlemesi olmayan iş hareketi
@@ -562,3 +562,11 @@ ISO programında bir sayı eksik ({*}): çevrilemez. Altta ISO programı kalır.
 #319
 Torna sabit çevrimleri (G70-G76) bu dilde yok: "Tek tek yazılmış pasolar" ı seçerek programı yeniden yap. Altta ISO programı kalır.
 Bu dile çevrilemeyen satır: {*}. Altta ISO programı kalır.
++ Bölüm ekle
++ Yay
++ Kanal
++ Silindir
++ Koni
++ Delik
+: {} nokta. Eklemek için dokun;
+Sağda (G{}), açık

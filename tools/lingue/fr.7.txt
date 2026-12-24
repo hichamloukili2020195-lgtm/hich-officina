@@ -169,7 +169,7 @@ Changer de langue
 Réglages, Langue : choisis parmi 12 langues, ou Automatique pour suivre le téléphone.
 Les chiffres restent 0-9 et les programmes ISO ne changent pas.
 Les commentaires des programmes sont toujours sans accents, ainsi la machine les lit.
-Si un texte n'est pas encore traduit tu le vois en anglais.
+Si une traduction te semble fausse, signale-la depuis les Réglages.
 (version {}.{}) : {} programmes, {} macros, {} pièces, {} outils, {} photos.
 Dedans
 mouvement de travail sans avance F
@@ -562,3 +562,11 @@ Dans le programme ISO il manque un nombre ({*}) : impossible de traduire. Dessou
 #319
 Les cycles fixes du tour (G70-G76) n'existent pas dans ce langage : refais le programme en choisissant "Passes écrites une par une". Dessous reste le programme ISO.
 Ligne impossible à traduire dans ce langage : {*}. Dessous reste le programme ISO.
++ Ajouter un segment
++ Arc
++ Rainure
++ Cylindre
++ Cône
++ Trou
+: {} points. Touche pour ajouter;
+À droite (G{}), ouvert

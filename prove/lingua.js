@@ -133,12 +133,20 @@ const server = http.createServer((q, r) => {
     const trad = await q.evaluate(() => ['Home', 'Disegna', 'Controlla', 'Calcoli', 'Archivio'].map(x => Lingua.t(x)));
     ok(barra.join() === trad.join() && new Set(barra).size === 5 && !barra.includes('Disegna') && !barra.includes('Draw'), l + ': barra ' + barra.join());
     if (process.env.LINGUA_BARRE) console.log(l, barra.join(' | '));
+    await q.evaluate(() => { Lingua.inglesi = new Set(); });
     for (const s of schermi) {
       await q.evaluate(h => { location.hash = h; }, s); await q.waitForTimeout(90);
-      const r = await q.evaluate(() => ({ l: document.documentElement.scrollWidth - innerWidth, e: [...document.querySelectorAll('#schermo .errore')].map(e => e.textContent).filter(t => t === Lingua.t('Errore in questa schermata') || /Errore in questa/.test(t)) }));
+      const r = await q.evaluate(LARGO => ({ l: document.documentElement.scrollWidth - LARGO, e: [...document.querySelectorAll('#schermo .errore')].map(e => e.textContent).filter(t => t === Lingua.t('Errore in questa schermata') || /Errore in questa/.test(t)) }), q.viewportSize().width);
       ok(r.l <= 1, l + ' ' + s + ': la pagina scorre di lato di ' + r.l + ' px');
       ok(!r.e.length, l + ' ' + s + ': ' + r.e.join());
     }
+    // 2.75.0: su un telefono stretto nessuna parola esce dal suo pulsante o dallo schermo
+    { const largo = q.viewportSize(); await q.setViewportSize({ width: 340, height: 700 }); const esce = [];
+      for (const s of ['home', 'cad', 'codici', 'lavoro', 'g-calcola', 'g-disegna', 'g-controlla', 'g-archivio'].filter(x => schermi.includes(x))) {
+        await q.evaluate(h => { location.hash = h; }, s); await q.waitForTimeout(110);
+        esce.push(...await q.evaluate(s => [...document.querySelectorAll('#schermo button')].filter(e => { const b = e.getBoundingClientRect(); if (!b.width || getComputedStyle(e).overflowX === 'auto') return false; const g = document.createRange(); g.selectNodeContents(e); return [...g.getClientRects()].some(a => a.width && (a.right > b.right + 1.5 || a.left < b.left - 1.5)); }).map(e => s + ': ' + e.textContent.trim().slice(0, 30)), s));
+      }
+      ok(!esce.length, l + ', parole fuori dal pulsante: ' + esce.join(' | ')); await q.setViewportSize(largo); }
     // titoli interi e senza parole spezzate su un telefono stretto
     { const largo = q.viewportSize(); await q.setViewportSize({ width: 340, height: 700 });
       const rotti = await q.evaluate(async () => {
@@ -152,6 +160,19 @@ const server = http.createServer((q, r) => {
       });
       ok(!rotti.length, l + ', titoli tagliati: ' + rotti.join(' | ')); await q.setViewportSize(largo); }
     // i commenti nei programmi restano in lettere latine, i segnaposto non si vedono, il ciclo proposto funziona
+    // 2.75.0: tutto tradotto: nessun testo delle schermate, del menu, delle guide e delle spiegazioni ricade in inglese
+    const ing = await q.evaluate(() => {
+      const O = App.O, T = x => { if (typeof x === 'string' && x) Lingua.t(x); }, giro = (x, n) => { if (typeof x === 'string') { if (/ /.test(x)) T(x); } else if (x && typeof x === 'object' && n < 6) Object.values(x).forEach(y => giro(y, n + 1)); };
+      App.MENU.forEach(m => { T(m[2]); T(m[3]); });
+      O.MODELLI_LAVORO.forEach(M => { const P = O.proponiLavoro(Object.assign({ modo: M.modo, scelte: {} }, M.dati()), { mat: O.MATERIALI[4], tab: [], nmax: 3000 }), r = O.programmaLavoro(P, {}, { num: 1, nome: 'P' }); P.fasi.forEach(f => T(f.titolo)); (r.avvisi || []).forEach(x => T(String(x)));
+        const w = r.righe.join('\n'), c = O.controllaISO(w, { modo: M.modo }); giro(O.spiegaProgramma(w, c), 0); giro(c.avvisi || c.messaggi, 0); });
+      [window.GuidaDati, O.CODICI_GM, O.RIMEDI, O.OP_RIMEDI].forEach(x => { if (!x) throw new Error('manca un elenco da tradurre'); giro(x, 0); });
+      ['Albero h7', 'Elimina Boccola D20', 'x: valore non valido ()', 'Disegna e lavora (Pro)', '12 fori con G81, piano R2., ritorno al piano iniziale (G98).'].forEach(T);
+      // uguali in inglese (sigle, nomi) = niente da tradurre; "con G81..." e un tentativo a meta frase scartato dal traduttore
+      return [...Lingua.inglesi].filter(x => x !== x.toUpperCase() && Lingua.t(x, 'en').replace(/[.,]/g, '') !== x.replace(/[.,]/g, '') && !/^con G\d/.test(x));
+    });
+    if (process.env.LINGUA_INGLESI) console.log(l + ' ' + ing.length + '\n   ' + ing.join('\n   '));
+    ok(!ing.length, l + ': testi ancora in inglese: ' + ing.slice(0, 5).join(' | '));
     const g = await q.evaluate(() => {
       const O = App.O, M = O.MODELLI_LAVORO[4], P = O.proponiLavoro(Object.assign({ modo: M.modo, scelte: {} }, M.dati()), { mat: O.MATERIALI[4], tab: [], nmax: 3000 }), r = O.programmaLavoro(P, {}, { num: 1, nome: 'P' });
       return { strano: r.righe.filter(x => /[^\x20-\x7e]/.test(x)), segni: [document.body.textContent].filter(t => /\{\*?\d?\}/.test(t)).length, quante: r.righe.length };
