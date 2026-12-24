@@ -87,7 +87,7 @@
       const p = pos[a + 1], i43 = D.G.findIndex((g, i) => i >= a && i < z && g.includes(43)), zAlto = i43 >= 0 && pos[i43 + 1] ? pos[i43 + 1].z : p ? p.z : 0, zFine = pos[z] ? pos[z].z : 0;
       zPassa = Math.min(zPassa, Math.max(zAlto, zFine));
       P.forEach((q, n) => {
-        out.push('(PEZZO ' + (n + 1) + ')');
+        out.push('(' + O.com('Pezzo') + ' ' + (n + 1) + ')');
         if (n && zFine < zAlto - 1e-6) out.push('G0 Z' + num(zAlto / k));
         if (n && s0 !== null && s1 !== null && s1 !== s0) out.push('S' + s0 + ' M3');
         if (q.g) out.push('G' + q.g);
@@ -106,7 +106,7 @@
       out.push(...righe.slice(z, b.a));
     }
     out.push(...righe.slice(D.fine));
-    const nomeR = out.findIndex(r => /^\s*O\d+/i.test(r)); if (nomeR >= 0) out[nomeR] = /^\s*(O\d+)/i.exec(out[nomeR])[1].toUpperCase() + ' (' + P.length + ' PEZZI' + ((/\(([^)]*)\)/.exec(out[nomeR]) || [])[1] ? ' ' + /\(([^)]*)\)/.exec(out[nomeR])[1] : '') + ')';
+    const nomeR = out.findIndex(r => /^\s*O\d+/i.test(r)); if (nomeR >= 0) out[nomeR] = /^\s*(O\d+)/i.exec(out[nomeR])[1].toUpperCase() + ' (' + P.length + ' ' + O.com('pezzi') + ((/\(([^)]*)\)/.exec(out[nomeR]) || [])[1] ? ' ' + /\(([^)]*)\)/.exec(out[nomeR])[1] : '') + ')';
     // controllo: per ogni utensile e per ogni pezzo gli stessi tagli, spostati
     const N = O.eseguiISO(out.join('\n'), { modo: 'fresa' }), taglio = R.segmenti.filter(s => !s.rapido), nuovi = N.segmenti.filter(s => !s.rapido);
     let j = 0, uguali = !N.errore; const eq = (u, v) => Math.abs(u - v) < 0.003;

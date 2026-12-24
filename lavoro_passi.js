@@ -225,7 +225,7 @@
       const rias = el('div', { class: 'lav-riassunto', id: 'lav-riassunto' });
       corpo.appendChild(rias);
       const riassunto = () => {
-        const r = O.programmaLavoro(K.prop, L().scelte, { num: A.imp().numProg, nome: 'LAVORO' });
+        const r = O.programmaLavoro(K.prop, L().scelte, { num: A.imp().numProg, nome: O.com('Lavoro') });
         rias.innerHTML = '';
         if (r.errore) { rias.appendChild(el('p', { class: 'errore', testo: r.errore })); return; }
         rias.append(el('div', { class: 'lav-kpi' }, [el('div', {}, [el('b', { testo: isFinite(r.tempo) ? fmt(r.tempo, 1) : '—' }), el('small', { testo: 'minuti stimati' })]), el('div', {}, [el('b', { testo: String(r.utensili.length) }), el('small', { testo: 'utensili' })]), el('div', {}, [el('b', { testo: String(r.fasi.length) }), el('small', { testo: 'lavorazioni' })])]));
@@ -245,7 +245,7 @@
     const passoProgramma = () => {
       if (!K.prop) K.prop = calcolaProposta();
       if (K.prop.errore) { corpo.appendChild(el('p', { class: 'errore', role: 'alert', testo: K.prop.errore })); return; }
-      const r = O.programmaLavoro(K.prop, L().scelte, { num: A.imp().numProg, nome: S.modo === 'tornio' ? 'ALBERO' : 'PIASTRA', numerare: A.imp().numerare });
+      const r = O.programmaLavoro(K.prop, L().scelte, { num: A.imp().numProg, nome: O.com(S.modo === 'tornio' ? 'Albero' : 'Piastra'), numerare: A.imp().numerare });
       if (r.errore) { corpo.appendChild(el('p', { class: 'errore', role: 'alert', testo: r.errore })); return; }
       corpo.append(el('div', { class: 'lav-kpi' }, [el('div', {}, [el('b', { testo: isFinite(r.tempo) ? fmt(r.tempo, 1) : '—' }), el('small', { testo: 'minuti stimati' })]), el('div', {}, [el('b', { testo: String(r.righe.length) }), el('small', { testo: 'righe' })]), el('div', {}, [el('b', { testo: String(r.utensili.length) }), el('small', { testo: 'utensili' })])]));
       const apri = dove => {
@@ -270,7 +270,7 @@
       if (K.prop.fase2 && !K.prop.fase2.errore) {
         const F2 = K.prop.fase2;
         const apriB = dove => {
-          const r2 = O.programmaLavoro(F2, L().scelte, { num: (Number(A.imp().numProg) || 1) + 1, nome: 'LATO B', numerare: A.imp().numerare });
+          const r2 = O.programmaLavoro(F2, L().scelte, { num: (Number(A.imp().numProg) || 1) + 1, nome: O.com('Lato B'), numerare: A.imp().numerare });
           if (r2.errore) { A.avviso(r2.errore); return; }
           A.param.listato = { righe: r2.righe, iso: r2.righe.slice(), nome: (r2.righe[1] || 'O0002').split(' ')[0], tipo: 'tornio', avvisi: F2.note.concat(r2.avvisi) };
           if (dove === 'simula') {
@@ -299,7 +299,7 @@
       corpo.appendChild(el('button', { class: 'pul sec', id: 'lav-foglio', html: A.icona('salva') + 'Foglio di attrezzaggio', onclick: () => {
         const g = L().grezzo, mt = A.materiale(S.mat || 0);
         const note = '';   // la sequenza delle lavorazioni sta gia nel foglio
-        const pz = { nome: S.modo === 'tornio' ? 'ALBERO' : 'PIASTRA', materiale: mt ? mt.n : '', grezzo: S.modo === 'tornio' ? 'barra Ø' + fmt(num(g.dg)) : fmt(num(g.lx)) + ' x ' + fmt(num(g.ly)) + ' x ' + fmt(num(g.lz)), origine: S.modo === 'tornio' ? 'Z0 sulla faccia di testa, X sull\'asse' : 'Spigolo in basso a sinistra, Z0 sulla faccia finita', misure: (K.prop.misure || []).map(x => ({ nome: x.nome, nominale: x.nominale, toll: x.toll })), note, foto: [], modo: S.modo,
+        const pz = { nome: O.com(S.modo === 'tornio' ? 'Albero' : 'Piastra'), materiale: mt ? mt.n : '', grezzo: S.modo === 'tornio' ? 'barra Ø' + fmt(num(g.dg)) : fmt(num(g.lx)) + ' x ' + fmt(num(g.ly)) + ' x ' + fmt(num(g.lz)), origine: S.modo === 'tornio' ? 'Z0 sulla faccia di testa, X sull\'asse' : 'Spigolo in basso a sinistra, Z0 sulla faccia finita', misure: (K.prop.misure || []).map(x => ({ nome: x.nome, nominale: x.nominale, toll: x.toll })), note, foto: [], modo: S.modo,
           dim: S.modo === 'tornio' ? { dg: num(g.dg), lg: num(g.lg) || (K.prop.punti ? -Math.min(...K.prop.punti.map(q => Number(q.z))) + 5 : 0) } : { lx: num(g.lx), ly: num(g.ly), lz: num(g.lz) },
           fasi: K.prop.fasi.filter(f => !((L().scelte || {}).spente || {})[f.chiave]).map(f => ({ titolo: String(f.titolo).replace(/ T\d+$/, ''), t: f.c.t, dati: S.modo === 'tornio' ? 'Vc ' + fmt(f.c.vc, 0) + ' · f ' + fmt(f.c.f || f.c.p, 3) : 'S' + fmt(f.c.n, 0) + ' · F' + fmt(f.c.f, 0) })) };
         const html = O.htmlFoglio(pz, [{ righe: r.righe, nome: pz.nome, tipo: S.modo }], []);

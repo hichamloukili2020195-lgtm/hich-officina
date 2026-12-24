@@ -9,6 +9,7 @@
   const n = v => String(Math.round(v * 100) / 100).replace('.', ',');
   const MAX_SEG = 400000;     // oltre questo numero di movimenti il materiale non si simula
   const MAX_SEGNALAZIONI = 25;
+  const FRESA_PROVA = 6;      // mm: il diametro usato quando non si sa quello vero
 
   /** Il diametro scritto nel commento del T: "FRESA D10", "PUNTA 8.5", "MASCHIO M8". 0 se non c'e. */
   function diametroDaCommento(c) {
@@ -25,7 +26,7 @@
     const raggioDi = t => {
       if (utensili[t]) return utensili[t].d / 2;
       const info = opz.utensile ? opz.utensile(t) : null;   // {d, l, ipotizzato}
-      utensili[t] = { d: info && info.d > 0 ? info.d : 6, l: info && info.l > 0 ? info.l : 0, cono: info && info.cono > 0 ? info.cono : 0, ipotizzato: !info || !(info.d > 0) };
+      utensili[t] = { d: info && info.d > 0 ? info.d : FRESA_PROVA, l: info && info.l > 0 ? info.l : 0, cono: info && info.cono > 0 ? info.cono : 0, ipotizzato: !info || !(info.d > 0) };
       return utensili[t].d / 2;
     };
     // area di lavoro
@@ -445,6 +446,6 @@
 
   /** Altezza della punta per mm di raggio: cono a 140 gradi per il metallo duro, 118 per l'HSS, 90 per centrino e smussatore; la punta a inserti e quasi piatta. */
   const CONI_PUNTA = { centrino: 1, smussatore: 1, puntaMD: 0.364, puntaHSS: 0.6, puntaIns: 0.05 };
-  Object.assign(O, { CONI_PUNTA, creaMateriale, diametroDaCommento, preparaBersaglio, confrontaMateriale: confronta });
+  Object.assign(O, { CONI_PUNTA, FRESA_PROVA, creaMateriale, diametroDaCommento, preparaBersaglio, confrontaMateriale: confronta });
   if (typeof module !== 'undefined' && module.exports) module.exports = O;
 })(typeof self !== 'undefined' ? self : this);

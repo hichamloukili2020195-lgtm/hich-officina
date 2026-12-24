@@ -14,10 +14,10 @@
     const d = L.dizionari[lingua] || {}, esatte = new Map(), modelli = [];
     Object.keys(d).forEach(k => {
       if (k.indexOf('{}') < 0 && k.indexOf('{*}') < 0) { esatte.set(k, d[k]); return; }
-      // {} = un numero (anche con segno e decimali); {*} = un pezzo di testo qualunque (si traduce a sua volta) ma dentro
+      // {} = un numero (anche con segno e decimali, e col punto finale dei programmi: Z-60.); {*} = un pezzo di testo qualunque (si traduce a sua volta) ma dentro
       // una frase sola: le frasi unite da "; " si traducono una per una
-      const re = new RegExp('^' + k.split(/(\{\*\}|\{\})/).map(p => (p === '{}' ? '([-+]?\\d+(?:[.,]\\d+)?)' : p === '{*}' ? '((?:(?!; )[\\s\\S])+?)' : p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))).join('') + '$');
-      modelli.push({ re, val: d[k], lung: k.length });
+      const re = new RegExp('^' + k.split(/(\{\*\}|\{\})/).map(p => (p === '{}' ? '([-+]?\\d+(?:\\.\\d*|,\\d+)?)' : p === '{*}' ? '((?:(?!; )[\\s\\S])+?)' : p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))).join('') + '$');
+      modelli.push({ re, val: d[k], lung: k.length, frasi: /[.!?] /.test(k) });
     });
     modelli.sort((a, b) => b.lung - a.lung);   // il modello piu specifico prima
     comp[lingua] = { esatte, modelli };
@@ -49,13 +49,30 @@
     const pezzi = core.split(/; /.test(core) ? /((?<=;) )/ : /((?<=[.!?])\s+|\s+·\s+)/);
     if (pezzi.length < 3) return null;
     let fatte = 0;
-    const out = pezzi.map((p, i) => { if (i % 2) return p; const x = /[A-Za-zÀ-ÿ]{2}/.test(p) ? tr(p, c, prof + 1) : null; if (x !== null) { fatte++; return x; } return p; });
+    const out = [];
+    for (let i = 0; i < pezzi.length; i++) {
+      const p = pezzi[i];
+      if (i % 2 || !/[A-Za-zÀ-ÿ]{2}/.test(p)) { out.push(p); continue; }
+      // prima le note di due o tre frasi che nel dizionario stanno insieme, poi la frase da sola
+      let x = null, quante = 0;
+      for (const n of [4, 2]) if (i + n < pezzi.length && (x = intero(pezzi.slice(i, i + n + 1).join(''), c, prof + 1)) !== null) { quante = n; break; }
+      if (x === null) x = tr(p, c, prof + 1);
+      if (x !== null) fatte++;
+      out.push(x === null ? p : x); i += quante;
+    }
     return fatte ? out.join('') : null;
+  }
+  /** Come tr, ma solo se il dizionario ha proprio questa frase (senza spezzarla). */
+  function intero(s, c, prof) { if (c.esatte.has(s)) return c.esatte.get(s); const r = trModelli(s, c, prof, true);
+    if (r) return r.testo;
+    const f = /^(Fase \d+): ([\s\S]+)$/.exec(s), x = f && prof < 4 ? intero(f[2], c, prof + 1) : null;
+    return x === null ? null : (tr(f[1], c, prof + 1) || f[1]) + ': ' + x;
   }
   /** Numeri e coordinate dentro una frase tradotta (0,25  X 10,5, Z -3): la virgola dei decimali diventa punto. */
   const decimali = p => (/^(?:[A-Z] ?)?[-+]?\d*(?:[.,]\d+)?(?:, [A-Z] ?[-+]?\d*(?:[.,]\d+)?)*$/.test(p) ? p.replace(/(\d),(\d)/g, '$1.$2') : p);
-  function trModelli(core, c, prof) {
+  function trModelli(core, c, prof, soloFrasi) {
     for (const mo of c.modelli) {
+      if (soloFrasi && !mo.frasi) continue;
       const g = mo.re.exec(core);
       if (!g) continue;
       let i = 1;

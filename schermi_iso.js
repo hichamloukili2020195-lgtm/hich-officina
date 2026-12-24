@@ -244,8 +244,8 @@
         const r = O.controllaISO(v.testo, { modo: v.modo });
         const ing = ingombriDa(v);
         if (r.modo === 'fresa' && ing) {
-          if (r.segmenti.some(q => q.comp)) r.segmentiCentro = O.centroFresa(r.segmenti, raggioDi(v.raggioDef));
-          ing.raggio = raggioDi(v.raggioDef);
+          if (r.segmenti.some(q => q.comp)) r.segmentiCentro = O.centroFresa(r.segmenti, A.raggioComp(r, v));
+          ing.raggio = t => { const u = A.datiUtensile(r, v, t); return u ? u.d / 2 : 0; };
           r.segnalazioni = r.segnalazioni.concat(O.controllaIngombri(r, ing)).sort((a, b) => (a.livello === b.livello ? 0 : a.livello === 'errore' ? -1 : 1) || a.riga - b.riga);
         }
         if (A.modelloMateriale) A.modelloMateriale(r, v.testo, v);
@@ -255,11 +255,6 @@
     }
   };
   /** Riassunto di un programma letto: quote, utensili, tempo, avvisi, pulsanti. */
-  /** Il raggio della fresa dal T: tabella utensili (diametro / 2), altrimenti il raggio scritto. */
-  function raggioDi(def) {
-    const tab = A.tabellaUt ? A.tabellaUt() : [];
-    return t => { const u = tab.find(x => Number(x.t) === Number(t) && Number(x.d) > 0); return u ? Number(u.d) / 2 : (O.num(def) > 0 ? O.num(def) : 0); };
-  }
   function ingombriDa(v) {
     const lx = O.num(v.glx), ly = O.num(v.gly), lz = O.num(v.glz);
     const staffe = String(v.staffe || '').split('\n').map(r => r.trim().replace(/,/g, '.').split(/\s+/).map(Number)).filter(q => q.length >= 5 && q.slice(0, 5).every(isFinite))
@@ -267,7 +262,7 @@
     if (!(lz > 0) && !staffe.length) return null;
     return { grezzo: lz > 0 ? { lx: lx || 0, ly: ly || 0, lz } : null, staffe };
   }
-  A.ingombriDa = ingombriDa; A.raggioDi = raggioDi;
+  A.ingombriDa = ingombriDa;
   /** Il controllo del programma: errori e avvisi riga per riga. */
   function mostraControllo(m, r, extra) {
     const S = r.segnalazioni || [];
@@ -321,7 +316,7 @@
   }
   A.mostraAnalisi = mostraAnalisi;
   function descrUt(u) {
-    const tipo = (O.UTENSILI.find(x => x[0] === u.tipo) || [0, u.tipo || ''])[1];
+    const it = (O.UTENSILI.find(x => x[0] === u.tipo) || [0, u.tipo || ''])[1], tipo = window.Lingua ? window.Lingua.t(it) : it;
     return (u.nome ? u.nome + ' · ' : '') + tipo + (u.d ? ' D' + fmt(O.num(u.d)) : '') + (u.l ? ' L' + fmt(O.num(u.l)) : '') + (u.z ? ' z' + u.z : '');
   }
   A.descrUt = descrUt;

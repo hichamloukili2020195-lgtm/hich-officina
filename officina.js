@@ -107,7 +107,7 @@
       if (cambio || (!tornio && M.includes(6) && prossimoT !== null)) {
         // il cambio puo stare su due righe (T5 e poi M6): si riparte dalla prima
         const vecchia = !tornio && !haT, r0 = vecchia ? Math.max(0, i - [1, 2, 3].find(k => parole(righe[i - k] || '').some(w => w[0] === 'T')) || i) : i;
-        const com = ([r0 - 1, i, i - 1].map(k => (String(righe[k] || '').match(/\(([^)]*)\)/) || [])[1]).find(x => x && !/^FASE FINE/.test(x)) || '').replace(/^\s*FASE \d+: */, '').replace(/ T\d+\s*$/, '');
+        const com = ([r0 - 1, i, i - 1].map(k => (String(righe[k] || '').match(/\(([^)]*)\)/) || [])[1]).find(x => x && !/^(FASE|STEP) FINE/.test(x)) || '').replace(/^\s*(FASE|STEP) \d+: */, '').replace(/ T\d+\s*$/, '');
         const t = tornio && String(prossimoT).length > 2 ? Number(String(prossimoT).slice(0, -2)) : Number(prossimoT);
         st.t = t; st.f = null; st.tTesto = String(prossimoT); st.tRiga = r0; st.primoTaglio = false; st.conH = false; st.h = null;
         if (tornio) st.ciclo = false;
@@ -131,7 +131,7 @@
     const righe = String(testo).replace(/\r/g, '').split('\n'), tornio = (opz.modo || O.eseguiISO(testo, {}).modo) === 'tornio', s = punto.stato, T = [], note = [];
     const n = x => { let q = r3(x).toFixed(3).replace(/0+$/, ''); if (q === '-0.') q = '0.'; return q; }, pr = O.eseguiISO(testo, { modo: tornio ? 'tornio' : 'fresa' });
     const pollici = s.g20 === 20 || (s.g20 === 70 && !tornio), k = pollici ? 25.4 : 1, nome = righe.map(r => /^\s*(O\d+)/i.exec(r)).find(Boolean);
-    T.push('%', (nome ? nome[1].toUpperCase() : 'O0001') + ' (RIPARTENZA DA RIGA ' + (punto.riga + 1) + ')', '(CONTROLLARE A VUOTO PRIMA DI LAVORARE)');
+    T.push('%', (nome ? nome[1].toUpperCase() : 'O0001') + ' (' + O.com('Ripartenza da riga ' + (punto.riga + 1)) + ')', '(' + O.com('Controllare a vuoto prima di lavorare') + ')');
     const base = [s.g20 ? 'G' + s.g20 : 'G21', 'G' + s.piano, 'G40'];
     if (tornio) T.push(base.concat(s.avanz || 'G99').join(' '));
     else { T.push(base.concat('G49', 'G80', 'G90', s.avanz || [], s.wcs || []).join(' ')); }

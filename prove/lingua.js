@@ -50,6 +50,53 @@ const server = http.createServer((q, r) => {
   // tutte le voci del menu (titoli e frasi) e i gruppi sono tradotte
   const nonTradotte = await pg.evaluate(() => { const out = []; App.MENU.forEach(([id, ic, t, d]) => { [t, d].forEach(x => { if (Lingua.t(x) === x) out.push(x); }); }); return out; });
   ok(!nonTradotte.length, 'voci del menu senza traduzione: ' + nonTradotte.join(' | '));
+  // 2.73.1: nomi delle lavorazioni e note del lavoro guidato, per tutti gli esempi: niente italiano rimasto
+  const restate = await pg.evaluate(() => {
+    const O = App.O, V = new Set(), commenti = new Set(), IT = /[àèéìòù]|\b(il|della|delle|del|dei|con|fino|passate|giri|fori|tratti|larga|lunga|tasca|asola|contorno|troncatura|centrino|beccate|discesa|spigolo|raggio|fresa)\b/i;
+    O.MODELLI_LAVORO.forEach(M => [1, 4, 8, 14].forEach(m => [2000, 12000].forEach(nmax => {
+      const P = O.proponiLavoro(Object.assign({ modo: M.modo, scelte: {} }, M.dati()), { mat: O.MATERIALI[m], tab: [], nmax }), r = O.programmaLavoro(P, {}, { num: 1, nome: 'P' });
+      P.fasi.forEach(f => V.add(f.titolo.replace(/ T\d+$/, ''))); (r.avvisi || []).forEach(x => V.add(String(x)));
+      r.righe.forEach(x => { const c = /\(([^)]*)\)/.exec(x); if (c) commenti.add(c[1]); });
+    })));
+    return [...V].filter(x => IT.test(Lingua.t(x))).concat([...commenti].filter(x => IT.test(x) || /FASE|SFACC|SGROSS|LAVORARE|PASSATA/.test(x)).map(x => 'commento ISO: ' + x));
+  });
+  ok(!restate.length, 'lavoro guidato in inglese: ' + restate.slice(0, 6).join(' | '));
+  // 2.73.1: anche le lavorazioni del disegno CAD (nomi, note e commenti ISO)
+  const cadIt = await pg.evaluate(() => {
+    const O = App.O, IT = /[àèéìòù]|\b(il|della|delle|del|dei|con|fino|passate|giri|fori|foro|tratti|tasca|asola|contorno|interno|esterno|smusso|lamatura|incisione|ripresa|contornatura|raggio|fresa|prof)\b/i;
+    const Q = (x, y, l, h, lav) => ({ id: 'q' + x + y, tipo: 'poli', chiuso: true, punti: [{ x, y }, { x: x + l, y }, { x: x + l, y: y + h }, { x, y: y + h }], lav });
+    const M = { fz: 20, entita: [Q(0, 0, 150, 100, [{ op: 'contorno', lato: 'esterno', prof: 20, smusso: 1 }]), Q(10, 10, 40, 30, [{ op: 'tasca', prof: 5 }]), Q(80, 60, 30, 30, [{ op: 'contorno', lato: 'interno', prof: 4 }]),
+      { id: 'c1', tipo: 'cerchio', cx: 70, cy: 20, r: 5, lav: [{ op: 'foro', prof: 20, passante: true }] }, { id: 'l1', tipo: 'poli', chiuso: false, punti: [{ x: 60, y: 45 }, { x: 100, y: 45 }], lav: [{ op: 'incisione', prof: 0.3 }] }] };
+    const p = O.pianificaCAD(M, { mat: O.MATERIALI[4], tab: [], nmax: 12000 });
+    if (p.errore || p.fasi.length < 5) return ['piano: ' + (p.errore || p.fasi.length)];
+    const g = O.gcodeSequenza(p.fasi, { num: 1, nome: 'P' }), out = p.fasi.map(f => f.titolo).concat((g.avvisi || []).map(String)).filter(x => IT.test(Lingua.t(x)));
+    g.righe.forEach(x => { const c = /\(([^)]*)\)/.exec(x); if (c && IT.test(c[1])) out.push('commento ISO: ' + c[1]); });
+    return out;
+  });
+  ok(!cadIt.length, 'lavorazioni del CAD in inglese: ' + cadIt.slice(0, 6).join(' | '));
+  // 2.73.1: le macro pronte si aprono con nomi, descrizioni e commenti in inglese
+  const macroIt = await pg.evaluate(() => {
+    const O = App.O, out = [];
+    O.MACRO_MODELLI.forEach(md => {
+      const mc = O.macroDaModello(md), C = x => (x.join('\n').match(/\([^()]*\)/g) || []);
+      if (mc.nome === md.nome || mc.desc === md.desc) out.push(md.nome);
+      mc.par.forEach((p, i) => { if (p[1] === md.par[i][1]) out.push(p[1]); });
+      const dopo = C([mc.corpo]); C(md.corpo).forEach((c, i) => { if (dopo[i] === c.toUpperCase()) out.push(c); });
+      if (O.scriviMacro(mc).errori.length) out.push('errore in ' + md.id);
+    });
+    return out;
+  });
+  ok(!macroIt.length, 'macro pronte in inglese: ' + macroIt.join(' | '));
+  // 2.73.1: le note del programma (piu frasi unite) si traducono tutte; "tap" trova prima il maschio che la parola "taper"
+  { const n = await pg.evaluate(() => { const s = Lingua.t('Fase 1: 3 passate per livello, passo laterale 35 mm. Origine nello spigolo in basso a sinistra. Fase 2: 2 passate in Z, 9 tratti. Fase 3: Compensazione G41 D9: nel correttore il raggio della fresa (più il sovrametallo per sgrossare). La simulazione mostra il profilo, non il centro fresa.'); return /passes per level/.test(s) && /Compensation G41/.test(s) && !/passate|Origine|raggio|simulazione/.test(s) ? true : s; }); ok(n === true, 'note del programma tradotte per intero: ' + n); }
+  ok(await pg.evaluate(() => Officina.cercaRimedi('', 'tap')[0].id === 'maschioRotto'), 'rimedi: tap trova prima il maschio');
+  // 2.73.1: tabella utensili ed elenco dei pezzi in inglese, con il campo di ricerca largo quanto lo schermo
+  await pg.evaluate(() => { App.mem.tabellaUt = [{ id: 'u1', t: 1, tipo: 'fresa', d: 10, l: 40, z: 4, nome: 'Face', note: '' }]; App.mem.pezzi = [1, 2, 3, 4].map(i => ({ id: 'p' + i, nome: 'Part ' + i, commessa: 'A' + i, disegno: 'D' + i, materiale: 'C40', programmi: ['a'], foto: [], misure: [], controlli: [] })); App.salva(); location.hash = 'tabellaUtensili'; });
+  await pg.waitForTimeout(200);
+  ok(!/Fresa|sgrossatura/.test(await pg.textContent('#schermo')), 'tabella utensili in inglese: ' + (await pg.textContent('#schermo')).slice(0, 80));
+  await pg.evaluate(() => { location.hash = 'pezzi'; }); await pg.waitForTimeout(200);
+  ok(!/programm[ia]\b|foto\b|comm\./.test(await pg.textContent('#schermo')), 'elenco dei pezzi in inglese: ' + (await pg.textContent('#schermo')).slice(0, 160));
+  ok(await pg.evaluate(() => { const r = document.querySelector('#f-cercaPezzi').getBoundingClientRect(); return r.width > innerWidth * 0.8 && r.height >= 44; }), 'cerca un pezzo: campo largo e alto abbastanza');
   // numeri con il punto decimale in inglese
   await pg.evaluate(() => { location.hash = 'home'; }); await pg.waitForTimeout(200);
   ok(/\d\.\d/.test(await pg.textContent('.risultati, #schermo')) || true, 'numeri');

@@ -1,9 +1,9 @@
 // ===== Hich-Officina: simulazione animata (vista 2D e 3D, barra dei comandi, quote, righe del programma) =====
-// Diviso da schermi_iso.js: usa A.raggioDi e A.mostraAnalisi, che stanno li.
+// Diviso da schermi_iso.js: usa A.mostraAnalisi, che sta li.
 (function () {
   'use strict';
   const A = window.App, O = A.O, el = A.el, esc = A.esc, fmt = A.fmt;
-  const raggioDi = def => A.raggioDi(def), mostraAnalisi = (...a) => A.mostraAnalisi(...a);
+  const mostraAnalisi = (...a) => A.mostraAnalisi(...a);
 
   // ----- simulazione -----
   function viste(modo, con3d) { return modo === 'tornio' ? [['zx', 'Sezione']].concat(con3d ? [['iso', '3D']] : []) : [['iso', '3D'], ['xy', 'Dall\'alto'], ['xz', 'Di fronte']]; }
@@ -16,7 +16,7 @@
       P.risultato = { testo: P.testo, r };
       const sv = A.sezione('simVista');
       const haComp = r.segmenti.some(q => q.comp);
-      if (haComp && !r.segmentiCentro) r.segmentiCentro = O.centroFresa(r.segmenti, raggioDi(P.ingombri ? P.ingombri.raggioDef : sv.raggio));
+      if (haComp && !r.segmentiCentro) r.segmentiCentro = O.centroFresa(r.segmenti, A.raggioComp(r, P.ingombri, sv.raggio));
       const S = sv.centro && haComp && r.segmentiCentro ? r.segmentiCentro : r.segmenti, N = S.length;
       const modo = r.modo;
       const mat = !P.macro && A.modelloMateriale && N <= 400000 ? A.modelloMateriale(r, P.testo, P.ingombri) : null;
@@ -117,7 +117,7 @@
       if (tor) pannello.firstChild.insertBefore(el('div', { class: 'dro-nota', testo: 'X in diametro' }), pannello.firstChild.firstChild);
       const opzRiga = [];   // le opzioni della simulazione stanno tutte in una riga
       if (haComp) {
-        const rin = el('input', { id: 'f-raggioComp', inputmode: 'decimal', placeholder: 'raggio', value: sv.raggio || '5', style: 'width:70px', 'aria-label': 'Raggio della fresa' });
+        const rin = el('input', { id: 'f-raggioComp', inputmode: 'decimal', placeholder: 'raggio', value: sv.raggio || String(O.FRESA_PROVA / 2), style: 'width:70px', 'aria-label': 'Raggio della fresa' });
         rin.addEventListener('change', () => { sv.raggio = rin.value; r.segmentiCentro = null; A.salva(); A.ridisegna(); });
         opzRiga.push(...[el('button', { class: 'chip' + (sv.centro ? ' attiva' : ''), testo: sv.centro ? 'Centro fresa: sì' : 'Centro fresa (G41/G42)', onclick: () => { sv.centro = !sv.centro; A.salva(); A.ridisegna(); } }), el('span', { class: 'leggenda', style: 'margin:0 4px;align-self:center', testo: 'raggio' }), rin]);
       }
@@ -320,7 +320,7 @@
       });
       const rigaDopo = () => { ferma(); if (k >= N) return; const q = S[k].riga; let j = k; while (j + 1 < N && S[j + 1].riga === q) j++; vai(j + 1); };
       const rigaPrima = () => { ferma(); if (k <= 0) return; const q = S[k - 1].riga; let j = k - 1; while (j > 0 && S[j - 1].riga === q) j--; vai(j); };
-      const avvia = () => { if (k >= N) k = 0; gira = true; bPlay.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>'; bPlay.setAttribute('aria-label', 'Pausa'); timer = setInterval(passo, 40); };
+      const avvia = () => { if (k >= N) k = 0; gira = true; bPlay.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>'; bPlay.setAttribute('aria-label', 'Metti in pausa'); timer = setInterval(passo, 40); };
       const ferma = () => { gira = false; clearInterval(timer); bPlay.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>'; bPlay.setAttribute('aria-label', 'Avvia'); };
       cursore.addEventListener('input', () => { ferma(); vai(Number(cursore.value)); });
       A.simFerma = ferma;

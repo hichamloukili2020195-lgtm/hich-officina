@@ -15,9 +15,12 @@
     if (num(v.raggioDef) > 0) return { d: 2 * num(v.raggioDef), l: 0 };
     const ut = (r.utensili || []).find(x => x.t === t);
     const d = O.diametroDaCommento(ut && ut.commento), cm = String((ut && ut.commento) || '').toUpperCase();
-    return d > 0 ? { d, l: 0, cono: /CENTR|SMUSS|SVAS/.test(cm) ? 1 : /PUNTA/.test(cm) ? 0.6 : 0 } : null;
+    return d > 0 ? { d, l: 0, cono: /CENTR|CENTER|SMUSS|SVAS|CHAMF|COUNTERS/.test(cm) ? 1 : /PUNTA|DRILL/.test(cm) ? 0.6 : 0 } : null;
   }
   A.datiUtensile = datiUtensile;
+  /** Il raggio della compensazione G41/G42: lo stesso della fresa che toglie il materiale (lavoro guidato, tabella, commento), altrimenti quello scritto o quello di prova.
+   *  Con un raggio diverso il contorno entrerebbe nel pezzo simulato. */
+  A.raggioComp = (r, v, scritto) => t => { const u = datiUtensile(r, v, t); return u ? u.d / 2 : num(scritto) || O.FRESA_PROVA / 2; };
 
   /** Il modello del materiale per un programma letto (con la memoria: si rifa solo se cambia qualcosa). Aggiunge a r.segnalazioni gli urti trovati. */
   function modelloMateriale(r, testo, v) {
@@ -32,7 +35,7 @@
       const utensile = t => A.datiUtensile(r, v, t);
       let S = r.segmenti;
       if (!tor && S.some(q => q.comp)) {
-        if (!r.segmentiCentro) r.segmentiCentro = O.centroFresa(S, A.raggioDi ? A.raggioDi(v.raggioDef) : 0);
+        if (!r.segmentiCentro) r.segmentiCentro = O.centroFresa(S, A.raggioComp(r, v));
         S = r.segmentiCentro;
       }
       mat = O.creaMateriale({ modo: tor ? 'tornio' : 'fresa', S, utensile, foro: t => { const u = utensile(t); return u ? u.d : 8; }, cono: t => { const u = utensile(t); return u ? u.cono : 0; }, largo: t => (v.utensiliLargo || {})[t],

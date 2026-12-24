@@ -154,8 +154,7 @@
         cv.width = W * dpr; cv.height = H * dpr;
         const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
         // griglia: il passo segue lo zoom (righe almeno 8 pixel)
-        const passi = [0.5, 1, 2, 5, 10, 20, 50];
-        const pg = passi.find(q => q * sc >= 8) || 50;
+        const pg = A.passoRighe(sc, 8, 0.5);
         g.lineWidth = 1; g.strokeStyle = col('--bordo');
         const zA = Math.floor(vis.zDa(0) / pg) * pg, zB = vis.zDa(W);
         for (let z = zA; z <= zB; z += pg) { g.globalAlpha = Math.abs(z / (pg * 5) - Math.round(z / (pg * 5))) < 1e-6 ? 0.9 : 0.35; g.beginPath(); g.moveTo(X(z), 0); g.lineTo(X(z), H); g.stroke(); }
@@ -170,7 +169,7 @@
         g.strokeStyle = col('--tenue'); g.setLineDash([10, 4, 2, 4]); g.beginPath(); g.moveTo(0, Y(0)); g.lineTo(W, Y(0)); g.stroke(); g.setLineDash([]);
         // quote dell'asse Z
         g.fillStyle = col('--tenue'); g.font = '10px system-ui'; g.textAlign = 'center';
-        const pq = passi.find(q => q * sc >= 40) || 50;
+        const pq = A.passoRighe(sc, 40, 0.5);
         for (let z = Math.ceil(zA / pq) * pq; z <= zB; z += pq) g.fillText(String(Math.round(z * 100) / 100), X(z), H - 4);
         // profilo con raccordi, e il suo specchio
         const { poli, errore } = poliDi(S.punti);
@@ -619,7 +618,7 @@
           const I = A.imp();
           const pr = O.pianificaProfilo(S.punti, { mat: A.materiale(S.mat || 0), tab: A.tabellaUt ? A.tabellaUt() : [], dg: num(S.dg), nmax: I.nmaxTornio, codLimite: I.codLimite, codFiletto: I.codFiletto, refrig: I.refrig });
           if (pr.errore) { A.avviso(pr.errore); return; }
-          const r = O.gcodeSequenzaTornio(pr.fasi, { num: I.numProg, nome: 'PROFILO' });
+          const r = O.gcodeSequenzaTornio(pr.fasi, { num: I.numProg, nome: O.com('Profilo') });
           if (r.errore) { A.avviso(r.errore); return; }
           A.param.listato = { righe: r.righe, iso: r.righe.slice(), nome: (r.righe[1] || 'O0001').split(' ')[0], tipo: 'tornio', avvisi: pr.note.concat(pr.fasi.map((f, k) => (k + 1) + '. ' + f.titolo)) };
           A.vai('listato');

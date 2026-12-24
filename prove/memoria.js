@@ -70,7 +70,12 @@ function rovina(o, n) {
     // si passa da un file qualunque dello stesso indirizzo: l'app, chiudendosi, salverebbe la sua memoria sopra quella rovinata
     await p.goto(url.replace('app.html', 'package.json')); await p.evaluate(t => { localStorage.clear(); localStorage.setItem('hich-officina-v2', t); }, JSON.stringify(m)); await p.goto(url);
     const L = await p.evaluate(() => (window.App ? Object.keys(App.schermi) : [])); if (!L.length) { segna('l\'app non parte'); continue; }
-    for (const s of L) { schermo = s; await p.evaluate(s => { App.param.pezzo = (App.mem.pezzi[0] || {}).id; App.vai(s); return new Promise(k => setTimeout(k, 12)); }, s); }
+    for (const s of L) {
+      schermo = s;
+      // una schermata che non finisce mai e un guasto: prima la prova restava ferma e poi diceva OK
+      const blocco = setTimeout(() => { console.log('GUASTO ' + s + ' | la schermata si blocca\n   dopo: ' + fatti.join(' ; ').slice(0, 700)); console.log('FALLITA memoria: blocco'); process.exit(1); }, 15000);
+      await p.evaluate(s => { App.param.pezzo = (App.mem.pezzi[0] || {}).id; App.vai(s); return new Promise(k => setTimeout(k, 12)); }, s); clearTimeout(blocco);
+    }
   }
   await b.close(); server.close();
   for (const [k, v] of guasti) console.log('GUASTO ' + k + '\n   dopo: ' + v);

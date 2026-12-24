@@ -4,7 +4,7 @@
 (function (radice) {
   'use strict';
   const O = typeof module !== 'undefined' && module.exports ? require('./calcoli.js') : radice.Officina;
-  const gc = O.gc;
+  const gc = O.gc, leg = v => gc(v).replace(/\.$/, '');   // leg: numero per le note (senza il punto finale dell'ISO)
   const EPS = 1e-9;
   const sub = (p, q) => ({ a: p.a - q.a, b: p.b - q.b });
   const len = v => Math.hypot(v.a, v.b);
@@ -223,13 +223,13 @@
             if (scelta) break;
           }
           if (scelta) { tratti = scelta.T; E = scelta.e; L = scelta.lu; spostata = true; avvisi.push(scelta.e.perp ? 'Poco spazio: entrata e uscita perpendicolari alla parete.' : 'Entrata e uscita spostate dove la fresa ha spazio.'); }
-          else { senzaEntrata = true; avvisi.push('Attenzione: con la fresa D' + gc(2 * r) + ' non c\'è spazio per entrare senza toccare il pezzo. Usa una fresa più piccola.'); }
+          else { senzaEntrata = true; avvisi.push('Attenzione: con la fresa D' + leg(2 * r) + ' non c\'è spazio per entrare senza toccare il pezzo. Usa una fresa più piccola.'); }
         }
       }
       if (!dritto && !spostata) avvisi.push('Profilo chiuso senza tratti dritti: l\'entrata è sul primo arco.');
     } else E = attacco(tratti, L);
     let stretto = false;
-    if (comp) { const rc = raggioStretto(giro0, comp); stretto = rc < r - 1e-3; if (stretto) avvisi.push('Attenzione: c\'è un arco interno R' + gc(rc) + ', più stretto della fresa D' + gc(2 * r) + ': la macchina va in allarme o rovina il pezzo. Usa una fresa fino a D' + gc(Math.floor(20 * rc) / 10) + '.'); }
+    if (comp) { const rc = raggioStretto(giro0, comp); stretto = rc < r - 1e-3; if (stretto) avvisi.push('Attenzione: c\'è un arco interno R' + leg(rc) + ', più stretto della fresa D' + leg(2 * r) + ': la macchina va in allarme o rovina il pezzo. Usa una fresa fino a D' + leg(Math.floor(20 * rc) / 10) + '.'); }
     const { P0, A, B, nOut } = E;
     const mosse = [];
     const livelli = [];
@@ -258,7 +258,7 @@
       via(E.A); via(E.P0, 1); tratti.forEach(t => puntiTratto(t, 0.5).forEach(q => via(q, 1)));
       if (E.perp) via(E.B); else { via(E.B, 1); via(add(E.B, E.nOut, 2)); }
       O.centroFresa(g, r).forEach(s => { const n = Math.max(1, Math.ceil(Math.hypot(s.x - s.x0, s.y - s.y0) / 0.5)); for (let i = 1; i <= n; i++) morso = Math.max(morso, -spazio({ a: s.x0 + (s.x - s.x0) * i / n, b: s.y0 + (s.y - s.y0) * i / n })); });
-      if (morso > 0.05 && !stretto && !senzaEntrata) avvisi.push('Attenzione: la fresa D' + gc(2 * r) + ' non passa in un punto stretto: entra nel pezzo di ' + gc(Math.round(morso * 100) / 100) + ' mm. Usa una fresa più piccola.');
+      if (morso > 0.05 && !stretto && !senzaEntrata) avvisi.push('Attenzione: la fresa D' + leg(2 * r) + ' non passa in un punto stretto: entra nel pezzo di ' + leg(Math.round(morso * 100) / 100) + ' mm. Usa una fresa più piccola.');
     }
     if (comp) avvisi.push('Compensazione ' + comp + ' D' + (c.t || 1) + ': nel correttore il raggio della fresa (più il sovrametallo per sgrossare). La simulazione mostra il profilo, non il centro fresa.');
     return { mosse, avvisi, errore: null, comp, livelli: nl, tratti, morso, senzaEntrata, stretto };

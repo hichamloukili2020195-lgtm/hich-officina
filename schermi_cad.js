@@ -70,7 +70,7 @@
         vista.sc = Math.min((W - 60) / w, (H - 60) / h);
         vista.cx = (b.x0 + b.x1) / 2; vista.cy = (b.y0 + b.y1) / 2;
       };
-      const passoGriglia = () => { const p = [0.5, 1, 2, 5, 10, 20, 50, 100, 200].find(q => q * vista.sc >= 14) || 200; return p; };
+      const passoGriglia = () => { return A.passoRighe(vista.sc, 14, 0.5); };
       const trovaE = id => S.entita.find(e => e.id === id);
       const nascosta = e => (S.nascosti || []).includes(e.layer || '0');
       const vis = () => S.entita.filter(e => !nascosta(e));
@@ -149,7 +149,7 @@
         g.fillStyle = col('--tenue'); g.font = '600 10px system-ui'; g.textAlign = 'left'; g.fillText('X', X(0) + 30, Y(0) + 4); g.fillText('Y', X(0) + 4, Y(0) - 30);
         // quote sugli assi
         g.textAlign = 'center'; g.font = '10px system-ui';
-        const pq = [1, 2, 5, 10, 20, 50, 100, 200].find(q => q * vista.sc >= 60) || 200;
+        const pq = A.passoRighe(vista.sc, 60, 1);
         for (let x = Math.ceil(mx(0) / pq) * pq; x <= mx(W); x += pq) g.fillText(String(R3(x)), X(x), H - 4);
         g.textAlign = 'left';
         for (let y = Math.ceil(my(H) / pq) * pq; y <= my(0); y += pq) g.fillText(String(R3(y)), 3, Y(y) - 3);
@@ -949,7 +949,7 @@
         const modello = { fz: num(S.fz), entita: JSON.parse(JSON.stringify(vis())).map(e => { e.lav = (e.lav || []).map(l => Object.assign({}, l, { prof: num(l.prof), d: num(l.d), smusso: num(l.smusso), passo: num(l.passo) })); return e; }) };
         const p = O.pianificaCAD(modello, { mat: A.materiale(S.mat || 0), tab: A.tabellaUt ? A.tabellaUt() : [], nmax: I.nmaxFresa, zSic: I.zSic, zR: I.zR, refrig: I.refrig, g43: I.g43 });
         if (p.errore) return { errore: p.errore };
-        const r = O.gcodeSequenza(p.fasi, { num: I.numProg, nome: 'DISEGNO', numerare: I.numerare });
+        const r = O.gcodeSequenza(p.fasi, { num: I.numProg, nome: O.com('Disegno'), numerare: I.numerare });
         if (r.errore) return { errore: r.errore };
         return { testo: r.righe.join('\n') + '\n', righe: r.righe.length };
       };
@@ -1185,7 +1185,7 @@
         const modello = { fz: num(S.fz), entita: JSON.parse(JSON.stringify(vis())).map(e => { e.lav = (e.lav || []).map(l => Object.assign({}, l, { prof: num(l.prof), d: num(l.d), smusso: num(l.smusso), passo: num(l.passo) })); return e; }) };
         const p = O.pianificaCAD(modello, { mat: A.materiale(S.mat || 0), tab: A.tabellaUt ? A.tabellaUt() : [], nmax: I.nmaxFresa, zSic: I.zSic, zR: I.zR, refrig: I.refrig, g43: I.g43 });
         if (p.errore) { msg.appendChild(el('p', { class: 'errore', role: 'alert', testo: p.errore })); return; }
-        const r = O.gcodeSequenza(p.fasi, { num: I.numProg, nome: 'DISEGNO', numerare: I.numerare });
+        const r = O.gcodeSequenza(p.fasi, { num: I.numProg, nome: O.com('Disegno'), numerare: I.numerare });
         if (r.errore) { msg.appendChild(el('p', { class: 'errore', role: 'alert', testo: r.errore })); return; }
         if (!crea) {
           anteprima = r.percorso; disegna();
