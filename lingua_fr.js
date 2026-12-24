@@ -4711,5 +4711,9 @@ Lingua.registraLista('fr', [
 "Moletage {*} pas {} sur Ø{} T{}",
 "G73 : du point de départ (X{}) au profil il y a {} mm au rayon, mais le décalage U est de {} mm : si le brut est une barre, la première passe entre d'environ {} mm. G73 est pour les bruts déjà formés (moulés, forgés) ; depuis une barre mets U à environ {} ou ébauche d'abord avec G71",
 "îlot (reste debout)",
-"Foret Ø{} pour {*} ({} trous) T{}"
+"Foret Ø{} pour {*} ({} trous) T{}",
+"(fond {*})",
+"(plan R {*})",
+"{} trou avec {*}, plan R{}, retour au plan initial (G98).",
+"fond {*}"
 ]);

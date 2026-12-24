@@ -54,6 +54,9 @@
     const r = trModelli(core, c, prof), r1 = fine ? trModelli(fine[1], c, prof) : null;
     if (r && !(r1 && r1.lung > r.lung)) return r.testo;
     if (r1) return r1.testo + fine[2];
+    // 'X 0 (passo Q 3, sosta P 1)': la parte tra parentesi in fondo si traduce da sola
+    const par = prof < 4 && /^([^()]+) \(([^()]+)\)([.;:]*)$/.exec(core);
+    if (par) { const p1 = trR(par[1], c, prof + 1), p2 = trR(par[2], c, prof + 1); if (p2 !== null) return (p1 === null ? decimali(par[1], c) : p1) + ' (' + p2 + ')' + par[3]; }
     if ((core.length < 16 && !/ · /.test(core)) || prof > 2) return null;
     // un testo lungo fatto di piu frasi (note unite una dopo l'altra): si traduce frase per frase, quelle senza traduzione restano
     const pezzi = core.split(/; /.test(core) ? /((?<=;) )/ : /((?<=[.!?])\s+|\s+·\s+)/);
@@ -85,8 +88,8 @@
       if (soloFrasi && !(soloFrasi === '; ' ? mo.punti : mo.frasi)) continue;
       const g = mo.re.exec(core);
       if (!g) continue;
-      let i = 1;
-      return { lung: mo.lung, testo: mo.val.replace(/\{(\*|\d)?\}/g, (m, q) => { const p = /\d/.test(q) ? g[+q] : g[i++]; if (p === undefined) return ''; const r2 = /[A-Za-zÀ-ÿ]{2}/.test(p) ? trR(p, c, prof + 1) : null; return r2 === null ? decimali(p, c) : r2; }) };
+      // il testo si compone solo se questo modello vince (get)
+      return { lung: mo.lung, get testo() { let i = 1; return mo.val.replace(/\{(\*|\d)?\}/g, (m, q) => { const p = /\d/.test(q) ? g[+q] : g[i++]; if (p === undefined) return ''; const r2 = /[A-Za-zÀ-ÿ]{2}/.test(p) ? trR(p, c, prof + 1) : null; return r2 === null ? decimali(p, c) : r2; }); } };
     }
     return null;
   }

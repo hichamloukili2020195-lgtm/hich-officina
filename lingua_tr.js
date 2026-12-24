@@ -4711,5 +4711,9 @@ Lingua.registraLista('tr', [
 "Tırtıl {*} hatve {}, Ø{} üzerinde T{}",
 "G73: başlangıç noktasından (X{}) profile yarıçapta {} mm var, ama U kaydırması {} mm: ham parça çubuksa ilk paso yaklaşık {} mm girer. G73 önceden biçimli ham parçalar içindir (döküm, dövme); çubuktan U'yu yaklaşık {} yap ya da önce G71 ile kaba işle",
 "ada (ayakta kalır)",
-"Matkap Ø{}, {*} için ({} delik) T{}"
+"Matkap Ø{}, {*} için ({} delik) T{}",
+"(dip {*})",
+"(R düzlemi {*})",
+"{} delik, {*} ile, R{} düzlemi, başlangıç düzlemine dönüş (G98).",
+"dip {*}"
 ]);

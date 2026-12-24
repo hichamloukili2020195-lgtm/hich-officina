@@ -42,6 +42,11 @@ passo('file DXF a caso', () => esegui(['prove/dxf.js', '20000', '1']));
 passo('curve e blocchi DXF a caso', () => esegui(['prove/curve.js', '6000', '1']));
 passo('entrate nei profili a caso', () => esegui(['prove/entrate.js', '400', '77']));
 passo('la fresa non morde il pezzo', () => esegui(['prove/affondi.js', '400', '1']));
+passo('testi composti in tutte le lingue', () => esegui(['prove/testi.js', '1']));
+passo('come si calcola: formule rifatte', () => {
+  try { require.resolve('playwright'); } catch (e) { return { ok: true, nota: 'saltata: manca il browser di prova' }; }
+  return esegui(['prove/formule.js'], { timeout: 180000 });
+});
 passo('memoria rovinata', () => {
   try { require.resolve('playwright'); } catch (e) { return { ok: true, nota: 'saltata: manca il browser di prova' }; }
   return esegui(['prove/memoria.js', '1', '40'], { timeout: 180000 });

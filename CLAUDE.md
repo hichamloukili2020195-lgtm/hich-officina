@@ -21,6 +21,7 @@ manuale. Rispondi in modo breve.
 - `calcoli.js` formule, materiali, dati di taglio, tolleranze. `tornio.js` programmi del tornio. `programmi.js` fresa, sequenza, schemi
   dei fori, macro. `profilo.js` profili liberi. `iso.js` lettura, simulazione e controllo dei programmi ISO e delle macro.
   `post.js` linguaggi delle macchine. `ciclo.js` ciclo di lavoro proposto e quote da un disegno.
+  `formule.js` le formule mostrate da "Come si calcola" (un calcolatore nuovo va anche li).
 - `app.js` base dell'interfaccia (schermate a pila con `#nome`, memoria, moduli). `schermi_*.js` le schermate (`schermi_iso.js`
   listato e apertura, `schermi_simula.js` simulazione; `schermi_lavoro.js` lavoro guidato con `lavoro_disegno.js` e
   `lavoro_passi.js`; `schermi_pratica.js` correttore di usura, ripartenza, problemi e rimedi, contapezzi, con i conti in
@@ -40,7 +41,7 @@ manuale. Rispondi in modo breve.
   (`prove/tappeto.js`: migliaia di combinazioni, senza NaN e senza segnalazioni), pezzi a caso (`prove/pezzi.js [quanti] [seme]`:
   programma simulato e confrontato col disegno), disegni del CAD a caso (`prove/disegni.js`), programmi scritti a mano a caso
   (`prove/mano.js`), programmi rovinati (`prove/rovinati.js`), file DXF a caso
-  (`prove/dxf.js`), curve e blocchi dei DXF (`prove/curve.js`), entrate nei profili chiusi (`prove/entrate.js`), fresa contro pareti e isole (`prove/affondi.js`), tabelle e formule contro valori noti (`prove/riferimenti.js`), copie, annulla e controlli (`prove/fiducia.js`), numeri impossibili in ogni campo (`prove/estremi.js`), lingua senza rete (`prove/senza_rete.js`), memoria del telefono rovinata (`prove/memoria.js [seme] [secondi]`), interfaccia toccata a caso (`prove/scimmia.js [seme] [secondi]`), interfaccia (`prove/ui.js`, serve il
+  (`prove/dxf.js`), curve e blocchi dei DXF (`prove/curve.js`), entrate nei profili chiusi (`prove/entrate.js`), fresa contro pareti e isole (`prove/affondi.js`), tabelle e formule contro valori noti (`prove/riferimenti.js`), copie, annulla e controlli (`prove/fiducia.js`), numeri impossibili in ogni campo (`prove/estremi.js`), formule di "Come si calcola" rifatte da un lettore indipendente (`prove/formule.js`), testi composti in tutte le lingue (`prove/testi.js [seme]`), lingua senza rete (`prove/senza_rete.js`), memoria del telefono rovinata (`prove/memoria.js [seme] [secondi]`), interfaccia toccata a caso (`prove/scimmia.js [seme] [secondi]`), interfaccia (`prove/ui.js`, serve il
   browser di prova gia installato: se manca viene saltata).
 - `prove/ritraduci.js` rilegge i linguaggi delle macchine e confronta ogni movimento con l'ISO (lo usano pezzi, disegni, mano e prove).
 - Il lavoro automatico dell'APK lancia tutte le prove: se una fallisce non si costruisce l'APK.

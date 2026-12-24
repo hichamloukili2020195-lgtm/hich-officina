@@ -4711,5 +4711,9 @@ Lingua.registraLista('de', [
 "Rändeln {*} Teilung {} auf Ø{} T{}",
 "G73: vom Startpunkt (X{}) bis zum Profil sind es {} mm im Radius, aber der Versatz U ist {} mm: ist das Rohteil eine Stange, schneidet der erste Schnitt etwa {} mm tief. G73 ist für vorgeformte Rohteile (gegossen, geschmiedet); bei Stange U auf etwa {} setzen oder zuerst mit G71 schruppen",
 "Insel (bleibt stehen)",
-"Bohrer Ø{} für {*} ({} Bohrungen) T{}"
+"Bohrer Ø{} für {*} ({} Bohrungen) T{}",
+"(Grund {*})",
+"(Ebene R {*})",
+"{} Bohrung mit {*}, Ebene R{}, Rückzug auf die Ausgangsebene (G98).",
+"Grund {*}"
 ]);

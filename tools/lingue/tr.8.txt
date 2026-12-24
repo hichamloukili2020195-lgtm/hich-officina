@@ -1662,3 +1662,7 @@ G73: başlangıç noktasından (X{}) profile yarıçapta {} mm var, ama U kaydı
 #471
 ada (ayakta kalır)
 Matkap Ø{}, {*} için ({} delik) T{}
+(dip {*})
+(R düzlemi {*})
+{} delik, {*} ile, R{} düzlemi, başlangıç düzlemine dönüş (G98).
+dip {*}

@@ -4710,3 +4710,7 @@ Zigrinatura {*} passo {} su Ø{} T{}
 G73: dal punto di partenza (X{}) al profilo ci sono {} mm sul raggio, ma lo spostamento U è {} mm: se il grezzo è una barra la prima passata entra di circa {} mm. G73 è per grezzi già sagomati (fusi, forgiati); da barra metti U circa {} o sgrossa prima con G71
 isola (resta in piedi)
 Punta Ø{} per {*} ({} fori) T{}
+(fondo {*})
+(piano R {*})
+{} foro con {*}, piano R{}, ritorno al piano iniziale (G98).
+fondo {*}

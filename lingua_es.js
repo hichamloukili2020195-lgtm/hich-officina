@@ -4711,5 +4711,9 @@ Lingua.registraLista('es', [
 "Moleteado {*} paso {} en Ø{} T{}",
 "G73: del punto de partida (X{}) al perfil hay {} mm en radio, pero el desplazamiento U es {} mm: si el bruto es una barra, la primera pasada entra unos {} mm. G73 es para brutos ya conformados (fundidos, forjados); desde barra pon U en unos {} o desbasta antes con G71",
 "isla (queda en pie)",
-"Broca Ø{} para {*} ({} agujeros) T{}"
+"Broca Ø{} para {*} ({} agujeros) T{}",
+"(fondo {*})",
+"(plano R {*})",
+"{} agujero con {*}, plano R{}, retorno al plano inicial (G98).",
+"fondo {*}"
 ]);

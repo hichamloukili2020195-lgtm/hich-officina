@@ -921,6 +921,12 @@
   // testi rari: errori, finestre del CAD, righe dei codici
   "isola (resta in piedi)": "island (left standing)",
   "Punta Ø{} per {*} ({} fori) T{}": "Drill Ø{} for {*} ({} holes) T{}",
+  // testi rari: errori, finestre del CAD, righe dei codici
+  "(fondo {*})": "(bottom {*})",
+  "(piano R {*})": "(plane R {*})",
+  "{} foro con {*}, piano R{}, ritorno al piano iniziale (G98).": "{} hole with {*}, plane R{}, return to the initial plane (G98).",
+  // testi rari: errori, finestre del CAD, righe dei codici
+  "fondo {*}": "bottom {*}",
   // commenti dei programmi
   "Controllare il programma prima di lavorare": "Check the program before machining",
   "Controllare a vuoto prima di lavorare": "Dry-run before machining",

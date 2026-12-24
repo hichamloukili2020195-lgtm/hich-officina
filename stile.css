@@ -128,7 +128,7 @@ textarea.codice-in{font-family:var(--mono);font-size:13.5px;min-height:180px;res
 .misuratore b span{font-size:17px;font-weight:500;color:var(--tenue);margin-left:6px}
 .risultati{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--bordo);border:1px solid var(--bordo);border-radius:14px;overflow:hidden;margin-top:10px}
 .ris{background:var(--riga);padding:11px 12px;min-width:0}
-.ris small{color:var(--tenue);font-size:12.5px;display:block}
+.ris small{color:var(--tenue);font-size:12.5px;display:block;overflow-wrap:break-word;hyphens:auto}
 .ris b{font-size:21px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .ris i{font-style:normal;color:var(--tenue);font-size:12.5px;margin-left:4px}
 .risultati .ris:last-child:nth-child(odd){grid-column:1/-1}

@@ -1662,3 +1662,7 @@ G73 : du point de départ (X{}) au profil il y a {} mm au rayon, mais le décala
 #471
 îlot (reste debout)
 Foret Ø{} pour {*} ({} trous) T{}
+(fond {*})
+(plan R {*})
+{} trou avec {*}, plan R{}, retour au plan initial (G98).
+fond {*}

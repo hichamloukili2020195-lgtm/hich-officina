@@ -2,6 +2,17 @@
 
 Hich-Officina: una voce per versione, la piu recente in alto.
 
+## 2.76.0 - Come si calcola
+**Novità**
+- "Come si calcola" sotto il risultato di quasi tutti i calcolatori: la formula, la formula con i tuoi numeri e il significato di ogni lettera. Così puoi rifare il conto con una calcolatrice e controllare l'app.
+- Una prova nuova rifà migliaia di queste formule con un lettore indipendente e le confronta con il risultato mostrato.
+**Errori corretti**
+- Tornitura: con i giri limitati dalla macchina il volume di truciolo era calcolato con la velocità chiesta e non con quella vera, quindi usciva troppo alto.
+- Spiegazione del programma: con l'utensile scritto con una variabile (T#1) si leggeva "TNaN". Ora si legge come è scritto.
+- Circa 180 testi rari (messaggi di errore, finestre del CAD, titoli delle fasi, righe di aiuto dei codici) restavano in italiano in tutte le lingue: ora sono tradotti.
+- In tedesco due nomi lunghi uscivano dalla casella del risultato.
+- Non provato: telefono vero, macchina reale. Le traduzioni non sono state riviste da persone di madrelingua.
+
 ## 2.75.0 - Tutte le lingue complete
 **Novità**
 - Spagnolo, tedesco, francese, turco, russo, arabo, hindi, cinese, giapponese e coreano: tradotto tutto, anche le guide, le schede dei codici G e M, i problemi e rimedi, i messaggi del controllo e la spiegazione dei programmi. Prima circa metà dei testi si vedeva in inglese. In russo, arabo, hindi, cinese, giapponese e coreano i commenti dentro i programmi restano in inglese, perché i controlli leggono solo le lettere latine.

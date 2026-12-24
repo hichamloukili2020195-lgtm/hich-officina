@@ -147,6 +147,18 @@ const server = http.createServer((q, r) => {
         esce.push(...await q.evaluate(s => [...document.querySelectorAll('#schermo button')].filter(e => { const b = e.getBoundingClientRect(); if (!b.width || getComputedStyle(e).overflowX === 'auto') return false; const g = document.createRange(); g.selectNodeContents(e); return [...g.getClientRects()].some(a => a.width && (a.right > b.right + 1.5 || a.left < b.left - 1.5)); }).map(e => s + ': ' + e.textContent.trim().slice(0, 30)), s));
       }
       ok(!esce.length, l + ', parole fuori dal pulsante: ' + esce.join(' | ')); await q.setViewportSize(largo); }
+    // 2.76.0: ogni calcolatore, con "Come si calcola" aperto: niente testo tagliato nelle caselle dei risultati e nelle formule
+    { const largo = q.viewportSize(); await q.setViewportSize({ width: 340, height: 700 });
+      const tagli = await q.evaluate(async () => {
+        const out = [];
+        for (const c of App.CALC) {
+          App.mem.calc = c.id; location.hash = 'home'; await new Promise(r => setTimeout(r, 25)); location.hash = 'calcoli'; await new Promise(r => setTimeout(r, 45));
+          document.querySelectorAll('.conto').forEach(d => { d.open = true; });
+          document.querySelectorAll('.ris, .gauge, .conto').forEach(e => { const b = e.getBoundingClientRect(), g = document.createRange(); g.selectNodeContents(e); if (b.width && [...g.getClientRects()].some(x => x.width && (x.right > b.right + 1 || x.left < b.left - 1))) out.push(c.id + ': ' + e.textContent.slice(0, 50)); });
+        }
+        return out;
+      });
+      ok(!tagli.length, l + ', risultati tagliati: ' + tagli.join(' | ')); await q.setViewportSize(largo); }
     // titoli interi e senza parole spezzate su un telefono stretto
     { const largo = q.viewportSize(); await q.setViewportSize({ width: 340, height: 700 });
       const rotti = await q.evaluate(async () => {

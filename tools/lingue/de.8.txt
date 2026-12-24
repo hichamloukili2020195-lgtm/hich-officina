@@ -1662,3 +1662,7 @@ G73: vom Startpunkt (X{}) bis zum Profil sind es {} mm im Radius, aber der Versa
 #471
 Insel (bleibt stehen)
 Bohrer Ø{} für {*} ({} Bohrungen) T{}
+(Grund {*})
+(Ebene R {*})
+{} Bohrung mit {*}, Ebene R{}, Rückzug auf die Ausgangsebene (G98).
+Grund {*}

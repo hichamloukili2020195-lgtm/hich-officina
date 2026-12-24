@@ -1662,3 +1662,7 @@ G73: del punto de partida (X{}) al perfil hay {} mm en radio, pero el desplazami
 #471
 isla (queda en pie)
 Broca Ø{} para {*} ({} agujeros) T{}
+(fondo {*})
+(plano R {*})
+{} agujero con {*}, plano R{}, retorno al plano inicial (G98).
+fondo {*}
