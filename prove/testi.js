@@ -24,15 +24,21 @@ if (process.env.TESTI_USCITA) {   // dentro la prova ascoltata: node -r prove/te
     const carica = f => (0, eval)(fs.readFileSync(path.join(R, f), 'utf8'));
     esiti.forEach(([f, c, t]) => { if (t.length < 20) {   // se la prova a caso trova un errore lo dice lei, qui servono solo i testi
         console.log(f + ': non riuscita (codice ' + c + ', ' + t.length + ' testi)'); male++; } t.forEach(x => { const k = x.replace(/\d+([.,]\d+)?/g, '#'); if (!T.has(k)) T.set(k, x); }); });
+    // testi composti dalle schermate, che nessuna funzione restituisce: testata del controllo e conto degli esercizi
+    [1, 2].forEach(e => [0, 1, 2].forEach(a => T.set('testata' + e + a, e + (e === 1 ? ' errore' : ' errori') + (a ? ' e ' + a + (a === 1 ? ' avviso' : ' avvisi') : ''))));
+    require('../lezioni.js').LEZIONI.forEach(l => l.esercizi.forEach(e => { if (e.fai) { const x = e.fai(() => 0.3, String); T.set('conto ' + l.id + e.id, x.conto + (x.u ? ' ' + x.u : '')); } }));
+    // le note delle fasi, una dietro l'altra come sotto il listato
+    { const O = require('../tornio.js') && require('../programmi.js'); ['profilo', 'iso', 'cad', 'ciclo', 'piastra', 'lavoro'].forEach(f => { if (fs.existsSync(path.join(R, f + '.js'))) Object.assign(O, require('../' + f + '.js')); });
+      O.MODELLI_LAVORO.forEach(M => [4, 12].forEach(i => { const r = O.programmaLavoro(O.proponiLavoro(Object.assign({ modo: M.modo, scelte: {} }, M.dati()), { mat: O.MATERIALI[i], tab: [], nmax: 3000 }), {}, { num: 1, nome: 'X' }); if (r.avvisi && r.avvisi.length) T.set('note ' + M.id + i, r.avvisi.join(' ')); })); }
     ['lingua_en.js', 'lingua_en_messaggi.js', 'lingua_en_pratica.js', 'lingua_chiavi.js'].forEach(f => carica(f));
     // parole che in un testo tradotto non possono restare (le note del programmatore tra parentesi restano come sono scritte)
     // (spagnolo e francese ne hanno alcune uguali: per loro si contano solo quelle che restano diverse)
-    const IT = p => new RegExp('(^|[\\s(])(' + p + ')(?=[\\s,.;:)]|$)'), PAROLE = IT('il|della|dello|dei|delle|non|che|manca|fino|giri|riga|senza|dopo|prima|sul|sulla|nella|fori|foro|passo|su|fondo'), ROMANZE = IT('della|dello|dei|delle|giri|riga|senza|dopo|prima|sulla|nella|fori|foro|passo');
+    const IT = p => new RegExp('(^|[\\s(])(' + p + ')(?=[\\s,.;:)/]|$)'), PAROLE = IT('il|della|dello|dei|delle|non|che|manca|fino|giri|riga|senza|dopo|prima|sul|sulla|nella|fori|foro|passo|su|fondo|errore|errori|avviso|avvisi'), ROMANZE = IT('della|dello|dei|delle|giri|riga|senza|dopo|prima|sulla|nella|fori|foro|passo|errore|errori|avviso|avvisi');
     for (const l of L.LINGUE.map(x => x[0]).filter(x => x !== 'auto' && x !== 'it')) {
       if (l !== 'en') carica('lingua_' + l + '.js');
       L.inglesi = l === 'en' ? null : new Set(); let n = 0;
       for (const t of T.values()) { if (/^Nota scritta dal/.test(t)) continue; const x = L.t(t, l);
-        if ((/^(es|fr)$/.test(l) ? ROMANZE : PAROLE).test(x)) { male++; if (n++ < 6) console.log(l + ': ' + t.slice(0, 160) + '\n   => ' + x.slice(0, 160)); } }
+        if ((/^(es|fr)$/.test(l) ? ROMANZE : PAROLE).test(x) || l !== 'es' && /Fase \d+:/.test(x)) { male++; if (n++ < 6) console.log(l + ': ' + t.slice(0, 160) + '\n   => ' + x.slice(0, 160)); } }
       const ing = L.inglesi ? [...L.inglesi].filter(x => /[a-zà-ù]{3}/.test(x)) : [];
       if (ing.length) { male++; console.log(l + ': in inglese ' + ing.slice(0, 5).join(' | ').slice(0, 300)); }
     }

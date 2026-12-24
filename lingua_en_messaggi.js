@@ -155,6 +155,8 @@
   "Corsa Z del tornio": "Lathe Z travel",
   "facoltativa: controlla che il programma ci stia": "optional: checks that the program fits",
   // ----- 2.81: codici speciali e controlli nuovi -----
+  "{} errore e {} avvisi": "{} error and {} warnings",
+  "{*} = {} giri/min": "{*} = {} rpm",
   "T{} scende senza G43: la macchina usa una lunghezza sbagliata e può urtare. Gli altri utensili hanno G43": "T{} goes down without G43: the machine uses a wrong length and may crash. The other tools have G43",
   "maschiatura: F e S danno un passo di {} mm, che non è di un filetto normale. F = S × passo": "tapping: F and S give a pitch of {} mm, which is not a normal thread. F = S × pitch",
   "smusso o raccordo sullo spigolo: dopo ci vuole un tratto dritto G1 nello stesso piano. Qui non è simulato": "chamfer or radius on the corner: a straight G1 move in the same plane must follow. Not simulated here",

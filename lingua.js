@@ -51,6 +51,11 @@
     // 'Riga 9: prima cosa; seconda cosa': se il dizionario ha tutta la frase dopo 'Riga 9:' vince quella
     const riga = /^(Riga \d+): ([\s\S]+; [\s\S]+)$/.exec(core);
     if (riga && prof < 4) { const x = c.esatte.get(riga[2]) || (trModelli(riga[2], c, prof + 1, '; ') || {}).testo, q = x && tr(riga[1] + ':', c, prof + 1); if (q) return q + ' ' + x; }
+    // 'Fase 1: ... Fase 2: ...' (le note di un programma): ogni fase si traduce per conto suo, cosi una non si mangia la successiva
+    const note = prof < 4 && /^Fase \d+: /.test(core) ? core.split(/(?<=[.!?]) (?=Fase \d+: )/) : [];
+    if (note.length > 1) return note.map(n => { const x = trR(n, c, prof + 1); return x === null ? n : x; }).join(' ');
+    const fase = /^(Fase \d+): ([\s\S]+; [\s\S]+)$/.exec(core);
+    if (fase && prof < 4) { const x = tr(fase[2], c, prof + 1); if (x !== null) return conFase(fase[1], x, c, prof); }
     const r = trModelli(core, c, prof), r1 = fine ? trModelli(fine[1], c, prof) : null;
     if (r && !(r1 && r1.lung > r.lung)) return r.testo;
     if (r1) return r1.testo + fine[2];
@@ -75,11 +80,13 @@
     }
     return fatte ? out.join('') : null;
   }
+  /** 'Fase 3' + ': ' + un testo gia tradotto: la parola e i due punti come nel modello 'Fase {}: {*}' di quella lingua. */
+  const conFase = (fase, testo, c, prof) => { const m = trModelli(fase + ': §', c, prof) || (c.riserva && trModelli(fase + ': §', c.riserva, prof)); return m ? m.testo.replace('§', () => testo) : fase + ': ' + testo; };
   /** Come tr, ma solo se il dizionario ha proprio questa frase (senza spezzarla). */
   function intero(s, c, prof) { if (c.esatte.has(s)) return c.esatte.get(s); const r = trModelli(s, c, prof, true);
     if (r) return r.testo;
     const f = /^(Fase \d+): ([\s\S]+)$/.exec(s), x = f && prof < 4 ? intero(f[2], c, prof + 1) : null;
-    return x === null ? null : (tr(f[1], c, prof + 1) || f[1]) + ': ' + x;
+    return x === null ? null : conFase(f[1], x, c, prof);
   }
   /** Numeri e coordinate dentro una frase tradotta (0,25  X 10,5, Z -3): la virgola dei decimali diventa punto. */
   const decimali = (p, c) => (!c.virgola && /^(?:[A-Z] ?)?[-+]?\d*(?:[.,]\d+)?(?:, [A-Z] ?[-+]?\d*(?:[.,]\d+)?)*$/.test(p) ? p.replace(/(\d),(\d)/g, '$1.$2') : p);

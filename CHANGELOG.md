@@ -2,6 +2,11 @@
 
 Hich-Officina: una voce per versione, la piu recente in alto.
 
+## 2.81.1 - Traduzioni a posto
+**Errori corretti**
+- Con l'app in un'altra lingua restavano in italiano la testata del controllo con un errore e più avvisi ("1 errore e 2 avvisi") e "giri/min" nel conto degli esercizi di Impara. Ora sono tradotti in tutte le lingue.
+- Nelle note sotto il listato la parola "Fase" (e a volte la prima nota intera) restava in italiano quando una nota aveva più frasi.
+
 ## 2.81.0 - Controllo dei programmi più severo
 **Errori corretti**
 - Importante: traducendo per i due linguaggi non ISO un programma scritto a mano, un ciclo in G91 usciva con la profondità sbagliata, e K, L, smussi ,C e raccordi ,R sparivano senza avviso. Ora l'app dice quale riga non sa tradurre e non traduce. I programmi fatti dall'app non erano toccati. Se hai tradotto programmi tuoi con questi codici, ricontrollali.
