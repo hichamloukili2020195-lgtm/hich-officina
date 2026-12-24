@@ -9,6 +9,11 @@ Hich-Officina: una voce per versione, la piu recente in alto.
 - I video si aprono fuori dall'app: dentro l'app non cambia niente, non c'è pubblicità e funziona sempre senza rete. Aggiornate la privacy e le note legali.
 - Non provato: telefono vero. Le traduzioni nuove non sono state riviste da persone di madrelingua.
 
+## 2.77.1 - Archi con I e K nei cicli del tornio
+**Errori corretti**
+- G71 e G73: nel profilo gli archi scritti con I e K erano simulati come linee dritte nelle passate di sgrossatura. Ora sono uguali a quelli scritti con R (la finitura G70 era già giusta).
+- M98 P30200 (ripetizioni e numero insieme: tre volte O0200) non trovava il sottoprogramma. Ora la simulazione e la spiegazione del programma lo leggono; se nel testo c'è davvero un O30200, vale quello.
+
 ## 2.77.0 - Raccordi quasi piatti
 **Errori corretti**
 - Importante: con un raccordo su due lati quasi in linea l'arco poteva essere più corto di un millesimo. Nel programma usciva un G2/G3 con l'arrivo uguale alla partenza, che per la macchina è un giro completo dentro il pezzo. Ora questi archi si tolgono e i lati si uniscono. Vale per fresa, tornio e disegni del CAD. I programmi con raccordi fatti con le versioni precedenti vanno ricontrollati o rifatti.

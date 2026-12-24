@@ -159,7 +159,11 @@
         case 13: c.mand = 'orario'; parti.push('Mandrino in senso orario e refrigerante acceso'); break;
         case 14: c.mand = 'antiorario'; parti.push('Mandrino in senso antiorario e refrigerante acceso'); break;
         case 19: parti.push('Orienta il mandrino'); break;
-        case 98: parti.push('Chiama il sottoprogramma O' + (dis('P') || '?') + (v.L ? ', ' + vis(v.L) + ' volte' : '')); tipo = 'macro'; break;
+        case 98: {
+          // P30200 = tre volte O0200, se nel testo non c'e un programma con quel numero
+          const lungo = !v.L && /^0*([1-9]\d*)(\d{4})$/.exec(v.P || ''), due = lungo && !(c.prog && c.prog[Number(v.P)]) ? lungo : null;
+          parti.push('Chiama il sottoprogramma O' + (due ? due[2] : dis('P') || '?') + (due ? ', ' + due[1] + ' volte' : v.L ? ', ' + vis(v.L) + ' volte' : '')); tipo = 'macro'; break;
+        }
         case 99: parti.push('Fine del sottoprogramma: torna al programma principale'); tipo = 'macro'; break;
         case 41: case 42: case 43: case 44: parti.push('Gamma del mandrino M' + mm); break;
         case 48: parti.push('Attiva le manopole di regolazione (override)'); break;
@@ -203,7 +207,7 @@
   function spiegaRighe(testo, modo) {
     const righe = String(testo || '').replace(/\r/g, '').split('\n');
     const m = modo && modo !== 'auto' ? modo : O.indovinaModo(testo);
-    const c = contesto(m);
+    const c = contesto(m); c.prog = {}; righe.forEach(l => { const o = /^\s*[O:](\d+)/i.exec(l); if (o) c.prog[Number(o[1])] = true; });
     return { modo: m, righe: righe.map((l, i) => { const s = spiegaRiga(l, c); return s ? Object.assign({ riga: i }, s) : null; }) };
   }
 

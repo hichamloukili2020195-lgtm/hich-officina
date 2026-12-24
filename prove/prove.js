@@ -2635,4 +2635,18 @@ prova('misure impossibili: si dice subito, senza migliaia di passate', () => {
   assert.ok(/troppo grande/.test(dopo(() => O.pianificaAlbero({ dg: 50, lg: 100, tratti: [{ d: 40, l: '1000000' }] }, ctx)).errore), 'anche nei gruppi');
   assert.ok(!O.pianificaAlbero({ dg: 50, lg: 100, tratti: [{ d: 40, l: 30 }] }, ctx).errore);
 });
+prova('profilo di G71 e G73: archi con I e K uguali a quelli con R', () => {
+  const testa = { 71: 'G71 U2. R0.5\nG71 P10 Q20 U0 W0 F0.2', 73: 'G73 U21. W0 R5\nG73 P10 Q20 U0 W0 F0.2' };
+  const prog = (c, a) => 'G21 G40 G99\nT0101\nG97 S900 M3\nG0 X62. Z2.\n' + testa[c] + '\n' + 'N10 G0 X20.\nG1 Z-10. F0.1\n' + a + '\nG1 Z-40.\nN20 X60.' + '\nG0 X100. Z50.\nM30';
+  const taglio = (c, a) => { const r = O.eseguiISO(prog(c, a), { modo: 'tornio' }); assert.ok(!r.errore, r.errore); return r.segmenti.map(s => [s.x, s.z].map(v => v.toFixed(3)).join()).join(' '); };
+  const casi = [['G2 X40. Z-20. R10.', 'G2 X40. Z-20. I10. K0.'], ['G3 X40. Z-20. R10.', 'G3 X40. Z-20. K-10.'], ['G2 U20. W-10. R10.', 'G2 U20. W-10. I10.']];
+  for (const c of ['71', '73']) for (const [r, ik] of casi) { const a = taglio(c, r); assert.ok(a.length > 200, 'G' + c + ' non simulato'); assert.notStrictEqual(a, taglio(c, r.replace(/G[23]/, 'G1').replace(/ R.*/, '')), 'G' + c + ': arco e linea uguali, la prova non prova niente'); assert.strictEqual(taglio(c, ik), a, 'G' + c + ' ' + ik); }
+});
+prova('M98 con le ripetizioni davanti al numero (P30200)', () => {
+  const conta = (chiama, sotto) => { const r = O.eseguiISO('G21 G90\nS900 M3\nF100\n' + chiama + '\nM30\n' + sotto + '\nG91\nG1 X10.\nG90\nM99', { modo: 'fresa' }); assert.ok(!r.errore, r.errore); return { x: r.segmenti.length, avvisi: r.avvisi.join(' ') }; };
+  assert.strictEqual(conta('M98 P30200', 'O0200').x, 3); assert.strictEqual(conta('M98 P0030200', 'O200').x, 3); assert.strictEqual(conta('M98 P200 L3', 'O200').x, 3); assert.strictEqual(conta('M98 P200', 'O200').x, 1);
+  assert.strictEqual(conta('M98 P30200', 'O30200').x, 1, 'se il programma a cinque cifre c\'e, vale quello');
+  const dice = t => O.spiegaRighe(t, 'fresa').righe[0].frase; assert.ok(/O0200, 3 volte/.test(dice('M98 P30200\nM30\nO0200\nM99')), dice('M98 P30200')); assert.ok(/O30200\./.test(dice('M98 P30200\nM30\nO30200\nM99'))); assert.ok(/O1000, 2 volte/.test(dice('M98 P1000 L2')));
+  assert.ok(/O201/.test(conta('M98 P30201', 'O0200').avvisi), 'il messaggio dice il programma che manca');
+});
 console.log(process.exitCode ? 'PROVE FALLITE' : 'OK ' + n + ' prove');
