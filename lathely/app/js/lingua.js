@@ -16,15 +16,17 @@
   L.t = function (s) {
     if (!D || typeof s !== 'string' || !s) return s; const gia = memo.get(s); if (gia !== undefined) return gia; const r = cerca(s, 0); if (memo.size > 6000) memo.clear(); memo.set(s, r); return r;
   };
+  const SEP = ['  →  ', '  ·  ', ' · ', '  '];
   function cerca(s, n) {
     if (D[s] !== undefined) return D[s]; const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(s), c = m[2]; if (!c || !/\p{L}{2,}|°|×/u.test(c)) return punto(s); if (c !== s && D[c] !== undefined) return m[1] + D[c] + m[3];
     if (n < 5) {
       // fra gli schemi che combaciano si preferisce quello con le parti variabili tutte conosciute
-      let q = null, v = null; for (const k of MOD) { if (k.inizio && !c.startsWith(k.inizio)) continue; const w = k.re.exec(c); if (!w) continue; const noto = w.slice(1).every(x => !/\p{Ll}{2,}/u.test(x) || D[x.trim()] !== undefined); if (!q || noto) { q = k; v = w; } if (noto) break; }
+      let q = null, v = null, certo = false; for (const k of MOD) { if (k.inizio && !c.startsWith(k.inizio)) continue; const w = k.re.exec(c); if (!w) continue; const noto = w.slice(1).every(x => !/\p{Ll}{2,}/u.test(x) || D[x.trim()] !== undefined); if (!q || noto) { q = k; v = w; } if (noto) { certo = true; break; } }
+      if (q && !certo) { const u = SEP.find(u => c.includes(u)); if (u && c.split(u).every(x => !/\p{Ll}{2,}/u.test(x) || D[x.trim()] !== undefined)) q = null; }
       if (q) { let k = 0; return m[1] + q.t.replace(/\{(\d?)\}/g, (_, i) => { const x = v[i ? +i : ++k]; return x === undefined ? '' : cerca(x, n + 1); }) + m[3]; }
     }
     // elenchi composti: ogni pezzo per conto suo
-    for (const u of ['  →  ', '  ·  ', ' · ', '  ']) if (n < 5 && c.includes(u)) return m[1] + c.split(u).map(x => cerca(x, n + 1)).join(L.lingua === 'ar' && u === '  →  ' ? '  ←  ' : u) + m[3];
+    for (const u of SEP) if (n < 5 && c.includes(u)) return m[1] + c.split(u).map(x => cerca(x, n + 1)).join(L.lingua === 'ar' && u === '  →  ' ? '  ←  ' : u) + m[3];
     if (manca) manca(c); return punto(s);
   }
   /** Testi dentro un disegno SVG o un pezzo di HTML */

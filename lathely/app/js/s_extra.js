@@ -49,12 +49,12 @@
   /* ---------- ricerca in tutta l'app ---------- */
   const nudo = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   L.cercaTutto = function (q) {
-    const p = nudo(q).split(/\s+/).filter(Boolean); if (!p.length) return []; const r = [], prova = (dove, titolo, testo, a, ico, su) => { const t = nudo(L.t(titolo)), c = nudo(L.t(testo || '')); let v = 0; for (const x of p) { if (t.split(/[^\p{L}\p{N}]+/u).includes(x)) v += 5; else if (t.includes(x)) v += 3; else if (c.includes(x)) v += 1; else return; } r.push({ dove, titolo, a, ico, v, su }); };
-    L.LEZIONI.forEach(l => prova('Lezione', l.nome, l.c.map(c => L.t(c.h || '') + ' ' + L.t(c.p || '').replace(/<[^>]+>/g, '')).join(' '), '#lezione/' + l.id, 'impara'));
-    L.CODICI_G.concat(L.CODICI_M).forEach(c => prova('Codice', c[0] + ' · ' + L.t(c[1]), c[2], null, 'libro', () => L.foglio(c[0], h('div', h('h3', c[1]), h('p', c[2]), c[3] && h('pre.codice', { html: c[3].split('\n').map(L.colora).join('\n') })))));
+    const p = nudo(q).split(/\s+/).filter(Boolean); if (!p.length) return []; const r = [], prova = (dove, titolo, testo, a, ico, su) => { const t = nudo(L.t(titolo)), c = nudo(Array.isArray(testo) ? testo.join(' ') : L.t(testo || '')); let v = 0; for (const x of p) { if (t.split(/[^\p{L}\p{N}]+/u).includes(x)) v += 5; else if (t.includes(x)) v += 3; else if (c.includes(x)) v += 1; else return; } r.push({ dove, titolo, a, ico, v, su }); };
+    L.LEZIONI.forEach(l => prova('Lezione', l.nome, l.c.map(c => L.t(c.h || '') + ' ' + L.t(c.p || '').replace(/<[^>]+>/g, '')), '#lezione/' + l.id, 'impara'));
+    L.CODICI_G.concat(L.CODICI_M).forEach(c => prova('Codice', c[0] + ' · ' + c[1], c[2], null, 'libro', () => L.foglio(c[0], h('div', h('h3', c[1]), h('p', c[2]), c[3] && h('pre.codice', { html: c[3].split('\n').map(L.colora).join('\n') })))));
     Object.entries(L.VOCI).forEach(([k, v]) => prova('Strumento', v[0], v[1], '#strumenti/' + k, 'strumenti'));
     L.GLOSSARIO.forEach(g => prova('Parola', g[0], g[1], null, 'aiuto', () => L.foglio(g[0], h('p', g[1]))));
-    L.RIMEDI.forEach(([t, v]) => prova('Rimedio', t, v.map(x => L.t(x)).join(' '), null, 'chiave', () => L.foglio(t, h('ol.sugg', v.map(x => h('li', x))))));
+    L.RIMEDI.forEach(([t, v]) => prova('Rimedio', t, v.map(x => L.t(x)), null, 'chiave', () => L.foglio(t, h('ol.sugg', v.map(x => h('li', x))))));
     L.SFIDE.forEach(s => prova('Sfida', s.nome, s.testo, '#editor/' + s.id, 'bersaglio')); Object.entries(L.GUIDE).forEach(([k, g]) => prova('Guida sulla macchina', g.nome, '', '#macchina/' + k, 'macchina')); L.TEMI.forEach(t => prova('Palestra', t.nome, t.sotto, '#palestra/' + t.id, 'peso')); L.CICLI.forEach(c => prova('Ciclo guidato', c.nome, c.sotto, '#editor', 'editor'));
     return r.sort((a, b) => b.v - a.v);
   };

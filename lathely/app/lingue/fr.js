@@ -2318,5 +2318,6 @@ L.dizionario('fr',{
 "meno":"moins",
 "più":"plus",
 "(grezzo Ø{})":"(brut Ø{})",
-"coordinate":"coordonnées"
+"coordinate":"coordonnées",
+"Codice":"Code"
 });

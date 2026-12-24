@@ -11,7 +11,7 @@
   function elenco() {
     const deb = L.temiDeboli()[0];
     return { el: [L.testata('Palestra', { indietro: '#impara', sotto: 'Esercizi con numeri sempre nuovi. Dieci domande per volta.' }),
-      h('a.riprendi', { href: '#palestra/misto' }, h('div', h('small', 'Dieci domande miste'), h('strong', 'Allenati dove serve'), h('span', 'Si comincia da: ' + deb.nome.toLowerCase())), h('span.via', L.ico('play'))),
+      h('a.riprendi', { href: '#palestra/misto' }, h('div', h('small', 'Dieci domande miste'), h('strong', 'Allenati dove serve'), h('span', 'Si comincia da: ' + deb.nome)), h('span.via', L.ico('play'))),
       h('h2.sez', 'Scegli un tema'), h('div.temi', L.TEMI.map(t => { const b = bravura(t.id), n = (M.palestra[t.id] || {}).n || 0; return h('a.tema' + (b >= 0.9 && n >= TOT ? '.ok' : ''), { href: '#palestra/' + t.id }, h('div', h('b', t.nome), h('small', t.sotto)), h('div.voto', b === null ? 'nuovo' : Math.round(b * 100) + '%'), h('div.barra', h('i', { style: 'width:' + Math.round((b || 0) * 100) + '%' }))); })), h('p.nota.lunga', 'La percentuale conta le ultime ' + ULTIMI + ' risposte: chi si allena la vede salire.')] };
   }
 

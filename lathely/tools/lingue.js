@@ -8,7 +8,7 @@ const it = leggi('it.txt'), solo = process.argv[2], PUNTO = ['en', 'ar', 'hi', '
 // sigle uguali in tutte le lingue
 const UGUALI = [765, 795, 834, 1501, 1557, 2092, 2255, 2265, 2567, 3500];
 exports.controlla = function () {
-  for (const f of fs.readdirSync(D).filter(f => f !== 'it.txt' && (!solo || f === solo + '.txt'))) {
+  for (const f of fs.readdirSync(D).filter(f => f !== 'it.txt' && f !== 'salta.txt' && (!solo || f === solo + '.txt'))) {
     const k = f.slice(0, 2), t = leggi(f), righe = [], manca = [], dice = m => { guai++; console.log(k + ' ' + m); };
     for (const n in t) if (it[n] === undefined) dice('numero in piu ' + n);
     for (const n in it) {
@@ -25,4 +25,11 @@ exports.controlla = function () {
   }
   return guai;
 };
+// testi del codice che non stanno in it.txt: vanno aggiunti li (con le traduzioni) o in salta.txt se non si vedono mai
+exports.nuovi = function () {
+  const giri = process.execPath, f = path.join(__dirname, 'testi.json'); require('child_process').execFileSync(giri, ['--expose-internals', path.join(__dirname, 'testi.js')], { stdio: 'ignore' });
+  const noti = new Set(Object.values(it).concat(fs.readFileSync(path.join(D, 'salta.txt'), 'utf8').split('\n'))), n = JSON.parse(fs.readFileSync(f, 'utf8')).filter(s => !noti.has(s));
+  if (process.argv[2] !== 'nuovi' || process.argv[3] !== 'salta') n.forEach(s => console.log('senza traduzione: ' + s)); else fs.appendFileSync(path.join(D, 'salta.txt'), n.join('\n') + '\n'); return n.length;
+};
+if (solo === 'nuovi') process.exit(exports.nuovi() ? 1 : 0);
 if (require.main === module) process.exit(exports.controlla() ? 1 : 0);

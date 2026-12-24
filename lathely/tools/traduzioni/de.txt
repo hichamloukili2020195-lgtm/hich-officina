@@ -1,0 +1,2311 @@
+16|Speicher voll: Speichern nicht möglich
+17|Neuer Rang
+20|Du hast {} Punkte erreicht.
+25|Schließen
+28|Abbrechen
+29|Lernen
+30|Maschine
+31|Editor
+32|Zeichnen
+33|Toolbox
+35|Zurück
+42|Auf dem Telefon oder USB-Stick speichern
+43|Mit einer anderen App teilen
+49|Richtig
+50|Noch nicht
+51|Weiter
+55|Wähle eine Antwort
+57|Bestätigen
+58|Gib eine Zahl ein
+59|Antwort
+64|Löschen
+65|Minus
+66|Komma
+67|Prüfen
+72|Und dann?
+73|Tippe auf die erste
+74|Tippe sie in der richtigen Reihenfolge an
+76|X-Z-Ebene zum Antippen
+78|Tippe auf die Zeichnung
+79|Tippe auf den Punkt, dann bestätigen
+80|Teil des Tages
+81|Jeden Tag ein neues Teil. Programmiere es, wie du willst: Es zählt nur die Prüfung.
+82|Beginne mit G71: Es gibt mehrere Absätze.
+83|Schau dir Fasen, Radien und Gewinde in der Zeichnung an, bevor du schreibst.
+88|Dein Rang
+90|Tage in Folge
+91|Suchen
+92|Profil und Einstellungen
+94|Weitermachen · {}
+95|Hier anfangen
+96|{} Karten · etwa {} Minuten
+98|Kurs abgeschlossen
+99|Jetzt teste dich
+100|Aufgaben und Teil des Tages
+102|Aufgaben
+103|{} von {}
+104|Fehlerjagd
+105|Training
+106|Übungen ohne Ende
+107|Codes wiederholen
+108|10 Fragen
+109|erledigt
+110|+{} Punkte
+111|Prüfung
+112|bestanden
+113|30 Fragen
+122|jetzt
+132|Dein Weg
+133|{} von {} Lektionen
+138|Lektion verlassen
+143|Im Editor öffnen
+145|Fertig
+146|Danach
+148|Lektion beendet
+149|Fehler: {}. Hier kostet ein Fehler keine Wendeplatte.
+150|Kein Fehler.
+152|Weg
+153|Als Nächstes: {}
+154|Zu den Aufgaben
+159|Maßhaltig · {} Zeilen
+160|Lies die Zeichnung, schreib das Programm, besteh die Prüfung.
+162|Heute
+164|In jedem Programm richtet eine Zeile Schaden an. Finde sie, bevor du CYCLE START drückst.
+168|Diese Zeile ist in Ordnung
+169|Gefunden
+171|Nächste: {}
+172|Erledigt
+173|Tippe auf die falsche Zeile.
+175|{} von {}
+176|Du kennst sie alle.
+177|Die falschen kommen bei der nächsten Wiederholung wieder.
+178|Noch einmal
+180|Welchen Code brauchst du?
+181|Was macht er?
+183|Erster Span
+184|Beende eine Lektion
+185|Maßhaltig
+186|Bestehe eine Teileprüfung
+187|Scharfes Auge
+188|Finde 5 Fehler
+189|Gewindemacher
+190|Fertige die Schraube M20
+191|Hände am Bedienpult
+192|Schließe die Maschinenanleitungen ab
+193|Beständig
+194|7 Tage in Folge
+195|Trainiert
+196|Training: 90 % in 5 Themen
+197|Absolvent
+198|Bestehe die Prüfung
+199|Kurs beendet
+200|Alle Lektionen
+201|Meisterstück
+202|Bestehe alle Aufgaben
+205|Diese Datei ist keine Sicherung von Lathely
+208|{} Punkte · noch {} bis zum nächsten Rang
+209|{} Punkte
+211|Lektionen
+212|Aufgaben
+213|gefundene Fehler
+214|Tage in Folge
+215|Erfolge
+219|Einstellungen
+221|Sprache
+223|Darstellung
+224|Automatisch
+225|Hell
+226|Dunkel
+227|Töne
+228|Nein
+229|Vibration
+230|Text
+231|Normal
+232|Groß
+233|Bildschirm immer an
+234|Sicherung
+235|Speichern
+237|Wiederherstellen
+238|Von vorn beginnen
+239|Zurücksetzen
+240|Alles zurücksetzen?
+241|Punkte, Lektionen, Aufgaben und gespeicherte Programme werden gelöscht. Das lässt sich nicht rückgängig machen.
+243|Funktioniert ohne Netz und sammelt keine Daten. Die Sprache ist das verbreitetste ISO für Drehmaschinen (G-Codes, Typ A): Das Handbuch deiner Maschine hat immer das letzte Wort. Programme und Schnittdaten sind nur Richtwerte: Vor dem echten Arbeiten simulieren und im Einzelsatz testen.
+245|Lathely {} ·
+247|Lizenzen
+250|Lizenzen der Bestandteile
+251|Übungen mit immer neuen Zahlen. Zehn Fragen pro Runde.
+252|Zehn gemischte Fragen
+253|Übe dort, wo du es brauchst
+254|Los geht es mit: {}
+255|Wähle ein Thema
+260|neu
+261|Der Prozentwert zählt deine letzten {} Antworten: Übe, und er steigt.
+263|Beenden
+264|{} von {} · {}
+265|Perfekte Runde.
+266|Fast. Noch einmal, dann ist die Runde komplett.
+267|Schau unten, wo es hakt, und versuch es noch einmal.
+268|Wiederholen
+269|Andere Themen
+270|Noch zehn
+274|Dreißig Fragen über den ganzen Kurs.
+277|Bestanden: {} von {}
+278|Letzter Versuch: {} von {}
+279|Du kannst sie jederzeit wiederholen, die Urkunde bleibt.
+280|Du brauchst {}. Übe im Training und versuch es wieder.
+282|Fragen
+283|Minuten
+284|richtige zum Bestehen
+286|Während der Prüfung siehst du nicht, ob du richtig geantwortet hast: Das erfährst du am Ende, Frage für Frage. Taschenrechner und Tabellen sind erlaubt, wie in der Werkstatt.
+287|Urkunde
+288|Zum Training
+289|Prüfung wiederholen
+290|Prüfung starten
+292|Restzeit
+293|Zeit abgelaufen
+295|Prüfung verlassen?
+296|Die bisherigen Antworten gehen verloren und der Versuch zählt nicht.
+298|Ergebnis
+299|{} von {}: bestanden
+300|{} von {}: noch nicht
+303|In {} Minuten. Sehr gut.
+304|Es fehlen {}. Schau dir diese an und komm wieder.
+305|Falsche oder offene Fragen
+307|Vor- und Nachname
+308|Name
+310|Dein Name
+311|Der Name bleibt auf dem Telefon: Er geht nur hinaus, wenn du das Bild teilst.
+312|Speichern oder teilen
+314|in der Programmierung von CNC-Drehmaschinen
+315|hat die Abschlussprüfung mit {} richtigen von {} Antworten bestanden
+316|Koordinaten · Zyklen · Gewinde · Korrekturen · Messen · Toleranzen
+317|Übungstest mit der App: kein Schulabschluss und keine berufliche Zulassung.
+319|Bild
+320|Auf dem Telefon speichern
+321|Leere Zeile
+324|Programmzeile
+325|ISO-Programm
+333|Neue Zeile
+334|Links
+335|Rechts
+336|Hoch
+337|Runter
+338|Leerzeichen
+343|Buchstaben
+344|Wiederholen
+347|Programm {}
+348|Beispiel
+355|{} Fehler
+356|{} Fehler
+357|{} Hinweise
+358|{} Hinweis
+359|Kein Fehler
+360|Das Programm hat keine Fehler. Dauer etwa {}.
+361|Programmprüfung
+364|Zeile {}: {}
+367|Rohteil Ø{}, Ausspannlänge {} mm
+368|{} · Vc {}
+370|Zeichnung
+371|Simulation
+374|Hilfe
+375|Hilfen
+377|Noch eine
+378|Lösung ansehen
+379|Lösung ansehen?
+380|Dein Programm bleibt im Entwurf, bis du es ersetzt. Mit der Lösung zählt die Aufgabe 5 Punkte.
+381|Ansehen
+382|Lösung: {}
+384|Programme
+385|An die Maschine
+386|Hilfsmittel
+388|Zeilen eingefügt
+389|Neu
+390|Datei öffnen
+394|{} Zeilen
+395|{} duplizieren
+396|{} Kopie
+397|{} löschen
+398|„{}“ löschen?
+399|Das Programm wird vom Telefon gelöscht.
+400|Löschen
+401|Datei zu groß
+402|Rohteil und Programm
+404|Rohteildurchmesser
+405|Bohrung im Rohteil
+406|Ausspannlänge
+407|Aufmaß an der Stirnseite
+408|Werkzeuge im Revolver
+409|Fertig
+414|Zyklen
+415|Prüfen
+416|{} min {} s
+419|{} weniger
+420|{} mehr
+422|Sterne: {}
+424|Teileprüfung
+425|Maße stimmen, aber das Programm hat Fehler
+426|{} Maße außerhalb
+427|Gutteil
+428|Korrigiere und versuch es noch einmal: Virtuelles Material ist umsonst
+429|Für den zweiten Stern: keine Hinweise im Programm.
+430|Für den dritten Stern: Dauer {}, Ziel {}.
+433|Maß
+434|Gemessen
+436|Ganzes Profil
+437|max {}
+438|fehlt
+439|Die größte Abweichung vom Profil liegt bei Z{}.
+440|Ich korrigiere
+441|Andere Aufgaben
+442|Geführte Zyklen
+443|Wähle die Bearbeitung, gib die Maße ein, und die Zeilen schreiben sich von selbst.
+447|Einfügen
+448|Mit Werkzeug und Drehzahl
+449|Nur die Zykluszeilen
+451|Andere Zyklen
+452|Nichts zu ändern
+453|Suchen und ersetzen
+454|Satznummern N
+455|Alles in Großbuchstaben
+456|Programm teilen
+457|Ersetzen durch
+458|Gefunden: {}
+459|Nicht gefunden
+460|Zeile {}
+461|Finden
+462|Alle ersetzen
+463|Ersetzt: {}
+464|P und Q der Zyklen und die GOTO folgen den neuen Nummern.
+465|Nur vorhandene N neu nummerieren
+466|Jede Zeile nummerieren
+467|Unnötige Nummern entfernen
+468|Außendrehen
+469|Bohrstange
+470|Einstechen
+471|Abstechen
+472|Außengewinde
+473|Innengewinde
+474|Spiralbohrer
+475|Zentrierbohrer
+476|Gewindebohrer
+477|Eckenradius
+478|Plattenwinkel
+479|Einstellwinkel
+480|Klingenbreite
+481|Durchmesser
+482|Steigung
+483|Kleinste Bohrung
+484|Gib die Werkzeuge deiner Maschine ein: Simulation und Prüfung benutzen diese.
+485|Standardrevolver
+486|Für neue verwenden
+487|Neue Programme starten mit diesem Revolver
+488|Werkzeug T{}
+489|Typ
+490|Lektion
+491|Hilfsmittel
+492|Begriff
+493|Abhilfe
+494|Aufgabe
+495|Maschinenanleitung
+496|Geführter Zyklus
+497|Nichts mit diesen Wörtern. Versuch es mit nur einem.
+498|Lektionen, Codes, Tabellen, Begriffe, Probleme und Aufgaben.
+500|Suche: Gewinde, G76, Vibration…
+504|Lerne das Drehen zu programmieren: kurze Lektionen, ein Simulator und ein Bedienpult, an dem du üben kannst, ohne etwas kaputt zu machen.
+505|Wo fängst du an?
+506|Ich fange bei null an
+507|Erste Lektion: die Achsen der Drehmaschine
+508|Ich kann schon etwas
+509|Wähle Lektionen oder versuch eine Aufgabe
+510|Ich will programmieren
+511|Editor, geführte Zyklen und Simulation
+512|Probebolzen
+513|Bolzen mit zwei Werkzeugen
+514|Not-Halt gedrückt: Dreh den roten Pilzknopf
+515|Es gibt einen Alarm: lesen und RESET drücken
+516|ALARME
+517|Zuerst die Maschine referenzieren (REF)
+518|Schreib eine Zeile
+519|CYCLE START geht in MEM und in MDI
+520|Programm beendet
+521|Halt M00: CYCLE START drücken, um weiterzumachen
+522|Halt M01: CYCLE START drücken, um weiterzumachen
+523|Das Programm läuft: Drück zuerst FEED HOLD
+524|Kollision mit den Backen
+525|Schau immer auf Z, bevor du in X zustellst.
+526|Werkzeug am stehenden Teil
+527|Schalte die Spindel ein, bevor du das Teil berührst.
+528|Zu tiefer Schnitt von Hand
+529|Mit dem Handrad nimmt man wenig auf einmal ab: 1 oder 2 mm.
+530|Schreib X oder Z mit dem Wert, zum Beispiel Z0. oder X48.62
+531|T{} ist im Einsatz: MESSEN gilt für das Werkzeug in Position
+532|{} von Werkzeug {} eingemessen
+533|Der eingegebene Durchmesser passt nicht zur Werkzeugposition. Miss noch einmal, ohne X zu bewegen.
+534|Schreib X oder Z mit dem Wert, zum Beispiel X-0.06
+535|Der Verschleiß ist eine Feinkorrektur: höchstens 1 mm
+536|{} eingegeben
+537|Nie bei laufender Spindel messen: RESET drücken
+538|Messschieber
+539|Gemessene Durchmesser, von der Stirnseite zum Futter.
+541|von Z{} bis Z{}
+542|Zuerst das Programm anhalten
+543|Neues Teil in den Backen
+544|In diesem Programm gibt es keine Werkzeugwechsel
+545|Neustart ab…
+546|Man startet immer ab der T-Zeile: So liest die Maschine Werkzeug, Korrektur, Drehzahl und Vorschub neu ein.
+551|Geschafft. Jetzt kannst du es auch an der echten Maschine.
+552|Andere Anleitungen
+553|Zurück zu den Lektionen
+554|Anleitungen Schritt für Schritt
+555|Freie Maschine
+556|Ansicht der Maschine
+558|3D-Ansicht
+561|Dieses Telefon kann kein 3D anzeigen
+562|Neues Teil
+564|Bildschirm der Steuerung
+567|Betriebsart
+570|POSITION
+571|PROGRAMM
+572|VERSCHLEISS
+573|GEOMETRIE
+574|MELDUNGEN
+575|BEREIT
+576|MASCHINE
+577|RESTWEG
+579|NOT-HALT
+580|Dreh den roten Pilzknopf zum Entriegeln.
+581|Keine Alarme.
+587|Spindel läuft
+588|Spindel starten
+589|Kühlmittel an
+590|Kühlmittel
+591|Geometrie
+592|Verschleiß
+594|EINZELSATZ
+595|WAHLHALT
+596|SATZ AUSBL.
+598|VORSCHUB
+599|EILGANG
+600|Zeitraffer
+603|{} bewegen
+608|JOG-Geschwindigkeit
+609|Langsam
+610|Mittel
+611|Eilgang
+612|Achse
+615|Zuerst X: So verlässt das Werkzeug das Teil
+616|referenziert
+617|offen
+618|Zuerst X, dann Z: Du verlässt das Teil und fährst weg.
+619|Im Editor bearbeiten
+620|In den Speicher laden
+621|Anderes Programm laden
+629|Not-Halt entriegeln
+630|Not-Halt
+632|Handrad
+634|Anleitungen
+638|Mein Teil
+639|Zylinder
+640|Kegel
+641|Bogen
+642|Einstich
+643|Abgesetzter Bolzen
+644|Schraube mit Einstich
+645|Kugelkopf
+646|Lagersitz
+647|Komplette Welle
+648|Ausgedrehter Anschluss
+651|Fertigteil in 3D
+653|Abschnitte des Teils
+655|Programm erzeugen
+656|Einstich
+659|Hinzufügen
+661|Abschnitt hinzufügen
+663|Ein Durchmesser über eine Länge
+664|Von einem Durchmesser zum anderen
+665|Konvexer oder konkaver Radius
+666|Freistich für Gewinde oder Ring
+667|Gewinde
+668|Gewindezylinder mit Fase
+670|Füge den ersten Abschnitt hinzu.
+671|Ø Grund
+672|Ø zur Stirnseite
+673|Ø zum Futter
+674|Länge
+675|Radius
+676|Form
+677|Konvex
+678|Konkav
+679|Kante am Anfang
+680|Scharf
+681|Fase
+682|Fase × 45°
+683|Kantenradius
+684|Innenrundung
+685|Abschnitt {} · {}
+686|Zur Stirnseite schieben
+687|Zum Futter schieben
+688|Abschnitt löschen
+689|Mindestens ein Abschnitt ist nötig
+690|Teil
+692|Länge
+693|Werkstoff
+694|Rohteil Ø
+695|Planaufmaß
+696|Bohrung
+697|Bohrung in der Mitte
+698|Bohrer Ø
+699|Tiefe
+700|Ausdrehen, ab der Stirnseite
+701|Innendurchmesser hinzufügen
+702|Ende der Bearbeitung
+703|Von der Stange abstechen
+704|Teil und Rohteil
+705|{} (meins)
+706|Mit einer Vorlage beginnen
+707|Zufälliges Teil
+709|Letzte Änderung rückgängig
+710|Vorlagen
+713|Ich programmiere es selbst
+714|Drehzahl und Vorschub
+715|Vc, U/min, mm/min
+716|Rauheit
+717|Ra aus F und Eckenradius
+718|Kegel und Winkel
+719|Winkel, Durchmesser, Länge
+720|Fasen und Radien
+721|Punkte mit und ohne Eckenradius
+722|Zeit und Leistung
+723|Minuten, kW, Späne
+724|Teilegewicht
+725|Stange, Rohr, Werkstoff
+726|Gewinde
+727|Metrisch, Rohr, UNC, G76-Zeile
+728|ISO-Toleranzen
+729|H7, g6, k6 und weitere
+730|G- und M-Codes
+731|Mit Beispielen erklärt
+732|Werkstoffe und Geschwindigkeiten
+733|Startwerte für Vc
+734|Wendeplatten
+735|Code lesen, Verschleißarten
+736|Probleme und Abhilfe
+737|Vibration, Span, Konizität
+738|Morsekegel
+739|Von MK0 bis MK6
+740|Glossar
+741|Die Wörter der Werkstatt
+744|Prüfe die Werte
+749|Bearbeitung
+750|Schruppen
+751|Schlichten
+752|Bohren HSS
+753|Gewindedrehen
+754|Vorschub
+755|mm/U
+756|Höchstdrehzahl
+757|U/min
+758|Drehzahl
+759|Schnittgeschwindigkeit
+762|Echte Vc am Limit
+763|Im Programm
+764|Verlangte Ra
+766|Theoretische Ra
+767|Theoretische Rz
+768|Größter F für Ra {}
+769|In der Praxis
+770|etwas schlechter
+771|Vibration, Verschleiß
+772|Großer Durchmesser
+773|Kleiner Durchmesser
+774|Winkel je Seite
+775|Kegelwinkel
+776|Kegelverhältnis
+777|In Grad und Minuten
+778|Schräge Länge
+779|Fase 45°
+780|Konvexer Radius
+781|Konkave Rundung
+782|Enddurchmesser
+783|Fase oder Radius
+784|Z der Kante
+785|Rundung zu klein
+786|nimm eine Platte mit kleinerem Radius
+787|Mit G42, ab
+788|Ohne G42, ab
+789|Drehlänge
+790|Schnitte
+791|Schnittzeit
+792|Leistung an der Spindel
+793|Schnittkraft
+794|Späne
+796|Außendurchmesser
+797|Innendurchmesser
+798|Teile
+799|Gewicht eines Teils
+800|Gesamtgewicht
+801|Stange pro Meter
+803|Familie
+804|Kernloch
+805|Kern Ø
+807|Tippe auf ein Gewinde für die G76-Zeile.
+808|Winkel
+809|Gewindetiefe der Schraube: {} mm. Kern: Ø{}.
+810|Kegeliges Gewinde: Der Zyklus braucht auch R mit der Konizität. Siehe Handbuch der Maschine.
+811|Du brauchst ein Werkzeug mit dem Profil dieses Gewindes.
+812|Suche: M12, 1/2
+815|Passung
+816|Spiel
+817|Übermaß
+818|Übergang
+819|von {} bis {} µm
+820|Bohrung {}  ({} / {} µm)
+821|Welle {}  ({} / {} µm)
+822|Programmiermaß, Bohrung
+823|Programmiermaß, Welle
+824|Welle
+828|M-Funktionen
+829|Kein Code mit diesem Namen.
+830|Suche: Einstich, G71, Gewinde
+831|Startwerte für beschichtete Hartmetallplatten, mit Kühlmittel und stabiler Spannung. Die Plattenschachtel hat immer recht.
+832|Vc Schr.
+833|Vc Schl.
+836|Typische Vorschübe
+837|F mm/U
+838|Einstechen und Abstechen
+839|Klingenbreite
+840|Bohren Ø5 – Ø12
+841|Bohren Ø13 – Ø25
+842|Ausdrehen
+843|Schreib den ganzen Code, zum Beispiel CNMG 120408 oder DCMT 11T304.
+846|Plattencode
+854|Formen
+855|Wie sie verschleißen
+856|Abhilfe:
+857|Basis Ø
+858|Beim metrischen Kegel 1:20 ist der Winkel 1,4321°. Der Winkel je Seite wird am Oberschlitten eingestellt oder im Kegel mit X und Z benutzt.
+860|Begriff suchen
+864|Rechner
+865|Tabellen
+866|Simulation der Bearbeitung
+867|3D-Ansicht des Teils
+872|Stand der Simulation
+873|Start
+874|Tempo
+875|Schnitt
+877|Zurück zum Anfang
+878|Nächste Zeile
+879|Zeile {}. {}
+880|Pause
+881|Schruppen 80°
+882|Schlichten 35°
+883|Einstechen 3 mm
+884|Außengewinde 60°
+885|Bohrer Ø20
+886|Bohrstange 80°
+887|Innengewinde 60°
+888|Abstechklinge 3 mm
+889|Bohrer Ø8,5
+890|Gewindebohrer M10
+891|Schlichten 55°
+892|Ungültige #-Variable
+893|Variable #{} ist leer
+894|Gib ihr einen Wert, bevor du sie benutzt, zum Beispiel #{}=10.
+895|Die Klammer ] fehlt
+897|Unerwartetes Zeichen „{}“
+898|Eine Zahl fehlt
+899|Division durch null
+902|Komma statt Punkt
+903|Dezimalzahlen schreibt man mit Punkt: X50.5
+904|Nach dem Komma kommt C (Fase) oder R (Radius)
+905|Jeder Wert braucht seinen Buchstaben: X30. Z-20.
+906|Nach dem Buchstaben {} fehlt die Zahl
+907|Wenn du den Buchstaben O statt null geschrieben hast, korrigiere ihn.
+908|Bogen mit R: Endpunkt und Startpunkt sind gleich
+909|Unmöglicher Bogen: Radius {} ist zu klein, um die zwei Punkte zu verbinden
+910|Die Punkte sind {} mm auseinander: Du brauchst mindestens Radius {}.
+911|Der Bohrer fährt in die Spindel
+912|Z{} liegt hinter den Backen: Das Teil steht {} mm heraus.
+913|Schnitt bei stehender Spindel
+914|Vor dem Vorschub braucht es M03 (oder M04) mit Drehzahl S.
+915|Der Vorschub F fehlt
+916|Nach G01, G02 und G03 muss die Maschine wissen, wie schnell sie fahren soll: zum Beispiel F0.2.
+917|Kein Werkzeug aufgerufen
+918|Vor dem Schnitt braucht es T0101 (Werkzeug 1, Korrektur 1).
+919|Bohren mit G96: In der Mitte geht die Drehzahl aufs Maximum
+920|Für Bohrer und Gewindebohrer nimmt man feste Drehzahl: G97 S800 M03.
+921|Vorschub F{} zu hoch für Eckenradius {}
+922|Faustregel: F höchstens der halbe Eckenradius, hier etwa F{}.
+923|Sehr hoher Vorschub: F{} mm/U
+924|Mit G99 ist F in Millimetern pro Umdrehung. Wolltest du vielleicht G98 (mm/min)?
+925|Spindel rückwärts (M04)
+926|Rechte Bohrer und Gewindebohrer schneiden nur mit M03.
+927|Die Werkzeuge dieses Revolvers schneiden mit M03. M04 braucht man nur bei Platten, die über Kopf montiert sind.
+928|Automatische Fase oder Rundung nur zwischen zwei aufeinanderfolgenden Geraden
+929|Automatische Fase oder Rundung braucht zwei Geraden, die nicht fluchten
+930|Fase oder Rundung länger als der Weg
+931|Verkleinere den Wert nach ,C oder ,R.
+932|Ich finde die Zeilen N{} und N{} des Profils nicht
+933|Die Nummern P und Q des Zyklus müssen den N entsprechen, die das Profil öffnen und schließen.
+934|N{} steht zweimal im Programm
+935|Der Zyklus nimmt die erste Zeile N{}: Ändere die Nummer der anderen (Zeile {}).
+936|Das Profil endet, bevor es beginnt
+937|P ist die erste Zeile des Profils, Q die letzte.
+938|Das Profil zwischen N{} und N{} ist leer
+939|G{}: Die Schnitttiefe fehlt
+940|Erste Zeile: G71 U2. R1.
+941|Erste Zeile: G72 W1.5 R0.5
+942|G{}: Die erste Zeile mit der Schnitttiefe fehlt
+943|Schreib vor diese Zeile G71 U2. R1.
+944|Schreib vor diese Zeile G72 W1.5 R0.5
+945|Innenbearbeitung mit positivem Aufmaß
+946|In Bohrungen ist das Aufmaß in X negativ (U-0.4), sonst frisst das Schruppen das Schlichten auf.
+947|Außenbearbeitung mit negativem Aufmaß
+948|Außen ist das Aufmaß in X positiv: U0.5.
+949|G71: Die erste Profilzeile darf nur X bewegen
+950|Schreib nur X in Zeile N{}, Z kommt danach.
+951|G72: Die erste Profilzeile darf nur Z bewegen
+952|Schreib nur Z in Zeile N{}.
+953|Das Profil läuft in X zurück: G71 kann es nicht schruppen
+954|Das einfache G71 will Durchmesser, die immer wachsen (außen) oder immer fallen (innen). Einstiche und Freistiche macht man danach mit einem anderen Werkzeug.
+955|G73: Die erste Zeile fehlt (G73 U W R)
+956|G70 braucht P und Q
+957|G70 P10 Q20 schlichtet das Profil zwischen N10 und N20.
+958|{}: {} schreibt man in Mikrometern, ohne Punkt
+959|{} schreibt man {}{}.
+960|G{}: Der Schritt P zum Spanbrechen fehlt
+961|G{}: Der Schritt Q zum Spanbrechen fehlt
+962|Ohne ihn sticht das Werkzeug in einem Zug ein.
+963|Gewindedrehen mit G96: Die Drehzahl ändert sich von Schnitt zu Schnitt
+964|Zum Gewindedrehen braucht es G97, feste Drehzahl.
+965|Die Gewindesteigung fehlt
+966|In den Gewindezyklen ist F die Steigung: F1.5.
+967|Gewinde zu kurz: Der Auslauf ist {} mm lang und der Weg nur {}
+968|Beginne weiter weg vom Teil oder verlängere Z.
+969|G76: In der ersten Zeile fehlt P
+970|G76 P021060 Q100 R0.05: 02 Schlichtschnitte, 10 Auslauf, 60 Grad.
+971|G76: Die erste Zeile fehlt
+972|G76 braucht zwei Zeilen: die erste mit P Q R, die zweite mit X Z P Q F.
+973|G76: P, die Gewindetiefe, fehlt
+974|P in Mikrometern: Bei Steigung 1,5 sind es etwa P920.
+975|G76: Q, der erste Schnitt, fehlt
+976|Q in Mikrometern: zum Beispiel Q300.
+977|G76: F, die Gewindesteigung, fehlt
+978|Dieselbe Achse zweimal geschrieben (X mit U oder Z mit W)
+979|X und Z sind absolut, U und W inkremental: Nimm eins pro Achse.
+980|G{}: Die Tiefe Z fehlt
+981|Der Bohrer steht nicht in der Mitte
+982|Zum Bohren auf der Drehmaschine steht der Bohrer auf X0.
+983|Umkehr der Spindel
+984|Gewindebohren: F{} passt nicht zur Steigung des Gewindebohrers ({})
+985|In G99 muss F gleich der Steigung sein, sonst bricht der Gewindebohrer.
+986|In G98 ist F Steigung × Drehzahl: hier F{}.
+987|G84 braucht einen Gewindebohrer
+988|Ruf das Werkzeug mit dem Gewindebohrer auf.
+989|Verweilen {} s
+990|Nach #{} braucht es das Zeichen =
+991|Unklarer Ausdruck nach #{}
+992|Nach IF[...] braucht es GOTO oder THEN
+993|Nach WHILE[...] braucht es DO1
+994|Der Buchstabe {} steht zweimal in derselben Zeile
+995|G{} gibt es an dieser Drehmaschine nicht
+996|Schau in die Tabelle der G-Codes.
+997|M{} hängt von der Maschine ab: Hier bewirkt es nichts
+999|{} ist ohne Punkt geschrieben
+1000|An vielen Maschinen bedeutet {}{} ohne Punkt {} mm. Schreib immer {}{}.
+1001|G20 stellt die Maschine auf Zoll um
+1002|Lathely arbeitet in Millimetern: Nimm G21.
+1003|T{}: Dieses Werkzeug ist nicht im Revolver
+1004|Werkzeugwechsel zu nah am Teil
+1005|Der Revolver schwenkt und kann anstoßen. Fahr zuerst weg: G00 X200. Z100. oder G28 U0 W0.
+1006|Werkzeug T{} · {}
+1007|T{}: Die Korrektur fehlt
+1008|Schreib T{}{}: die ersten zwei Ziffern Werkzeug, die letzten zwei Korrektur.
+1009|Werkzeug {} mit Korrektur {}
+1010|Das geht, aber normalerweise nimmt man dieselbe Nummer, um nichts zu verwechseln.
+1011|Höchstdrehzahl {}
+1012|G50 mit X und Z verschiebt den Nullpunkt: Das ist eine alte Methode
+1013|Heute nimmt man G54.
+1014|G96 ohne S
+1015|In G96 ist S die Schnittgeschwindigkeit in m/min.
+1016|G97 ohne S
+1017|Beim Wechsel auf feste Drehzahl immer sagen, wie viel: G97 S800.
+1018|S{} liegt über der Drehzahl dieser Maschine
+1019|Die Spindel bleibt bei {} U/min.
+1020|Spindel an ohne Drehzahl S
+1021|Schreib zum Beispiel G97 S1000 M03.
+1022|Spindel läuft
+1023|G96 ohne Drehzahlgrenze
+1024|Nahe der Mitte steigt die Drehzahl aufs Maximum. Setz vorher G50 S2500: Das ist eine Sicherheitsregel.
+1025|Kühlmittel an
+1026|Zwei Bewegungen in einer Zeile: G{} und G{}
+1027|Ein Zyklus darf nicht im Profil stehen
+1028|G04 ohne Zeit
+1029|G04 X1. wartet eine Sekunde; G04 P1000 ist dasselbe in Millisekunden.
+1030|Pause von {} Sekunden
+1031|G04 X und G04 U sind in Sekunden: G04 X0.5 ist eine halbe Sekunde.
+1032|G28 ohne Achsen
+1033|G28 U0 W0 schickt X und Z auf den Maschinennullpunkt.
+1034|Falscher Bogen: Mit I und K liegt der Endpunkt nicht auf dem Kreis (Abweichung {} mm)
+1035|I und K gehen vom Startpunkt zur Mitte: I ist ein Radiuswert, kein Durchmesser.
+1036|Bogen ohne Radius
+1037|G02 und G03 brauchen R (Radius) oder I und K (Mitte).
+1038|G32 braucht F, die Steigung
+1039|G92: Z, das Gewindeende, fehlt
+1040|G{} braucht X und Z
+1041|G{} ohne Koordinaten
+1042|Kühlmittel aus
+1043|Spindel steht
+1044|Programmhalt M00
+1045|Wahlweiser Halt M01
+1046|Programmende
+1047|Das Programm endet nie
+1048|Prüfe WHILE-Schleifen, GOTO und Wiederholungen.
+1049|GOTO {}: Es gibt keine Zeile N{}
+1050|END{} fehlt
+1051|END{} ohne WHILE
+1052|Ich finde das Unterprogramm O{} nicht
+1053|Schreib es unter M30, beginnend mit O{} und endend mit M99.
+1054|Zu viele verschachtelte Unterprogramme
+1055|M99 im Hauptprogramm: Es beginnt von vorn
+1056|Das nutzt man mit dem Stangenlader. Hier halten wir nach einem Teil an.
+1057|M99 P{}: Es gibt keine Zeile N{}
+1058|Automatische Fase oder Rundung ohne folgenden Weg
+1059|M30 am Ende fehlt
+1060|M30 schließt das Programm, hält alles an und springt zum Anfang.
+1061|Korrektur auf der falschen Seite: G{}
+1062|Außen, zum Futter hin, braucht es G42.
+1063|Außen, zum Futter hin, braucht es G41.
+1064|Außen, zur Stirnseite hin, braucht es G42.
+1065|Außen, zur Stirnseite hin, braucht es G41.
+1066|In Bohrungen, zum Futter hin, braucht es G42.
+1067|In Bohrungen, zum Futter hin, braucht es G41.
+1068|In Bohrungen, zur Stirnseite hin, braucht es G42.
+1069|In Bohrungen, zur Stirnseite hin, braucht es G41.
+1074|Rundung R{} kleiner als Eckenradius {}
+1075|Mit aktiver Korrektur passt das Werkzeug nicht hinein: Nimm eine Platte mit kleinerem Radius.
+1076|Weg kürzer als der Eckenradius: Mit G41 schneidet das Werkzeug zu viel weg
+1077|Weg kürzer als der Eckenradius: Mit G42 schneidet das Werkzeug zu viel weg
+1078|Du brauchst eine Platte mit kleinerem Radius.
+1079|Z ist zu nah am Futter: Das Teil steht {} mm heraus.
+1080|Die Bohrstange passt nicht in die Bohrung
+1081|Der Schaft braucht eine Bohrung von mindestens Ø{}: Bohr vorher größer.
+1082|Der Bohrer arbeitet außerhalb der Mitte
+1083|Auf der Drehmaschine bleiben Bohrer und Gewindebohrer auf X0.: Hier bricht der Bohrer.
+1084|Kollision: Eilgang G00 im Material
+1085|Mit G00 fährt man nur in der Luft. Zum Schneiden nimm G01 mit F.
+1086|Schnitt bei stehender Spindel
+1087|Starte zuerst die Spindel: G97 S1000 M03.
+1088|Schnitt zu tief: {} mm
+1089|Diese Platte verträgt etwa 2,5 mm Tiefe. Teile auf mehrere Schnitte auf.
+1090|Diese Platte verträgt etwa 5 mm Tiefe. Teile auf mehrere Schnitte auf.
+1091|Ein Abschnitt hat die Länge null
+1092|Ein Durchmesser fehlt
+1093|Der Durchmesser fällt zum Futter hin (Abschnitt {}): Nimm einen Einstich oder dreh das Teil um
+1094|Der Zylinder braucht einen Durchmesser größer als null
+1095|Fase oder Radius größer als die Schulter (Abschnitt {})
+1096|Fase und Rundung länger als Abschnitt {}
+1097|Die Innenrundung von Abschnitt {} ist größer als die Schulter
+1098|Der Kegel wird zum Futter hin enger: Dreh das Teil um
+1099|Der Bogen wird zum Futter hin enger
+1100|Radius im Bogen zu klein: mindestens {}
+1101|Der Bogen verlässt die Form (Hinterschnitt): Vergrößere den Radius
+1102|Der Einstichgrund muss kleiner sein als die Durchmesser daneben
+1103|Das Teil ist leer: Füge einen Abschnitt hinzu
+1104|Teil zu groß: höchstens Ø400 und 380 mm Länge
+1105|Das Teil (Ø{}) passt nicht in das Rohteil Ø{}
+1106|Das Rohteil steht zu wenig heraus: mindestens {} mm nötig
+1107|Die Ausdrehung Ø{} muss größer sein als die Bohrung Ø{}
+1108|Innendurchmesser müssen zum Grund hin kleiner werden
+1109|Die Ausdrehung ist tiefer als die Bohrung
+1110|Die Bohrung ist zu groß für den ersten Durchmesser
+1111|Stirnseite Z0
+1112|Einstichgrund Ø{}
+1113|Kegel bei Z{}
+1114|Bogen R{} bei Z{}
+1115|Fase {}×45° (Abschnitt {})
+1116|Radius R{} (Abschnitt {})
+1117|Rundung R{} (Abschnitt {})
+1118|Länge {}
+1119|Bohrung Ø{}
+1120|Bohrtiefe
+1121|Innen Ø{}
+1122|Nicht vorgesehene Bohrung
+1123|Gewinde M{}×{}
+1124|Innengewinde M{}
+1125|Teil abgestochen bei {}
+1126|Stahl C45
+1127|Legierter Vergütungsstahl
+1128|Edelstahl
+1129|Gusseisen
+1130|Aluminium
+1131|Messing
+1134|Bohrer Ø{}
+1136|Gewindebohrer M{}
+1140|Einstechen {} mm
+1143|{} Einstich
+1144|Bohrung Ø{}×{}
+1145|Innen: {}
+1150|Glatter Bolzen
+1151|Plane auf Z0 und dreh den Durchmesser über 30 mm auf 46.
+1152|Fahr in G00 an, dann arbeite in G01.
+1153|Plane bis X-1.6: So hinterlässt der Eckenradius keinen Butzen in der Mitte.
+1154|Für den Durchmesser: G00 X46. Z2. und dann G01 Z-30. F0.2
+1156|Zwei Absätze
+1157|Zwei Durchmesser und eine Schulter. Achte auf die Schnitttiefe: höchstens 5 mm.
+1158|Von Ø50 auf Ø40 sind es 5 mm Tiefe: Mach zwei Schnitte.
+1159|Zuerst den großen Durchmesser über die ganze Länge, dann den kleinen.
+1160|Saubere Fasen
+1161|Wie vorher, mit einer Fase 2×45° am Anfang.
+1162|Die Fase nimmt 2 mm je Seite weg: Starte bei Ø26 (30 − 4) auf Z0.
+1163|Fahr gerade nach X30. Z-2.
+1164|Ohne G42 wird die Fase zu klein: Probier es und schau dir die Prüfung an.
+1165|Erstes G71
+1166|Drei Absätze: Hier spart der Zyklus G71 viele Zeilen.
+1167|G71 U2. R1. und dann G71 P10 Q20 U0.5 W0.1 F0.25
+1168|Zwischen N10 und N20 beschreibst du nur das fertige Profil.
+1169|Zum Schluss T0202 und G70 P10 Q20.
+1170|Kegelspitze
+1171|Ein Kegel von Ø16 auf Ø30: Die Korrektur G42 ist Pflicht für das richtige Maß.
+1172|Am Kegel verschiebt der Eckenradius den Schnittpunkt: Nimm G42.
+1173|G01 X30. Z-25. macht den Kegel in einer Bewegung.
+1174|Radien
+1175|Außenradius R3 und Innenrundung R4: G03 und G02.
+1176|Zum Futter hin ist die gerundete Außenkante G03.
+1177|Die Innenrundung ist G02.
+1178|Die Rundung endet bei Ø30 + 2×4 = Ø38.
+1179|Halbkugel Ø30: Man beginnt in der Mitte.
+1180|Die Kugel beginnt bei X0 Z0 und endet bei X30. Z-15.
+1181|Das Profil beginnt mit N10 G00 G42 X0.
+1184|Freistich
+1185|Nach dem Schlichten ein 4-mm-Einstich mit 3-mm-Werkzeug.
+1186|Werkzeug T3 ist 3 mm breit: Das Z-Maß ist seine linke Flanke.
+1187|Erster Schnitt bei Z-28 (−25 −3), zweiter bei Z-29.
+1188|Du kannst G75 mit Q in Mikrometern nehmen.
+1189|Schraube M20
+1190|Gewinde M20×2,5 mit Freistich. Das klassische Prüfungsstück.
+1191|Gewindetiefe: 0,6134 × 2,5 = 1,534 mm. Kern: 20 − 3,067 = Ø16,933.
+1192|G97, feste Drehzahl: nie Gewinde in G96 drehen.
+1193|G76 P021060 Q100 R0.03 und dann G76 X16.933 Z-27. P1534 Q350 F2.5
+1194|Gebohrte Buchse
+1195|Zentrieren und Bohrung Ø20, 35 tief, dann außen.
+1196|T12 zentriert, T5 ist der Bohrer Ø20.
+1197|Der Bohrer hat eine Spitze: Für 35 mm Nutztiefe geh noch 6 mm tiefer.
+1198|G83 Z-41. Q8000 F0.18 bricht den Span.
+1199|Bohrung, dann Ausdrehen Ø32 und Ø26 mit G71 innen.
+1200|Innen ist das Aufmaß in X negativ: U-0.4.
+1201|Man beginnt bei einem Durchmesser kleiner als die Bohrung: X19. Z2.
+1202|Innen nimmt man G41.
+1203|Stopfen von der Stange
+1204|Drehen und abstechen: Das fertige Teil fällt bei 20 mm.
+1205|Die Abstechklinge T8 ist 3 mm breit und das Maß ist ihre linke Flanke: Z-23.
+1206|Begrenze die Drehzahl: G50 S1500 vor dem Abstechen.
+1208|Gewinde, Kegel, Rundung und Einstich: alles in einem Programm.
+1209|Reihenfolge: Planen, Schruppen, Schlichten, Einstich, Gewinde.
+1210|Der Freistich kommt vor dem Gewinde.
+1212|Hydraulikanschluss
+1213|Außengewinde und abgesetzte Bohrung. Meisterniveau.
+1214|Mach alle Schruppschnitte vor dem Schlichten.
+1215|Bohrstange T6 braucht eine Bohrung von mindestens Ø16.
+1217|Erste Teile
+1218|Profile
+1219|Echte Werkstatt
+1220|Meister
+1221|Der Eilgang
+1222|G00 ist der Eilgang: Er fährt mit 12 Metern pro Minute ins Material. Zum Schneiden braucht es G01 mit F.
+1223|Ohne Bremse
+1224|G50 S2500  (Zeile davor)
+1225|G96 erhöht die Drehzahl, wenn X kleiner wird: In der Mitte geht sie aufs Maximum. Vor G96 braucht es G50 mit der Grenze.
+1226|Das Vorzeichen
+1227|Das Teil liegt auf der Minus-Seite: Z30. fährt in die Luft, weg vom Futter.
+1228|Die Korrektur
+1229|Werkzeug 2 mit den Maßen von Werkzeug 1: Die Spitze ist nicht dort, wo die Maschine denkt. Ergebnis: Ausschuss oder Kollision.
+1230|Konvex oder konkav
+1231|Die gerundete Außenkante ist ein Bogen gegen den Uhrzeigersinn: G03. Mit G02 wird sie ausgehöhlt.
+1232|Tanzendes Gewinde
+1233|In G96 ändert sich die Drehzahl mit dem Durchmesser und die Schnitte fallen nicht mehr in dieselbe Rille. Gewinde dreht man in G97.
+1234|Mikrometer
+1235|In G76 schreibt man P und Q in Mikrometern, ohne Punkt: P1534.
+1236|Aufmaß
+1237|In Bohrungen liegt das Aufmaß auf der Seite der kleinen Durchmesser: U negativ.
+1238|Revolver
+1239|Der Revolver schwenkt 2 mm vor dem Teil: Die anderen Werkzeuge stehen vor und stoßen an. Vor dem Wechsel fährt man weg.
+1240|Mittelpunkt des Bogens
+1241|I und K gehen vom Startpunkt zur Mitte: Die Mitte liegt 5 mm zum Futter hin, also K-5.
+1242|Prüfe die Werte: Einer ist null oder fehlt
+1244|Planen
+1245|Säubert die Stirnseite und schafft Z0
+1246|End-Z
+1247|Abzutragendes Material
+1248|Schnitttiefe
+1250|Zu viele Schnitte: Erhöhe die Tiefe
+1252|Längsdrehen
+1253|Ein Durchmesser in mehreren Schnitten, mit G90
+1255|Startdurchmesser
+1256|Der Enddurchmesser muss kleiner sein als der Startdurchmesser
+1257|G90 bleibt aktiv, bis G00 oder G01 kommt.
+1259|Schruppen und Schlichten
+1260|Bis zu drei Durchmesser mit G71 und G70
+1261|Erster Durchmesser
+1262|Länge des ersten
+1263|Zweiter Durchmesser
+1264|Länge des zweiten
+1265|Dritter Durchmesser (0 = nein)
+1266|Länge des dritten
+1267|Fase an den Kanten
+1268|Die Durchmesser müssen zum Futter hin wachsen
+1269|Ein Durchmesser ist größer als das Rohteil
+1270|Die Fase ist zu groß
+1271|Für Kegel, Radien und Einstiche nimm Zeichnen: Das Programm schreibt sich von selbst.
+1273|Ein oder zwei Innendurchmesser mit G71 und G70
+1275|Vorhandene Bohrung
+1276|Durchmesser an der Stirnseite
+1277|Tiefe des ersten
+1278|Zweiter Durchmesser (0 = nein)
+1279|Bohrstange T6 braucht eine Bohrung von mindestens 16 mm
+1280|Der Durchmesser muss größer sein als die Bohrung
+1281|Der zweite Durchmesser liegt zwischen Bohrung und erstem
+1282|Die Bohrung muss tiefer sein als das letzte Z-Maß.
+1283|Schmal mit G01, breit mit G75
+1284|Einstichgrund
+1285|Abstand der Flanke zur Stirnseite
+1286|Breite
+1287|Der Grund muss kleiner sein als der Außendurchmesser
+1288|Der Einstich ist schmaler als die Klinge
+1289|Das Z-Maß ist die linke Flanke der Klinge, die zum Futter zeigt.
+1291|Bohren
+1292|Zentrieren und Bohren mit G83
+1293|Bohrerdurchmesser
+1294|Nutztiefe
+1295|Je Hub
+1296|Z enthält die Bohrerspitze: {} mm mehr.
+1298|Gewindebohren
+1299|Kleines Innengewinde mit G84
+1301|Gewindedurchmesser
+1302|Die Steigung ist zu groß für diesen Durchmesser
+1303|Kernloch Ø{}, tiefer als das Gewinde.
+1305|Gewindedrehen G76
+1306|Schraube oder Mutter in mehreren Schnitten
+1307|Außen
+1308|Innen
+1309|Endet in einem Einstich
+1310|Schlichtschnitte
+1311|Schlichtschnitte gehen von 1 bis 9
+1312|Das Innenwerkzeug braucht eine Bohrung von mindestens 16 mm: Für kleinere Durchmesser nimm den Gewindebohrer
+1313|Das Gewinde ist zu kurz
+1314|Zuerst die Bohrung auf Ø{}.
+1315|Zuerst der fertige Durchmesser auf Ø{}, mit der Fase.
+1317|Trennt das Teil von der Stange
+1318|Stangendurchmesser
+1319|Teilelänge
+1321|Nahe der Mitte halbiert sich F: Das Teil löst sich, ohne abzureißen.
+1327|Koordinaten
+1328|Punkte, Z als Kettenmaß, U und W
+1330|Tippe auf den Punkt X{} Z{}
+1331|Durchmesser {}, {} mm von der Stirnseite nach innen.
+1332|Durchmesser {}, an der Stirnseite.
+1334|Kettenmaße ab der Stirnseite: {}, {} und {} mm. Bei welchem Z endet der dritte Abschnitt?
+1335|{} + {} + {} = {}, mit Minus, weil es zum Futter geht.
+1336|Du stehst auf X{}. Z{}. und schreibst G01 W{}. Welches Z erreichst du?
+1337|{} {} = {}. W wird zur Position addiert.
+1338|Du stehst auf X{}. und schreibst G01 U{}. Welches X erreichst du?
+1339|U ist im Durchmesser: {} + {} = {}.
+1340|Du stehst auf X{}. Z{}. Zurück an die Arbeit: Fahr in G01 mit inkrementalem W auf Z{}.
+1341|Von Z{} bis Z{} sind es {} mm: W{}
+1343|Durchmesser und Schnitte
+1344|Tiefe im Radius, Zahl der Schnitte
+1345|Du gehst von X{}. auf X{} Wie tief ist der Schnitt?
+1346|({} − {}) ÷ 2 = {} mm je Seite.
+1347|Du stehst auf X{}. Du willst einen Schnitt von {} mm je Seite. Welches X schreibst du?
+1348|Der Durchmesser sinkt um das Doppelte: {} − {}.
+1349|Von Ø{} auf Ø{} mit Schnitten von {} mm je Seite. Wie viele Schnitte braucht es?
+1350|Abzutragen: {} mm je Seite, geteilt durch {}.
+1351|G71 lässt U{} Aufmaß stehen. Wie viel Material bleibt je Seite zum Schlichten?
+1352|U ist im Durchmesser: Je Seite ist es die Hälfte.
+1353|Du stehst auf X{}. Welche Zeile geht {} mm je Seite tiefer?
+1354|U ist inkremental im Durchmesser: {} mm je Seite sind {}.
+1356|Vc, G96, mm pro Minute, Zeit
+1357|Vc {} m/min, Durchmesser {}. Welche Drehzahl?
+1358|1000 × {} ÷ (3,14 × {}) = {}. Gerundet ist auch gut.
+1359|Die Spindel macht {} U/min und der Durchmesser ist {}. Wie groß ist die Schnittgeschwindigkeit?
+1360|F{} in G99 bei {} U/min. Wie viele mm pro Minute fährt er?
+1361|Schnitt von {} mm mit F{} bei {} U/min. Wie viele Sekunden dauert er?
+1362|{} ÷ ({} × {}) = {} Minuten, also {} Sekunden.
+1363|In G96 S{} halbiert sich der Durchmesser. Was macht die Drehzahl?
+1364|Sie verdoppelt sich
+1365|Sie halbiert sich
+1366|Sie bleibt gleich
+1367|Sie geht auf {}
+1368|Die Schnittgeschwindigkeit bleibt {} m/min: Beim halben Durchmesser braucht es die doppelte Drehzahl, bis zur Grenze von G50.
+1370|Fasen, Kegel und Radien
+1371|Start- und Endpunkte
+1372|Fase {}×45° an Ø{}. Bei welchem X beginnt sie an der Stirnseite?
+1373|Du stehst auf X{} Z{} Mach die Fase {}×45° bis Ø{} (F schon aktiv).
+1374|X erreicht den Durchmesser, Z geht um {} tiefer.
+1375|Innenrundung R{} am Ende von Ø{}. Bei welchem X endet sie?
+1376|Sie weitet um {} je Seite: {} + {}.
+1377|Du stehst auf X{} Z0. Runde die Außenkante R{} bis Ø{} ab.
+1378|Außenkante, konvex, zum Futter hin: G03.
+1379|Kegel von Ø{} auf Ø{}, {} mm lang. Wie viel Grad je Seite?
+1380|Arkustangens von {} ÷ {} = {}°.
+1381|Zum Futter hin, gerundete Außenkante: welcher Code?
+1382|Zum Futter hin, Rundung in der Innenecke: welcher Code?
+1383|Konvex: gegen den Uhrzeigersinn, G03.
+1384|Konkav: im Uhrzeigersinn, G02.
+1386|Tiefe, Kern, Kernloch, G76
+1387|Welchen Bohrer nimmst du vor dem Gewindebohren von {}?
+1388|Durchmesser − Steigung: {} − {}. In der Werkstatt rundet man auf den nächsten Bohrer.
+1389|Gewindetiefe der Schraube {}?
+1390|Welches X erreicht der letzte Schnitt der Schraube {}?
+1391|Welche Zahl schreibst du in G76 nach P für die Tiefe von {}?
+1392|0,6134 × {} = {} mm, in Mikrometern und ohne Punkt geschrieben.
+1393|Gewinde {} mit G76: welches F?
+1394|Beim Gewindedrehen ist F die Steigung.
+1395|Du drehst Gewinde mit Steigung {} bei {} U/min. Wie viele mm pro Minute fährt die Z-Achse?
+1396|{} × {} = {}. Deshalb braucht es Platz zum Beschleunigen.
+1398|Korrekturen und Verschleiß
+1399|Wie viel schreiben und mit welchem Vorzeichen
+1400|Du wolltest Ø{} und misst Ø{}. Was addierst du im Verschleiß X?
+1401|Soll − Ist: {} − {} = {}.
+1402|Bohrung: Du wolltest Ø{} und misst Ø{}. Was addierst du im Verschleiß X der Bohrstange?
+1403|Dieselbe Regel gilt innen: Soll − Ist = {}. Mit negativem X wird die Bohrung enger.
+1404|Im Verschleiß X steht schon {}. Das Teil ist um {} zu groß. Welcher Wert muss herauskommen?
+1405|{} − {} = {}. Die Korrektur wird zur vorhandenen addiert.
+1406|Die Schulter sollte {} mm von der Stirnseite sein, du misst {}. Was addierst du im Verschleiß Z?
+1407|Sie ist zu weit weg, also zu weit am Futter: Z muss um {} ins Plus.
+1408|Sie ist zu nah an der Stirnseite: Z muss um {} ins Minus.
+1410|Messmittel
+1411|Messschieber und Messschraube ablesen
+1412|Was zeigt der Messschieber?
+1413|Ganze {}, dann der Strich, der übereinstimmt: {}.
+1414|Was zeigt die Messschraube?
+1415|Auf der Hülse {}, auf der Trommel {}: zusammen {}.
+1416|Die Messuhr schlägt in einer Umdrehung insgesamt {} aus. Wie weit ist das Teil außermittig?
+1417|Die Hälfte des Gesamtausschlags.
+1419|Toleranzen
+1420|Grenzen, Programmiermaß, Gutteil
+1421|Maß Ø{} ±{}. Du misst {}. Das Teil ist...
+1422|gut
+1423|außer Toleranz
+1424|in Z zu messen
+1425|Gut ist alles von {} bis {}.
+1426|Ø{} mit {} / {}. Welches X programmierst du?
+1427|Die Mitte zwischen {} und {}.
+1428|{} Ø{} mit {} / {} Mikrometern. Wie groß ist das Höchstmaß?
+1429|{} Ø{} mit {} / {} Mikrometern. Wie groß ist das Mindestmaß?
+1432|{} − {} = {}. Ein Mikrometer ist ein Tausendstel.
+1433|{} + {} = {}. Ein Mikrometer ist ein Tausendstel.
+1435|Ø30 {}: Ist das eine Bohrung oder eine Welle?
+1436|Eine Bohrung
+1437|Eine Welle
+1438|Ein Gewinde
+1439|Großbuchstabe Bohrung, Kleinbuchstabe Welle.
+1441|Programm lesen
+1442|Was macht diese Zeile?
+1443|Was macht {}?
+1444|T0{}0{}: Was bedeutet das?
+1445|Werkzeug {}0{}
+1446|Werkzeug {} ohne Korrektur
+1447|{} Werkzeuge
+1448|Die ersten zwei Ziffern der Platz, die letzten zwei die Maße.
+1449|Was bedeutet P{} in G75?
+1450|Hübe von {} mm
+1451|Pause von {} Sekunden
+1452|Zeile N{}
+1453|In den Zyklen G74, G75 und G76 sind P und Q in Mikrometern.
+1454|G70 P{} Q{}: Was macht das?
+1455|Schlichtet das Profil zwischen N{} und N{}
+1456|Schruppt {} Schnitte
+1457|Bohrt {} mm
+1458|Hält {} Sekunden an
+1459|P und Q sind die erste und letzte Zeile des Profils.
+1460|Kegel: X und Z zusammen im Schnitt
+1461|Zylinder: nur Z im Schnitt
+1462|Planfläche oder Schulter: nur X im Schnitt
+1463|Schnelle Bewegung in der Luft
+1464|Schau auf den G-Code und welche Achsen sich bewegen.
+1466|Finde den Fehler
+1467|Welche Zeile ist gefährlich oder falsch?
+1468|Das Werkzeug steht vor dem Teil. Welche Zeile zerstört es?
+1469|G00 ist der Eilgang: nie im Material.
+1470|G00 X{}. Z2.   (Rohteil Ø{})
+1471|Welche Zeile ist richtig geschrieben?
+1472|Buchstabe, Zahl, Punkt. Das O ist keine Null.
+1473|Was fehlt vor G96 S{} M03?
+1474|G50 mit der Höchstdrehzahl
+1475|In der Mitte würde die Drehzahl unbegrenzt steigen.
+1476|G71 in einer Bohrung: Welche zweite Zeile ist richtig?
+1477|Innen liegt das Aufmaß auf der Seite der kleinen Durchmesser: U negativ.
+1478|Gewinde mit Steigung {}: Welche zweite Zeile von G76 ist richtig?
+1479|P und Q in Mikrometern ohne Punkt, Z negativ, F gleich der Steigung.
+1480|Du stehst auf X{}. Z-20. Welche Zeile gibt Alarm?
+1481|Der Radius ist zu klein, um die zwei Punkte zu verbinden: {} mm je Seite und {} in Z brauchen mindestens Radius {}.
+1482|Welcher Werkzeugaufruf ist gefährlich?
+1483|Werkzeug {} mit den Maßen von Werkzeug {}: Die Spitze ist nicht dort, wo die Maschine denkt.
+1484|Welcher Wert kann das Werkzeug fast in die Teilemitte fahren?
+1485|Ohne Punkt lesen viele Maschinen Tausendstel: X{} wird zu {} mm.
+1486|Du stehst auf X52. Z{}. und die nächste Zeile ist T0202. Was fehlt dazwischen?
+1487|Der Revolver schwenkt {} mm vor dem Teil: Zuerst fährt man weg.
+1488|Du willst ein Gewinde mit Steigung {} drehen. Welche Spindelzeile ist richtig?
+1489|Feste Drehzahl: Alle Schnitte müssen in dieselbe Rille fallen.
+1490|zu dir
+1491|X50. → X46.  =  2 mm je Seite
+1492|U und W: wie weit du fährst
+1493|an vielen Maschinen
+1494|gestrichelt: in der Luft  ·  voll: schneidet
+1495|Werkzeug 1, Korrektur 1
+1496|tausend U/min fest
+1497|Spindel vorwärts
+1498|Kühlmittel an
+1499|Spindel steht
+1500|über die Mitte: kein Butzen
+1502|Ø groß: weniger Drehzahl
+1503|Ø klein: mehr Drehzahl
+1504|G50: Grenze
+1505|X groß
+1506|mehr F = höhere Rillen
+1507|halbes F, ein Viertel Rauheit
+1508|80°, zwei Seiten
+1509|Radius 0,8 mm
+1510|Eckenradius
+1511|theoretische Spitze
+1512|zu viel
+1513|gewolltes Profil
+1514|G42  außen
+1515|G41  innen
+1516|Schau in Pfeilrichtung:
+1517|Teil links = G42, rechts = G41
+1518|OFFSET / VERSCHLEISS
+1519|I0. K-5.: vom Start zur Mitte
+1520|schreib die Kante, die Maschine macht den Rest
+1521|du schreibst das Profil,
+1522|die Maschine macht die Schnitte
+1523|Schnitte zur Mitte
+1524|Profil ab dem Futter
+1525|Schichten parallel zur Form
+1526|Z-Maß
+1527|Spitze ≈ 0,3 × Ø
+1528|immer X0.
+1529|Tiefe = 0,6134 × Steigung
+1530|Schlichten, Auslauf, Winkel
+1531|kleinster Schnitt 0,1 mm
+1532|letzter Schnitt
+1533|Kern und Ende des Gewindes
+1534|Tiefe, erster Schnitt
+1535|die Steigung
+1536|jede Zeile ein Schnitt
+1537|GUT
+1538|schraubt sich ganz ein
+1539|AUSSCHUSS
+1540|höchstens 2 Gänge
+1541|heraus: zuerst X zur Mitte, dann Z+
+1542|G84: F = Steigung
+1543|X48.62  MESSEN
+1544|EINZEL
+1545|eine Zeile nach der anderen
+1546|EILGANG 25%
+1547|du hast Zeit zum Anhalten
+1548|RESTWEG
+1549|passt es zu dem, was du siehst?
+1550|der Finger ist schon da
+1551|ALARM  Zeile N120
+1552|BOGEN: DER ENDPUNKT
+1553|LIEGT NICHT AUF DEM KREIS
+1554|setz 50 in Variable 1
+1555|heißt X50.
+1556|heißt X46.
+1558|zurück zu WHILE
+1559|100 ÷ (0,25 × 800) = 0,5 min
+1560|Länge ÷ (F × Drehzahl)
+1561|unter der Achse: Schnitt, man sieht die Bohrung
+1562|als Kette
+1563|ab null
+1564|30,05 Höchstmaß
+1565|29,95 Mindestmaß
+1566|Ø30 ±0,05: gut im ganzen Feld
+1567|Bohrung: Großbuchstabe
+1568|Welle: Kleinbuchstabe
+1569|zwischen den zwei Feldern ist immer etwas Spiel
+1570|hier programmieren
+1571|gleicher Abstand oben und unten
+1572|3,2 normales Drehen
+1573|1,6 Schlichten  ·  0,8 Feinschlichten
+1574|was: Rundlauf
+1575|wie viel: 0,02
+1576|bezogen auf: Fläche A
+1577|den Rahmen liest man von links nach rechts
+1578|von Hand drehen und auf den Zeiger schauen
+1579|Gut: muss hinein
+1580|Ausschuss: darf nicht
+1581|geht auch die Ausschussseite hinein, ist die Bohrung zu groß
+1582|hart: drei Linien
+1583|weich: die ganze Fläche
+1584|über 3-mal Durchmesser: Reitstock
+1585|ohne ihn biegt sich das Teil
+1586|Spitze auf der Achse
+1587|zu hoch: reibt
+1588|zu tief: Butzen und Ausbrüche
+1589|Planen
+1590|Schruppen außen
+1591|Zentrieren und Bohren
+1592|Schruppen innen
+1593|Schlichten
+1594|Stähle
+1595|Edelstahl
+1596|Guss
+1597|Aluminium, Messing
+1598|Titan, Superlegierungen
+1599|Gehärtete
+1600|Kommaspan: gut
+1601|fällt von selbst
+1602|Wirrspan: Gefahr
+1603|mehr F oder mehr Tiefe
+1604|Refraktometer: Ablesung × Faktor
+1605|Ja
+2001|Fährt mit Höchstgeschwindigkeit zum Punkt. Nur in der Luft, nie im Material.
+2002|Bewegung
+2003|Schneiden in gerader Linie
+2004|Fährt in gerader Linie mit Vorschub F zum Punkt. Das ist die Bewegung, die schneidet.
+2005|Bogen im Uhrzeigersinn
+2006|Bogen im Uhrzeigersinn, mit R (Radius) oder I und K (Mitte). Zum Futter hin macht er die inneren, konkaven Rundungen.
+2007|Bogen gegen den Uhrzeigersinn
+2008|Bogen gegen den Uhrzeigersinn. Zum Futter hin rundet er die äußeren, konvexen Kanten.
+2009|Verweilzeit
+2010|Hält die Achsen eine Zeit lang an: X oder U in Sekunden, P in Millisekunden. Nützlich am Grund von Einstichen.
+2011|Gewinde, ein Schnitt
+2012|Bewegung mit Steigung F, an die Drehzahl gekoppelt. Eine Zeile macht nur einen Schnitt.
+2013|Zoll
+2014|Maße in Zoll. Bei uns fast nie.
+2015|Millimeter
+2016|Maße in Millimetern. Steht am Anfang.
+2017|Maschinennullpunkt
+2018|Schickt die Achsen auf den Referenzpunkt. Mit U0 W0 geht es direkt dorthin.
+2019|Korrektur aus
+2020|Schaltet G41 und G42 aus. Gehört an den Anfang und nach dem Schlichten.
+2021|Korrektur links
+2022|Das Werkzeug ist links vom Profil, in Vorschubrichtung gesehen. Für Bohrungen, zum Futter hin.
+2023|Korrektur rechts
+2024|Das Werkzeug ist rechts vom Profil. Für außen, zum Futter hin.
+2025|Drehzahlgrenze
+2026|Legt mit S die Höchstdrehzahl fest. Aus Sicherheit Pflicht vor G96.
+2027|Spindel
+2028|Maschinenkoordinaten
+2029|Die Maße dieser Zeile gehen vom Maschinennullpunkt aus, nicht vom Teil.
+2030|Werkstücknullpunkt
+2031|Wählt den Ursprung des Teils. Es gibt sechs: von G54 bis G59.
+2032|Fährt das Profil von P bis Q ohne Aufmaß ab, mit den im Profil geschriebenen F.
+2033|Schruppen entlang Z
+2034|Nimmt Material in Schnitten parallel zur Achse ab und lässt dann das Aufmaß stehen. Zwei Zeilen.
+2035|Planschruppen
+2036|Wie G71, aber die Schnitte gehen zur Mitte. Für breite, kurze Teile. Das Profil schreibt man vom Futter zur Stirnseite.
+2037|Schruppen parallel zum Profil
+2038|Wiederholt das Profil und nähert sich an. Für Guss- oder Schmiedeteile, die schon die Form haben.
+2039|Bohren oder Planeinstich
+2040|Fährt in Z und zieht alle Q Mikrometer zurück, um den Span zu brechen.
+2041|Geht in X in Hüben von P Mikrometern hinein und versetzt in Z um Q Mikrometer.
+2042|Gewindedrehen in mehreren Schnitten
+2043|Macht das ganze Gewinde mit zwei Zeilen, mit immer leichteren Schnitten.
+2044|Bohrzyklus Ende
+2045|Schaltet G83, G84 und G85 aus.
+2046|Bohrungen
+2047|Tieflochbohren
+2048|Bohrt in der Mitte und zieht alle Q Mikrometer zurück, um den Span auszuräumen.
+2049|Fährt mit dem Gewindebohrer hinein, kehrt die Spindel um und fährt heraus. F ist die Steigung.
+2050|Reiben
+2051|Fährt mit Vorschub hinein und heraus.
+2052|Einfaches Längsdrehen
+2053|Ein Rechteck: in X zustellen, in Z schneiden, heraus und zurück. Jedes neue X ist ein Schnitt.
+2054|Gewinde, ein Schnitt pro Zeile
+2055|Wie G90, aber mit Gewinde. Jede neue Zeile mit X ist ein Schnitt. F ist die Steigung.
+2056|Einfaches Planen
+2057|Ein Rechteck mit dem Schnitt zur Mitte.
+2058|Konstante Schnittgeschwindigkeit
+2059|S ist in m/min: Die Drehzahl ändert sich von selbst mit dem Durchmesser.
+2060|Feste Drehzahl
+2061|S ist in Umdrehungen pro Minute. Für Bohrungen und Gewinde.
+2062|Vorschub pro Minute
+2063|F ist in mm/min.
+2064|Vorschub pro Umdrehung
+2065|F ist in mm/U: das Normale auf der Drehmaschine.
+2066|Programmierter Halt
+2067|Die Maschine hält an. Weiter mit CYCLE START. Zum Messen oder Umspannen.
+2068|Wahlweiser Halt
+2069|Hält nur an, wenn die Taste OPT STOP an ist.
+2070|Wie M30, aber an manchen Maschinen spult es nicht zurück.
+2071|Spindel vorwärts
+2072|Im Uhrzeigersinn, vom Futter zum Teil gesehen. Die Richtung fast aller Bearbeitungen.
+2073|Spindel rückwärts
+2074|Gegen den Uhrzeigersinn. Wird benutzt, wenn die Platte über Kopf montiert ist: Schau immer auf deinen Revolver.
+2075|Hält die Drehung an.
+2076|Öffnet das Kühlmittel.
+2077|Schließt das Kühlmittel.
+2078|Futter schließen
+2079|Hängt von der Maschine ab. Oft ist es M10 oder M68.
+2080|Futter öffnen
+2081|Hängt von der Maschine ab. Oft ist es M11 oder M69.
+2082|Ende und zurück
+2083|Hält alles an und springt zur ersten Zeile zurück.
+2084|Unterprogramm aufrufen
+2085|M98 P100 startet O0100. Mit L wird es wiederholt.
+2086|Rücksprung
+2087|Beendet das Unterprogramm und kehrt zum Aufrufer zurück. Mit P springt es zur angegebenen N-Zeile.
+2088|Zeile wird übersprungen, wenn BLOCK SKIP an ist
+2089|Anfang oder Ende der Datei
+2090|Programmname
+2091|Kommentar: Die Maschine liest ihn nicht
+2093|wiederholt die Zeilen bis END, solange die Bedingung wahr ist
+2094|springt nur, wenn die Bedingung wahr ist
+2095|springt zur angegebenen N-Zeile
+2096|schließt die WHILE-Schleife
+2097|setzt einen Wert in eine Variable
+2098|benutzt den Wert einer Variablen
+2099|Zeilennummer
+2100|Werkstücknullpunkt Nummer {}
+2101|unbekannter Code
+2102|hängt von der Maschine ab
+2103|Werkzeug {}, Korrektur {}
+2104|Werkzeug {}: Die Korrektur fehlt
+2106|Höchstdrehzahl {}
+2107|Schnittgeschwindigkeit {} m/min
+2108|{} Umdrehungen pro Minute
+2109|Steigung {} mm
+2110|Vorschub {} mm/min: Steigung × Drehzahl
+2111|Vorschub: Das ist die Steigung, {} mm
+2112|Vorschub {} mm/min
+2113|Vorschub {} mm/U
+2114|{} Sekunden
+2115|Kerndurchmesser {}
+2116|Durchmesser {}
+2117|an der Stirnseite des Teils
+2118|{} mm innen, zum Futter hin
+2119|{} mm außerhalb des Teils
+2120|{} mm Tiefe pro Schnitt (im Radius)
+2121|{} mm in X abzutragen (im Radius)
+2122|Aufmaß {} im Durchmesser
+2123|X sinkt um {} (Durchmesser)
+2124|X steigt um {} (Durchmesser)
+2127|{} mm Tiefe pro Schnitt
+2128|{} mm in Z abzutragen
+2129|Aufmaß {} an der Stirnseite
+2130|Z bewegt sich um {}, zum Futter hin
+2131|Z bewegt sich um {}, zu dir hin
+2134|Abheben {} mm
+2135|{} Schnitte
+2136|Konizität: Radiusunterschied zwischen Anfang und Ende {}
+2137|letzter Schnitt von {} mm
+2138|Anfahrabstand {}
+2139|Radius {} mm
+2140|Bogenmitte: {} in X, im Radius
+2141|Bogenmitte: {} in Z
+2142|aufzurufendes Programm: O{}
+2143|zurück zu Zeile N{}
+2144|das Profil beginnt bei N{}
+2145|je Hub {} mm
+2146|Gewindetiefe {} mm
+2147|{} Schlichtschnitte, Auslauf {} Steigungen, Winkel {}°
+2148|das Profil endet bei N{}
+2149|erster Schnitt {} mm
+2150|kleinster Schnitt {} mm
+2151|{} Mal
+2152|automatische Fase {}×45°
+2153|automatische Rundung R{}
+2154|Wert {}
+2155|(der Punkt fehlt!)
+2156|Raute 80°
+2157|Schruppen und 90°-Schultern: die meistbenutzte
+2158|Raute 55°
+2159|Profile und Schlichten
+2160|Raute 35°
+2161|Schlichten enger Profile, empfindlich
+2162|Trigon 80°
+2163|Wie die C, aber mit sechs Schneiden
+2164|Dreieck 60°
+2165|Drei Ecken je Seite, für alles
+2166|Quadrat 90°
+2167|Robust, zum Planen und Fasen
+2168|Rund
+2169|Die robusteste, für schwierige Werkstoffe
+2170|0°, negativ: zwei nutzbare Seiten
+2171|7°, positiv: leichter Schnitt
+2172|11°, positiv: für innen
+2173|5°, positiv
+2174|20°, sehr positiv
+2175|Mittel: die normale
+2176|Eng: geschliffen
+2177|Weit
+2178|Loch und Spanbrecher auf zwei Seiten
+2179|Loch und Spanbrecher auf einer Seite
+2180|Loch, ohne Spanbrecher
+2181|Senkloch für Schraube, eine Seite
+2182|Senkloch für Schraube, ohne Spanbrecher
+2183|Freiwinkel
+2184|Toleranz
+2185|Befestigung
+2186|Schneidenlänge
+2187|etwa {} mm
+2188|Dicke
+2189|Freiflächenverschleiß
+2190|Normal: Die Schneide nutzt sich langsam ab.
+2191|Wenn es zu schnell geht: Vc senken oder härtere Sorte nehmen.
+2192|Kolkverschleiß
+2193|Eine Mulde auf der Spanfläche, wo der Span reibt.
+2194|Vc und F senken, mehr Kühlmittel, positivere Platte.
+2195|Aufbauschneide
+2196|Material klebt an der Spitze. Oberfläche aufgerissen.
+2197|Vc erhöhen, Kühlmittel und eine schärfere Platte nehmen.
+2198|Ausbröckelung
+2199|Kleine Ausbrüche an der Schneide.
+2200|Vibration und Auskragung prüfen; zähere Sorte; weniger F beim Eintritt.
+2201|Verformung
+2202|Die Spitze wird durch die Hitze gestaucht.
+2203|Vc und F senken, härtere Sorte.
+2204|Bruch
+2205|Die Platte zerbricht.
+2206|Schnitt oder F zu groß: verringern, stabilere Platte und größeren Radius nehmen.
+2207|Kerbverschleiß
+2208|Eine Kerbe auf Höhe der Schnitttiefe.
+2209|Tiefe von Schnitt zu Schnitt ändern, Platte mit kleinerem Einstellwinkel.
+2210|Vibration und Pfeifen
+2211|Auskragung von Werkzeug und Teil verkürzen
+2212|Drehzahl um 20 % senken
+2213|Kleinerer Eckenradius
+2214|F erhöhen: Zu langsam lässt es vibrieren
+2215|Reitstock nehmen, wenn L mehr als 3-mal der Durchmesser ist
+2216|Langer Span
+2217|F erhöhen
+2218|Schnitttiefe erhöhen
+2219|Spanbrecher passend zum Schlichten oder Schruppen
+2220|Kühlmittel gut ausrichten
+2221|Schlechte Oberfläche
+2222|F senken oder Eckenradius vergrößern
+2223|Vc erhöhen
+2224|Neue Platte
+2225|Korrektur und Spitzenhöhe prüfen
+2226|Butzen in der Mitte
+2227|Bis X-1.6 planen (doppelter Eckenradius)
+2228|Werkzeughöhe prüfen: Es muss auf Mitte stehen
+2229|Konischer Durchmesser
+2230|Das Teil biegt sich: Reitstock oder leichterer Schlichtschnitt
+2231|Ausrichtung des Reitstocks prüfen
+2232|Kurzes Teil: Backen prüfen
+2233|Durchmesser ändert sich in der Serie
+2234|Verschleiß: Korrektur um wenige Hundertstel anpassen
+2235|Kalte Maschine: 15 Minuten warmlaufen lassen
+2236|Backen und Anschlag säubern
+2237|Grat
+2238|Schärfere Platte
+2239|Vor dem Ende eine Fase einfügen
+2240|Austrittsrichtung ändern
+2241|Dreibackenfutter
+2242|Das Futter mit drei Backen, das das Teil spannt und zentriert.
+2243|Wie weit sich das Werkzeug pro Umdrehung bewegt (mm/U): das F.
+2244|Einmessen
+2245|Der Maschine sagen, wo das Teil ist und wo jedes Werkzeug endet.
+2246|Langes Werkzeug zum Arbeiten in einer Bohrung.
+2247|Einzelsatz
+2248|Die Maschine führt eine Zeile nach der anderen aus. Immer beim ersten Teil.
+2249|Schneidenradiuskorrektur
+2250|G41 und G42: Die Maschine berücksichtigt den Eckenradius.
+2251|Reitstock
+2252|Stützt das andere Ende langer Teile.
+2253|Korrekturwert
+2254|Die in der Maschine gespeicherten Maße jedes Werkzeugs.
+2256|Die Anzeige mit den Achspositionen.
+2257|Weiche Backen
+2258|Backen, die auf Maß gedreht werden, um ohne Abdrücke und mittig zu spannen.
+2259|Rille, in der das Gewinde endet: Das Werkzeug kommt heraus, ohne anzustoßen.
+2260|Wendeplatte
+2261|Das Hartmetallplättchen, das schneidet.
+2262|Betriebsart, um eine Zeile sofort zu schreiben und auszuführen, ohne Programm.
+2263|Modal
+2264|Ein Code, der aktiv bleibt, bis ein anderer derselben Gruppe kommt.
+2266|Der Drehknopf, der Vorschub, Eilgang und Drehzahl bremst oder beschleunigt.
+2267|Schnitt (Durchgang)
+2268|Jedes Mal, wenn das Werkzeug Material abnimmt.
+2269|Der Abstand zwischen zwei Gewindespitzen.
+2270|Inkrementalmaß
+2271|Ein Weg von dort, wo du bist: U und W.
+2272|Die Rundung der Platte: 0,4, 0,8 oder 1,2 mm.
+2273|Rauheit Ra
+2274|Wie rau die Oberfläche ist, in Tausendstel Millimeter (µm).
+2275|Die Stirnseite des Teils zur Mitte hin bearbeiten.
+2276|Das Material, das zum Schlichten stehen bleibt.
+2277|Schulter
+2278|Die Stufe zwischen zwei Durchmessern.
+2279|Butzen
+2280|Der kleine Rest in der Mitte der Stirnseite, wenn man nicht weiter fährt als X0.
+2281|Die Scheibe, die die Werkzeuge trägt und wechselt.
+2282|Das Teil von der Stange trennen.
+2283|Die Feinkorrektur des Korrekturwerts, in Hundertsteln.
+2284|Die Geschwindigkeit, mit der das Material am Werkzeug vorbeiläuft, in m/min: Vc.
+2285|Der feste Punkt der Maschine, vom Hersteller vorgegeben.
+2286|Der Ursprung der Programmmaße: meist in der Mitte der Stirnseite.
+2287|Baustahl (S235, C15)
+2288|Vergütungsstahl (42CrMo4)
+2289|Automatenstahl (11SMnPb37)
+2290|Edelstahl 304
+2291|Edelstahl 316
+2293|Grauguss
+2294|Sphäroguss
+2295|Aluminium 6082
+2296|Messing CuZn39Pb3
+2297|Bronze
+2298|Titan Ti6Al4V
+2299|Kunststoff (POM)
+2304|Die Maschine
+2305|Bauteile, Achsen und Sicherheit
+2306|So ist eine CNC-Drehmaschine aufgebaut
+2307|Das Teil dreht sich, das Werkzeug fährt
+2308|Auf der Drehmaschine dreht die <b>Spindel</b> das Teil. Das Werkzeug sitzt im <b>Revolver</b> und fährt auf zwei Achsen. Wo es berührt, nimmt es Material ab.
+2310|Die Bauteile, die du kennen musst
+2314|Bedienpult
+2315|Was dreht sich beim Drehen?
+2316|Das Teil
+2317|Das Werkzeug
+2318|Der Revolver
+2319|Der Reitstock
+2320|Das Teil dreht sich in der Spindel. An der Fräsmaschine ist es umgekehrt: Dort dreht sich das Werkzeug.
+2321|Ein Teil ist 200 mm lang und hat Durchmesser 25. Was braucht es?
+2322|Mehr Kühlmittel
+2323|Schmalere Backen
+2324|Nichts
+2325|Steht das Teil mehr als etwa 3-mal den Durchmesser heraus, biegt es sich: Es braucht den Reitstock.
+2326|Die zwei Achsen: X und Z
+2327|Z ist die Achse des Teils
+2334|Das Werkzeug soll zum Futter fahren. Welche Richtung ist das?
+2335|Zum Futter ist immer Z minus. Mit falschem Vorzeichen gibt es eine Kollision.
+2336|Du willst sicher vom Teil wegfahren. Welche Achse bewegst du zuerst?
+2337|X+, dann Z+
+2338|Z−, dann X+
+2339|X−, dann Z+
+2340|Das ist egal
+2341|Zuerst verlässt du den Durchmesser (X+), dann die Stirnseite (Z+). In Bohrungen ist es umgekehrt: zuerst Z+, dann X.
+2342|Wenn der Revolver unten oder vorn sitzt
+2343|An manchen Drehmaschinen ist das Werkzeug auf der Bedienerseite. Die Programme bleiben gleich: X+ heißt immer <b>weg von der Mitte</b>, und auch G02, G03, G41 und G42 ändern sich nicht. Nur dein Blickwinkel ist anders.
+2344|Sicherheit zuerst
+2345|Die Regeln, die deine Hände schützen
+2351|Der rote Pilzknopf
+2352|Der <b>Not-Halt</b> stoppt sofort alles. Bevor du CYCLE START drückst, musst du wissen, wo er ist, und die Hand am <b>FEED HOLD</b> haben.
+2353|Der Span hat sich um das Teil gewickelt. Was tust du?
+2354|Ich halte die Spindel an und nehme den Haken
+2355|Ich ziehe ihn mit Handschuh weg
+2356|Ich blase mit Luft, während es dreht
+2357|Ich erhöhe die Drehzahl
+2358|Der Span schneidet wie ein Rasiermesser und kann die Hand mitreißen. Erst anhalten, dann den Haken nehmen.
+2359|Wozu dient G50 S2500?
+2360|Um die Spindeldrehzahl zu begrenzen
+2361|Um 50 Umdrehungen zu machen
+2362|Um die Maschine anzuhalten
+2363|Um das Werkzeug zu wechseln
+2364|Ein schweres oder kurz gespanntes Teil kann wegfliegen, wenn es zu schnell dreht. Die Grenze setzt man immer.
+2365|Die Koordinaten
+2366|Werkstücknullpunkt, Durchmesser, Inkremente
+2367|Der Werkstücknullpunkt
+2368|Von wo man misst
+2369|Alle Maße gehen von einem Punkt aus: dem <b>Werkstücknullpunkt</b>. Meist liegt er in der Mitte der Stirnseite: <b>X0 Z0</b>.<br>Das Teil liegt ganz auf der Seite von <b>Z−</b>.
+2371|Tippe auf den Werkstücknullpunkt: X0 Z0
+2372|Mitte der Stirnseite: X0, weil er auf der Achse liegt, Z0, weil er an der Stirnseite liegt.
+2373|Tippe auf den Punkt X30 Z0
+2374|An der Stirnseite, bei Durchmesser 30.
+2375|Ein Absatz ist 25 mm von der Stirnseite entfernt. Welches Z schreibst du?
+2376|Im Teil, zum Futter hin, ist Z negativ.
+2377|X ist der Durchmesser
+2378|Lies die Zeichnung und schreib
+2379|Auf der Drehmaschine programmiert man X im <b>Durchmesser</b>. Steht in der Zeichnung Ø40, schreibst du <b>X40.</b> Teilen durch zwei ist nicht nötig.
+2381|Vorsicht beim Rechnen
+2382|Von X50. auf X46. sinkt der Durchmesser um 4 mm, aber das Werkzeug schneidet <b>2 mm je Seite</b>: Das ist die Schnitttiefe.
+2383|Tippe auf den Punkt X40 Z-20
+2384|Durchmesser 40, 20 mm von der Stirnseite.
+2385|Tippe auf den Punkt X20 Z-35
+2386|Näher an der Mitte und näher am Futter.
+2387|Du gehst von X60. auf X54. Wie tief ist der Schnitt?
+2388|(60 − 54) ÷ 2 = 3 mm im Radius.
+2389|Absolut und inkremental
+2390|X und Z: wohin
+2391|Mit <b>X</b> und <b>Z</b> schreibst du den Zielpunkt, gemessen vom Nullpunkt.<br>Mit <b>U</b> und <b>W</b> schreibst du, wie weit du von deiner Position fährst. U ist im Durchmesser.
+2393|Du stehst auf X40. Z-10. und schreibst G01 W-15. Wo kommst du an?
+2394|W wird addiert: −10 − 15 = −25. X ändert sich nicht.
+2395|Du stehst auf X30. Welche Zeile weitet um 2 mm je Seite?
+2396|U ist im Durchmesser: 2 mm je Seite sind 4 im Durchmesser.
+2397|Du stehst auf X50. Z2. Fahr im Eilgang nach X50. Z-30. mit dem Inkrementalmaß.
+2398|Von Z2 bis Z−30 sind es 32 mm: W-32.
+2399|Der Dezimalpunkt
+2400|X50 oder X50. ?
+2401|An vielen Maschinen ist eine Zahl <b>ohne Punkt</b> in Tausendsteln: X50 wird zu 0,050 mm. Das Werkzeug fährt direkt in die Mitte des Teils.<br>Die Regel: <b>Schreib immer den Punkt</b>.
+2403|Der Buchstabe, dann die Zahl mit dem Punkt. Das Komma gilt nicht.
+2404|Und die Werte P und Q der Zyklen G74, G75 und G76?
+2405|In Mikrometern, ohne Punkt
+2406|In Millimetern, mit Punkt
+2407|In Zoll
+2408|In Grad
+2409|Wichtige Ausnahme: P2000 heißt 2 mm.
+2410|Zeichnung lesen
+2411|Maße, Toleranzen, Symbole
+2412|Ansichten und Maße
+2413|Meist genügt eine Ansicht
+2414|Ein Drehteil ist rund: Das Zeichen <b>Ø</b> sagt es schon. Die Strichpunktlinie ist die <b>Achse</b>.<br>Der schraffierte Teil ist im <b>Schnitt</b>: Das Teil ist wie aufgeschnitten, und man sieht das Innere.
+2416|Wo das Maß beginnt
+2417|Gehen alle Längen von der Stirnseite aus, sind es schon deine Z.<br>Sind sie <b>verkettet</b>, eine nach der anderen, muss man sie addieren: 20 + 12 = <b>Z-32.</b>
+2419|Ab der Stirnseite gibt es drei Kettenmaße: 18, 12 und 25 mm. Bei welchem Z endet das dritte?
+2420|18 + 12 + 25 = 55, mit Minuszeichen, weil es zum Futter geht.
+2421|In der Zeichnung steht 2×45°. Was bedeutet das?
+2422|Fase: 2 mm in Z und 2 mm je Seite in X
+2423|Zwei Fasen von 45 mm
+2424|Kegel, 45 mm lang
+2425|Radius 2
+2426|Mit der Fase 2×45° ist der Durchmesser an der Stirnseite 4 mm kleiner.
+2427|In einer Schulter findest du R2. Was ist das?
+2428|Eine Rundung mit Radius 2 mm
+2429|Die Rauheit
+2430|Eine Wiederholung
+2431|Eine 2er-Bohrung
+2432|In der Innenecke macht man sie mit G02 oder mit ,R2.
+2433|Die Toleranzen
+2434|Kein Teil ist perfekt
+2436|Buchstabe und Zahl
+2446|Ziel auf die Mitte
+2447|Ø40 mit <b>0 / −0,05</b>: Programmierst du X40. reicht ein Hundertstel für Ausschuss.<br>Programmiere die Mitte des Feldes: <b>X39.975</b>.
+2449|Ø25 mit −0,02 / −0,06. Welchen Durchmesser programmierst du?
+2450|Höchstmaß 24,98, Mindestmaß 24,94: Die Mitte ist 24,96.
+2451|Bohrung Ø30 H7: von 30,000 bis 30,021. Du misst 30,030. Was hast du?
+2452|Ausschuss: Die Bohrung ist zu groß
+2453|Ein Gutteil
+2454|Ein Teil zum Nacharbeiten
+2455|Einen Fehler in Z
+2456|Eine kleine Bohrung kann man noch aufweiten. Eine große nicht: Deshalb nähert man sich Stück für Stück.
+2457|Toleranzen berechnen
+2458|Schreib den Durchmesser und wähle den Buchstaben: Du bekommst Höchstmaß, Mindestmaß und Programmiermaß.
+2459|Tabelle öffnen
+2460|Rauheit und Rahmen
+2461|Wie glatt, wie gerade
+2462|Das <b>V</b>-Zeichen mit <b>Ra</b> sagt, wie glatt die Oberfläche sein muss.<br>Der <b>Rahmen</b> sagt, wie genau die Form sein muss, bezogen auf eine Bezugsfläche (A).
+2464|Welche Oberfläche ist glatter?
+2465|Ra 0,8
+2466|Ra 1,6
+2467|Ra 3,2
+2468|Ra 6,3
+2469|Die kleinste Zahl. Für Ra 0,8 braucht es kleines F, eine gute Platte und die richtige Vc.
+2470|Rundlauf 0,02 bezogen auf A: Wie erreichst du ihn am leichtesten?
+2471|Beide Durchmesser in derselben Aufspannung schlichten
+2472|Das Teil dazwischen umspannen
+2473|Mit höherem F
+2474|Mit mehr Kühlmittel
+2475|Verlässt das Teil die Backen nicht, laufen beide Durchmesser um dieselbe Mitte.
+2476|Die Zeichnung verlangt Ra 1,6 und du hast Eckenradius 0,8. Welches F wählst du zum Schlichten?
+2477|F0.12 ergibt theoretisch etwa 0,6 µm: In der Praxis bleibt man unter 1,6. Mit F0.35 kommt man auf etwa 5.
+2478|Das erste Programm
+2479|Eilgang und Schnitt
+2480|Zwei Bewegungen, zwei Geschwindigkeiten
+2484|Sieh dir den Unterschied an
+2485|Gestrichelt: Eilgang. Voll: Schnitt. Das Werkzeug hält 2 mm vor dem Teil und beginnt dann zu schneiden.
+2486|Das Werkzeug steht auf X46. Z2. Welche Zeile dreht bis 30 mm?
+2487|Schnitt (G01), zum Futter (Z minus), mit Vorschub.
+2488|Fahr im Eilgang auf Durchmesser 52, 2 mm vor die Stirnseite.
+2489|G00, weil wir in der Luft sind.
+2490|Werkzeug, Drehzahl, Kühlmittel
+2491|Vor dem Schnitt
+2497|Was bedeutet T0303?
+2498|Werkzeug 3 mit Korrektur 3
+2499|Werkzeug 33
+2500|Das dreißigste Werkzeug
+2501|3 Werkzeuge
+2502|Die ersten zwei Ziffern: Platz im Revolver. Die letzten zwei: seine Maße.
+2503|Welche Zeile fehlt?
+2504|Ohne laufende Spindel bricht die Platte bei der ersten Berührung.
+2505|Bring den Programmanfang in die richtige Reihenfolge
+2506|Name, Einstellungen, Werkzeug, Spindel, Anfahren.
+2507|Planen und Längsdrehen
+2508|Zuerst die Stirnseite
+2509|Das <b>Planen</b> schafft Z0. Man beginnt außerhalb des Teils und fährt <b>über die Mitte</b>: Mit Eckenradius 0,8 geht man bis <b>X-1.6</b>. Hält man bei X0 an, bleibt ein Butzen.
+2510|Planen und drehen
+2511|Eine Stirnseite, dann ein Durchmesser. Tippe auf eine Zeile, um zu sehen, was sie macht.
+2512|Du stehst auf X52. Z0. Plane bis über die Mitte (Radius 0,8) mit F0.15
+2513|Der doppelte Eckenradius, mit Minuszeichen.
+2514|Wie schließt man ein Programm?
+2515|M30 nah am Teil
+2516|Nur M05
+2517|Zuerst fährt man weg, dann hält M30 alles an und springt zum Anfang.
+2518|Jetzt du
+2519|Programmiere dein erstes Teil: einen glatten Bolzen. Die Prüfung sagt dir sofort, ob die Maße stimmen.
+2520|Aufgabe öffnen
+2521|Geschwindigkeit und Drehzahl
+2522|Vc, G96, Vorschub, Rauheit
+2523|Die Schnittgeschwindigkeit
+2524|Es zählt die Geschwindigkeit, nicht die Drehzahl
+2525|Die <b>Vc</b> ist die Geschwindigkeit, mit der das Material am Werkzeug vorbeiläuft, in Metern pro Minute. Sie hängt vom Werkstoff ab.<br><b>n = 1000 × Vc ÷ (3,14 × D)</b><br>Kleiner Durchmesser: mehr Drehzahl. Großer Durchmesser: weniger Drehzahl.
+2526|Stahl, Vc 180 m/min, Durchmesser 50. Welche Drehzahl?
+2527|etwa 1150
+2528|etwa 180
+2529|etwa 3600
+2530|etwa 570
+2531|Gleiche Vc, Durchmesser 25. Die Drehzahl...
+2532|verdoppelt sich
+2533|halbiert sich
+2534|bleibt gleich
+2535|geht auf null
+2536|Halber Durchmesser, doppelte Drehzahl.
+2537|Probier den Rechner
+2538|Ändere Werkstoff und Durchmesser: Die Drehzahl passt sich sofort an.
+2539|Rechner öffnen
+2540|Lass die Maschine machen
+2541|Mit <b>G96 S180</b> hält die Maschine 180 m/min und ändert die Drehzahl selbst, wenn sich der Durchmesser ändert.<br>Mit <b>G97 S1000</b> bleibt die Drehzahl fest: für <b>Bohrungen</b> und <b>Gewinde</b>.
+2542|Immer mit G50
+2543|Zur Mitte hin würde die Drehzahl ins Unendliche gehen. <b>G50 S2500</b> setzt den Deckel. Man schreibt es <b>vor</b> G96.
+2544|Bring in die richtige Reihenfolge
+2545|Werkzeug, Grenze, konstante Geschwindigkeit, Anfahren, Schnitt.
+2546|Du musst in der Mitte bohren. Welchen nimmst du?
+2547|Der Bohrer steht auf X0: Mit G96 ginge die Maschine auf Höchstdrehzahl.
+2548|Vorschub und Rauheit
+2549|F entscheidet über die Oberfläche
+2550|Die Platte hinterlässt bei jeder Umdrehung eine kleine Rille. <b>Kleineres F</b> oder <b>größerer Radius</b>: glattere Oberfläche.<br>Schruppen: F0.2 – 0.35. Schlichten: F0.08 – 0.15.
+2552|Du willst eine glattere Oberfläche. Was tust du?
+2553|Ich senke F
+2554|Ich erhöhe F
+2555|Ich nehme einen kleineren Eckenradius
+2556|Ich schalte das Kühlmittel aus
+2557|Bei halbem F sinkt die theoretische Rauheit auf ein Viertel.
+2558|Warum nicht ein ganz kleines F nehmen?
+2559|Die Platte reibt, vibriert und verschleißt
+2560|Das Teil kühlt ab
+2561|Die Maschine geht in Alarm
+2562|Der Durchmesser wird größer
+2563|Unter einer bestimmten Dicke bildet sich kein Span: Die Platte quetscht das Material, wird heiß und vibriert. Das gilt auch für zu dünne Schnitte.
+2564|Die Werkzeuge
+2565|Platten, Korrekturen, G41 und G42
+2566|Eine Platte lesen
+2568|Jeder Buchstabe hat eine Bedeutung.<br><b>C</b>: Raute 80°. <b>N</b>: Freiwinkel null, zwei Seiten. <b>M</b>: Toleranz. <b>G</b>: Spanbrecher auf zwei Seiten.<br><b>12</b> Länge, <b>04</b> Dicke, <b>08</b> Radius 0,8 mm.
+2570|Welche Platte kommt am besten in enge Profile?
+2571|R, rund
+2572|Je kleiner der Winkel, desto weiter kommt die Platte hinein. Aber sie ist auch empfindlicher.
+2573|Welchen Radius hat eine Platte, die auf 04 endet?
+2574|Die letzten zwei Ziffern sind Zehntelmillimeter.
+2575|Lies deine Platte
+2576|Schreib den Code von der Schachtel und schau, was er bedeutet.
+2577|Der Eckenradius verfälscht Kegel
+2578|Die Spitze ist nicht spitz
+2579|Die Platte ist gerundet. An Zylindern und Planflächen merkt man nichts. An <b>Kegeln, Fasen und Radien</b> bleibt Material stehen, weil sich der Schnittpunkt verschiebt.
+2581|G42 außen, G41 innen
+2584|Schlichten außen zum Futter hin: Was nimmst du?
+2585|Schau in Vorschubrichtung: Das Werkzeug ist rechts vom Profil.
+2586|Ohne Korrektur wird eine Fase 2×45°...
+2587|kleiner
+2588|größer
+2589|richtig
+2590|rund
+2591|Mit Radius 0,8 fehlen an der Fase fast 5 Zehntel.
+2592|Mit G42 stimmt die Fase
+2593|Nimm G42 im Editor weg und wiederhole die Prüfung: Du siehst den Unterschied.
+2594|Jedes Werkzeug hat seine Maße
+2595|Die Maschine muss wissen, wo jede Spitze endet. Diese Maße stehen auf der Seite <b>OFFSET</b>: X und Z für jedes Werkzeug.<br>Daneben ist der <b>Verschleiß</b> (WEAR), für die Hundertstel.
+2597|Das Teil ist 0,04 zu groß
+2598|Du misst Ø30,04 und willst Ø30,00. Schreib <b>−0.04</b> in den Verschleiß X. Das nächste Teil stimmt.<br>Die Regel: <b>Sollmaß − Istmaß</b>.
+2599|Du wolltest Ø40,00 und misst Ø39,94. Was schreibst du in den Verschleiß X?
+2600|40,00 − 39,94 = +0,06. X ist im Durchmesser.
+2601|Was prüfst du nach einer neuen Platte?
+2602|Den Verschleiß und das Maß des ersten Teils
+2603|Nur die Drehzahl
+2604|Das Kühlmittel
+2605|Die neue Platte ist nicht abgenutzt: Meist geht der Verschleiß auf null zurück.
+2606|Mach es an der Maschine
+2607|Korrigiere einen Durchmesser außer Maß am Bedienpult.
+2608|Zur Maschine
+2609|Messen
+2610|Messschieber, Messschraube, Messuhr
+2611|Der Messschieber
+2612|Den Nonius ablesen
+2619|Was zeigt er?
+2620|Die Null ist an 37 vorbei. Strich 6 stimmt überein: sechs Zehntel.
+2621|Und jetzt?
+2622|12 ganze. Der Strich zwischen 8 und 9 stimmt überein: 0,85.
+2623|Kannst du eine Toleranz von 0,02 mit dem Messschieber prüfen?
+2624|Nein, es braucht die Messschraube
+2625|Ja, immer
+2626|Ja, wenn er sauber ist
+2627|Nur bei Bohrungen
+2628|Der Messschieber liest 0,05 und hängt davon ab, wie fest du drückst. Für Hundertstel braucht es die Messschraube.
+2629|Die Messschraube
+2630|Millimeter, halbe, Hundertstel
+2638|19, dann sieht man den halben Millimeter: 19,5. Die Trommel zeigt 48: 19,98.
+2639|8 ganze, der halbe ist noch nicht zu sehen. Die Trommel zeigt 22.
+2640|Ratsche, Null, Temperatur
+2641|Dreh nur mit der <b>Ratsche</b> zu. Prüfe die <b>Null</b> bei Schichtbeginn, mit sauberen Messflächen.<br>Ein warmes Teil ist größer: Ø50 aus Stahl wächst bei 20 Grad mehr um etwa <b>0,012 mm</b>.
+2642|Frisch gedreht und noch warm misst es Ø50,01. Kalt ist es...
+2643|gleich
+2644|oval
+2645|Beim Abkühlen schrumpft es. Bei engen Toleranzen misst man bei Raumtemperatur.
+2646|Bohrungen und Rundlauf
+2647|Gut und Ausschuss
+2648|Für Bohrungen in Serie nimmt man den <b>Grenzlehrdorn</b>: Die Gutseite muss hinein, die Ausschussseite nicht.<br>Für das echte Maß braucht es ein <b>Innenfeinmessgerät</b> oder eine Innenmessschraube.
+2650|Auch die Ausschussseite geht in die Bohrung. Was bedeutet das?
+2651|Die Bohrung ist zu groß
+2652|Die Bohrung stimmt
+2653|Die Bohrung ist zu klein
+2654|Der Lehrdorn ist schmutzig
+2655|Die Ausschussseite ist das Höchstmaß. Geht sie hinein, ist das Teil Ausschuss.
+2656|Die Messuhr
+2657|Sie sagt nicht, wie groß das Teil ist: Sie sagt, wie viel es sich <b>ändert</b>. Man setzt sie auf den Durchmesser und dreht das Futter von Hand.<br>Der Gesamtausschlag ist <b>das Doppelte</b> der Außermittigkeit.
+2659|In einer Umdrehung geht der Zeiger von 0 auf 0,10. Wie weit ist das Teil außermittig?
+2660|Die Hälfte des Gesamtausschlags: 0,10 ÷ 2 = 0,05.
+2661|Wann misst man ein Teil in der Maschine?
+2662|Bei stehender Spindel, mit dem Werkzeug weit weg
+2663|Bei niedriger Drehzahl
+2664|Sobald das Kühlmittel läuft
+2665|In FEED HOLD, bei laufender Spindel
+2666|FEED HOLD hält die Achsen an, nicht die Spindel. Bevor die Hände näher kommen, muss die Spindel stehen.
+2667|Kegel, Fasen und Radien
+2668|Fasen und Kegel
+2669|Zwei Achsen zusammen
+2670|Schreib X und Z in dieselbe Zeile mit <b>G01</b>: Das Werkzeug fährt gerade und macht einen Kegel.<br>Fase 2×45° an Ø30: Start bei X26. Z0. und Ziel X30. Z-2.
+2672|Du stehst auf X26. Z0. Mach die Fase 2×45° bis Ø30 (F schon aktiv).
+2673|X wächst um 4 (2 je Seite), Z geht um 2 tiefer.
+2674|Ein Kegel geht in 20 mm von Ø20 auf Ø30. Welchen Winkel hat er je Seite?
+2675|etwa 14°
+2676|etwa 27°
+2677|etwa 5°
+2678|5 mm je Seite auf 20 mm: Arkustangens von 0,25 = 14°.
+2679|Ein Kegel von Ø16 auf Ø30
+2680|Nur eine Zeile: G01 X30. Z-25.
+2681|Aufgabe: saubere Fasen
+2682|Radien: G02 und G03
+2683|Zum Futter hin:<br><b>G03</b> rundet die <b>äußere</b> Kante (konvex).<br><b>G02</b> macht die <b>innere</b> Rundung (konkav).<br>Schreib den Zielpunkt und den Radius R.
+2684|Außenkante gerundet R3 an Ø30. Welche Zeile?
+2685|Start bei X24. Z0. und Ziel X30. Z-3.
+2686|Du stehst auf X30. Z-21. Innenrundung R4 bis zur Schulter bei Z-25.
+2687|Die Rundung weitet um 4 je Seite: 30 + 8 = 38.
+2688|Konvex und konkav
+2689|Mit I und K
+2690|Statt R kannst du die Mitte angeben. <b>I</b> und <b>K</b> gehen vom Startpunkt zur Mitte. I ist ein <b>Radiuswert</b>, auch wenn X im Durchmesser ist.
+2692|Aufgabe: Radien
+2693|Automatische Fasen
+2694|Viele Steuerungen machen die Fase von selbst. Schreib die scharfe Kante und füge <b>,C2.</b> (Fase) oder <b>,R3.</b> (Radius) hinzu. Die Maschine rechnet die Punkte aus.
+2696|Kanten ohne Rechnen
+2697|G01 X30. ,C2. an der Stirnseite, ,R4. in der Schulter.
+2698|An welche Zeile hängt man ,C2. an?
+2699|An die, die auf der Kante ankommt
+2700|An die nach der Kante
+2701|An die G00-Zeile
+2702|An die erste Programmzeile
+2703|Die Maschine liest auch die nächste Zeile, um zu wissen, wohin es weitergeht.
+2704|Die Zyklen
+2705|Beschreib das fertige Teil
+2706|Mit <b>G71</b> schreibst du nur das Endprofil. Die Maschine berechnet alle Schnitte und lässt das Aufmaß stehen. Dann schlichtet <b>G70</b>.
+2707|Die zwei Zeilen
+2709|Sieh ihm bei der Arbeit zu
+2710|Zuerst schruppt er in Schnitten, dann folgt er dem Profil.
+2711|In der ersten Zeile steht G71 U2. Was heißt das?
+2712|2 mm Tiefe im Radius
+2713|2 mm Aufmaß
+2714|2 Schnitte
+2715|2 mm im Durchmesser
+2716|Vorsicht: In der ersten Zeile ist U die Tiefe, in der zweiten das Aufmaß.
+2717|Welche Regel gilt für die Zeile N10 des Profils?
+2718|Sie bewegt nur X
+2719|Sie bewegt nur Z
+2720|Sie hat immer F
+2721|Sie ist leer
+2722|Beim einfachen G71 bringt die erste Profilzeile das Werkzeug in X, ohne Z.
+2723|Aufgabe: erstes G71
+2724|G72: von der Stirnseite
+2725|Bei breiten, kurzen Scheiben gehen die Schnitte zur Mitte. Das Profil schreibt man <b>umgekehrt</b>: vom Futter zur Stirnseite. Die erste Zeile bewegt nur Z.
+2726|G72 an einer Scheibe
+2727|G73: folgt der Form
+2728|Hat das Rohteil schon die Form (gegossen, geschmiedet), würde G71 Luft schneiden. <b>G73</b> wiederholt das Profil und kommt jedes Mal näher.
+2729|Schmiedeteil, überall 3 mm Aufmaß. Welcher Zyklus?
+2730|G73 nimmt Schichten parallel zur Endform ab.
+2731|Einstechen und Abstechen
+2732|Eine breite Klinge
+2733|Das Einstechwerkzeug hat zwei Ecken. Wir nehmen die <b>linke Ecke</b> als Z-Maß. Mit einer 3-mm-Klinge macht man den Einstich von −25 bis −29 bei Z-28. und Z-29.
+2735|Ein 6-mm-Einstich
+2736|3-mm-Klinge. Der Einstich geht von Z-20 bis Z-23. Welches Z schreibst du?
+2737|Das Maß ist die linke Flanke, die zum Futter zeigt.
+2738|Vor dem Abstechen senkst du die Drehzahlgrenze. Warum?
+2739|Das Teil löst sich, während es dreht
+2740|Um Strom zu sparen
+2741|Um mehr Späne zu machen
+2742|Wegen des Kühlmittels
+2743|Mit G96 und X gegen null steigt die Drehzahl genau dann, wenn das Teil fällt.
+2744|Bohren
+2745|Zentrieren, dann bohren
+2746|Der Bohrer bleibt auf der Mitte: <b>X0</b>. Zuerst der <b>Zentrierbohrer</b>, dann der Bohrer. Immer <b>G97</b>.
+2747|G83 bricht den Span
+2750|Bohrung Ø20
+2751|Bohrung Ø10 mit 30 mm Nutztiefe. Wie weit fährst du mit dem Bohrer?
+2752|etwa Z-33.
+2753|Die Spitze eines 118°-Bohrers ist etwa 0,3 × Durchmesser lang: 3 mm.
+2754|Steigung, Tiefe, G76 und G92
+2755|Die Zahlen des Gewindes
+2761|M10 hat Steigung 1,5. Wie tief ist das Gewinde der Schraube?
+2762|Welche Bohrung macht man vor dem Gewindebohren M10×1,5?
+2763|Kernloch = Durchmesser − Steigung.
+2764|Gewindetabelle
+2765|Metrisch, Rohr, UNC und andere: Durchmesser, Steigung, Kernloch und die fertige G76-Zeile.
+2766|Erste Zeile
+2771|Zweite Zeile
+2775|M20 in zwei Zeilen
+2776|Jeder Schnitt ist leichter: Der Span bleibt gleich.
+2777|Warum beginnt man 5 mm vor dem Teil?
+2778|Die Achse muss auf Geschwindigkeit kommen
+2779|Um besser zu sehen
+2780|Um nicht an die Backen zu stoßen
+2781|Beschleunigt die Achse noch, stimmt die Steigung in den ersten Gängen nicht.
+2782|Welcher Modus zum Gewindedrehen?
+2783|Feste Drehzahl: Jeder Schnitt muss in dieselbe Rille fallen.
+2784|Aufgabe: Schraube M20
+2785|G92 und Kontrolle
+2786|Eine Zeile, ein Schnitt
+2787|M20×1,5 mit G92
+2788|Die Kontrolle
+2789|Prüfe mit der <b>Gut-/Ausschusslehre</b>: Die Gutseite muss sich ganz aufschrauben lassen, die Ausschussseite höchstens zwei Gänge.<br>Geht die Gutseite nicht, nimm mit dem <b>Verschleiß X</b> ein paar Hundertstel ab und fahr das Gewinde noch einmal, <b>ohne das Teil auszuspannen</b>.
+2791|Die Gutlehre geht nicht. Was tust du?
+2792|Verschleiß X negativer und Zyklus wiederholen
+2793|Teil aus- und wieder einspannen
+2794|Steigung erhöhen
+2795|Z ändern
+2796|Spannst du das Teil aus, verlierst du die Gewindeposition und verdirbst es.
+2797|Innen arbeiten
+2798|Ausdrehen und Innengewinde
+2799|Die Bohrstange
+2800|Umgekehrt
+2801|In Bohrungen wird X beim Abtragen größer. Zum Herausfahren: zuerst <b>X zur Mitte</b>, dann <b>Z+</b>. Nie X+ in einer Bohrung.
+2802|G71 innen
+2803|Dieselben zwei Zeilen, aber das Aufmaß in X ist <b>negativ</b>: U-0.4. Man beginnt bei einem Durchmesser etwas kleiner als die Bohrung. Die Korrektur ist <b>G41</b>.
+2804|Sitz Ø32
+2805|Du musst aus einer Bohrung heraus. Was ist die erste Bewegung?
+2806|Etwas zur Mitte, dann Z+
+2807|X+ im Eilgang
+2808|Z− im Eilgang
+2809|G28 U0 in einer Bohrung fährt die Bohrstange an die Wand: Zuerst fährt man in Z heraus.
+2810|Bohrstange Ø16 aus Stahl. Wie weit darf sie höchstens etwa herausstehen?
+2811|Mit Stahlschaft 3- bis 4-mal der Durchmesser. Darüber vibriert sie.
+2812|Innengewinde und Gewindebohrer
+2813|Zwei Wege
+2814|Kleine Bohrungen: <b>Gewindebohrer</b> mit G84, in G97, F gleich der Steigung.<br>Große Bohrungen: <b>Innengewindewerkzeug</b> mit G76. Der Grund ist der Nenndurchmesser: X20. für M20.
+2815|Die Bohrung ist Ø8,5. Der Gewindebohrer fährt hinein, die Spindel kehrt um, er fährt heraus.
+2816|G84 mit Gewindebohrer M8×1,25: Welches F in G99?
+2817|Bei jeder Umdrehung rückt der Gewindebohrer um eine Steigung vor.
+2818|G76 für eine Mutter M30×2: Welches X?
+2819|Innen schneidet man nach außen: Der Grund ist der Nenndurchmesser.
+2820|Einrichten
+2821|Spannung, Werkzeuge, Reihenfolge
+2822|Das Teil spannen
+2823|Hart oder weich
+2824|Harte Backen
+2827|Wie weit darf es herausstehen
+2828|Spann so viel Material wie möglich. Über <b>3-mal der Durchmesser</b> braucht es den Reitstock: Sonst biegt sich das Teil und wird konisch.
+2830|Wenn die Drehzahl steigt, was macht die Spannkraft der Backen?
+2831|Sie sinkt
+2832|Sie steigt
+2833|Sie bleibt gleich
+2834|Sie verdoppelt sich
+2835|Die Fliehkraft zieht die Backen nach außen. Auch deshalb setzt man G50.
+2836|Eine dünne Buchse ist in der Maschine rund und oval, sobald man sie herausnimmt. Warum?
+2837|Zu viel Spanndruck
+2838|Zu niedrige Drehzahl
+2839|Zu kleines F
+2840|Falsche Korrektur
+2841|Die Backen verformen sie, du drehst sie rund, dann federt sie zurück. Weniger Druck und umschließende weiche Backen.
+2842|Zweite Aufspannung auf einem fertigen Durchmesser: Was nimmst du?
+2843|Auf Maß gedrehte weiche Backen
+2844|Backen mit voller Kraft gespannt
+2845|Sie hinterlassen keine Abdrücke und halten beide Seiten auf derselben Mitte.
+2846|Werkzeuge einsetzen
+2847|Die Spitze auf der Achse
+2848|Die Plattenspitze muss auf <b>Spitzenhöhe</b> stehen. Ist sie zu tief, bleibt beim Planen ein Butzen; ist sie zu hoch, reibt die Freifläche.
+2850|Kurz ist steif
+2851|Bei <b>doppelter</b> Auskragung biegt sich das Werkzeug <b>achtmal</b> mehr. Bohrstange aus Stahl: höchstens 3- oder 4-mal ihr Durchmesser.
+2852|Plattenwechsel, in der richtigen Reihenfolge
+2853|Maschine anhalten
+2854|Schraube lösen
+2855|Plattensitz säubern
+2856|Neue Platte einsetzen
+2857|Mit dem richtigen Schlüssel anziehen
+2858|Teilemaß prüfen
+2859|Ein Span unter der Platte lässt sie bei der ersten Berührung brechen.
+2860|Beim Planen bleibt ein Rest in der Mitte, obwohl das Programm bis X-1.6 fährt. Was prüfst du?
+2861|Die Höhe der Spitze
+2862|Die Drehzahl
+2863|Den Nullpunkt in Z
+2864|Geht X über die Mitte und der Rest bleibt, steht die Spitze nicht auf Achshöhe.
+2865|Die Bohrstange vibriert. Was versuchst du zuerst?
+2866|Weniger herausstehen lassen
+2867|Drehzahl erhöhen
+2868|Kühlmittel abstellen
+2869|Einen größeren Eckenradius
+2870|Die Auskragung zählt mehr als alles andere. Danach: kleinerer Radius, weniger Drehzahl, etwas mehr F.
+2871|Was macht man zuerst
+2872|Die normale Reihenfolge
+2873|Zuerst nimmt man das Grobe weg, außen und innen. Dann schlichtet man. Einstiche und Gewinde am Ende, wenn die Durchmesser maßhaltig sind.
+2875|Planen
+2876|Außen schruppen
+2877|Innen schruppen
+2878|Schlichten
+2879|Gewinde drehen
+2880|Abstechen
+2881|Das Gewinde kommt auf den fertigen Durchmesser; das Abstechen ist immer das Letzte.
+2882|Warum schruppt man alles, bevor man schlichtet?
+2883|Schruppen erwärmt und verzieht das Teil
+2884|Um weniger Kühlmittel zu verbrauchen
+2885|Weil G70 es verlangt
+2886|Um nur ein Werkzeug zu benutzen
+2887|Schlichtest du sofort und nimmst dann noch Material ab, kann sich der fertige Durchmesser verschieben.
+2888|Gewinde mit Freistich: Was machst du zuerst?
+2889|Den Einstich
+2890|Das Gewinde
+2891|Das Abstechen
+2892|Das Gewindewerkzeug muss in den Einstich auslaufen: Er muss schon da sein.
+2893|An der Maschine
+2894|Bedienpult, Einmessen, erstes Teil
+2895|Bedienpult und Betriebsarten
+2896|Eine Betriebsart nach der anderen
+2903|Du willst die Spindel mit 500 U/min drehen lassen, um das Teil zu prüfen. Welche Betriebsart?
+2904|In MDI schreibst du G97 S500 M03 und drückst CYCLE START.
+2905|Welche Taste hält die Achsen an, aber nicht die Spindel?
+2906|Mit FEED HOLD hältst du an und schaust, dann geht es mit CYCLE START weiter.
+2907|Maschine einschalten
+2908|Mach es am virtuellen Bedienpult, Schritt für Schritt.
+2909|Werkzeuge einmessen
+2910|Z: Stirnseite ankratzen
+2911|1. Spindel läuft, Handrad.<br>2. Kratz die Stirnseite an oder plane sie.<br>3. Fahr in X heraus, ohne Z zu bewegen.<br>4. Seite OFFSET, schreib <b>Z0.</b> und drück <b>MESSEN</b>.
+2913|X: drehen und messen
+2914|1. Mach einen kurzen Schnitt am Durchmesser.<br>2. Fahr in Z heraus, ohne X zu bewegen, und halte die Spindel an.<br>3. Miss mit der Messschraube: zum Beispiel 48,62.<br>4. Schreib <b>X48.62</b> und drück <b>MESSEN</b>.
+2916|Du hast Ø48,62 gemessen, schreibst aber X48.26. Was passiert?
+2917|Alle Durchmesser werden um 0,36 falsch
+2918|Nur die Länge ändert sich
+2919|Der Fehler wiederholt sich bei jedem Durchmesser mit diesem Werkzeug.
+2920|Warum darf man X nicht bewegen, bevor man MESSEN drückt?
+2921|Die Maschine nimmt die aktuelle Position
+2922|Das Teil wird beschädigt
+2923|Der Bildschirm geht aus
+2924|Aus Gewohnheit
+2925|Die Rechnung ist: aktuelle Position minus dein Wert.
+2926|Werkzeug 1 einmessen
+2927|Das erste Teil
+2928|In Ruhe
+2929|1. Simuliere das Programm am Bildschirm.<br>2. <b>EINZELSATZ</b> an.<br>3. Eilgang auf 25 % oder weniger.<br>4. Schau bei jedem Anfahren auf den <b>RESTWEG</b>: Er muss zu dem passen, was du siehst.<br>5. Eine Hand am FEED HOLD.
+2931|Bring das erste Teil in die richtige Reihenfolge
+2932|Am Bildschirm simulieren
+2933|Einzelsatz einschalten
+2934|Eilgang reduzieren
+2935|CYCLE START drücken
+2936|Zuerst die Maße, dann die Kontrolle, dann der langsame Start.
+2937|Das Werkzeug ist 5 mm vor dem Teil und der Restweg zeigt Z −40. Was tust du?
+2938|Sofort FEED HOLD
+2939|Eilgang erhöhen
+2940|Tür schließen
+2941|Es fehlen 40 mm, aber du hast nur 5: Gleich kracht es. Das Einmessen ist falsch.
+2942|Alarme und Neustart
+2943|Lesen, nicht wild drücken
+2944|Die Meldung nennt fast immer Zeile und Grund. Korrigiere in EDIT, drück <b>RESET</b>, geh zurück zum Programmanfang.
+2946|Neustart ab einem Werkzeug
+2947|Such die Zeile mit dem <b>T</b> des Werkzeugs und starte dort: Drehzahl, Korrektur und Anfahren sind schon da. Nie mitten im Profil starten.
+2948|Die Platte ist mitten im Schlichten gebrochen. Wo startest du neu?
+2949|Ab der Zeile T0202
+2950|Ab der Zeile, wo sie brach
+2951|Ab M30
+2952|Mitten im Profil
+2953|Ab dem Werkzeugwechsel stellt die Maschine alles Nötige wieder her.
+2954|Zehn falsche Programme: Finde die Zeile, die Schaden anrichtet.
+2955|Anfangen
+2956|Werkstattalltag
+2957|Werkstoffe, Span, Wartung
+2958|Werkstoffe und Span
+2959|Sechs Gruppen, sechs Farben
+2960|Auf der Plattenschachtel stehen ein Buchstabe und eine Farbe: Sie sagen, für welchen <b>Werkstoff</b> sie gemacht sind. Mit der Platte der richtigen Gruppe verschwindet die Hälfte der Probleme.
+2962|Der Span spricht
+2963|Kurz, als <b>Komma</b>: gut. Lang, als <b>Wirrspan</b>: Er wickelt sich ums Teil, verdirbt die Oberfläche und ist gefährlich.<br>Meist genügt mehr <b>F</b> oder mehr <b>Tiefe</b>.
+2965|Du musst Edelstahl 304 drehen. Welche Farbe suchst du auf der Schachtel?
+2966|Gelb, M
+2967|Blau, P
+2968|Rot, K
+2969|Grün, N
+2970|M ist die Gruppe der Edelstähle. Sie verfestigen sich: nie reiben, F nicht zu klein.
+2971|Beim Schlichten ist der Span ein langes Knäuel. Was versuchst du zuerst?
+2972|F etwas erhöhen
+2973|Kühlmittel weglassen
+2974|Tiefe verringern
+2975|Ein dickerer Span bricht. Reicht das nicht, braucht es einen Spanbrecher zum Schlichten.
+2976|Geschwindigkeit je Werkstoff
+2977|Startwerte für jede Gruppe.
+2978|Das Problem finden
+2979|Eins nach dem anderen
+2980|Ändere <b>nur einen Wert</b>, mach ein Teil, schau. Änderst du drei zugleich, weißt du nie, welcher geholfen hat.<br>Die Reihenfolge: Spannung und Auskragung, Platte, dann Drehzahl und Vorschub.
+2981|Die Oberfläche ist aufgerissen und an der Spitze klebt Material. Was tust du?
+2982|Vc erhöhen
+2983|Vc senken
+2984|Tiefe erhöhen
+2985|Werkzeug länger ausspannen
+2986|Das ist die Aufbauschneide: Sie entsteht bei niedriger Geschwindigkeit.
+2987|Eine lange Welle wird konisch: dicker weit weg von den Backen. Warum?
+2988|Sie biegt sich: Der Reitstock fehlt
+2989|Die Spindel ist langsam
+2990|Die Korrektur ist positiv
+2991|Das Teil ist kalt
+2992|Das Teil weicht dem Werkzeug aus, wo es weniger gestützt ist.
+2993|Die Maße wachsen alle zwanzig Teile um ein Hundertstel. Was passiert?
+2994|Die Platte verschleißt
+2995|Der Maschinennullpunkt ist verloren
+2996|Das Programm ist falsch
+2997|Die Backen sind locker
+2998|Das ist normal: Man korrigiert mit negativem Verschleiß X, bevor man aus der Toleranz läuft.
+2999|Die Liste für die Hosentasche.
+3000|Abhilfen öffnen
+3001|Pflege der Maschine
+3002|Bevor du anfängst
+3008|Man misst mit dem <b>Refraktometer</b>: Ablesung × Produktfaktor = Konzentration. Meist zwischen 6 und 8 %, aber es gilt das Datenblatt.<br>Zu mager: Rost. Zu fett: Schaum und gereizte Haut.
+3010|Das Refraktometer zeigt 4 und der Produktfaktor ist 1,5. Wie hoch ist die Konzentration?
+3011|Schichtende, in der richtigen Reihenfolge
+3012|Achsen wegfahren
+3013|Spindel anhalten
+3014|Späne mit dem Haken entfernen
+3015|Scheibe und Backen säubern
+3016|Aufschreiben, was nicht stimmt
+3017|Wer nach dir kommt, muss wissen, wie es der Maschine geht.
+3018|Warum bläst man Späne nicht mit Luft zu den Führungen?
+3019|Sie geraten unter die Abstreifer und ruinieren die Führungen
+3020|Luft erwärmt die Maschine
+3021|Das Öl verbraucht sich
+3022|Das Programm wird gelöscht
+3023|Und sie fliegen in die Augen. Man nimmt Haken, Besen und Kühlmittel.
+3024|Meisterniveau
+3025|Unterprogramme, Makros, Serien
+3026|Unterprogramme
+3027|Einmal schreiben, oft benutzen
+3031|Drei gleiche Einstiche
+3032|Was macht M99?
+3033|Kehrt zum aufrufenden Programm zurück
+3034|Beendet alles
+3035|Hält die Spindel an
+3036|Öffnet die Tür
+3037|Am Ende des Unterprogramms geht es in der Zeile nach M98 weiter.
+3038|Makros und Variablen
+3039|Zahlen, die sich ändern
+3043|Schnitte mit WHILE
+3044|Von Ø50 auf Ø34, je 4 mm.
+3045|Zuerst wird die Klammer berechnet: 46 − 6 = 40.
+3046|Zeit und Serie
+3047|Wo Zeit verloren geht
+3048|Schnittzeit = <b>Länge ÷ (F × Drehzahl)</b>.<br>In der Serie zählen: weniger Schnitte, weniger Werkzeugwechsel, kurze, aber sichere Anfahrwege.
+3050|Schnitt von 100 mm, F0.25, 800 U/min. Wie lange dauert er?
+3051|30 Sekunden
+3052|2 Minuten
+3053|5 Sekunden
+3054|80 Sekunden
+3055|100 ÷ (0,25 × 800) = 0,5 Minuten.
+3056|Die Serie maßhaltig halten
+3057|Miss das erste Teil, dann jedes 5. oder 10. Nähert sich das Maß der Grenze, korrigiere den Verschleiß um wenige Hundertstel: <b>bevor</b> Ausschuss entsteht.
+3058|Das schwierige Teil
+3059|Komplette Welle: Gewinde, Kegel, Rundung und Einstich. Besteht sie die Prüfung, bist du Programmierer.
+3060|Abschlussprüfung
+3061|Dreißig Fragen, dreißig Minuten. Wer besteht, bekommt die Urkunde.
+3062|Zur Prüfung
+3063|Einschalten und referenzieren
+3064|Entriegle den roten Not-Halt-Knopf
+3066|Wähle die Betriebsart REF
+3068|Schick X auf den Maschinennullpunkt: Taste X+
+3069|Schick Z auf den Maschinennullpunkt: Taste Z+
+3070|Wähle MDI
+3072|Schreib G97 S500 M03 und drück CYCLE START
+3074|Halte die Spindel mit RESET an
+3076|Ruf in MDI T0101 auf und starte die Spindel: T0101 G97 S800 M03, dann CYCLE START
+3078|Wähle HANDLE
+3080|Kratz mit dem Handrad die Stirnseite an (Z), ohne mehr als 1 mm zu schneiden
+3082|Öffne OFFSET, ohne Z zu bewegen, schreib Z0. und drück MESSEN
+3084|Mach einen kurzen Schnitt am Durchmesser: in X 1 oder 2 mm zustellen und in Z mindestens 5 mm vorfahren
+3086|Fahr in Z heraus, ohne X zu bewegen, und halte die Spindel an (RESET)
+3088|Drück MESSSCHIEBER und lies den Durchmesser
+3090|Schreib in OFFSET X mit dem gemessenen Durchmesser und drück MESSEN
+3092|Wähle MEM
+3094|Schalte EINZELSATZ ein
+3096|Stell den Eilgang auf 25 % oder weniger
+3098|Drück CYCLE START: eine Zeile nach der anderen
+3100|Mach weiter bis zum ersten Schnitt und schau auf den RESTWEG
+3102|Alles gut: Schalte EINZELSATZ aus und drück CYCLE START
+3104|Warte auf das Programmende
+3106|Verschleiß korrigieren
+3107|Das erste Teil ist schon fertig. Drück MESSSCHIEBER und lies den Enddurchmesser
+3108|Die Zeichnung will Ø40,00. Öffne OFFSET, Reiter VERSCHLEISS
+3110|Schreib in X von Werkzeug 1 die Differenz: Soll − Ist, und drück EINGABE
+3112|Spann ein neues Teil ein und wähle MEM
+3114|Drück CYCLE START
+3115|Drück MESSSCHIEBER: Jetzt muss es maßhaltig sein
+3117|Einen Bohrer einmessen
+3118|Wähle MDI: Ruf den Bohrer auf und starte ihn mit T0505 G97 S400 M03, dann CYCLE START
+3120|Der Bohrer steht schon auf der Achse (X0). Wähle HANDLE
+3121|Achse Z, Schritt ×100: Bring den Bohrer an die Stirnseite
+3122|Öffne OFFSET, ohne Z zu bewegen, schreib Z0. bei Werkzeug 5 und drück MESSEN
+3123|Fahr den Bohrer in Z weg und halte die Spindel mit RESET an
+3124|Neustart mitten im Programm
+3125|Die Schlichtplatte ist gebrochen und du hast sie gewechselt. Geschruppt ist schon. Wähle MEM
+3126|Drück NEUSTART AB und wähle die Zeile T0202
+3128|Drück CYCLE START und prüfe Zeile für Zeile Werkzeug, Drehzahl und RESTWEG
+3129|Alles gut: Schalte EINZELSATZ aus
+3130|Drück CYCLE START und warte auf das Ende
+3131|Lehrling
+3132|Bediener
+3133|Einrichter
+3134|Programmierer
+3135|Drehermeister
+3501|<b>Futter</b>: die Backen, die das Teil spannen.<br><b>Revolver</b>: trägt die Werkzeuge und wechselt sie selbst.<br><b>Reitstock</b>: stützt lange Teile.<br><b>Bedienpult</b>: Hier programmierst und bedienst du die Maschine.
+3502|<b>Z</b> läuft am Teil entlang. <b>Z−</b> geht zum Futter, <b>Z+</b> davon weg.<br><b>X</b> ist der Abstand von der Mitte. <b>X+</b> geht vom Teil weg, <b>X−</b> zur Mitte.
+3503|<b>1.</b> Nie die Tür bei laufender Spindel öffnen.<br><b>2.</b> Nie den Schlüssel im Futter lassen.<br><b>3.</b> Keine Handschuhe, weiten Ärmel oder Ringe in der Nähe von Drehendem.<br><b>4.</b> Späne nimmt man mit dem Haken weg, nie mit den Händen.<br><b>5.</b> Immer Schutzbrille.
+3504|<b>Ø30 ±0,05</b>: Das Teil ist gut von 29,95 bis 30,05. Die Toleranz sagt, wie weit du danebenliegen darfst.
+3505|<b>Großbuchstabe</b>: Bohrung (H7). <b>Kleinbuchstabe</b>: Welle (g6).<br>Der Buchstabe sagt, <b>wo</b> das Feld liegt, die Zahl, wie <b>breit</b> es ist: je kleiner, desto enger das Maß.
+3506|<b>G00</b> fährt mit Höchstgeschwindigkeit: nur in der Luft.<br><b>G01</b> fährt mit Vorschub <b>F</b>: Er ist es, der schneidet.<br>F0.2 heißt 0,2 mm pro Umdrehung des Teils.
+3507|<b>T0101</b>: Werkzeug 1 mit Korrektur 1.<br><b>G97 S1000 M03</b>: 1000 U/min fest, Spindel vorwärts.<br><b>M08</b>: Kühlmittel an. <b>M09</b>: aus.<br><b>M05</b>: Spindel steht.
+3508|<b>G42</b>: Werkzeug rechts vom Profil. Außen, zum Futter hin.<br><b>G41</b>: Werkzeug links. Innen, zum Futter hin.<br><b>G40</b>: aus. Man schaltet sie im Eilgang ein, bevor man das Teil berührt.
+3509|<b>1.</b> Die ganzen Millimeter: der letzte Strich vor der <b>Null</b> des Nonius.<br><b>2.</b> Der Noniusstrich, der mit einem oben <b>übereinstimmt</b>: Das sind Zehntel und halbe Zehntel.<br><b>3.</b> Addieren. Hier 24 + 0,35 = <b>24,35</b>.
+3510|<b>Über</b> der Linie die Millimeter, <b>darunter</b> die halben Millimeter, auf der <b>Trommel</b> die Hundertstel.<br>Hier 12 + 0,5 + 0,28 = <b>12,78</b>.
+3511|<b>G71 U2. R1.</b><br>U: Tiefe pro Schnitt, im Radius. R: Abheben.<br><b>G71 P10 Q20 U0.5 W0.1 F0.25</b><br>P und Q: erste und letzte Zeile des Profils. U und W: Aufmaß.
+3512|<b>G75 R0.5</b> Abheben.<br><b>G75 X24. Z-29. P2000 Q2500 F0.08</b><br>P: je Hub in X, Mikrometer. Q: Versatz in Z, Mikrometer, kleiner als die Klinge.
+3513|<b>G83 Z-41. Q8000 F0.18</b><br>Alle 8 mm zieht er zurück und räumt aus. <b>G80</b> schließt den Zyklus.<br>Die Bohrerspitze: Bei Ø20 sind es etwa 6 mm mehr.
+3514|<b>20</b> ist der Außendurchmesser, <b>2,5</b> die Steigung: wie weit die Schraube in einer Umdrehung vorrückt.<br>Tiefe (Schraube): <b>0,6134 × Steigung</b> = 1,534 mm.<br>Kern: 20 − 2 × 1,534 = <b>Ø16,933</b>.
+3515|<b>G76 P021060 Q100 R0.03</b><br>P sind drei Paare: <b>02</b> Schlichtschnitte, <b>10</b> Auslauf (1 Steigung), <b>60</b> Grad.<br>Q: kleinster Schnitt in Mikrometern. R: letzter Schnitt.
+3516|<b>G76 X16.933 Z-27. P1534 Q350 F2.5</b><br>X: Kern. Z: Ende. <b>P</b>: Tiefe in Mikrometern. <b>Q</b>: erster Schnitt in Mikrometern. <b>F</b>: die Steigung.
+3517|<b>G92 X19.2 Z-20. F1.5</b> macht einen ganzen Schnitt. Dann genügt das neue X: X18.7, X18.4, X18.2, X18.16.
+3518|<b>Harte Backen</b>: für Rohteile, sie halten fest, hinterlassen aber Abdrücke.<br><b>Weiche Backen</b>: Man dreht sie auf der Maschine auf den Teiledurchmesser. Keine Abdrücke, und das Teil läuft mittig.
+3519|<b>EDIT</b>: schreiben und korrigieren.<br><b>MEM</b>: Programm ausführen.<br><b>MDI</b>: schnell eine Zeile.<br><b>JOG</b>: mit den Tasten fahren.<br><b>HANDLE</b>: mit dem Handrad fahren.<br><b>REF</b>: zum Maschinennullpunkt.
+3520|<b>Füllstände</b>: Führungs- und Hydrauliköl, Kühlmittel.<br><b>Drücke</b>: Luft und Futter.<br><b>Warmlauf</b>: 10–15 Minuten mit steigender Drehzahl. Eine kalte Maschine verändert die Maße.
+3521|<b>M98 P100 L3</b> führt das Programm O0100 dreimal aus. <b>M99</b> schließt es.<br>Mit inkrementalen <b>W</b>-Maßen arbeitet dasselbe Programmstück an verschiedenen Stellen.
+3522|<b>#1=50.</b> setzt 50 in Variable 1. Dann schreib <b>X#1</b>.<br><b>WHILE[#1GT30.]DO1 ... END1</b> wiederholt, solange die Bedingung wahr ist.<br>GT größer, LT kleiner, EQ gleich, GE und LE mit gleich.
+4001|Werkstoff
+4002|Drehzahl
+4003|Achse
+4004|konvex
+4005|konkav
+4006|Mitte
+4007|Start
+4008|Ziel
+4009|zum Futter hin
+4010|zur Stirnseite hin
+4011|Steigung
+4012|Eilgang
+4013|Höchstmaß
+4014|Mindestmaß
+4015|Bemaßte Zeichnung
+4016|Außen
+4017|In Bohrungen
+4018|#1=46. und dann G00 X[#1-6.]. Wohin fährt er?
+4019|Metrisch M
+4020|Metrisch fein MF
+4021|Rohrgewinde G (zylindrisch)
+4022|Rohrgewinde R / Rc kegelig
+4023|Trapezgewinde Tr
+4024|ISO 262, Regelgewinde. Kernloch = D - P. Gewindeformer brauchen ein größeres Loch (D - 0,45 P).
+4025|Feingewinde (ISO 262): Man schreibt M10x1. Kernloch = D - P.
+4026|Unified in Zoll, Grobgewinde. Die Zahl nach dem Strich sind die Gänge pro Zoll.
+4027|Unified in Zoll, Feingewinde.
+4028|Unified in Zoll, Extrafeingewinde.
+4029|Amerikanisches Rohrgewinde, Kegel 1:16 (1°47'). Der Durchmesser gilt am Gewindeanfang. NPTF hat dieselben Maße, dichtet aber ohne Dichtmittel. Kernloch für kegeligen Gewindebohrer, Richtwert.
+4030|ISO 228, zylindrisches Gewinde, nicht im Gewinde dichtend. Das Kernloch ist ein Richtwert (D - 1,2 P): Es gilt der Hersteller des Gewindebohrers.
+4031|ISO 7, Kegel 1:16: R ist das Außengewinde, Rc das Innengewinde, Rp das zylindrische Innengewinde. Der Durchmesser gilt in der Prüfebene. Kernloch für kegeligen Gewindebohrer, Richtwert.
+4032|Whitworth in Zoll, Grobgewinde.
+4033|Whitworth in Zoll, Feingewinde.
+4034|ISO 2904, Bewegungsschrauben. Das Spiel am Grund ändert sich mit der Steigung. Man arbeitet mit einem Trapezwerkzeug.
+4035|Amerikanisches Trapezgewinde in Zoll, Bewegungsschrauben.
+4036|Deutsches Kabelverschraubungsgewinde (Norm zurückgezogen, noch verbreitet). Außendurchmesser und Gänge pro Zoll.
+4037|weniger
+4038|mehr
+4039|(Rohteil Ø{})
+4040|Koordinaten
+4041|Code

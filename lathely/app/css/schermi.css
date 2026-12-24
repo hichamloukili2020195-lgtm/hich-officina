@@ -8,12 +8,12 @@ body[data-pieno=si] #barra{display:none}
 .risposta{display:flex;align-items:baseline;justify-content:center;gap:8px;margin:18px auto 12px;padding:8px 16px;max-width:320px;background:var(--carta);border:1.5px solid var(--linea);border-radius:var(--r)}
 .risposta:focus-within{border-color:var(--caldo)}.risposta.ok{border-color:var(--ok);background:var(--ok-f)}.risposta.ko{border-color:var(--ko);background:var(--ko-f)}
 .risposta input{width:100%;min-width:0;border:0;background:none;outline:none;font:700 32px/1.3 var(--mono);text-align:center}.risposta b{font:700 32px/1.3 var(--mono);color:var(--caldo-testo)}.risposta em{font-style:normal;color:var(--inch2);white-space:nowrap}
-.tastierino{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:360px;margin:0 auto}.tastierino .tk{height:50px;border:0;border-radius:6px;font:600 21px Barlow;background:var(--carta);box-shadow:0 1px 0 var(--linea),0 0 0 1px var(--linea)}.tastierino .tk.fz{background:var(--carta2);color:var(--verde)}.tastierino .tk:last-child{grid-column:span 4}.tastierino .tk:active{background:var(--verde-chiaro)}
+.tastierino{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:360px;margin:0 auto}.tastierino .tk{height:50px;border:0;border-radius:6px;font:600 21px Barlow;background:var(--carta);box-shadow:0 1px 0 var(--linea),0 0 0 1px var(--linea)}.tastierino .tk.fz{background:var(--carta2);color:var(--verde)}.tastierino .tk:last-child{grid-column:span 4}.tastierino .tk:active{background:var(--verde-chiaro)}
 /* temi */
-.temi{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}.tema{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;background:var(--carta);border-radius:var(--r);padding:12px 14px}.tema b{display:block;font:700 20px/1.1 var(--tit)}.tema small{color:var(--inch2);font-size:14px}.tema .voto{font:700 20px var(--tit);color:var(--inch2);font-variant-numeric:tabular-nums}.tema.ok .voto{color:var(--ok)}
+.temi{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}.tema{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;background:var(--carta);border-radius:var(--r);padding:12px 14px}.tema b{display:block;font:700 20px/1.1 var(--tit)}.tema small{color:var(--inch2);font-size:14px}.tema .voto{font:700 20px var(--tit);color:var(--inch2);font-variant-numeric:tabular-nums}.tema.ok .voto{color:var(--ok)}
 .tema .barra{grid-column:1/3;height:5px;border-radius:3px;background:var(--carta2);overflow:hidden}.tema .barra i{display:block;height:100%;background:var(--caldo)}.tema.ok .barra i{background:var(--ok)}
 /* esame */
-.regole{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.regole div{background:var(--carta);border-radius:var(--r);padding:14px 8px;text-align:center}.regole b{display:block;font:700 40px/1 var(--tit);font-variant-numeric:tabular-nums}.regole small{color:var(--inch2)}
+.regole{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}.regole div{background:var(--carta);border-radius:var(--r);padding:14px 8px;text-align:center}.regole b{display:block;font:700 40px/1 var(--tit);font-variant-numeric:tabular-nums}.regole small{color:var(--inch2)}
 .v-esame .verdetto{margin-bottom:14px}p.lunga{max-width:62ch;margin:14px 0}.v-esame.v-lezione .esame-box{max-width:none;display:contents}.v-esame.v-lezione .testalez,.v-esame.v-lezione .scheda,.v-esame.v-lezione .piedelez{width:100%;max-width:680px;margin-inline:auto}
 .orologio{font:700 18px var(--mono);font-variant-numeric:tabular-nums;padding:4px 8px;border-radius:6px;background:var(--carta)}.orologio.poco{background:var(--ko-f);color:var(--ko)}
 .attestato{display:block;width:100%;height:auto;border-radius:6px;box-shadow:var(--ombra);margin:12px 0}
@@ -23,16 +23,19 @@ html.grande .scheda>p{font-size:21px}html.grande .opz,html.grande .esito p,html.
 .voce.alta{min-height:64px}.voce.alta>div{flex:1;min-width:0;text-align:start}.voce.alta b,.voce.alta small{display:block}.fig-mini{width:84px;flex:none;background:var(--carta);border-radius:6px;padding:2px}.fig-mini svg{display:block;width:100%;height:auto}
 .ciclo .griglia2,.ciclo .segmenti,.ciclo pre{margin:12px 0}.ciclo pre.codice{padding:10px 12px;overflow-x:auto}
 .benvenuto{max-width:560px;margin:0 auto;padding:28px 0 20px}.benvenuto .marca{display:flex;align-items:center;gap:12px}.benvenuto .marca svg{width:56px;height:56px}.benvenuto h1{font-size:52px}.benvenuto p.lunga{font-size:18px}
-.lingue{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.lingue button{min-height:46px;padding:6px 4px;border:1.5px solid var(--linea);border-radius:var(--r);background:var(--carta);font-weight:600;line-height:1.2;overflow-wrap:anywhere}.lingue button[aria-pressed=true]{border-color:var(--caldo);box-shadow:inset 0 0 0 1px var(--caldo)}
-@media(min-width:560px){.lingue{grid-template-columns:repeat(4,1fr)}}
+.lingue{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.lingue button{min-height:46px;padding:6px 4px;border:1.5px solid var(--linea);border-radius:var(--r);background:var(--carta);font-weight:600;line-height:1.2;overflow-wrap:anywhere}.lingue button[aria-pressed=true]{border-color:var(--caldo);box-shadow:inset 0 0 0 1px var(--caldo)}
+@media(min-width:560px){.lingue{grid-template-columns:repeat(4,minmax(0,1fr))}}
 /* stelle */
 .stelle{display:flex;gap:3px;color:var(--linea)}.stelle .ico path{fill:currentColor;stroke:none}.stelle .si{color:var(--oro)}.verdetto .stelle{margin-top:8px}.verdetto .stelle .ico{width:30px;height:30px}.sfida .stelle .ico{width:15px;height:15px}
 @media(max-width:350px){.casa .nome b{display:none}}
 .riga-lingua h3{margin:0 0 8px}.riga-lingua{margin-bottom:14px}
-.attrezzo{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-content:center}.attrezzo .ico{grid-row:1/3;color:var(--caldo-testo);align-self:center}.lucido{display:block;width:100%;height:106px}
+.attrezzo{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;align-content:center}.attrezzo .ico{grid-row:1/3;color:var(--caldo-testo);align-self:center}.lucido{display:block;width:100%;height:106px}
 .riga-stato .stato-prog{min-width:0}@media(max-width:380px){.riga-stato .tasto .ico{display:none}.riga-stato .tasto{padding:8px 10px}.stato-prog small{display:none}}
 .tastierino .tk,.tastierino .tk.nu{color:var(--inch)}.tastierino .tk.fz{color:var(--verde)}
 .voce.alta small{text-align:start;max-width:none;margin:2px 0 0}.occhio{margin-bottom:10px!important}
-.spie{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.spie .spia{font-size:13px;padding:6px 4px;min-width:0}
+.spie{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.spie .spia{font-size:13px;padding:6px 4px;min-width:0}
 .riga-stato .stato-prog small{white-space:nowrap}@media(max-width:430px){.stato-prog small{display:none}}
 .f-tr{fill:none;stroke:#c9772f;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}.f-bd2{fill:none;stroke:var(--inch);stroke-width:1.6}
+
+/* parole lunghe (tedesco, russo, turco): a capo con il trattino, mai fuori dal riquadro */
+b,small,h1,h2,h3,p,button,a,label,td,th,li{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:11 4 4}.crt,.crt *,pre,code,.num,input,textarea{hyphens:manual;-webkit-hyphens:manual}
