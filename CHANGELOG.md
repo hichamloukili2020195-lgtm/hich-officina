@@ -2,6 +2,16 @@
 
 Hich-Officina: una voce per versione, la piu recente in alto.
 
+## 2.77.0 - Raccordi quasi piatti
+**Errori corretti**
+- Importante: con un raccordo su due lati quasi in linea l'arco poteva essere più corto di un millesimo. Nel programma usciva un G2/G3 con l'arrivo uguale alla partenza, che per la macchina è un giro completo dentro il pezzo. Ora questi archi si tolgono e i lati si uniscono. Vale per fresa, tornio e disegni del CAD. I programmi con raccordi fatti con le versioni precedenti vanno ricontrollati o rifatti.
+- Contorno interno: a volte l'entrata era su un raccordo cortissimo e la fresa mordeva la parete di qualche decimo. Ora entra in un punto con più spazio.
+- Tasca con isole: tolto un tuffo inutile della fresa grande in un punto dove ci stava appena.
+- Correttore di usura, lunghezza dalla faccia al tornio: "si recupera" e "troppo materiale tolto" erano scambiati. Il valore della correzione era giusto.
+**Novità**
+- Controllo dei programmi: avvisa se in mezzo a un contorno con compensazione c'è un giro completo, anche nei programmi fatti altrove.
+- Non provato: telefono vero, macchina reale. La traduzione dell'avviso nuovo non è stata rivista da persone di madrelingua.
+
 ## 2.76.0 - Come si calcola
 **Novità**
 - "Come si calcola" sotto il risultato di quasi tutti i calcolatori: la formula, la formula con i tuoi numeri e il significato di ogni lettera. Così puoi rifare il conto con una calcolatrice e controllare l'app.

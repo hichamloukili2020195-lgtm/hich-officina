@@ -4715,5 +4715,6 @@ Lingua.registraLista('es', [
 "(fondo {*})",
 "(plano R {*})",
 "{} agujero con {*}, plano R{}, retorno al plano inicial (G98).",
-"fondo {*}"
+"fondo {*}",
+"vuelta completa: el final del arco es igual al inicio. Si aquí querías un radio pequeño, la máquina da toda la vuelta y entra en la pieza"
 ]);

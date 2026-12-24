@@ -1236,6 +1236,34 @@ prova('spiegazione: righe, lavorazioni a blocchi, riassunto, commento della simu
   assert.ok(/diametro\) 52/.test(st.righe[4].frase) && /Sgrossatura longitudinale/.test(st.righe[7].frase));
   assert.ok(/Sgrossatura/.test(st.blocchi.find(b => b.t === 2).titolo));
 });
+prova('raccordi quasi piatti: mai un G2/G3 che torna al punto di partenza (la macchina farebbe un giro completo dentro il pezzo)', () => {
+  const giriInteri = righe => { let x = null, y = null; const male = []; righe.forEach(r => { const q = k => { const m = new RegExp(k + '(-?[\\d.]+)').exec(r); return m ? Number(m[1]) : null; }, a = q('X'), b = q('Y'), nx = a === null ? x : a, ny = b === null ? y : b;
+    if (/\bG0?[23]\b/.test(r) && nx === x && ny === y) male.push(r); x = nx; y = ny; }); return male; };
+  const mt = O.MATERIALI.find(m => m.n === 'C40');
+  // il caso trovato: spigolo quasi piatto con raccordo 1 in un contorno esterno
+  const P8 = [[21.6, -29.3], [13.9, 0], [24.2, 18], [3.3, 37.9], [-20.3, 18.9], [-35.6, 2], [-17.1, -14.6], [-4.7, -25.7]].map(([x, y]) => ({ x, y, raccordo: 1 }));
+  const casi = [P8];
+  for (let k = 0; k < 40; k++) { const h = Math.pow(10, -3 + k / 13); [0.2, 1, 5].forEach(R => casi.push([{ x: 0, y: 0 }, { x: 30, y: Math.round(h * 1000) / 1000, raccordo: R }, { x: 60, y: 0 }, { x: 60, y: 40 }, { x: 0, y: 40 }])); }
+  casi.forEach(punti => ['esterno', 'interno'].forEach(lato => {
+    const r = O.gcodeFresa('profilo', { num: 1, nome: 'P', t: 1, d: 4, n: 3000, f: 300, zSic: 50, zR: 2, prof: 2, ap: 2, chiuso: true, lato, punti }); assert.ok(!r.errore, r.errore);
+    assert.deepStrictEqual(giriInteri(r.righe), [], JSON.stringify(punti));
+  }));
+  // tornio: cilindro e cono quasi in linea
+  for (let k = 0; k < 40; k++) { const h = Math.round(Math.pow(10, -3 + k / 13) * 1000) / 1000, g = O.costruisciProfilo([{ a: 0, b: 10 }, { a: -20, b: 10, raccordo: 2 }, { a: -50, b: 10 + h }], false);
+    g.tratti.forEach((t, i) => { assert.ok(t.tipo === 'L' || Math.hypot(t.q.a - t.p.a, t.q.b - t.p.b) > 0.0014, h + ' ' + JSON.stringify(t)); if (i) assert.ok(Math.hypot(t.p.a - g.tratti[i - 1].q.a, t.p.b - g.tratti[i - 1].q.b) < 1e-9, 'buco nel profilo'); }); }
+  // un arco disegnato, minuscolo, tra due rette; un cerchio vero resta un cerchio
+  const m = O.costruisciProfilo([{ a: 0, b: 0 }, { a: 10, b: 0 }, { a: 10.0008, b: 0.0004, tratto: 'ccw', r: 1 }, { a: 20, b: 10 }], false); assert.ok(m.tratti.length === 2 && m.tratti.every(t => t.tipo === 'L'));
+  const o = O.costruisciProfilo([{ a: 5, b: 0 }, { a: -5, b: 0, tratto: 'ccw', r: 5 }, { a: 5, b: 0, tratto: 'ccw', r: 5 }], true); assert.ok(o.tratti.filter(t => t.tipo === 'A').length === 2);
+});
+prova('controllo: un giro completo dentro un contorno si segnala, un cerchio vero no', () => {
+  const testa = 'G21 G90 G17\nT1 M6\nG54 G0 X-20 Y-20 S1000 M3\nG43 H1 Z5\nG1 Z-2 F100\n', coda = 'G1 G40 X-20 Y-20\nG0 Z50\nM30', gira = t => O.controllaISO(testa + t + coda, { modo: 'fresa' }).segnalazioni.filter(x => /giro completo/.test(x.testo)).map(x => x.riga);
+  const male = 'G1 G41 D1 X0 Y0 F200\nY40\nX30\nG2 X30 Y40 I0.6 J-0.7\nG1 X60 Y39.99\nY0\nX0\n';
+  assert.deepStrictEqual(gira(male), [8]); assert.deepStrictEqual(gira(male.replace('G2 X30 Y40 I0.6 J-0.7\n', '')), []);
+  assert.deepStrictEqual(gira('G1 G41 D1 X0 Y10 F200\nG3 X-10 Y0 R10\nG3 X-10 Y0 I10 J0\nG3 X0 Y-10 R10\n'), []);            // foro interpolato: entrata, giro, uscita
+  assert.deepStrictEqual(gira('G1 G41 D1 X-10 Y0 F200\nG3 I10 J0\nG1 Z-4\nG3 I10 J0\nG1 Z-6\nG3 I10 J0\nG1 Z-8\nG3 I10 J0\nG1 Z-9\nG3 I10 J0\n'), []);
+  const mt = O.MATERIALI.find(m => m.n === 'C40'), P = O.pianificaCAD({ fz: 12, entita: [{ id: 1, tipo: 'cerchio', cx: 0, cy: 0, r: 20, lav: [{ op: 'contorno', lato: 'esterno', prof: 5 }] }] }, { mat: mt, tab: [], nmax: 8000 });
+  assert.ok(!O.controllaISO(O.gcodeSequenza(P.fasi, { num: 1, nome: 'P' }).righe.join('\n'), { modo: 'fresa' }).segnalazioni.some(x => /giro completo/.test(x.testo)));
+});
 prova('spiegazione: utensile e giri scritti con una variabile (T#1, S#2) si mostrano come sono, mai NaN', () => {
   for (const modo of ['fresa', 'tornio']) for (const t of ['T#1', 'T#100 M6', 'T[#1+1] M6', 'T#100\nM6', 'T-#1 M6', 'M3 S#2', 'G0 X#1 Z#2', 'G1 X[#1/2] F#9']) {
     const prog = (modo === 'tornio' ? 'G18 G99 G96 S100 M3\n' : 'G17 G21\n') + t, sp = O.spiegaProgramma(prog, O.controllaISO(prog, { modo }));
@@ -2313,6 +2341,7 @@ prova('correttore di usura: segno e valore per tornio e fresa', () => {
   let r = k('tornioEst', '30', 'h6', '30,02', { usura: '-0,1' }); vicino(r.voluta, 29.994, 5e-4); vicino(r.delta, -0.026, 6e-4); vicino(r.usura, -0.126, 6e-4); assert.strictEqual(r.stato, 'recupera'); assert.strictEqual(r.asse, 'X');
   r = k('tornioInt', 40, 'H7', 39.95); assert.ok(r.delta > 0 && r.stato === 'recupera'); vicino(r.delta, 0.0625, 1e-3);
   assert.strictEqual(k('tornioInt', 40, 'H7', 40.06).stato, 'scarto'); assert.strictEqual(k('tornioEst', 30, 'h6', 29.9).stato, 'scarto'); assert.strictEqual(k('tornioEst', 30, 'h6', 29.995).stato, 'ok');
+  assert.strictEqual(k('tornioLung', 25, '±0,05', 25.2).stato, 'scarto'); assert.strictEqual(k('tornioLung', 25, '±0,05', 24.8).stato, 'recupera');   // troppo lontano dalla faccia: tolto troppo
   vicino(k('tornioLung', 25, '', 25.1).delta, 0.1);                       // spallamento troppo lontano dalla faccia: Z verso il piu
   vicino(k('fresaEst', 50, '', 50.1).delta, -0.05); vicino(k('fresaEst', 50, '', 50.1, { lati: 1 }).delta, -0.1); vicino(k('fresaEst', 50, '', 50.1, { inDiametro: true }).delta, -0.1);
   vicino(k('fresaInt', 30, '', 29.9).delta, -0.05); vicino(k('fresaProf', 10, '', 9.95).delta, -0.05);

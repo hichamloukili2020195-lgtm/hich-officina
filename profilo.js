@@ -86,7 +86,22 @@
     });
     // un profilo chiuso con raccordo nel primo punto: si parte dalla fine del raccordo
     const tratti = finale.filter(t => len(sub(t.q, t.p)) > 1e-7).map(t => ({ tipo: t.tipo, p: t.p, q: t.q, c: t.c, cw: t.cw, r: t.r }));
-    return { tratti, avvisi, errore: null };
+    return { tratti: togliArchiNulli(tratti, chiuso), avvisi, errore: null };
+  }
+  /** Quanto gira un arco (radianti, da 0 a 2 pi greco). */
+  const giroArco = t => { const g = 2 * Math.PI, a0 = Math.atan2(t.p.b - t.c.b, t.p.a - t.c.a), a1 = Math.atan2(t.q.b - t.c.b, t.q.a - t.c.a); return (((t.cw ? a0 - a1 : a1 - a0) % g) + g) % g; };
+  /**
+   * Un arco piu corto di un millesimo e mezzo (il raccordo di uno spigolo quasi piatto) coi tre decimali del programma puo avere l'arrivo uguale
+   * alla partenza, e per la macchina G2/G3 con lo stesso punto e un giro completo: si toglie e si uniscono i due tratti vicini (meglio se una retta).
+   */
+  function togliArchiNulli(T, chiuso) {
+    for (let i = 0; i < T.length; i++) {
+      const t = T[i]; if (t.tipo !== 'A' || T.length < 2 || len(sub(t.q, t.p)) >= 0.0015 || giroArco(t) > Math.PI) continue;
+      const prima = i ? T[i - 1] : chiuso ? T[T.length - 1] : null, dopo = i + 1 < T.length ? T[i + 1] : chiuso ? T[0] : null;
+      if (dopo && (!prima || dopo.tipo === 'L' && prima.tipo !== 'L')) dopo.p = t.p; else if (prima) prima.q = t.q;
+      T.splice(i, 1); i--;
+    }
+    return T;
   }
 
   /** Punti di un tratto (archi spezzati in pezzi di lunghezza ~passo). */
@@ -216,7 +231,7 @@
           return m;
         };
         if (libero(E) < -0.02) {
-          const passo = Math.max(1, Math.ceil(giro0.length / 48)), prove = giro0.map((t, i) => i).filter(i => giro0[i].tipo === 'L' ? len(sub(giro0[i].q, giro0[i].p)) > 0.5 : i % passo === 0);
+          const passo = Math.max(1, Math.ceil(giro0.length / 48)), prove = giro0.map((t, i) => i).filter(i => giro0[i].tipo === 'L' ? len(sub(giro0[i].q, giro0[i].p)) > 0.5 : i % passo === 0 && giroArco(giro0[i]) * giro0[i].r > 0.5);
           let scelta = null;
           for (const [lu, perp] of [[L], [1.5 * r], [1.1 * r], [2 * r, true], [1.5 * r, true], [1.1 * r, true]]) {
             for (const tipo of ['L', 'A']) { prove.filter(i => giro0[i].tipo === tipo).forEach(i => { const T = partiDa(i), e = attacco(T, lu, perp), s = libero(e); if (s >= -0.02 && (!scelta || s > scelta.s + 1e-6)) scelta = { s, T, e, lu }; }); if (scelta) break; }

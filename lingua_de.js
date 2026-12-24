@@ -4715,5 +4715,6 @@ Lingua.registraLista('de', [
 "(Grund {*})",
 "(Ebene R {*})",
 "{} Bohrung mit {*}, Ebene R{}, Rückzug auf die Ausgangsebene (G98).",
-"Grund {*}"
+"Grund {*}",
+"voller Kreis: der Bogen endet, wo er anfängt. Falls hier ein kleiner Radius gemeint war, fährt die Maschine ganz herum und schneidet ins Teil"
 ]);

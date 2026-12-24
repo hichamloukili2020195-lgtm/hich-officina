@@ -32,8 +32,8 @@
     let q = voluta - mis;
     if (K.asse === 'D') q = q / (Number(c.lati) === 1 ? 1 : 2) * (c.inDiametro ? 2 : 1);
     const delta = r3(q * K.d), dentro = min < max && mis >= min - 1e-9 && mis <= max + 1e-9;
-    // il materiale tolto non torna: esterno gia piccolo, foro gia grande, quota gia troppo profonda
-    const tolto = c.caso === 'tornioInt' || c.caso === 'fresaInt' || c.caso === 'fresaProf' ? scarto > 0 : scarto < 0;
+    // il materiale tolto non torna: esterno gia piccolo, foro gia grande, spallamento gia troppo lontano dalla faccia, quota gia troppo profonda
+    const tolto = c.caso === 'tornioInt' || c.caso === 'tornioLung' || c.caso === 'fresaInt' || c.caso === 'fresaProf' ? scarto > 0 : scarto < 0;
     const stato = dentro || Math.abs(scarto) < 0.0005 ? 'ok' : tolto ? 'scarto' : 'recupera';
     return { asse: K.asse, voluta, min, max, scarto, delta, usura: r3(us + delta), stato };
   }
