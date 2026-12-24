@@ -33,6 +33,23 @@
     } });
     return { classe: 'v-lezione', pieno: true, el: [F.testa, F.corpo, F.piede], dopo: F.mostra, indietro: () => { L.vai('#palestra'); return true; } };
   };
+  /* ---------- i tuoi errori: tornano subito, poi dopo 1, 3 e 7 giorni ---------- */
+  const PAUSE = [1, 3, 7], fra = n => { const d = new Date(); d.setDate(d.getDate() + n); return L.oggi(d); };
+  // chiave: il testo della domanda, cosi resta giusta anche se le lezioni cambiano ordine
+  const tutte = () => { const o = new Map(); L.LEZIONI.forEach(l => l.c.forEach(c => { if (['quiz', 'numero', 'scrivi', 'ordina', 'tocca'].includes(c.t)) o.set(l.id + '|' + c.d, c); })); return o; };
+  L.sbagliata = (c, ok) => { const l = L.LEZIONI.find(l => l.c.includes(c)); if (!l) return; const k = l.id + '|' + c.d, e = M.errori[k]; if (!ok) M.errori[k] = { p: 0, g: L.oggi() }; else if (e) { if (!(e.p >= 0 && e.p < PAUSE.length)) delete M.errori[k]; else M.errori[k] = { p: e.p + 1, g: fra(PAUSE[e.p]) }; } L.salva(); };
+  /** Le domande da rifare oggi, la piu vecchia per prima */
+  L.daRivedere = () => { const t = tutte(), g = L.oggi(); return Object.entries(M.errori).filter(([k, e]) => t.has(k) && e && e.g <= g).sort((a, b) => a[1].g - b[1].g).map(([k]) => t.get(k)); };
+  L.schermi.errori = function () {
+    const schede = L.daRivedere().slice(0, TOT), esiti = [], attesa = () => Object.keys(M.errori).length;
+    if (!schede.length) return { el: [L.testata('I tuoi errori', { indietro: '#impara', sotto: 'Le domande sbagliate tornano subito, poi dopo 1, 3 e 7 giorni.' }), h('div.invito', L.ico('ok'), h('h2', 'Per oggi hai finito'), h('p', attesa() ? 'Tornano nei prossimi giorni: ' + attesa() : 'Nessuna domanda sbagliata in attesa.'), L.tasto('Vai in palestra', () => L.vai('#palestra'), { c: 'grande' }))] };
+    const F = fila({ schede, seme: Date.now() % 1e9, esiti, esci: () => L.vai('#impara'), risposto: (ok, c) => L.sbagliata(c, ok), fine: () => {
+      const g = esiti.filter(Boolean).length, sb = schede.filter((c, i) => !esiti[i]); L.punti(g); L.suono('festa'); [...F.barra.children].forEach((b, i) => { b.className = esiti[i] ? 'fatto' : 'sbagliato'; }); F.corpo.className = 'scheda t-fine';
+      F.corpo.replaceChildren(h('div.festa', h('div.medaglia', L.ico('gira')), h('h2', g + ' su ' + schede.length), h('p', 'Le domande sbagliate tornano subito, poi dopo 1, 3 e 7 giorni.'), h('div.premio', '+' + g + ' punti')), ...(sb.length ? [h('h2.sez', 'Da rivedere'), h('div.elenco', sb.map(rivedi))] : []));
+      const n = L.daRivedere().length; F.piede.replaceChildren(L.tasto('Percorso', () => L.vai('#impara')), n ? L.tasto('Ancora', L.rifai, { c: 'grande' }) : L.tasto('Vai in palestra', () => L.vai('#palestra'), { c: 'grande' })); document.getElementById('vista').scrollTop = 0;
+    } });
+    return { classe: 'v-lezione', pieno: true, el: [F.testa, F.corpo, F.piede], dopo: F.mostra, indietro: () => { L.vai('#impara'); return true; } };
+  };
   const giusta = c => c.t === 'quiz' ? c.o[0] : c.t === 'numero' ? (/^[A-Z]$/.test(c.u) ? c.u + L.it(c.sol) : L.it(c.sol) + ' ' + (c.u || '')) : c.t === 'scrivi' ? c.sol[0] : c.t === 'ordina' ? c.r.join(' → ') : 'X' + c.x + '. Z' + c.z + '.';
   const rivedi = c => h('details.cod', h('summary', h('b', c.d)), L.figuraDi(c), c.cod ? h('pre.codice', { html: c.cod.split('\n').map(L.colora).join('\n') }) : null, h('p', h('b', giusta(c))), h('p', c.s));
 
@@ -46,7 +63,7 @@
     function comincia() {
       const seme = Date.now() % 1e9, schede = L.esame(seme), esiti = [], orologio = h('span.orologio', { role: 'timer', 'aria-label': 'Tempo rimasto' }); inizio = Date.now(); via = true;
       const fine = () => { fermo(); via = false; risultato(schede, esiti); }, bat = () => { const r = Math.max(0, E.minuti * 60 - Math.floor((Date.now() - inizio) / 1000)); orologio.textContent = Math.floor(r / 60) + ':' + String(r % 60).padStart(2, '0'); orologio.classList.toggle('poco', r < 120); if (!r) { L.avviso('Tempo finito'); fine(); } };
-      F = fila({ schede, seme, esiti, muto: true, esci: esci, testa: orologio, risposto: (ok, c) => { if (c.tema) segna(c.tema, ok); }, fine }); vista.replaceChildren(F.testa, F.corpo, F.piede); document.body.dataset.pieno = 'si'; document.getElementById('vista').className = 'v-esame v-lezione'; bat(); ora = setInterval(bat, 500); F.mostra();
+      F = fila({ schede, seme, esiti, muto: true, esci: esci, testa: orologio, risposto: (ok, c) => { if (c.tema) segna(c.tema, ok); else L.sbagliata(c, ok); }, fine }); vista.replaceChildren(F.testa, F.corpo, F.piede); document.body.dataset.pieno = 'si'; document.getElementById('vista').className = 'v-esame v-lezione'; bat(); ora = setInterval(bat, 500); F.mostra();
     }
     const esci = () => L.chiedi('Uscire dall\'esame?', 'Le risposte date fin qui si perdono e la prova non conta.', 'Esci', () => { fermo(); via = false; L.rifai(); });
     function risultato(schede, esiti) {

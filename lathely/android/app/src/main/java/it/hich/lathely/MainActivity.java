@@ -191,6 +191,23 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void tema(boolean scuro) { runOnUiThread(() -> barre(scuro)); }
 
+        /** Seconda copia dei progressi, in un file dell'app: serve se la memoria della pagina si perde. */
+        @JavascriptInterface
+        public synchronized void scriviCopia(String t) {
+            if (t == null) return;
+            android.util.AtomicFile f = copia();
+            FileOutputStream o = null;
+            try { o = f.startWrite(); o.write(t.getBytes(StandardCharsets.UTF_8)); f.finishWrite(o); }
+            catch (Exception e) { if (o != null) f.failWrite(o); }
+        }
+
+        @JavascriptInterface
+        public synchronized String leggiCopia() {
+            try { return new String(copia().readFully(), StandardCharsets.UTF_8); } catch (Exception e) { return ""; }
+        }
+
+        private android.util.AtomicFile copia() { return new android.util.AtomicFile(new File(getFilesDir(), "progressi.json")); }
+
         /** Lingua scelta nell'app: serve ai messaggi del telefono. */
         @JavascriptInterface
         public void lingua(String k) {

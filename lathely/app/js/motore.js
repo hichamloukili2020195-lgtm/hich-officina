@@ -418,6 +418,7 @@
       else if (foro && assi) forare(w);
       else if (assi || (w.I !== undefined || w.K !== undefined) && (st.g1 === 2 || st.g1 === 3)) {
         const g = st.g1, B = arrivo(w); let nuovo;
+        if (g <= 33) cons.z90 = cons.x90 = cons.r90 = cons.z92 = cons.r92 = undefined;   // un altro G di movimento cancella i valori dei cicli G90, G92, G94
         if (g === 0) { nuovo = rap(B.x, B.z); }
         else if (g === 1) nuovo = lav(B.x, B.z);
         else if (g === 2 || g === 3) {
@@ -430,10 +431,10 @@
         else if (g === 32 || g === 33) { const F = w.F || cons.f32; cons.f32 = F; if (!(F > 0)) throw errore('G32 vuole F, il passo'); const fx = st.f; st.f = F; if (!st.sp) pronto(); nuovo = metti('l', B.x, B.z, { fil: F }); st.f = fx; if (nuovo && Math.abs(nuovo.z1 - nuovo.z0) > F) filetto({ x: B.x, z1: nuovo.z0, z2: B.z, p: F, int: L.internoTipo((ut[st.ut] || {}).tipo), h: 0 }); }
         else if (g === 92) {
           const A = { x: st.x, z: st.z }; if (w.F !== undefined) cons.f92 = w.F; if (w.Z !== undefined || w.W !== undefined) cons.z92 = B.z; const z = cons.z92, F = cons.f92; if (z === undefined) throw errore('G92: manca Z, la fine del filetto');
-          ciclo = 'G92'; if (w.R !== undefined) cons.r92 = w.R; else if (has(92)) cons.r92 = 0; passataFiletto(B.x, z, F, A, F * 0.5, 0, cons.r92); filetto({ x: B.x, z1: A.z, z2: z, p: F, int: B.x > A.x, h: 0 }); ciclo = '';
+          ciclo = 'G92'; if (w.R !== undefined) cons.r92 = w.R; passataFiletto(B.x, z, F, A, F * 0.5, 0, cons.r92 || 0); filetto({ x: B.x, z1: A.z, z2: z, p: F, int: B.x > A.x, h: 0 }); ciclo = '';
         }
         else if (g === 90 || g === 94) {
-          const A = { x: st.x, z: st.z }; ciclo = 'G' + g; if (w.Z !== undefined || w.W !== undefined) cons.z90 = B.z; if (w.X !== undefined || w.U !== undefined) cons.x90 = B.x; const z = cons.z90, x = cons.x90, R = w.R || 0;
+          const A = { x: st.x, z: st.z }; ciclo = 'G' + g; if (w.Z !== undefined || w.W !== undefined) cons.z90 = B.z; if (w.X !== undefined || w.U !== undefined) cons.x90 = B.x; const z = cons.z90, x = cons.x90; if (w.R !== undefined) cons.r90 = w.R; const R = cons.r90 || 0;
           if (z === undefined || x === undefined) throw errore('G' + g + ' vuole X e Z');
           if (g === 90) { rap(x + R, A.z); lav(x, z); lav(A.x, z); rap(A.x, A.z); } else { rap(A.x, z + R); lav(x, z); lav(x, A.z); rap(A.x, A.z); }
           ciclo = '';
@@ -549,11 +550,11 @@
 
   /* ---------- forma dell'utensile: altezza del tagliente sopra la punta, per ogni dz ---------- */
   L.forma = function (u, h) {
-    const f = { da: 0, v: [] }, P = Math.PI / 180;
+    const f = { da: 0, v: [], naso: 1e9 }, P = Math.PI / 180;
     if (u.tipo === 'est' || u.tipo === 'int') {
       const r = u.r, tan = Math.tan((180 - u.kr - u.punta) * P), al = (180 - u.kr - u.punta) * P, corpo = u.tipo === 'int' ? 14 : 22;
       // cerchio di centro (r,r); la retta secondaria e tangente in basso
-      const zt = r + r * Math.sin(al), ht = r - r * Math.cos(al); f.da = 1;
+      const zt = r + r * Math.sin(al), ht = r - r * Math.cos(al); f.da = 1; f.naso = Math.ceil(r / h);   // da qui in poi il tagliente sale soltanto
       for (let i = 1; i * h <= corpo; i++) { const z = i * h; f.v.push(z <= zt ? r - Math.sqrt(Math.max(0, r * r - (r - z) * (r - z))) : ht + (z - zt) * tan); }
     } else if (u.tipo === 'gola' || u.tipo === 'tronca') { f.da = 1; for (let i = 1; i * h < u.w - 1e-9; i++) f.v.push(0); }
     else if (u.tipo === 'filest' || u.tipo === 'filint') { const n = Math.round(3 / h), a = Math.round(1.6 / h); f.da = -a; for (let i = -a; i <= n; i++) f.v.push(Math.max(0, (Math.abs(i * h) - 0.1) / Math.tan(30 * P))); }
@@ -571,7 +572,8 @@
   L.raggioA = (mat, z) => { const i = Math.round(cella(mat, z)); return i < 0 || i >= mat.n ? { e: 0, i: 0 } : { e: mat.est[i], i: mat.int[i] }; };
 
   // toglie materiale con l'utensile nella posizione (x raggio, z). Torna la profondita tolta massima
-  function togli(mat, u, forma, x, z) {
+  // prima: posizione gia lavorata subito prima {c, x}. Andando verso il mandrino senza affondare, il fianco che segue passa dove e gia passato: si guarda solo la punta
+  function togli(mat, u, forma, x, z, prima) {
     const { est, int, n, h } = mat; let max = 0;
     if (u.tipo === 'punta' || u.tipo === 'centro' || u.tipo === 'maschio') {
       if (Math.abs(x) > 0.5) return Math.abs(x) < est[0] && z < mat.zR ? 99 : 0;
@@ -583,11 +585,13 @@
     const c0 = cella(mat, z), v = forma.v, da = forma.da;
     // cella i ha z = zR - i h ; dz = z_i - z ; indice forma j = dz/h (arrotondato)
     const j0 = c0; // i = c0 - j
-    if (u.tipo === 'int' || u.tipo === 'filint') {
-      for (let k = 0; k < v.length; k++) { const i = Math.round(j0 - (da + k)); if (i < 0) break; if (i >= n) continue; const r = x - v[k]; if (r > int[i] + 1e-9 && int[i] < est[i]) { const t = Math.min(r, est[i]) - int[i]; if (t > max) max = t; int[i] = Math.min(r, est[i]); } }
+    const interno = u.tipo === 'int' || u.tipo === 'filint'; if (!interno && x >= mat.d / 2) { if (prima) prima.c = NaN; return 0; }
+    let quanti = v.length; if (prima) { const passo = c0 - prima.c; if (passo >= 0 && (interno ? x <= prima.x : x >= prima.x)) quanti = Math.min(quanti, forma.naso + Math.ceil(passo) + 2); prima.c = c0; prima.x = x; }
+    if (interno) {
+      for (let k = 0; k < quanti; k++) { const i = Math.round(j0 - (da + k)); if (i < 0) break; if (i >= n) continue; const r = x - v[k]; if (r > int[i] + 1e-9 && int[i] < est[i]) { const t = Math.min(r, est[i]) - int[i]; if (t > max) max = t; int[i] = Math.min(r, est[i]); } }
       return max;
     }
-    for (let k = 0; k < v.length; k++) { const i = Math.round(j0 - (da + k)); if (i < 0) break; if (i >= n) continue; const r = x + v[k]; if (r < est[i] - 1e-9 && est[i] > int[i]) { const t = est[i] - Math.max(r, int[i]); if (t > max) max = t; est[i] = Math.max(0, r); if (est[i] <= int[i] + 1e-6 || est[i] < 1e-3) est[i] = 0; } }
+    for (let k = 0; k < quanti; k++) { const i = Math.round(j0 - (da + k)); if (i < 0) break; if (i >= n) continue; const r = x + v[k]; if (r < est[i] - 1e-9 && est[i] > int[i]) { const t = est[i] - Math.max(r, int[i]); if (t > max) max = t; est[i] = Math.max(0, r); if (est[i] <= int[i] + 1e-6 || est[i] < 1e-3) est[i] = 0; } }
     return max;
   }
 
@@ -615,20 +619,25 @@
       const u = ut[m.st.ut], mat = S.mat, e = err(m.st.ut); S.taglio = 0;
       if (m.t === 'e') { if (m.ev === 'filetto' && s1 >= 1) { const o = Object.assign({}, m.fil); mat.filetti = mat.filetti.filter(f => !(f.int === o.int && Math.abs(f.z2 - o.z2) < 1.5 * f.p && Math.abs(f.p - o.p) < 1e-6 && Math.abs(f.x - o.x) < 3)); mat.filetti.push(o); } return; }
       if (m.t === 'd' || !u) return;
-      const l = lung(m), dz = Math.abs(m.z1 - m.z0), p0 = punto(m, s0), h = mat.h; void p0; void dz;
+      const l = lung(m), dz = Math.abs(m.z1 - m.z0), p0 = punto(m, s0), h = mat.h;
       const n = Math.max(1, Math.ceil(l * (s1 - s0) / (h * 0.999))); let max = 0, spessi = 0; const lim = u.r <= 0.4 ? 2.6 : 5.2;
       const ganR = mat.d / 2 + 24, ganZ = -mat.sporg, asse = L.assialeTipo(u.tipo);
       const fo = forma(m.st.ut), vite = u.tipo === 'filest' || u.tipo === 'filint' || u.tipo === 'maschio', esce = m.t === 'r' && dz < 1e-9 && (u.tipo === 'filint' ? m.x1 < m.x0 : m.x1 > m.x0), fil = vite && (m.fil || esce);
-      const vivo = !(Math.min(m.z0, m.z1) + e.z > mat.zR + 0.001);
+      const vivo = !(Math.min(m.z0, m.z1) + e.z > mat.zR + 0.001), prima = { c: NaN, x: 0 };
       const retta = m.t !== 'a', orizz = retta && Math.abs(m.x1 - m.x0) < 1e-9;
-      if (vivo) for (let k = 0; k <= n; k++) {
+      // retta tutta in aria: nessuna cella sotto l'utensile arriva alla quota piu profonda del movimento, non serve scorrerla
+      let aria = false; if (vivo && retta && !asse && n > 2) {
+        const q = punto(m, s1), za = Math.min(p0.z, q.z) + e.z, zb = Math.max(p0.z, q.z) + e.z, dentro = L.internoTipo(u.tipo), xa = Math.min(p0.x, q.x) + e.x, xb = Math.max(p0.x, q.x) + e.x;
+        if (dentro || xa >= ganR || za >= ganZ + 0.2) { const i0 = Math.max(0, Math.floor(cella(mat, zb)) - fo.v.length - Math.abs(fo.da) - 2), i1 = Math.min(mat.n - 1, Math.ceil(cella(mat, za)) + Math.abs(fo.da) + 2); aria = true; for (let i = i0; i <= i1; i++) if (dentro ? xb > mat.int[i] + 1e-9 && mat.est[i] > 0 : xa < mat.est[i] - 1e-9) { aria = false; break; } }
+      }
+      if (vivo && !aria) for (let k = 0; k <= n; k++) {
         let s = s0 + (s1 - s0) * k / n, p = punto(m, s);
         // sulle rette si campiona esattamente sulle celle: il profilo viene giusto
         const zc = p.z + e.z; let x = p.x + e.x, z = zc;
         if (retta && dz > h && !asse) { const i = Math.round(cella(mat, zc)), zg = mat.zR - i * h - e.z, sg = (zg - m.z0) / (m.z1 - m.z0); if (sg >= Math.min(s0, s1) && sg <= s1) { x = punto(m, sg).x + e.x; z = zg + e.z; } else if (k && k < n) continue; }
         else if (m.t === 'a' && !asse && k && k < n) { const zg = mat.zR - Math.round(cella(mat, zc)) * h, q = m.r * m.r - (zg - e.z - m.cz) ** 2; if (q > 0 && Math.abs(p.x - m.cx) > 0.1 * m.r) { x = m.cx + Math.sign(p.x - m.cx) * Math.sqrt(q) + e.x; z = zg; } }
         if (fil) { continue; }
-        const t = togli(mat, u, fo, x, z); if (t > max) max = t; if (t > lim) spessi++;
+        const t = togli(mat, u, fo, x, z, prima); if (t > max) max = t; if (t > lim) spessi++;
         if (!asse && !L.internoTipo(u.tipo) && z < ganZ + 0.2 && x < ganR && k % 8 === 0) al(m, 'Collisione con le ganasce', 'La Z è troppo vicina al mandrino: il pezzo sporge ' + mat.sporg + ' mm.');
       }
       void orizz;

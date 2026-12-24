@@ -2320,5 +2320,16 @@ L.dizionario('tr',{
 "(grezzo Ø{})":"(ham Ø{})",
 "coordinate":"koordinatlar",
 "Codice":"Kod",
-"passate":"paso"
+"passate":"paso",
+"Foglio di lavoro":"İş föyü",
+"I tuoi errori":"Hataların",
+"Le domande sbagliate tornano subito, poi dopo 1, 3 e 7 giorni.":"Yanlış cevaplanan sorular hemen, sonra 1, 3 ve 7 gün sonra geri gelir.",
+"Da rivedere oggi: {}":"Bugün tekrar edilecek: {}",
+"Per oggi hai finito":"Bugünlük bitti",
+"Tornano nei prossimi giorni: {}":"Önümüzdeki günlerde gelecek: {}",
+"Nessun utensile nel programma":"Programda takım yok",
+"Tempo totale: {}":"Toplam süre: {}",
+"Condividi il foglio":"Föyü paylaş",
+"Nessuna domanda sbagliata in attesa.":"Bekleyen yanlış soru yok.",
+"Programmi e dati di taglio sono indicativi: controllali sempre prima di lavorare.":"Programlar ve kesme verileri yol göstericidir: işe başlamadan önce mutlaka kontrol et."
 });

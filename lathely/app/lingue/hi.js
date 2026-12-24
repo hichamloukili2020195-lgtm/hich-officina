@@ -2320,5 +2320,16 @@ L.dizionario('hi',{
 "(grezzo Ø{})":"(कच्चा माल Ø{})",
 "coordinate":"कोऑर्डिनेट नाप",
 "Codice":"कोड",
-"passate":"पास"
+"passate":"पास",
+"Foglio di lavoro":"सेटअप शीट",
+"I tuoi errori":"तुम्हारी गलतियाँ",
+"Le domande sbagliate tornano subito, poi dopo 1, 3 e 7 giorni.":"गलत सवाल तुरंत लौटते हैं, फिर 1, 3 और 7 दिन बाद।",
+"Da rivedere oggi: {}":"आज दोहराने हैं: {}",
+"Per oggi hai finito":"आज का काम पूरा",
+"Tornano nei prossimi giorni: {}":"आने वाले दिनों में लौटेंगे: {}",
+"Nessun utensile nel programma":"प्रोग्राम में कोई टूल नहीं",
+"Tempo totale: {}":"कुल समय: {}",
+"Condividi il foglio":"शीट शेयर करो",
+"Nessuna domanda sbagliata in attesa.":"कोई गलत सवाल बाकी नहीं।",
+"Programmi e dati di taglio sono indicativi: controllali sempre prima di lavorare.":"प्रोग्राम और कटिंग डेटा सिर्फ़ मार्गदर्शक हैं: काम से पहले हमेशा जाँचो।"
 });

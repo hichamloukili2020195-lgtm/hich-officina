@@ -2320,5 +2320,16 @@ L.dizionario('ar',{
 "(grezzo Ø{})":"(خامة Ø{})",
 "coordinate":"إحداثيات",
 "Codice":"كود",
-"passate":"أشواط"
+"passate":"أشواط",
+"Foglio di lavoro":"ورقة العمل",
+"I tuoi errori":"أخطاؤك",
+"Le domande sbagliate tornano subito, poi dopo 1, 3 e 7 giorni.":"الأسئلة التي أخطأت فيها تعود فورًا، ثم بعد 1 و3 و7 أيام.",
+"Da rivedere oggi: {}":"للمراجعة اليوم: {}",
+"Per oggi hai finito":"انتهيت لهذا اليوم",
+"Tornano nei prossimi giorni: {}":"تعود في الأيام القادمة: {}",
+"Nessun utensile nel programma":"لا توجد أدوات في البرنامج",
+"Tempo totale: {}":"الوقت الكلي: {}",
+"Condividi il foglio":"شارك الورقة",
+"Nessuna domanda sbagliata in attesa.":"لا توجد أسئلة خاطئة بانتظارك.",
+"Programmi e dati di taglio sono indicativi: controllali sempre prima di lavorare.":"البرامج وبيانات القطع إرشادية: تحقق منها دائمًا قبل العمل."
 });

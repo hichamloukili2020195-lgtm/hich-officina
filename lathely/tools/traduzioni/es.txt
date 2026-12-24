@@ -2320,3 +2320,14 @@
 795|=
 4041|Código
 4042|pasadas
+4043|Hoja de trabajo
+4044|Tus errores
+4045|Las preguntas falladas vuelven enseguida y luego a los 1, 3 y 7 días.
+4046|Para repasar hoy: {}
+4047|Por hoy has terminado
+4048|Vuelven en los próximos días: {}
+4049|No hay herramientas en el programa
+4050|Tiempo total: {}
+4051|Compartir la hoja
+4052|No hay preguntas falladas pendientes.
+4053|Los programas y datos de corte son orientativos: compruébalos siempre antes de trabajar.

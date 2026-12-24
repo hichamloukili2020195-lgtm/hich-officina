@@ -2320,5 +2320,16 @@ L.dizionario('fr',{
 "(grezzo Ø{})":"(brut Ø{})",
 "coordinate":"coordonnées",
 "Codice":"Code",
-"passate":"passes"
+"passate":"passes",
+"Foglio di lavoro":"Fiche de réglage",
+"I tuoi errori":"Tes erreurs",
+"Le domande sbagliate tornano subito, poi dopo 1, 3 e 7 giorni.":"Les questions ratées reviennent tout de suite, puis après 1, 3 et 7 jours.",
+"Da rivedere oggi: {}":"À revoir aujourd'hui : {}",
+"Per oggi hai finito":"C'est fini pour aujourd'hui",
+"Tornano nei prossimi giorni: {}":"De retour ces prochains jours : {}",
+"Nessun utensile nel programma":"Aucun outil dans le programme",
+"Tempo totale: {}":"Temps total : {}",
+"Condividi il foglio":"Partager la fiche",
+"Nessuna domanda sbagliata in attesa.":"Aucune question ratée en attente.",
+"Programmi e dati di taglio sono indicativi: controllali sempre prima di lavorare.":"Programmes et conditions de coupe sont indicatifs : vérifie-les toujours avant d'usiner."
 });

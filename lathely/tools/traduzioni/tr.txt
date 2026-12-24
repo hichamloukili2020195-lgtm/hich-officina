@@ -2310,3 +2310,14 @@
 4039|(ham Ø{})
 4040|koordinatlar
 4041|Kod
+4043|İş föyü
+4044|Hataların
+4045|Yanlış cevaplanan sorular hemen, sonra 1, 3 ve 7 gün sonra geri gelir.
+4046|Bugün tekrar edilecek: {}
+4047|Bugünlük bitti
+4048|Önümüzdeki günlerde gelecek: {}
+4049|Programda takım yok
+4050|Toplam süre: {}
+4051|Föyü paylaş
+4052|Bekleyen yanlış soru yok.
+4053|Programlar ve kesme verileri yol göstericidir: işe başlamadan önce mutlaka kontrol et.

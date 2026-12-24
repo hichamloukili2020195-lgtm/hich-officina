@@ -2320,5 +2320,16 @@ L.dizionario('en',{
 "(grezzo Ø{})":"(stock Ø{})",
 "coordinate":"coordinates",
 "Codice":"Code",
-"passate":"passes"
+"passate":"passes",
+"Foglio di lavoro":"Setup sheet",
+"I tuoi errori":"Your mistakes",
+"Le domande sbagliate tornano subito, poi dopo 1, 3 e 7 giorni.":"Wrong answers come back right away, then after 1, 3 and 7 days.",
+"Da rivedere oggi: {}":"To review today: {}",
+"Per oggi hai finito":"You're done for today",
+"Tornano nei prossimi giorni: {}":"Coming back in the next few days: {}",
+"Nessun utensile nel programma":"No tools in the program",
+"Tempo totale: {}":"Total time: {}",
+"Condividi il foglio":"Share the sheet",
+"Nessuna domanda sbagliata in attesa.":"No wrong answers waiting.",
+"Programmi e dati di taglio sono indicativi: controllali sempre prima di lavorare.":"Programs and cutting data are indicative: always check them before cutting."
 });

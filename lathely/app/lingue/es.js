@@ -2320,5 +2320,16 @@ L.dizionario('es',{
 "(grezzo Ø{})":"(bruto Ø{})",
 "coordinate":"coordenadas",
 "Codice":"Código",
-"passate":"pasadas"
+"passate":"pasadas",
+"Foglio di lavoro":"Hoja de trabajo",
+"I tuoi errori":"Tus errores",
+"Le domande sbagliate tornano subito, poi dopo 1, 3 e 7 giorni.":"Las preguntas falladas vuelven enseguida y luego a los 1, 3 y 7 días.",
+"Da rivedere oggi: {}":"Para repasar hoy: {}",
+"Per oggi hai finito":"Por hoy has terminado",
+"Tornano nei prossimi giorni: {}":"Vuelven en los próximos días: {}",
+"Nessun utensile nel programma":"No hay herramientas en el programa",
+"Tempo totale: {}":"Tiempo total: {}",
+"Condividi il foglio":"Compartir la hoja",
+"Nessuna domanda sbagliata in attesa.":"No hay preguntas falladas pendientes.",
+"Programmi e dati di taglio sono indicativi: controllali sempre prima di lavorare.":"Los programas y datos de corte son orientativos: compruébalos siempre antes de trabajar."
 });

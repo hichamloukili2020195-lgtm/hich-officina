@@ -1,7 +1,7 @@
 // Lathely - base dell'interfaccia: elementi, memoria, schermate, avvisi, pannelli dal basso
 (function (radice) {
   'use strict';
-  const L = radice.L; L.VERSIONE = '1.1.0';
+  const L = radice.L; L.VERSIONE = '1.2.0';
   /** Crea un elemento: h('div.classe', {attr}, figli...) */
   const h = L.h = function (sel, a, ...figli) {
     const [tag, ...cl] = sel.split('.'), e = document.createElement(tag || 'div'); if (cl.length) e.className = cl.join(' ');
@@ -33,15 +33,20 @@
   L.tondo = (ico, eti, su, c) => h('button.tondo' + (c ? '.' + c : ''), { type: 'button', onclick: su, 'aria-label': eti, title: eti }, L.ico(ico));
 
   /* ---------- memoria ---------- */
-  const CHIAVE = 'lathely-1', FORMA = () => ({ xp: 0, fatte: {}, sfide: {}, cacce: {}, giorni: [], prog: [], pezzo: null, corrente: null, bozze: {}, prefs: { tema: 'auto', suoni: true, vibra: true, vel: 3, d3: false, testo: 'normale', sveglio: false, lingua: '' }, premi: {}, ripasso: { giuste: 0, deboli: {} }, guide: {}, visto: false, palestra: {}, esame: null, torretta: null });
+  const CHIAVE = 'lathely-1', FORMA = () => ({ xp: 0, fatte: {}, sfide: {}, cacce: {}, giorni: [], prog: [], pezzo: null, corrente: null, bozze: {}, prefs: { tema: 'auto', suoni: true, vibra: true, vel: 3, d3: false, testo: 'normale', sveglio: false, lingua: '' }, premi: {}, ripasso: { giuste: 0, deboli: {} }, guide: {}, errori: {}, visto: false, palestra: {}, esame: null, torretta: null });
   const M = L.mem = FORMA();
   function leggi() {
-    let d; try { d = JSON.parse(localStorage.getItem(CHIAVE) || '{}'); } catch (e) { d = {}; } if (!d || typeof d !== 'object') d = {};
+    let d = null; const A = radice.Android; try { d = JSON.parse(localStorage.getItem(CHIAVE) || 'null'); } catch (e) { d = null; }
+    // memoria vuota o rovinata: sul telefono c'e una seconda copia in un file dell'app
+    if ((!d || typeof d !== 'object') && A && A.leggiCopia) try { d = JSON.parse(A.leggiCopia() || 'null'); } catch (e) { d = null; } if (!d || typeof d !== 'object') d = {};
     const f = FORMA(); for (const k in f) { const v = d[k], tipo = Array.isArray(f[k]) ? 'lista' : f[k] === null ? 'libero' : typeof f[k]; const ok = tipo === 'lista' ? Array.isArray(v) : tipo === 'libero' ? v === null || typeof v === 'object' : tipo === 'object' ? v && typeof v === 'object' && !Array.isArray(v) : typeof v === tipo && (tipo !== 'number' || isFinite(v)); M[k] = ok && v !== undefined ? (tipo === 'object' ? Object.assign(f[k], v) : v) : f[k]; }
     M.prog = M.prog.filter(p => p && typeof p.codice === 'string' && p.id); if (M.pezzo && !Array.isArray(M.pezzo.tratti)) M.pezzo = null; if (!(M.prefs.vel >= 1 && M.prefs.vel <= 5)) M.prefs.vel = 3;
   }
   let conto = 0; L.salva = () => { clearTimeout(conto); conto = setTimeout(L.salvaOra, 150); };
-  L.salvaOra = () => { try { localStorage.setItem(CHIAVE, JSON.stringify(M)); } catch (e) { L.avviso('Memoria piena: non riesco a salvare'); } };
+  let fermo = false; L.salvaOra = () => { if (fermo) return; clearTimeout(conto); const t = JSON.stringify(M); try { localStorage.setItem(CHIAVE, t); } catch (e) { L.avviso('Memoria piena: non riesco a salvare'); } try { if (radice.Android && radice.Android.scriviCopia) radice.Android.scriviCopia(t); } catch (e) { /* resta la prima copia */ } };
+  /** Mette al posto dei dati quelli di una copia: da qui in poi niente deve riscrivere quelli vecchi */
+  L.ripristina = d => { clearTimeout(conto); fermo = true; const t = JSON.stringify(d); localStorage.setItem(CHIAVE, t); try { if (radice.Android && radice.Android.scriviCopia) radice.Android.scriviCopia(t); } catch (e) { /* resta la prima copia */ } };
+  if (radice.addEventListener) radice.addEventListener('pagehide', () => L.salvaOra());
   L.azzeraTutto = () => { Object.assign(M, FORMA()); L.salvaOra(); };
   const oggi = L.oggi = d => { d = d || new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
   L.serie = () => { let n = 0; const d = new Date(), s = new Set(M.giorni); if (!s.has(oggi(d))) d.setDate(d.getDate() - 1); while (s.has(oggi(d))) { n++; d.setDate(d.getDate() - 1); } return n; };

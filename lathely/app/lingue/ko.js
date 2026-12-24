@@ -2320,5 +2320,16 @@ L.dizionario('ko',{
 "(grezzo Ø{})":"(소재 Ø{})",
 "coordinate":"좌표",
 "Codice":"코드",
-"passate":"회"
+"passate":"회",
+"Foglio di lavoro":"작업 시트",
+"I tuoi errori":"틀린 문제",
+"Le domande sbagliate tornano subito, poi dopo 1, 3 e 7 giorni.":"틀린 문제는 바로, 그다음 1일, 3일, 7일 뒤에 다시 나옵니다.",
+"Da rivedere oggi: {}":"오늘 복습할 문제: {}",
+"Per oggi hai finito":"오늘은 끝났습니다",
+"Tornano nei prossimi giorni: {}":"며칠 안에 다시 나올 문제: {}",
+"Nessun utensile nel programma":"프로그램에 공구가 없습니다",
+"Tempo totale: {}":"총 시간: {}",
+"Condividi il foglio":"시트 공유",
+"Nessuna domanda sbagliata in attesa.":"기다리는 틀린 문제가 없습니다.",
+"Programmi e dati di taglio sono indicativi: controllali sempre prima di lavorare.":"프로그램과 절삭 조건은 참고용입니다. 가공 전에 반드시 확인하세요."
 });

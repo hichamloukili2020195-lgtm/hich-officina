@@ -200,3 +200,4 @@ calibroOk
 mandrinoT5
 rigaT2
 ico verso {}
+{}-foglio.txt

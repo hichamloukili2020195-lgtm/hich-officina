@@ -2310,3 +2310,14 @@
 4040|Koordinaten
 4041|Code
 4042|Schnitte
+4043|Einrichteblatt
+4044|Deine Fehler
+4045|Falsche Antworten kommen sofort wieder, dann nach 1, 3 und 7 Tagen.
+4046|Heute zu wiederholen: {}
+4047|Für heute fertig
+4048|Kommen in den nächsten Tagen wieder: {}
+4049|Kein Werkzeug im Programm
+4050|Gesamtzeit: {}
+4051|Blatt teilen
+4052|Keine falschen Antworten offen.
+4053|Programme und Schnittdaten sind Richtwerte: vor der Arbeit immer prüfen.

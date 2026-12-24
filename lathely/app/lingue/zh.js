@@ -2320,5 +2320,16 @@ L.dizionario('zh',{
 "(grezzo Ø{})":"（毛坯 Ø{}）",
 "coordinate":"坐标",
 "Codice":"代码",
-"passate":"刀"
+"passate":"刀",
+"Foglio di lavoro":"工艺单",
+"I tuoi errori":"你的错题",
+"Le domande sbagliate tornano subito, poi dopo 1, 3 e 7 giorni.":"答错的题会马上再出现，然后在 1、3、7 天后再出现。",
+"Da rivedere oggi: {}":"今天要复习：{}",
+"Per oggi hai finito":"今天的已完成",
+"Tornano nei prossimi giorni: {}":"接下来几天会再出现：{}",
+"Nessun utensile nel programma":"程序中没有刀具",
+"Tempo totale: {}":"总时间：{}",
+"Condividi il foglio":"分享工艺单",
+"Nessuna domanda sbagliata in attesa.":"没有待复习的错题。",
+"Programmi e dati di taglio sono indicativi: controllali sempre prima di lavorare.":"程序和切削数据仅供参考：加工前务必检查。"
 });

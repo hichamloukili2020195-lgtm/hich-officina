@@ -2320,5 +2320,16 @@ L.dizionario('ru',{
 "(grezzo Ø{})":"(заготовка Ø{})",
 "coordinate":"координаты",
 "Codice":"Код",
-"passate":"проходы"
+"passate":"проходы",
+"Foglio di lavoro":"Карта наладки",
+"I tuoi errori":"Твои ошибки",
+"Le domande sbagliate tornano subito, poi dopo 1, 3 e 7 giorni.":"Вопросы с ошибкой возвращаются сразу, потом через 1, 3 и 7 дней.",
+"Da rivedere oggi: {}":"Повторить сегодня: {}",
+"Per oggi hai finito":"На сегодня всё",
+"Tornano nei prossimi giorni: {}":"Вернутся в ближайшие дни: {}",
+"Nessun utensile nel programma":"В программе нет инструмента",
+"Tempo totale: {}":"Общее время: {}",
+"Condividi il foglio":"Поделиться картой",
+"Nessuna domanda sbagliata in attesa.":"Вопросов с ошибками нет.",
+"Programmi e dati di taglio sono indicativi: controllali sempre prima di lavorare.":"Программы и режимы резания ориентировочные: всегда проверяй их перед работой."
 });

@@ -56,6 +56,17 @@
   L.sostituisci = (codice, q, con) => { let s = '', p = 0; for (const i of L.trova(codice, q)) { s += codice.slice(p, i) + con; p = i + q.length; } return s + codice.slice(p); };
   /** Stelle di una sfida: in quota; senza avvisi; tempo vicino a quello del programma di riferimento */
   L.stelle = function (allarmi, tempo, rif) { if (allarmi.some(a => a.tipo === 'err')) return 0; return 1 + (allarmi.length ? 0 : 1) + (tempo <= rif * 1.25 ? 1 : 0); };
+  /** Foglio di lavoro: per ogni utensile, nell'ordine in cui lavora: giri, avanzamenti, quote toccate e tempo */
+  L.foglioLavoro = function (ris, utensili) {
+    const lista = []; let u = null;
+    for (const m of ris.mov) {
+      const n = m.st && m.st.ut; if (!n) continue; if (!u || u.n !== n) { u = lista.find(q => q.n === n); if (!u) lista.push(u = { n, co: m.st.co, riga: m.riga, ut: utensili[n] || null, tempo: 0, s: null, f: null, x: null, z: null }); } u.tempo += m.dur || 0; if (m.t !== 'l' && m.t !== 'a') continue;
+      const st = m.st, dentro = (k, v) => { u[k] = u[k] ? [Math.min(u[k][0], v), Math.max(u[k][1], v)] : [v, v]; };
+      const giri = x => st.sm === 96 ? Math.min(st.smax || st.limite || 6000, st.limite || 6000, 1000 * st.s / (Math.PI * 2 * Math.max(Math.abs(x), 0.05))) : st.s;
+      for (const [x, z] of [[m.x0, m.z0], [m.x1, m.z1]]) { dentro('s', Math.round(giri(x))); dentro('x', +(2 * x).toFixed(3)); dentro('z', +z.toFixed(3)); } if (st.f > 0) dentro('f', m.fil || st.f);
+    }
+    return lista;
+  };
   L.tempoRif = p => { const g = L.genera(p), s = L.simula(g.codice, { grezzo: p.grezzo, utensili: g.utensili }); return s.tempo || s.ris && s.ris.tempo; };
   if (nodo) module.exports = L;
 })(typeof window !== 'undefined' ? window : globalThis);

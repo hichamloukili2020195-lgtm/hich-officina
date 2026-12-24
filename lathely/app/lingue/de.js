@@ -2320,5 +2320,16 @@ L.dizionario('de',{
 "(grezzo Ø{})":"(Rohteil Ø{})",
 "coordinate":"Koordinaten",
 "Codice":"Code",
-"passate":"Schnitte"
+"passate":"Schnitte",
+"Foglio di lavoro":"Einrichteblatt",
+"I tuoi errori":"Deine Fehler",
+"Le domande sbagliate tornano subito, poi dopo 1, 3 e 7 giorni.":"Falsche Antworten kommen sofort wieder, dann nach 1, 3 und 7 Tagen.",
+"Da rivedere oggi: {}":"Heute zu wiederholen: {}",
+"Per oggi hai finito":"Für heute fertig",
+"Tornano nei prossimi giorni: {}":"Kommen in den nächsten Tagen wieder: {}",
+"Nessun utensile nel programma":"Kein Werkzeug im Programm",
+"Tempo totale: {}":"Gesamtzeit: {}",
+"Condividi il foglio":"Blatt teilen",
+"Nessuna domanda sbagliata in attesa.":"Keine falschen Antworten offen.",
+"Programmi e dati di taglio sono indicativi: controllali sempre prima di lavorare.":"Programme und Schnittdaten sind Richtwerte: vor der Arbeit immer prüfen."
 });

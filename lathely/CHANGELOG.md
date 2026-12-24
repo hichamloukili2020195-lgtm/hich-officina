@@ -1,5 +1,23 @@
 # Lathely: novità
 
+## 1.2.0 - 2026-12-24
+**Nuovo**
+- **I tuoi errori**: le domande sbagliate in lezioni ed esame tornano subito, poi dopo 1, 3 e 7 giorni, finché non le sai. Compaiono nella pagina Impara solo quando ce ne sono da rifare.
+- **Foglio di lavoro** (Editor, Attrezzi): grezzo, utensili nell'ordine, giri, avanzamento, quote toccate e tempi del programma, da leggere o condividere.
+- Seconda copia dei progressi in un file dell'app: se la memoria della pagina si svuota o si rovina, l'app riparte da lì.
+
+**Più veloce**
+- Simulazione circa sei volte più veloce, con gli stessi risultati. Sui telefoni lenti la pagina Sfide non si ferma più e scrivere in un programma lungo resta scorrevole.
+
+**Correzioni**
+- G90, G92 e G94: la conicità R vale anche per le passate dopo, finché non cambia il ciclo.
+- Riprendendo i dati da un file, i dati vecchi non possono più riscriversi sopra.
+- Scritta «Macchina» più grande nella pagina delle posizioni.
+
+**Prove**
+- Il motore è confrontato con un secondo motore indipendente su programmi a caso (`prove/motori.js`).
+- Una prova dei dati salvati falliva ogni tanto per come preparava la pagina, non per l'app: riscritta.
+
 ## 1.1.0 - 2026-12-24
 **Dodici lingue**
 - Oltre all'italiano: inglese, spagnolo, francese, tedesco, turco, russo, arabo (da destra a sinistra), hindi, cinese, giapponese, coreano. Si sceglie al primo avvio o nelle impostazioni; cambiano anche il segno dei decimali, la ricerca, le note dentro i programmi e i messaggi del telefono.

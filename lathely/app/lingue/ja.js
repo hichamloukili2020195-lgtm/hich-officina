@@ -2320,5 +2320,16 @@ L.dizionario('ja',{
 "(grezzo Ø{})":"（素材 Ø{}）",
 "coordinate":"座標値",
 "Codice":"コード",
-"passate":"パス"
+"passate":"パス",
+"Foglio di lavoro":"段取り表",
+"I tuoi errori":"間違えた問題",
+"Le domande sbagliate tornano subito, poi dopo 1, 3 e 7 giorni.":"間違えた問題はすぐに、その後1日、3日、7日後にまた出ます。",
+"Da rivedere oggi: {}":"今日の復習: {}",
+"Per oggi hai finito":"今日の分は終わり",
+"Tornano nei prossimi giorni: {}":"数日中にまた出る問題: {}",
+"Nessun utensile nel programma":"プログラムに工具がありません",
+"Tempo totale: {}":"合計時間: {}",
+"Condividi il foglio":"段取り表を共有",
+"Nessuna domanda sbagliata in attesa.":"待っている問題はありません。",
+"Programmi e dati di taglio sono indicativi: controllali sempre prima di lavorare.":"プログラムと切削条件は目安です。加工前に必ず確認してください。"
 });
