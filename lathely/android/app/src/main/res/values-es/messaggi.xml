@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="salvato">Archivo guardado</string>
+    <string name="non_salvato">Archivo no guardado</string>
+    <string name="nessuna_app">Ninguna app para guardar archivos</string>
+    <string name="condividi">Compartir</string>
+    <string name="non_condiviso">No se ha podido compartir</string>
+</resources>

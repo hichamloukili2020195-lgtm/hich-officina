@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="salvato">文件已保存</string>
+    <string name="non_salvato">文件未保存</string>
+    <string name="nessuna_app">没有可保存文件的应用</string>
+    <string name="condividi">分享</string>
+    <string name="non_condiviso">分享失败</string>
+</resources>

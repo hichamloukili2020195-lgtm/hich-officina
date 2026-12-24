@@ -1,0 +1,50 @@
+# Costruisce l'APK di Lathely quando cambia la sua cartella su main e lo mette nella pagina di download "lathely".
+name: APK Lathely
+
+on:
+  push:
+    branches: [main]
+    paths: ['lathely/**', '.github/workflows/lathely.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      # se le prove falliscono non si costruisce l'APK
+      - name: Prove
+        run: node lathely/prove/tutte.js
+      - name: Costruisci l'APK
+        run: gradle -p lathely/android assembleRelease --no-daemon
+      # solo con la chiave di caricamento nei segreti, come per Hich-Officina
+      - name: Pacchetto per il negozio (AAB)
+        env:
+          FIRMA_KEYSTORE_B64: ${{ secrets.FIRMA_KEYSTORE_B64 }}
+          FIRMA_PASSWORD: ${{ secrets.FIRMA_PASSWORD }}
+          FIRMA_ALIAS: ${{ secrets.FIRMA_ALIAS }}
+        run: |
+          if [ -z "$FIRMA_KEYSTORE_B64" ]; then echo "Nessun segreto: niente pacchetto per il negozio"; exit 0; fi
+          echo "$FIRMA_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/firma.jks"
+          FIRMA_KEYSTORE="$RUNNER_TEMP/firma.jks" FIRMA_ALIAS="${FIRMA_ALIAS:-hich}" gradle -p lathely/android bundleRelease --no-daemon
+          cp lathely/android/app/build/outputs/bundle/release/app-release.aab Lathely.aab
+      - name: Pubblica l'APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp lathely/android/app/build/outputs/apk/release/app-release.apk Lathely.apk
+          V=$(grep -o "L.VERSIONE = '[0-9.]*'" lathely/app/js/app.js | grep -o '[0-9.]\+[0-9]')
+          gh release view lathely >/dev/null 2>&1 || gh release create lathely --latest=false --title "Lathely per Android" --notes "Impara a programmare il tornio."
+          gh release upload lathely Lathely.apk --clobber
+          if [ -f Lathely.aab ]; then gh release upload lathely Lathely.aab --clobber; fi
+          gh release edit lathely --notes "Lathely $V: impara a programmare il tornio a bordo macchina. Scarica Lathely.apk e installalo; gli aggiornamenti si installano sopra e i dati restano."

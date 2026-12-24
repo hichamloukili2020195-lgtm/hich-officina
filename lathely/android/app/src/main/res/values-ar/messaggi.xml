@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="salvato">تم حفظ الملف</string>
+    <string name="non_salvato">لم يُحفظ الملف</string>
+    <string name="nessuna_app">لا يوجد تطبيق لحفظ الملفات</string>
+    <string name="condividi">مشاركة</string>
+    <string name="non_condiviso">تعذرت المشاركة</string>
+</resources>

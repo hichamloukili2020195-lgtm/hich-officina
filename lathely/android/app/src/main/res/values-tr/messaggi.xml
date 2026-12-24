@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="salvato">Dosya kaydedildi</string>
+    <string name="non_salvato">Dosya kaydedilemedi</string>
+    <string name="nessuna_app">Dosya kaydedecek uygulama yok</string>
+    <string name="condividi">Paylaş</string>
+    <string name="non_condiviso">Paylaşılamadı</string>
+</resources>

@@ -1,0 +1,40 @@
+// Lathely per Android: le pagine di ../app (copiate negli asset a ogni costruzione) dentro una WebView. Nessuna libreria.
+plugins { id 'com.android.application' }
+
+def pagine = file('../../app')
+def versione = (new File(pagine, 'js/app.js').text =~ /L\.VERSIONE = '([0-9]+)\.([0-9]+)\.([0-9]+)'/)[0]
+
+android {
+    namespace 'it.hich.lathely'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'it.hich.lathely'
+        minSdk 24
+        targetSdk 36
+        versionCode versione[1].toInteger() * 10000 + versione[2].toInteger() * 100 + versione[3].toInteger()
+        versionName "${versione[1]}.${versione[2]}.${versione[3]}"
+    }
+    signingConfigs {
+        // stessa chiave e stessi segreti di Hich-Officina (FIRMA_*): cambiarla obbliga a disinstallare l'app
+        officina {
+            storeFile file(System.getenv('FIRMA_KEYSTORE') ?: '../../../android/firma/hich-officina.jks')
+            storePassword System.getenv('FIRMA_PASSWORD') ?: 'hichofficina'
+            keyAlias System.getenv('FIRMA_ALIAS') ?: 'hich'
+            keyPassword System.getenv('FIRMA_PASSWORD_CHIAVE') ?: System.getenv('FIRMA_PASSWORD') ?: 'hichofficina'
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.officina
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// le pagine dell'app diventano assets/www
+tasks.register('copiaPagine', Sync) { from pagine; into 'src/main/assets/www' }
+tasks.named('preBuild') { dependsOn 'copiaPagine' }

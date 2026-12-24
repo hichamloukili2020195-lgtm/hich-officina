@@ -6,3 +6,9 @@ android/app/build/
 android/app/src/main/assets/
 android/local.properties
 Hich-Officina.apk
+lathely/android/.gradle/
+lathely/android/build/
+lathely/android/app/build/
+lathely/android/app/src/main/assets/
+lathely/android/local.properties
+Lathely.apk

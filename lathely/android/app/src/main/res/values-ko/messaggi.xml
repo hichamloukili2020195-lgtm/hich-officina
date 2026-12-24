@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="salvato">저장했습니다</string>
+    <string name="non_salvato">저장하지 못했습니다</string>
+    <string name="nessuna_app">파일을 저장할 앱이 없습니다</string>
+    <string name="condividi">공유</string>
+    <string name="non_condiviso">공유하지 못했습니다</string>
+</resources>

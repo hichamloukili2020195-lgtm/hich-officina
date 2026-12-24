@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="salvato">保存しました</string>
+    <string name="non_salvato">保存できませんでした</string>
+    <string name="nessuna_app">保存できるアプリがありません</string>
+    <string name="condividi">共有</string>
+    <string name="non_condiviso">共有できませんでした</string>
+</resources>

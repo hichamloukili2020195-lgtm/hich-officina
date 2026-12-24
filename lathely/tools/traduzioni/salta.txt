@@ -1,0 +1,203 @@
+{}px
+: superato
+: non ancora
+attestato-lathely.png
+mm/min
+kg/m
+PEZZO
+(SFACCIATURA E SGROSSATURA)
+(CENTRO E FORO D{})
+(BARENATURA)
+(FINITURA)
+(GOLE)
+(FILETTATURA)
+(TRONCATURA)
+undefined
+cil
+cono
+arco
+acciaio
+alluminio
+conv
+ottone
+legato
+inox
+faccia
+vc
+cilindro
+passata
+gradini
+interno
+bareno
+foro
+maschio
+filint
+filetto
+tronca
+max
+err
+quiz
+numero
+scrivi
+coord
+tocca
+, sulla faccia.
+passate
+profili
+filetti
+usura
+misure
+tolleranze
+albero
+righe
+errori
+: manca il correttore
+scende
+sale
+, verso il mandrino
+, verso di te
+ghisa
+testo
+prova
+ordina
+vai
+tornio
+: le ganasce che stringono il pezzo.
+: porta gli utensili e li cambia da sola.
+: sostiene i pezzi lunghi.
+corre lungo il pezzo.
+va verso il mandrino,
+se ne allontana.
+è la distanza dal centro.
+si allontana dal pezzo,
+assi
+Mai aprire la porta col mandrino in moto.
+Mai lasciare la chiave nell'autocentrante.
+Niente guanti, maniche larghe o anelli vicino a ciò che gira.
+I trucioli si tolgono con il gancio, mai con le mani.
+sicurezza
+zero
+diametro
+incr
+punto
+vista
+quotecat
+toll
+Maiuscola
+: foro (H7).
+Minuscola
+: albero (g6).
+La lettera dice
+dove
+sta la fascia, il numero quanto è
+larga
+lettere
+centrotoll
+simboli
+corre alla massima velocità: solo in aria.
+avanza alla velocità
+: è lui che taglia.
+: utensile 1 con correttore 1.
+: 1000 giri fissi, mandrino avanti.
+: acqua aperta.
+: chiusa.
+tsm
+rugosita
+inserto
+nose
+: utensile a destra del profilo. Esterno, verso il mandrino.
+: utensile a sinistra. Interno, verso il mandrino.
+correttore
+I millimetri interi: l'ultima tacca prima dello
+del nonio.
+La tacca del nonio che
+coincide
+con una sopra: sono i decimi e i mezzi decimi.
+Somma. Qui 24 + 0,35 =
+Sopra
+la linea i millimetri,
+sotto
+i mezzi millimetri, sul
+tamburo
+i centesimi.
+Qui 12 + 0,5 + 0,28 =
+tampone
+comparatore
+smusso
+ik
+autoc
+U: profondità per passata, sul raggio. R: stacco.
+stacco.
+Ogni 8 mm si ritira e scarica.
+chiude il ciclo.
+è il diametro esterno,
+il passo: quanto avanza la vite in un giro.
+Altezza (vite):
+0,6134 × passo
+Fondo: 20 − 2 × 1,534 =
+P sono tre coppie:
+passate finali,
+uscita (1 passo),
+gradi.
+X: fondo. Z: fine.
+: altezza in micron.
+: prima passata in micron.
+passanonpassa
+: per il grezzo, tengono molto ma segnano.
+ganasce
+sporgenza
+altezza
+ordine
+: scrivi e correggi.
+: esegui il programma.
+: una riga al volo.
+: muovi con i tasti.
+: muovi col volantino.
+pannello
+azzeroz
+azzerox
+primopezzo
+allarme
+gruppi
+truciolo
+Livelli
+: olio delle guide e dell'idraulica, refrigerante.
+Pressioni
+: aria e autocentrante.
+Riscaldamento
+emulsione
+esegue tre volte il programma O0100.
+lo chiude.
+Con le quote incrementali
+mette 50 nella variabile 1. Poi scrivi
+ripete finché la condizione è vera.
+macro
+tempo
+emergenzaOff
+modoREF
+modoMDI
+mandrino
+mandrinoOff
+mandrinoT1
+modoHANDLE
+toccaZ
+misuraZ
+passataX
+esciZ
+calibro
+misuraX
+modoMEM
+singoloOn
+rapidoBasso
+avviato
+primoTaglio
+singoloOff
+fine
+paginaUsura
+usuraGiusta
+pezzoNuovo
+calibroOk
+mandrinoT5
+rigaT2
+ico verso {}
+{}-foglio.txt

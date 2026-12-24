@@ -36,6 +36,8 @@ manuale. Rispondi in modo breve.
 - Le schermate si registrano in `App.schermi`; i campi si costruiscono con `App.modulo`; i dati sono in `App.mem`
   (`localStorage`, chiave `hich-officina-v2`).
 
+- `lathely/` app a parte (Lathely, impara il tornio) con le sue pagine, prove, CHANGELOG e APK: vedi `lathely/README.md`. `lathely/app/comuni/` sono copie di `calcoli.js`, `filetti.js` e `three.min.js`: se cambiano nella radice vanno ricopiate.
+
 ## Prove
 - `node prove/tutte.js` (= `npm test`): sintassi, versione coerente, pagine del sito aggiornate, calcoli (`prove/prove.js`), prova a tappeto
   (`prove/tappeto.js`: migliaia di combinazioni, senza NaN e senza segnalazioni), pezzi a caso (`prove/pezzi.js [quanti] [seme]`:
