@@ -87,8 +87,17 @@
       passi: ['Impostazioni: Macchina in rete, indirizzo, utente, cartella.', 'Nel listato premi "Invia alla macchina": la password si chiede a ogni invio.', 'Per una cartella condivisa usa "Salva in...".'],
       esempio: '', attenzione: 'L\'invio funziona dall\'app Android, con il telefono nella stessa rete della macchina.' },
     { id: 'copia', t: 'Copia di sicurezza', vai: 'impostazioni',
-      passi: ['Impostazioni, Fai la copia: mandala su Drive o per posta.', 'Ripristina: scegli il file, controlla cosa contiene, conferma.', 'L\'app ti ricorda la copia ogni settimana.'],
-      esempio: '', attenzione: 'Programmi, macro, pezzi e utensili stanno solo sul telefono.' }
+      passi: ['Impostazioni, Fai la copia: mandala in un archivio in rete o per posta.', 'Ripristina: scegli il file, controlla cosa contiene, conferma.', 'L\'app ti ricorda la copia ogni settimana.', 'Ogni giorno l\'app tiene anche una copia automatica sul telefono: Impostazioni, Copie automatiche, per tornare indietro.', 'Hai eliminato qualcosa per sbaglio? Premi Annulla nel messaggio in basso.'],
+      esempio: '', attenzione: 'Programmi, macro, pezzi e utensili stanno solo sul telefono.' },
+    { id: 'pronto', t: 'Pronto per la macchina?', vai: 'salvati',
+      passi: ['Apri il programma e premi "Pronto per la macchina?".', 'L\'app controlla errori, utensili della tabella, corse e giri della tua macchina.', 'Spunta le cose da fare a mano: utensili montati, zero preso, prova a vuoto.', 'Se manca qualcosa ti dice cosa.'],
+      esempio: '', attenzione: 'Scrivi le corse e i giri della tua macchina nelle Impostazioni: così il controllo è più preciso.' },
+    { id: 'autoprova', t: 'Controllo dell\'app', vai: 'verifica',
+      passi: ['Impostazioni, Controllo dell\'app.', 'L\'app rifà dei calcoli con risultati già noti e dice se tornano.', 'Mostra anche quanti dati ci sono e quando hai fatto l\'ultima copia.'],
+      esempio: '', attenzione: 'Il controllo riguarda l\'app: il programma va comunque provato a vuoto.' },
+    { id: 'lingua', t: 'Cambiare lingua', vai: 'impostazioni',
+      passi: ['Impostazioni, Lingua: scegli tra 12 lingue, o Automatica per seguire il telefono.', 'I numeri restano 0-9 e i programmi ISO non cambiano.', 'I commenti dei programmi sono sempre senza accenti, così la macchina li legge.'],
+      esempio: '', attenzione: 'Se un testo non è ancora tradotto lo vedi in inglese.' }
   ];
   if (typeof module !== 'undefined' && module.exports) module.exports = GUIDA;
   else radice.GuidaDati = GUIDA;

@@ -547,4 +547,4 @@ O{} sans extension
 L'envoi direct fonctionne depuis l'appli Android (APK) quand le téléphone est sur le même réseau que la machine. Pour un dossier partagé, utilisez « Enregistrer dans... » dans le programme.
 Faire la copie
 Restaurer
-La copie contient programmes, macros, pièces avec photos, outils, matières et réglages. Envoyez-la sur Drive ou par e-mail avec Partager.
+La copie contient programmes, macros, pièces avec photos, outils, matières et réglages. Envoyez-la sur ton espace en ligne ou par e-mail avec Partager.

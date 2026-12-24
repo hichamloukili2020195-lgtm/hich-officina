@@ -1,0 +1,564 @@
+#164
+Arbre de barre Ø{} : Ø{} long {} avec filetage M{}x{} et gorge, Ø{} h{} long {} : dressage, profil, gorge, filetage et tronçonnage.
+Le programme est indicatif : contrôle-le et essaie-le à vide.
+Calculs d'atelier : barre sinus, engrenages, dilatation, puissance
+Calculs, Calculatrice de coupe. Choisis le calcul avec les boutons du haut.
+Barre sinus : écris l'angle et lis la hauteur des cales, ou écris la hauteur et lis l'angle.
+Engrenages et diviseur : module et dents donnent les diamètres, le pas et l'entraxe ; le diviseur donne les tours de manivelle.
+Dilatation thermique : de combien change une pièce de {} °C à la température de travail.
+Puissance et couple : d'après le matériau, la passe et l'avance ; compare avec la machine. Temps d'usinage : longueur, avance et passes.
+Tables, Cônes : Morse, {}:{} et les autres cônes avec le demi-angle pour le chariot.
+Diviseur {}:{} pour {} dents : {} tour et {}/{} de tour ({} trous sur un plateau de {}).
+#165
+Ce sont des estimations : la puissance utilise un effort spécifique de coupe moyen du matériau.
+Calculs d'établi : trois piges, excentrique, vis, barres
+Calculs, Calculatrice de coupe. Choisis le groupe Établi ou Mesure, puis le calcul.
+Filetage sur trois piges : diamètre, pas et mesure lue ; dit si le filetage est bon en 6g et combien il manque.
+Excentrique au mandrin 3 mors : l'épaisseur à mettre sous un mors et ce que doit indiquer le comparateur.
+Hexagone ou carré dans un rond : le rond minimal et la passe pour chaque face.
+Couple de serrage des vis, centre par trois points touchés et débit des barres avec la liste des pièces.
+M20x2,5 avec piges de 1,443 : la bonne mesure 6g est entre 20,328 et 20,498 mm.
+Le couple de serrage est indicatif : celui du fabricant fait foi.
+Logements de vis, clavettes et anneaux élastiques
+#166
+Calculs, Tables et filetages. Choisis Logements de vis, Clavettes ou Anneaux élastiques.
+Logements de vis : touche la vis et lis trou de passage, lamage, fraisure et avant-trou du taraud.
+Clavettes : écris le diamètre de l'arbre. Tu as largeur, profondeur, la cote à lire au pied à coulisse et combien descendre après l'effleurement.
+Anneaux élastiques : sur arbre ou dans un alésage, avec diamètre, largeur et tolérance de la gorge.
+Plus rapide : dans la recherche écris M8, arbre 30, alésage 47 ou clavette 25.
+Arbre Ø25 : clavette 8 x 7, rainure profonde de 4 mm ; du fond au côté opposé on lit 21 mm.
+Ce sont les cotes de série les plus courantes : si le plan dit autre chose, le plan fait foi.
+Position vraie, cales, émulsion, porte-à-faux
+Position vraie (groupe Mesure) : écris les cotes du plan et les cotes mesurées. Dit si le trou est bon et de combien le déplacer.
+Cales (groupe Mesure) : écris la hauteur et choisis le coffret. Tu les trouves aussi sous la barre sinus.
+#167
+Émulsion (groupe Établi) : lecture du réfractomètre et litres dans le bac. Dit combien d'huile et d'eau ajouter.
+Porte-à-faux (groupe Coupe) : combien fléchit la barre ou la fraise et jusqu'où la sortir.
+Trou décalé de 0,03 en X et 0,04 en Y : erreur de position Ø0,1.
+La flexion est une estimation. Pour l'émulsion, la fiche du produit fait foi.
+Dessiner et programmer la fraise au doigt
+Dessine, CAO fraise libre. Choisis l'outil : Profil, Rectangle, Cercle, Trou, Rainure. Glisse du premier au second point, ou touche deux fois.
+Le viseur est au-dessus du doigt et le point se pose quand tu le lèves. Il s'accroche seul aux points, à la grille et aux lignes droites.
+Touche un dessin pour le choisir : écris les cotes, déplace-le avec les flèches de {} / {} / {} mm et ajoute l'usinage (contour, poche, trou, taraud, alésage, rainure).
+Deux doigts : zoom et déplacement. Un appui à deux doigts annule, à trois rétablit. "Plein écran" et "Tourner" donnent toute la place.
+"Montrer le parcours" l'affiche sur le dessin ; "Créer le programme" ouvre le listing, avec la simulation.
+#168
+Plaque {}x{} avec deux trous débouchants Ø{} et une poche : les forets passent après le centrage, la poche avant le contour qui détache la pièce.
+La poche libre ébauche par lignes et finit avec le profil intérieur : la fraise doit couper au centre, sinon il faut percer le point d'entrée.
+Ouvrir un dessin DXF
+Dessine, CAO fraise libre. Descends sous le dessin et appuie sur Importer DXF.
+On lit droites, arcs, cercles, points, polylignes, ellipses, splines et blocs, même répétés, tournés ou en miroir. Les morceaux qui se touchent deviennent un seul profil.
+Au-dessus du panneau reste écrit ce qui n'a pas été lu (cotes, textes) et si le fichier était en pouces. Les calques éteints restent cachés.
+Contrôle deux ou trois cotes, puis touche un profil et ajoute l'usinage.
+Une poche elliptique devient un profil d'arcs à 0,005 mm près : elle s'usine comme les autres, avec la fraise choisie sur le plus petit rayon.
+Si les lignes se touchent presque (moins de 0,5 mm) appuie sur Fermer les profils. Si elles sont plus loin, il manque un morceau du dessin.
+Dessine, Gamme proposée. Choisis Arbre (tour) ou Plaque (fraise).
+#169
+Écris la pièce : brut, fini, diamètres, trous, poches.
+"Proposer la gamme" : usinages dans l'ordre, outils de la table, données du matériau.
+Puis crée le programme, modifie-le dans Séquence ou crée la pièce avec les cotes à contrôler.
+Plaque {}x{}x{} : surfaçage, centrages, forets {} pour M{}, tarauds, poche et contournage.
+Les numéros T absents de la table sont proposés : contrôle-les.
+Contrôler et simuler un programme
+Contrôle, Contrôle et simule. Colle le texte, choisis un fichier ou, dans l'appli Android, "Lire une photo".
+Les lignes corrigées par l'appli sont listées avec les caractères changés en évidence : compare-les avec l'écran, confirme ou corrige dans le champ. Regarde d'abord les lignes "douteuses".
+Programme long : "Ajouter une autre photo" met la suite ; les lignes répétées d'une photo à l'autre ne restent qu'une fois.
+"Contrôle et simule" : erreurs et avertissements ligne par ligne, cotes maximales, outils, temps.
+#170
+Facultatif : brut et brides pour les collisions ; "Simuler" pour voir le parcours, avec le centre fraise pour G{}/G{}.
+Rapide en X Y sous Z{}, G{} sans limite de vitesse, T sans M{}, coupe sans F : tout est signalé avec le numéro de ligne.
+Le contrôle aide, il ne remplace pas l'essai à vide.
+Contrôle, Codes G et M (ou écris le code dans la recherche, par exemple G{}).
+Cherche par code ou par mot (perçage, rayon, origine) ; choisis Fraise ou Tour : certains codes changent de sens (G{}, G{}, G{}, G{}, G{}, G{}, G{}).
+Touche un code : ce qu'il fait, s'il reste actif, comment il s'écrit, les lettres et un exemple. "Simuler l'exemple" l'ouvre dans le simulateur ; "Copier l'exemple" le copie.
+L'étoile met le code dans les Favoris ; la fiche Lettres donne le sens de X, U, I J K, R, Q, P...
+G{} à la fraise : perçage profond avec débourrage, X Y centre, Z fond, R plan d'approche, Q passe ; exemple avec deux trous à simuler.
+Mesurer un angle sur une photo
+Calculs, Angle sur une photo. Prends la photo de la pièce, droite et de près.
+#171
+Glisse les deux lignes : A sur le côté de référence, B sur le côté incliné. Utilise la loupe.
+"Accrocher aux bords" place les lignes sur les vrais bords de la photo.
+Lis l'angle et l'outil : fraise à chanfreiner, queue d'aronde, fraise en V.
+Côté à {} degrés : fraise à chanfreiner avec angle de pointe {} ou queue d'aronde à {}.
+Précision d'environ {}{} degrés : pour un angle précis il faut le rapporteur d'atelier.
+Tolérances et contrôle des cotes
+Tolérances et ajustements : choisis alésage et arbre (ou écris H{}, g{}...).
+Écris la mesure prise : l'appli dit si elle est bonne ou hors tolérance et de combien.
+Dans Pièces : cotes à contrôler avec nominal et tolérance, historique des contrôles.
+Ø{} H{} mesuré {} : bonne, à {} du centre.
+#172
+Corriger l'usure après la mesure
+Calcule, Correcteur d'usure. Choisis ce que tu as mesuré : diamètre, trou, longueur, contour, poche ou profondeur.
+Écris la cote du plan, la tolérance et la mesure trouvée.
+Lis combien ajouter au correcteur et la nouvelle valeur pour la table d'usure.
+Si le cylindre sort conique, écris les deux diamètres et la distance : lis de combien corriger le X final.
+Ø30 h6 mesuré 30,02 : ajoute -0,026 en X et la pièce suivante sort à 29,994.
+Essaie le signe avec une petite correction : certaines machines lisent l'usure au rayon.
+Dans le listing appuie sur Plusieurs pièces, ou ouvre Contrôle, Plusieurs pièces sur la table et choisis le programme d'une pièce.
+À pas fixe : combien de pièces en X et en Y et la distance de l'une à l'autre. On met à zéro seulement la première.
+Ou chacune avec son origine : jusqu'à 6 pièces de G54 à G59, mises à zéro une par une.
+#173
+L'appli fait usiner toutes les pièces à chaque outil avant le changement et contrôle que les coupes sont les mêmes.
+Simule, puis ouvre le programme.
+Une plaque avec 6 outils sur 6 pièces : 6 changements au lieu de 36.
+Étaux et brides doivent rester sous la cote Z indiquée, là où la fraise passe d'une pièce à l'autre.
+Modifier un programme en bloc
+Dans le listing appuie sur Modifier en bloc, ou ouvre Contrôle, Modifier en bloc et choisis le programme.
+Choisis quoi changer : miroir, déplacement du zéro, rotation, vitesse et avances en pourcentage, numéro d'outil, lignes N.
+Regarde le tableau avant et après : l'appli a déjà contrôlé en simulation que les mouvements concordent.
+Pour une autre modification appuie sur Garder et faire une autre modification, ou ouvre le programme.
+Pièce droite et gauche : fais la droite, mets X en miroir et tu as le programme de la gauche.
+#174
+En miroir la fraise travaille à l'envers (avalant et opposition s'échangent) : contrôle la finition.
+Combien coûte une pièce
+Calcule, Coût de la pièce.
+Écris pièces, temps et réglage. Le temps peut venir d'un programme enregistré.
+Choisis le matériau et le brut : le poids se calcule seul, tu mets le prix au kilo.
+Ajoute outils, travaux extérieurs, rebut et marge.
+Le tableau donne le prix par pièce pour 1, 5, 10, 50, 100 et 500 pièces.
+Avec 60 minutes de réglage une seule pièce coûte bien plus que dix : on le voit tout de suite dans le tableau.
+Reprendre au milieu du programme
+Dans le listing appuie sur "Reprendre au milieu", ou Contrôle, Reprendre au milieu et colle le programme.
+#175
+Écris la ligne où tu t'es arrêté (numéro de ligne ou N120) : l'appli trouve le point sûr le plus proche. Ou choisis un outil dans la liste.
+L'appli écrit en-tête, outil, vitesse, origine, G43 et approche, puis le reste du programme à l'identique.
+"Ouvrir le programme" pour l'enregistrer, le simuler ou l'envoyer à la machine.
+Foret cassé au troisième trou : tu changes le foret, choisis T3 et reprends au perçage sans refaire le surfaçage.
+Axe Z en haut, bloc à bloc et rapides bas. Les programmes avec variables ou sauts ne peuvent pas être repris ainsi.
+Vibrations, bavures, outils cassés : quoi essayer
+Calcule, Problèmes et remèdes. Cherche un mot (vibre, bavure, taraud) ou choisis l'usinage.
+Ouvre le problème : les causes sont dans l'ordre, de la plus probable.
+Change une chose à la fois et réessaie.
+Ça vibre dans le coin de la poche : réduis d'abord le pas latéral, puis la vitesse de 10-20%.
+#176
+Compter les pièces et les arêtes
+Archive, Compteur de pièces. Écris les pièces à faire et le temps par pièce.
+Ajoute les outils qui s'usent, avec le nombre de pièces que dure une arête.
+À chaque pièce appuie sur "+1 pièce" : tu vois combien il en reste, le temps et quand changer l'arête.
+Écris ton horaire : tu vois à quelle heure finit la série. Après quelques pièces apparaît aussi le vrai rythme.
+Série de 200 pièces, plaquette qui en fait 40 : l'appli prévient 4 pièces avant et à la quarantième.
+Dessine, Macros CNC. Choisis un modèle ou crée la tienne avec nom, numéro, paramètres et lignes.
+L'appel s'écrit avec G{} P et les lettres des paramètres.
+"Simuler avec ces valeurs" exécute la macro et montre parcours, alarmes et variables.
+G{} P{} Z{}. Q{}. R{}. F{}. = perçage profond avec débourrage de {} jusqu'à {}.
+#177
+Les variables et les codes de palpage dépendent de la machine.
+Pièces, photos et fiche de réglage
+Pièces et réglage, Nouvelle pièce : plan, matériau, brut, origine, bridage, notes.
+Relie les programmes enregistrés, ajoute photos et cotes à contrôler.
+Fiche de réglage : imprimer, PDF ou partager.
+Table d'outils et matériaux
+Table d'outils : numéro T, type, diamètre, longueur, dents.
+Dans les programmes choisis "Depuis la table d'outils" : T, diamètre et dents se remplissent.
+Matériaux : modifie les valeurs ou importe ta table (aussi depuis Hich-CAM).
+Envoyer le programme à la machine
+#282
+Chaque jour l'appli garde aussi une copie automatique sur le téléphone : Réglages, Copies automatiques, pour revenir en arrière.
+Supprimé quelque chose par erreur ? Appuie sur Annuler dans le message en bas.
+Ouvre le programme et appuie sur "Prêt pour la machine ?".
+L'appli contrôle erreurs, outils de la table, courses et vitesse de ta machine.
+Coche ce qui se fait à la main : outils montés, zéro pris, essai à vide.
+S'il manque quelque chose elle te dit quoi.
+Écris les courses et la vitesse de ta machine dans les Réglages : le contrôle est plus précis.
+Réglages, Contrôle de l'appli.
+L'appli refait des calculs aux résultats connus et dit s'ils concordent.
+Montre aussi combien de données il y a et quand tu as fait la dernière copie.
+#283
+Le contrôle concerne l'appli : le programme doit quand même être essayé à vide.
+Changer de langue
+Réglages, Langue : choisis parmi 12 langues, ou Automatique pour suivre le téléphone.
+Les chiffres restent 0-9 et les programmes ISO ne changent pas.
+Les commentaires des programmes sont toujours sans accents, ainsi la machine les lit.
+Si un texte n'est pas encore traduit tu le vois en anglais.
+(version {}.{}) : {} programmes, {} macros, {} pièces, {} outils, {} photos.
+Dedans
+mouvement de travail sans avance F
+O{} · {} lignes
+#284
+O{} · {}{}{} · {} lignes
+parenthèses du commentaire non fermées
+Point {} du profil
+rapide qui descend sous Z{} : contrôle qu'il n'y a pas de matière là
+rapide en X Y sous Z{} : collision possible avec la pièce
+Déplacer
+T sans M{} : l'outil se prépare mais ne change pas
+coupe broche arrêtée : il manque M{} ou M{} (ou le S)
+coupe sous le fond du brut : Z{} pour une épaisseur de {} (on coupe l'étau ou la cale)
+{} outils
+#285
+caractère non compris : {*}
+il manque ]
+ATAN sans [
+il manque ] après ATAN
+je ne comprends pas {*}
+division par zéro
+arc avec R sans mouvement
+rayon R trop petit pour l'arc
+arc avec rayons de début et de fin différents ({} / {})
+cycle sans Z
+#286
+variable système #{} écrite : non simulée
+lettre {*} sans valeur
+valeur non comprise après {*} : {*}
+cycle G{} : la simulation des cycles de tour fait partie de Hich-Officina Pro
+profil du G71 avec gorges : le cycle G71 (type I) ne les vide pas et la simulation les laisse pleines ; pour les vider utilise l'ébauche par passes
+G72 avec un profil non plan : la simulation fait seulement les passes jusqu'à la face la plus haute
+G73 : du point de départ (X{}) au profil il y a {} mm au rayon, mais le déplacement U est {} mm : si le brut est une barre la première passe entre d'environ {} mm. G73 est pour des bruts déjà en forme (fonderie, forge) ; en barre mets U à environ {} ou ébauche avec G71
+boucle infinie : à chaque tour les variables ne changent pas et on ne sort jamais. Je m'arrête.
+trop de blocs exécutés : peut-être une boucle infinie. Je m'arrête.
+affectation non comprise
+#287
+GOTO {} : étiquette N{} introuvable
+IF THEN avec une commande qui n'est pas une affectation
+WHILE DO{} sans END{}
+{*} (ligne {})
+cycle fixe G{} fermé sans G80
+G96 (Vc constante) sans limite de vitesse G50 S... ou G92 S... : près du centre la broche va au maximum
+G{} : déplacement d'origine non simulé
+cycle G{} simulé comme un perçage simple
+cycle G{} écrit d'une façon que je ne simule pas : le parcours manque
+G{} non simulé
+#288
+G65 P{} : le sous-programme O{} n'est pas dans le texte
+M98 P{} : le sous-programme O{} n'est pas dans le texte
+trop d'appels imbriqués
+G{} : retour au point machine, non simulé
+G43 H{} avec l'outil T{} : correcteur d'un autre outil ?
+broche en marche sans vitesse S
+filetage sans pas F
+G31 palpage : simulé comme si le palpeur touchait en fin de course
+coupe {} mm sous le fond du brut : seulement pour les trous débouchants avec la cale libre
+usinage très loin du brut (X{} Y{}) : origine ou cote fausse ?
+#289
+perçage simple
+taraudage
+passe
+Pour {} pièces
+{*} débouchants
+filetage {*}
+centre
+perpendiculaire
+avance
+la passe du cycle G71 est trop petite : plus de {} passes
+#290
+fraisage
+Longueur {} affectée
+Longueur {} mm
+Point {}
+Cote {} juste
+Vitesse de coupe {} m/min
+Avance {} mm/tour
+Avance {} mm/min
+{} tours et {}/{} de tour
+Chanfrein {} sur la pièce
+#291
+La pièce
+Écris la cote
+Segment {}{} : longueur {} mm, angle {} degrés
+Texte {}
+fin de la passe
+Écris les deux diamètres et la distance.
+Le programme utilise des variables ou des sauts : la reprise automatique n'est pas sûre. Reprends à la main au début d'un outil.
+À partir de cette ligne le programme ne repart pas comme l'original : choisis le début de l'outil.
+Dans le programme il n'y a pas G54-G59 : contrôle que la bonne origine est active.
+Le programme n'utilise pas G43 : contrôle la longueur de l'outil.
+#292
+Les trois points sont sur la même ligne : touches-en un plus loin.
+Le diamètre devient négatif : contrôle le diamètre du palpeur.
+Écris la longueur de la barre.
+Ligne non comprise : "{*}". Écris longueur x quantité, par exemple 120 x 8.
+La pièce de {} mm ne tient pas dans la barre (utiles {} mm).
+Trop de pièces : 3000 au maximum.
+Une longueur est nulle.
+Écris les pièces, une par ligne : longueur x quantité.
+Le pas latéral est plus grand que la fraise.
+La crête voulue est plus grande que le rayon.
+#293
+Ligne non comprise : "{*}". Écris par exemple 50 ±0,1 ou -20 h9.
+Écris au moins deux cotes, une par ligne.
+Une mesure n'est pas un nombre : sépare-les par un espace ou une par ligne.
+Écris au moins 5 mesures (mieux 25 ou plus).
+Écris la tolérance : H7, ±0,05 ou +0,1 -0,05.
+Filetage G {}/{} : plaquette avec profil à {}°.
+Filetage M{}
+filetage M{}
+filetage M{} · gorge {}
+Filetage M{}x{}
+#294
+Filetage M{}x{} T{}
+filetage M{}x{} · gorge {}
+filetage M{}x{} · gorge {} · C{}
+Filetage : {}/{}{} UNF
+Trou dans l'axe
+Trou dans l'axe Ø{}
+Ébauche
+Ébauche et finition du profil
+T{} ébauche et finition
+Moletage
+#295
+Foret HSS Ø{} pour M{}x{} ({} trous)
+Foret HSS Ø{} pour M{}x{} ({} trous) T{}
+Foret HSS Ø{} pour Ø{} ({} trous)
+Foret HSS Ø{} pour Ø{} ({} trous) T{}
+Trou dans l'axe Ø{} {*}
+Chanfrein C{} et tronçonnage
+Le matériau n'a pas de données de tournage.
+Les diamètres diminuent vers le mandrin (Ø{} après Ø{}) : la pièce se fait en deux prises. Écris ici seulement le côté à usiner en premier, depuis le bout.
+Tolérance "{*}" sur Ø{} non comprise : on fait au nominal.
+Tolérance "{*}" sur Ø{} non comprise : au nominal.
+#296
+Choisis le matériau.
+Écris les cotes de la pièce finie.
+Groupe de trous {} sans positions : sauté.
+M{}x{} ({} trous)
+Ø{} {*} ({} trous)
+Ø{} ({} trous)
+Trou Ø{} : aucun foret de ce diamètre dans la table, on le fait à la fraise en hélice.
+Trou Ø{} à la fraise {} D{}
+Chanfrein {}x45° {*}
+Chanfrein {}x45°
+#297
+Trou Ø{} : le chanfrein C{} est plus grand que la fraise à chanfreiner, fais-le comme poche ronde avec chanfrein.
+Foret à plaquettes Ø{} pour {*}
+Foret HSS Ø{} pour {*}
+Outils introuvables dans la table : numéros proposés {*}, à contrôler.
+Ø{} : laissé {} mm au diamètre pour la rectification (tourné à Ø{}).
+Le moletage se fait seulement sur les cylindres : sauté sur la ligne {}.
+Moletage sur Ø{} : le diamètre augmente d'environ {} mm ; essaie sur une pièce de rebut.
+Le filetage {*} finit contre un épaulement sans gorge de dégagement.
+Filetage {*} : conique 1:16, de Ø{} au bout à Ø{}. Contrôle le diamètre au plan de jauge avec le calibre à filetage.
+Filetage {*} : plaquette avec profil à {}°.
+#298
+croisé
+droit
+{} trous M{}
+{} trous Ø{}
+filetage M{*}
+filetage M{*} · {*}
+Filetage : {*}
+Filetage {*} : il n'y a pas la place pour l'entrée de l'outil. Juste avant il faut un tronçon plus petit que Ø{}, long d'au moins {} mm (par exemple une gorge) ; ou fais le filetage du côté B.
+Filetage {*} : le Ø{} devant est plus gros que le noyau (Ø{}), donc le filetage part du bout et marque aussi ce tronçon. S'il doit rester lisse, mets avant le filetage une gorge ou un diamètre plus petit.
+Ø{} {*} se finit à Ø{} : le brut Ø{} ne suffit pas, il faut plus gros.
+#299
+Ø{} se finit à Ø{} : le brut Ø{} ne suffit pas, il faut plus gros.
+Le diamètre redevient plus petit vers le mandrin : l'ébauche est par passes, car le cycle G71 de base n'y entre pas.
+Poche Ø{} D{}
+. Descente en hélice ({}°) depuis le centre, cercles vers l'extérieur, sortie au centre.
+Rainure {}
+Distance
+La phase {} (Taraudage T{}) vient avant son avant-trou (phase {}).
+Cotes {}x{}
+Point {} : segment {}{}, longueur {} mm
+passe à {*}, avance {} mm/tour
+#300
+Alésage
+Profils non disponibles.
+Il manque l'avance.
+Il manque la profondeur.
+Il manque la vitesse.
+Il manque le diamètre de la fraise.
+Il manque surépaisseur et profondeur de passe.
+Contour extérieur avec origine au coin en bas à gauche, fraisage en avalant. Arêtes vives.
+Il manque les cotes de la poche.
+La fraise est trop grande pour la poche.
+#301
+Taraudage : avance = pas x tours. Sur certaines machines il faut le taraudage rigide avant le cycle.
+La poche a besoin d'au moins trois points.
+1 îlot épargné dans la poche.
+{} îlots épargnés dans la poche.
+{} lignes par niveau plus un tour le long des parois, pas latéral {} mm, à {} mm des parois. Le reste est enlevé par la finition du profil.
+Descente en rampe de 3° dans les lignes longues ; dans les courtes la descente est droite (la fraise doit couper au centre).
+Il manque la profondeur de gravure.
+Il n'y a rien à graver.
+Il manque les diamètres de la poche et de la fraise.
+Il manque profondeur et passe.
+#302
+Descente en hélice (3°) depuis le centre, cercles vers l'extérieur, sortie au centre.
+Il manque les points de la rainure, la largeur et la fraise.
+La rainure est plus étroite que la fraise.
+Les deux centres de la rainure coïncident : c'est un trou, utilise la poche ronde.
+Il manque diamètre, pas, longueur du filetage et fraise.
+La fraise (D{}) n'entre pas dans l'avant-trou D{}.
+Fraise trop grande pour le filetage.
+Filetage M{}x{} {*} à droite, {} passes radiales, {} tours d'hélice. Fraise à un profil au pas {} ; centre au rayon {} : corrige avec le rayon dans le correcteur si besoin.
+Chanfrein d'entrée
+La phase {} ({*}) vient avant son avant-trou (phase {}).
+#303
+La séquence est vide : ajoute les usinages.
+Mets Z en haut, arrête broche et arrosage, change l'outil et appelle la correction de longueur.
+Numéro d'outil
+La lettre {*} est utilisée deux fois.
+extrémité
+{} tours par niveau, descente en rampe de 3°. Rayon dans les coins = {} (avec arcs).
+Rayon dans les coins = {} (avec arcs).
+Trop de trous : {} au maximum dans un usinage.
+Reprise : on passe seulement là où la fraise D{} n'arrivait pas.
+Rien à reprendre.
+#304
+Rainure {} D{}
+{} passes en Z, {} tronçons
+Rainure {} D{} T{}
+. Cycles fixes G{} (ébauche) et G{} (finition) avec le profil de N{} à N{}. {} passes d'ébauche. Finition avec G{} : dans le correcteur le rayon de bec et son quadrant.
+. {} passes d'ébauche. Finition avec G{} : dans le correcteur le rayon de bec et son quadrant.
+. {} passes jusqu'à Z{}, la pointe dépasse le centre de {} mm.
+Par passes
+Cycles fixes G{} (ébauche) et G{} (finition) avec le profil de N{} à N{}. {} passes d'ébauche. Finition avec G{} : dans le correcteur le rayon de bec et son quadrant.
+Gorge intérieure
+Le profil
+#305
+Pas du taraud
+Profondeur de la gorge
+Z de la coupe
+passe à {*}, pas {} mm
+passe à {*} jusqu'à {*}
+passe à {*}
+Gorge intérieure Ø{} large de {}
+Il manque le diamètre du brut.
+Il manque la vitesse maximale.
+Le profil a des gorges : l'ébauche les vide par poches, un niveau à la fois (la lame doit entrer dans la gorge : contrôle qu'elle est plus étroite).
+#306
+ATTENTION : le profil a des gorges et le cycle G71 (type I) ne les vide pas : la finition les ferait en une seule passe. Choisis "Par passes" (il les vide) ou fais les gorges à part.
+ATTENTION : le profil a des contre-dépouilles : l'ébauche ne les vide pas et la finition les ferait en une seule passe. Enlève-les du profil et fais la gorge à part.
+Cycles fixes G71 (ébauche) et G70 (finition) avec le profil de N100 à N200.
+{} passes d'ébauche. Finition avec G42 : dans le correcteur le rayon de bec et son quadrant.
+Le diamètre fini doit être plus petit que le brut.
+Il manque la profondeur de passe.
+Il manque vitesse de coupe et avance.
+Chanfrein trop grand pour le diamètre.
+Il manque surépaisseur et profondeur.
+Cycle fixe G72 (ébauche frontale) avec la face de N100 à N200.
+#307
+{} passes jusqu'à Z0, la pointe dépasse le centre de 0.4 mm.
+Le diamètre du fond doit être plus petit que le brut.
+Il manque la largeur de la gorge et de l'outil.
+L'outil est plus large que la gorge.
+Le Z de la gorge doit être 0 ou négatif.
+Cycle fixe G75 (P et Q en millièmes de mm).
+Il manque le diamètre à moleter.
+Le tronçon à moleter a une longueur nulle.
+Il manque les tours par minute.
+Moletage {*} pas {} : entre à Ø{} et va de Z{} à Z{}. Le diamètre du moletage augmente : tourne le cylindre un peu en dessous et essaie sur une pièce de rebut.
+#308
+Cycle fixe G76 (P et Q en millièmes de mm, une passe de finition, angle {}°).
+Trapézoïdal
+Métrique
+Trapézoïdal : plaquette avec profil à 30°, passes légères ; pour les grands pas mieux vaut entrer par le flanc.
+Le diamètre fini doit être plus grand que l'avant-trou.
+{} passes intérieures. Contrôle que la barre entre dans l'avant-trou et que la queue ne touche pas.
+Il manque le trou de départ et la profondeur de passe.
+{} passes intérieures et finition du profil avec G41. Contrôle que la barre entre dans le trou et que la queue ne touche pas le fond.
+Il manque le diamètre du foret et la profondeur.
+Cycle fixe G74 (Q en millièmes de mm).
+#309
+{} débourrages jusqu'à Z{} (profondeur de la pointe, cône compris).
+Il manque le pas du taraud.
+Taraud dans l'axe avec {*} et inversion M4 : il faut un porte-taraud compensé. Avance = pas {} mm/tour.
+Le diamètre extérieur de la gorge doit être plus grand que l'intérieur.
+Il manque la profondeur de la gorge et la largeur de la lame.
+La lame ({} mm) est plus large que la gorge ({} mm).
+Cycle fixe G74 pour la gorge frontale (P et Q en millièmes de mm).
+Gorge frontale de Ø{} à Ø{}, profonde de {} : {} plongées. Il faut une lame pour gorges frontales avec un rayon adapté aux diamètres.
+Le fond de la gorge intérieure doit être plus grand que le trou.
+Largeur de la gorge et de la lame non valables.
+#310
+La gorge intérieure doit être dans le trou (Z négatif).
+Cycle fixe G75 pour la gorge intérieure.
+Gorge intérieure Ø{} large de {} à Z{} (flanc DROIT de la lame). Contrôle que la lame entre dans le trou Ø{}.
+Diamètre trop petit pour fileter à l'intérieur.
+Cycle fixe G76 intérieur (P et Q en millièmes de mm, angle {}°).
+{*}on part du noyau D1 {} jusqu'au diamètre {} (conique, Ø{} au fond), {} passes + 1 à vide.
+{*}on part du noyau D1 {} jusqu'au diamètre {}, {} passes + 1 à vide.
+on part du noyau D1 {} jusqu'au diamètre {} (conique, Ø{} au fond), {} passes + 1 à vide.
+on part du noyau D1 {} jusqu'au diamètre {}, {} passes + 1 à vide.
+Il manque la largeur de la lame.
+#311
+Le Z de la coupe doit être 0 ou négatif.
+Le diamètre final doit être plus petit que le brut.
+Chanfrein {}x45° sur la pièce avant de tronçonner (avec l'arête droite de la lame).
+Cycle fixe G75 pour le tronçonnage (P en millièmes de mm).
+Tronçonnage à Z{} (flanc DROIT de la lame), débourrages de {} mm au rayon jusqu'à D{}. Près du centre la vitesse arrive au maximum : garde une limite basse.
+diamètre du fond
+Trop de passes de filetage : {} au maximum.
+Centrage à Z{}
+Degrés disponibles : de IT{} à IT{}.
+Plaquette de tour
+#312
+{} matériaux
+Foret en acier rapide au cobalt, fn pour D10 adapté au diamètre
+Grande avance : passe basse et avance grande, seulement avec machine et bridage rigides
+Fraise à plaquettes : compte les plaquettes comme dents
+Finition à la plaquette
+Avance = pas x tours
+Vc du tournage x0,6, avance x0,3
+Vc du tournage x{}, avance x{}
+Vc du tournage x{}, avance x{}.
+Première passe sous la croûte de fonderie.
+#313
+Outils affûtés, émulsion à haute pression.
+Les copeaux fins peuvent prendre feu : garde la machine propre.
+Acier pour travail à froid recuit : mêmes valeurs que le X153CrMoV12.
+Lubrification abondante ou brouillard ; fraise à 2-3 dents polie.
+Laiton de décolletage : à sec ou avec peu d'émulsion ; forets à angle de coupe réduit.
+Acier doux S235/Fe360 : attention au copeau qui colle, utilise l'émulsion.
+Acier traité (42CrMo4, 39NiCrMo3) : moins de profondeur, émulsion abondante.
+Seulement carbure avec revêtement TiAlN, profondeur et pas latéral petits. Perçage et taraudage déconseillés : mieux vaut l'électroérosion ou percer avant la trempe.
+Durcissement par précipitation : valeurs pour état mis en solution.
+Duplex : efforts de coupe élevés, montage rigide et arrosage abondant.
+#314
+Seulement carbure (mieux céramique pour ébaucher), arrosage à haute pression, usure rapide : change tôt les plaquettes.
+Acier pour travail à froid recuit : mêmes valeurs que le X153CrMoV12. Compare-les avec la fiche de ton fournisseur.
+Évite l'échauffement : air comprimé ou peu de liquide, outils bien affûtés.
+Vc du foret carbure, fn pour D10 adapté au diamètre
+Vc du foret à plaquettes
+Pas de données pour le foret à plaquettes : celles du foret carbure
+fn adapté à la racine du diamètre
+Vc du foret, avance x0,5
+Vc du foret, avance x0,7
+Ébauche à la plaquette
+#315
+fz sur le filetage
+Le matériau numéro {} n'a pas de nom.
+{*} : il manque la Vc ou le fz de la fraise.
+Le matériau {*} apparaît deux fois.
+Diamètre de 0 à 500 mm.
+Zones disponibles : alésages {*}, arbres {*}.
+Programme trop long : trop de passes ou de mouvements. Contrôle les cotes, la profondeur de passe et le nombre de trous.
+Il manque une cote dans cet usinage : remplis les champs vides.
+{*}, lamage Ø{} prof. {*}
+Aucun anneau de série pour ce diamètre. Les plus proches : {} et {} mm.
+#316
+La table va de {} à {} mm.
+L'axe mesuré est plus grand que le maximum : il est déjà hors tolérance.
+Le trou mesuré est plus petit que le minimum : il est déjà hors tolérance.
+300 mm au maximum.
+Avec ce coffret je ne trouve pas de combinaison : essaie un autre coffret.
+La lecture multipliée par le facteur dépasse 100% : contrôle les nombres.
+La concentration voulue est trop élevée.
+Le bac plein contient moins de litres qu'il n'y en a maintenant.
+Vrai rythme
+Clavette {} x {}
+#317
+Rayon {}
+Vc {} · F{} mm/tour
+Outil {}
+Outil {} ({*})
+Arrête la broche
+fond du trou
+Aucune
+Dans {} jours
+{} erreurs et {} avertissements
+{} erreurs et {} avertissement
+#318
+aucun
+Le langage "{*}" est seulement pour la fraise.
+Les macros restent en ISO : le post traduit les programmes générés par l'appli.
+Lignes du début non insérées : dans le programme il manque la ligne du numéro (O....).
+Lignes de fin non insérées : dans le programme il n'y a pas M30.
+G86 traduit avec CYCLE85 (sortie en avance).
+G73 traduit avec le cycle 200 (évacuation complète du copeau).
+plan R {}
+plan R {}, F {}
+Dans le programme ISO il manque un nombre ({*}) : impossible de traduire. Dessous reste le programme ISO.
+#319
+Les cycles fixes du tour (G70-G76) n'existent pas dans ce langage : refais le programme en choisissant "Passes écrites une par une". Dessous reste le programme ISO.
+Ligne impossible à traduire dans ce langage : {*}. Dessous reste le programme ISO.

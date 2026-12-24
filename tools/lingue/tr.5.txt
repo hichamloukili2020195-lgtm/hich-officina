@@ -3,7 +3,7 @@ Ayarlar: Ağdaki tezgah, adres, kullanıcı, klasör.
 Listede "Tezgaha gönder" e bas: parola her gönderimde sorulur.
 Paylaşılan klasör için "Şuraya kaydet..." kullan.
 Gönderim Android uygulamasından, telefon tezgahla aynı ağdayken çalışır.
-Ayarlar, Yedek al: Drive a veya e-postayla gönder.
+Ayarlar, Yedek al: bulut depona veya e-postayla gönder.
 Geri yükle: dosyayı seç, içindekine bak, onayla.
 Uygulama yedeği her hafta hatırlatır.
 Programlar, makrolar, parçalar ve takımlar yalnız telefondadır.

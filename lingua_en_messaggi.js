@@ -2,6 +2,28 @@
 // Stesse regole di lingua_en.js ({} = un numero, {*} = un pezzo di testo tradotto a sua volta).
 (function (r) {
   const D = {
+  // ----- 2.74: guida -----
+  "Ogni giorno l'app tiene anche una copia automatica sul telefono: Impostazioni, Copie automatiche, per tornare indietro.": "Every day the app also keeps an automatic copy on the phone: Settings, Automatic copies, to go back.",
+  "Hai eliminato qualcosa per sbaglio? Premi Annulla nel messaggio in basso.": "Deleted something by mistake? Press Undo in the message at the bottom.",
+  "Apri il programma e premi \"Pronto per la macchina?\".": "Open the program and press \"Ready for the machine?\".",
+  "L'app controlla errori, utensili della tabella, corse e giri della tua macchina.": "The app checks errors, table tools, travels and speed of your machine.",
+  "Spunta le cose da fare a mano: utensili montati, zero preso, prova a vuoto.": "Tick the things to do by hand: tools fitted, zero set, dry run.",
+  "Se manca qualcosa ti dice cosa.": "If something is missing it tells you what.",
+  "Scrivi le corse e i giri della tua macchina nelle Impostazioni: così il controllo è più preciso.": "Enter the travels and speed of your machine in Settings: the check becomes more accurate.",
+  "Impostazioni, Controllo dell'app.": "Settings, App check.",
+  "L'app rifà dei calcoli con risultati già noti e dice se tornano.": "The app repeats calculations with known results and says whether they match.",
+  "Mostra anche quanti dati ci sono e quando hai fatto l'ultima copia.": "It also shows how much data there is and when you made the last backup.",
+  "Il controllo riguarda l'app: il programma va comunque provato a vuoto.": "The check is about the app: the program must still be tried in a dry run.",
+  "Cambiare lingua": "Changing language",
+  "Impostazioni, Lingua: scegli tra 12 lingue, o Automatica per seguire il telefono.": "Settings, Language: choose among 12 languages, or Automatic to follow the phone.",
+  "I numeri restano 0-9 e i programmi ISO non cambiano.": "Digits stay 0-9 and ISO programs do not change.",
+  "I commenti dei programmi sono sempre senza accenti, così la macchina li legge.": "Program comments never have accents, so the machine can read them.",
+  "Se un testo non è ancora tradotto lo vedi in inglese.": "If a text is not translated yet you see it in English.",
+  // ----- 2.74: lingue -----
+  "passo {} di {}": "step {} of {}",
+  "Una misura è troppo grande ({*}): controlla gli zeri e la virgola.": "A dimension is too large ({*}): check the zeros and the decimal point.",
+  "es. h6 o ±0,02": "e.g. h6 or ±0.02",
+  "es. 192.168.1.50": "e.g. 192.168.1.50",
   // ----- copie automatiche, controllo dell'app, pronto per la macchina, dati insoliti -----
   "Prima del ripristino del {*}": "Before the restore of {*}",
   "Copia del {*}": "Copy of {*}",

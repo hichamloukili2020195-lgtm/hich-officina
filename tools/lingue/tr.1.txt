@@ -547,4 +547,4 @@ O{} uzantısız
 Doğrudan gönderme, telefon tezgahla aynı ağdayken Android uygulamasından (APK) çalışır. Paylaşılan klasör için programda "Şuraya kaydet..." kullan.
 Kopya al
 Geri yükle
-Kopya; programları, makroları, fotoğraflı parçaları, takımları, malzemeleri ve ayarları içerir. Paylaş ile Drive'a veya e-postayla gönder.
+Kopya; programları, makroları, fotoğraflı parçaları, takımları, malzemeleri ve ayarları içerir. Paylaş ile bulut depona veya e-postayla gönder.

@@ -547,4 +547,4 @@ O{} sin extensión
 El envío directo funciona desde la app Android (APK) cuando el teléfono está en la misma red que la máquina. Para una carpeta compartida usa "Guardar en..." en el programa.
 Hacer la copia
 Restaurar
-La copia contiene programas, macros, piezas con fotos, herramientas, materiales y ajustes. Envíala a Drive o por correo con Compartir.
+La copia contiene programas, macros, piezas con fotos, herramientas, materiales y ajustes. Envíala a tu archivo en la nube o por correo con Compartir.

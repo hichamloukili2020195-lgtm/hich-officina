@@ -3,7 +3,7 @@ Réglages : Machine en réseau, adresse, utilisateur, dossier.
 Dans le listing appuie sur "Envoyer à la machine" : le mot de passe est demandé à chaque envoi.
 Pour un dossier partagé utilise "Enregistrer dans...".
 L'envoi fonctionne depuis l'appli Android, avec le téléphone sur le même réseau que la machine.
-Réglages, Faire la copie : envoie-la sur Drive ou par mail.
+Réglages, Faire la copie : envoie-la sur ton espace en ligne ou par mail.
 Restaurer : choisis le fichier, regarde ce qu'il contient, confirme.
 L'appli te rappelle la copie chaque semaine.
 Programmes, macros, pièces et outils sont seulement sur le téléphone.

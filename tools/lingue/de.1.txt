@@ -547,4 +547,4 @@ O{} ohne Endung
 Das direkte Senden geht mit der Android-App (APK), wenn das Telefon im selben Netz wie die Maschine ist. Für einen freigegebenen Ordner „Speichern in...“ im Programm verwenden.
 Kopie erstellen
 Wiederherstellen
-Die Kopie enthält Programme, Makros, Teile mit Fotos, Werkzeuge, Werkstoffe und Einstellungen. Über Teilen an Drive oder per E-Mail senden.
+Die Kopie enthält Programme, Makros, Teile mit Fotos, Werkzeuge, Werkstoffe und Einstellungen. Über Teilen an deinen Online-Speicher oder per E-Mail senden.

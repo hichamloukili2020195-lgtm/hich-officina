@@ -1,0 +1,564 @@
+#164
+Çubuktan mil Ø{}: Ø{} boy {}, M{}x{} diş ve kanal, Ø{} h{} boy {}: alın, profil, kanal, diş ve kesme.
+Program yol göstericidir: kontrol et ve boşta dene.
+Atölye hesapları: sinüs çubuğu, dişliler, genleşme, güç
+Hesaplar, Kesme hesaplayıcı. Hesabı üstteki tuşlardan seç.
+Sinüs çubuğu: açıyı yaz mastar yüksekliğini oku, ya da yüksekliği yaz açıyı oku.
+Dişliler ve divizör: modül ve diş sayısı çapları, adımı ve eksen aralığını verir; divizör kol turlarını söyler.
+Isıl genleşme: {} °C deki parça çalışma sıcaklığında ne kadar değişir.
+Güç ve tork: malzeme, paso ve ilerlemeden; tezgahla karşılaştır. İşleme süresi: boy, ilerleme ve pasolar.
+Tablolar, Konikler: Morse, {}:{} ve diğer konikler, siper için yarım açıyla.
+{3} diş için divizör {1}:{2}: {4} tur ve {5}/{6} tur ({8} delikli diskte {7} delik).
+#165
+Bunlar tahmindir: güç, malzemenin ortalama özgül kesme kuvvetini kullanır.
+Tezgah başı hesapları: üç tel, eksantrik, vidalar, çubuklar
+Hesaplar, Kesme hesaplayıcı. Tezgah veya Ölçü grubunu, sonra hesabı seç.
+Üç telle diş: çap, hatve ve okunan ölçü; dişin 6g de iyi olup olmadığını ve ne kadar kaldığını söyler.
+3 ayaklı aynada eksantrik: bir ayağın altına konacak kalınlık ve komparatörün göstereceği değer.
+Yuvarlaktan altıgen veya kare: en küçük yuvarlak ve her yüz için paso.
+Vida sıkma torku, dokunulan üç noktadan merkez ve parça listesiyle çubuk kesimi.
+1,443 tel ile M20x2,5: 6g için iyi ölçü 20,328 ile 20,498 mm arasıdır.
+Sıkma torku yol göstericidir: üreticinin değeri geçerlidir.
+Vida yuvaları, kamalar ve segmanlar
+#166
+Hesaplar, Tablolar ve dişler. Vida yuvaları, Kamalar veya Segmanlar ı seç.
+Vida yuvaları: vidaya dokun; geçiş deliğini, havşaları ve kılavuz ön deliğini oku.
+Kamalar: mil çapını yaz. Genişlik, derinlik, kumpasla okunacak ölçü ve dokunduktan sonra inilecek miktar çıkar.
+Segmanlar: mil üstünde veya delikte; kanalın çapı, genişliği ve toleransı.
+Daha hızlı: aramaya M8, mil 30, delik 47 veya kama 25 yaz.
+Mil Ø25: kama 8 x 7, kanal 4 mm derin; kanal dibinden karşı tarafa 21 mm okunur.
+En yaygın standart ölçülerdir: resim başka diyorsa resim geçerlidir.
+Gerçek konum, mastarlar, emülsiyon, çıkıntı
+Gerçek konum (Ölçü grubu): resim ölçülerini ve ölçülenleri yaz. Deliğin iyi olup olmadığını ve ne kadar kaydırılacağını söyler.
+Mastarlar (Ölçü grubu): yüksekliği yaz ve kutuyu seç. Sinüs çubuğunun altında da vardır.
+#167
+Emülsiyon (Tezgah grubu): refraktometre değeri ve tanktaki litre. Ne kadar yağ ve su ekleneceğini söyler.
+Çıkıntı (Kesme grubu): bara veya freze ne kadar esner ve ne kadar dışarı çıkabilir.
+Delik X te 0,03 ve Y de 0,04 kaçık: konum hatası Ø0,1.
+Esneme bir tahmindir. Emülsiyon için ürün föyü geçerlidir.
+Frezeyi parmakla çiz ve programla
+Çiz, Serbest freze CAD. Aracı seç: Profil, Dikdörtgen, Daire, Delik, Kanal. İlk noktadan ikinciye sürükle veya iki kez dokun.
+Nişangâh parmağın üstündedir ve nokta parmağı kaldırınca konur. Noktalara, ızgaraya ve düz çizgilere kendiliğinden yapışır.
+Seçmek için bir çizime dokun: ölçüleri yaz, oklarla {} / {} / {} mm kaydır ve işlemi ekle (kontur, cep, delik, kılavuz, rayba, kanal).
+İki parmak: yakınlaştırma ve kaydırma. İki parmakla dokunma geri alır, üç parmakla yineler. "Tam ekran" ve "Döndür" tüm alanı verir.
+"Yolu göster" çizimde gösterir; "Programı oluştur" simülasyonlu listeyi açar.
+#168
+{3} çapında iki boydan delik ve bir cep olan {1}x{2} plaka: matkaplar puntadan sonra, cep parçayı kesen konturdan önce gelir.
+Serbest cep satırlarla kaba alır ve iç profille bitirir: freze merkezden kesmeli ya da giriş noktası önceden delinmeli.
+DXF çizimi açma
+Çiz, Serbest freze CAD. Çizimin altına in ve DXF içe aktar a bas.
+Düz çizgi, yay, daire, nokta, polyline, elips, spline ve bloklar okunur; yinelenmiş, döndürülmüş veya aynalanmış olsa da. Birbirine değen parçalar tek profil olur.
+Panelin üstünde okunmayanlar (ölçüler, metinler) ve dosyanın inç olup olmadığı yazar. Dosyada kapalı katmanlar gizli kalır.
+İki üç ölçüyü kontrol et, sonra bir profile dokun ve işlemi ekle.
+Eliptik cep 0,005 mm içinde yaylardan oluşan profil olur: diğerleri gibi işlenir, freze en küçük yarıçapa göre seçilir.
+Çizgiler neredeyse değiyorsa (0,5 mm den az) Profilleri kapat a bas. Daha uzaksa çizimin bir parçası eksiktir.
+Çiz, Önerilen iş akışı. Mil (torna) veya Plaka (freze) seç.
+#169
+Parçayı yaz: ham, bitmiş, çaplar, delikler, cepler.
+"İş akışı öner": sırayla işlemler, tablodan takımlar, malzemeden veriler.
+Sonra programı oluştur, Sırada düzenle veya kontrol ölçüleriyle parçayı oluştur.
+{1}x{2}x{3} plaka: yüzey, punta, M{5} için {4} matkap, kılavuz, cep ve kontur.
+Tabloda olmayan T numaraları öneridir: kontrol et.
+Program kontrol ve simülasyon
+Kontrol, Kontrol et ve simüle et. Metni yapıştır, dosya seç veya Android uygulamasında "Fotoğraftan oku".
+Uygulamanın düzelttiği satırlar, değişen karakterler vurgulu olarak listelenir: ekranla karşılaştır, onayla veya alanda düzelt. Önce "şüpheli" satırlara bak.
+Uzun program: "Başka fotoğraf ekle" devamını ekler; fotoğraflar arasında yinelenen satırlar bir kez kalır.
+"Kontrol et ve simüle et": satır satır hata ve uyarılar, en büyük ölçüler, takımlar, süre.
+#170
+İsteğe bağlı: çarpmalar için ham parça ve pabuçlar; yolu görmek için "Simüle et", G{}/G{} için freze merkeziyle.
+Z{} altında X Y de hızlı, devir sınırsız G{}, M{} siz T, F siz kesme: hepsi satır numarasıyla bildirilir.
+Kontrol yardımcı olur, boş denemenin yerini tutmaz.
+Kontrol, G ve M kodları (ya da kodu aramaya yaz, örneğin G{}).
+Kod veya kelimeyle ara (delme, yarıçap, sıfır); Freze veya Torna seç: bazı kodların anlamı değişir (G{}, G{}, G{}, G{}, G{}, G{}, G{}).
+Bir koda dokun: ne yapar, açık kalır mı, nasıl yazılır, harfler ve bir örnek. "Örneği simüle et" simülatörde açar; "Örneği kopyala" panoya koyar.
+Yıldız kodu Favorilere koyar; Harfler sayfasında X, U, I J K, R, Q, P... anlamları var.
+Frezede G{}: gagalamalı derin delme, X Y merkez, Z dip, R yaklaşma düzlemi, Q paso; simüle edilecek iki delikli örnek.
+Fotoğraftan açı ölçme
+Hesaplar, Fotoğraftan açı. Parçanın fotoğrafını düz ve yakından çek.
+#171
+İki çizgiyi sürükle: A referans kenara, B eğik kenara. Büyüteci kullan.
+"Kenarlara yapıştır" çizgileri fotoğraftaki gerçek kenarlara götürür.
+Açıyı ve takımı oku: pah frezesi, kırlangıç kuyruğu, V freze.
+{} derecelik kenar: {} uç açılı pah frezesi veya {} derece kırlangıç kuyruğu.
+Doğruluk yaklaşık {}{} derece: kesin açı için açıölçer gerekir.
+Toleranslar ve ölçü kontrolü
+Toleranslar ve geçmeler: delik ve mili seç (veya H{}, g{}... yaz).
+Alınan ölçüyü yaz: uygulama iyi mi dışarıda mı ve ne kadar olduğunu söyler.
+Parçalarda: nominal ve toleransla kontrol ölçüleri, kontrol geçmişi.
+Ø{} H{} ölçülen {}: iyi, ortadan {}.
+#172
+Ölçümden sonra aşınmayı düzeltme
+Hesapla, Aşınma düzeltmesi. Neyi ölçtüğünü seç: çap, delik, uzunluk, kontur, cep veya derinlik.
+Resim ölçüsünü, toleransı ve bulunan ölçüyü yaz.
+Düzeltmeye ne kadar ekleneceğini ve aşınma tablosuna yazılacak yeni değeri oku.
+Silindir konik çıkarsa iki çapı ve mesafeyi yaz: son X in ne kadar düzeltileceğini oku.
+Ø30 h6 ölçülen 30,02: X e -0,026 ekle, sonraki parça 29,994 çıkar.
+İşareti küçük bir düzeltmeyle dene: bazı tezgahlar aşınmayı yarıçap olarak okur.
+Listede Birden çok parça ya bas ya da Kontrol, Tablada birden çok parça yı aç ve bir parçanın programını seç.
+Sabit adım: X ve Y de kaç parça ve birinden diğerine mesafe. Yalnız ilk parça sıfırlanır.
+Ya da her biri kendi sıfırıyla: G54 ten G59 a kadar 6 parça, tek tek sıfırlanır.
+#173
+Uygulama her takıma değişimden önce tüm parçaları işletir ve kesmelerin aynı olduğunu kontrol eder.
+Simüle et, sonra programı aç.
+6 takımlı bir plaka, 6 parça: 36 yerine 6 değişim.
+Mengene ve pabuçlar, frezenin parçadan parçaya geçtiği Z yüksekliğinin altında olmalı.
+Bir programı topluca değiştirme
+Listede Topluca düzenle ye bas ya da Kontrol, Topluca düzenle yi aç ve programı seç.
+Ne değişeceğini seç: aynalama, sıfır kaydırma, döndürme, yüzde olarak devir ve ilerleme, takım numarası, N satırları.
+Önce ve sonra tablosuna bak: uygulama hareketlerin tuttuğunu simülasyonda kontrol etti.
+Başka değişiklik için Tut ve başka değişiklik yap a bas ya da programı aç.
+Sağ ve sol parça: sağı yap, X i aynala, sol parçanın programı hazır.
+#174
+Aynalamada freze ters çalışır (eş ve zıt yön yer değiştirir): yüzeyi kontrol et.
+Bir parça kaça mal olur
+Hesapla, Parça maliyeti.
+Adet, süre ve hazırlığı yaz. Süre kayıtlı bir programdan alınabilir.
+Malzemeyi ve ham parçayı seç: ağırlık kendiliğinden hesaplanır, kilo fiyatını sen yazarsın.
+Takımları, dış işleri, fireyi ve kârı ekle.
+Tablo 1, 5, 10, 50, 100 ve 500 parça için parça fiyatını verir.
+60 dakika hazırlıkla tek parça on parçadan çok daha pahalıdır: tabloda hemen görünür.
+Programın ortasından yeniden başlama
+Listede "Ortadan yeniden başla" ya bas ya da Kontrol, Ortadan yeniden başla yı aç ve programı yapıştır.
+#175
+Durduğun satırı yaz (satır numarası veya N120): uygulama en yakın güvenli noktayı bulur. Ya da listeden bir takım seç.
+Uygulama başlığı, takımı, devri, sıfırı, G43 ü ve yaklaşmayı yazar, sonra programın gerisini aynen koyar.
+"Programı aç" ile kaydet, simüle et veya tezgaha gönder.
+Matkap üçüncü delikte kırıldı: matkabı değiştir, T3 ü seç ve yüzeyi yeniden yapmadan delmeden başla.
+Z ekseni yukarıda, tek satır ve düşük hızlı. Değişkenli veya atlamalı programlar böyle başlatılamaz.
+Titreşim, çapak, kırılan takımlar: ne denenir
+Hesapla, Sorunlar ve çözümler. Bir kelime ara (titreşim, çapak, kılavuz) veya işlemi seç.
+Sorunu aç: nedenler en olasıdan başlayarak sıralıdır.
+Her seferinde tek şeyi değiştir ve yeniden dene.
+Cep köşesinde titriyor: önce yan adımı, sonra devri %10-20 azalt.
+#176
+Parça ve ağız sayma
+Arşiv, Parça sayacı. Yapılacak adedi ve parça süresini yaz.
+Aşınan takımları, bir ağzın dayandığı adetle ekle.
+Her parçada "+1 parça" ya bas: kaç kaldığını, ne kadar süreceğini ve ağzın ne zaman değişeceğini görürsün.
+Çalışma saatini yaz: serinin kaçta biteceğini görürsün. Birkaç parçadan sonra gerçek tempo da çıkar.
+200 parçalık seri, 40 parça dayanan uç: uygulama 4 parça önce ve kırkıncıda uyarır.
+Çiz, CNC makroları. Bir model seç veya ad, numara, parametre ve satırlarla kendininkini oluştur.
+Çağrı G{} P ve parametre harfleriyle yazılır.
+"Bu değerlerle simüle et" makroyu çalıştırır; yolu, alarmları ve değişkenleri gösterir.
+G{} P{} Z{}. Q{}. R{}. F{}. = {} gagalamayla {} e kadar derin delme.
+#177
+Değişkenler ve prob kodları tezgaha bağlıdır.
+Parçalar, fotoğraflar ve hazırlık kağıdı
+Parçalar ve hazırlık, Yeni parça: resim, malzeme, ham, sıfır, bağlama, notlar.
+Kayıtlı programları bağla, fotoğraf ve kontrol ölçüleri ekle.
+Hazırlık kağıdı: yazdır, PDF veya paylaş.
+Takım tablosu ve malzemeler
+Takım tablosu: T numarası, tip, çap, boy, ağız.
+Programlarda "Takım tablosundan" ı seç: T, çap ve ağız dolar.
+Malzemeler: değerleri değiştir veya kendi tablonu içe aktar (Hich-CAM den de).
+Programı tezgaha gönderme
+#282
+Uygulama her gün telefonda otomatik bir kopya da tutar: geri dönmek için Ayarlar, Otomatik kopyalar.
+Yanlışlıkla bir şey mi sildin? Alttaki mesajda Geri al a bas.
+Programı aç ve "Tezgaha hazır mı?" a bas.
+Uygulama hataları, tablodaki takımları, tezgahının strok ve devrini kontrol eder.
+Elle yapılacakları işaretle: takımlar takılı, sıfır alındı, boş deneme.
+Bir şey eksikse ne olduğunu söyler.
+Tezgahının strok ve devrini Ayarlara yaz: kontrol daha doğru olur.
+Ayarlar, Uygulama kontrolü.
+Uygulama sonucu bilinen hesapları yeniden yapar ve tutup tutmadığını söyler.
+Ne kadar veri olduğunu ve son kopyayı ne zaman yaptığını da gösterir.
+#283
+Kontrol uygulama içindir: program yine de boşta denenmelidir.
+Dil değiştirme
+Ayarlar, Dil: 12 dilden birini veya telefona uyan Otomatik i seç.
+Rakamlar 0-9 kalır ve ISO programları değişmez.
+Program açıklamaları her zaman aksansızdır, böylece tezgah okur.
+Bir metin henüz çevrilmediyse İngilizce görürsün.
+(sürüm {}.{}): {} program, {} makro, {} parça, {} takım, {} fotoğraf.
+İçeride
+F ilerlemesi olmayan iş hareketi
+O{} · {} satır
+#284
+O{} · {}{}{} · {} satır
+açıklama parantezi kapanmamış
+Profilin {} noktası
+Z{} altına inen hızlı hareket: orada malzeme olmadığını kontrol et
+Z{} altında X Y de hızlı: parçaya çarpma olabilir
+Kaydır
+M{} siz T: takım hazırlanır ama değişmez
+iş mili dururken kesme: M{} veya M{} (ya da S) eksik
+ham parçanın altında kesme: Z{}, kalınlık {} (mengene veya altlık kesilir)
+{} takım
+#285
+anlaşılmayan karakter: {*}
+] eksik
+[ siz ATAN
+ATAN dan sonra ] eksik
+anlaşılmadı: {*}
+sıfıra bölme
+hareketsiz R li yay
+yay için R yarıçapı çok küçük
+başlangıç ve bitiş yarıçapı farklı yay ({} / {})
+Z siz çevrim
+#286
+#{} sistem değişkeni yazıldı: simüle edilmedi
+{*} harfi değersiz
+{*} sonrası değer anlaşılmadı: {*}
+çevrim G{}: torna çevrimlerinin simülasyonu Hich-Officina Pro ya dahildir
+kanallı G71 profili: G71 çevrimi (tip I) onları boşaltmaz ve simülasyon dolu bırakır; boşaltmak için pasolarla kaba almayı kullan
+düz olmayan profille G72: simülasyon yalnız en yüksek yüze kadar pasoları yapar
+G73: başlangıç noktasından (X{}) profile yarıçapta {} mm var, ama U kaydırması {} mm: ham parça çubuksa ilk paso yaklaşık {} mm girer. G73 önceden biçimli ham parçalar içindir (döküm, dövme); çubuktan U yu yaklaşık {} yap veya G71 ile kaba al
+sonsuz döngü: her turda değişkenler aynı kalıyor ve hiç çıkılmıyor. Duruyorum.
+çok fazla satır çalıştı: belki sonsuz döngü. Duruyorum.
+atama anlaşılmadı
+#287
+GOTO {}: N{} etiketi bulunamadı
+IF THEN de atama olmayan bir komut
+END{2} siz WHILE DO{1}
+{*} (satır {})
+sabit çevrim G{} G80 siz kapandı
+devir sınırı G50 S... veya G92 S... olmadan G96 (sabit Vc): merkeze yakın iş mili en yükseğe çıkar
+G{}: sıfır kaydırma simüle edilmedi
+çevrim G{} basit delme olarak simüle edildi
+çevrim G{} simüle etmediğim biçimde yazılmış: yol eksik
+G{} simüle edilmedi
+#288
+G65 P{}: O{} alt programı metinde yok
+M98 P{}: O{} alt programı metinde yok
+iç içe çok fazla çağrı
+G{}: tezgah noktasına dönüş, simüle edilmedi
+T{2} takımıyla G43 H{1}: başka takımın düzeltmesi mi?
+S devri olmadan iş mili açık
+F hatvesi olmadan diş açma
+G31 prob: prob yolun sonunda dokunmuş gibi simüle edildi
+ham parçanın {} mm altında kesme: yalnız boydan delikler ve altı boş altlıkla uygundur
+ham parçadan çok uzakta iş (X{} Y{}): yanlış sıfır veya ölçü mü?
+#289
+basit delme
+kılavuz çekme
+paso
+{} parça için
+{*} boydan
+diş {*}
+merkez
+dik
+ilerleme
+G71 çevriminin pasosu çok küçük: {} pasodan fazla
+#290
+frezeleme
+Uzunluk {} atandı
+Uzunluk {} mm
+Nokta {}
+Ölçü {} doğru
+Kesme hızı {} m/dak
+İlerleme {} mm/devir
+İlerleme {} mm/dak
+{} tur ve {}/{} tur
+Parçada pah {}
+#291
+Parça
+Ölçüyü yaz
+Doğru {}{}: uzunluk {} mm, açı {} derece
+Metin {}
+paso sonu
+İki çapı ve mesafeyi yaz.
+Program değişken veya atlama kullanıyor: otomatik yeniden başlama güvenli değil. Bir takımın başından elle başla.
+Bu satırdan program orijinali gibi başlamıyor: takımın başlangıcını seç.
+Programda G54-G59 yok: doğru sıfırın açık olduğunu kontrol et.
+Program G43 kullanmıyor: takım boyunu kontrol et.
+#292
+Üç nokta aynı doğru üzerinde: birini daha uzakta al.
+Çap negatif çıkıyor: prob çapını kontrol et.
+Çubuk boyunu yaz.
+Satır anlaşılmadı: "{*}". Uzunluk x adet yaz, örneğin 120 x 8.
+{} mm lik parça çubuğa sığmıyor (kullanılır {} mm).
+Çok parça: en çok 3000.
+Bir uzunluk sıfır.
+Parçaları yaz, her satıra bir: uzunluk x adet.
+Yan adım frezeden büyük.
+İstenen tepe yüksekliği yarıçaptan büyük.
+#293
+Satır anlaşılmadı: "{*}". Örneğin 50 ±0,1 veya -20 h9 yaz.
+En az iki ölçü yaz, her satıra bir.
+Bir ölçü sayı değil: boşlukla ayır veya her satıra bir yaz.
+En az 5 ölçü yaz (25 veya fazlası daha iyi).
+Toleransı yaz: H7, ±0,05 veya +0,1 -0,05.
+Diş G {}/{}: {}° profilli uç.
+Diş M{}
+diş M{}
+diş M{} · kanal {}
+Diş M{}x{}
+#294
+Diş M{}x{} T{}
+diş M{}x{} · kanal {}
+diş M{}x{} · kanal {} · C{}
+Diş: {}/{}{} UNF
+Eksende delik
+Eksende delik Ø{}
+Kaba alma
+Profil kaba ve finiş
+T{} kaba ve finiş
+Tırtıl çekme
+#295
+M{2}x{3} için HSS matkap Ø{1} ({4} delik)
+M{2}x{3} için HSS matkap Ø{1} ({4} delik) T{5}
+Ø{2} için HSS matkap Ø{1} ({3} delik)
+Ø{2} için HSS matkap Ø{1} ({3} delik) T{4}
+Eksende delik Ø{} {*}
+Pah C{} ve kesme
+Malzemenin tornalama verisi yok.
+Çaplar aynaya doğru küçülüyor (Ø{2} den sonra Ø{1}): parça iki bağlamada yapılır. Buraya yalnız önce işlenecek tarafı uçtan yaz.
+Ø{2} üzerindeki "{1}" toleransı anlaşılmadı: nominale yapılır.
+Ø{2} üzerindeki "{1}" toleransı anlaşılmadı: nominal.
+#296
+Malzemeyi seç.
+Bitmiş parçanın ölçülerini yaz.
+Delik grubu {} konumsuz: atlandı.
+M{}x{} ({} delik)
+Ø{} {*} ({} delik)
+Ø{} ({} delik)
+Delik Ø{}: tabloda bu çapta matkap yok, freze ile helisel yapılır.
+Delik Ø{}, freze {} D{}
+Pah {}x45° {*}
+Pah {}x45°
+#297
+Delik Ø{}: pah C{} pah frezesinden büyük, pahlı yuvarlak cep olarak yap.
+{2} için uçlu matkap Ø{1}
+{2} için HSS matkap Ø{1}
+Tabloda olmayan takımlar: önerilen numaralar {*}, kontrol edilecek.
+Ø{}: taşlama için çapta {} mm bırakıldı (Ø{} tornalandı).
+Tırtıl yalnız silindirlere çekilir: {} çizgisinde atlandı.
+Ø{} üzerinde tırtıl: çap yaklaşık {} mm büyür; hurda parçada dene.
+{*} dişi boşaltma kanalı olmadan bir kademeye dayanıyor.
+Diş {*}: konik 1:16, uçta Ø{} den Ø{} ye. Ölçü düzleminde çapı diş mastarıyla kontrol et.
+Diş {*}: {}° profilli uç.
+#298
+çapraz
+düz
+{} delik M{}
+{} delik Ø{}
+diş M{*}
+diş M{*} · {*}
+Diş: {*}
+Diş {*}: takımın girmesi için yer yok. Hemen önce Ø{} den küçük, en az {} mm uzun bir bölüm gerekir (örneğin bir kanal); ya da dişi B tarafında yap.
+Diş {*}: öndeki Ø{} diş dibinden (Ø{}) büyük, bu yüzden diş uçtan başlar ve o bölümü de çizer. Düz kalacaksa dişten önce kanal veya daha küçük çap koy.
+Ø{} {*}, Ø{} e bitirilir: ham Ø{} yetmez, daha kalını gerekir.
+#299
+Ø{}, Ø{} e bitirilir: ham Ø{} yetmez, daha kalını gerekir.
+Çap aynaya doğru yeniden küçülüyor: kaba alma pasolarla yapılır, çünkü temel G71 çevrimi oraya girmez.
+Cep Ø{} D{}
+. Merkezden helisel iniş ({}°), dışa doğru çemberler, merkezden çıkış.
+Kanal {}
+Mesafe
+Aşama {} (Kılavuz T{}) ön deliğinden (aşama {}) önce geliyor.
+Ölçüler {}x{}
+Nokta {}: doğru {}{}, uzunluk {} mm
+{*} te paso, ilerleme {} mm/devir
+#300
+Raybalama
+Profiller yok.
+İlerleme eksik.
+Derinlik eksik.
+Devir eksik.
+Freze çapı eksik.
+Pay ve paso derinliği eksik.
+Sıfırı sol alt köşede dış kontur, eş yönlü frezeleme. Keskin kenarlar.
+Cep ölçüleri eksik.
+Freze cep için çok büyük.
+#301
+Kılavuz: ilerleme = hatve x devir. Bazı tezgahlarda çevrimden önce rijit kılavuz gerekir.
+Cep en az üç nokta ister.
+Cep içinde 1 ada bırakıldı.
+Cep içinde {} ada bırakıldı.
+Seviye başına {} satır ve duvar boyunca bir tur, yan adım {} mm, duvarlardan {} mm. Gerisini profil finişi alır.
+Uzun satırlarda 3° rampa ile iniş; kısa satırlarda iniş diktir (freze merkezden kesmeli).
+Kazıma derinliği eksik.
+Kazınacak bir şey yok.
+Cep ve freze çapları eksik.
+Derinlik ve paso eksik.
+#302
+Merkezden helisel iniş (3°), dışa doğru çemberler, merkezden çıkış.
+Kanal noktaları, genişlik ve freze eksik.
+Kanal frezeden dar.
+Kanalın iki merkezi aynı: bu bir delik, yuvarlak cebi kullan.
+Çap, hatve, diş boyu ve freze eksik.
+Freze (D{}) ön deliğe D{} girmez.
+Freze diş için çok büyük.
+Diş M{}x{} {*} sağ, {} radyal paso, {} helis turu. {} hatveli tek profilli freze; merkez {} yarıçapta: gerekirse düzeltmedeki yarıçapla ayarla.
+Giriş pahı
+Aşama {} ({*}) ön deliğinden (aşama {}) önce geliyor.
+#303
+Sıra boş: işlemleri ekle.
+Z yi yukarı al, iş mili ve soğutmayı durdur, takımı değiştir ve boy düzeltmesini çağır.
+Takım numarası
+{*} harfi iki kez kullanılmış.
+uç nokta
+Seviye başına {} tur, 3° rampa ile iniş. Köşe yarıçapı = {} (yaylarla).
+Köşe yarıçapı = {} (yaylarla).
+Çok delik: bir işlemde en çok {}.
+Artık işleme: yalnız D{} frezenin ulaşamadığı yerlerden geçilir.
+Yeniden işlenecek bir şey yok.
+#304
+Kanal {} D{}
+{} Z pasosu, {} bölüm
+Kanal {} D{} T{}
+. N{3} den N{4} e profille sabit çevrimler G{1} (kaba) ve G{2} (finiş). {5} kaba pasosu. G{6} ile finiş: düzeltmede uç yarıçapı ve kadranı.
+. {} kaba pasosu. G{} ile finiş: düzeltmede uç yarıçapı ve kadranı.
+. Z{2} ye kadar {1} paso, uç merkezi {3} mm geçer.
+Pasolarla
+N{3} den N{4} e profille sabit çevrimler G{1} (kaba) ve G{2} (finiş). {5} kaba pasosu. G{6} ile finiş: düzeltmede uç yarıçapı ve kadranı.
+İç kanal
+Profil
+#305
+Kılavuz hatvesi
+Kanal derinliği
+Kesmenin Z si
+{*} te paso, hatve {} mm
+{*} te paso, {*} e kadar
+{*} te paso
+İç kanal Ø{} genişlik {}
+Ham parça çapı eksik.
+En yüksek devir eksik.
+Profilde kanallar var: kaba alma onları seviye seviye cep gibi boşaltır (bıçak kanala girmeli: kanaldan dar olduğunu kontrol et).
+#306
+DİKKAT: profilde kanallar var ve G71 çevrimi (tip I) onları boşaltmaz: finiş tek pasoda yapardı. "Pasolarla" yı seç (boşaltır) veya kanalları ayrı yap.
+DİKKAT: profilde alt kesmeler var: kaba alma onları boşaltmaz ve finiş tek pasoda yapardı. Profilden çıkar ve kanalı ayrı yap.
+N100 den N200 e profille sabit çevrimler G71 (kaba) ve G70 (finiş).
+{} kaba pasosu. G42 ile finiş: düzeltmede uç yarıçapı ve kadranı.
+Bitmiş çap ham parçadan küçük olmalı.
+Paso derinliği eksik.
+Kesme hızı ve ilerleme eksik.
+Pah çap için çok büyük.
+Pay ve derinlik eksik.
+N100 den N200 e yüzle sabit çevrim G72 (alın kaba alma).
+#307
+Z0 a kadar {} paso, uç merkezi 0.4 mm geçer.
+Dip çapı ham parçadan küçük olmalı.
+Kanal ve takım genişliği eksik.
+Takım kanaldan geniş.
+Kanalın Z si 0 veya negatif olmalı.
+Sabit çevrim G75 (P ve Q binde bir mm).
+Tırtıl çekilecek çap eksik.
+Tırtıl çekilecek bölümün boyu sıfır.
+Dakikadaki devir eksik.
+Tırtıl {*} adım {}: Ø{} te girer, Z{} den Z{} ye gider. Tırtıl çapı büyür: silindiri biraz küçük tornala ve hurda parçada dene.
+#308
+Sabit çevrim G76 (P ve Q binde bir mm, bir finiş pasosu, açı {}°).
+Trapez
+Metrik
+Trapez: 30° profilli uç, hafif pasolar; büyük hatvede yandan girmek daha iyidir.
+Bitmiş çap ön delikten büyük olmalı.
+{} iç paso. Baranın ön deliğe girdiğini ve sapın değmediğini kontrol et.
+Başlangıç deliği ve paso derinliği eksik.
+{} iç paso ve G41 ile profil finişi. Baranın deliğe girdiğini ve sapın dibe değmediğini kontrol et.
+Matkap çapı ve derinlik eksik.
+Sabit çevrim G74 (Q binde bir mm).
+#309
+Z{2} ye kadar {1} gagalama (uç derinliği, koni dahil).
+Kılavuz hatvesi eksik.
+{*} ile eksende kılavuz ve M4 ters dönüş: dengeli kılavuz tutucu gerekir. İlerleme = hatve {} mm/devir.
+Kanalın dış çapı iç çaptan büyük olmalı.
+Kanal derinliği ve bıçak genişliği eksik.
+Bıçak ({} mm) kanaldan ({} mm) geniş.
+Alın kanalı için sabit çevrim G74 (P ve Q binde bir mm).
+Ø{} den Ø{} ye alın kanalı, derinlik {}: {} dalma. Çaplara uygun yarıçaplı alın kanal bıçağı gerekir.
+İç kanalın dibi delikten büyük olmalı.
+Kanal ve bıçak genişliği geçersiz.
+#310
+İç kanal deliğin içinde olmalı (Z negatif).
+İç kanal için sabit çevrim G75.
+İç kanal Ø{} genişlik {}, Z{} de (bıçağın SAĞ yanı). Bıçağın Ø{} deliğe girdiğini kontrol et.
+İçten diş açmak için çap çok küçük.
+İç sabit çevrim G76 (P ve Q binde bir mm, açı {}°).
+{*}diş dibi D1 {} den {} çapına (konik, dipte Ø{}), {} paso + 1 boş.
+{*}diş dibi D1 {} den {} çapına, {} paso + 1 boş.
+diş dibi D1 {} den {} çapına (konik, dipte Ø{}), {} paso + 1 boş.
+diş dibi D1 {} den {} çapına, {} paso + 1 boş.
+Bıçak genişliği eksik.
+#311
+Kesmenin Z si 0 veya negatif olmalı.
+Son çap ham parçadan küçük olmalı.
+Kesmeden önce parçada {}x45° pah (bıçağın sağ kenarıyla).
+Kesme için sabit çevrim G75 (P binde bir mm).
+Z{} de kesme (bıçağın SAĞ yanı), yarıçapta {} mm gagalama, D{} ye kadar. Merkeze yakın devir en yükseğe çıkar: sınırı düşük tut.
+dip çapı
+Çok fazla diş pasosu: en çok {}.
+Z{} e punta
+Mevcut dereceler: IT{} den IT{} e.
+Torna ucu
+#312
+{} malzeme
+Kobaltlı HSS matkap, D10 için fn çapa göre ayarlı
+Yüksek ilerleme: küçük paso ve büyük ilerleme, yalnız rijit tezgah ve bağlamayla
+Uçlu freze: uçları ağız olarak say
+Uçla finiş
+İlerleme = hatve x devir
+Tornalama Vc x0,6, ilerleme x0,3
+Tornalama Vc x{}, ilerleme x{}
+Tornalama Vc x{}, ilerleme x{}.
+İlk paso döküm kabuğunun altında.
+#313
+Keskin takımlar, yüksek basınçlı emülsiyon.
+İnce talaş alev alabilir: tezgahı temiz tut.
+Tavlanmış soğuk iş çeliği: X153CrMoV12 ile aynı değerler.
+Bol yağlama veya sis; 2-3 ağızlı parlak freze.
+Otomat pirinci: kuru veya az emülsiyonla; küçük talaş açılı matkap.
+Yumuşak çelik S235/Fe360: yapışan talaşa dikkat, emülsiyon kullan.
+Islah edilmiş çelik (42CrMo4, 39NiCrMo3): daha az derinlik, bol emülsiyon.
+Yalnız TiAlN kaplı karbür, küçük derinlik ve yan adım. Delme ve kılavuz önerilmez: erozyon ya da sertleştirmeden önce delmek daha iyi.
+Çökelme sertleşmeli: değerler çözeltiye alınmış durum içindir.
+Dubleks: yüksek kesme kuvvetleri, rijit bağlama ve bol soğutma.
+#314
+Yalnız karbür (kaba almada seramik daha iyi), yüksek basınçlı soğutma, hızlı aşınma: uçları erken değiştir.
+Tavlanmış soğuk iş çeliği: X153CrMoV12 ile aynı değerler. Tedarikçinin föyüyle karşılaştır.
+Aşırı ısınmayı önle: basınçlı hava veya az sıvı, iyi bilenmiş takımlar.
+Karbür matkap Vc si, D10 için fn çapa göre ayarlı
+Uçlu matkap Vc si
+Uçlu matkap için veri yok: karbür matkabınki
+fn çapın köküne göre ayarlı
+Matkap Vc si, ilerleme x0,5
+Matkap Vc si, ilerleme x0,7
+Uçla kaba alma
+#315
+dişte fz
+{} numaralı malzemenin adı yok.
+{*}: frezenin Vc veya fz si eksik.
+{*} malzemesi iki kez var.
+Çap 0 ile 500 mm arası.
+Mevcut alanlar: delikler {*}, miller {*}.
+Program çok uzun: çok fazla paso veya hareket. Ölçüleri, paso derinliğini ve delik sayısını kontrol et.
+Bu işlemde bir ölçü eksik: boş alanları doldur.
+{*}, silindirik havşa Ø{} der. {*}
+Bu çap için standart segman yok. En yakınlar: {} ve {} mm.
+#316
+Tablo {} ile {} mm arası.
+Ölçülen pim en büyükten büyük: zaten tolerans dışı.
+Ölçülen delik en küçükten küçük: zaten tolerans dışı.
+En çok 300 mm.
+Bu kutuyla bir birleşim bulamıyorum: başka kutu dene.
+Okuma çarpı katsayı %100 ü aşıyor: sayıları kontrol et.
+İstenen konsantrasyon çok yüksek.
+Dolu tank şimdiki litreden az alıyor.
+Gerçek tempo
+Kama {} x {}
+#317
+Yarıçap {}
+Vc {} · F{} mm/devir
+Takım {}
+Takım {} ({*})
+İş milini durdurur
+delik dibi
+Yok
+{} gün sonra
+{} hata ve {} uyarı
+{} hata ve {} uyarı
+#318
+hiçbiri
+"{*}" dili yalnız freze içindir.
+Makrolar ISO kalır: post, uygulamanın ürettiği programları çevirir.
+Baştaki satırlar eklenmedi: programda numara satırı (O....) yok.
+Sondaki satırlar eklenmedi: programda M30 yok.
+G86, CYCLE85 ile çevrildi (ilerlemeyle çıkış).
+G73, çevrim 200 ile çevrildi (tam talaş boşaltma).
+R düzlemi {}
+R düzlemi {}, F {}
+ISO programında bir sayı eksik ({*}): çevrilemez. Altta ISO programı kalır.
+#319
+Torna sabit çevrimleri (G70-G76) bu dilde yok: "Tek tek yazılmış pasolar" ı seçerek programı yeniden yap. Altta ISO programı kalır.
+Bu dile çevrilemeyen satır: {*}. Altta ISO programı kalır.

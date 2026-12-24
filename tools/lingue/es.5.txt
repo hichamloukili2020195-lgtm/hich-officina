@@ -3,7 +3,7 @@ Ajustes: Máquina en red, dirección, usuario, carpeta.
 En el listado pulsa "Enviar a la máquina": la contraseña se pide en cada envío.
 Para una carpeta compartida usa "Guardar en...".
 El envío funciona desde la app Android, con el teléfono en la misma red que la máquina.
-Ajustes, Hacer la copia: envíala a Drive o por correo.
+Ajustes, Hacer la copia: envíala a tu archivo en la nube o por correo.
 Restaurar: elige el archivo, mira lo que contiene, confirma.
 La app te recuerda la copia cada semana.
 Programas, macros, piezas y herramientas están solo en el teléfono.

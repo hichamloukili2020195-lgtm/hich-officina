@@ -942,10 +942,10 @@ nav#barra{background:linear-gradient(180deg,color-mix(in srgb,var(--pannello) 82
 
 /* ===== 2.65: pronti per il lancio. Titoli interi, tema chiaro leggibile, home compatta, interruttori, bersagli grandi ===== */
 /* titoli della testata: due righe invece dei puntini */
-header h1{font-size:17.5px;line-height:1.16;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;text-wrap:balance;overflow-wrap:break-word;hyphens:auto}
+header h1{font-size:17.5px;line-height:1.16;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;text-wrap:balance;overflow-wrap:break-word;hyphens:manual}
 body.guanti header h1{font-size:19px}
 header{gap:2px}
-@media (max-width:359px){header h1{font-size:16px}#b-imp{display:none}}
+@media (max-width:359px){header h1{font-size:15px;letter-spacing:-.2px}#b-imp{display:none}}
 @media (max-width:480px){body.guanti #b-imp{display:none}body.guanti header .icona-pul{width:48px;height:48px}}
 /* lastre: la luce sfuma in pixel, cosi un pannello alto non diventa grigio in fondo */
 .pannello,.misuratore,.chiamata,.pro-riquadro .pro-stato{
@@ -1054,3 +1054,8 @@ nav#barra{background:linear-gradient(180deg,color-mix(in srgb,var(--pannello) 88
 [dir=rtl] .listato,[dir=rtl] .sim-righe,[dir=rtl] .cm-editor,[dir=rtl] .codice-in,[dir=rtl] canvas,[dir=rtl] svg,[dir=rtl] code,[dir=rtl] input[inputmode=decimal],[dir=rtl] textarea.mono,[dir=rtl] .tastierino{direction:ltr}
 [dir=rtl] .elem,[dir=rtl] .voce,[dir=rtl] .tessera,[dir=rtl] .ingresso,[dir=rtl] th,[dir=rtl] td{text-align:right}
 [dir=rtl] .freccia,[dir=rtl] #b-indietro svg{transform:scaleX(-1)}
+/* i numeri si leggono da sinistra (25 / 25.021, +7 … +41), le parole da destra; l'unita non tocca ne il numero ne il bordo */
+[dir=rtl] .ris b,[dir=rtl] .ris i,[dir=rtl] .misuratore b,[dir=rtl] td{unicode-bidi:plaintext}
+[dir=rtl] .ris i{margin:0 4px}
+[dir=rtl] .misuratore b span{margin:0 6px}
+[dir=rtl] .ctrl .u,[dir=rtl] .cn-u{padding:0 0 0 10px}

@@ -305,7 +305,7 @@
     scarica(nome, testo);
   }
 
-  /** Condivide un file vero (Drive, posta...). */
+  /** Condivide un file vero (archivio in rete, posta...). */
   async function condividiFile(nome, testo, tipo) {
     if (ANDROID && ANDROID.condividiFile) { try { ANDROID.condividiFile(nome, testo, tipo || 'text/plain'); return; } catch (e) { /* sotto */ } }
     try {

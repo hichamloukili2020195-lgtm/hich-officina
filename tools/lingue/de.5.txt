@@ -3,7 +3,7 @@ Einstellungen: Maschine im Netz, Adresse, Benutzer, Ordner.
 Im Programmtext "An die Maschine senden" drücken: das Passwort wird bei jedem Senden abgefragt.
 Für einen freigegebenen Ordner "Speichern in..." nutzen.
 Das Senden geht aus der Android-App, mit dem Handy im selben Netz wie die Maschine.
-Einstellungen, Kopie machen: an Drive oder per Mail schicken.
+Einstellungen, Kopie machen: an deinen Online-Speicher oder per Mail schicken.
 Wiederherstellen: Datei wählen, Inhalt prüfen, bestätigen.
 Die App erinnert dich jede Woche an die Kopie.
 Programme, Makros, Teile und Werkzeuge sind nur auf dem Handy.

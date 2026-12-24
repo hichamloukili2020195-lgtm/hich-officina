@@ -401,7 +401,7 @@
       m.appendChild(el('div', { class: 'sez', testo: 'Copia di sicurezza' }));
       m.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul', html: A.icona('condividi') + 'Fai la copia', onclick: () => A.copiaSicurezza() }),
         el('button', { class: 'pul sec', html: A.icona('salvati') + 'Ripristina', onclick: () => A.ripristina() })]));
-      m.appendChild(A.info('La copia contiene programmi, macro, pezzi con foto, utensili, materiali e impostazioni. Mandala su Drive o per posta con Condividi.'));
+      m.appendChild(A.info('La copia contiene programmi, macro, pezzi con foto, utensili, materiali e impostazioni. Mandala in un archivio in rete o per posta con Condividi.'));
       m.appendChild(el('div', { class: 'menu' }, [A.voceMenu(['copie', 'salvati', 'Copie automatiche', 'L\'app ne fa una al giorno: per tornare indietro']), A.voceMenu(['verifica', 'tolleranza', 'Controllo dell\'app', 'I calcoli confrontati con valori noti'])]));
       m.appendChild(el('div', { class: 'sez', testo: 'Dati' }));
       m.appendChild(el('div', { class: 'menu' }, [A.voceMenu(['materiali', 'materiale', 'Materiali', 'Modifica velocità di taglio e avanzamenti']), A.voceMenu(['scambio', 'salva', 'Esporta e importa', 'Utensili, macro e materiali (anche per Hich-CAM)']), A.voceMenu(['note', 'info', 'Note legali e privacy', 'Uso, responsabilità e dati']),
