@@ -237,7 +237,7 @@
         if (B.tipi.gola) nomi.push('Gola o troncatura'); if (B.tipi.foratura) nomi.push('Foratura profonda o gola frontale');
       }
       if (!nomi.length) nomi.push(B.lavoroM > 0 ? (tor ? 'Tornitura' : 'Fresatura') : 'Solo movimenti e preparazione');
-      B.titolo = nomi.join(' e ');
+      B.titolo = nomi.join(' · ');
       return B;
     };
     if (!inizi.length) {

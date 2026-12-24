@@ -562,3 +562,11 @@ Im ISO-Programm fehlt eine Zahl ({*}): Übersetzung nicht möglich. Unten bleibt
 #319
 Die Drehzyklen (G70-G76) gibt es in dieser Sprache nicht: das Programm mit "Schnitte einzeln geschrieben" neu erstellen. Unten bleibt das ISO-Programm.
 Zeile in dieser Sprache nicht übersetzbar: {*}. Unten bleibt das ISO-Programm.
++ Abschnitt hinzufügen
++ Bogen
++ Langloch
++ Zylinder
++ Kegel
++ Bohrung
+: {} Punkte. Tippe zum Hinzufügen;
+Rechts (G{}), offen

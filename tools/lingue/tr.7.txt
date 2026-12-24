@@ -562,3 +562,11 @@ ISO programında bir sayı eksik ({*}): çevrilemez. Altta ISO programı kalır.
 #319
 Torna sabit çevrimleri (G70-G76) bu dilde yok: "Tek tek yazılmış pasolar" ı seçerek programı yeniden yap. Altta ISO programı kalır.
 Bu dile çevrilemeyen satır: {*}. Altta ISO programı kalır.
++ Bölüm ekle
++ Yay
++ Kanal
++ Silindir
++ Koni
++ Delik
+: {} nokta. Eklemek için dokun;
+Sağda (G{}), açık

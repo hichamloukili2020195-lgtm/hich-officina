@@ -448,5 +448,11 @@
     const it = c[0] + r1 + f[0], en = c[1] + (r1 ? ', tapered R {}' : '') + f[1];
     [['Ciclo di tornitura (G{}): ', 'Turning cycle (G{}): '], ['Ciclo di filettatura (G{}): ', 'Threading cycle (G{}): '], ['Ciclo di sfacciatura (G{}): ', 'Facing cycle (G{}): '], ['Ciclo G{}: altra ', 'Cycle G{}: another ']].forEach(p => { D[p[0] + it] = p[1] + en; });
   })));
+  // le stesse passate con i pezzi liberi: le altre lingue traducono solo queste, non ogni combinazione
+  [['passata a {*} fino a {*}', 'pass at {*} up to {*}'], ['passata a {*}', 'pass at {*}'], ['passata fino a {*}', 'pass up to {*}']].forEach(c => ['', ', conica R {}'].forEach(r1 =>
+    [['', ''], [', passo {} mm', ', pitch {} mm'], [', avanzamento {} mm/giro', ', feed {} mm/rev']].forEach(f => { D[c[0] + r1 + f[0]] = c[1] + (r1 ? ', tapered R {}' : '') + f[1]; })));
+  // forme generali di testi che cambiano solo in un pezzo
+  Object.assign(D, { '{*} · Ø{} · passo {}': '{*} · Ø{} · pitch {}', '{*} (Pro)': '{*} (Pro)', 'Letto: {*}': 'Read: {*}', 'Layer {*} visibile': 'Layer {*} visible', 'Layer {*} nascosto': 'Layer {*} hidden',
+    'Albero {*}': 'Shaft {*}', 'Piastra {*}': 'Plate {*}', 'Boccola {*}': 'Bushing {*}', '{*}: valore non valido ()': '{*}: invalid value ()', 'Apri {*}': 'Open {*}', 'Duplica {*}': 'Duplicate {*}', 'Elimina {*}': 'Delete {*}', 'Salvato {*}': 'Saved {*}', '{*} (copia)': '{*} (copy)', '"{*}" viene tolto dall\'elenco.': '"{*}" will be removed from the list.' });
   r.Lingua.registra('en', D);
 })(typeof self !== 'undefined' ? self : this);

@@ -562,3 +562,11 @@ En el programa ISO falta un número ({*}): no se puede traducir. Abajo queda el 
 #319
 Los ciclos fijos del torno (G70-G76) no existen en este lenguaje: rehaz el programa eligiendo "Pasadas escritas una por una". Abajo queda el programa ISO.
 Línea que no se puede traducir en este lenguaje: {*}. Abajo queda el programa ISO.
++ Añadir un tramo
++ Arco
++ Ranura
++ Cilindro
++ Cono
++ Agujero
+: {} puntos. Toca para añadir;
+A la derecha (G{}), abierto

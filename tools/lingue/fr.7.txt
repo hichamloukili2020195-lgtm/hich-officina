@@ -562,3 +562,11 @@ Dans le programme ISO il manque un nombre ({*}) : impossible de traduire. Dessou
 #319
 Les cycles fixes du tour (G70-G76) n'existent pas dans ce langage : refais le programme en choisissant "Passes écrites une par une". Dessous reste le programme ISO.
 Ligne impossible à traduire dans ce langage : {*}. Dessous reste le programme ISO.
++ Ajouter un segment
++ Arc
++ Rainure
++ Cylindre
++ Cône
++ Trou
+: {} points. Touche pour ajouter;
+À droite (G{}), ouvert
