@@ -358,6 +358,7 @@
     if (r.errore) uscita.appendChild(el('p', { class: 'errore', testo: r.errore }));
     if (r.gauge) uscita.appendChild(A.misuratore(...r.gauge));
     if (r.ris && r.ris.filter(Boolean).length) uscita.appendChild(A.griglia(r.ris.filter(Boolean)));
+    (r.insoliti || []).forEach(t => uscita.appendChild(A.info(A.esc(t), 'avviso')));
     if (r.avviso) uscita.appendChild(A.info(A.esc(r.avviso), 'avviso'));
     if (r.html) uscita.appendChild(el('div', { class: 'pannello', style: 'margin-top:10px;padding:4px 8px', html: r.html }));
   }
@@ -381,7 +382,9 @@
       const mt = valori.mat !== undefined && valori.mat !== '' ? A.materiale(valori.mat) : null;
       notaMat.innerHTML = '';
       if (mt) notaMat.appendChild(A.info('<b>' + A.esc(mt.n) + '</b>: ' + A.esc(mt.note || '')));
-      mostraRisultato(uscita, c.calc(A.numeri(valori), valori));
+      const n = A.numeri(valori), r = c.calc(n, valori);
+      if (r) r.insoliti = O.insolito(c.id, n, A.imp());
+      mostraRisultato(uscita, r);
     };
     f = A.modulo(pan, c.campi, valori, aggiorna);
     aggiorna();

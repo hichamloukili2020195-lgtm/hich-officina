@@ -66,7 +66,7 @@
       } })]));
       m.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul peric', html: A.icona('cestino') + 'Elimina', onclick: () => {
         if (!conferma('ut' + u.id, 'Premi ancora Elimina per confermare')) return;
-        A.mem.tabellaUt = utensili().filter(x => x.id !== u.id); A.salva(); A.vai('tabellaUtensili');
+        A.eliminaVoce('tabellaUt', utensili().find(x => x.id === u.id), 'Utensile eliminato'); A.vai('tabellaUtensili');
       } })]));
     }
   };
@@ -211,7 +211,7 @@
           el('div', { class: 'pulsanti' }, [el('button', { class: 'pul sec', testo: 'Chiudi', onclick: () => vel.remove() }),
             el('button', { class: 'pul peric', html: A.icona('cestino') + 'Elimina', onclick: () => {
               if (!conferma('foto' + id, 'Premi ancora per eliminare la foto')) return;
-              p.foto = p.foto.filter(x => x !== id); A.Foto.togli(id); A.salva(); vel.remove(); disegnaFoto();
+              const prima = p.foto.slice(); p.foto = p.foto.filter(x => x !== id); A.salva(); vel.remove(); disegnaFoto(); A.avvisoAnnulla('Foto eliminata', () => { p.foto = prima; });
             } })])]);
         document.body.appendChild(vel);
       };
@@ -230,7 +230,7 @@
           N.addEventListener('input', () => { q.nome = N.value; A.salva(); });
           V.addEventListener('input', () => { q.nominale = V.value; A.salva(); });
           T.addEventListener('input', () => { q.toll = T.value; A.salva(); });
-          misBox.appendChild(el('div', { class: 'par-riga mis' }, [N, V, T, el('button', { class: 'icona-pul', 'aria-label': 'Togli quota', html: A.icona('cestino'), onclick: () => { p.misure.splice(i, 1); A.salva(); disegnaMisure(); } })]));
+          misBox.appendChild(el('div', { class: 'par-riga mis' }, [N, V, T, el('button', { class: 'icona-pul', 'aria-label': 'Togli quota', html: A.icona('cestino'), onclick: () => { p.misure.splice(i, 1); A.salva(); disegnaMisure(); A.avvisoAnnulla('Quota tolta', () => { p.misure.splice(i, 0, q); }); } })]));
         });
         misBox.appendChild(el('button', { class: 'pul sec', style: 'margin-top:6px', html: A.icona('piu') + 'Aggiungi quota', onclick: () => {
           p.misure = (p.misure || []).concat({ nome: 'Quota ' + ((p.misure || []).length + 1), nominale: '', toll: '' }); A.salva(); disegnaMisure();
@@ -242,8 +242,7 @@
       m.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul', html: A.icona('tabella') + 'Foglio di attrezzaggio', onclick: () => foglio(p) })]));
       m.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul peric', html: A.icona('cestino') + 'Elimina il pezzo', onclick: () => {
         if (!conferma('pezzo' + p.id, 'Premi ancora per eliminare il pezzo')) return;
-        (p.foto || []).forEach(id => A.Foto.togli(id));
-        A.mem.pezzi = pezzi().filter(x => x.id !== p.id); A.salva(); A.vai('pezzi');
+        A.eliminaVoce('pezzi', pezzi().find(x => x.id === p.id), 'Pezzo eliminato'); A.vai('pezzi');   // le foto si tolgono piu tardi, quando non servono piu (schermi_fiducia.js)
       } })]));
     }
   };
@@ -434,12 +433,13 @@
       if (!c) { A.vai('impostazioni'); return; }
       const n = k => (Array.isArray(c.mem[k]) ? c.mem[k].length : 0);
       m.appendChild(A.info('Copia del <b>' + esc(String(c.data || '').slice(0, 10)) + '</b> (versione ' + esc(c.versione || '?') + '): ' +
-        n('salvati') + ' programmi, ' + n('macro') + ' macro, ' + n('pezzi') + ' pezzi, ' + (n('tabellaUt') || n('utensili')) + ' utensili, ' + Object.keys(c.foto).length + ' foto' +
-        (Array.isArray(c.mem.materiali) ? ', materiali personali' : '') + '.'));
+        n('salvati') + ' programmi, ' + n('macro') + ' macro, ' + n('pezzi') + ' pezzi, ' + (n('tabellaUt') || n('utensili')) + ' utensili' + (c.automatica ? '' : ', ' + Object.keys(c.foto).length + ' foto') +
+        (Array.isArray(c.mem.materiali) ? ', materiali personali' : '') + '.' + (c.automatica ? ' Le foto restano quelle di questo telefono.' : '')));
       if (c.avvertenza) m.appendChild(A.info(esc(c.avvertenza), 'avviso'));
-      m.appendChild(A.info('Tutti i dati di adesso su questo telefono vengono sostituiti da quelli della copia.', 'avviso'));
+      m.appendChild(A.info('Tutti i dati di adesso su questo telefono vengono sostituiti da quelli della copia. Prima l\'app ne tiene una copia automatica.', 'avviso'));
       m.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul', html: A.icona('salvati') + (c.danneggiata ? 'Ripristina comunque' : 'Ripristina'), onclick: async () => {
         if (!(await A.conferma('Ripristinare la copia?', 'I dati di adesso su questo telefono vengono sostituiti.' + (c.danneggiata ? ' Il file risulta rovinato.' : ''), 'Ripristina', true))) return;
+        if (A.copiaAutomatica && !A.guasto) await A.copiaAutomatica('prima-' + new Date().toISOString().slice(0, 19));
         const pw = (A.mem.imp || {}).ftpPassword;
         for (const id in c.foto) await A.Foto.metti(id, c.foto[id]);
         Object.keys(A.mem).forEach(k => delete A.mem[k]);
@@ -447,7 +447,7 @@
         A.mem.versione = A.VERSIONE;
         if (pw) { A.mem.imp = A.mem.imp || {}; A.mem.imp.ftpPassword = pw; }
         try { localStorage.setItem('hich-officina-v2', JSON.stringify(A.mem)); } catch (e) { A.avviso('Non salvato: ' + e.message); return; }
-        A.param.copia = null; A.applicaTema(); A.avviso('Copia ripristinata'); A.vai('home');
+        A.param.copia = null; A.guasto = null; try { localStorage.removeItem('hich-officina-v2-rovinati'); } catch (e) { /* niente */ } A.applicaTema(); A.avviso('Copia ripristinata'); A.vai('home');
       } })]));
     }
   };

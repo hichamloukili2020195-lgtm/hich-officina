@@ -2,11 +2,16 @@
 // I testi del programma sono scritti in italiano. Per le altre lingue c'e un dizionario (lingua_en.js, ...): chiave = testo italiano,
 // valore = testo tradotto. Un osservatore traduce i testi che arrivano sullo schermo (anche messaggi del controllo, spiegazioni, avvisi).
 // Nel dizionario {} vale per un numero ('Riga {}: G{}' -> 'Line {}: G{}') e {*} per un pezzo di testo qualunque, che si traduce a sua volta.
-// Un testo senza traduzione resta in italiano (mai un buco). Aggiungere una lingua: un file lingua_xx.js e una riga in LINGUE.
+// Un testo senza traduzione nella lingua scelta si mostra in inglese, e se manca anche li resta in italiano (mai un buco).
+// L'inglese e nei file lingua_en*.js scritti a mano. Le altre lingue nascono da tools/lingue/ (chiavi.txt e xx.N.txt) con node tools/lingue.js:
+// lingua_chiavi.js (i testi italiani) e lingua_xx.js (le traduzioni, nello stesso ordine); lingua_carica.js carica solo quella scelta.
+// Nelle traduzioni {} segue l'ordine italiano; {1} {2}... prende il pezzo con quel numero, per le lingue che girano la frase.
 (function (radice) {
   'use strict';
-  const LINGUE = [['auto', 'Automatica / Auto'], ['it', 'Italiano'], ['en', 'English']];
-  const LOCALE = { it: 'it-IT', en: 'en-US' };
+  const LINGUE = [['auto', 'Automatica / Auto'], ['it', 'Italiano'], ['en', 'English'], ['es', 'Español'], ['fr', 'Français'], ['de', 'Deutsch'], ['tr', 'Türkçe'], ['ru', 'Русский'], ['ar', 'العربية'], ['hi', 'हिन्दी'], ['zh', '中文'], ['ja', '日本語'], ['ko', '한국어']];
+  // cifre sempre 0-9: sono quelle della macchina. Virgola o punto dei decimali come si usa nella lingua
+  const LOCALE = { it: 'it-IT', en: 'en-US', es: 'es-ES', fr: 'fr-FR', de: 'de-DE', tr: 'tr-TR', ru: 'ru-RU', ar: 'en-US', hi: 'en-US', zh: 'en-US', ja: 'en-US', ko: 'en-US' };
+  const CON_FILE = ['es', 'fr', 'de', 'tr', 'ru', 'ar', 'hi', 'zh', 'ja', 'ko'], VIRGOLA = ['es', 'fr', 'de', 'tr', 'ru'], LATINE = ['en', 'es', 'fr', 'de', 'tr'];
   const L = { LINGUE, corrente: 'it', dizionari: {}, mancanti: null, raccolta: radice.__linguaRaccolta || null };
   const comp = {};   // lingua -> {esatte: Map, modelli: [{re, val}]}
 
@@ -20,7 +25,7 @@
       modelli.push({ re, val: d[k], lung: k.length, frasi: /[.!?] /.test(k) });
     });
     modelli.sort((a, b) => b.lung - a.lung);   // il modello piu specifico prima
-    comp[lingua] = { esatte, modelli };
+    comp[lingua] = { esatte, modelli, virgola: VIRGOLA.includes(lingua), riserva: CON_FILE.includes(lingua) && L.dizionari.en ? comp.en || compila('en') : null };
     return comp[lingua];
   };
 
@@ -31,10 +36,12 @@
     const c = comp[lingua] || compila(lingua);
     const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(s), core = m[2];
     if (!core || !/[A-Za-zÀ-ÿ]{2}/.test(core)) return s;
-    const r = tr(core, c, 0);
+    const r = trR(core, c, 0);
     if (r === null) { if (L.mancanti) L.mancanti.add(core); return s; }
     return m[1] + r + m[3];
   }
+  /** Nella lingua scelta; quello che manca, in inglese. */
+  const trR = (s, c, prof) => { const r = tr(s, c, prof); return r === null && c.riserva ? tr(s, c.riserva, prof) : r; };
   function tr(core, c, prof) {
     if (c.esatte.has(core)) return c.esatte.get(core);
     if (prof > 4) return null;
@@ -56,7 +63,7 @@
       // prima le note di due o tre frasi che nel dizionario stanno insieme, poi la frase da sola
       let x = null, quante = 0;
       for (const n of [4, 2]) if (i + n < pezzi.length && (x = intero(pezzi.slice(i, i + n + 1).join(''), c, prof + 1)) !== null) { quante = n; break; }
-      if (x === null) x = tr(p, c, prof + 1);
+      if (x === null) { x = tr(p, c, prof + 1); if (x === null && c.riserva) { x = tr(p, c.riserva, prof + 1); if (x !== null) { out.push(x); continue; } } }
       if (x !== null) fatte++;
       out.push(x === null ? p : x); i += quante;
     }
@@ -69,14 +76,14 @@
     return x === null ? null : (tr(f[1], c, prof + 1) || f[1]) + ': ' + x;
   }
   /** Numeri e coordinate dentro una frase tradotta (0,25  X 10,5, Z -3): la virgola dei decimali diventa punto. */
-  const decimali = p => (/^(?:[A-Z] ?)?[-+]?\d*(?:[.,]\d+)?(?:, [A-Z] ?[-+]?\d*(?:[.,]\d+)?)*$/.test(p) ? p.replace(/(\d),(\d)/g, '$1.$2') : p);
+  const decimali = (p, c) => (!c.virgola && /^(?:[A-Z] ?)?[-+]?\d*(?:[.,]\d+)?(?:, [A-Z] ?[-+]?\d*(?:[.,]\d+)?)*$/.test(p) ? p.replace(/(\d),(\d)/g, '$1.$2') : p);
   function trModelli(core, c, prof, soloFrasi) {
     for (const mo of c.modelli) {
       if (soloFrasi && !mo.frasi) continue;
       const g = mo.re.exec(core);
       if (!g) continue;
       let i = 1;
-      return { lung: mo.lung, testo: mo.val.replace(/\{\*?\}/g, () => { const p = g[i++]; if (p === undefined) return ''; const r2 = /[A-Za-zÀ-ÿ]{2}/.test(p) ? tr(p, c, prof + 1) : null; return r2 === null ? decimali(p) : r2; }) };
+      return { lung: mo.lung, testo: mo.val.replace(/\{(\*|\d)?\}/g, (m, q) => { const p = /\d/.test(q) ? g[+q] : g[i++]; if (p === undefined) return ''; const r2 = /[A-Za-zÀ-ÿ]{2}/.test(p) ? trR(p, c, prof + 1) : null; return r2 === null ? decimali(p, c) : r2; }) };
     }
     return null;
   }
@@ -86,7 +93,7 @@
     if (L.corrente === 'it') return s;
     let stile = false;
     return String(s).split(/(<[^>]*>)/).map(p => {
-      if (p[0] === '<') { if (/^<style/i.test(p)) stile = true; else if (/^<\/style/i.test(p)) stile = false; return p.replace('<html lang="it"', '<html lang="' + L.corrente + '"'); }
+      if (p[0] === '<') { if (/^<style/i.test(p)) stile = true; else if (/^<\/style/i.test(p)) stile = false; return p.replace('<html lang="it"', '<html lang="' + L.corrente + '"' + (L.corrente === 'ar' ? ' dir="rtl"' : '')); }
       return stile || !p ? p : t(p.replace(/&#39;/g, "'")).replace(/'/g, '&#39;');
     }).join('');
   }
@@ -131,14 +138,19 @@
     osserva.observe(radice.document.documentElement, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ATTR });
   }
 
+  /** La lingua da usare: quella scelta, o quella del telefono; se il telefono parla una lingua che non c'e, inglese. */
+  function quale(scelta) {
+    if (scelta && scelta !== 'auto') return LINGUE.some(x => x[0] === scelta) ? scelta : 'it';
+    const n = String((radice.navigator && (radice.navigator.language || (radice.navigator.languages || [])[0])) || 'it').toLowerCase().slice(0, 2);
+    return LINGUE.some(x => x[0] === n) ? n : 'en';
+  }
   /** Sceglie la lingua ('auto', 'it', 'en'...) e traduce quello che c'e gia sulla pagina. */
   function imposta(scelta) {
-    let l = scelta || 'auto';
-    if (l === 'auto') { const n = String((radice.navigator && (radice.navigator.language || (radice.navigator.languages || [])[0])) || 'it').toLowerCase().slice(0, 2); l = L.dizionari[n] ? n : 'it'; }
-    if (l !== 'it' && !L.dizionari[l]) l = 'it';
+    let l = quale(scelta);
+    if (l !== 'it' && !L.dizionari[l]) l = L.dizionari.en ? 'en' : 'it';   // file della lingua non caricato
     L.corrente = l;
     if (radice.document) {
-      radice.document.documentElement.lang = l;
+      radice.document.documentElement.lang = l; radice.document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
       if (l !== 'it' || L.raccolta) { avviaOsservatore(); nodo(radice.document.documentElement); }
     }
     return l;
@@ -146,6 +158,12 @@
 
   /** Testi disegnati dall'app (canvas) o con piu significati: tx('Annulla', 'modifica') usa la voce 'Annulla @modifica' (Undo), non quella generale (Cancel). */
   const tx = (s, senso) => { if (L.corrente === 'it') return s; const k = s + ' @' + senso, r = senso ? t(k) : k; return r === k ? t(s) : r; };
+  /** Un commento dentro il programma: i controlli leggono solo lettere latine, quindi per le altre scritture si usa l'inglese. */
+  L.commento = s => t(s, L.corrente === 'it' || LATINE.includes(L.corrente) ? L.corrente : 'en');
+  L.quale = quale; L.CON_FILE = CON_FILE;
+  let chiavi = [];
+  L.chiavi = k => { chiavi = k; };
+  L.registraLista = (lingua, v) => { const d = {}; v.forEach((x, i) => { if (x && chiavi[i]) d[chiavi[i]] = x; }); L.registra(lingua, d); };
   L.t = t; L.tx = tx; L.html = html; L.imposta = imposta; L.locale = () => LOCALE[L.corrente] || 'it-IT';
   /** Registra un dizionario (chiamato da lingua_xx.js). */
   L.registra = (lingua, d) => { L.dizionari[lingua] = Object.assign(L.dizionari[lingua] || {}, d); delete comp[lingua]; };

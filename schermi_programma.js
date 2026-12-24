@@ -333,10 +333,10 @@
           el('span', { class: 't' }, [el('b', { testo: f.titolo || f.op }), el('small', { testo: (O.NOME_FASE[O.tipoFase(f, F)] || '') + ' · S' + fmt(f.c.n, 0) + ' F' + fmt(f.c.f, 0) })]),
           el('button', { class: 'icona-pul', 'aria-label': 'Su', html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 15l6-6 6 6"/></svg>', onclick: () => sposta(-1) }),
           el('button', { class: 'icona-pul', 'aria-label': 'Giù', html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>', onclick: () => sposta(1) }),
-          el('button', { class: 'icona-pul', 'aria-label': 'Togli la fase ' + (i + 1), html: A.icona('cestino'), onclick: () => { F.splice(i, 1); A.salva(); disegna(); } })]));
+          el('button', { class: 'icona-pul', 'aria-label': 'Togli la fase ' + (i + 1), html: A.icona('cestino'), onclick: () => { const q = F[i]; F.splice(i, 1); A.salva(); disegna(); A.avvisoAnnulla('Fase tolta', () => { F.splice(i, 0, q); }); } })]));
       });
       if (F.length > 1) lista.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul sec', html: A.icona('tabella') + 'Ordina come in officina', onclick: () => { S.fasi = O.ordinaFasi(F); A.salva(); disegna(); } }),
-        el('button', { class: 'pul peric', html: A.icona('cestino') + 'Svuota', onclick: e => { if (!e.currentTarget.dataset.c) { e.currentTarget.dataset.c = 1; A.avviso('Premi ancora per svuotare'); return; } S.fasi = []; A.salva(); disegna(); } })]));
+        el('button', { class: 'pul peric', html: A.icona('cestino') + 'Svuota', onclick: e => { if (!e.currentTarget.dataset.c) { e.currentTarget.dataset.c = 1; A.avviso('Premi ancora per svuotare'); return; } const prima = S.fasi; S.fasi = []; A.salva(); disegna(); A.avvisoAnnulla('Fasi tolte', () => { S.fasi = prima; }); } })]));
       const I = A.imp();
       const r = F.length ? O.gcodeSequenza(F, { num: O.num(v.num) || I.numProg, nome: v.nome || 'SEQUENZA', numerare: I.numerare }) : null;
       ultimo = r;

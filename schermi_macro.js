@@ -98,7 +98,7 @@
       let conferma = false;
       const elimina = () => {
         if (!conferma) { conferma = true; A.avviso('Premi ancora Elimina per confermare'); setTimeout(() => { conferma = false; }, 3000); return; }
-        mie().splice(P.i, 1); A.salva(); A.avviso('Macro eliminata'); A.vai('macro');
+        A.eliminaVoce('macro', mie()[P.i], 'Macro eliminata'); A.vai('macro');
       };
       A.modulo(pan, [{ id: 'nome', et: 'Nome macro', tipo: 'testo' }, { id: 'num', et: 'Numero sottoprogramma', sub: 'O e P della chiamata', v: 9101 },
         { id: 'desc', et: 'Descrizione', tipo: 'testo', largo: true }], v, aggiorna);

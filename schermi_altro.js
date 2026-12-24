@@ -60,7 +60,7 @@
             el('span', { class: 't' }, [el('b', { testo: p.titolo || p.nome }), el('small', { testo: p.nome + ' · ' + p.data + ' · ' + p.righe.length + ' righe' })])]),
           el('button', { class: 'icona-pul', 'aria-label': 'Elimina ' + (p.titolo || p.nome), html: A.icona('cestino'), onclick: e => {
             const b = e.currentTarget;
-            if (b.dataset.conf) { L.splice(i, 1); A.salva(); A.ridisegna(); A.avviso('Eliminato'); }
+            if (b.dataset.conf) { A.eliminaVoce('salvati', p, 'Programma eliminato'); A.ridisegna(); }
             else { b.dataset.conf = '1'; b.style.color = 'var(--errore)'; A.avviso('Premi ancora per eliminare'); }
           } })]);
         lista.appendChild(riga);
@@ -334,7 +334,7 @@
         if (!b.dataset.conf) { b.dataset.conf = '1'; b.lastChild.textContent = 'Premi ancora per eliminare'; return; }
         const tutti = JSON.parse(JSON.stringify(A.materiali()));
         if (tutti.length < 2) { A.avviso('Deve restare almeno un materiale'); return; }
-        tutti.splice(i, 1); A.mem.materiali = tutti; A.salva(); A.vai('materiali');
+        const prima = A.mem.materiali; tutti.splice(i, 1); A.mem.materiali = tutti; A.salva(); A.avvisoAnnulla('Materiale eliminato', () => { if (prima) A.mem.materiali = prima; else delete A.mem.materiali; }); A.vai('materiali');
       } })]));
     }
   };
@@ -375,10 +375,11 @@
       blocco('Aspetto', [{ id: 'tema', et: 'Tema', tipo: 'scelta', scelte: [['scuro', 'Scuro'], ['chiaro', 'Chiaro'], ['auto', 'Come il telefono']] }, { id: 'vibra', et: 'Vibrazione sui tasti e sugli avvisi', tipo: 'spunta' },
         { id: 'sfondo', et: 'Sfondo con immagine (solo tema scuro)', tipo: 'spunta' }, { id: 'guanti', et: 'Modalità guanti: testi e pulsanti più grandi', tipo: 'spunta' }, { id: 'contrasto', et: 'Contrasto alto (officine luminose)', tipo: 'spunta' }, { id: 'tastierino', et: 'Tastierino numerico grande dell\'app (invece della tastiera del telefono)', tipo: 'spunta' }]);
       blocco('Fresatrice', [{ id: 'nmaxFresa', et: 'Giri massimi mandrino', u: 'giri/min' }, { id: 'zSic', et: 'Z di sicurezza', u: 'mm' }, { id: 'zR', et: 'Piano R dei cicli', u: 'mm' },
+        { id: 'corsaX', et: 'Corsa X della macchina', sub: 'facoltativa: controlla che il programma ci stia', u: 'mm' }, { id: 'corsaY', et: 'Corsa Y della macchina', u: 'mm' }, { id: 'corsaZ', et: 'Corsa Z della macchina', u: 'mm' },
         { id: 'fineZ', et: 'Z a fine programma', sub: 'vuoto = Z di sicurezza', u: 'mm' }, { id: 'g43', et: 'Correzione lunghezza G43 H', tipo: 'spunta' }]);
       blocco('Tornio', [{ id: 'nmaxTornio', et: 'Giri massimi mandrino', u: 'giri/min' }, { id: 'codLimite', et: 'Limite giri', tipo: 'scelta', scelte: [['G50', 'G50 S...'], ['G92', 'G92 S...']] },
         { id: 'codFiletto', et: 'Filettatura', tipo: 'scelta', scelte: [['G32', 'G32'], ['G33', 'G33']] }, { id: 'xCambio', et: 'X cambio utensile', sub: 'vuoto = grezzo + 22', u: 'mm' },
-        { id: 'zCambio', et: 'Z cambio utensile', u: 'mm' }]);
+        { id: 'zCambio', et: 'Z cambio utensile', u: 'mm' }, { id: 'corsaTX', et: 'Corsa X (sul diametro)', sub: 'facoltativa', u: 'mm' }, { id: 'corsaTZ', et: 'Corsa Z del tornio', u: 'mm' }]);
       blocco('Programmi', [{ id: 'numProg', et: 'Numero programma di partenza', u: 'O' }, { id: 'editorAvanzato', et: 'Editor dei programmi con colori, suggerimenti dei codici G e M ed errori sulla riga', tipo: 'spunta' }, { id: 'costoOra', et: 'Costo orario della macchina', sub: 'per la stima del costo del pezzo', u: '€/h' }, { id: 'refrig', et: 'Refrigerante M8', tipo: 'spunta' }, { id: 'numerare', et: 'Numeri di riga N10, N20...', tipo: 'spunta' }, { id: 'promemoriaCopia', et: 'Promemoria della copia di sicurezza ogni settimana', tipo: 'spunta' }]);
       blocco('Linguaggio della macchina (post-processor)', [
         { id: 'postFresa', et: 'Fresa', tipo: 'scelta', scelte: Object.keys(O.LINGUAGGI).filter(k => O.LINGUAGGI[k].fresa).map(k => [k, O.LINGUAGGI[k].nome]) },
@@ -401,6 +402,7 @@
       m.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul', html: A.icona('condividi') + 'Fai la copia', onclick: () => A.copiaSicurezza() }),
         el('button', { class: 'pul sec', html: A.icona('salvati') + 'Ripristina', onclick: () => A.ripristina() })]));
       m.appendChild(A.info('La copia contiene programmi, macro, pezzi con foto, utensili, materiali e impostazioni. Mandala su Drive o per posta con Condividi.'));
+      m.appendChild(el('div', { class: 'menu' }, [A.voceMenu(['copie', 'salvati', 'Copie automatiche', 'L\'app ne fa una al giorno: per tornare indietro']), A.voceMenu(['verifica', 'tolleranza', 'Controllo dell\'app', 'I calcoli confrontati con valori noti'])]));
       m.appendChild(el('div', { class: 'sez', testo: 'Dati' }));
       m.appendChild(el('div', { class: 'menu' }, [A.voceMenu(['materiali', 'materiale', 'Materiali', 'Modifica velocità di taglio e avanzamenti']), A.voceMenu(['scambio', 'salva', 'Esporta e importa', 'Utensili, macro e materiali (anche per Hich-CAM)']), A.voceMenu(['note', 'info', 'Note legali e privacy', 'Uso, responsabilità e dati']),
         el('button', { class: 'voce', id: 'segnala', onclick: () => { location.href = A.mailSegnalazione(); } }, [el('span', { class: 'ic', html: A.icona('avviso') }), el('span', { class: 't' }, [el('b', { testo: 'Segnala un problema' }), el('small', { testo: 'Scrivi cosa non va: l\'email parte con versione e schermata' })]), el('span', { html: A.icona('avanti', 'freccia') })])]));

@@ -1,0 +1,550 @@
+#0
+Ajouter {*} aux favoris
+Ajouter aux favoris
+Fraise {} · Foret {} · Taraud {} · Tour {}
+plus de {} à {}
+plus de {} jusqu'à {}
+Matière
+Aluminium
+Laiton
+Bronze
+Fer (Fe{})
+#1
+Acier traité ({}{} HRC)
+Trempé ({}{} HRC)
+Alliage de nickel {}/{}
+Acier X{}CrMoV{} ({})
+Bois
+Plastique
+Acier de décolletage (11SMnPb37)
+Fonte grise GG25
+Fonte à graphite sphéroïdal GGG50
+F44 (super austénitique 6Mo)
+#2
+Titane Ti6Al4V
+Cuivre (Cu-ETP)
+fz {} mm/dent · ap {} mm · ae {} mm
+tr/min
+Perçage
+Outil
+Diamètre
+Fraisage
+Fraise
+Choisir un fichier
+#3
+Tour
+Rapide (sans couper) vers {*}
+Supprimer la ligne {}
+Diamètre {}
+Programmes enregistrés
+Tournage
+Pas
+Programme
+Machine
+Ligne {} :  {*}
+#4
+{*}
+Temps {}:{} / {}:{}
+T{} : diamètre inconnu, j'utilise {} mm. Écrivez-le dans la table d'outils ou dans le commentaire (ex. FRESA D{}).
+{*} : {} trous
+lignes {}{} · {} m d'usinage · jusqu'à Z{}
+À faire
+au moins {} mm
+Retirer {*}
+Codes G et M
+Matières
+#5
+Table d'outils
+Mode d'emploi
+Foret carbure
+Foret HSS-Co
+Foret à plaquettes
+Foret à centrer
+Alésoir
+Barre d'alésage
+Taraud
+Fraise à lamer
+#6
+Fraise à chanfreiner {}°
+Dents
+Taraudage
+Filetage
+Cône
+facultatif
+mm/tr
+Partager
+Annuler
+Rétablir
+#7
+ISO - compatible avec commandes Fanuc et similaires
+Cycles nommés - compatible avec commandes Siemens Sinumerik
+Dialogue texte - compatible avec commandes Heidenhain
+ISO personnalisé - avec vos règles
+Changement d'outil
+Arrosage en marche
+Arrosage arrêté
+Programmes
+Copies automatiques
+Plein écran
+#8
+Trou
+Cycle d'usinage proposé
+Reprendre au milieu
+Plusieurs pièces sur la table
+Modification en bloc
+Calculatrice de coupe
+Correcteur d'usure
+Tolérances
+Pièces et montage
+Favoris
+#9
+Réglages
+Fraise carbure (ébauche)
+Fraise carbure (finition)
+Fraise à plaquettes (surfaçage, dressage)
+Fraise grande avance
+Fraise à fileter
+Plaquette de tour (ébauche)
+Plaquette de tour (finition)
+Plaquette à fileter pour tour
+Lame à gorge et tronçonnage
+#10
+Coupe
+Géométrie
+Rugosité
+Porte-à-faux
+Vitesse de coupe
+mm/dent
+Avance
+Pas latéral ae
+Hexagone
+Pouces
+#11
+— choisir —
+Diamètre de fraise
+Vitesse de coupe Vc
+Tours maxi
+Filetage
+Diamètre nominal
+Type
+Prof.
+Classe
+Nom
+#12
+{*} · {} lignes
+Filetages
+{} (similaire)
+Cône {}:{}
+Rapide
+Sauvegarde
+Contrôle de l'appli
+Exporter et importer
+Mentions légales et vie privée
+Signaler un problème
+#13
+Fiche de réglage
+Ligne {}
+T{} perçage : {} trous
+Ajouter un outil
+Tous
+En cours
+Terminé
+Livré
+Pièce
+Brut
+#14
+Prendre une photo
+Depuis la galerie
+Utiliser ceci
+Longueur
+{*}, écart supérieur
+Ajuster
+Tourner
+Rectangle
+Cercle
+Dessiner
+#15
+Dessiner et usiner
+Dessiner et programmer (fraisage)
+Du plan à la pièce
+Nouveau programme ISO
+Macros CNC
+Contrôler
+Contrôler et simuler
+Galerie d'exemples
+Calculer
+Coût de la pièce
+#16
+Problèmes et remèdes
+Tolérances et ajustements
+Tableaux
+Angle depuis une photo
+Archives
+Compteur de pièces
+Établi
+Mesure
+Par outil
+Filetage au tour
+#17
+Rugosité et avance
+Puissance et couple de broche
+Puissance
+Temps d'usinage
+Temps
+Fraise hémisphérique
+Hémisphérique
+Passe latérale légère
+Passe légère
+Porte-à-faux et flexion de l'outil
+#18
+de la pièce pour la plaquette de tour
+Vitesse de broche (n)
+Avance par dent
+Profondeur ap
+: Ébauche. Acier de traitement non traité (environ {} HB).
+Tous les outils, D{} dans C{}
+Tours
+Avance
+Poids du brut
+Poids
+#19
+Engrenages et diviseur
+Engrenages
+Excentrique sur mandrin 3 mors
+Excentrique
+Hexagone ou carré dans un rond
+Couple de serrage des vis
+Vis
+Débit des barres
+Barres
+Émulsion de coupe
+#20
+Émulsion
+Diamètre serré
+Excentricité
+distance entre les deux axes
+Cale sous un mors
+Le comparateur doit indiquer
+Formule rapide (1,5 x e)
+Mandrin autocentrant 3 mors. Contrôlez au comparateur : s'il manque 0,1 mm d'excentricité, ajoutez environ 0,15 mm de cale. Vitesse basse : la pièce est déséquilibrée.
+Barre sinus
+Filetage sur trois piges
+#21
+Trois piges
+Centre par trois points
+Trois points
+Chaîne de cotes
+Chaîne de cotes
+Qualité de la série (Cp et Cpk)
+Cp et Cpk
+Cales étalons
+Cales
+Position vraie d'un trou
+#22
+Position vraie
+X du plan
+Y du plan
+X mesuré
+Y mesuré
+Tolérance de position Ø
+Maximum de matière
+Oui, c'est un trou
+Oui, c'est un arbre
+Diamètre limite du plan
+#23
+mini du trou, maxi de l'arbre
+Diamètre mesuré
+Erreur de position Ø
+Résultat
+Bon
+Zone admise Ø
+Marge restante
+Déplacer X de
+Déplacer Y de
+L'erreur de position est le double de la distance entre le centre réel et celui du plan. Déplacer X et Y : de combien corriger les cotes du trou dans le programme.
+#24
+Trous sur un cercle
+Triangle rectangle
+Triangle
+Dilatation thermique
+Dilatation
+Pouces et mm
+Côté a
+opposé à l'angle α
+Côté b
+Hypoténuse c
+#25
+Angle α
+Angle β
+On utilise les deux premières données saisies, dans cet ordre : a et b, a et c, b et c, angle et un côté.
+Largeur ae
+Avance linéaire
+Avec la matière : Vc et fz de la fraise carbure (fz adapté au diamètre, comme dans le programme paramétrique).
+Rayon de bec
+Longueur de coupe
+Ra théorique
+Temps de passe
+#26
+Copeau
+Ra théorique = f² / ({} · r) : l'état de surface réel est toujours un peu moins bon.
+Foret
+Carbure
+À plaquettes
+Diamètre du foret
+Profondeur du trou
+Hauteur de la pointe {}°
+Avant-trou, taraud coupant
+Avant-trou, taraud à refouler
+#27
+Diamètre intérieur du taraudage D{}
+Avant-trou à refouler indicatif (D - {} P) : celui du fabricant du taraud fait foi.
+Extérieur (vis)
+Intérieur (écrou)
+Nombre de passes
+Profondeur radiale
+Diamètre à fond
+Diamètre sur flancs
+Passe
+Incrément
+#28
+Passes à section de copeau constante, puis une passe à vide.
+Ra voulue
+Avance maximale
+Avance conseillée
+D'après la formule théorique Ra = f² / ({} · r) ; la valeur conseillée garde une marge de {} %.
+Profondeur de passe
+Largeur de passe
+Effort spécifique de coupe kc
+Rendement
+Puissance à la broche
+#29
+Débit de copeaux
+Puissance à l'arête
+Couple
+Estimation : P = ap · ae · vf · kc / {} · {}⁶, divisée par le rendement. kc dépend de la matière et de l'épaisseur du copeau : comparez-la à la puissance et au couple de la machine à la vitesse utilisée.
+Longueur du parcours
+Nombre de passes
+Nombre de pièces
+Temps de coupe
+Pour {} pièce
+Heures
+#30
+Seulement le temps en coupe : ajoutez les rapides, les changements d'outil et le chargement de la pièce.
+Pas latéral
+Crête voulue
+facultatif : calcule le pas
+Diamètre qui coupe
+Tours pour la Vc
+Crête restante
+Pas pour la crête voulue
+À faible profondeur, la fraise hémisphérique coupe près de la pointe, sur un petit diamètre : les tours se calculent sur celui-ci.
+Épaisseur de copeau voulue
+#31
+l'avance par dent du tableau
+Par rapport au tableau
+Sans correction, le copeau fait
+Angle d'engagement
+Si la fraise prend moins d'un demi-diamètre, le copeau est plus fin : la fraise frotte au lieu de couper. On augmente l'avance.
+Barre d'alésage ou outil de tour
+Fraise à queue
+Queue
+Acier
+Métal lourd
+#32
+Diamètre de la queue
+Flexion en bout
+Conseillé jusqu'à
+Effort de coupe
+En raccourcissant de 20 %
+Estimation avec l'effort moyen de coupe et une queue ronde pleine. Le porte-à-faux compte au cube et le diamètre à la puissance quatre : raccourcir un peu aide beaucoup.
+Poche rectangulaire
+Rainure oblongue
+Opération
+Profondeur
+#33
+Sur un cercle
+En grille
+Liste X Y
+Centre X
+Centre Y
+Diamètre du cercle
+Nombre de trous
+Angle du premier trou
+X du premier trou
+Y du premier trou
+#34
+Trous en X
+Trous en Y
+Comment
+Passes écrites une à une
+Mes macros
+Description
+Valeur
+prof. {}
+Tol.
+État
+#35
+Interpolation linéaire (coupe en ligne droite)
+Arc dans le sens horaire
+Arc dans le sens antihoraire
+Temporisation
+Arrêt exact sur cette ligne
+Plan XY
+Plan ZX
+Plan YZ
+Mesures en pouces
+Mesures en millimètres
+#36
+Cotes absolues
+Cotes relatives
+Correction de rayon : annulée
+Correction de rayon à gauche
+Correction de rayon à droite
+Correction de longueur d'outil
+Correction de longueur : annulée
+Retour au point de référence (zéro machine)
+Retour au deuxième point de référence
+Limite de tours (tour)
+#37
+Origine locale
+Cotes machine (cette ligne seulement)
+Origine pièce {} (G{}...G{})
+Fixe l'origine depuis la position actuelle
+Écrit origines et correcteurs depuis le programme
+Perçage avec brise-copeaux
+Taraudage à gauche
+Alésage de finition
+Fin du cycle fixe
+Perçage simple (et centrage)
+#38
+Perçage avec temporisation au fond
+Perçage profond avec débourrage (sort du trou)
+Taraudage à droite
+Alésage (sortie en avance)
+Alésage (broche arrêtée, sortie en rapide)
+Alésage en tirant (par l'arrière)
+Alésage avec temporisation au fond
+Dans les cycles : retour au plan initial
+Dans les cycles : retour au plan R
+Finition du profil
+#39
+Ébauche le long de Z (en suivant le profil)
+Ébauche frontale (le long de X)
+Ébauche répétant le profil
+Perçage frontal avec débourrage (ou gorge frontale)
+Gorge ou tronçonnage (le long de X)
+Filetage en plusieurs passes
+Filetage (une passe)
+Cycle de tournage simple
+Cycle de filetage simple
+Cycle de dressage simple
+#40
+Avance par minute (fraise)
+Avance par tour (fraise)
+Vitesse de coupe constante
+Tours constants
+Avance par minute (tour)
+Avance par tour (tour)
+Appel d'une macro avec arguments
+Coordonnées polaires : annulées
+Coordonnées polaires
+Déplacement avec palpage (saut)
+#41
+Arrêt exact toujours
+Coupe continue
+Rotation des coordonnées
+Rotation des coordonnées : annulée
+Appel d'un sous-programme
+Fin du sous-programme
+Arrêt programme
+Arrêt facultatif
+Fin du programme
+Fin du programme et retour au début
+#42
+Broche sens horaire
+Broche sens antihoraire
+Broche arrêtée
+Orientation de la broche
+Taraudage rigide
+Densité
+Notes
+Aucun favori.
+Langue / Language
+Langue
+#43
+La page se recharge
+Automatique / Auto
+Apparence
+Thème
+Sombre
+Clair
+Comme le téléphone
+Vibration sur les touches et les messages
+Fond avec image (thème sombre seulement)
+Mode gants : textes et boutons plus grands
+#44
+Contraste élevé (ateliers lumineux)
+Grand pavé numérique de l'appli (au lieu du clavier du téléphone)
+Fraiseuse
+Tours maxi de broche
+Z de sécurité
+Plan R des cycles
+Course X de la machine
+facultatif : vérifie que le programme tient
+Course Y de la machine
+Course Z de la machine
+#45
+Z en fin de programme
+vide = Z de sécurité
+Correction de longueur G{} H
+Limite de tours
+X de changement d'outil
+vide = brut + {}
+Z de changement d'outil
+Course X (au diamètre)
+Course Z du tour
+Numéro de programme de départ
+#46
+Éditeur de programmes avec couleurs, suggestions des codes G et M et erreurs sur la ligne
+Coût horaire de la machine
+pour estimer le coût de la pièce
+Arrosage M{}
+Numéros de ligne N{}, N{}...
+Rappel hebdomadaire de la sauvegarde
+Langage de la machine (post-processeur)
+ISO personnalisé (si vous choisissez ce langage)
+{t} = numéro d'outil, ex. T{t} M{}
+vide = rien
+#47
+Fin de programme
+ex. M{} ou M{}
+Garder la correction G{} H
+Garder les symboles % au début et à la fin
+Commentaires
+Entre parenthèses ( )
+Après le point-virgule ;
+Sans commentaires
+Décimales des coordonnées
+Numéros de ligne N tous les
+#48
+{} = sans
+Lignes après le numéro de programme
+une par ligne, ex. G{} G{} G{} G{} G{}
+Lignes avant la fin
+une par ligne, ex. G{} G{} Z{}
+Le programme naît en ISO et se traduit dans le langage choisi ; on peut le changer dans le listing. La première fois, essayez-le toujours à vide.
+Machine en réseau (FTP)
+Adresse de la machine
+Port
+Utilisateur
+#49
+Demander le mot de passe à chaque envoi (conseillé)
+reste sur ce téléphone, ne va pas dans les copies
+Dossier sur la machine
+vide = celui de départ
+Nom du fichier
+O{} sans extension
+L'envoi direct fonctionne depuis l'appli Android (APK) quand le téléphone est sur le même réseau que la machine. Pour un dossier partagé, utilisez « Enregistrer dans... » dans le programme.
+Faire la copie
+Restaurer
+La copie contient programmes, macros, pièces avec photos, outils, matières et réglages. Envoyez-la sur Drive ou par e-mail avec Partager.

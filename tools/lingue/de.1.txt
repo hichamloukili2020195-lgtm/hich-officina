@@ -1,0 +1,550 @@
+#0
+{*} zu Favoriten hinzufügen
+Zu Favoriten hinzufügen
+Fräser {} · Bohrer {} · Gewindebohrer {} · Drehen {}
+über {} bis {}
+über {} bis {}
+Werkstoff
+Aluminium
+Messing
+Bronze
+Stahl (Fe{})
+#1
+Vergütungsstahl ({}{} HRC)
+Gehärtet ({}{} HRC)
+Nickellegierung {}/{}
+Stahl X{}CrMoV{} ({})
+Holz
+Kunststoff
+Automatenstahl (11SMnPb37)
+Grauguss GG25
+Sphäroguss GGG50
+F44 (superaustenitisch 6Mo)
+#2
+Titan Ti6Al4V
+Kupfer (Cu-ETP)
+fz {} mm/Zahn · ap {} mm · ae {} mm
+U/min
+Bohren
+Werkzeug
+Durchmesser
+Fräsen
+Fräser
+Datei wählen
+#3
+Drehmaschine
+Eilgang (ohne Schnitt) nach {*}
+Linie {} löschen
+Durchmesser {}
+Gespeicherte Programme
+Drehen
+Steigung
+Programm
+Maschine
+Zeile {}:  {*}
+#4
+{*}
+Zeit {}:{} / {}:{}
+T{}: Durchmesser unbekannt, ich nehme {} mm. In die Werkzeugtabelle oder den Kommentar schreiben (z. B. FRESA D{}).
+{*}: {} Bohrungen
+Zeilen {}{} · {} m Schnittweg · bis Z{}
+Zu erledigen
+mindestens {} mm
+{*} entfernen
+G- und M-Codes
+Werkstoffe
+#5
+Werkzeugtabelle
+So geht's
+Vollhartmetallbohrer
+HSS-Co-Bohrer
+Wendeplattenbohrer
+Zentrierbohrer
+Reibahle
+Bohrstange
+Gewindebohrer
+Flachsenker
+#6
+Fasenfräser {}°
+Zähne
+Gewindebohren
+Gewinde
+Kegel
+optional
+mm/U
+Teilen
+Abbrechen
+Wiederholen
+#7
+ISO - kompatibel mit Fanuc- und ähnlichen Steuerungen
+Zyklen mit Namen - kompatibel mit Siemens-Sinumerik-Steuerungen
+Klartext-Dialog - kompatibel mit Heidenhain-Steuerungen
+Eigenes ISO - mit Ihren Regeln
+Werkzeugwechsel
+Kühlmittel ein
+Kühlmittel aus
+Programme
+Automatische Kopien
+Vollbild
+#8
+Bohrung
+Vorgeschlagener Arbeitsablauf
+In der Mitte weitermachen
+Mehrere Teile auf dem Tisch
+Blockweise ändern
+Schnittdatenrechner
+Verschleißkorrektur
+Toleranzen
+Teile und Aufspannung
+Favoriten
+#9
+Einstellungen
+VHM-Fräser (Schruppen)
+VHM-Fräser (Schlichten)
+Wendeplattenfräser (Planen, Eckfräsen)
+Hochvorschubfräser
+Gewindefräser
+Drehplatte (Schruppen)
+Drehplatte (Schlichten)
+Gewindedrehplatte
+Stech- und Abstechplatte
+#10
+Schnitt
+Geometrie
+Rauheit
+Auskragung
+Schnittgeschwindigkeit
+mm/Zahn
+Vorschub
+Seitliche Zustellung ae
+Sechskant
+Zoll
+#11
+— wählen —
+Fräserdurchmesser
+Schnittgeschwindigkeit Vc
+Maximale Drehzahl
+Gewinde
+Nenndurchmesser
+Typ
+Tiefe
+Klasse
+Name
+#12
+{*} · {} Zeilen
+Gewinde
+{} (ähnlich)
+Kegel {}:{}
+Eilgang
+Datensicherung
+App-Prüfung
+Exportieren und importieren
+Rechtliches und Datenschutz
+Problem melden
+#13
+Einrichteblatt
+Zeile {}
+T{} Bohren: {} Bohrungen
+Werkzeug hinzufügen
+Alle
+In Arbeit
+Fertig
+Geliefert
+Teil
+Rohteil
+#14
+Foto aufnehmen
+Aus der Galerie
+Dieses verwenden
+Länge
+{*}, oberes Abmaß
+Einpassen
+Drehen
+Rechteck
+Kreis
+Zeichnen
+#15
+Zeichnen und bearbeiten
+Zeichnen und programmieren (Fräsen)
+Von der Zeichnung zum Teil
+Neues ISO-Programm
+CNC-Makros
+Prüfen
+Prüfen und simulieren
+Beispielgalerie
+Berechnen
+Teilekosten
+#16
+Probleme und Abhilfe
+Toleranzen und Passungen
+Tabellen
+Winkel aus einem Foto
+Archiv
+Stückzähler
+Werkbank
+Messen
+Nach Werkzeug
+Gewindedrehen
+#17
+Rauheit und Vorschub
+Spindelleistung und Drehmoment
+Leistung
+Bearbeitungszeit
+Zeit
+Kugelfräser
+Kugel
+Leichter seitlicher Schnitt
+Leichter Schnitt
+Auskragung und Durchbiegung des Werkzeugs
+#18
+des Teils bei der Drehplatte
+Spindeldrehzahl (n)
+Vorschub pro Zahn
+Schnitttiefe ap
+: Schruppen. Vergütungsstahl, nicht vergütet (etwa {} HB).
+Alle Werkzeuge, D{} in C{}
+Drehzahl
+Vorschub
+Gewicht des Rohteils
+Gewicht
+#19
+Zahnräder und Teilapparat
+Zahnräder
+Exzenter im Dreibackenfutter
+Exzenter
+Sechskant oder Vierkant aus Rundstahl
+Anzugsmoment für Schrauben
+Schrauben
+Stangenzuschnitt
+Stangen
+Kühlschmieremulsion
+#20
+Emulsion
+Spanndurchmesser
+Exzentrizität
+Abstand der beiden Achsen
+Beilage unter einer Backe
+Die Messuhr muss anzeigen
+Schnellformel (1,5 x e)
+Selbstzentrierendes Dreibackenfutter. Mit der Messuhr prüfen: Fehlen 0,1 mm Exzentrizität, etwa 0,15 mm mehr beilegen. Niedrige Drehzahl: Das Teil hat Unwucht.
+Sinuslineal
+Gewinde mit drei Drähten
+#21
+Drei Drähte
+Mittelpunkt aus drei Punkten
+Drei Punkte
+Maßkette
+Maßkette
+Güte der Serie (Cp und Cpk)
+Cp und Cpk
+Endmaße
+Endmaße
+Position einer Bohrung
+#22
+Position
+X laut Zeichnung
+Y laut Zeichnung
+X gemessen
+Y gemessen
+Positionstoleranz Ø
+Maximum-Material
+Ja, es ist eine Bohrung
+Ja, es ist ein Zapfen
+Grenzdurchmesser laut Zeichnung
+#23
+Kleinstmaß der Bohrung, Größtmaß des Zapfens
+Gemessener Durchmesser
+Positionsfehler Ø
+Ergebnis
+Gut
+Zulässige Zone Ø
+Verbleibende Reserve
+X verschieben um
+Y verschieben um
+Der Positionsfehler ist das Doppelte des Abstands zwischen wahrer Mitte und Zeichnungsmitte. X und Y verschieben: um wie viel die Bohrungsmaße im Programm zu korrigieren sind.
+#24
+Lochkreis
+Rechtwinkliges Dreieck
+Dreieck
+Wärmeausdehnung
+Ausdehnung
+Zoll und mm
+Kathete a
+gegenüber Winkel α
+Kathete b
+Hypotenuse c
+#25
+Winkel α
+Winkel β
+Verwendet werden die ersten zwei Angaben in dieser Reihenfolge: a und b, a und c, b und c, Winkel und eine Seite.
+Schnittbreite ae
+Vorschubgeschwindigkeit
+Mit Werkstoff: Vc und fz des VHM-Fräsers (fz an den Durchmesser angepasst, wie im parametrischen Programm).
+Eckenradius
+Schnittlänge
+Theoretische Ra
+Zeit je Schnitt
+#26
+Span
+Theoretische Ra = f² / ({} · r): Die echte Oberfläche ist immer etwas schlechter.
+Bohrer
+Hartmetall
+Mit Wendeplatten
+Bohrerdurchmesser
+Bohrtiefe
+Höhe der Spitze {}°
+Kernloch, Gewindebohrer
+Kernloch, Gewindeformer
+#27
+Kerndurchmesser Mutter D{}
+Kernloch zum Formen als Richtwert (D - {} P): Maßgebend ist der Hersteller des Gewindeformers.
+Außen (Schraube)
+Innen (Mutter)
+Anzahl Schnitte
+Radiale Tiefe
+Kerndurchmesser
+Flankendurchmesser
+Schnitt
+Zunahme
+#28
+Schnitte mit konstantem Spanquerschnitt, danach ein Leerschnitt.
+Gewünschte Ra
+Maximaler Vorschub
+Empfohlener Vorschub
+Nach der theoretischen Formel Ra = f² / ({} · r); die Empfehlung hält {}% Reserve.
+Schnitttiefe
+Schnittbreite
+Spezifische Schnittkraft kc
+Wirkungsgrad
+Spindelleistung
+#29
+Zeitspanvolumen
+Leistung an der Schneide
+Drehmoment
+Schätzung: P = ap · ae · vf · kc / {} · {}⁶, geteilt durch den Wirkungsgrad. kc hängt von Werkstoff und Spandicke ab: mit Leistung und Drehmoment der Maschine bei der verwendeten Drehzahl vergleichen.
+Weglänge
+Anzahl Schnitte
+Anzahl Teile
+Schnittzeit
+Für {} Teil
+Stunden
+#30
+Nur die Zeit im Eingriff: Eilgänge, Werkzeugwechsel und Beladen kommen dazu.
+Seitliche Zustellung
+Gewünschte Rillenhöhe
+optional: berechnet die Zustellung
+Wirksamer Durchmesser
+Drehzahl für Vc
+Verbleibende Rillenhöhe
+Zustellung für die gewünschte Rillenhöhe
+Bei kleiner Tiefe schneidet der Kugelfräser nahe der Spitze auf kleinem Durchmesser: Danach wird die Drehzahl berechnet.
+Gewünschte Spandicke
+#31
+der Vorschub pro Zahn aus der Tabelle
+Gegenüber der Tabelle
+Ohne Korrektur ist der Span
+Eingriffswinkel
+Nimmt der Fräser weniger als den halben Durchmesser, wird der Span dünner: Der Fräser reibt statt zu schneiden. Der Vorschub wird erhöht.
+Bohrstange oder Drehhalter
+Schaftfräser
+Schaft
+Stahl
+Schwermetall
+#32
+Schaftdurchmesser
+Durchbiegung an der Spitze
+Empfohlen bis
+Schnittkraft
+Bei 20% kürzer
+Schätzung mit mittlerer Schnittkraft und rundem Vollschaft. Die Auskragung zählt in der dritten, der Durchmesser in der vierten Potenz: Etwas kürzer hilft viel.
+Rechtecktasche
+Langloch
+Bearbeitung
+Tiefe
+#33
+Auf einem Kreis
+Im Raster
+Liste X Y
+Mitte X
+Mitte Y
+Kreisdurchmesser
+Anzahl Bohrungen
+Winkel der ersten Bohrung
+X der ersten Bohrung
+Y der ersten Bohrung
+#34
+Bohrungen in X
+Bohrungen in Y
+Wie
+Einzeln geschriebene Schnitte
+Meine Makros
+Beschreibung
+Wert
+Tiefe {}
+Tol.
+Status
+#35
+Linearinterpolation (gerader Schnitt)
+Kreisbogen im Uhrzeigersinn
+Kreisbogen gegen den Uhrzeigersinn
+Verweilzeit
+Genauhalt in dieser Zeile
+Ebene XY
+Ebene ZX
+Ebene YZ
+Maße in Zoll
+Maße in Millimeter
+#36
+Absolutmaße
+Kettenmaße
+Radiuskorrektur: aus
+Radiuskorrektur links
+Radiuskorrektur rechts
+Werkzeuglängenkorrektur
+Längenkorrektur: aus
+Rückkehr zum Referenzpunkt (Maschinennullpunkt)
+Rückkehr zum zweiten Referenzpunkt
+Drehzahlbegrenzung (Drehen)
+#37
+Lokaler Nullpunkt
+Maschinenkoordinaten (nur diese Zeile)
+Werkstücknullpunkt {} (G{}...G{})
+Setzt den Nullpunkt aus der aktuellen Position
+Schreibt Nullpunkte und Korrekturen aus dem Programm
+Bohren mit Spanbruch
+Linksgewindebohren
+Feinausdrehen
+Ende des Festzyklus
+Einfaches Bohren (auch Zentrieren)
+#38
+Bohren mit Verweilzeit am Grund
+Tieflochbohren mit Ausspänen (fährt aus der Bohrung)
+Rechtsgewindebohren
+Reiben (Rückzug im Vorschub)
+Ausdrehen (Spindel steht, Rückzug im Eilgang)
+Rückwärts ausdrehen (von hinten)
+Reiben mit Verweilzeit am Grund
+In Zyklen: Rückzug auf Ausgangsebene
+In Zyklen: Rückzug auf R-Ebene
+Kontur schlichten
+#39
+Schruppen längs Z (entlang der Kontur)
+Planschruppen (längs X)
+Schruppen konturparallel
+Stirnseitig bohren mit Ausspänen (oder Stirnnut)
+Einstechen oder Abstechen (längs X)
+Gewinde in mehreren Schnitten
+Gewinde (ein Schnitt)
+Einfacher Drehzyklus
+Einfacher Gewindezyklus
+Einfacher Planzyklus
+#40
+Vorschub pro Minute (Fräsen)
+Vorschub pro Umdrehung (Fräsen)
+Konstante Schnittgeschwindigkeit
+Konstante Drehzahl
+Vorschub pro Minute (Drehen)
+Vorschub pro Umdrehung (Drehen)
+Makroaufruf mit Argumenten
+Polarkoordinaten: aus
+Polarkoordinaten
+Bewegung mit Antasten (Sprung)
+#41
+Immer Genauhalt
+Bahnsteuerbetrieb
+Koordinatendrehung
+Koordinatendrehung: aus
+Unterprogrammaufruf
+Ende des Unterprogramms
+Programmstopp
+Wahlweiser Halt
+Programmende
+Programmende und Rücksprung zum Anfang
+#42
+Spindel im Uhrzeigersinn
+Spindel gegen den Uhrzeigersinn
+Spindel Halt
+Spindelorientierung
+Gewindebohren ohne Ausgleichsfutter
+Dichte
+Notizen
+Keine Favoriten.
+Sprache / Language
+Sprache
+#43
+Die Seite wird neu geladen
+Automatisch / Auto
+Darstellung
+Design
+Dunkel
+Hell
+Wie das Telefon
+Vibration bei Tasten und Meldungen
+Hintergrund mit Bild (nur dunkles Design)
+Handschuhmodus: größere Texte und Tasten
+#44
+Hoher Kontrast (helle Werkstätten)
+Großer Ziffernblock der App (statt der Telefontastatur)
+Fräsmaschine
+Maximale Spindeldrehzahl
+Sicherheits-Z
+R-Ebene der Zyklen
+Verfahrweg X der Maschine
+optional: prüft, ob das Programm passt
+Verfahrweg Y der Maschine
+Verfahrweg Z der Maschine
+#45
+Z am Programmende
+leer = Sicherheits-Z
+Längenkorrektur G{} H
+Drehzahlbegrenzung
+X Werkzeugwechsel
+leer = Rohteil + {}
+Z Werkzeugwechsel
+Verfahrweg X (im Durchmesser)
+Verfahrweg Z der Drehmaschine
+Erste Programmnummer
+#46
+Programmeditor mit Farben, Vorschlägen für G- und M-Codes und Fehlern in der Zeile
+Maschinenstundensatz
+zur Schätzung der Teilekosten
+Kühlmittel M{}
+Zeilennummern N{}, N{}...
+Wöchentliche Erinnerung an die Datensicherung
+Maschinensprache (Postprozessor)
+Eigenes ISO (wenn Sie diese Sprache wählen)
+{t} = Werkzeugnummer, z. B. T{t} M{}
+leer = nichts
+#47
+Programmende
+z. B. M{} oder M{}
+Korrektur G{} H behalten
+%-Zeichen am Anfang und Ende behalten
+Kommentare
+In Klammern ( )
+Nach dem Semikolon ;
+Ohne Kommentare
+Nachkommastellen der Koordinaten
+Zeilennummern N alle
+#48
+{} = ohne
+Zeilen nach der Programmnummer
+eine pro Zeile, z. B. G{} G{} G{} G{} G{}
+Zeilen vor dem Ende
+eine pro Zeile, z. B. G{} G{} Z{}
+Das Programm entsteht in ISO und wird in die gewählte Sprache übersetzt; im Listing kann man sofort umschalten. Beim ersten Mal immer im Leerlauf testen.
+Maschine im Netzwerk (FTP)
+Adresse der Maschine
+Port
+Benutzer
+#49
+Passwort bei jedem Senden abfragen (empfohlen)
+bleibt auf diesem Telefon, kommt nicht in Kopien
+Ordner auf der Maschine
+leer = Startordner
+Dateiname
+O{} ohne Endung
+Das direkte Senden geht mit der Android-App (APK), wenn das Telefon im selben Netz wie die Maschine ist. Für einen freigegebenen Ordner „Speichern in...“ im Programm verwenden.
+Kopie erstellen
+Wiederherstellen
+Die Kopie enthält Programme, Makros, Teile mit Fotos, Werkzeuge, Werkstoffe und Einstellungen. Über Teilen an Drive oder per E-Mail senden.

@@ -118,10 +118,10 @@ const server = http.createServer((q, r) => {
   ok(await pg.evaluate(() => Lingua.corrente === 'it'), 'telefono italiano: deve restare italiano');
   ok((await pg.$$eval('#barra button', x => x.map(e => e.textContent.trim()))).join() === 'Home,Disegna,Controlla,Calcoli,Archivio', 'barra italiana');
   await pg.context().close();
-  // 4) lingua sconosciuta nel salvataggio: italiano, senza errori
-  pg = await nuova('fr-FR');
+  // 4) telefono in una lingua che non c'e: inglese
+  pg = await nuova('sv-SE');
   await pg.goto(url); await pg.waitForTimeout(300);
-  ok(await pg.evaluate(() => Lingua.corrente === 'it'), 'lingua senza dizionario: italiano');
+  ok(await pg.evaluate(() => Lingua.corrente === 'en'), 'telefono in svedese: inglese');
   await pg.context().close();
   await b.close(); server.close();
   if (errori.length) { console.error('ERRORI:\n' + errori.join('\n')); process.exit(1); }
