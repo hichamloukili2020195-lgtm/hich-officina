@@ -1265,6 +1265,10 @@ const server = http.createServer((q, r) => {
   await pg3.evaluate(() => { App.mem.imp = Object.assign(App.mem.imp, { ftpChiedi: true, ftpPassword: '', ftpHost: '192.168.1.50', ftpUtente: 'cnc' }); App.mem.salvati = [{ id: 5, nome: 'O0001', titolo: 'T', tipo: 'fresa', data: 'x', righe: ['%', 'O0001', 'M30', '%'] }]; App.salva(); });
   await pg3.evaluate(() => { App.param.listato = { righe: ['%', 'O0001', 'M30', '%'], nome: 'O0001', tipo: 'fresa' }; }); await vai3('listato');
   await pg3.click('text=Invia alla macchina'); await pg3.waitForTimeout(80);
+  ok((await pg3.textContent('.dialogo')).includes('Il programma ha degli errori'), 'prima di mandare un programma con errori lo dice'); await pg3.click('.dialogo button:text-is("Annulla")'); await pg3.waitForTimeout(80);
+  ok(!(await pg3.evaluate(() => window.__ftpChiamate.length)), 'con Annulla non parte niente');
+  await pg3.evaluate(() => { App.param.listato = { righe: ['%', 'O0001', 'G21 G90 G17 G40 G49 G80', 'T1 M6', 'G54', 'S1000 M3', 'G0 X0 Y0', 'G43 H1 Z50 M8', 'G0 Z2', 'G1 Z-1 F100', 'G1 X50 F300', 'G0 Z50', 'M9', 'M5', 'M30', '%'], nome: 'O0001', tipo: 'fresa' }; }); await vai3('home'); await vai3('listato');
+  await pg3.click('text=Invia alla macchina'); await pg3.waitForTimeout(80);
   ok(await pg3.$('.dialogo input[type="password"]'), 'la password si chiede');
   await pg3.fill('#f-chiedi', 'pw-di-prova'); await pg3.click('.dialogo button:text-is("OK")'); await pg3.waitForTimeout(80);
   ok((await pg3.evaluate(() => window.__ftpChiamate[0] && window.__ftpChiamate[0][3])) === 'pw-di-prova' && (await pg3.evaluate(() => App.mem.imp.ftpPassword || '')) === '', 'password usata è non salvata');

@@ -2592,4 +2592,10 @@ prova('fine della serie col turno e ritmo dai tocchi', () => {
   ug(O.fineSerie(120, D(26, 1), T('22-6'), 5), D(26, 3)); ug(O.fineSerie(480, D(26, 1), T('22-6'), 5), D(29, 1)); assert.ok(T('boh').errore && T('6-99').errore); assert.strictEqual(T(''), null); assert.strictEqual(O.fineSerie(NaN, D(25, 1), null, 5), null);
   const m = 60000; vicino(O.ritmo([0, 3 * m, 6 * m, 66 * m, 69 * m]), 3, 1e-9); assert.ok(isNaN(O.ritmo([0, 100, 200, 300, 400]))); assert.ok(isNaN(O.ritmo(['x', null, {}]))); assert.ok(isNaN(O.ritmo()));
 });
+prova('misure impossibili: si dice subito, senza migliaia di passate', () => {
+  const mat = O.MATERIALI[0], ctx = { mat, tab: [], nmax: 3000 }, dopo = f => { const t = Date.now(), r = f(); assert.ok(Date.now() - t < 500, 'troppo lento'); return r; };
+  assert.ok(/troppo grande/.test(dopo(() => O.pianificaAlbero({ dg: 1e9, lg: 100, tratti: [{ d: 40, l: 30 }] }, ctx)).errore));
+  assert.ok(/troppo grande/.test(dopo(() => O.pianificaAlbero({ dg: 50, lg: 100, tratti: [{ d: 40, l: '1000000' }] }, ctx)).errore), 'anche nei gruppi');
+  assert.ok(!O.pianificaAlbero({ dg: 50, lg: 100, tratti: [{ d: 40, l: 30 }] }, ctx).errore);
+});
 console.log(process.exitCode ? 'PROVE FALLITE' : 'OK ' + n + ' prove');

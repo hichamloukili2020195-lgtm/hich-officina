@@ -1,0 +1,550 @@
+#0
+Añadir {*} a favoritos
+Añadir a favoritos
+Fresa {} · Broca {} · Macho {} · Torno {}
+más de {} a {}
+más de {} hasta {}
+Material
+Aluminio
+Latón
+Bronce
+Hierro (Fe{})
+#1
+Acero bonificado ({}{} HRC)
+Templado ({}{} HRC)
+Aleación de níquel {}/{}
+Acero X{}CrMoV{} ({})
+Madera
+Plástico
+Acero de fácil mecanizado (11SMnPb37)
+Fundición gris GG25
+Fundición nodular GGG50
+F44 (superaustenítico 6Mo)
+#2
+Titanio Ti6Al4V
+Cobre (Cu-ETP)
+fz {} mm/diente · ap {} mm · ae {} mm
+rpm
+Taladrado
+Herramienta
+Diámetro
+Fresado
+Fresa
+Elegir un archivo
+#3
+Torno
+Rápido (sin cortar) a {*}
+Eliminar la línea {}
+Diámetro {}
+Programas guardados
+Torneado
+Paso
+Programa
+Máquina
+Línea {}:  {*}
+#4
+{*}
+Tiempo {}:{} / {}:{}
+T{}: no se conoce el diámetro, uso {} mm. Escríbelo en la tabla de herramientas o en el comentario (ej. FRESA D{}).
+{*}: {} agujeros
+líneas {}{} · {} m de corte · hasta Z{}
+Por hacer
+al menos {} mm
+Quitar {*}
+Códigos G y M
+Materiales
+#5
+Tabla de herramientas
+Cómo se hace
+Broca de metal duro
+Broca HSS-Co
+Broca de plaquitas
+Broca de centrar
+Escariador
+Mandrino
+Macho
+Avellanador plano
+#6
+Achaflanador {}°
+Dientes
+Roscado con macho
+Roscado
+Cono
+opcional
+mm/vuelta
+Compartir
+Cancelar
+Rehacer
+#7
+ISO - compatible con controles Fanuc y similares
+Ciclos con nombre - compatible con controles Siemens Sinumerik
+Diálogo de texto - compatible con controles Heidenhain
+ISO personalizado - con tus reglas
+Cambio de herramienta
+Refrigerante encendido
+Refrigerante apagado
+Programas
+Copias automáticas
+Pantalla completa
+#8
+Agujero
+Ciclo de trabajo propuesto
+Reanudar a mitad
+Varias piezas en la mesa
+Modificación en bloque
+Calculadora de corte
+Corrector de desgaste
+Tolerancias
+Piezas y preparación
+Favoritos
+#9
+Ajustes
+Fresa de metal duro (desbaste)
+Fresa de metal duro (acabado)
+Fresa de plaquitas (planeado, escuadrado)
+Fresa de alto avance
+Fresa de roscar
+Plaquita de torno (desbaste)
+Plaquita de torno (acabado)
+Plaquita de roscar en torno
+Cuchilla de ranurar y tronzar
+#10
+Corte
+Geometría
+Rugosidad
+Voladizo
+Velocidad de corte
+mm/diente
+Avance
+Paso lateral ae
+Hexágono
+Pulgadas
+#11
+— elegir —
+Diámetro de la fresa
+Velocidad de corte Vc
+Rpm máximas
+Rosca
+Diámetro nominal
+Tipo
+Prof.
+Clase
+Nombre
+#12
+{*} · {} líneas
+Roscas
+{} (similar)
+Cono {}:{}
+Rápido
+Copia de seguridad
+Comprobación de la app
+Exportar e importar
+Aviso legal y privacidad
+Informar de un problema
+#13
+Hoja de preparación
+Línea {}
+T{} taladrado: {} agujeros
+Añadir herramienta
+Todos
+En proceso
+Terminado
+Entregado
+Pieza
+Bruto
+#14
+Hacer una foto
+De la galería
+Usar este
+Longitud
+{*}, desviación superior
+Ajustar
+Girar
+Rectángulo
+Círculo
+Dibujar
+#15
+Dibujar y mecanizar
+Dibujar y programar (fresa)
+Del plano a la pieza
+Nuevo programa ISO
+Macros CNC
+Comprobar
+Comprobar y simular
+Galería de ejemplos
+Calcular
+Coste de la pieza
+#16
+Problemas y soluciones
+Tolerancias y ajustes
+Tablas
+Ángulo desde una foto
+Archivo
+Contador de piezas
+Banco
+Medición
+Por herramienta
+Roscado en torno
+#17
+Rugosidad y avance
+Potencia y par del husillo
+Potencia
+Tiempo de trabajo
+Tiempo
+Fresa esférica
+Esférica
+Pasada lateral ligera
+Pasada ligera
+Voladizo y flexión de la herramienta
+#18
+de la pieza para la plaquita de torno
+Velocidad del husillo (n)
+Avance por diente
+Profundidad ap
+: Desbaste. Acero de temple y revenido sin tratar (unos {} HB).
+Todas las herramientas, D{} en C{}
+Rpm
+Avance
+Peso del bruto
+Peso
+#19
+Engranajes y divisor
+Engranajes
+Excéntrica en plato de 3 garras
+Excéntrica
+Hexágono o cuadrado desde redondo
+Par de apriete de tornillos
+Tornillos
+Corte de barras
+Barras
+Emulsión del refrigerante
+#20
+Emulsión
+Diámetro sujeto
+Excentricidad
+distancia entre los dos ejes
+Espesor bajo una garra
+El comparador debe marcar
+Fórmula rápida (1,5 x e)
+Plato autocentrante de 3 garras. Comprueba con el comparador: si faltan 0,1 mm de excentricidad añade unos 0,15 mm de espesor. Rpm bajas: la pieza está desequilibrada.
+Barra de senos
+Rosca con tres hilos
+#21
+Tres hilos
+Centro por tres puntos
+Tres puntos
+Cadena de cotas
+Cadena de cotas
+Calidad de la serie (Cp y Cpk)
+Cp y Cpk
+Bloques patrón
+Bloques patrón
+Posición verdadera de un agujero
+#22
+Posición verdadera
+X del plano
+Y del plano
+X medida
+Y medida
+Tolerancia de posición Ø
+Máximo material
+Sí, es un agujero
+Sí, es un eje
+Diámetro límite del plano
+#23
+mínimo del agujero, máximo del eje
+Diámetro medido
+Error de posición Ø
+Resultado
+Bueno
+Zona admitida Ø
+Margen que queda
+Mover X en
+Mover Y en
+El error de posición es el doble de la distancia entre el centro real y el del plano. Mover X e Y: cuánto corregir las cotas del agujero en el programa.
+#24
+Agujeros en círculo
+Triángulo rectángulo
+Triángulo
+Dilatación térmica
+Dilatación
+Pulgadas y mm
+Cateto a
+opuesto al ángulo α
+Cateto b
+Hipotenusa c
+#25
+Ángulo α
+Ángulo β
+Se usan los dos primeros datos escritos, en este orden: a y b, a y c, b y c, ángulo y un lado.
+Anchura ae
+Avance lineal
+Con el material: Vc y fz de la fresa de metal duro (fz adaptado al diámetro, como en el programa paramétrico).
+Radio de punta
+Longitud de corte
+Ra teórica
+Tiempo de pasada
+#26
+Viruta
+Ra teórica = f² / ({} · r): el acabado real siempre es algo peor.
+Broca
+Metal duro
+De plaquitas
+Diámetro de la broca
+Profundidad del agujero
+Altura de la punta {}°
+Agujero previo, macho de corte
+Agujero previo, macho de laminación
+#27
+Diámetro menor de la tuerca D{}
+Agujero previo de laminación orientativo (D - {} P): vale el del fabricante del macho.
+Exterior (tornillo)
+Interior (tuerca)
+Número de pasadas
+Profundidad radial
+Diámetro de fondo
+Diámetro medio
+Pasada
+Incremento
+#28
+Pasadas con sección de viruta constante y luego una pasada en vacío.
+Ra deseada
+Avance máximo
+Avance recomendado
+De la fórmula teórica Ra = f² / ({} · r); el recomendado deja un margen del {}%.
+Profundidad de pasada
+Anchura de pasada
+Fuerza específica de corte kc
+Rendimiento
+Potencia en el husillo
+#29
+Arranque de viruta
+Potencia en el filo
+Par
+Estimación: P = ap · ae · vf · kc / {} · {}⁶, dividida por el rendimiento. kc depende del material y del espesor de viruta: compárala con la potencia y el par de la máquina a la velocidad usada.
+Longitud del recorrido
+Número de pasadas
+Número de piezas
+Tiempo de corte
+Para {} pieza
+Horas
+#30
+Solo el tiempo con la herramienta cortando: se añaden rápidos, cambios de herramienta y carga de la pieza.
+Paso lateral
+Cresta deseada
+opcional: calcula el paso
+Diámetro que corta
+Rpm para la Vc
+Cresta que queda
+Paso para la cresta deseada
+Con poca profundidad la fresa esférica corta cerca de la punta, en un diámetro pequeño: las rpm se calculan con ese diámetro.
+Espesor de viruta deseado
+#31
+el avance por diente de la tabla
+Respecto a la tabla
+Sin corrección la viruta es
+Ángulo de contacto
+Si la fresa coge menos de medio diámetro la viruta sale más fina: la fresa roza en vez de cortar. Se aumenta el avance.
+Mandrino o barra de torno
+Fresa de mango
+Mango
+Acero
+Metal pesado
+#32
+Diámetro del mango
+Flexión en la punta
+Recomendado hasta
+Fuerza de corte
+Acortando un 20%
+Estimación con la fuerza media de corte y mango redondo macizo. El voladizo cuenta al cubo y el diámetro a la cuarta: acortar un poco ayuda mucho.
+Caja rectangular
+Ranura con extremos redondos
+Operación
+Profundidad
+#33
+En circunferencia
+En cuadrícula
+Lista X Y
+Centro X
+Centro Y
+Diámetro de la circunferencia
+Número de agujeros
+Ángulo del primer agujero
+X del primer agujero
+Y del primer agujero
+#34
+Agujeros en X
+Agujeros en Y
+Cómo
+Pasadas escritas una a una
+Mis macros
+Descripción
+Valor
+prof. {}
+Tol.
+Estado
+#35
+Interpolación lineal (corte en línea recta)
+Arco en sentido horario
+Arco en sentido antihorario
+Pausa
+Parada exacta en esta línea
+Plano XY
+Plano ZX
+Plano YZ
+Medidas en pulgadas
+Medidas en milímetros
+#36
+Cotas absolutas
+Cotas incrementales
+Compensación de radio: cancelada
+Compensación de radio a la izquierda
+Compensación de radio a la derecha
+Corrección de longitud de herramienta
+Corrección de longitud: cancelada
+Retorno al punto de referencia (cero máquina)
+Retorno al segundo punto de referencia
+Límite de rpm (torno)
+#37
+Origen local
+Cotas de máquina (solo esta línea)
+Origen de pieza {} (G{}...G{})
+Fija el origen desde la posición actual
+Escribe orígenes y correctores desde el programa
+Taladrado rompiendo viruta
+Roscado a izquierdas
+Mandrinado fino
+Fin del ciclo fijo
+Taladrado simple (también centrado)
+#38
+Taladrado con pausa en el fondo
+Taladrado profundo con picoteo (sale del agujero)
+Roscado a derechas
+Escariado (sale en avance)
+Mandrinado (husillo parado, sale en rápido)
+Mandrinado hacia atrás (por detrás)
+Escariado con pausa en el fondo
+En los ciclos: vuelta al plano inicial
+En los ciclos: vuelta al plano R
+Acabado del perfil
+#39
+Desbaste a lo largo de Z (siguiendo el perfil)
+Desbaste frontal (a lo largo de X)
+Desbaste repitiendo el perfil
+Taladrado frontal con picoteo (o ranura frontal)
+Ranurado o tronzado (a lo largo de X)
+Roscado en varias pasadas
+Roscado (una pasada)
+Ciclo de torneado simple
+Ciclo de roscado simple
+Ciclo de refrentado simple
+#40
+Avance por minuto (fresa)
+Avance por vuelta (fresa)
+Velocidad de corte constante
+Rpm constantes
+Avance por minuto (torno)
+Avance por vuelta (torno)
+Llamada a una macro con argumentos
+Coordenadas polares: canceladas
+Coordenadas polares
+Movimiento con palpado (salto)
+#41
+Parada exacta siempre
+Corte continuo
+Rotación de coordenadas
+Rotación de coordenadas: cancelada
+Llamada a un subprograma
+Fin del subprograma
+Parada de programa
+Parada opcional
+Fin del programa
+Fin del programa y vuelta al principio
+#42
+Husillo en sentido horario
+Husillo en sentido antihorario
+Husillo parado
+Orientación del husillo
+Roscado rígido
+Densidad
+Notas
+Ningún favorito.
+Idioma / Language
+Idioma
+#43
+La página se recarga
+Automático / Auto
+Aspecto
+Tema
+Oscuro
+Claro
+Como el teléfono
+Vibración en teclas y avisos
+Fondo con imagen (solo tema oscuro)
+Modo guantes: textos y botones más grandes
+#44
+Contraste alto (talleres luminosos)
+Teclado numérico grande de la app (en vez del teclado del teléfono)
+Fresadora
+Rpm máximas del husillo
+Z de seguridad
+Plano R de los ciclos
+Recorrido X de la máquina
+opcional: comprueba que el programa cabe
+Recorrido Y de la máquina
+Recorrido Z de la máquina
+#45
+Z al final del programa
+vacío = Z de seguridad
+Corrección de longitud G{} H
+Límite de rpm
+X de cambio de herramienta
+vacío = bruto + {}
+Z de cambio de herramienta
+Recorrido X (en diámetro)
+Recorrido Z del torno
+Número de programa inicial
+#46
+Editor de programas con colores, sugerencias de códigos G y M y errores en la línea
+Coste por hora de la máquina
+para estimar el coste de la pieza
+Refrigerante M{}
+Números de línea N{}, N{}...
+Recordatorio semanal de la copia de seguridad
+Lenguaje de la máquina (postprocesador)
+ISO personalizado (si eliges este lenguaje)
+{t} = número de herramienta, ej. T{t} M{}
+vacío = nada
+#47
+Fin de programa
+ej. M{} o M{}
+Mantener la corrección G{} H
+Mantener los símbolos % al principio y al final
+Comentarios
+Entre paréntesis ( )
+Tras el punto y coma ;
+Sin comentarios
+Decimales de las coordenadas
+Números de línea N cada
+#48
+{} = sin
+Líneas tras el número de programa
+una por línea, ej. G{} G{} G{} G{} G{}
+Líneas antes del final
+una por línea, ej. G{} G{} Z{}
+El programa nace en ISO y se traduce al lenguaje elegido; en el listado se puede cambiar al vuelo. Pruébalo siempre en vacío la primera vez.
+Máquina en red (FTP)
+Dirección de la máquina
+Puerto
+Usuario
+#49
+Pedir la contraseña en cada envío (recomendado)
+queda en este teléfono, no va en las copias
+Carpeta en la máquina
+vacío = la inicial
+Nombre del archivo
+O{} sin extensión
+El envío directo funciona desde la app Android (APK) cuando el teléfono está en la misma red que la máquina. Para una carpeta compartida usa "Guardar en..." en el programa.
+Hacer la copia
+Restaurar
+La copia contiene programas, macros, piezas con fotos, herramientas, materiales y ajustes. Envíala a tu archivo en la nube o por correo con Compartir.

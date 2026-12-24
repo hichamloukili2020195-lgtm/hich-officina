@@ -188,7 +188,7 @@ canvas.vista{width:100%;height:210px;display:block;border-radius:12px;background
 .esito{font-size:13px;font-weight:600}
 .esito.buona{color:var(--ok)} .esito.fuori{color:var(--errore)}
 .esito.grande{font-size:15px;padding:12px;border-radius:12px;margin-top:10px;background:var(--riga);border:1px solid var(--bordo)}
-td.fuori{color:var(--errore);font-weight:600}
+td.fuori,b.fuori{color:var(--errore);font-weight:600} td.buona{color:var(--ok);font-weight:600}
 .par-riga.mis{grid-template-columns:minmax(0,1fr) 84px 92px 36px}
 .par-riga.mis input:first-child{text-transform:none;text-align:left;font-family:inherit}
 .anteprima-foglio{width:100%;height:60vh;border:1px solid var(--bordo);border-radius:12px;background:#fff}
@@ -942,7 +942,7 @@ nav#barra{background:linear-gradient(180deg,color-mix(in srgb,var(--pannello) 82
 
 /* ===== 2.65: pronti per il lancio. Titoli interi, tema chiaro leggibile, home compatta, interruttori, bersagli grandi ===== */
 /* titoli della testata: due righe invece dei puntini */
-header h1{font-size:17.5px;line-height:1.16;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;text-wrap:balance;overflow-wrap:break-word;hyphens:auto}
+header h1{font-size:17.5px;line-height:1.16;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;text-wrap:balance;overflow-wrap:break-word;hyphens:manual}
 body.guanti header h1{font-size:19px}
 header{gap:2px}
 @media (max-width:359px){header h1{font-size:16px}#b-imp{display:none}}
@@ -1038,3 +1038,24 @@ nav#barra{background:linear-gradient(180deg,color-mix(in srgb,var(--pannello) 88
 .disegno-norma .g{fill:none;stroke:var(--tenue);stroke-width:.8;stroke-dasharray:3 3}
 .disegno-norma text{fill:var(--testo);font-weight:600}
 .tab-fil tr.attiva td{background:color-mix(in srgb,var(--accento) 22%,transparent)}
+/* annulla dopo una eliminazione, "Pronto per la macchina" */
+.toast-annulla{position:fixed;left:12px;right:12px;bottom:calc(80px + env(safe-area-inset-bottom,0px));margin:0 auto;max-width:460px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--pannello);color:var(--testo);border:1px solid var(--accento);border-radius:12px;padding:8px 8px 8px 16px;font-size:15px;z-index:21;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.toast-annulla .pul{flex:0 0 auto;width:auto;min-height:44px;padding:8px 18px}
+.pr-voci{display:flex;flex-direction:column;margin:10px 0;border:1px solid var(--bordo);border-radius:12px;background:var(--riga);overflow:hidden}
+.pr-voce{display:flex;gap:10px;align-items:baseline;padding:10px 12px;font-size:14.5px;flex-wrap:wrap}
+.pr-voce + .pr-voce{border-top:1px solid var(--bordo)}
+.pr-voce .t{flex:1 1 auto;color:var(--tenue)} .pr-voce b{font-weight:600;text-align:right;overflow-wrap:anywhere}
+.pr-voce .seg{width:16px;font-weight:700;color:var(--ok)} .pr-voce.s-avviso .seg,.pr-voce.s-avviso b{color:var(--avviso)} .pr-voce.s-errore .seg,.pr-voce.s-errore b{color:var(--errore)}
+.pr-lista{display:flex;flex-direction:column;gap:6px}
+.pr-spunta{display:flex;gap:12px;align-items:center;min-height:52px;padding:8px 12px;border:1px solid var(--bordo);border-radius:12px;background:var(--riga);font-size:15px;cursor:pointer}
+.pr-spunta input{width:24px;height:24px;flex:0 0 auto;accent-color:var(--accento)}
+#pr-conta.buona{color:var(--ok)}
+/* arabo: la pagina va da destra a sinistra; programmi, numeri, disegni e campi delle misure restano da sinistra a destra */
+[dir=rtl] .listato,[dir=rtl] .sim-righe,[dir=rtl] .cm-editor,[dir=rtl] .codice-in,[dir=rtl] canvas,[dir=rtl] svg,[dir=rtl] code,[dir=rtl] input[inputmode=decimal],[dir=rtl] textarea.mono,[dir=rtl] .tastierino{direction:ltr}
+[dir=rtl] .elem,[dir=rtl] .voce,[dir=rtl] .tessera,[dir=rtl] .ingresso,[dir=rtl] th,[dir=rtl] td{text-align:right}
+[dir=rtl] .freccia,[dir=rtl] #b-indietro svg{transform:scaleX(-1)}
+/* i numeri si leggono da sinistra (25 / 25.021, +7 … +41), le parole da destra; l'unita non tocca ne il numero ne il bordo */
+[dir=rtl] .ris b,[dir=rtl] .ris i,[dir=rtl] .misuratore b,[dir=rtl] td{unicode-bidi:plaintext}
+[dir=rtl] .ris i{margin:0 4px}
+[dir=rtl] .misuratore b span{margin:0 6px}
+[dir=rtl] .ctrl .u,[dir=rtl] .cn-u{padding:0 0 0 10px}

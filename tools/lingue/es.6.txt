@@ -1,0 +1,990 @@
+#192
+Añadido a favoritos
+Cambiar signo
+Campo siguiente
+Borrar una cifra
+Confirmar
+No puedo guardar los datos en este teléfono: haz la copia de seguridad (Ajustes)
+Búsqueda
+Escribe al menos dos letras: programas, piezas, materiales, roscas, tolerancias, códigos G y M, herramientas, durezas, pantallas.
+Teclado numérico
+Quitar de favoritos
+#193
+Coma
+No puedo copiar: mantén pulsado el texto
+Impresión no disponible aquí: usa Compartir
+foto no legible
+Vaciar los campos de esta pantalla
+paso {} de {}
+Una medida es demasiado grande ({*}): revisa los ceros y la coma.
+Línea {}: {*}
+Arco antihorario hasta {*}
+Dentro de la herramienta · línea {}
+#194
+Inicio de herramienta · línea {}
+X (diámetro) {}
+X (diámetro) {}, Z {}
+rápido dentro del material: la herramienta T{} llega a X {} Z {} donde todavía hay bruto
+{*} con avance {} mm/vuelta
+Reinicio desde la línea {}
+Reinicio desde T{} · {*}
+Pieza {}
+Fase {}: {*}
+Reinicio desde T{}
+#195
+Parámetro {}: la letra {*} no se puede usar (valen {*}).
+Nota escrita por el programador: {*}
+Buscar en toda la app
+Navegación principal
+Ciclo G{}: {*} en el punto {*}
+Programa {*}
+T{} torneado
+Punto seguro más cercano: línea {}.
+de {} a {} mm
+Mostrar el mecanizado {} en el dibujo
+#196
+Mecanizado {} activo
+Cambiar programa
+fn {} mm/vuelta
+X punto {}
+Z punto {}
+radio R punto {}
+chaflán C punto {}
+Abrir el programa
+Eliminar
+Pulsa otra vez para eliminar
+#197
+en vez de {}
+Revisar el programa antes de trabajar
+Dónde te has parado
+número de línea, o N120
+O elige tú desde dónde
+Comprobado: desde aquí los cortes son los mismos del programa entero.
+Haz los primeros movimientos en bloque a bloque con los rápidos bajos.
+Qué cambiar
+Mover el cero
+Giro y avances en %
+#198
+Cambiar número de herramienta
+Líneas N
+Reflejar
+Derecha e izquierda (X cambia de signo)
+Arriba y abajo (Y cambia de signo)
+Respecto a la cota
+0 = respecto al cero pieza
+Girar
+antihorario, alrededor del cero pieza
+270° (90° horario)
+#199
+Avances
+100 = como ahora
+Número actual
+Número nuevo
+Números de línea
+Poner N10, N20...
+De cuánto en cuánto
+Preparación {*}
+Hoja de preparación: {*}
+Tramo hasta el punto {}
+#200
+Cómo están colocadas
+A paso fijo, un solo cero
+Cada una con su origen (G54, G55...)
+Piezas en X
+Piezas en Y
+de una pieza a la siguiente
+como máximo 6
+Giro (vacío = {})
+Tronzado a {} T{}
+Pantalla: {*}
+#201
+Línea no encontrada en el programa.
+Activa la corrección de longitud de herramienta (corrector H{})
+Iniciar
+{} piezas a cero. Los filos se quedan.
+Reglas personalizadas aplicadas al texto ISO: revisa las primeras líneas y prueba en vacío.
+Restablecer los materiales de serie
+Qué no funciona (escribe aquí debajo):
+--- no borrar ---
+Versión: {*}
+Teléfono: {*}
+#202
+Pantalla: {*}
+Sujeción y origen
+Vista previa de la hoja
+Con Imprimir elige la impresora o "Guardar como PDF".
+FUERA: baja de {}
+en el diámetro
+Avance (vacío = {})
+Escribe el diámetro.
+hacen falta al menos {} mm
+min, antes {}
+#203
+Copia del
+Arranca el husillo en sentido horario a {} rpm.
+Lleva la torreta a la posición de cambio antes de empezar.
+Piezas por carga
+Tiempo de trabajo de todas
+Cambios de herramienta
+Líneas
+Comprobado: cada pieza tiene los mismos cortes del programa de partida.
+Entre una pieza y otra la fresa se mueve a Z{}: mordazas y bridas deben quedar más abajo.
+Haz una foto del plano, recta y sin reflejos
+#204
+Material guardado
+Comprobar en vacío antes de trabajar
+Cambio de herramienta: monta la T{}.
+Número T
+puesto en el almacén o en la torreta
+ej. fresa {} filos aluminio
+Longitud en voladizo
+Radio de punta / esquina
+Pulsa otra vez Eliminar para confirmar
+Buscar: nombre, cliente, pedido, código, material, notas
+#205
+Buscar una pieza
+Guardado hich-officina-copia{}{}{}.json
+¿Restaurar la copia?
+Los datos actuales de este teléfono se sustituyen.
+Abajo
+Subir {}
+Bajar {}
+Eliminar {}
+Haz la foto de la pieza, recta y cerca,
+con los dos lados bien visibles
+#206
+Rellena los campos para ver el resultado.
+Ningún código encontrado. Prueba con otra palabra o quita el filtro de la máquina.
+En el texto no encuentro la lista de materiales.
+Escribe el horario así: 6-14 o 7:30-16:30.
+Agujeros en rejilla
+de {}
+Otras {} líneas cambiadas.
+Fase
+Pon a cero solo la primera pieza: las demás deben estar al paso correcto.
+Añadida a la secuencia ({} mecanizados)
+#207
+Acabado
+La lectura de fotos funciona en la app Android (APK). Aquí pega el texto o elige un archivo.
+Herramienta guardada
+vista desde arriba
+Z0 arriba
+Nada con estas palabras. Prueba con una sola palabra.
+Cotas de trabajo X
+Cotas de trabajo Z
+Montada
+Diámetro al final Ø
+#208
+Diámetro Ø
+Escribe el campo como H7, g6, js6...
+X (diámetro)
+El programa tiene un error: {*}
+Pega un programa o elige un archivo.
+Pega primero el programa
+más grande que el bruto
+Pasada en Z (vacío = {})
+Pasada en Z: {} mm (propuesta por el material).
+Guardado materiali{}{}{}.json
+#209
+{} mecanizados, {} herramientas.
+El envío a la máquina se hace desde la app Android (APK)
+El texto no es un JSON válido: copia todo, desde la primera { hasta la última }.
+Toca (o arrastra) para dibujar: la mira está sobre el dedo y el punto se pone al levantarlo. Para rectángulo, círculo y ranura: arrastra del primer punto al segundo, o toca dos veces.
+Bruto supuesto: diámetro {} mm (el mayor mecanizado), de Z{} a Z{}. Escribe el bruto real para un control más exacto.
+Líneas cambiadas
+Comprobado: los movimientos cuadran.
+Línea
+Antes
+Después
+#210
+Conservar y hacer otro cambio
+No hay macros tuyas para exportar
+Conecta el refrigerante
+Para el husillo.
+Ciclo fijo G{}: {*} en el punto {*}
+Control guardado
+Controles hechos
+Fecha
+Reflejar (pieza derecha o izquierda)
+Copia restaurada
+#211
+{*} pasante
+Corrige primero los errores
+un arco G{}
+arco G{}
+Pasada en vacío
+de {} a {}
+Apaga el refrigerante.
+FUERA: alta de {}
+Escribe cuánto mover.
+Parámetro {*}: falta el valor.
+#212
+Vivo
+Guardado utensili{}{}{}.json
+La medida está a {} mm de la cota: no es desgaste. Revisa herramienta, origen y programa.
+rpm
+Eliminar la línea
+Dividir por la mitad
+Convertir en arco
+Mover
+Izquierda
+Derecha
+#213
++ Isla
+Queda en pie dentro de una cajera
+Cajeras, agujeros y perfiles
+Añadir una forma
+Rectangular, con radio en las esquinas
+Cajera redonda
+Fresada en hélice
+Liso, roscado o escariado
+Agujeros en círculo
+Sobre una circunferencia
+#214
+Filas y columnas
+Entre dos centros
+Por puntos, contorno o cajera
+minutos estimados
+herramientas
+de {}
+Línea {}: Cono de Ø{} a Ø{}, largo {} ({}°)
+Refrentado T{}
+Desbaste y acabado del perfil T{}
+Planeado ({} mm) D{} T{}
+#215
+Lleva el eje Z arriba, lejos de la pieza, antes de empezar.
+Signo de inicio o fin del archivo (%).
+Medida
+Hasta el diámetro Ø
++ Contorno
+Corta siguiendo la línea con G{}/G{}
+Nada para "{*}".
+Nada para "{*}". Prueba M10, H7 25, 316, G83, T5 o el nombre de una pieza.
+Guardado en Programas guardados
+{} mm · hacen falta al menos {} mm
+#216
+desde el origen X{} Y{}
+Sección
+X en diámetro
+rpm (Vc constante)
+Diámetros mecanizados
+La lectura de fotos funciona en la app Android (APK). Aquí puedes pegar el texto de las cotas.
+Paso de la rosca
+Arco horario hasta {*}
+La línea está antes de la primera herramienta: empieza desde el principio.
+Ninguna herramienta.
+#217
+Añade las tuyas: luego en Nuevo programa ISO las eliges y se rellenan número T, diámetro y filos.
+Escribe cuántas piezas dura el filo
++ Cajera
+Vacía el interior
+Planeado ({} mm) D{}
+Programa listo
+líneas
+Material por pieza
+por pieza
+{} pieza
+#218
+minutos totales
+Estimación: tiempo de corte más {} minutos por cambio de herramienta, a {} €/h (cámbialo en Ajustes). El coste del material lo escribes tú.
+Herramientas a montar
+Programa orientativo: revísalo y pruébalo en vacío antes de trabajar.
+Tabla de herramientas vacía
+Abrir un programa
+garras
+Z0 cara
+eje X0
+Faltan
+#219
+Añade primero los mecanizados
+Atención: {*}
+Fresa {} · Broca {} · Macho {} · Torno {} m/min
+Arco antihorario hasta X {}, Y {}, centro a distancia I {}, J {}.
+Broca de centrar M{}x{} ({} agujeros) T{}
+Broca Ø{} para M{}x{} ({} agujeros) T{}
+Contorno exterior D{} T{}
+Cajera {}x{} D{} T{}
+Anula la compensación de radio
+Pasada en Z
+#220
+Círculo {}
+si no es pasante
+Chaflán en la entrada
+vacío = automático
++ Macho
++ Escariado
+Propuestas según las reglas de taller. Toca un mecanizado para ver su recorrido en el dibujo y corregir giro, avance y pasadas; apaga los que no hacen falta.
+Notas ({})
+Acero de temple sin tratar (unos 200 HB).
+Sobremetal de acabado
+#221
+Broca de centrar D{} T{}
+Chaflán {}x{}° T{}
+Centrado · S{} F{}
+Chaflán
+Ordenar como en el taller
+Vaciar
+Fin de la modificación
+Abre o genera un programa y pulsa Simular.
+Prueba un ejemplo
+Ø{} pasante · {} agujeros
+#222
+o el semiángulo
+Semiángulo
+si el Ø está vacío
+Corta la pieza para ver el interior
+Sección: no
+Macro guardada
+{} de {}
+Nombre del parámetro {}
+Valor del parámetro {}
+Para este material no hay datos de esta herramienta.
+#223
+Ningún error, {} avisos
+{} lados
+Chaflán {}x{}° M{}x{} ({} agujeros) T{}
+Macho M{}x{} ({} agujeros) T{}
+La tabla de herramientas está vacía
+En los ciclos vuelve al plano inicial
+Anula el ciclo fijo.
+Número del programa: O{} ({*}). Con este nombre lo encuentras en la máquina.
+Abombado (convexo)
+Hundido (cóncavo)
+#224
+Rectángulo {}
+Compartir el dibujo
+PDF del dibujo
+a escala, con cajetín y cotas
+Imagen PNG
+para ver en el teléfono
+Archivo DXF
+para otro programa de dibujo
+el texto del programa calculado
+¿Usar el modelo?
+#225
+El dibujo actual se sustituye por "{*}". Puedes guardarlo antes con un nombre.
+Usar el modelo
+M{}x{} pasante · {} agujeros
+mecanizados
+Diámetro de la pieza
+Punto {} X
+Punto {} Y
+Broca D{} T{}
+Nueva macro
+Primer parámetro
+#226
+ESCRIBE AQUI EL SUBPROGRAMA
+USA #1 PARA A, #2 PARA B, ...
+Número del subprograma de 1 a 9999.
+Cotas de trabajo Y
+Voladizo (mínimo)
+Arista al final de la línea:
+Material: no
+A mantener (centro de tolerancia)
+{*} · giro limitado al máximo ({})
+nombre
+#227
+valor o fórmula
+T{} roscado
+cotas en mm, a comprobar
+Punto P{}: esquina
+Se llega con
+una recta
+Radio del arco
+Radio en la esquina
+Chaflán en la esquina
+Punto siguiente
+#228
+Eliminar el punto
+Pasada de acabado (G{})
+Puntos del perfil (X diámetro, Z), de la cara hacia el plato
+inicio
+radio R
+chaflán C
+recta
+Añadir punto
+El tramo dice cómo se llega al punto; radio y chaflán están en la esquina del punto (entre dos rectas). El primer punto es el inicio del acabado (ej. X{} Z{}).
+Dibuja con el dedo y mira en {}D
+#229
+{} piezas
+Broca Ø{} para {*}
+Plano de trabajo XY (vale para arcos y compensación)
+Anula la corrección de longitud de herramienta
+Anula el ciclo fijo
+Cotas absolutas (medidas desde el cero pieza)
+Usa el origen de pieza G{} (el cero de la pieza)
+X izquierda
+Y abajo
+X derecha
+#230
+Y arriba
+Radio de las esquinas
++ Grabado
+Líneas a profundidad fija con una fresa pequeña
+Eliminado. Pulsa Restaurar para recuperarlo
+Fuera de tolerancia
+Escribe el diámetro y una excentricidad menor que el radio.
+Estado: {*}
+Cantidad: {*}
+(Datos orientativos: compruébalos antes de trabajar)
+#231
+Pulsa otra vez para eliminar la pieza
+{} programas
+Programa {*} · {*}
+Entrada numérica
+Elige una herramienta de dibujo
+Cerrar la entrada numérica
+Luego escribe aquí el punto
+Borrar
+Fin del perfil
+Cerrar perfil
+#232
+Escribe las medidas de la pieza (longitud, anchura, espesor).
+Chaflán de los bordes
+Tiempo tomado del programa
+Longitud a {} °C
+Faltan las medidas de la pieza.
+{} rpm
+Ninguna cota.
+Añádelas en la pieza: nombre, nominal y tolerancia.
+Límites
+Centro
+#233
+Se escribe
+Copiar el ejemplo
+Dibuja el perfil con el dedo desde la cara (a la derecha) hacia el plato: el trazo se convierte en rectas sobre la rejilla. Toca una línea o un punto para corregirlo.
+Herramienta {} con corrector {}
+Límite máximo de giro: {} rpm
+Velocidad de corte constante a {} m/min: el giro cambia con el diámetro
+Ciclo propuesto: {} mecanizados, {} herramientas, unos {} min
+Vista previa del ciclo
+Control del programa: ningún error. Los datos vienen de los materiales y de la tabla de herramientas: revisa herramientas, orígenes y sujeción antes de trabajar.
+Crear la pieza con las medidas a controlar
+#234
+Puede quedar con juego o con apriete: montaje con martillo de plástico.
+Prueba de la macro
+Herramientas no encontradas en la tabla: números propuestos T{} T{} T{} T{}, a comprobar.
+Material: {*}
+. Contorno exterior con origen en la esquina inferior izquierda, fresado en concordancia. Aristas vivas.
+El perfil sale del bruto (D{} mayor que D{}).
+Ya hecho: {*}.
+Bienvenido
+Dibujas la pieza escribiendo las cotas, la app propone los mecanizados y escribe el programa. Dime tu máquina:
+Las dos
+#235
+Giro máximo fresa
+Giro máximo torno
+Probar con un ejemplo
+Saltar
+Taladrado escalonado
+Contorno exterior D{}
+Herramientas no encontradas en la tabla: números propuestos T{}, a comprobar.
+Giro limitado al máximo de los ajustes ({}).
+Se pasa en
+Longitud de la barra
+#236
+Ancho del corte
+hoja de la sierra
+Trozo que se pierde
+agarre de la mordaza
+Piezas: longitud x cantidad, una por línea
+Barras necesarias
+Material usado
+Resto de la última barra
+Cortes
+Resto
+#237
+Primero las piezas largas, cada una en la barra donde sobra menos: suele ser la mejor solución o a una barra de la mejor.
+Modificación del programa
+Arco al punto {}: radio demasiado pequeño para la distancia entre los puntos.
+Fundición
+Cobre
+Plástico (nylon)
+Temperatura de referencia
+Temperatura de la pieza
+Variación de longitud
+Coeficiente
+#238
+Se mide a {} °C: una pieza de aluminio de {} mm a {} °C es {} µm más larga. Valores medios.
+Giro limitado al máximo: la Vc real es {} m/min.
+{*}: profundidad radial {} mm en {} pasadas + 1 en vacío.
+Pulsa otra vez: los cambios se pierden
+Escribe la medida encontrada.
+Centro de la fresa: sí
+Simular el ejemplo
+Arranca el husillo en sentido horario
+Todavía ninguna línea: toca el dibujo o usa Añadir.
+Escribe el espesor de la pieza.
+#239
+Guardado disegno.png
+Guardado disegno.pdf
+Salir
+Diámetro exterior
+: Avance = paso x giro.
+Conicidad en la longitud
+Cada 100 mm
+Corrige la X final
+En el acabado escribe la X de fin de pasada corregida con este valor. Si cambia de una pieza a otra es flexión o desgaste: mira Problemas y soluciones.
+Escribe los porcentajes: 100 = como ahora, máximo 500.
+#240
+Pasacables alemanes (norma retirada, aún usados). Diámetro exterior e hilos por pulgada.
+Hilos/"
+R arco punto {}
+Los orígenes llegan a G59: desde G{} caben como máximo {} piezas.
+Colores: profundidad
+Guardado disegno.dxf
+Placa
+Eje p{}
+Apriete
+Montaje a presión o en caliente.
+#241
+Distancia entre dos agujeros
+Ángulo entre los agujeros
+Máximo
+Mínimo
+Diámetro de los hilos
+vacío = hilo ideal
+Medida leída
+sobre los hilos, opcional
+Medida sobre los hilos (centro 6g)
+Medida mínima 6g
+#242
+Medida máxima 6g
+Hilo ideal
+Medida sin tolerancia
+Peso por metro
+Lectura del refractómetro
+Factor del producto
+de la ficha del aceite
+Concentración deseada
+Litros en la cuba ahora
+Litros con la cuba llena
+#243
+vacío = no rellenas
+Concentración
+Demasiado pobre
+Aceite a añadir
+Agua a añadir
+Relleno al
+Concentración final
+Prepara el relleno aparte: primero el agua, luego el aceite vertido despacio removiendo, nunca al revés. Por debajo del 4-5% llegan óxido y bacterias; manda siempre la ficha del producto.
+Ningún error, {} aviso
+Colores: metal
+#244
+Avance mm/min
+Métrica {}°
+Trapecial {}°
+Diámetro al final
+para el cono; vacío = cilíndrico
+Longitud de rosca desde Z{}
+según el material, la mitad del torneado
+Giro fijo S
+Deja una ranura de salida o ten en cuenta la rampa de salida de la rosca.
+. Métrica: profundidad radial {} mm en {} pasadas + {} en vacío. Deja una ranura de salida o ten en cuenta la rampa de salida de la rosca.
+#245
+La tabla va de 6 a 110 mm de eje.
+Tiempo que falta
+vacío = la mayor que cabe
+Línea {}: Cilindro Ø{} largo {}
+lo que viene después se mueve
+Mecanizados en esta línea
+Ranura de salida al final
+Grupo de la rosca
+Métrica gruesa
+Métrica fina
+#246
+Gas cónica R
+Ranura al final de la línea (anchura):
+Moleteado (paso):
+Sobremetal para rectificar (en el diámetro):
+Variable contador (500-999)
+Horizontal
+Nombre no válido: "{*}" (letras y cifras, sin x, no pi/sqrt/sin...)
+Guardado macro{}{}{}.json
+Tolerancia no entendida: escribe H7, ±0,05 o +0,1 -0,05
+(línea {})
+#247
+El dibujo actual se sustituye por "Placa con cajera". Puedes guardarlo antes con un nombre.
+Broca de centrar M{}x{} ({} agujeros)
+Broca Ø{} para M{}x{} ({} agujeros)
+: Fresa de plaquitas: cuenta las plaquitas como filos.
+Ningún programa: genera uno o abre uno.
+Nuevo programa
+Z flanco derecho
+Anchura de la ranura
+Anchura de la herramienta
+. {} penetraciones. Z referida al flanco DERECHO de la herramienta.
+#248
+PDF guardado (sin QR: {*})
+Cajera {}x{} D{}
+Escribe la velocidad de corte Vc y el diámetro.
+Elige primero un elemento (con Seleccionar) o varios (con Ventana).
+Herramientas no encontradas en la tabla: números propuestos T{} T{}, a comprobar.
+Comparación con el dibujo: sí
+Taladro previo {} · núcleo D{} {} · medio {}
+Pieza · {*}
+Pon a cero cada pieza en su origen, de G{} a G{}, con las Z a casi la misma altura.
+Tronzado con hoja de {} de ancho (flanco derecho a Z{}).
+#249
+Avance de palpado
+COMPRUEBA EL CODIGO DE PALPADO Y LAS VARIABLES DE TU MAQUINA
+Ranura de salida en Ø{} ancho {}
+Tronzado a {}
+Recorrido: no
+Trapecial americana en pulgadas, husillos de maniobra.
+Escribe el avance por vuelta.
+Cónica {}:{}
+Tubos americanos, cónica {}:{} ({}°{}'). El diámetro es el del inicio de la rosca. NPTF tiene las mismas medidas pero cierra sin sellador. El taladro previo es para macho cónico, orientativo.
+fz {} mm/diente · ap {} mm · ae {} mm · giro limitado al máximo ({})
+#250
+Fuera del dibujo (la pieza está dentro)
+Dentro del dibujo
+Sobre la línea, sin compensación
+vacío = elección de la tabla de herramientas
+vacío = según el material
+Cabe también una fresa D20.
+Modelo "{*}": corrige las cotas
+Todos los mecanizados están apagados.
+Escribe el diámetro del bruto.
+Router: fresa de 2 filos, aspiración.
+#251
+Longitud cajera X
+Anchura cajera Y
+Cota nominal
+h7, ±0,05 o +0,1 -0,05
+Medidas tomadas
+separadas por espacio o una por línea
+buena
+Media
+Desviación típica
+Para centrar mueve
+#252
+Cpk de 1,33 en adelante: serie segura. Con menos de 25 medidas el resultado es solo orientativo.
+Diámetro del palpador
+opcional
+Has tocado
+Dentro de un agujero
+Fuera de un perno
+Pieza torcida: distancia entre lecturas
+Diferencia entre lecturas
+Tres puntos bien separados en el borde, leídos a la misma altura Z. Pieza torcida: toca el mismo lado en dos puntos y escribe distancia y diferencia; el ángulo sirve para enderezar la pieza o para la rotación G68.
+Cotas, una por línea
+#253
+con el menos las que se restan; tolerancia ±0,1 o h9
+Cota resultante
+Campo total
+Caso probable
+Máximo y mínimo valen siempre. El caso probable vale para series, cuando cada cota varía por su cuenta.
+Diámetro medio encontrado
+{*} prof. {}
+T{} · Torneado
+Profundidad (negativa)
+Escribe el avance por diente fz.
+#254
+T{} · Fresado
+Escribe cuántas piezas en X y en Y: al menos 2 en total.
+El dibujo está vacío: elige una herramienta y dibuja.
+En el torno, con S, fija el giro máximo del husillo: imprescindible con G96, porque al acercarse al centro el giro subiría demasiado.
+giro máximo por minuto
+En algunos controles G50 X.. Z.. fija el origen: mira el manual.
+Número del programa de la pieza
+Etiqueta de la pieza
+Código QR de la pieza
+Guardar como imagen
+#255
+Origen: {*}
+BUENA ({} del centro)
+{} de {} piezas
+Quedan {}
+Cambiado
+cota de más de 3000 mm: quizá un número mal leído
+Medida de la rosca
+Chaflán {}x{}° M{}x{} ({} agujeros)
+Macho M{}x{} ({} agujeros)
+El avance lo decide el paso: cambia solo con el giro.
+#256
+Más tenaz que la gris: emulsión o aire.
+Con 100% y 100% no cambia nada.
+Escribe dos datos: dos lados, o un lado y el ángulo (menor de 90°). Deja vacíos los otros.
+Pulsa otra vez para vaciar
+Austenítico: se endurece, no pares la herramienta en el corte ni la dejes rozar.
+El programa usa varios orígenes (G{}, G{}): en este lenguaje usa las piezas a paso fijo con un solo cero. Abajo queda el programa ISO.
+Fuera de campo: la tabla vale de 20 a 65 HRC.
+Secuencia de mecanizados
+Datos de corte
+Hecha
+#257
+Línea {}: Arco R{} convexo hasta Ø{}, largo {}
+Convertir en recta
+R arco
+Línea {}: corte con el husillo parado: falta M{} o M{} (o la S)
+Variables al final
+Paso fino (ISO 262): se escribe M10x1. Taladro previo = D - P.
+Comparación con el dibujo
+: la pieza simulada corresponde al dibujo (tolerancia {} mm; aristas, chaflanes y roscas no se comparan).
+Escribe cuántas piezas: al menos 2.
+Compensación de radio a la derecha del perfil
+#258
+Texto a grabar
+Texto (mayúsculas, números y - . , : / + = ( ) % #)
+Altura de las letras (mm)
+Profundidad (mm)
+Ángulo (grados)
+Crear el texto
+Código QR del programa
+Escribe un número mayor que cero.
+Módulo
+Número de dientes
+#259
+Dientes de la rueda acoplada
+opcional, para la distancia entre ejes
+Ángulo de presión
+Relación del divisor
+normalmente {}
+Diámetro primitivo
+Diámetro exterior (a tornear)
+Altura del diente
+Espesor del diente
+Diámetro de base
+#260
+Divisor {}:{} para {} divisiones
+{} vuelta y {}/{} de vuelta
+Dientes rectos, diente normal (addendum = módulo). El divisor da la fracción de vuelta: en el disco se cuenta el número de agujeros que corresponde.
+Nada encontrado.
+Para el programa cada N piezas (control de medida o cambio de plaquita) contando en la variable elegida.
+Cada cuántas piezas
+PAUSA CADA #3 PIEZAS, CONTADOR #[#22]
+COMPRUEBA LA PIEZA
+ISO {}, rosca cilíndrica sin estanqueidad. El taladro previo es orientativo (D - {} P): manda el fabricante del macho.
+Encuentra el centro de un agujero con el palpador: toca en X+ X- Y+ Y- y escribe el centro en el origen elegido.
+#261
+Diámetro orientativo del agujero
+Origen a escribir (54-59)
+CENTRADO: PALPADOR EN EL AGUJERO, BAJO EL BORDE
+DIAMETRO MEDIDO EN X: #121 - #122
+moleteado {}
+Ranura de salida de {} de ancho al final de la rosca M{*}.
+Ciclo G{}: taladrado simple en el punto X {}, Y {}. (movimiento {} de {})
+Cota {}
+Línea {}: Escalón de Ø{} a Ø{}
+Grabado
+#262
+Diámetro de la broca
+vacío = de la tabla
+: Vc del torneado x0,6, avance x0,3.
+Escribe la velocidad de corte Vc y el diámetro de la fresa.
+Se endurece mucho: avance siempre decidido, refrigeración abundante.
+{} vueltas por nivel, bajada en rampa de 3°. Radio en las esquinas = radio de la fresa ({}).
+Super dúplex: todavía más duro que el F51.
+Campo de tolerancia H{}
+Desviación superior
+Desviación inferior
+#263
+Ranurado recto en X desde el punto actual, por pasadas en Z de ida y vuelta.
+Longitud en X (también negativa)
+RANURADO DESDE EL PUNTO ACTUAL
+T{} torneado; T{} torneado
+Escribe la longitud
+S es la velocidad de corte en metros por minuto: el giro cambia solo con el diámetro, así el acabado es igual en toda la pieza.
+velocidad de corte (m/min)
+Siempre con el límite de giro G50 antes.
+Todas las cotas y avances están en milímetros. Se escribe al principio del programa.
+La pasada es más ancha que la fresa.
+#264
+El giro supera el máximo ajustado.
+Piezas del lote
+LOTE: REPITE EL PROGRAMA DE LA PIEZA #3 VECES
+CAMBIA LA PIEZA Y PULSA START
+LOTE TERMINADO
+Diámetro del taladro previo
+Diámetro exterior de la pieza
+Chaflán {}° en la entrada
+. {} pasadas interiores. Comprueba que la barra entre en el taladro previo y que el mango no toque.
+Faltan longitud y profundidad de pasada.
+#265
+Error: {*}
+Vertical
+Bruto demasiado corto para tronzar (hacen falta {} mm): sin tronzado.
+Todas las cotas y avances están en pulgadas. Se escribe al principio del programa.
+No se cambia a mitad de programa: los correctores se quedan en sus unidades.
+no basta
+Las medidas varían demasiado: mira herramienta, sujeción y temperatura antes que el corrector.
+: Acabado con plaquita.
+Recorrido mostrado en el dibujo ({} mecanizados, {} líneas). Con
+lo ves en simulación.
+#266
+Cajera {}: radio en las esquinas {} menor que el de la fresa ({}): hace falta repasar las esquinas.
+Usa el cero de pieza guardado en la tabla de orígenes: G54 el primero, luego G55, G56, G57, G58, G59. Cada origen puede tener una pieza distinta en la mesa.
+Modelo "Placa con cajera": corrige las cotas
+Tipo de agujero
+Liso
+Escariado
+Acero de fácil mecanizado al plomo: viruta corta, ideal para barra y torno.
+Broca de centrar Ø{} ({} agujeros)
+Broca Ø{} para Ø{} ({} agujeros)
+Herramientas no encontradas en la tabla: números propuestos T{} T{} T{}, a comprobar.
+#267
+espesor {} mm
+: fn adaptado a la raíz del diámetro. Acero de temple sin tratar (unos {} HB).
+también {} {}/{} o {}/{}
+Milímetros
+pulgadas
+Fracción más cercana
+Centro inicial X
+Centro inicial Y
+Centro final X
+Centro final Y
+#268
+Anchura de la ranura
+Ranura de {} de largo y {} de ancho: bajada en rampa por la línea central, {} vueltas en el borde.
+Faltan profundidad y profundidad de pasada.
+Demasiadas piezas: como máximo {}.
+Plano de trabajo ZX (vale para arcos y compensación)
+Avance en milímetros por vuelta
+Roscado con paso {} mm hasta {*}
+Mordaza supuesta: la pieza sale {} mm de las mordazas (el espesor menos 3 mm). Si la sujetas de otro modo, los choques con la mordaza no valen.
+Comparación con el dibujo (al final del programa)
+queda material
+#269
+Contorneado {}x{} D{} T{}
+Planeado del bruto ({}) al acabado ({}): Z0 en la cara acabada.
+Contorneado hasta 3 mm del fondo ({} mm): el resto queda en la mordaza.
+Modificar en Secuencia
+Alojamiento del tornillo M{}
+Pasante {} · refrentado Ø{} prof. {} · avellanado Ø{}
+Programa modificado a mano en el lenguaje de la máquina: ya no se traduce.
+Escribe el diámetro
+Conecta el refrigerante (M7 en muchas máquinas es la niebla).
+Una pasada de rosca con retorno: se repite escribiendo la nueva X. En la fresa G92 fija el origen.
+#270
+diámetro de la pasada
+fin de la rosca
+paso
+G92 solo con S (sin X ni Z) es en cambio el límite de giro, como G50 S.
+Inox A2-70
+Inox A4-80
+Estado del tornillo
+Ligeramente aceitado
+Aceitado
+Engrasado
+#271
+Seco
+Par de apriete
+Fuerza de apriete
+Sección resistente
+Valor máximo orientativo para tornillos enteros de acero (90% del límite elástico). Para aluminio, fundición o roscas cortas aprieta menos. Manda siempre lo que dice el fabricante de la máquina.
+Pedido: {*}
+Escribe al menos dos puntos del perfil.
+Los diámetros con tolerancia se acaban en el centro de la tolerancia.
+Radio en las esquinas
+Se empasta y da viruta larga: herramientas pulidas y muy afiladas.
+#272
+Radio o chaflán en el punto {} junto a un arco: no hecho.
+Cota nominal de la superficie
+Distancia de partida sobre la cota
+Tolerancia más o menos
+Variable del resultado (500-999)
+MEDIDA EN Z EN EL PUNTO X Y ACTUAL
+Z TOCADA
+ERROR
+COTA FUERA DE TOLERANCIA
+FALTA LA TOLERANCIA
+#273
+Línea {}: corte con el husillo parado: falta M{} o M{} (o la S) · Línea {}: G{} palpado: simulado como si el palpador tocara al final del recorrido
+Barra
+Diámetro de la barra
+Longitud fuera del plato
+Z{} en la cara, X en diámetro.
+Perno con rosca
+Ø{} con rosca M{}x{} y ranura, Ø{} h{}, Ø{}
+Eje escalonado
+Tres diámetros con chaflanes y radio
+Casquillo
+#274
+Ø{} con agujero Ø{} mandrinado a Ø{}
+Disco con agujero
+Ø{} de {} de espesor con agujero central
+: Alto avance: pasada baja y avance grande, solo con máquina y sujeción rígidas.
+Harían falta {} rpm: la máquina llega a {}. La Vc real es {} m/min.
+avance F{} muy alto: compruébalo (¿número mal leído?)
+Ejecuta el mismo programa en varias piezas montadas, una por origen desde G54.
+Cuántos orígenes (de 1 a 6, desde G54)
+REPITE EL PROGRAMA DE LA PIEZA EN #1 ORIGENES DESDE G54
+ORIGENES DE 1 A 6
+#275
+Whitworth en pulgadas, paso fino.
+No encuentro cambios de herramienta: hace falta T con M6 (fresa) o T0101 (torno).
+Un diámetro es mayor que el bruto.
+Taladrado con picoteo, con salida completa y descarga de viruta, avance que baja con la profundidad.
+Profundidad final (negativa)
+Picoteo
+Plano de partida
+TALADRADO PROFUNDO: Z=#26 Q=#17 R=#18 F=#9
+DATOS EQUIVOCADOS
+: Broca de acero rápido al cobalto, fn para D10 adaptado al diámetro.
+#276
+Compáralos con la ficha de tu proveedor.
+El programa se para: {*}
+{} error y {} aviso
+esperaba una letra, encuentro {*}
+falta el final del programa (M{} o M{})
+Añadir M{} al final
+La corrección cambia solo el texto del programa: vuelve a leerlo antes de usarlo.
+Antihorario
+Código QR
+{} líneas, {} bytes (versión {}). Enfócalo con el lector del teléfono para llevar el texto del programa. Compruébalo siempre antes de trabajar.
+#277
+Los cilindros con tolerancia se acaban en el centro de la tolerancia.
+Ejecuta el subprograma P (que acaba con M99) y vuelve a la línea siguiente. Con L lo repite varias veces.
+número del subprograma
+Los ejes escritos van al cero máquina pasando por el punto intermedio escrito. Se usa al final del programa o antes del cambio de herramienta.
+punto intermedio (en G91: 0 = desde donde estás)
+torno: intermedio en incremental X
+torno: intermedio en incremental Z
+En G90 con Z0 el punto intermedio es el cero pieza: antes bajaría sobre la pieza. Por eso se escribe G91 G28 Z0.
+{} penetraciones. Z referida al flanco DERECHO de la herramienta.
+Escribe al menos un diámetro con su longitud.
+#278
+Demasiado voladizo para este mango: espera vibraciones y cono. Acorta, usa un mango más grueso o más rígido, o quita menos.
+El valor de "{*}" no es válido (número infinito, no numérico o enorme).
+Ningún agujero: escribe las coordenadas o elige un patrón.
+Escribe dónde están los agujeros.
+Compensación de radio a la izquierda del perfil (corrector D{})
+Tipo de moleteado:
+Recto
+Cruzado
+Todas las medidas del grupo
+Todas las medidas ({})…
+#279
+Ninguna medida del grupo vale Ø{}: al elegir una cambia el diámetro del tramo.
+Nombre del trabajo
+Por ejemplo el código del plano.
+Ranura de salida del M{} T{}
+Vc {} · paso {}
+Cajera redonda en espiral de círculos, del centro al borde, por pasadas en Z.
+Diámetro de la cajera
+CAJERA CIRCULAR EN EL PUNTO X Y ACTUAL
+X ACTUAL
+Y ACTUAL
+#280
+RADIO DEL CENTRO DE FRESA
+PASO LATERAL
+FRESA MAYOR QUE LA CAJERA
+el portaherramientas de la T{} (Ø{}, voladizo {} mm) toca la pieza en Z {}
+Altura a componer
+Caja
+Cuantas menos galas, menos error. Limpia las caras, adhiérelas girándolas y déjalas reposar unos minutos antes de medir.
+Distancia entre rodillos
+Ángulo a obtener
+o escribe la altura abajo
+#281
+Altura de las galas
+para encontrar el ángulo
+Caja de galas
+Altura
+Ángulo
+Error por {} mm de altura
+Altura = distancia x seno(ángulo). La pieza se apoya en la barra, las galas bajo el rodillo alto.
+Austenítico al molibdeno: más duro de mecanizar que el 304.
+Ancho ae a mano
+No hay nada que cambiar en este programa.

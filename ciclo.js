@@ -144,12 +144,25 @@
   function passoGrosso(d) { const f = O.FILETTI_GROSSI.find(x => x[0] === d); return f ? f[1] : 1; }
 
   // ----- albero da tornio -----
+  /** Una misura fuori da ogni macchina (uno zero o una virgola di troppo): si dice subito, prima di fare migliaia di passate. Anche nei gruppi (tratti, fori, tasche). */
+  function misuraEnorme(x) {
+    for (const k in x || {}) {
+      const v = x[k];
+      if (Array.isArray(v) || (v && typeof v === 'object')) { const e = misuraEnorme(v); if (e) return e; continue; }
+      if (k === 'testo' || k === 'mat' || v === '' || v === null || typeof v === 'boolean') continue;
+      const n = typeof v === 'number' ? v : /^\s*[-+]?[\d.,]+(e[-+]?\d+)?\s*$/i.test(String(v)) ? Number(String(v).replace(',', '.')) : NaN;
+      if (Math.abs(n) > 10000) return 'Una misura è troppo grande (' + String(v).trim() + '): controlla gli zeri e la virgola.';
+    }
+    return '';
+  }
+
   /**
    * pezzo = {dg, lg, smusso (sugli spigoli), tratti:[{d, l, toll, passo (filetto)}], foro:{d, prof}, troncatura}
    * ctx = {mat, tab (tabella utensili), nmax, metodo}
    * Ritorna {fasi:[{op, c, titolo}], note:[], misure:[{nome, nominale, toll}], errore}
    */
   function pianificaAlbero(pezzo, ctx) {
+    const enorme = misuraEnorme(pezzo); if (enorme) return { errore: enorme };
     const note = { testi: [], daControllare: new Set() };
     const mt = ctx.mat, tab = ctx.tab || [], nmax = ctx.nmax || 3000;
     const dg = Number(pezzo.dg), lg = Number(pezzo.lg) || 0, c = Number(pezzo.smusso) || 0;
@@ -239,6 +252,7 @@
    *          schema:'cerchio'|'griglia'|'elenco', ...}]}
    */
   function pianificaPiastra(pezzo, ctx) {
+    const enorme = misuraEnorme(pezzo); if (enorme) return { errore: enorme };
     const note = { testi: [], daControllare: new Set() };
     const mt = ctx.mat, tab = ctx.tab || [], nmax = ctx.nmax || 12000, Pg = O.schemaFori ? O : null;
     if (!mt) return { errore: 'Scegli il materiale.' };

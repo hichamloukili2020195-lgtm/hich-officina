@@ -1,0 +1,429 @@
+#125
+Talaş çıkmıyor
+Gagalamalı çevrimi (G83) bir çap kadar gagalamayla kullan, delik derinse daha az.
+Yanlış ilerleme
+Çok düşükse sürter ve öter, çok yüksekse kırar: tablo değerinden başla.
+Devir çok yüksek
+Matkap köşeleri mavi veya yuvarlaksa kesme hızını düşür.
+Soğutma dibe ulaşmıyor
+Suyu deliğe yönelt veya içten soğutmalı matkap kullan.
+Eğik yüzeyden çıkış
+Çıkıştan önce ilerlemeyi yarıya indir.
+#126
+Kılavuz kırılıyor
+Ön delik çok küçük
+Diş tablosuna bak: normal hatvede ön delik yaklaşık çap eksi hatvedir. Birkaç yüzde fazlası kılavuzu kurtarır.
+Delik dibine değiyor
+Kullanılan dişin altında en az 3 hatve boşluk bırak.
+Talaş sıkışıyor
+Kör delik: helis kılavuz. Boydan boya delik: talaşı öne iten eğik ağızlı kılavuz.
+İlerleme hatveden farklı
+İlerleme hatve çarpı devir olmalı: M8x1,25 ile 500 devirde 625 mm/dak.
+Az yağlama
+#127
+Özellikle paslanmazda kılavuz yağı kullan ve devri düşür.
+Diş mastara girmiyor
+Dış diş sıkı
+X düzeltmesiyle birkaç yüzde az ver ve yeniden geç: her seferinde 0,05 mm.
+İç diş dar
+Bara ile X i artı yönde düzelt. Kılavuzda aşınmayı ve saptaki tolerans sınıfını kontrol et.
+Kılavuzla açılan diş geniş
+Kılavuz eksen dışı çalışıyor: hizayı ve kılavuz tutucuyu kontrol et, rijit kılavuz çekme kullan.
+Diş öncesi çap yanlış
+Dış çap nominalin yaklaşık 0,1 mm altında tornalanır.
+#128
+Diş tepesinde çapak
+Dişten sonra çapın finişini yeniden geç veya çapağı fırçayla al.
+Tornada yırtık diş
+Sondaki pasolar çok derin
+Pasolar azalmalı: sonuncular 0,05 mm, sonra bir boş paso.
+Uç merkezde değil
+Kesici ağzı tam eksen yüksekliğine getir.
+Büyük hatvede düz giriş
+Hatve 1,5 üzerinde yandan gir (G76 çevriminde açı 29-30 derece).
+Hız çok düşük
+#129
+Karbürle devri artır, tezgahın en yüksek ilerlemesinin altında kal.
+Boşaltma kanalı yok
+Diş sonunda en az 2 hatve genişliğinde kanal bırak.
+Silindir konik çıkıyor
+Parça esniyor
+Uçta daha kalın: punta kullan veya finişi iki hafif pasoya böl.
+Punta hizalı değil
+Taşlanmış mil ve komparatörle kontrol et, sonra kaymayı düzelt.
+Takım paso içinde aşınıyor
+Uzun parçalarda kesme hızını düşür veya finişten önce ucu değiştir.
+#130
+Sabit hata
+Hep aynıysa programda pasonun son X ini düzelt: hesap Aşınma düzeltmesi içindedir.
+Ölçü seri boyunca değişiyor
+Tezgah hâlâ soğuk
+İlk ölçümden önce iş milini 10-15 dakika çalıştır.
+Uç aşınması
+Her 5-10 parçada ölç ve yüzde birlerle düzelt. Kaç parçadan sonra ağız değiştirdiğini yaz.
+Parça sıcakken ölçüldü
+Çelik bir Ø50, 40 derecede 20 dereceye göre yaklaşık 0,012 mm fazla ölçülür: soğumasını bekle.
+Parçanın altında talaş
+#131
+Her parçada ayakları ve dayamayı temizle.
+Ayak basıncı değişiyor
+Basıncı ve parçanın hep dayamaya oturduğunu kontrol et.
+Kesme: bıçak kırık veya göbek kalıyor
+Bıçak merkezde değil
+En çok 0,1 mm ile merkeze getir: alçaksa göbek bırakır, yüksekse sürter.
+Merkeze yakın yüksek ilerleme
+5 mm çapın altında ilerlemeyi yarıya indir ve devri G50 ile sınırla.
+Bıçak çok dışarıda
+Bıçağı yalnız gerektiği kadar çıkar: yarım çap artı 2 mm.
+#132
+Aynadan uzakta kesme
+Ayaklara olabildiğince yakın kes, asla punta iterken kesme.
+Talaş çıkmıyor
+Kanalın içine bol soğutma ve büyük çaplarda gagalama.
+Frezelenen duvar eğik veya ölçü dışı
+Freze esniyor
+Boyu kısalt ve aynı ölçüde ikinci bir finiş pasosu yap.
+Finişte çok pay
+Tüm yükseklikte eşit 0,1-0,2 mm bırak.
+Freze yarıçapı yazılandan farklı
+#133
+Frezeyi ölç: bilenmiş olan daha küçüktür. D değerini düzelt.
+Kafa veya mengene gönyesinde değil
+Komparatörle kafayı X ve Y de ve sabit çeneyi kontrol et.
+İnce parça oval veya şekli bozuk
+Ayaklar çok sıkı
+Finişte basıncı düşür ve parça çapına tornalanmış yumuşak ayak kullan.
+İnce boru
+Kuvveti dağıtmak için yarık halka veya iç tapa kullan.
+Malzemede gerilme
+Hepsini kabala, gevşet, hafifçe yeniden sık, sonra finiş yap.
+#134
+Parça mengenede kalkıyor
+Sıktıktan sonra parçayı paralellere vur ve oynamadıklarını kontrol et.
+Yapılan parça
++1 parça
+Bir parça çıkar
+Yapılacak parça
+Çalışma saatleri
+boş = gece gündüz
+Çalışma günleri
+Pazartesi - Cuma
+#135
+Pazartesi - Cumartesi
+Her gün
+Gerçek tempoyu kullan
+Ağız ömrü
+Takım yok: önce aşınanları ekle.
+T1 kaba
+Ömür
+ağız başına parça
+parça
+Parçaları sıfırla
+#136
+Uygulamayı kullandığın her gün verilerin bir kopyası kendiliğinden kaydedilir: son {} kopya kalır. Yanlışlıkla bir şey silersen işe yarar. Bu telefondadırlar: telefonu kaybeder veya uygulamayı kaldırırsan onlar da kaybolur, bu yüzden dosyaya yedek de al.
+Şimdi bir kopya al
+Dosyaya kopya
+{*} kopyası
+{} program, {} parça, {} takım, {} makro, {} iş
+Uygulama şimdi bu telefonda sonucu bilinen hesapları (standart tabloları ve formüller) yeniden yapar ve karşılaştırır. Her sürümden önce programlar, çizimler ve simülasyon üzerinde binlerce otomatik testten de geçer.
+{} deneme hesabının hepsi doğru
+Hesap
+Doğru
+Vc 100 m/dak ve Ø10 ile devir
+#137
+1000 devir ve Ø50 ile Vc
+Ø10, Vc 180, 3 ağız, fz 0,04 ile ilerleme
+f 0,2 ve radyüs 0,8 ile teorik Ra
+{*}, normal hatve
+{*}, ön delik
+{*}, bölüm çapı
+30/20 koni, boy 40, yarım açı
+100 lük sinüs çubuğu 30°
+3 ve 4 kenarlı hipotenüs
+24 altıgen, en küçük yuvarlak
+#138
+Ø50 boy 200 çelik yuvarlağın ağırlığı
+100 mm çeliğin 15 °C için genleşmesi
+Deneme programının kesme uzunluğu
+Deneme programının en alçak noktası
+Yarım daire X e kadar ulaşır
+Parça içinde hızlı hareket hata olarak bildirildi (1 = evet)
+Bu telefondaki veriler
+Bellek
+Çalışıyor
+Kullanılan alan
+#139
+Son otomatik kopya
+Dosyaya son kopya
+hiç
+Sürüm
+Kontrol hesapların doğru olduğunu söyler, programın tezgahına uygun olduğunu değil: bu yalnız simülasyonda ve boşta denemede görülür.
+Program tamam: tezgahı kontrol etmek kaldı
+Hata yok
+En yüksek devir
+X kursu
+Y kursu
+#140
+Z kursu
+En alçak nokta
+Parça sıfırı
+takım tablosunda yok
+Tezgahta kontrol edilecek
+Parça sıkılı, oturmuş ve altında talaş yok; mengene ve pabuçlar yolun dışında
+X0, Y0 ve Z0 resimdeki gibi parçadan alındı
+Takımlar doğru yerlerde ve düzeltmeler ölçüldü
+Boşta deneme, parçasız veya Z yukarıda
+İlk parça tek satır modunda, hızlılar düşük ve el durdurma düğmesinde
+#141
+Kapı kapalı ve soğutma yönlendirilmiş
+{} / {} kontrol edildi
+Tezgahının kurslarını yazarsan uygulama programın sığdığını da kontrol eder.
+Kursları yaz
+Özet yalnız programı okur: mengene, pabuç ve tutucular gözle ve boşta denemeyle kontrol edilir.
+Profili çiz
+Çizim
+Parça {}D
+Profil çizimi: nokta koymak için dokun
+Dokun: noktalar ve çizgiler
+#142
+Serbest el
+↶ Geri al
+↷ Yinele
+Hepsini sil
+{} nokta
+boy {}
+Boşluğa dokun
+sona bir nokta koymak için,
+bir çizgiye dokun
+silmek, ölçmek veya bölmek için,
+#143
+bir noktayı sürükle
+taşımak için. Ya da kullan:
+Çizgi ekle
+aşağıda.
+Ham parça ve ızgara
+Çizilecek uzunluk
+Izgara adımı
+Küçült
+Büyüt
+Çizgi ekle (seçilenden sonra veya sona)
+#144
+Silindir
+Kademe
+Ölçüyle nokta
+Ekle
+Profilin çizgileri
+{}. Alın Ø{} kadar
+Koni Ø{} den Ø{} ye, boy {} ({}°)
+{}. Yay R{} dışbükey Ø{} kadar, boy {}
+Kademe Ø{} den Ø{} ye
+Tüm kenarlar:
+#145
+keskin
+Seçilen çizginin işlemleri
+Tornalanan parça {}D: döndürmek için sürükle
+Çizim araçları
+Seç
+Profil
+Çokgen
+Metin
+Pencere
+Araç seçenekleri
+#146
+Çizim katmanı
+Çizim: çizmek için dokun, yakınlaştırma ve kaydırma için iki parmak
+Koordinatları tuş takımıyla yaz
+Yaz
+Düzenle: taşı, döndür, aynala, dizi, paralel
+Ölçüleri göster
+Ölçüler
+PDF, resim, DXF veya program paylaş
+Profil sonu
+Profili kapat
+#147
+Kapat
+Görünüme sığdır
+Yakalama
+Parmağın üstünde nişangâh
+Nişangâh
+Paneli aç veya kapat
+Panel
+Paneli kapat
+Bir çizime dokun
+seçmek ve işlem vermek için.
+#148
+Sürükle:
+düzeltmek için tutamakları.
+İki parmak
+: yakınlaştırma ve kaydırma; iki parmakla dokunma geri alır, üçle yineler.
+Parça kalınlığı
+Z{} üst yüzdedir
+Öğeler ({})
+Kontur
+Cep
+Yolu göster
+#149
+Parametreler (L, H...)
+Bir ölçüye ad ver (L = {}, H = L/{}) ve her sayı alanında ve tuş takımında kullan. Ad x içeremez.
+Parametre ekle
+PDF, DXF, resim veya program paylaş
+PDF dışa aktar
+PNG dışa aktar
+Programın QR kodu
+DXF içe aktar
+DXF dışa aktar
+Deneme çizimi yükle
+#150
+İşin adımları
+Adım {}: Ham parça
+Adım {}: Şekil
+Şekil
+Adım {}: İşlemler
+Adım {}: Program
+Parça çizimi: düzeltmek için bir şekle dokun
+Ham parça ve malzeme
+Plakalar: cepler, delikler, kanallar
+Miller: çaplar, koniler, dişler
+#151
+Resmin fotoğrafından başla
+Okunan ve senin kontrol ettiğin ölçüler parça olur
+Diğer malzemeler
+Bitmiş parça
+Üstten düzlenecek
+Parçanın konturunu işle (dış kesim)
+Sıfır sol alt köşede, Z{} bitmiş yüzde.
+Bir modelden başla
+{} adet M{} delikli plaka
+{}x{}x{}, dişli delikler ve kontur
+#152
+Cepli plaka
+Cep {}x{} ve {} boydan delik
+Kanallı braket
+{}x{}x{}, iki kanal ve iki delik
+{} delikli flanş
+{}x{}x{}, merkez delik ve çember üzerinde delikler
+Kayıtlı işler
+Bu işi bir adla kaydet
+Kayıtlı iş yok: ilkini kaydet, burada bulursun.
+Geri
+#153
+İleri
+Parça profili
+Yalnız ölçüler
+Profilin üstünden geç
+Dokunarak (yalnız ölçüler)
+Resmin fotoğrafı: profilin üstünden parmakla geç, büyütmek için iki parmak
+Çizgilere yakala: evet
+Bulunan ölçülerle resmin fotoğrafı: seçmek için bir ölçüye dokun
+Ölçü ekle
+Mil (torna)
+#154
+Plaka (freze)
+Resmin fotoğrafından ölçüler
+Metni yapıştır
+Ölçülü metin (örn. Ø{}h{} M{}x{} {}xØ{} {}x{}°)
+Ölçüleri oku
+Ham parça boyu
+Kenarlarda pah
+Tezgahın sabit çevrimleri
+Eksen deliği: çap
+boş = delik yok
+#155
+Eksen deliği: derinlik
+Sonunda parçayı kes
+Uçtan aynaya doğru çaplar
+Diş: hatve
+boş = düz
+Çap ekle
+İş akışı öner
+Ham kalınlık
+Bitmiş X
+Bitmiş Y
+#156
+Bitmiş kalınlık
+Delikler (sıfır sol alt köşede, Z{} üstte)
+Dişli
+Raybalı (tolerans)
+Çap (diş için nominal)
+Boydan boya
+Konum
+X adımı
+Y adımı
+X Y koordinatları, her satıra bir tane
+#157
+Delik ekle
+Cepler
+Dikdörtgen
+Dairesel
+Köşe yarıçapı
+Cep ekle
+Parça fotoğrafı: dört noktayı iki kenarın üstüne sürükle
+Kenarlara yakala
+Ne ölçüyorsun
+Bir düzleme göre eğik kenar (pah, yan yüz)
+#158
+İki yan yüz arasındaki açı (V kanal)
+Çizgiyi koy:
+(mavi) referans kenara ve çizgiyi
+(turuncu) eğik kenara. Noktaları sürükle: parmağın üstünde büyüteç belirir.
+Dışa aktar
+Başka telefona taşımak için JSON dosyası
+Malzemeler (Hich-CAM biçimi)
+Hich-CAM malzeme kitaplığına JSON düğmesiyle yüklenir
+Parametreler ve alt programlarla JSON dosyası
+İçe aktar
+#159
+Takım, makro, malzeme dosyaları (Hich-CAM kitaplığından da) ve yedekler içe aktarılır. Bir şey değişmeden önce içinde ne olduğunu görürsün.
+Yazdır veya PDF
+Her işlev birkaç adımda, bir örnekle. Üstteki düğme kılavuzu yazdırır veya PDF olarak kaydeder.
+Devir ve ilerleme hesaplama
+Ana sayfanın en üstünde: malzeme ve takımı seç, çapı (ve ağızları) yaz: devir, ilerleme ve Vc yi oku. "Tam" tüm takımlarla hesaplayıcıyı açar.
+Kesme hesaplayıcısı, "Takıma göre" sekmesi.
+Malzemeyi, takım tipini ve çapı seç.
+Devri, kesme hızını, ilerlemeyi ve malzemenin tüm takımlarını tabloda oku.
+Örnek
+Freze D{}, {} ağız, C{}: Vc {} m/dak, yaklaşık {} dev/dak, ilerleme {} mm/diş.
+#160
+Dikkat:
+Değerler başlangıç içindir: tezgaha, bağlamaya ve takıma göre ayarla.
+Aç
+Freze, delme veya torna programı yapma
+Çiz, Elle ISO programı. Frezeleme, Delme veya Tornalama seç.
+Malzeme ve işlemi seç, sonra ölçüleri yaz.
+Vc ve ilerleme malzemeden dolar: düzeltebilirsin.
+"ISO programı oluştur": kopyala, paylaş, kaydet veya simüle et.
+Delme: çember D{4} üzerinde {3} delikte M{1}x{2}: ön delik {5}, çevrim G{6}, devir ve ilerleme malzemeden.
+İlk sefer her zaman boşta dene.
+#161
+Bir programda birden çok işlem
+Frezeleme veya Delme içinde her işlemden sonra "Sıraya ekle" ye bas.
+"Tam delik" punta, matkap, pah ve kılavuz veya rayba ekler.
+Sıra sekmesi: oklarla taşı veya "Atölyedeki gibi sırala".
+Yüzey, {} adet M{} delik ve kontur: atölye sırası onları doğru dizer ve takımı iki kez değiştirmez.
+Ön deliğinden önce kılavuz kabul edilmez.
+Torna profili çizme
+Çiz, Serbest torna CAD (profil çiz). Noktalar için boşluğa dokun, bir parça için serbest el.
+Bir çizgiye dokun: sil, Ø ve boyunu değiştir, böl, yay yap.
+Silindir, Kademe, Koni, Yay düğmeleriyle çizgi ekle.
+#162
+Silindirde: diş, boşaltma kanalı, tolerans. Tek dokunuşla pah ve radyüs.
+"Programı oluştur" kaba, finiş, kanal ve dişleri yapar.
+Mil: Ø{} boy {}, diş M{}x{} ve kanal, Ø{} h{} boy {}: Ø{} şu ölçüde bitirilir: {}.
+Yakınlaştırma için iki parmak, çizimde büyüteç yok: ölçüleri çizginin kutusuna yaz.
+Resmin fotoğrafından parçaya
+Çiz ve işle, adım {}, "Resmin fotoğrafından başla" (veya Çiz, Resimden parçaya).
+Fotoğrafı düz çek, iyi ışıkta ve yansımasız: tüm resim içinde, ölçüler okunur olsun.
+"Profilin üstünden geç" (önerilir). Torna: eksene dokun (kesik noktalı çizgi), sonra eksenin üstündeki konturu parmakla uçtan aynaya kadar izle; freze: konturu tüm çevrede izle. Serbest elle de olur: uygulama çizgileri düzeltir, köşeleri kapatır, radyüsleri tanır ve resmin çizgilerine yakalanır. İki parmakla büyüt; parmağını kaldırıp devam edebilirsin.
+Ölçüler profile yakın okunanlardan gelir (yeşil); tutmayanlar fotoğrafta ölçülür (turuncu): kontrol et. Uygulama ölçeği bulamazsa "Bir ölçü yaz": profilin bir çizgisine dokun ve kaç olduğunu yaz. Torna: bir bölüme yakın okunan diş (M{}x{}) o bölüme gider; izlenen kanal boşaltma kanalı olur (genişlik ve derinlik), arkasında kademe olan diş önerilen kanalı alır; çap toleransları (h{}) bölüme geçer. Sonra "Torna çiziminde aç" (veya freze CAD de) ve oradan devam et.
+Ya da "Yalnız ölçüler": uygulama ölçüleri ve yerlerini, dikey yazılanları da okur ve fotoğrafta numaralar. Antet, daire içindeki numaralar, pürüzlülükler, geometrik toleranslar ve standartlar sayılmaz; malzeme varsa alınır.
+#163
+Her ölçüyü kontrol et: ✓ doğru, ✗ at, ya da metni düzelt. Eksikler için: "Ölçü ekle" ve fotoğrafta yerine dokun.
+Altta çıkan parçayı ve şüpheleri görürsün. Torna: uç diğer taraftaysa "Uç ve aynayı değiştir". "Parçayı oluştur" yalnız tüm ölçüler kontrol edilince açılır.
+M{}x{}, Ø{} h{} ve Ø{} olan mil, boylar {}, {}, {} ve toplam {}: diş, kanal ve toleranslı üç bölüm, çubuk Ø{}.
+Çember üzerinde delikler: çember ve ilk deliğin açısı ölçülerden önerilir, her zaman kontrol et. Frezede delik yerleri her zaman kesin okunmaz. Otomatik okuma Android uygulamasındadır; tarayıcıda ölçüler fotoğrafa elle eklenir.
+{} adımda parçadan programa
+Çiz, Çiz ve işle. Adım {}: Freze veya Torna, malzeme ve ham parça ölçüleri.
+Adım {}: ölçülerle parça. Torna: birbiri ardına bölümler (Ø ve boy), tek dokunuşla diş, kanal, tolerans ve kenar. Freze: cepler, delikler, çember veya ızgara üzerinde delikler, kanallar ve profiller.
+Bir alana dokun: büyük tuş takımı açılır. "İleri" sonraki alana geçer. Bölümü veya şekli açmak için çizime dokun.
+Adım {}: atölye sırasında önerilen işlemler. Gereksizleri kapat, devir ve ilerlemeyi düzelt.
+Adım {}: tahmini süre, bağlanacak takımlar, Simüle et ve ISO programı.

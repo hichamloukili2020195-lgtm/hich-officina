@@ -1,0 +1,429 @@
+#125
+Le copeau ne sort pas
+Utilise le cycle avec débourrage (G83) avec un débourrage égal à un diamètre, moins si le trou est profond.
+Mauvaise avance
+Trop faible elle frotte et crisse, trop forte elle casse : pars de la valeur de la table.
+Vitesse trop élevée
+Baisse la vitesse de coupe si les coins du foret sont bleus ou arrondis.
+Arrosage qui n'arrive pas au fond
+Dirige le jet dans le trou ou utilise le foret à arrosage interne.
+Sortie sur une surface inclinée
+Divise l'avance par deux avant la sortie.
+#126
+Le taraud casse
+Avant-trou trop petit
+Regarde la table des filetages : pour les pas gros l'avant-trou est environ diamètre moins pas. Quelques centièmes de plus sauvent le taraud.
+Il touche le fond du trou
+Laisse au moins 3 pas libres sous le filetage utile.
+Copeau qui se coince
+Trou borgne : taraud hélicoïdal. Trou débouchant : taraud à entrée corrigée, qui pousse le copeau en avant.
+Avance différente du pas
+L'avance doit être pas fois tours : avec M8x1,25 à 500 tours, c'est 625 mm/min.
+Peu de lubrification
+#127
+Utilise de l'huile de taraudage, surtout sur l'inox, et baisse la vitesse.
+Filetage qui ne passe pas au calibre
+Filetage extérieur dur
+Donne quelques centièmes en moins avec le correcteur X et repasse : 0,05 mm à la fois.
+Filetage intérieur serré
+À la barre corrige le X en plus. Au taraud vérifie l'usure et la classe de tolérance écrite sur la queue.
+Filetage taraudé trop large
+Le taraud travaille désaxé : vérifie l'alignement et le porte-taraud, et utilise le taraudage rigide.
+Mauvais diamètre avant filetage
+L'extérieur se tourne environ 0,1 mm sous le nominal.
+#128
+Bavure sur la crête
+Repasse la finition du diamètre après le filetage ou enlève la bavure à la brosse.
+Filetage au tour arraché
+Passes trop profondes à la fin
+Les passes doivent diminuer : les dernières de 0,05 mm, puis une à vide.
+Plaquette pas au centre
+Mets l'arête exactement à la hauteur de l'axe.
+Pénétration droite avec grand pas
+Au-delà du pas 1,5 entre sur le flanc (angle 29-30 degrés dans le cycle G76).
+Vitesse trop faible
+#129
+Avec le carbure augmente la vitesse, en restant sous l'avance maximale de la machine.
+Il manque la gorge de dégagement
+Prévois une gorge d'au moins 2 pas à la fin du filetage.
+Le cylindre sort conique
+La pièce fléchit
+Plus gros au bout : utilise la contre-pointe ou divise la finition en deux passes légères.
+Contre-pointe mal alignée
+Contrôle avec une barre rectifiée et le comparateur, puis corrige le décalage.
+Outil qui s'use pendant la passe
+Sur les pièces longues baisse la vitesse de coupe ou change la plaquette avant la finition.
+#130
+Erreur constante
+Si elle est toujours la même, corrige le X final de la passe dans le programme : le calcul est dans Correcteur d'usure.
+La cote change pendant la série
+Machine encore froide
+Fais tourner la broche 10-15 minutes avant la première mesure.
+Usure de la plaquette
+Mesure toutes les 5-10 pièces et corrige au centième. Note après combien de pièces tu changes l'arête.
+Pièce mesurée chaude
+Un Ø50 en acier à 40 degrés mesure environ 0,012 mm de plus qu'à 20 degrés : laisse-le refroidir.
+Copeaux sous la pièce
+#131
+Nettoie les mors et la butée à chaque pièce.
+Pression des mors qui varie
+Vérifie la pression et que la pièce s'appuie toujours en butée.
+Tronçonnage : lame cassée ou téton
+Lame pas au centre
+Mets-la au centre à 0,1 mm maximum : plus basse elle laisse le téton, plus haute elle frotte.
+Avance forte près du centre
+Sous 5 mm de diamètre réduis l'avance de moitié et limite la vitesse avec G50.
+Lame trop sortie
+Sors la lame juste ce qu'il faut : un demi-diamètre plus 2 mm.
+#132
+Tronçonnage loin du mandrin
+Tronçonne le plus près possible des mors, jamais avec la contre-pointe en poussée.
+Copeau qui ne sort pas
+Arrosage abondant dans la gorge et débourrage sur les grands diamètres.
+Paroi fraisée inclinée ou hors cote
+La fraise fléchit
+Raccourcis le porte-à-faux et fais une deuxième passe de finition à la même cote.
+Trop de surépaisseur en finition
+Laisse 0,1-0,2 mm égaux sur toute la hauteur.
+Rayon de fraise différent de celui écrit
+#133
+Mesure la fraise : une réaffûtée est plus petite. Corrige la valeur D.
+Tête ou étau hors équerre
+Contrôle au comparateur la tête en X et Y et le mors fixe.
+Pièce fine ovale ou déformée
+Mors trop serrés
+Baisse la pression pour la finition et utilise des mors doux tournés au diamètre de la pièce.
+Tube fin
+Utilise une bague fendue ou un bouchon intérieur pour répartir la force.
+Tensions dans la matière
+Ébauche tout, desserre, resserre doucement puis finis.
+#134
+Pièce soulevée dans l'étau
+Tape la pièce sur les cales après serrage et vérifie qu'elles ne bougent pas.
+Pièces faites
++1 pièce
+Enlever une pièce
+Pièces à faire
+Horaire de travail
+vide = jour et nuit
+Jours de travail
+Du lundi au vendredi
+#135
+Du lundi au samedi
+Tous les jours
+Utiliser le rythme réel
+Durée des arêtes
+Aucun outil : ajoute ceux qui s'usent en premier.
+T1 ébauche
+Dure
+pièces par arête
+pièces
+Remettre les pièces à zéro
+#136
+Chaque jour où tu utilises l'appli, une copie des données s'enregistre toute seule : il reste les {} dernières. Elles servent si tu effaces quelque chose par erreur. Elles sont sur ce téléphone : si tu le perds ou enlèves l'appli, elles sont perdues aussi, fais donc aussi la copie de sécurité dans un fichier.
+Faire une copie maintenant
+Copie dans un fichier
+Copie du {*}
+{} programmes, {} pièces, {} outils, {} macros, {} travaux
+L'appli refait maintenant, sur ce téléphone, des calculs au résultat connu (tables des normes et formules) et les compare. Avant chaque version elle passe aussi des milliers d'essais automatiques sur programmes, dessins et simulation.
+Les {} calculs d'essai sont justes
+Calcul
+Juste
+Broche avec Vc 100 m/min et Ø10
+#137
+Vc avec 1000 tr/min et Ø50
+Avance avec Ø10, Vc 180, 3 dents, fz 0,04
+Ra théorique avec f 0,2 et rayon 0,8
+{*}, pas gros
+{*}, avant-trou
+{*}, diamètre moyen
+Demi-angle du cône 30/20 long 40
+Barre sinus de 100 à 30°
+Hypoténuse avec côtés 3 et 4
+Hexagone de 24, rond minimal
+#138
+Poids d'un rond Ø50 long 200 en acier
+Dilatation de 100 mm d'acier pour 15 °C
+Longueur de coupe du programme d'essai
+Point le plus bas du programme d'essai
+Le demi-cercle arrive jusqu'à X
+Rapide dans la pièce signalé comme erreur (1 = oui)
+Données sur ce téléphone
+Mémoire
+Fonctionne
+Espace utilisé
+#139
+Dernière copie automatique
+Dernière copie dans un fichier
+jamais
+Version
+Le contrôle dit que les calculs sont justes, pas qu'un programme convient à ta machine : cela se voit seulement en simulation et avec l'essai à vide.
+Le programme est bon : il reste à contrôler la machine
+Aucune erreur
+Vitesse la plus haute
+Course X
+Course Y
+#140
+Course Z
+Point le plus bas
+Zéro pièce
+n'est pas dans la table d'outils
+À contrôler en machine
+Pièce serrée, appuyée et sans copeaux dessous ; étau et brides hors du parcours
+X0, Y0 et Z0 pris sur la pièce, comme sur le plan
+Outils montés aux bonnes places et correcteurs mesurés
+Essai à vide, pièce enlevée ou Z relevé
+Première pièce en bloc à bloc, rapides bas et main sur l'arrêt
+#141
+Porte fermée et arrosage dirigé
+{} sur {} contrôlés
+Si tu écris les courses de ta machine, l'appli vérifie aussi que le programme y tient.
+Écrire les courses
+Le résumé lit seulement le programme : étau, brides et porte-outils se contrôlent à l'œil et avec l'essai à vide.
+Dessine le profil
+Dessin
+Pièce {}D
+Dessin du profil : touche pour mettre les points
+Touche : points et lignes
+#142
+À main levée
+↶ Annuler
+↷ Rétablir
+Tout effacer
+{} points
+long {}
+Touche dans le vide
+pour mettre un point à la fin,
+touche une ligne
+pour la supprimer, la mesurer ou la diviser,
+#143
+glisse un point
+pour le déplacer. Ou utilise
+Ajouter une ligne
+ci-dessous.
+Brut et grille
+Longueur à dessiner
+Pas de la grille
+Réduire
+Agrandir
+Ajouter une ligne (après celle choisie, ou à la fin)
+#144
+Cylindre
+Épaulement
+Point par cotes
+Ajouter
+Lignes du profil
+{}. Face jusqu'à Ø{}
+Cône de Ø{} à Ø{}, long {} ({}°)
+{}. Arc R{} bombé jusqu'à Ø{}, long {}
+Épaulement de Ø{} à Ø{}
+Toutes les arêtes :
+#145
+vives
+Usinages de la ligne choisie
+Pièce tournée en {}D : glisse pour la tourner
+Outils de dessin
+Sélectionner
+Profil
+Polygone
+Texte
+Fenêtre
+Options de l'outil
+#146
+Calque du dessin
+Dessin : touche pour dessiner, deux doigts pour zoom et déplacement
+Écris les coordonnées avec le pavé numérique
+Saisir
+Modifier : déplacer, tourner, miroir, série, parallèle
+Afficher les cotes
+Cotes
+Partager PDF, image, DXF ou programme
+Fin du profil
+Fermer le profil
+#147
+Fermer
+Adapter à la vue
+Accrochage
+Viseur au-dessus du doigt
+Viseur
+Ouvrir ou fermer le panneau
+Panneau
+Fermer le panneau
+Touche un dessin
+pour le choisir et lui donner les usinages.
+#148
+Glisse
+les poignées pour le corriger.
+Deux doigts
+: zoom et déplacement ; un toucher à deux doigts annule, à trois rétablit.
+Épaisseur de la pièce
+Z{} est sur la face supérieure
+Éléments ({})
+Contournage
+Poche
+Afficher le parcours
+#149
+Paramètres (L, H...)
+Donne un nom à une cote (L = {}, H = L/{}) et utilise-la dans tout champ numérique et dans le pavé. Le nom ne peut pas contenir le x.
+Ajouter un paramètre
+Partager PDF, DXF, image ou programme
+Exporter PDF
+Exporter PNG
+QR du programme
+Importer DXF
+Exporter DXF
+Charger un dessin d'essai
+#150
+Étapes du travail
+Étape {} : Brut
+Étape {} : Forme
+Forme
+Étape {} : Usinages
+Étape {} : Programme
+Dessin de la pièce : touche une forme pour la corriger
+Brut et matière
+Plaques : poches, trous, rainures
+Arbres : diamètres, cônes, filetages
+#151
+Partir d'une photo du plan
+Les cotes lues, contrôlées par toi, deviennent la pièce
+Autres matériaux
+Pièce finie
+À surfacer dessus
+Contourner la pièce (coupe extérieure)
+Origine au coin en bas à gauche, Z{} sur la face finie.
+Partir d'un modèle
+Plaque avec {} trous M{}
+{}x{}x{}, trous taraudés et contour
+#152
+Plaque avec poche
+Poche {}x{} et {} trous débouchants
+Équerre avec rainures
+{}x{}x{}, deux rainures et deux trous
+Bride à {} trous
+{}x{}x{}, trou central et trous en cercle
+Travaux enregistrés
+Enregistrer ce travail avec un nom
+Aucun travail enregistré : enregistre le premier et tu le retrouveras ici.
+Retour
+#153
+Suivant
+Profil de la pièce
+Seulement les cotes
+Repasser le profil
+Au toucher (cotes seules)
+Photo du plan : repasse le profil au doigt, deux doigts pour agrandir
+Accrocher aux lignes : oui
+Photo du plan avec les cotes trouvées : touche une cote pour la choisir
+Ajouter une cote
+Arbre (tour)
+#154
+Plaque (fraise)
+Cotes depuis une photo du plan
+Coller le texte
+Texte avec les cotes (ex. Ø{}h{} M{}x{} {}xØ{} {}x{}°)
+Lire les cotes
+Longueur du brut
+Chanfreins sur les arêtes
+Cycles fixes de la machine
+Trou dans l'axe : diamètre
+vide = pas de trou
+#155
+Trou dans l'axe : profondeur
+Tronçonner la pièce à la fin
+Diamètres du bout vers le mandrin
+Filetage : pas
+vide = lisse
+Ajouter un diamètre
+Proposer la gamme
+Brut épaisseur
+Fini X
+Fini Y
+#156
+Fini épaisseur
+Trous (origine au coin en bas à gauche, Z{} dessus)
+Taraudé
+Alésé (tolérance)
+Diamètre (nominal pour le filetage)
+Débouchant
+Position
+Pas X
+Pas Y
+Coordonnées X Y, une par ligne
+#157
+Ajouter des trous
+Poches
+Rectangulaire
+Circulaire
+Rayon dans les coins
+Ajouter une poche
+Photo de la pièce : glisse les quatre points sur les deux côtés
+Accrocher aux bords
+Que mesures-tu
+Un côté incliné par rapport à un plan (chanfrein, flanc)
+#158
+L'angle entre deux flancs (rainure en V)
+Mets la ligne
+(bleue) sur le côté de référence et la ligne
+(orange) sur le côté incliné. Glisse les points : la loupe apparaît au-dessus du doigt.
+Exporter
+Fichier JSON à mettre sur un autre téléphone
+Matériaux (format de Hich-CAM)
+Se charge dans la bibliothèque de matériaux de Hich-CAM avec le bouton JSON
+Fichier JSON avec paramètres et sous-programmes
+Importer
+#159
+On importe des fichiers d'outils, de macros, de matériaux (aussi de la bibliothèque de Hich-CAM) et les copies de sécurité. Avant de changer quoi que ce soit tu vois ce qu'il y a dedans.
+Imprimer ou PDF
+Chaque fonction en peu d'étapes, avec un exemple. Le bouton en haut imprime le guide ou l'enregistre en PDF.
+Calculer vitesse et avances
+Tout en haut de l'accueil : choisis matériau et outil, écris le diamètre (et les dents) : tu lis vitesse, avance et Vc. "Complète" ouvre la calculatrice avec tous les outils.
+Calculatrice de coupe, onglet "Par outil".
+Choisis le matériau, le type d'outil et le diamètre.
+Lis les tours par minute, la vitesse de coupe, l'avance et tous les outils du matériau dans la table.
+Exemple
+Fraise D{} à {} dents en C{} : Vc {} m/min, environ {} tr/min, avance {} mm/dent.
+#160
+Attention :
+Ce sont des valeurs de départ : adapte-les à la machine, au bridage et à l'outil.
+Ouvrir
+Faire un programme de fraise, perçage ou tour
+Dessiner, Programme ISO à la main. Choisis Fraisage, Perçage ou Tournage.
+Choisis matériau et usinage, puis écris les cotes.
+Vc et avance se remplissent selon le matériau : tu peux les corriger.
+"Générer le programme ISO" : copier, partager, enregistrer ou simuler.
+Perçage : M{}x{} sur {} trous en cercle D{} : avant-trou {}, cycle G{}, vitesse et avance selon le matériau.
+Essaie toujours à vide la première fois.
+#161
+Plusieurs usinages dans un programme
+Dans Fraisage ou Perçage appuie sur "Ajouter à la séquence" après chaque usinage.
+"Trou complet" ajoute centrage, foret, chanfrein et taraud ou alésoir.
+Onglet Séquence : déplace avec les flèches ou "Ordonner comme à l'atelier".
+Surfaçage, {} trous M{} et contour : l'ordre d'atelier les met dans la bonne séquence et ne change pas deux fois d'outil.
+Un taraud avant son avant-trou n'est pas accepté.
+Dessiner un profil de tour
+Dessiner, CAO tour libre (dessiner un profil). Touche dans le vide pour les points, à main levée pour un tronçon.
+Touche une ligne : tu la supprimes, changes Ø et longueur, la divises, en fais un arc.
+Ajoute des lignes avec les boutons Cylindre, Épaulement, Cône, Arc.
+#162
+Sur un cylindre : filetage, gorge de dégagement, tolérance. Chanfreins et rayons d'un toucher.
+"Créer le programme" fait ébauche, finition, gorges et filetages.
+Arbre : Ø{} long {} avec filetage M{}x{} et gorge, Ø{} h{} long {} : le Ø{} se finit à {}.
+Deux doigts pour le zoom, il n'y a pas de loupe dans le dessin : écris les cotes dans l'encadré de la ligne.
+De la photo du plan à la pièce
+Dessiner et usiner, étape {}, "Partir d'une photo du plan" (ou Dessiner, Du plan à la pièce).
+Prends la photo bien droite, avec une bonne lumière et sans reflets : tout le plan dedans, cotes lisibles.
+"Repasser le profil" (conseillé). Tour : touche l'axe (le trait mixte), puis repasse au doigt le contour au-dessus de l'axe, du bout au mandrin ; fraise : repasse le contour tout autour. Aussi à main levée : l'appli redresse les lignes, ferme les coins, reconnaît les raccords et s'accroche aux lignes du plan. À deux doigts tu agrandis ; tu peux lever le doigt et continuer.
+Les cotes viennent de celles lues près du profil (en vert) ; celles qui ne correspondent pas sont mesurées sur la photo (en orange) : contrôle-les. Si l'appli ne trouve pas l'échelle, "Écrire une cote" : touche une ligne du profil et écris sa longueur. Tour : un filetage lu (M{}x{}) près d'un tronçon va sur ce tronçon ; une gorge repassée devient la gorge de dégagement (largeur et profondeur) et un filetage suivi d'un épaulement reçoit la gorge proposée ; les tolérances des diamètres (h{}) passent sur le tronçon. Puis "Ouvrir dans le dessin du tour" (ou dans la CAO fraise) et continue de là.
+Ou "Seulement les cotes" : l'appli lit les cotes et leur place, même celles écrites verticalement, et les numérote sur la photo. Le cartouche, les numéros de repère dans les cercles, les rugosités, les tolérances géométriques et les normes ne comptent pas ; la matière est prise si elle y est.
+#163
+Contrôle chaque cote : ✓ juste, ✗ à écarter, ou corrige le texte. Celles qui manquent : "Ajouter une cote" et touche la photo là où elle est.
+Dessous tu vois la pièce obtenue et les doutes. Tour : si le bout est de l'autre côté, "Inverser bout et mandrin". "Créer la pièce" s'active seulement quand toutes les cotes sont contrôlées.
+Arbre avec M{}x{}, Ø{} h{} et Ø{}, longueurs {}, {}, {} et total {} : trois tronçons avec filetage, gorge et tolérance, barre Ø{}.
+Trous en cercle : le cercle et l'angle du premier trou sont proposés d'après les cotes, contrôle-les toujours. Pour la fraise les positions des trous ne se lisent pas toujours avec certitude. La lecture automatique est dans l'appli Android ; dans le navigateur les cotes s'ajoutent à la main sur la photo.
+De la pièce au programme en {} étapes
+Dessiner, Dessiner et usiner. Étape {} : Fraise ou Tour, matériau et cotes du brut.
+Étape {} : la pièce par cotes. Tour : un tronçon après l'autre (Ø et longueur) avec filetage, gorge, tolérance et arête d'un toucher. Fraise : poches, trous, trous en cercle ou en grille, rainures et profils.
+Touche un champ : le grand pavé s'ouvre. "Suivant" passe au champ d'après. Touche le dessin pour ouvrir le tronçon ou la forme.
+Étape {} : les usinages proposés dans l'ordre d'atelier. Désactive ceux qui ne servent pas, corrige vitesse et avance.
+Étape {} : temps estimé, outils à monter, Simuler et Programme ISO.

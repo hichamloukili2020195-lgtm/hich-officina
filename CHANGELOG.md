@@ -2,6 +2,21 @@
 
 Hich-Officina: una voce per versione, la piu recente in alto.
 
+## 2.74.0 - Dodici lingue e più controlli prima della macchina
+**Errori corretti**
+- Un numero scritto per sbaglio (per esempio un miliardo al posto di un diametro) poteva bloccare l'app. Ora c'è un messaggio, e tutti i campi sono stati provati con numeri impossibili.
+- Tornio: con troppe passate il programma non si crea più a metà, l'app lo dice.
+- Memoria del telefono rovinata: l'app recupera l'ultima copia buona.
+- Titoli tagliati sui telefoni più stretti: ora si rimpiccioliscono finché stanno interi.
+**Novità**
+- Lingue: spagnolo, tedesco, francese, turco, russo, arabo (da destra a sinistra), hindi, cinese, giapponese e coreano, oltre a italiano e inglese. Le cifre e i programmi ISO non cambiano. I testi non ancora tradotti si vedono in inglese.
+- "Pronto per la macchina?": errori, utensili, corse e giri della tua macchina, e la lista delle cose da fare a mano. Prima di mandare in macchina un programma con errori l'app chiede conferma.
+- Controllo dell'app: rifà dei calcoli con il risultato già noto e dice se tornano.
+- Copie automatiche ogni giorno sul telefono, per tornare indietro.
+- Annulla: dopo aver eliminato qualcosa si può rimettere.
+- Valori insoliti: l'app avvisa quando la velocità o l'avanzamento sono fuori dal normale.
+- Non provato: telefono vero, macchina reale. Le traduzioni non sono state riviste da persone di madrelingua.
+
 ## 2.73.1 - Simulazione dei contorni e inglese completo
 **Errori corretti**
 - Simulazione: nel lavoro guidato il contorno esterno con compensazione (G41) si vedeva tagliato troppo, come se la fresa entrasse nel pezzo. Il programma era giusto, era sbagliato il disegno. Ora il raggio della fresa è quello vero, anche nei programmi scritti a mano con il diametro nel commento dell'utensile.

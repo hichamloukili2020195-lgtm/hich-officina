@@ -175,7 +175,7 @@
       const vita = O.num(u.vita), f = Number(u.fatti) || 0, restano = vita > 0 ? vita - f : NaN;
       return Object.assign({}, u, { restano, stato: !(vita > 0) ? 'ok' : restano <= 0 ? 'cambia' : restano <= Math.max(1, Math.ceil(vita * 0.1)) ? 'presto' : 'ok' });
     });
-    return { fatti, mancano, minuti: tc > 0 && mancano >= 0 ? mancano * tc : NaN, utensili: ut, daCambiare: ut.filter(u => u.stato === 'cambia') };
+    return { fatti, mancano, minuti: tc > 0 && mancano >= 0 && mancano * tc < 1e7 ? mancano * tc : NaN, utensili: ut, daCambiare: ut.filter(u => u.stato === 'cambia') };
   }
   /** Pezzi che un tagliente puo fare: minuti di vita diviso i minuti di taglio per pezzo. */
   const pezziPerTagliente = (vitaMin, taglioMin) => (vitaMin > 0 && taglioMin > 0 ? Math.max(1, Math.floor(vitaMin / taglioMin + 1e-9)) : NaN);

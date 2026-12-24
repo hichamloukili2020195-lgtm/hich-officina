@@ -1,0 +1,550 @@
+#0
+{*} favorilere ekle
+Favorilere ekle
+Freze {} · Matkap {} · Kılavuz {} · Torna {}
+{} üstü {} altı
+{} üstü {} dahil
+Malzeme
+Alüminyum
+Pirinç
+Bronz
+Demir (Fe{})
+#1
+Islah çeliği ({}{} HRC)
+Sertleştirilmiş ({}{} HRC)
+Nikel alaşımı {}/{}
+Çelik X{}CrMoV{} ({})
+Ahşap
+Plastik
+Otomat çeliği (11SMnPb37)
+Gri dökme demir GG25
+Sfero döküm GGG50
+F44 (süper östenitik 6Mo)
+#2
+Titanyum Ti6Al4V
+Bakır (Cu-ETP)
+fz {} mm/diş · ap {} mm · ae {} mm
+dev/dak
+Delme
+Takım
+Çap
+Frezeleme
+Freze
+Dosya seç
+#3
+Torna
+Hızlı hareket (kesmeden): {*}
+{} çizgisini sil
+Çap {}
+Kayıtlı programlar
+Tornalama
+Hatve
+Program
+Tezgah
+Satır {}:  {*}
+#4
+{*}
+Süre {}:{} / {}:{}
+T{}: çap bilinmiyor, {} mm kullanıyorum. Takım tablosuna veya açıklamaya yaz (örn. FRESA D{}).
+{*}: {} delik
+satır {}{} · {} m kesme · Z{} noktasına kadar
+Yapılacak
+en az {} mm
+{*} kaldır
+G ve M kodları
+Malzemeler
+#5
+Takım tablosu
+Nasıl yapılır
+Karbür matkap
+HSS-Co matkap
+Uçlu matkap
+Punta matkabı
+Rayba
+Delik işleme barası
+Kılavuz
+Havşa (düz)
+#6
+Pah frezesi {}°
+Ağız
+Kılavuz çekme
+Diş açma
+Koni
+isteğe bağlı
+mm/dev
+Paylaş
+İptal
+Yinele
+#7
+ISO - Fanuc ve benzeri kontrollerle uyumlu
+İsimli çevrimler - Siemens Sinumerik kontrollerle uyumlu
+Metin diyaloğu - Heidenhain kontrollerle uyumlu
+Özel ISO - senin yazdığın kurallarla
+Takım değiştirme
+Soğutma açık
+Soğutma kapalı
+Programlar
+Otomatik kopyalar
+Tam ekran
+#8
+Delik
+Önerilen iş sırası
+Ortadan devam et
+Tabla üzerinde birden çok parça
+Toplu değiştirme
+Kesme hesaplayıcısı
+Aşınma düzeltmesi
+Toleranslar
+Parçalar ve bağlama
+Favoriler
+#9
+Ayarlar
+Karbür freze (kaba)
+Karbür freze (finiş)
+Uçlu freze (yüzey, köşe)
+Yüksek ilerlemeli freze
+Diş frezesi
+Torna ucu (kaba)
+Torna ucu (finiş)
+Diş açma torna ucu
+Kanal ve kesme ucu
+#10
+Kesme
+Geometri
+Pürüzlülük
+Takım boyu
+Kesme hızı
+mm/diş
+İlerleme
+Yanal adım ae
+Altıgen
+İnç
+#11
+— seç —
+Freze çapı
+Kesme hızı Vc
+En yüksek devir
+Diş
+Nominal çap
+Tip
+Der.
+Sınıf
+Ad
+#12
+{*} · {} satır
+Dişler
+{} (benzer)
+Koni {}:{}
+Hızlı hareket
+Yedek kopya
+Uygulama kontrolü
+Dışa ve içe aktar
+Yasal bilgiler ve gizlilik
+Sorun bildir
+#13
+Bağlama kağıdı
+Satır {}
+T{} delme: {} delik
+Takım ekle
+Tümü
+Çalışılıyor
+Bitti
+Teslim edildi
+Parça
+Ham parça
+#14
+Fotoğraf çek
+Galeriden
+Bunu kullan
+Uzunluk
+{*}, üst sapma
+Sığdır
+Döndür
+Dikdörtgen
+Daire
+Çiz
+#15
+Çiz ve işle
+Çiz ve programla (freze)
+Resimden parçaya
+Yeni ISO programı
+CNC makroları
+Kontrol
+Kontrol et ve simüle et
+Örnek galerisi
+Hesapla
+Parça maliyeti
+#16
+Sorunlar ve çözümler
+Toleranslar ve geçmeler
+Tablolar
+Fotoğraftan açı
+Arşiv
+Parça sayacı
+Tezgah başı
+Ölçme
+Takıma göre
+Tornada diş açma
+#17
+Pürüzlülük ve ilerleme
+İş mili gücü ve torku
+Güç
+İşleme süresi
+Süre
+Küre freze
+Küre
+Hafif yanal paso
+Hafif paso
+Takım boyu ve esnemesi
+#18
+torna ucu için parçanın çapı
+İş mili devri (n)
+Diş başına ilerleme
+Derinlik ap
+: Kaba. Islah edilmemiş ıslah çeliği (yaklaşık {} HB).
+Tüm takımlar, D{}, C{}
+Devir
+İlerl.
+Ham parça ağırlığı
+Ağırlık
+#19
+Dişliler ve divizör
+Dişliler
+3 ayaklı aynada eksantrik
+Eksantrik
+Yuvarlaktan altıgen veya kare
+Vida sıkma torku
+Vidalar
+Çubuk kesme planı
+Çubuklar
+Soğutma emülsiyonu
+#20
+Emülsiyon
+Bağlama çapı
+Eksantriklik
+iki eksen arasındaki mesafe
+Bir ayağın altındaki pul
+Komparatör göstermeli
+Hızlı formül (1,5 x e)
+Kendinden merkezlemeli 3 ayaklı ayna. Komparatörle kontrol et: 0,1 mm eksantriklik eksikse yaklaşık 0,15 mm pul ekle. Devir düşük olsun: parça dengesizdir.
+Sinüs çubuğu
+Üç tel ile diş ölçümü
+#21
+Üç tel
+Üç noktadan merkez
+Üç nokta
+Ölçü zinciri
+Ölçü zinciri
+Seri kalitesi (Cp ve Cpk)
+Cp ve Cpk
+Mastar blokları
+Bloklar
+Bir deliğin gerçek konumu
+#22
+Gerçek konum
+Resimdeki X
+Resimdeki Y
+Ölçülen X
+Ölçülen Y
+Konum toleransı Ø
+Maksimum malzeme
+Evet, delik
+Evet, mil
+Resimdeki sınır çap
+#23
+deliğin en küçüğü, milin en büyüğü
+Ölçülen çap
+Konum hatası Ø
+Sonuç
+İyi
+İzin verilen bölge Ø
+Kalan pay
+X kaydırma
+Y kaydırma
+Konum hatası, gerçek merkez ile resimdeki merkez arasındaki mesafenin iki katıdır. X ve Y kaydırma: programda delik ölçülerinin ne kadar düzeltileceği.
+#24
+Çember üzerinde delikler
+Dik üçgen
+Üçgen
+Isıl genleşme
+Genleşme
+İnç ve mm
+a kenarı
+α açısının karşısı
+b kenarı
+c hipotenüsü
+#25
+α açısı
+β açısı
+Yazılan ilk iki değer şu sırayla kullanılır: a ve b, a ve c, b ve c, açı ve bir kenar.
+Genişlik ae
+Doğrusal ilerleme
+Malzeme ile: karbür frezenin Vc ve fz değerleri (fz çapa göre, parametrik programdaki gibi).
+Uç radyüsü
+Kesme uzunluğu
+Teorik Ra
+Paso süresi
+#26
+Talaş
+Teorik Ra = f² / ({} · r): gerçek yüzey her zaman biraz daha kötüdür.
+Matkap
+Karbür
+Uçlu
+Matkap çapı
+Delik derinliği
+Uç yüksekliği {}°
+Kesen kılavuz ön deliği
+Ovalama kılavuzu ön deliği
+#27
+Somun diş dibi D{}
+Ovalama ön deliği yaklaşık (D - {} P): kılavuz üreticisinin değeri geçerlidir.
+Dış (vida)
+İç (somun)
+Paso sayısı
+Radyal derinlik
+Dip çapı
+Bölüm çapı
+Paso
+Artış
+#28
+Sabit talaş kesitli pasolar, sonra bir boş paso.
+İstenen Ra
+En yüksek ilerleme
+Önerilen ilerleme
+Teorik formül Ra = f² / ({} · r); önerilen değer %{} pay bırakır.
+Paso derinliği
+Paso genişliği
+Özgül kesme kuvveti kc
+Verim
+İş milindeki güç
+#29
+Talaş kaldırma
+Kesici ağızdaki güç
+Tork
+Tahmin: P = ap · ae · vf · kc / {} · {}⁶, verime bölünür. kc malzemeye ve talaş kalınlığına bağlıdır: kullanılan devirde tezgahın gücü ve torkuyla karşılaştır.
+Yol uzunluğu
+Paso sayısı
+Parça sayısı
+Kesme süresi
+{} parça için
+Saat
+#30
+Yalnız takımın kestiği süre: hızlı hareketler, takım değişimi ve parça yükleme eklenir.
+Yanal adım
+İstenen tepe yüksekliği
+isteğe bağlı: adımı bulur
+Kesen çap
+Vc için devir
+Kalan tepe
+İstenen tepe için adım
+Az derinlikte küre freze ucuna yakın, küçük bir çapta keser: devir o çapa göre hesaplanır.
+İstenen talaş kalınlığı
+#31
+tablodaki diş başına ilerleme
+Tabloya göre
+Düzeltme olmadan talaş
+Temas açısı
+Freze çapın yarısından az alırsa talaş incelir: freze kesmek yerine sürter. İlerleme artırılır.
+Delik barası veya torna kateri
+Parmak freze
+Sap
+Çelik
+Ağır metal
+#32
+Sap çapı
+Uçtaki esneme
+Önerilen en fazla
+Kesme kuvveti
+%20 kısaltınca
+Ortalama kesme kuvveti ve dolu yuvarlak sap ile tahmin. Boy küpüyle, çap dördüncü kuvvetiyle etki eder: biraz kısaltmak çok yardımcı olur.
+Dikdörtgen cep
+Kanal (yuvarlak uçlu)
+İşlem
+Derinlik
+#33
+Çember üzerinde
+Izgara
+X Y listesi
+Merkez X
+Merkez Y
+Çember çapı
+Delik sayısı
+İlk deliğin açısı
+İlk delik X
+İlk delik Y
+#34
+X yönünde delik
+Y yönünde delik
+Nasıl
+Tek tek yazılmış pasolar
+Makrolarım
+Açıklama
+Değer
+der. {}
+Tol.
+Durum
+#35
+Doğrusal interpolasyon (düz kesme)
+Saat yönünde yay
+Saat yönünün tersine yay
+Bekleme
+Bu satırda tam duruş
+XY düzlemi
+ZX düzlemi
+YZ düzlemi
+Ölçüler inç
+Ölçüler milimetre
+#36
+Mutlak ölçüler
+Artımsal ölçüler
+Radyüs telafisi: kapalı
+Radyüs telafisi solda
+Radyüs telafisi sağda
+Takım boyu telafisi
+Boy telafisi: kapalı
+Referans noktasına dönüş (tezgah sıfırı)
+İkinci referans noktasına dönüş
+Devir sınırı (torna)
+#37
+Yerel sıfır
+Tezgah koordinatları (yalnız bu satır)
+Parça sıfırı {} (G{}...G{})
+Sıfırı şimdiki konumdan ayarlar
+Sıfırları ve düzeltmeleri programdan yazar
+Talaş kırarak delme
+Sol kılavuz çekme
+Hassas delik işleme
+Sabit çevrim sonu
+Basit delme (punta da)
+#38
+Dipte beklemeli delme
+Gagalamalı derin delme (delikten çıkar)
+Sağ kılavuz çekme
+Raybalama (ilerlemeyle çıkar)
+Delik işleme (iş mili durur, hızlı çıkar)
+Geri delik işleme (arkadan)
+Dipte beklemeli raybalama
+Çevrimlerde: başlangıç düzlemine dönüş
+Çevrimlerde: R düzlemine dönüş
+Profil finişi
+#39
+Z boyunca kaba (profili izleyerek)
+Alın kaba (X boyunca)
+Profili tekrarlayan kaba
+Alından gagalamalı delme (veya alın kanalı)
+Kanal veya kesme (X boyunca)
+Çok pasolu diş açma
+Diş açma (tek paso)
+Basit tornalama çevrimi
+Basit diş çevrimi
+Basit alın çevrimi
+#40
+Dakikada ilerleme (freze)
+Devir başına ilerleme (freze)
+Sabit kesme hızı
+Sabit devir
+Dakikada ilerleme (torna)
+Devir başına ilerleme (torna)
+Argümanlı makro çağırma
+Kutupsal koordinatlar: kapalı
+Kutupsal koordinatlar
+Prob ile hareket (atlama)
+#41
+Her zaman tam duruş
+Sürekli kesme
+Koordinat döndürme
+Koordinat döndürme: kapalı
+Alt program çağırma
+Alt program sonu
+Program durdurma
+İsteğe bağlı duruş
+Program sonu
+Program sonu ve başa dönüş
+#42
+İş mili saat yönünde
+İş mili saat yönünün tersine
+İş mili durur
+İş mili yönlendirme
+Rijit kılavuz çekme
+Yoğunluk
+Notlar
+Favori yok.
+Dil / Language
+Dil
+#43
+Sayfa yeniden yüklenir
+Otomatik / Auto
+Görünüm
+Tema
+Koyu
+Açık
+Telefon gibi
+Tuşlarda ve uyarılarda titreşim
+Resimli arka plan (yalnız koyu tema)
+Eldiven modu: daha büyük yazı ve düğmeler
+#44
+Yüksek kontrast (aydınlık atölyeler)
+Uygulamanın büyük sayı tuşları (telefon klavyesi yerine)
+Freze tezgahı
+En yüksek iş mili devri
+Güvenli Z
+Çevrimlerin R düzlemi
+Tezgahın X kursu
+isteğe bağlı: programın sığdığını kontrol eder
+Tezgahın Y kursu
+Tezgahın Z kursu
+#45
+Program sonunda Z
+boş = güvenli Z
+Boy telafisi G{} H
+Devir sınırı
+Takım değiştirme X
+boş = ham parça + {}
+Takım değiştirme Z
+X kursu (çapta)
+Tornanın Z kursu
+Başlangıç program numarası
+#46
+Renkli, G ve M kodu önerili ve hatayı satırda gösteren program düzenleyici
+Tezgah saat ücreti
+parça maliyeti tahmini için
+Soğutma M{}
+Satır numaraları N{}, N{}...
+Her hafta yedek kopya hatırlatması
+Tezgah dili (post işlemci)
+Özel ISO (bu dili seçersen)
+{t} = takım numarası, örn. T{t} M{}
+boş = hiçbir şey
+#47
+Program sonu
+örn. M{} veya M{}
+G{} H telafisini koru
+Baştaki ve sondaki % işaretlerini koru
+Açıklamalar
+Parantez içinde ( )
+Noktalı virgülden sonra ;
+Açıklamasız
+Koordinat ondalıkları
+N satır numaraları aralığı
+#48
+{} = yok
+Program numarasından sonraki satırlar
+her satıra bir tane, örn. G{} G{} G{} G{} G{}
+Sondan önceki satırlar
+her satıra bir tane, örn. G{} G{} Z{}
+Program ISO olarak oluşur ve seçilen dile çevrilir; listede hemen değiştirilebilir. İlk seferde her zaman boşta dene.
+Ağdaki tezgah (FTP)
+Tezgah adresi
+Port
+Kullanıcı
+#49
+Her gönderimde şifre sor (önerilir)
+bu telefonda yazılı kalır, kopyalara girmez
+Tezgahtaki klasör
+boş = başlangıç klasörü
+Dosya adı
+O{} uzantısız
+Doğrudan gönderme, telefon tezgahla aynı ağdayken Android uygulamasından (APK) çalışır. Paylaşılan klasör için programda "Şuraya kaydet..." kullan.
+Kopya al
+Geri yükle
+Kopya; programları, makroları, fotoğraflı parçaları, takımları, malzemeleri ve ayarları içerir. Paylaş ile bulut depona veya e-postayla gönder.

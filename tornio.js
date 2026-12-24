@@ -235,7 +235,7 @@
       va(xG, zSic, true, refrig.trim());
       const passo = 0.8 * w, zUltima = zg - (b - w);
       const zz = [];
-      for (let z = zg; z > zUltima + 1e-9; z -= passo) zz.push(z);
+      for (let z = zg; z > zUltima + 1e-9; z -= passo) { O.basta(zz.length, O.MAX_PASSATE); zz.push(z); }
       zz.push(zUltima);
       const affonda = () => { for (const z of zz) { va(null, z, true); va(dg + 1, null, true); va(dfondo, null, false, 'F' + gc(c.f)); va(dg + 1, null, true); } };
       if (c.metodo === 'ciclo') {
@@ -442,7 +442,7 @@
       if (!pos(c.vc) || !pos(c.f)) return err('Velocità di taglio e avanzamento mancanti.');
       avvioG96();
       const xx = [], passo = 0.8 * w, xUlt = dInt + 2 * w;
-      for (let x = dEst; x > xUlt + 1e-9; x -= 2 * passo) xx.push(x);
+      for (let x = dEst; x > xUlt + 1e-9; x -= 2 * passo) { O.basta(xx.length, O.MAX_PASSATE); xx.push(x); }
       xx.push(xUlt);
       const q = pos(c.q) ? c.q : 2;
       va(dEst, zSic, true, refrig.trim());
@@ -470,7 +470,7 @@
       if (!pos(c.vc) || !pos(c.f)) return err('Velocità di taglio e avanzamento mancanti.');
       avvioG96();
       const dentro = dp - 1, passo = 0.8 * w, zUlt = zg - (b - w), zz = [];
-      for (let z = zg; z > zUlt + 1e-9; z -= passo) zz.push(z);
+      for (let z = zg; z > zUlt + 1e-9; z -= passo) { O.basta(zz.length, O.MAX_PASSATE); zz.push(z); }
       zz.push(zUlt);
       va(dentro, zSic, true, refrig.trim());
       const affonda = () => zz.forEach(z => { va(null, z, true); va(dfondo, null, false, 'F' + gc(c.f)); va(dentro, null, true); });

@@ -28,6 +28,8 @@ passo('file per l\'uso senza rete', () => {
   return { ok: !mancano.length, nota: script.length + ' file', testo: 'Mancano in sw.js (o sul disco): ' + mancano.join(', ') };
 });
 passo('pagine del sito aggiornate', () => esegui(['tools/sito.js', '--controlla']));
+passo('dizionari delle lingue', () => esegui(['tools/lingue.js', '--controlla']));
+passo('tabelle e formule di riferimento', () => esegui(['prove/riferimenti.js']));
 passo('calcoli e programmi', () => esegui(['prove/prove.js']));
 passo('prova a tappeto', () => esegui(['prove/tappeto.js']));
 // 250 pezzi a caso (sempre gli stessi): programma, simulazione e confronto col disegno
@@ -55,6 +57,18 @@ passo('sito nel browser', () => {
 passo('cambio lingua', () => {
   try { require.resolve('playwright'); } catch (e) { return { ok: true, nota: 'saltata: manca il browser di prova' }; }
   return esegui(['prove/lingua.js'], { timeout: 300000 });
+});
+passo('lingua senza rete', () => {
+  try { require.resolve('playwright'); } catch (e) { return { ok: true, nota: 'saltata: manca il browser di prova' }; }
+  return esegui(['prove/senza_rete.js'], { timeout: 120000 });
+});
+passo('fiducia: copie, annulla, controlli', () => {
+  try { require.resolve('playwright'); } catch (e) { return { ok: true, nota: 'saltata: manca il browser di prova' }; }
+  return esegui(['prove/fiducia.js'], { timeout: 300000 });
+});
+passo('numeri impossibili in ogni campo', () => {
+  try { require.resolve('playwright'); } catch (e) { return { ok: true, nota: 'saltata: manca il browser di prova' }; }
+  return esegui(['prove/estremi.js'], { timeout: 600000 });
 });
 passo('interfaccia', () => {
   try { require.resolve('playwright'); } catch (e) { return { ok: true, nota: 'saltata: manca il browser di prova' }; }

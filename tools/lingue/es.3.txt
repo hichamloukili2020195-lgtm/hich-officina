@@ -1,0 +1,451 @@
+#84
+N.º material
+Acero de construcción
+soldable, uso general
+A{} (similar)
+A{} gr.{} (similar)
+Acero al carbono
+bonificado o normalizado
+Acero de fácil mecanización
+viruta óptima
+Acero de bonificado
+#85
+Acero de cementación
+Acero para rodamientos
+Acero para herramientas
+templado, duro de mecanizar
+moldes
+Inox austenítico
+Inox ferrítico
+Inox martensítico
+Fundición gris
+clase {} (similar)
+#86
+Fundición nodular
+uso general
+alta resistencia
+marino, soldable
+fácil mecanización
+C{} (similar)
+Titanio
+grado {}
+Equivalencias
+: la composición no siempre coincide al decimal. Para un trabajo serio vale el certificado del material.
+#87
+Letra: agujeros en mayúscula, ejes en minúscula
+Grado de tolerancia (IT)
+Diámetro mm
+Sup. µm
+Inf. µm
+Todos los grados IT (µm)
+Más de / hasta
+ISO {}, hasta {} mm. Letras disponibles: agujeros D E F G H JS, ejes d e f g h js k m n p. Para las demás letras (a, b, c, r, s, t, u...) hacen falta las tablas completas de la norma.
+desbaste
+acabado cuidado, escariado
+#88
+rectificado fino
+Conos Morse
+Ø en el plano
+Conicidad
+Semiángulo °
+Ángulo °
+Conos {}:{} (husillos de fresadora)
+Otros conos
+Cono métrico {}:{}
+Cono {}:{} (tubos NPT, gas R)
+#89
+Cono {}:{} (pasadores cónicos)
+El semiángulo es el que se pone en el carro del torno. Valores teóricos: para los conos de precisión vale la norma.
+G0-G3, G17-G19, G40-G43, G54, G65, G73, G80-G89, G32/G33, G50, G71/G70/G74/G75/G76 (torno), M3-M9, M30, macros con variables
+ciclos fijos del torno G72, G73, G90, G92, G94; palpado G31 solo simulado
+Leído y simulado por la app; no probado en una máquina
+macros, ciclos fijos del torno (G71...), perfiles en el programa
+Traducido de forma mecánica, nunca probado en un control real: los parámetros de los ciclos se comprueban en el manual de la máquina
+BEGIN PGM, BLK FORM, TOOL CALL, L X Y Z con R0 RL RR, arcos CC y C, hélices CP, CYCL DEF 200 (taladrado), 201 (escariado), 207 (roscado rígido), M99
+torno, macros, varios orígenes en el mismo programa
+Traducido de forma mecánica, nunca probado en un control real: nombres de los ciclos y línea final por verificar
+#90
+el texto ISO de la app con tus reglas: cambio de herramienta, refrigerante, fin de programa, líneas iniciales y finales, comentarios, decimales, números de línea (se escriben en Ajustes)
+no cambia los ciclos ni traduce a otros lenguajes
+Depende de las reglas que escribas: pruébalo en vacío la primera vez
+Cada código con explicación, letras y ejemplo para simular:
+Controlar, Códigos G y M
+Códigos G
+(fresa)
+(torno)
+Códigos M
+El significado puede cambiar de una máquina a otra: vale el manual de la máquina.
+#91
+Velocidad de corte en m/min. Toca un material para ver y cambiar todos los valores.
+Aluminio y aleaciones ligeras
+Cobre y aleaciones
+Aceros al carbono
+Aceros templados
+Inox
+Inox dúplex
+Superaleaciones
+Aceros para herramientas
+Otros
+#92
+Fresa {} · Broca {} · Macho {} · Torno —
+Fundiciones
+Importar mi tabla de materiales
+Añadir material
+Valores de partida para herramientas de metal duro recubierto (machos de acero rápido pulvimetalúrgico recubierto): son medias típicas, para adaptar a la máquina y a la sujeción. Para usar tus valores: Importar mi tabla de materiales.
+Importar materiales
+en Hich-CAM abre la
+Biblioteca de materiales
+y pulsa
+: copia todo el texto. Llévalo al teléfono (por ejemplo por correo o guardándolo en un archivo .json o .txt), luego pégalo aquí abajo o elige el archivo. Son los mismos valores que usa el programa paramétrico cuando tomas los materiales de Hich-CAM.
+#93
+Texto JSON de los materiales
+Grupo
+Fresa desbaste: Vc
+Fresa desbaste: fz para D{}
+Fresa: profundidad de pasada
+Fresa: paso lateral
+Fresa acabado: Vc
+vacío = desbaste
+Fresa acabado: fz para D{}
+Broca metal duro: Vc
+#94
+Broca metal duro: fn para D{}
+Broca de plaquitas: Vc
+vacío = broca metal duro
+Broca de plaquitas: fn para D{}
+Broca HSS-Co: Vc
+vacío = estimada
+Broca HSS-Co: fn para D10
+Fresa de plaquitas: Vc
+Fresa de plaquitas: fz
+Alto avance: Vc
+#95
+Alto avance: fz
+Alto avance: ap máxima
+Macho: Vc
+Escariador: Vc
+Escariador: fn
+Mandrino: Vc
+Mandrino: fn
+Torneado con plaquita: Vc
+Torneado: avance
+Torneado acabado: Vc
+#96
+Torneado acabado: avance
+Guardar
+Eliminar material
+Abre una pantalla y toca la estrella de arriba.
+Volver al inicio
+Programa ISO
+Copiar
+Lenguaje de la máquina
+Buscar en el programa (ej. T{}, G{}, Z-)
+Anterior
+#97
+Siguiente
+Archivo .nc
+Guardar en...
+Enviar a la máquina
+Conservar
+Varias piezas
+Comprueba siempre el programa en simulación o en vacío antes de trabajar.
+Controlar un programa
+Leer de una foto
+La reconoce sola
+#98
+Programa (pégalo aquí)
+{} línea
+Programa por controlar
+Bruto y bridas (opcional)
+esquina inferior izquierda en X{} Y{}
+Espesor del bruto
+Z{} es la cara superior
+Torno: diámetro del bruto
+sirve para ver el material que se quita
+Torno: longitud del bruto
+#99
+de la cara delantera hasta el fondo
+Torno: sobremetal delante
+cuánto sobresale el bruto de Z{} (si vacío: {})
+Fresa: la pieza sale de la mordaza
+altura sobre las mordazas (vacío = sin mordaza)
+Fresa: Ø del portaherramientas
+choques con el voladizo de la tabla de herramientas (vacío = {})
+Torno: voladizo desde el plato
+cuánto sale el bruto de las garras (vacío = sin plato)
+Bridas: X{} Y{} X{} Y{} altura, una por línea
+#100
+altura sobre Z{} de la parte alta
+Radio de la fresa si no está en la tabla
+sirve para la compensación G{}/G{} y los choques
+Simulación
+Desde arriba
+De frente
+Opciones de la simulación
+Centro de la fresa (G{}/G{})
+radio
+Radio de la fresa
+#101
+Material: sí
+Simulación del recorrido
+Tiempo por herramienta: toca para ir a ese punto
+Avance de la simulación
+Mandos de la simulación
+Desde el inicio
+Línea anterior
+línea
+Paso atrás
+Pausar
+#102
+Paso adelante
+Línea siguiente
+Al final
+Velocidad
+Real
+Bruto supuesto: {} x {} x {} mm, cara superior en Z{}. Escribe las medidas reales en el bruto para un control más exacto.
+Tiempo estimado
+Cotas de trabajo (mín / máx)
+Recorrido total X
+Recorrido total Z
+#103
+Trabajo
+Ningún error encontrado
+compensación de radio G{}: la simulación muestra el perfil programado; el centro de la fresa se ve con el radio
+Listado
+Qué hace el programa
+Profundidad máxima
+Zona mecanizada
+Agujeros
+{} (con los ciclos fijos)
+Giro del husillo
+#104
+{} - {} rpm
+El programa termina con M2 o M30
+Mecanizados, línea a línea
+Preparación
+líneas {}{}
+líneas {}{} · {} m de trabajo
+Las frases explican qué dice cada línea: los códigos menos comunes pueden significar otra cosa en otro control. Comprueba siempre con el manual de la máquina.
+Sin orígenes, correctores ni ciclos fijos del torno: el recorrido es el escrito en el programa, a centro de herramienta.
+Vista {}D: arrastra para girar, dos dedos para ampliar
+Un dedo: girar · dos dedos: zoom · doble toque: reiniciar
+#105
+Mostrar u ocultar el recorrido de la herramienta
+Recorrido: sí
+Colores: por herramienta
+En los ciclos vuelve al plano inicial; Ciclo fijo G{}: taladrado simple en el punto X {}, Y {} (fondo Z {}, plano R {}, F {}). (movimiento {} de {})
+Datos de la pieza
+Cliente
+Orden / pedido
+Cantidad
+piezas por hacer
+Plano / código
+#106
+ej. {} x {} x {} o D{} x {}
+Origen
+Posición del origen (esquema en la hoja)
+Esquina inferior izquierda
+Esquina superior izquierda
+Centro de la pieza
+Sujeción
+mordaza, garras, utillaje...
+Voladizo desde la sujeción
+cuánto sale la pieza de la mordaza o de las garras
+#107
+Etiqueta con código QR
+Compartir la ficha
+Quitar de la pieza
++ Vincular un programa guardado
+Fotos
+Medidas por controlar
+Cota
+Nominal
+Nombre de la cota {}
+Nominal {}
+#108
+Tolerancia {}
+Quitar cota
+Añadir cota
+Tolerancia: H{}, g{}, ±{} o {} {}.
+Controlar las medidas
+Eliminar la pieza
+Control de medidas
+medida
+Corrector
+Guardar el control
+#109
+Restaurar la copia
+Qué has medido
+Torno: diámetro exterior
+Torno: diámetro interior (agujero)
+Torno: longitud desde la cara
+Fresa: contorno exterior (G41/G42)
+Fresa: cajera o agujero (G41/G42)
+Fresa: profundidad
+Cota del plano
+Medida encontrada
+#110
+Desgaste actual
+el valor escrito en la máquina
+La fresa trabaja
+Ambos lados
+Un solo lado
+D en la máquina es
+Radio
+Escribe la cota del plano.
+¿El cilindro sale cónico?
+Diámetro cerca de la cara
+#111
+Diámetro hacia el plato
+Distancia entre las medidas
+¿Herramienta rota o máquina parada? Elige el programa y la línea: la app prepara la reanudación con herramienta, giro, origen y aproximación.
+Del programa de fresa de una pieza al de toda la mesa: cada herramienta mecaniza todas las piezas, luego se cambia.
+Cambia todo el programa de una vez: espejo, desplazamiento, rotación, porcentaje de giro y avances, número de herramienta, líneas N. La app comprueba que los movimientos cuadren.
+Precio por pieza
+Total
+€ por {}
+Coste directo
+€ por pieza
+#112
+Preparación
+Herramientas y externos
+Rechazo
+Horas de máquina
+Piezas
+Tiempos y cantidades
+una vez para todo el lote
+Coste por hora
+Tomar el tiempo de un programa guardado
+Redondo
+#113
+Tubo
+Plano / bloque
+Diámetro interior
+Anchura
+Entre caras
+con el corte y el sobremetal
+Precio del material
+Otros costes
+Herramientas gastadas
+Trabajos externos
+#114
+tratamiento, rectificado...
+Rechazo previsto
+Margen
+beneficio y gastos generales
+Estimación por comprobar: el precio del material y el coste por hora son los tuyos.
+Buscar: vibra, rebaba, macho...
+Ranuras
+Las causas están en orden: prueba la primera, cambia una cosa cada vez.
+Vibraciones en el torno
+Herramienta con demasiado voladizo
+#115
+Acorta el voladizo: en acero no más de 3 veces el lado del mango, para mandrinar 4 veces el diámetro.
+Pieza larga y delgada
+Más de 3 veces el diámetro usa el contrapunto, más de 10 veces también la luneta.
+Pasada menor que el radio de punta
+Haz una pasada al menos igual al radio, o monta una plaquita con radio más pequeño.
+Giro en la zona de resonancia
+Cambia el giro un 10-20% (normalmente menos) y sube un poco el avance.
+Punta fuera de centro
+Lleva el filo a la altura del eje y comprueba que el asiento de la plaquita esté limpio y apretado.
+Vibraciones en fresado
+#116
+Fresa demasiado larga
+Sujétala lo más corta posible y usa el diámetro mayor que entre: mitad de voladizo son unas 8 veces menos flexión.
+Demasiado empeño lateral
+Reduce el paso lateral (ae) antes que la profundidad, sobre todo en las esquinas de las cajeras.
+Cambia el giro un 10-20% manteniendo el mismo avance por diente.
+Avance demasiado bajo
+Si el diente roza en vez de cortar, sube el avance por diente hasta el valor de tabla.
+Pieza o portaherramientas que se mueve
+Comprueba mordaza, paralelas, pinza limpia y fresa gastada. Una fresa de paso diferencial ayuda.
+Superficie rugosa en el torno
+#117
+Avance alto para ese radio
+Con la mitad de avance la rugosidad baja a un cuarto. Con radio 0,8 y avance 0,15 la rugosidad teórica es de unos Ra 0,9.
+Material pegado al filo
+Sube la velocidad de corte, usa una plaquita más afilada y refrigera bien.
+Plaquita gastada
+Gira o cambia la plaquita: el desgaste en el flanco no debe pasar de 0,3 mm.
+La viruta raya la pieza
+Cambia el rompevirutas o sube un poco el avance para partirla. Dirige el chorro al filo.
+Sobremetal equivocado
+Deja para el acabado una pasada constante, de 0,2 a 0,5 mm en el radio.
+#118
+Superficie rugosa en fresado
+Fresa que gira excéntrica
+Comprueba con el comparador: por encima de 0,02 mm limpia pinza y cono o cambia el portaherramientas.
+Fresa gastada
+Reserva una fresa nueva solo para el acabado.
+Acabado con demasiado sobremetal
+Deja 0,1-0,3 mm y acaba en una sola pasada, en concordancia.
+Avance por diente demasiado alto
+En acabado baja a cerca de la mitad del avance de desbaste y sube la velocidad de corte.
+Virutas cortadas dos veces
+#119
+Sopla con aire o refrigerante para mantener limpia la cajera.
+Rebaba en las aristas
+Filo gastado
+Un filo redondeado empuja el material en vez de cortarlo: cámbialo para el acabado.
+La herramienta sale en la arista
+Haz entrar y salir la herramienta por un lado que se mecanizará después, o haz el chaflán al final.
+Fresado en oposición
+En acabado trabaja en concordancia.
+Salida de la broca a pleno avance
+En los últimos milímetros del agujero pasante reduce el avance a la mitad.
+#120
+Material blando
+Usa filos afilados y pulidos y añade un chaflán de 0,2-0,5 mm en el programa.
+La plaquita se gasta rápido
+Velocidad de corte demasiado alta
+Es la causa más común: bájala un 15-20%, la duración puede doblarse.
+Calidad de plaquita no adecuada
+Mira la letra de la caja: P acero, M inox, K fundición, N aluminio, S titanio y níquel, H templados.
+El filo roza y calienta: no bajes de 0,05 mm/vuelta.
+Capa endurecida
+Con inox y superaleaciones no te quedes rozando y varía la profundidad de pasada.
+#121
+Refrigerante escaso o a ratos
+Chorro continuo y directo al filo, o nada en absoluto: a ratos crea pequeñas grietas.
+La plaquita se astilla o se rompe
+Corte interrumpido
+Usa una calidad más tenaz, baja el avance a la entrada y refuerza la arista con un radio mayor.
+Avance o pasada demasiado altos
+Baja un 20-30% y mira el campo escrito en la caja de la plaquita.
+Asiento dañado o sucio
+Limpia el asiento, cambia la placa bajo la plaquita y el tornillo si está estirado.
+Vibraciones
+#122
+Primero elimina las vibraciones: astillan hasta las plaquitas más tenaces.
+Entrada a pleno avance
+Entra en rampa o en arco, o a medio avance el primer milímetro.
+Velocidad de corte demasiado baja
+Súbela: el filo recrecido nace casi siempre trabajando despacio.
+Herramienta poco afilada
+Usa filos pulidos con ángulo de desprendimiento alto.
+Recubrimiento equivocado para el aluminio
+Para aluminio usa herramientas sin recubrir o con recubrimiento específico, no las de acero con aluminio en el recubrimiento.
+Poco lubricante
+#123
+Sube la concentración de la emulsión (8-10%) o usa aceite de corte.
+Viruta larga que se enreda
+Súbelo: la viruta se engrosa y se parte.
+Rompevirutas no adecuado
+Con pasadas pequeñas usa el rompevirutas de acabado, con pasadas grandes el de desbaste.
+Aumenta la profundidad o usa un radio menor.
+Material blando o inox
+Parte la pasada con pequeñas pausas o variando el avance. Para el husillo antes de quitar la maraña, nunca con las manos.
+Agujero torcido o más grande
+Falta el punto de centrado
+#124
+Haz el punto con un ángulo igual o más abierto que el de la broca.
+Broca mal afilada o gastada
+Los dos filos deben ser iguales: si uno trabaja más el agujero sale ancho.
+Broca que gira excéntrica
+Comprueba la pinza: como máximo 0,02 mm en la broca de metal duro.
+Broca demasiado larga
+Usa la broca más corta posible. Para agujeros de más de 5 diámetros haz antes un agujero guía.
+Superficie inclinada
+Planea la zona con una fresa antes de taladrar.
+La broca se rompe o chirría

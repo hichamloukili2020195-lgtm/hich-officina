@@ -15,8 +15,7 @@
     const titolo = ((L.righe[1] || '').match(/\(([^)]*)\)/) || [])[1] || L.nome;
     const voce = { id: Date.now(), nome: L.nome, titolo, tipo: L.tipo, data: new Date().toISOString().slice(0, 10), righe: L.righe.slice(),
       iso: L.iso && !L.modificato ? L.iso.slice() : null, ling: L.ling || 'iso' };
-    arch.unshift(voce);
-    if (arch.length > 100) arch.length = 100;
+    arch.unshift(voce);   // nessun limite di numero: i piu vecchi non si buttano mai senza dirlo; se la memoria e piena lo dice il salvataggio
     L.idSalvato = voce.id;
     A.salva(); A.avviso('Salvato in Programmi salvati');
   }
@@ -27,6 +26,8 @@
     const I = A.imp();
     if (!A.ANDROID || !A.ANDROID.inviaFtp) { A.avviso('L\'invio alla macchina si fa dall\'app Android (APK)'); return; }
     if (!I.ftpHost) { A.avviso('Scrivi prima l\'indirizzo della macchina in Impostazioni'); A.vai('impostazioni'); return; }
+    const iso = L.iso && !L.modificato ? L.iso : (!L.ling || L.ling === 'iso' ? L.righe : null), q = iso ? O.prontoMacchina(iso.join('\n'), { modo: L.tipo === 'tornio' ? 'tornio' : L.tipo ? 'fresa' : 'auto', imp: I, tab: A.tabellaUt() }) : null;
+    if (q && q.stato === 'errore' && !(await A.conferma('Il programma ha degli errori', q.voci.filter(x => x.stato === 'errore').map(x => x.t + ': ' + x.v).join('. ') + '. Mandarlo lo stesso alla macchina?', 'Manda lo stesso', true))) return;
     let password = String(I.ftpPassword || '');
     if (I.ftpChiedi) {
       password = await A.chiedi('Password della macchina', { password: true, nota: 'Utente ' + (I.ftpUtente || '(nessuno)') + ' su ' + I.ftpHost + '. Non viene salvata.' });
@@ -122,6 +123,11 @@
           A.param.sim = { testo: isoOk.join('\n'), modo: L.tipo === 'tornio' ? 'tornio' : L.tipo ? 'fresa' : 'auto', titolo: L.nome }; A.vai('simula');
         } }),
         bMod]));
+      m.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul sec', id: 'l-pronto', html: A.icona('tolleranza') + 'Pronto per la macchina?', onclick: () => {
+        const iso = L.iso && !L.modificato ? L.iso : (!L.ling || L.ling === 'iso' ? L.righe : null);
+        if (!iso) { A.avviso('Il controllo legge solo il programma ISO'); return; }
+        const testo = iso.join('\n'); A.param.pronto = { testo, modo: L.tipo === 'tornio' ? 'tornio' : L.tipo ? 'fresa' : 'auto', fatti: A.param.pronto && A.param.pronto.testo === testo ? A.param.pronto.fatti : {} }; A.vai('pronto');
+      } })]));
       m.appendChild(el('div', { class: 'pulsanti' }, [
         el('button', { class: 'pul sec', html: A.icona('salva') + 'File .nc', onclick: () => A.scarica(nomeFile(L), L.righe.join('\r\n') + '\r\n') }),
         el('button', { class: 'pul sec', html: A.icona('salvati') + 'Salva in...', onclick: () => A.salvaIn(nomeFile(L), L.righe.join('\r\n') + '\r\n') })]));

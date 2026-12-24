@@ -57,6 +57,7 @@
   /** Numero da leggere: virgola della lingua, senza il punto delle migliaia (in officina 22.932 si legge 22,932). */
   function fmt(x, dec) {
     if (x === null || x === undefined || !isFinite(x)) return '—';
+    if (Math.abs(x) >= 1e12) return '—';   // nessuna misura o costo vero e cosi grande: una virgola dimenticata
     return Number(x).toLocaleString(window.Lingua ? window.Lingua.locale() : 'it-IT', { minimumFractionDigits: 0, maximumFractionDigits: dec == null ? 2 : dec, useGrouping: false });
   }
   const arrot = (x, d) => Math.round(x * Math.pow(10, d)) / Math.pow(10, d);
@@ -112,8 +113,11 @@
     for (let i = 0; i < testo.length; i++) { h ^= testo.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
     return h.toString(16).padStart(8, '0');
   }
-  let mem = {};
-  try { mem = JSON.parse(localStorage.getItem(CHIAVE) || '{}') || {}; } catch (e) { mem = {}; }
+  let mem = {}, guasto = null;   // guasto: 'rovinati' = i dati non si leggono; 'persi' = spariti ma c'e una copia automatica (schermi_fiducia.js)
+  try { mem = JSON.parse(localStorage.getItem(CHIAVE) || '{}') || {}; } catch (e) {
+    mem = {}; guasto = 'rovinati';
+    try { localStorage.setItem(CHIAVE + '-rovinati', localStorage.getItem(CHIAVE)); } catch (x) { /* senza spazio: resta la copia automatica */ }   // non si butta: si potrebbe ancora recuperare
+  }
   // valori della versione 1 (calcolatori): si tengono
   try { const v1 = JSON.parse(localStorage.getItem('hich-officina-v1') || 'null'); if (v1 && !mem.valori && v1.valori) mem.valori = v1.valori; } catch (e) { /* niente */ }
   mem = migra(mem);
@@ -301,7 +305,7 @@
     scarica(nome, testo);
   }
 
-  /** Condivide un file vero (Drive, posta...). */
+  /** Condivide un file vero (archivio in rete, posta...). */
   async function condividiFile(nome, testo, tipo) {
     if (ANDROID && ANDROID.condividiFile) { try { ANDROID.condividiFile(nome, testo, tipo || 'text/plain'); return; } catch (e) { /* sotto */ } }
     try {
@@ -362,6 +366,7 @@
     return {
       metti: (id, dato) => tx('readwrite', st => st.put(dato, id)).catch(() => { localStorage.setItem(ls(id), dato); }),
       prendi: id => tx('readonly', st => st.get(id)).then(v => v || localStorage.getItem(ls(id))).catch(() => { try { return localStorage.getItem(ls(id)); } catch (e) { return null; } }),
+      chiavi: () => tx('readonly', st => st.getAllKeys()).then(L => L.map(String)).catch(() => []),
       togli: id => tx('readwrite', st => st.delete(id)).catch(() => { try { localStorage.removeItem(ls(id)); } catch (e) { /* niente */ } })
     };
   })();
@@ -521,7 +526,7 @@
     condividiBin,
     O, $, el, esc, tx, fmt, arrot, icona, mem, salva, sezione, imp, IMPOSTAZIONI_SERIE, applicaTema, materiali, materiale, sceltaMateriali,
     avviso, modulo, passoRighe, numeri, ANDROID, misuratore, griglia, info, vuoto, copia, scarica, scaricaBin, condividi, condividiFile, salvaIn, stampa, scegliTesto, Foto, riduciFoto, pulsantiFoto, schermoPieno, ruotaSchermo, campoNum, chiudiTastierino, mailSegnalazione,
-    schermi: {}, param: {}, VERSIONE: '2.73.1'
+    guasto, schermi: {}, param: {}, VERSIONE: '2.74.0'
   };
   window.App = App;
 
@@ -529,9 +534,9 @@
   // quale voce della barra in basso e "accesa" per ogni schermata
   // 2.47.0: uno schema solo, la barra ha gli stessi gruppi della home
   const VOCI_BARRA = { 'g-disegna': ['g-disegna', 'lavoro', 'cad', 'disegno', 'dalDisegno', 'ciclo', 'programma', 'macro', 'macroModifica'],
-    'g-controlla': ['g-controlla', 'apri', 'riparti', 'serie', 'trasforma', 'listato', 'simula', 'salvati', 'galleria', 'spiega', 'codici'],
+    'g-controlla': ['g-controlla', 'apri', 'riparti', 'serie', 'trasforma', 'listato', 'pronto', 'simula', 'salvati', 'galleria', 'spiega', 'codici'],
     'g-calcola': ['g-calcola', 'calcoli', 'correttore', 'costo', 'rimedi', 'tolleranze', 'tabelle', 'angolo', 'misure', 'materiali', 'materiale', 'materialiImporta'],
-    'g-archivio': ['g-archivio', 'pezzi', 'pezzo', 'contapezzi', 'tabellaUtensili', 'utensile', 'utensili', 'preferiti', 'foglio', 'guida', 'note', 'ripristino', 'scambio'] };
+    'g-archivio': ['g-archivio', 'pezzi', 'pezzo', 'contapezzi', 'tabellaUtensili', 'utensile', 'utensili', 'preferiti', 'foglio', 'guida', 'note', 'ripristino', 'copie', 'verifica', 'scambio'] };
   function voceBarra(id) { if (id === 'home') return 'home'; for (const k of Object.keys(VOCI_BARRA)) if (VOCI_BARRA[k].includes(id)) return k; return ''; }
   // 2.47.0: durante la simulazione lo schermo resta acceso (il telefono non si spegne mentre si guarda il percorso).
   // Nell'APK lo fa il ponte Android; nel browser il blocco dello schermo, se c'e. Fuori dalla simulazione torna normale.
@@ -547,6 +552,15 @@
   }
   // il blocco del browser si perde quando l'app va in background: si riprende al ritorno
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && accesoOra && !(window.Android && window.Android.schermoAcceso)) { accesoOra = false; schermoAcceso(true); } });
+  // titolo troppo lungo (certe lingue hanno parole lunghe): si rimpicciolisce finche sta intero in due righe, senza spezzare le parole
+  function adattaTitolo() {
+    const h = $('titolo'); if (!h) return;
+    h.style.fontSize = ''; h.style.overflowWrap = 'normal';
+    const lungo = () => h.scrollWidth > h.clientWidth + 1 || h.scrollHeight > h.clientHeight + 2;
+    for (let px = Math.floor(parseFloat(getComputedStyle(h).fontSize)); px >= 11 && lungo(); px--) h.style.fontSize = px + 'px';
+    h.style.overflowWrap = '';
+  }
+  window.addEventListener('resize', adattaTitolo);
   function mostra() {
     chiudiTastierino();
     document.querySelectorAll('.velo, .cerca-globale').forEach(v => { if (v._annulla) v._annulla(); else v.remove(); });   // niente finestre rimaste sopra un'altra schermata
@@ -556,7 +570,7 @@
     const s = App.schermi[id];
     attuale = id;
     document.body.classList.toggle('home', id === 'home');
-    $('titolo').textContent = s.titolo || 'Hich-Officina';
+    $('titolo').textContent = s.titolo || 'Hich-Officina'; requestAnimationFrame(adattaTitolo);   // dopo la traduzione
     const ind = $('b-indietro');
     ind.hidden = id === 'home';
     const azioni = $('azioni'); azioni.innerHTML = '';
@@ -572,7 +586,7 @@
     document.querySelectorAll('#barra button').forEach(b => { const on = b.dataset.vai === voce; b.classList.toggle('attiva', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     $('b-imp').classList.toggle('attiva', id === 'impostazioni');
     // schermate usate di recente (per la home)
-    if (!['home', 'preferiti', 'impostazioni', 'listato', 'simula', 'foglio', 'ripristino', 'macroModifica', 'materiale', 'utensile', 'pezzo', 'misure', 'materialiImporta'].includes(id)) {
+    if (!['home', 'preferiti', 'impostazioni', 'listato', 'simula', 'foglio', 'ripristino', 'copie', 'verifica', 'pronto', 'macroModifica', 'materiale', 'utensile', 'pezzo', 'misure', 'materialiImporta'].includes(id)) {
       const R = mem.recenti = (mem.recenti || []).filter(x => x !== id); R.unshift(id); if (R.length > 5) R.length = 5; salva();
     }
     const main = $('schermo'); main.innerHTML = '';
@@ -720,7 +734,7 @@
         el('div', { class: 'pulsanti', style: 'margin:8px 0 0' }, [el('button', { class: 'pul', style: 'padding:9px', testo: 'Fai la copia', onclick: () => App.copiaSicurezza && App.copiaSicurezza() }),
           el('button', { class: 'pul sec', style: 'padding:9px', testo: 'Tra 3 giorni', onclick: () => { mem.promemoriaFino = new Date(Date.now() + 3 * 86400000).toISOString(); salva(); promemoria.remove(); } })])])]) : null;
       const recBox = rec.length ? el('div', { class: 'recenti' }, [el('div', { class: 'sez', style: 'margin:0 2px 6px', testo: 'Usati di recente' }), el('div', { class: 'chips' }, rec.map(v => el('button', { class: 'chip', testo: v[2], onclick: () => App.vai(v[0]) })))]) : null;
-      m.append(...[el('div', { class: 'ctrl cerca-home' }, [el('span', { html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>' }), cerca]), promemoria, recBox, risultati, menu].filter(Boolean));   // senza i null: append(null) scrive la parola "null"
+      m.append(...[el('div', { class: 'ctrl cerca-home' }, [el('span', { html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>' }), cerca]), App.avvisoGuasto ? App.avvisoGuasto() : null, promemoria, recBox, risultati, menu].filter(Boolean));   // senza i null: append(null) scrive la parola "null"
       cerca.addEventListener('input', () => {
         const q = cerca.value.trim();
         const L = App.cerca ? App.cerca(q) : [];
@@ -757,7 +771,7 @@
 
   // ----- avvio (dopo che tutti gli script hanno registrato le schermate) -----
   document.addEventListener('DOMContentLoaded', () => {
-    if (window.Lingua) { window.Lingua.imposta(imp().lingua); O.traduci = s => window.Lingua.t(s); }   // prima di disegnare: la pagina nasce nella lingua scelta (anche i commenti dei programmi)
+    if (window.Lingua) { window.Lingua.imposta(imp().lingua); O.traduci = s => window.Lingua.commento(s); }   // prima di disegnare: la pagina nasce nella lingua scelta (anche i commenti dei programmi)
     applicaTema();
     document.querySelectorAll('[data-ic]').forEach(s => { s.outerHTML = icona(s.dataset.ic); });
     $('b-indietro').innerHTML = icona('indietro');

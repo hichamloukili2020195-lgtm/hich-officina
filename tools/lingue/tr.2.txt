@@ -1,0 +1,374 @@
+#50
+Uygulama günde bir tane alır: geri dönebilmek için
+Bilinen değerlerle karşılaştırılan hesaplar
+Veriler
+Kesme hızı ve ilerlemeleri değiştir
+Takımlar, makrolar ve malzemeler (Hich-CAM için de)
+Kullanım, sorumluluk ve veriler
+Neyin çalışmadığını yaz: e-posta sürüm ve ekran bilgisiyle gider
+Verilerimi dışa aktar
+Hich-Officina {}.{} · internetsiz de çalışır. Veriler bu telefonda kalır. Kesme değerleri başlangıç içindir: çalışmadan önce programları her zaman kontrol et.
+Simüle et
+#51
+Düzenle
+Makine için hazır mı?
+Ham X
+Ham Y
+Gerçek x{}
+Takımlar
+Program kontrolü
+İşlemler
+T{} frezeleme
+Son
+#52
+{*} noktasına kadar düz keser
+{*}, ilerleme {} mm/dak
+Tabloyu paylaş
+1 program
+{} fotoğraf
+Yeni parça
+Eşleşen parça yok.
+Tolerans
+Parça başına süre
+yükleme ve boşaltma dahil
+#53
+Kalınlık
+{*}, alt sapma
+{*}, somun diş dibi
+Ham parça çapı
+Programı oluştur
+Ekranı döndür
+Yay
+Silindir Ø{} boy {}
+Dikdörtgen {} sil
+Daire {} sil
+#54
+Uzunluk X
+Genişlik Y
+Delikler {}
+Cep {}
+Bunlar ISO kontrollerin en yaygın anlamlarıdır: her tezgahta kendi kılavuzu geçerlidir. İlk sefer her zaman boşta dene.
+{} adımda parçadan programa: ham parça, şekil, işlemler, program
+Serbest freze CAD
+Parmakla profiller, delikler, cepler ve kanallar; program ve simülasyon
+Profil çiz (torna)
+Serbest torna CAD
+#55
+Parmakla ekranda, parçanın {}D görünümüyle
+Resmin fotoğrafı: okunan ve onaylanan ölçüler parça ve program olur
+İş akışı
+Parçadan (veya resim ölçülerinden) tam işlemeye
+Elle ISO programı
+Önizlemeli frezeleme, delme ve tornalama
+Hazır modeller ve parametreli kişisel makrolar
+Programı kontrol et ve simüle et
+Ekran fotoğrafından, dosyadan veya yapıştırarak: hatalar, yol, süre
+Programın ortasından devam et
+#56
+Takım kırıldı veya tezgah durdu: takım, devir, sıfır ve yaklaşma hazır
+Bir parçadan tüm tablaya: ızgara veya birden çok sıfır, takım başına tek değişim
+Aynala, taşı, döndür, devir ve ilerleme %, takım numarası, N satırları
+Bu telefonda saklanan programlar
+Örnekler
+Açıp değiştirebileceğin örnek programlar
+Her kodun ne yaptığı, freze ve torna, simüle edilecek örnekle
+Takım ve malzemeye göre devir ve ilerleme, dişler, ağırlık...
+Bulunan ölçüden tezgaha yazılacak değere, X Z D H ve koniklik
+Malzeme, süre, hazırlık ve adede göre fiyat
+#57
+Titreşim, çapak, pürüzlülük, kırılan uç ve kılavuzlar: nedenler ve ne denenmeli
+ISO {}: delikler, miller, boşluk ve sıkılık
+Tablolar ve dişler
+Dişler, toleranslar, pürüzlülük, inç
+Eğik bir kenarı ölç ve frezeyi bul ({}°, {}°...)
+Malzemeye göre kesme hızı ve ilerleme
+Bağlama kağıdı, notlar, fotoğraflar ve ölçü kontrolü
+Parça ve ağız sayacı
+Serinin parçalarını sayar ve ağzın ne zaman değişeceğini bildirir
+Takımların: T numarası, çap, boy, ağız sayısı
+#58
+Yıldızla işaretlediğin ekranlar
+Her işlev birkaç adımda, PDF olarak yazdırılabilir
+CNC hesapları ve programları
+Ara: M{}, H{} {}, {}, G{}, T{}...
+Kesme hızı ve ilerlemenin hızlı hesabı
+Kesme hızı ve ilerleme
+Tam hesaplayıcıyı aç
+Tam
+Yaygın çaplar
+Ağız sayısı
+#59
+ilerleme mm/dak
+Başlangıç değerleri: tezgaha ve bağlamaya göre ayarla.
+Yönlendirmeli iş, CAD, program
+Simüle et, devam et, kayıtlılar, G ve M kodları
+Devir, toleranslar, düzeltmeler, çözümler
+Parçalar, takımlar, favoriler, kılavuz
+Geçme
+H{}/g{} hassas boşluklu
+H{}/h{} kayar
+H{}/f{} döner
+#60
+H{}/f{} geniş döner
+H{}/js{} ara geçme
+H{}/k{} ara geçme (sıkı)
+H{}/m{} hafif çakma
+H{}/n{} çakma
+H{}/p{} pres
+H{}/r{} sıkı pres
+H{}/s{} ısıtarak
+H{}/d{} çok boşluklu
+Delik ve mil seç
+#61
+Delik sınıfı
+Mil sınıfı
+Başka sınıf
+IT{} ile IT{} arası her kalite, örn. H{}, h{}, D{}: bu geçerlidir
+Alınan ölçü
+deliğin veya yukarıda yazılan sınıfın
+Deliğin tolerans alanı
+Delik {*}
+Mil g{}
+Boşluk
+#62
+Tolerans bölgeleri
+Boşluklu geçme için H{}/g{} veya benzerleri kullanılır.
+Sıra
+Yol önizlemesi
+Parça görünümü: mavi kesme, kesikli hızlı.
+Strateji
+Yüzey frezeleme
+Dış kontur
+Serbest profil (G{}/G{})
+Helis dairesel cep
+#63
+Freze ile diş
+Takım tablosundan
+— tablodan seç —
+Karbür freze kaba
+Karbür freze finiş
+Parça uzunluğu X
+Parça genişliği Y
+Alınacak pay
+Kesme verileri ve program
+malzemeden gelir, değiştirilebilir
+#64
+Diş başına ilerleme fz
+Paso derinliği ap
+Takım numarası T
+Program numarası O
+İş mili devri S
+Kademe başına {} paso, yanal adım {} mm. Sıfır sol alt köşede.
+ISO programı oluştur
+Sıraya ekle
+kılavuz için nominal
+silindirik kısım
+#65
+Uç konisini ekle
+Deliklerin konumu
+X adımı
+Y adımı
+Koordinatlar, her satıra bir tane: X Y
+Çevrim
+Otomatik
+G{} delme
+G{} beklemeli
+G{} gagalamalı
+#66
+G{} talaş kırma
+G{} kılavuz çekme
+G{} raybalama
+G{} delik işleme
+Gagalama Q
+Devir başına ilerleme
+{} delik, {*}, R düzlemi {}, başlangıç düzlemine dönüş (G98).
+{} delik {*}
+Tam delik
+Yarım parça kesiti: mavi kesme, kesikli hızlı.
+#67
+Dış kaba
+Serbest dış profil
+İç kaba
+Alın tornalama
+Kanal
+Kesme (ayırma)
+Eksende delme
+Dış diş
+İç diş
+Ham çap
+#68
+Bitmiş çap
+Z{} den uzunluk
+Paso (yarıçapta)
+X payı (çap)
+Z payı
+Finiş pasosu
+Finiş ilerlemesi
+Uçta pah {}°
+Tezgahın sabit çevrimi
+boş = ayarlar
+#69
+Çalışma çapında devir
+Devir ayarlardaki en yüksek değerle sınırlandı: gerçek Vc daha düşük.
+{} kaba paso.
+Uç radyüsü telafisi yok: pah ve konilerde ölçü radyüs kadar kayık çıkar.
+F{} mm/dev
+en çok {} dev/dak
+Sıra önizlemesi
+İşlem yok.
+Frezeleme veya Delme içinde bas
+; Delme içinde ayrıca var
+#70
+(punta, matkap, pah, kılavuz veya rayba).
+Atölye sırası: yüzey, punta, uçlu matkaplar, delme, havşa, freze ile delik, rayba, giriş pahı ve kılavuz, pahlar, profiller. Aynı takım arka arkaya gelirse değişim yapılmaz; ön deliğinden önce kılavuz veya rayba kabul edilmez.
+Modeller
+Kişisel makro yok.
+Kendininkini oluştur veya bir modelden başla.
+Özel makro oluştur
+Makro şununla çağrılır:
+ve alt program numarası; verilen her harf değişken olarak gelir: A=#{} B=#{} C=#{} I=#{} J=#{} K=#{} D=#{} E=#{} F=#{} H=#{} M=#{} Q=#{} R=#{} S=#{} T=#{} U=#{} V=#{} W=#{} X=#{} Y=#{} Z=#{}. Tezgahında değişkenli makro olduğunu kontrol et.
+Derin delme
+O{} · Tam geri çekilme ve talaş boşaltma ile gagalamalı delme, ilerleme derinlikle azalır.
+#71
+Dairesel cep
+O{} · Merkezden kenara daire spirali ile yuvarlak cep, Z pasolarıyla.
+Delik merkezleme
+O{} · Prob ile delik merkezini bulur: X+ X- Y+ Y- dokunur ve merkezi seçilen sıfıra yazar.
+Güvenli takım değiştirme
+O{} · Z yukarı çıkar, iş mili ve soğutmayı durdurur, takımı değiştirir ve boy telafisini çağırır.
+Koşullu duraklama
+O{} · Her N parçada programı durdurur (ölçü kontrolü veya uç değişimi), seçilen değişkende sayar.
+Pasolu kanal
+O{} · Bulunulan noktadan X yönünde düz kanal, gidiş dönüş Z pasolarıyla.
+#72
+Prob ile ölçme
+Bulunulan X Y noktasında Z yönünde dokunur, ölçü ve toleransla karşılaştırır, hatayı seçilen değişkene yazar.
+Sayaçlı seri parçalar
+Tüm parti için parça programını tekrarlar, parça değişimi için durur ve seçilen değişkende sayar.
+Birden çok sıfırda parça ızgarası
+O{} · Aynı programı bağlı birden çok parçada çalıştırır, G{} den başlayarak sıfır başına bir parça.
+Makro oluşturma
+Makro adı
+Alt program numarası
+Çağrının O ve P değeri
+#73
+Parametreler
+Harf
+Harf {}
+Açıklama {}
+Değer {}
+Parametreyi kaldır
+Parametre ekle
+Alt program
+Alt programın satırları (O satırı olmadan)
+Çağrı
+#74
+Bu değerlerle simüle et
+Önizleme
+Makroyu kaydet
+{} satır
+Alt programın satırları
+Blok yüzey frezeleme
+Alüminyum, yüzey frezesi D{}
+Parça konturu
+C{}, freze D{}, finişli
+AISI {}, freze D{}, rampa {}°
+#75
+Örnek Yeni ISO programı içinde açılır: ölçüleri değiştir ve programı oluştur.
+Flanş: çember üzerinde 6 delik
+Karbür matkap D9, otomatik çevrim
+Rayba, G85 çevrimi
+Uçlu matkapla derin delik
+Uçlu matkap D25
+Pahlı mil
+Kaba ve finiş D{} - D{}
+Diş {*}
+{} pasoda dış diş
+#76
+Burç: delik ve delik işleme
+Delme D{} ve iç D{}
+Boşaltma kanalı
+{} genişliğinde kanal, {} takımla
+Programlar yalnız bu telefonda kalır. Güvende tutmak için Paylaş veya .nc dosyası kullan.
+Vida yuvaları
+Kamalar
+Segmanlar
+Sertlikler
+Malzeme karşılıkları
+#77
+Koniler
+Tezgah dilleri
+Ara: M{}, {}/{}, G {}/{}, Tr {}…
+Diş ara
+Metrik M
+Metrik ince MF
+Boru G (silindirik)
+Boru R / Rc konik
+Trapez Tr
+Profil {}°
+#78
+ISO {}, normal hatve. Ön delik = D - P. Ovalama kılavuzu daha büyük delik ister (D - {} P).
+Nominal Ø
+Ön delik
+Ovalama
+d{} orta
+D{} somun
+d{} vida
+{} ölçü · ölçüler mm · teorik temel değerler: kılavuz veya takım üreticisinin tablosu geçerlidir.
+Havşa ve konik havşa
+Geçiş deliği
+#79
+Dar … geniş
+Düz havşa
+Silindir baş
+yükseklik {}
+Konik havşa 90°
+Kılavuz ön deliği
+Alyan silindir başlı vidalar için pulsuz havşa. Konik havşa teorik çaptır: bununla baş yüzeyle aynı veya hemen altında kalır.
+Vida
+Dar
+Orta
+#80
+Geniş
+Düz havşa Ø
+Konik havşa Ø
+Mil çapı
+Kama yuvası
+Kama
+Mildeki yuva t1
+Göbekteki yuva t2
+Yuva dibinden karşı yüze
+Göbekte, delik artı yuva
+#81
+İzden sonra in
+Mil genişliği N9
+Göbek genişliği JS9
+Sıkı P9
+İzden sonra in: freze yuvanın tüm genişliğini çizene kadar yavaşça in, sıfırla ve bu ölçü kadar in. Yuva genişliğinde ve mile ortalanmış freze için geçerlidir.
+Mil
+t1 mil
+t2 göbek
+Mil üzerinde
+Delik içinde
+#82
+Mil veya delik çapı
+Segman kanalı
+Kanal çapı
+Kanal genişliği
+Yarıçapta derinlik
+Segman kalınlığı
+Normal tip segmanlar. Yükü taşıyan yan yüz keskin köşeli ve eksene dik olmalıdır.
+Kanal Ø
+Genişlik m
+Segman
+#83
+Tol. Ø
+Bildiğin ölçek
+Sertlik değeri
+yaklaşık MPa
+Dönüşümler
+çelikler için yaklaşık
+({} ile {} HRC arası); HB yalnız {} HRC'ye kadar; dayanım yaklaşık {} x HB. Alüminyum, pirinç, döküm veya sertleştirilmiş paslanmaz için geçerli değildir: orada malzeme sertifikası gerekir.
+Ara: C{}, {}, {}, alüminyum...
+Malzeme ara
+Aile

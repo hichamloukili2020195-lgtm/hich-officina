@@ -8,7 +8,8 @@
     if (typeof s === 'number') return s;
     const t = String(s == null ? '' : s).trim().replace(',', '.');
     if (t === '') return NaN;
-    return Number(t);
+    const n = Number(t);
+    return isFinite(n) ? n : NaN;   // 1e400 non e una misura
   }
 
   // ----- materiali -----
@@ -435,6 +436,7 @@
       const fine = l === 'p' ? grado <= 7 : grado <= 8;
       if (fine) sup = -ei + delta;
       else sup = l === 'k' ? 0 : l === 'n' ? (i === 0 ? -4 : 0) : -ei;
+      if (l === 'm' && grado === 6 && d > 250 && d <= 315) sup = -9;   // eccezione scritta nella norma (sarebbe -11)
       inf = sup - it;
     } else {
       return { errore: 'Campi disponibili: fori ' + CAMPI_FORI.join(' ') + ', alberi ' + CAMPI_ALBERI.join(' ') + '.' };

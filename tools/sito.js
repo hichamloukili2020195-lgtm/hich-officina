@@ -58,6 +58,7 @@ const FUNZIONI = [
   ['Mini CAD/CAM per fresa e tornio', 'Disegni col dito, a schermo intero e girando il telefono: profili, fori, tasche, asole, filetti e gole. A ogni disegno dai la lavorazione e l\'app scrive il programma e lo simula.'],
   ['Ciclo di lavoro proposto', 'Dal pezzo, o dalle quote di un disegno, alla lavorazione completa con utensili e dati di taglio.'],
   ['Dati di taglio e tabelle', 'Giri e avanzamenti per utensile e materiale, tolleranze ISO, codici G e M e la tabella dei filetti: metrici, pollici, gas, NPT, trapezi, Whitworth e altri.'],
+  ['In 12 lingue', 'Italiano, inglese, spagnolo, francese, tedesco, turco, russo, arabo, hindi, cinese, giapponese e coreano.'],
   ['Macro, pezzi, attrezzaggio', 'Modelli di macro con simulazione, fogli di attrezzaggio da stampare, foto e controllo delle misure.']
 ];
 const SCHERMATE = [['home', 'Home con i quattro ingressi', 'Home'], ['lavoro', 'Lavoro guidato: la forma a quote', 'Disegna e lavora'], ['listato', 'Programma ISO generato', 'Programma'], ['simulazione', 'Simulazione a pannello con quote e giri', 'Simulazione'],
@@ -68,6 +69,7 @@ const DOMANDE = [
   ['Quanto sono affidabili i valori di taglio?', 'Sono valori di partenza per utensili in metallo duro. Vanno adattati a macchina, fissaggio e utensile, e ogni programma va provato a vuoto. Puoi sostituirli con i tuoi.'],
   ['Posso mandare il programma alla macchina?', 'Con l\'app Android si invia via FTP alla macchina, nella stessa rete. In alternativa copi il programma, lo salvi come file o lo condividi.'],
   ['Per quali macchine fa i programmi?', 'Per fresa a tre assi e tornio, in ISO, con due altri linguaggi di controllo. Nessun linguaggio è stato provato su una macchina vera: prova sempre a vuoto la prima volta.'],
+  ['In quali lingue è?', 'Italiano, inglese, spagnolo, francese, tedesco, turco, russo, arabo, hindi, cinese, giapponese e coreano. All\'inizio segue la lingua del telefono, poi si cambia nelle Impostazioni.'],
   ['Serve installare qualcosa?', 'No: si apre dal browser e si può aggiungere alla schermata Home. Per la lettura delle foto e l\'invio alla macchina serve l\'app Android (APK).']
 ];
 
@@ -167,7 +169,8 @@ function privacyHtml() {
 <h2>Condivisione con terzi</h2>
 <p>L'app non cede e non vende i tuoi dati. L'unico terzo che riceve qualcosa è il fornitore del componente di lettura del testo, con i dati tecnici descritti sopra.</p>
 <h2>Conservazione e cancellazione</h2>
-<p>I dati restano sul telefono finché non li cancelli o non disinstalli l'app: in quel caso si perdono. Non abbiamo copie, quindi non possiamo recuperarli: usa la copia di sicurezza dell'app.</p>
+<p>I dati restano sul telefono finché non li cancelli o non disinstalli l'app. L'app tiene sul telefono anche una copia automatica degli ultimi giorni. Non abbiamo copie, quindi non possiamo recuperarli: usa la copia di sicurezza dell'app.</p>
+<p>Se sul telefono è attivo il backup di Android, il sistema può salvare anche i dati dell'app nel tuo account: è una funzione del telefono, si spegne dalle impostazioni del telefono e l'autore dell'app non vede quei dati.</p>
 <h2>Minori</h2>
 <p>L'app è uno strumento di lavoro e non è rivolta ai bambini.</p>
 <h2>Modifiche</h2>
