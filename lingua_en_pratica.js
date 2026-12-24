@@ -927,6 +927,8 @@
   "{} foro con {*}, piano R{}, ritorno al piano iniziale (G98).": "{} hole with {*}, plane R{}, return to the initial plane (G98).",
   // testi rari: errori, finestre del CAD, righe dei codici
   "fondo {*}": "bottom {*}",
+  // testi rari: errori, finestre del CAD, righe dei codici
+  "giro completo: l'arrivo dell'arco è uguale alla partenza. Se qui volevi un piccolo raccordo, la macchina gira tutto intorno ed entra nel pezzo": "full circle: the arc ends where it starts. If you wanted a small fillet here, the machine goes all the way around and cuts into the part",
   // commenti dei programmi
   "Controllare il programma prima di lavorare": "Check the program before machining",
   "Controllare a vuoto prima di lavorare": "Dry-run before machining",

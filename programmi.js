@@ -75,6 +75,8 @@
     };
     /** Arco G2/G3 nel piano XY (anche elica con z), con I J dal punto di partenza; l'anteprima lo spezza. */
     const arco = (cw, x, y, z, cx, cy, f, extra) => {
+      // un arco minuscolo che coi decimali del programma finisce dove comincia sarebbe un giro completo: si scrive una retta (i cerchi interi hanno proprio lo stesso punto)
+      if ((x !== X || y !== Y) && gc(x) === gc(X) && gc(y) === gc(Y) && Math.hypot(x - X, y - Y) < Math.hypot(X - cx, Y - cy) * 0.5) { const g = 2 * Math.PI, d = Math.atan2(y - cy, x - cx) - Math.atan2(Y - cy, X - cx); if ((((cw ? -d : d) % g) + g) % g < Math.PI) return lav(x, y, z === undefined ? null : z, f); }
       const p = [cw ? 'G2' : 'G3', 'X' + gc(x), 'Y' + gc(y)];
       if (z !== null && z !== undefined && z !== Z) p.push('Z' + gc(z));
       p.push('I' + gc(cx - X), 'J' + gc(cy - Y));
@@ -399,7 +401,9 @@
         fitti.forEach(p => { if (serve(p[0], p[1])) cor.push(p); else { if (cor.length > 1) out.push(cor); cor = []; } }); if (cor.length > 1) out.push(cor);
         return out;
       };
-      const giriPulizia = percorsi.map(semplifica).flatMap(soloDoveServe).map(semplifica).filter(q => q.length > 1);
+      // un giro di pochi centesimi (la fresa ci sta appena, in un punto solo) sarebbe un tuffo inutile: li passano la finitura o la fresa piccola
+      const lungo = q => q.reduce((a, p, i) => a + (i ? Math.hypot(p[0] - q[i - 1][0], p[1] - q[i - 1][1]) : 0), 0);
+      const giriPulizia = percorsi.map(semplifica).flatMap(soloDoveServe).map(semplifica).filter(q => q.length > 1 && lungo(q) > 0.05);
       testa();
       avvicina((giriPulizia[0] || [[righe[0].iv[0][0], righe[0].y]])[0][0], (giriPulizia[0] || [[righe[0].iv[0][0], righe[0].y]])[0][1]);
       let zPrima = 0;

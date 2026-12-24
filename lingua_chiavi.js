@@ -4715,5 +4715,6 @@ Lingua.chiavi([
 "(fondo {*})",
 "(piano R {*})",
 "{} foro con {*}, piano R{}, ritorno al piano iniziale (G98).",
-"fondo {*}"
+"fondo {*}",
+"giro completo: l'arrivo dell'arco è uguale alla partenza. Se qui volevi un piccolo raccordo, la macchina gira tutto intorno ed entra nel pezzo"
 ]);

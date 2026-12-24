@@ -4715,5 +4715,6 @@ Lingua.registraLista('fr', [
 "(fond {*})",
 "(plan R {*})",
 "{} trou avec {*}, plan R{}, retour au plan initial (G98).",
-"fond {*}"
+"fond {*}",
+"tour complet : l'arrivée de l'arc est égale au départ. Si tu voulais ici un petit congé, la machine fait tout le tour et entre dans la pièce"
 ]);

@@ -863,6 +863,23 @@
     return out;
   }
 
+  /**
+   * Cerchi interi in mezzo a un contorno con compensazione (almeno altri 4 movimenti nel piano): quasi sempre un raccordo cosi piccolo che
+   * coi decimali arrivo e partenza sono uguali. Un cerchio vero (entrata, giro, uscita) non si segnala. Ritorna le righe.
+   */
+  function giriSospetti(segmenti) {
+    const out = new Set(); let tratti = [];   // un tratto = i segmenti di fila della stessa riga, dentro la stessa compensazione
+    const chiudi = () => { const lin = tratti.filter(t => !t.giro && t.xy); tratti.forEach(t => { if (t.giro && lin.length >= 4) out.add(t.riga); }); tratti = []; };
+    for (const q of segmenti) {
+      if (!q.comp) { chiudi(); continue; }
+      if (q.rapido) continue;
+      let t = tratti[tratti.length - 1]; if (!t || t.riga !== q.riga || t.giro) tratti.push(t = { riga: q.riga, x: q.x0, y: q.y0, z: q.z0, l: 0, xy: false, giro: false });
+      t.l += Math.hypot(q.x - q.x0, q.y - q.y0); if (t.l > 1e-6) t.xy = true;
+      t.giro = t.l > 1e-3 && Math.abs(q.x - t.x) < 1e-6 && Math.abs(q.y - t.y) < 1e-6 && Math.abs(q.z - t.z) < 1e-6;
+    }
+    chiudi(); return [...out];
+  }
+
   /** Controllo del programma: esecuzione piu i controlli sul testo. Ritorna il risultato di esegui con le segnalazioni. */
   function controlla(testo, opz) {
     const r = esegui(testo, opz);
@@ -881,6 +898,7 @@
       }
     });
     if (!fine && righe.some(l => pulisci(l).testo)) metti(righe.length - 1, 'avviso', 'manca la fine del programma (M30 o M2)');
+    giriSospetti(r.segmenti).forEach(i => metti(i, 'avviso', 'giro completo: l\'arrivo dell\'arco è uguale alla partenza. Se qui volevi un piccolo raccordo, la macchina gira tutto intorno ed entra nel pezzo'));
     S.sort((a, b) => (a.livello === b.livello ? 0 : a.livello === 'errore' ? -1 : 1) || a.riga - b.riga);
     return r;
   }

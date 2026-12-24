@@ -4715,5 +4715,6 @@ Lingua.registraLista('tr', [
 "(dip {*})",
 "(R düzlemi {*})",
 "{} delik, {*} ile, R{} düzlemi, başlangıç düzlemine dönüş (G98).",
-"dip {*}"
+"dip {*}",
+"tam tur: yayın bitişi başlangıcıyla aynı. Burada küçük bir radyus istediysen makine tüm çevreyi döner ve parçaya girer"
 ]);
