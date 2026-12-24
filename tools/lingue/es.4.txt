@@ -1,0 +1,429 @@
+#125
+La viruta no sale
+Usa el ciclo con picoteo (G83) con picoteo igual a un diámetro, menos si el agujero es profundo.
+Avance equivocado
+Demasiado bajo roza y chirría, demasiado alto rompe: parte del valor de tabla.
+Giro demasiado alto
+Baja la velocidad de corte si las esquinas de la broca están azules o redondas.
+Refrigerante que no llega al fondo
+Dirige el chorro al agujero o usa la broca con refrigeración interior.
+Salida en una superficie inclinada
+Reduce a la mitad el avance antes de la salida.
+#126
+El macho se rompe
+Taladro previo demasiado pequeño
+Mira la tabla de roscas: para pasos gruesos el taladro previo es aproximadamente diámetro menos paso. Unas centésimas más salvan el macho.
+Toca el fondo del agujero
+Deja al menos 3 pasos libres bajo la rosca útil.
+Viruta que se atasca
+Agujero ciego: macho helicoidal. Agujero pasante: macho con entrada corregida, que empuja la viruta hacia delante.
+Avance distinto del paso
+El avance debe ser paso por giro: con M8x1,25 a 500 rpm son 625 mm/min.
+Poca lubricación
+#127
+Usa aceite de roscar, sobre todo en inox, y baja el giro.
+Rosca que no pasa el calibre
+Rosca exterior dura
+Quita unas centésimas con el corrector X y repasa: 0,05 mm cada vez.
+Rosca interior estrecha
+Con la barra corrige la X en más. Con el macho mira el desgaste y la clase de tolerancia escrita en el mango.
+Rosca con macho ancha
+El macho trabaja descentrado: comprueba alineación y portamachos, y usa el roscado rígido.
+Diámetro antes de la rosca equivocado
+El exterior se tornea unos 0,1 mm por debajo del nominal.
+#128
+Rebaba en la cresta
+Repasa el acabado del diámetro después de la rosca o quita la rebaba con un cepillo.
+Rosca en el torno desgarrada
+Pasadas demasiado profundas al final
+Las pasadas deben bajar: las últimas de 0,05 mm, luego una en vacío.
+Plaquita fuera de centro
+Lleva el filo exactamente a la altura del eje.
+Entrada recta con paso grande
+Por encima de paso 1,5 entra por el flanco (ángulo 29-30 grados en el ciclo G76).
+Velocidad demasiado baja
+#129
+Con metal duro sube el giro, sin pasar el avance máximo de la máquina.
+Falta la ranura de salida
+Prevé una ranura de al menos 2 pasos al final de la rosca.
+El cilindro sale cónico
+La pieza flecta
+Más gruesa en la punta: usa el contrapunto o divide el acabado en dos pasadas ligeras.
+Contrapunto desalineado
+Comprueba con una barra rectificada y el comparador, luego corrige el desplazamiento.
+Herramienta que se gasta en la pasada
+En piezas largas baja la velocidad de corte o cambia la plaquita antes del acabado.
+#130
+Error constante
+Si es siempre igual, corrige la X final de la pasada en el programa: el cálculo está en Corrector de desgaste.
+La medida cambia durante la serie
+Máquina todavía fría
+Haz girar el husillo 10-15 minutos antes de la primera medida.
+Desgaste de la plaquita
+Mide cada 5-10 piezas y corrige por centésimas. Anota tras cuántas piezas cambias el filo.
+Pieza medida caliente
+Un Ø50 de acero a 40 grados mide unos 0,012 mm más que a 20 grados: déjalo enfriar.
+Virutas bajo la pieza
+#131
+Limpia garras y tope en cada pieza.
+Presión de las garras que cambia
+Comprueba la presión y que la pieza apoye siempre en el tope.
+Tronzado: hoja rota o tetón
+Hoja fuera de centro
+Ponla en centro como mucho a 0,1 mm: más baja deja el tetón, más alta roza.
+Avance alto cerca del centro
+Por debajo de 5 mm de diámetro reduce el avance a la mitad y limita el giro con G50.
+Hoja con demasiado voladizo
+Saca la hoja solo lo necesario: medio diámetro más 2 mm.
+#132
+Tronzado lejos del plato
+Tronza lo más cerca posible de las garras, nunca con el contrapunto empujando.
+Viruta que no sale
+Refrigerante abundante dentro de la ranura y picoteo en diámetros grandes.
+Pared fresada inclinada o fuera de cota
+La fresa flecta
+Acorta el voladizo y haz una segunda pasada de acabado a la misma cota.
+Demasiado sobremetal en acabado
+Deja 0,1-0,2 mm iguales en toda la altura.
+Radio de la fresa distinto del escrito
+#133
+Mide la fresa: una reafilada es más pequeña. Corrige el valor D.
+Cabezal o mordaza fuera de escuadra
+Comprueba con el comparador el cabezal en X e Y y la mordaza fija.
+Pieza delgada ovalada o deformada
+Garras demasiado apretadas
+Baja la presión para el acabado y usa garras blandas torneadas al diámetro de la pieza.
+Tubo delgado
+Usa un anillo partido o un tapón interior para repartir la fuerza.
+Tensiones en el material
+Desbasta todo, afloja, vuelve a apretar suave y luego acaba.
+#134
+Pieza levantada en la mordaza
+Golpea la pieza sobre las paralelas tras apretar y comprueba que no se muevan.
+Piezas hechas
++1 pieza
+Quitar una pieza
+Piezas por hacer
+Horario de trabajo
+vacío = día y noche
+Días de trabajo
+De lunes a viernes
+#135
+De lunes a sábado
+Todos los días
+Usar el ritmo real
+Duración de los filos
+Ninguna herramienta: añade las que se gastan antes.
+T1 desbaste
+Dura
+piezas por filo
+piezas
+Poner a cero las piezas
+#136
+Cada día que usas la app se guarda sola una copia de los datos: quedan las últimas {}. Sirven si borras algo por error. Están en este teléfono: si lo pierdes o quitas la app también se pierden, así que haz también la copia de seguridad en un archivo.
+Hacer una copia ahora
+Copia en un archivo
+Copia del {*}
+{} programas, {} piezas, {} herramientas, {} macros, {} trabajos
+La app repite ahora, en este teléfono, cálculos de resultado conocido (tablas de las normas y fórmulas) y los compara. Antes de cada versión pasa también miles de pruebas automáticas sobre programas, planos y simulación.
+Los {} cálculos de prueba cuadran
+Cálculo
+Correcto
+Giro con Vc 100 m/min y Ø10
+#137
+Vc con 1000 rpm y Ø50
+Avance con Ø10, Vc 180, 3 filos, fz 0,04
+Ra teórica con f 0,2 y radio 0,8
+{*}, paso grueso
+{*}, taladro previo
+{*}, diámetro medio
+Semiángulo del cono 30/20 largo 40
+Barra de senos de 100 a 30°
+Hipotenusa con catetos 3 y 4
+Hexágono de 24, redondo mínimo
+#138
+Peso de un redondo Ø50 largo 200 de acero
+Dilatación de 100 mm de acero por 15 °C
+Longitud de corte del programa de prueba
+Punto más bajo del programa de prueba
+El medio círculo llega hasta X
+Rápido dentro de la pieza señalado como error (1 = sí)
+Datos en este teléfono
+Memoria
+Funciona
+Espacio usado
+#139
+Última copia automática
+Última copia en archivo
+nunca
+Versión
+El control dice que los cálculos son correctos, no que un programa vaya bien para tu máquina: eso solo se ve en simulación y con la prueba en vacío.
+El programa está bien: queda por revisar la máquina
+Ningún error
+Giro más alto
+Recorrido X
+Recorrido Y
+#140
+Recorrido Z
+Punto más bajo
+Cero pieza
+no está en la tabla de herramientas
+Por revisar en la máquina
+Pieza apretada, apoyada y sin virutas debajo; mordaza y bridas fuera del recorrido
+X0, Y0 y Z0 tomados en la pieza, como en el plano
+Herramientas montadas en su sitio y correctores medidos
+Prueba en vacío, sin la pieza o con Z levantado
+Primera pieza en bloque a bloque, rápidos bajos y mano en la parada
+#141
+Puerta cerrada y refrigerante dirigido
+{} de {} revisados
+Si escribes los recorridos de tu máquina, la app comprueba también que el programa quepa.
+Escribir los recorridos
+El resumen lee solo el programa: mordaza, bridas y portaherramientas se revisan a ojo y con la prueba en vacío.
+Dibuja el perfil
+Dibujo
+Pieza {}D
+Dibujo del perfil: toca para poner los puntos
+Toca: puntos y líneas
+#142
+A mano alzada
+↶ Deshacer
+↷ Rehacer
+Borrar todo
+{} puntos
+largo {}
+Toca en el vacío
+para poner un punto al final,
+toca una línea
+para eliminarla, medirla o dividirla,
+#143
+arrastra un punto
+para moverlo. O usa
+Añadir una línea
+aquí abajo.
+Bruto y rejilla
+Longitud a dibujar
+Paso de la rejilla
+Reducir
+Ampliar
+Añadir una línea (después de la elegida, o al final)
+#144
+Cilindro
+Escalón
+Punto por cotas
+Añadir
+Líneas del perfil
+{}. Cara hasta Ø{}
+Cono de Ø{} a Ø{}, largo {} ({}°)
+{}. Arco R{} convexo hasta Ø{}, largo {}
+Escalón de Ø{} a Ø{}
+Todas las aristas:
+#145
+vivas
+Mecanizados de la línea elegida
+Pieza torneada en {}D: arrastra para girarla
+Herramientas de dibujo
+Seleccionar
+Perfil
+Polígono
+Texto
+Ventana
+Opciones de la herramienta
+#146
+Capa del dibujo
+Dibujo: toca para dibujar, dos dedos para zoom y desplazamiento
+Escribe las coordenadas con el teclado
+Escribir
+Modificar: mover, girar, reflejar, serie, paralela
+Mostrar las cotas
+Cotas
+Compartir PDF, imagen, DXF o programa
+Fin del perfil
+Cerrar el perfil
+#147
+Cerrar
+Ajustar a la vista
+Enganche
+Mira sobre el dedo
+Mira
+Abrir o cerrar el panel
+Panel
+Cerrar el panel
+Toca un dibujo
+para elegirlo y darle los mecanizados.
+#148
+Arrastra
+los tiradores para corregirlo.
+Dos dedos
+: zoom y desplazamiento; un toque con dos dedos deshace, con tres rehace.
+Espesor de la pieza
+Z{} está en la cara superior
+Elementos ({})
+Contorneado
+Cajera
+Mostrar el recorrido
+#149
+Parámetros (L, H...)
+Pon nombre a una medida (L = {}, H = L/{}) y úsala en cualquier campo numérico y en el teclado. El nombre no puede contener la x.
+Añadir un parámetro
+Compartir PDF, DXF, imagen o programa
+Exportar PDF
+Exportar PNG
+QR del programa
+Importar DXF
+Exportar DXF
+Cargar un dibujo de prueba
+#150
+Pasos del trabajo
+Paso {}: Bruto
+Paso {}: Forma
+Forma
+Paso {}: Mecanizados
+Paso {}: Programa
+Dibujo de la pieza: toca una forma para corregirla
+Bruto y material
+Placas: cajeras, agujeros, ranuras
+Ejes: diámetros, conos, roscas
+#151
+Partir de una foto del plano
+Las cotas leídas, revisadas por ti, se convierten en la pieza
+Otros materiales
+Pieza acabada
+A planear arriba
+Contornear la pieza (corte exterior)
+Origen en la esquina inferior izquierda, Z{} en la cara acabada.
+Partir de un modelo
+Placa con {} agujeros M{}
+{}x{}x{}, agujeros roscados y contorno
+#152
+Placa con cajera
+Cajera {}x{} y {} agujeros pasantes
+Soporte con ranuras
+{}x{}x{}, dos ranuras y dos agujeros
+Brida de {} agujeros
+{}x{}x{}, agujero central y agujeros en círculo
+Trabajos guardados
+Guardar este trabajo con un nombre
+Ningún trabajo guardado: guarda el primero y lo encontrarás aquí.
+Atrás
+#153
+Adelante
+Perfil de la pieza
+Solo las cotas
+Repasar el perfil
+A toques (solo cotas)
+Foto del plano: repasa el perfil con el dedo, dos dedos para ampliar
+Enganchar a las líneas: sí
+Foto del plano con las cotas encontradas: toca una cota para elegirla
+Añadir una cota
+Eje (torno)
+#154
+Placa (fresa)
+Cotas de una foto del plano
+Pegar el texto
+Texto con las cotas (ej. Ø{}h{} M{}x{} {}xØ{} {}x{}°)
+Leer las cotas
+Longitud del bruto
+Chaflanes en las aristas
+Ciclos fijos de la máquina
+Agujero en el eje: diámetro
+vacío = sin agujero
+#155
+Agujero en el eje: profundidad
+Tronzar la pieza al final
+Diámetros desde la cara hacia el plato
+Rosca: paso
+vacío = liso
+Añadir diámetro
+Proponer el ciclo
+Bruto espesor
+Acabado X
+Acabado Y
+#156
+Acabado espesor
+Agujeros (origen en la esquina inferior izquierda, Z{} arriba)
+Roscado
+Escariado (tolerancia)
+Diámetro (nominal para la rosca)
+Pasante
+Posición
+Paso X
+Paso Y
+Coordenadas X Y, una por línea
+#157
+Añadir agujeros
+Cajeras
+Rectangular
+Circular
+Radio en las esquinas
+Añadir cajera
+Foto de la pieza: arrastra los cuatro puntos sobre los dos lados
+Enganchar a los bordes
+Qué mides
+Un lado inclinado respecto a un plano (chaflán, flanco)
+#158
+El ángulo entre dos flancos (ranura en V)
+Pon la línea
+(azul) en el lado de referencia y la línea
+(naranja) en el lado inclinado. Arrastra los puntos: sobre el dedo aparece la lupa.
+Exportar
+Archivo JSON para llevar a otro teléfono
+Materiales (formato de Hich-CAM)
+Se carga en la biblioteca de materiales de Hich-CAM con el botón JSON
+Archivo JSON con parámetros y subprogramas
+Importar
+#159
+Se importan archivos de herramientas, macros, materiales (también de la biblioteca de Hich-CAM) y las copias de seguridad. Antes de cambiar algo ves lo que contiene.
+Imprimir o PDF
+Cada función en pocos pasos, con un ejemplo. El botón de arriba imprime la guía o la guarda en PDF.
+Calcular giro y avances
+Arriba del todo en el inicio: elige material y herramienta, escribe el diámetro (y los filos): lees giro, avance y Vc. "Completa" abre la calculadora con todas las herramientas.
+Calculadora de corte, pestaña "Por herramienta".
+Elige el material, el tipo de herramienta y el diámetro.
+Lee las rpm, la velocidad de corte, el avance y todas las herramientas del material en la tabla.
+Ejemplo
+Fresa D{} de {} filos en C{}: Vc {} m/min, unas {} rpm, avance {} mm/diente.
+#160
+Atención:
+Los valores son de partida: adáptalos a máquina, sujeción y herramienta.
+Abrir
+Hacer un programa de fresa, taladrado o torno
+Dibujar, Programa ISO a mano. Elige Fresado, Taladrado o Torneado.
+Elige material y mecanizado, luego escribe las medidas.
+Vc y avance se rellenan según el material: puedes corregirlos.
+"Generar programa ISO": copiar, compartir, guardar o simular.
+Taladrado: M{}x{} en {} agujeros en círculo D{}: taladro previo {}, ciclo G{}, giro y avance según el material.
+Prueba siempre en vacío la primera vez.
+#161
+Varios mecanizados en un programa
+En Fresado o Taladrado pulsa "Añadir a la secuencia" tras cada mecanizado.
+"Agujero completo" añade punto, broca, chaflán y macho o escariador.
+Pestaña Secuencia: mueve con las flechas o "Ordenar como en el taller".
+Planeado, {} agujeros M{} y contorno: el orden de taller los pone en la secuencia correcta y no cambia dos veces la herramienta.
+Un macho antes de su taladro previo no se acepta.
+Dibujar un perfil de torno
+Dibujar, CAD torno libre (dibujar un perfil). Toca en el vacío para los puntos, a mano alzada para un tramo.
+Toca una línea: la eliminas, cambias Ø y longitud, la divides, la haces arco.
+Añade líneas con los botones Cilindro, Escalón, Cono, Arco.
+#162
+En un cilindro: rosca, ranura de salida, tolerancia. Chaflanes y radios con un toque.
+"Crear el programa" hace desbaste, acabado, ranuras y roscas.
+Eje: Ø{} largo {} con rosca M{}x{} y ranura, Ø{} h{} largo {}: el Ø{} se acaba a {}.
+Dos dedos para el zoom, no hay lupa en el dibujo: escribe las cotas en el recuadro de la línea.
+De la foto del plano a la pieza
+Dibujar y mecanizar, paso {}, "Partir de una foto del plano" (o Dibujar, Del plano a la pieza).
+Haz la foto recta, con buena luz y sin reflejos: todo el plano dentro, las cotas legibles.
+"Repasar el perfil" (recomendado). Torno: toca el eje (la línea de trazo y punto), luego repasa con el dedo el contorno sobre el eje, de la cara al plato; fresa: repasa el contorno todo alrededor. También a mano alzada: la app endereza las líneas, cierra las esquinas, reconoce los radios y se engancha a las líneas del plano. Con dos dedos amplías; puedes levantar el dedo y continuar.
+Las medidas vienen de las cotas leídas cerca del perfil (en verde); las que no cuadran se miden en la foto (en naranja): compruébalas. Si la app no encuentra la escala, "Escribir una medida": toca una línea del perfil y escribe cuánto mide. Torno: una rosca leída (M{}x{}) cerca de un tramo va a ese tramo; una ranura repasada se convierte en la ranura de salida (ancho y profundidad) y una rosca con escalón detrás recibe la ranura propuesta; las tolerancias de los diámetros (h{}) pasan al tramo. Luego "Abrir en el dibujo del torno" (o en el CAD de la fresa) y sigue desde ahí.
+O "Solo las cotas": la app lee las cotas y dónde están, también las verticales, y las numera en la foto. El cajetín, los números en círculos, las rugosidades, las tolerancias geométricas y las normas no cuentan; el material se toma si está.
+#163
+Revisa cada cota: ✓ correcta, ✗ descartar, o corrige el texto. Las que falten: "Añadir una cota" y toca la foto donde está.
+Debajo ves la pieza resultante y las dudas. Torno: si la cara está al otro lado, "Invertir cara y plato". "Crear la pieza" se activa solo cuando todas las cotas están revisadas.
+Eje con M{}x{}, Ø{} h{} y Ø{}, longitudes {}, {}, {} y total {}: tres tramos con rosca, ranura y tolerancia, barra Ø{}.
+Agujeros en círculo: el círculo y el ángulo del primer agujero se proponen según las cotas, compruébalos siempre. Para la fresa las posiciones de los agujeros no siempre se leen con seguridad. La lectura automática está en la app Android; en el navegador las cotas se añaden a mano sobre la foto.
+De la pieza al programa en {} pasos
+Dibujar, Dibujar y mecanizar. Paso {}: Fresa o Torno, material y medidas del bruto.
+Paso {}: la pieza por cotas. Torno: un tramo tras otro (Ø y longitud) con rosca, ranura, tolerancia y arista a un toque. Fresa: cajeras, agujeros, agujeros en círculo o en rejilla, ranuras y perfiles.
+Toca un campo: se abre el teclado grande. "Adelante" pasa al campo siguiente. Toca el dibujo para abrir el tramo o la forma.
+Paso {}: los mecanizados propuestos en el orden de taller. Apaga los que no hacen falta, corrige giro y avance.
+Paso {}: tiempo estimado, herramientas a montar, Simular y Programa ISO.
