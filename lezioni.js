@@ -75,7 +75,7 @@
   /** La lezione con quel codice ("v3", "V 3") o null. */
   const lezioneDaCodice = q => { const m = /^V\s*0*(\d{1,3})$/i.exec(String(q || '').trim()); return m ? LEZIONI.find(l => l.codice === 'V' + m[1]) || null : null; };
   /** La lezione che spiega una segnalazione del controllo (testo in italiano), o null. */
-  const PER_ERRORE = [[/G96|limite dei giri/, 'tornio'], [/giro completo|compensazione|arco con|raggio R/, 'comp'], [/avanzamento F|rapido (in|che)|G43|mandrino/, 'fresa']];
+  const PER_ERRORE = [[/G96|limite dei giri/, 'tornio'], [/giro completo|compensazione|arco con|raggio R|^G4[12] senza D/, 'comp'], [/avanzamento F|rapido (in|che)|G43|mandrino|G28|cambio utensile/, 'fresa']];
   const lezionePerErrore = testo => { const x = PER_ERRORE.find(([re]) => re.test(testo || '')); return x ? lezione(x[1]) : null; };
   /** La risposta scritta e giusta? */
   const rispostaGiusta = (e, v) => Number.isFinite(v) && Math.abs(v - e.giusto) <= e.toll + 1e-9;

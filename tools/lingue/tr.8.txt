@@ -1805,3 +1805,33 @@ G96 ile çap küçüldükçe devir artar. G50 S sınırı yoksa iş mili en yük
 #484
 Frezeleme: R10 radyusu çıkmıyor.
 I ve J başlangıçtan merkeze gider. 10 yarıçap için I10 gerekir: I5 ile merkez yanlış yerdedir.
+T{} G43 olmadan iniyor: makine yanlış boy kullanır ve çarpabilir. Diğer takımlarda G43 var
+kılavuz çekme: F ve S {} mm hatve veriyor, bu normal bir diş değil. F = S × hatve
+köşede pah veya radyüs: ardından aynı düzlemde düz bir G1 hareketi gerekir. Burada simüle edilmedi
+pah veya radyüs {*} düz hareketten daha uzun: makine alarm verir
+G{}: simülasyon yukarı çıkışı gösterir. Gerçek makine sıfırı başka bir noktadır
+G{}: makine sıfırına gitmeden önce hızlı hareketle {*} noktasından, yani parçanın üstünden geçer. Şunu yaz: {*}
+{*} satırında G{} telafisi hâlâ açık: G40 eksik
+G{} bir yay satırında: makine alarm verir. Telafiyi düz bir harekette aç ve kapat
+#485
+G{} D olmadan: makine bu takımınkini değil, bulduğu yarıçap ofsetini kullanır
+G91 G28 sonrasında G90 eksik: bu ölçüler hâlâ artımlı
+uç hâlâ Z0 altındayken takım değişimi: M6 öncesinde Z'yi kaldır
+G97 S olmadan: o andaki devir kalır ({}). G97 S... yaz
+XY düzlemi dışında G68 simüle edilmedi
+R açısı olmadan G68
+{*} ekseni: simülasyon parçayı döndürmez
+{*} mutlak ölçülerde: aynı noktayı {} kez deler. G91 mi eksik?
+{*} noktasız: birçok kontrolde {} mm demektir. Burada diğer tam sayıların noktası var
+ulaşılacak ölçü olmadan A açısı: nokta sonraki satıra bağlı, simüle edilmedi
+#486
+Hareketin sonundaki köşede {} mm pah
+Hareketin sonundaki köşede {} mm radyüs
+Yalnızca çevrim verileri: burada delmez
+Deliği {} kez tekrarlar
+Noktayı ekle
+G90 ekle
+G43 H{} ekle
+Köşede pah veya radyüs: satırın sonuna ,C2 (2 mm pah) ya da ,R5 (radyüs 5) yazılır. Ardından başka bir düz hareket gerekir. Tornada birçok kontrol C ve R'yi virgülsüz ister.
+frezede G76, G87 ve G88 basit delik olarak simüle edilir, G83 dışındaki torna delme çevrimleri, G51 ölçekleme; G31 ölçme yalnızca simüle
+G0-G3, G17-G19, G28, G40-G43, G52, G54, G65, G68, G16, G73, tekrarlı G80-G89, ,C ,R pah ve radyüsler, G32/G33, G50, G70-G76, G90, G92, G94 (torna), M3-M9, M30, değişkenli makrolar

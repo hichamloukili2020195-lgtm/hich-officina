@@ -1805,3 +1805,33 @@ Mit G96 steigt die Drehzahl, wenn der Durchmesser kleiner wird. Ohne die Grenze 
 #484
 Fräsen: Der Radius R10 kommt nicht heraus.
 I und J gehen vom Startpunkt zur Mitte. Für Radius 10 braucht man I10: Mit I5 liegt die Mitte falsch.
+T{} fährt ohne G43 nach unten: Die Maschine nutzt eine falsche Länge und kann kollidieren. Die anderen Werkzeuge haben G43
+Gewindebohren: F und S ergeben eine Steigung von {} mm, das ist kein übliches Gewinde. F = S × Steigung
+Fase oder Radius an der Ecke: Danach braucht es eine gerade Bewegung G1 in derselben Ebene. Hier nicht simuliert
+die Fase oder der Radius {*} ist länger als die gerade Strecke: Die Maschine geht auf Alarm
+G{}: Die Simulation zeigt eine Bewegung nach oben. Der echte Maschinennullpunkt liegt woanders
+G{}: Vor dem Maschinennullpunkt fährt sie im Eilgang über {*}, also auf das Teil. Schreib {*}
+{*} mit noch aktiver Radiuskorrektur G{}: G40 fehlt
+G{} in einer Bogenzeile: Die Maschine geht auf Alarm. Schalte die Radiuskorrektur auf einer Geraden ein und aus
+#485
+G{} ohne D: Die Maschine nimmt den Radiuswert, den sie findet, nicht den dieses Werkzeugs
+nach G91 G28 fehlt G90: Diese Maße sind noch inkremental
+Werkzeugwechsel mit der Spitze noch unter Z0: Z vor M6 anheben
+G97 ohne S: Die aktuelle Drehzahl bleibt ({}). Schreib G97 S...
+G68 außerhalb der XY-Ebene nicht simuliert
+G68 ohne den Winkel R
+Achse {*}: Die Simulation dreht das Teil nicht
+{*} in absoluten Maßen: bohrt {} Mal an derselben Stelle. Fehlt G91?
+{*} ohne Punkt: Auf vielen Steuerungen bedeutet das {} mm. Hier haben die anderen ganzen Zahlen den Punkt
+Winkel A ohne Zielmaß: Der Punkt hängt von der nächsten Zeile ab und wird nicht simuliert
+#486
+Fase von {} mm an der Ecke am Ende der Strecke
+Radius von {} mm an der Ecke am Ende der Strecke
+Nur die Zyklusdaten: Hier wird nicht gebohrt
+Wiederholt die Bohrung {} Mal
+Punkt ergänzen
+G90 ergänzen
+G43 H{} ergänzen
+Fase oder Radius an der Ecke: Am Zeilenende schreibt man ,C2 (Fase 2 mm) oder ,R5 (Radius 5). Danach braucht es eine weitere gerade Strecke. An der Drehmaschine wollen viele Steuerungen C und R ohne Komma.
+G76, G87 und G88 der Fräse als einfache Bohrungen simuliert, Bohrzyklen der Drehmaschine außer G83, Skalierung G51; Antasten G31 nur simuliert
+G0-G3, G17-G19, G28, G40-G43, G52, G54, G65, G68, G16, G73, G80-G89 mit Wiederholungen, Fasen und Radien ,C ,R, G32/G33, G50, G70-G76, G90, G92, G94 (Drehen), M3-M9, M30, Makros mit Variablen

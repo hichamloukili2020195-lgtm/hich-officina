@@ -1805,3 +1805,33 @@ Con G96 las revoluciones suben mientras baja el diámetro. Sin el límite G50 S 
 #484
 Fresado: el radio R10 no sale.
 I y J van del inicio al centro. Para un radio 10 hace falta I10: con I5 el centro está en el sitio equivocado.
+T{} baja sin G43: la máquina usa una longitud equivocada y puede chocar. Las otras herramientas tienen G43
+roscado con macho: F y S dan un paso de {} mm, que no es de una rosca normal. F = S × paso
+chaflán o radio en la esquina: después hace falta un tramo recto G1 en el mismo plano. Aquí no está simulado
+el chaflán o el radio {*} es más largo que el tramo recto: la máquina da alarma
+G{}: la simulación muestra una subida. El cero máquina real es otro punto
+G{}: antes de ir al cero máquina pasa en rápido por {*}, es decir, sobre la pieza. Escribe {*}
+{*} con la compensación G{} todavía activa: falta G40
+G{} en la línea de un arco: la máquina da alarma. Activa y quita la compensación en un tramo recto
+#485
+G{} sin D: la máquina usa el corrector de radio que encuentra, no el de esta herramienta
+después de G91 G28 falta G90: estas cotas todavía son incrementales
+cambio de herramienta con la punta todavía por debajo de Z0: sube Z antes de M6
+G97 sin S: quedan las revoluciones de este momento ({}). Escribe G97 S...
+G68 fuera del plano XY no simulado
+G68 sin el ángulo R
+eje {*}: la simulación no gira la pieza
+{*} en cotas absolutas: taladra {} veces en el mismo punto. ¿Falta G91?
+{*} sin punto: en muchos controles vale {} mm. Aquí los otros números enteros tienen el punto
+ángulo A sin una cota de llegada: el punto depende de la línea siguiente, no está simulado
+#486
+Chaflán de {} mm en la esquina al final del tramo
+Radio de {} mm en la esquina al final del tramo
+Solo los datos del ciclo: aquí no taladra
+Repite el agujero {} veces
+Añade el punto
+Añade G90
+Añade G43 H{}
+Chaflán o radio en la esquina: al final de la línea se escribe ,C2 (chaflán de 2 mm) o ,R5 (radio 5). Después hace falta otro tramo recto. En el torno muchos controles quieren C y R sin coma.
+G76, G87 y G88 de la fresadora simulados como agujeros simples, ciclos de taladrado del torno excepto G83, escala G51; palpado G31 solo simulado
+G0-G3, G17-G19, G28, G40-G43, G52, G54, G65, G68, G16, G73, G80-G89 con repeticiones, chaflanes y radios ,C ,R, G32/G33, G50, G70-G76, G90, G92, G94 (torno), M3-M9, M30, macros con variables

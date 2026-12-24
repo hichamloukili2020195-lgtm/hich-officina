@@ -36,6 +36,23 @@
   }
 
   /**
+   * La prima riga che i due linguaggi non ISO leggerebbero in un altro modo (o niente): un programma scritto a mano o da un CAM puo averne. Meglio
+   * nessuna traduzione che una con le quote sbagliate: origini e rotazioni, ritorni allo zero macchina, sottoprogrammi, assi girevoli, smussi sullo
+   * spigolo, cicli in quote incrementali o ripetuti con K e L.
+   */
+  function rigaIntraducibile(righe, modo) {
+    const NO = modo === 'tornio' ? [10, 20, 28, 30, 52, 53, 66] : [10, 15, 16, 20, 28, 30, 51, 52, 53, 66, 68, 69, 76, 87, 88, 92]; let inc = false, ciclo = false;
+    for (const r of righe) {
+      if (r === '%' || /^\s*O\d+/.test(r)) continue;
+      const { p, testo } = leggi(r); if (!testo) continue;
+      if (p.G.includes(91)) inc = true; if (p.G.includes(90)) inc = false;
+      if (p.G.some(g => g === 80 || g >= 0 && g <= 3)) ciclo = false; if (modo !== 'tornio' && p.G.some(g => g >= 73 && g <= 89 && g !== 80)) ciclo = true;
+      if (p.G.some(g => NO.includes(g)) || p.M.includes(98) || p.M.includes(99) || /,\s*[A-Z]/.test(testo) || ciclo && (inc || p.K !== undefined || p.L !== undefined) || ['A', 'B', 'C'].some(k => p[k] !== undefined)) return testo;
+    }
+    return null;
+  }
+
+  /**
    * Traduce. righe = programma ISO dell'app; opz = {linguaggio, modo:'fresa'|'tornio', nome}.
    * Ritorna {righe, estensione, avvisi, errore}.
    */
@@ -48,6 +65,7 @@
     if (ling === 'iso') return { righe: righe.slice(), estensione: null, avvisi: [] };
     if (ling === 'personalizzato') return personalizzato(righe, (opz && opz.pers) || {});
     if (righe.some(r => /\bG65\b|#|WHILE|GOTO/.test(r))) return { errore: 'Le macro restano in ISO: il post traduce i programmi generati dall\'app.', righe: [] };
+    const strana = rigaIntraducibile(righe, modo); if (strana) return { errore: 'Riga che non si può tradurre in questo linguaggio: ' + strana + '. Qui sotto resta il programma ISO.', righe: [] };
     const nome = O.ascii((opz && opz.nome) || 'PEZZO').toUpperCase().replace(/[^A-Z0-9_]/g, '_').slice(0, 24) || 'PEZZO';
     const r = ling === 'cicli' ? cicli(righe, modo, nome) : dialogo(righe, nome, opz || {}), male = r.righe.find(t => /NaN|undefined|Infinity/.test(t));
     return male ? { errore: 'Nel programma ISO manca un numero (' + male.trim().slice(0, 40).replace(/NaN|undefined|Infinity/g, '?') + '): non si può tradurre. Qui sotto resta il programma ISO.', righe: [] } : r;

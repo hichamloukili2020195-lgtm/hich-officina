@@ -2681,4 +2681,56 @@ prova('G83 del tornio non passa in un linguaggio che non lo ha', () => {
 prova('tornio: un ciclo che non si simula non disegna un rapido dentro il pezzo', () => {
   for (const g of [81, 82, 84, 85, 86, 87, 88, 89]) { const r = O.eseguiISO('G21 G99\nT0505\nG97 S400 M3\nG0 X0. Z5.\nG' + g + ' Z-20. F1.5\nZ-25.\nG80\nG0 Z100.\nM30', { modo: 'tornio' }); assert.ok(r.segmenti.every(s => s.z >= 0), 'G' + g + ' entra in rapido'); assert.ok(r.segnalazioni.some(s => s.testo.includes('G' + g + ' non simulato'))); vicino(r.segmenti[r.segmenti.length - 1].z, 100); }
 });
+// ===== 2.81.0: codici speciali letti giusti (movimenti a caso in prove/speciali.js) e controlli nuovi =====
+const F81 = ['G21 G90 G17', 'T1 M6', 'G54 G0 X0 Y0 S1000 M3', 'G43 H1 Z50'], su = (...r) => F81.concat(r, 'M30').join('\n'), ctl = (t, modo) => O.controllaISO(t, { modo: modo || 'fresa' }), voci = r => r.segnalazioni.map(x => x.livello + ' ' + (x.riga + 1) + ' ' + x.testo).join('\n');
+prova('utensile prenotato: i tagli restano di quello nel mandrino fino a M6', () => {
+  const r = ctl('G21 G90\nT1 M6 (FRESA 10)\nT2 (PUNTA)\nG0 X0 Y0 S900 M3\nG43 H1 Z50\nG0 Z2\nG1 Z-1 F100\nX20\nG0 Z50\nM6\nT1\nG43 H2 Z50 S500 M3\nG0 Z2\nG1 Z-3 F80\nG0 Z50\nM30');
+  const t = l => [...new Set(r.segmenti.filter(s => s.riga >= l[0] && s.riga <= l[1] && !s.rapido).map(s => s.t))].join(); assert.strictEqual(t([5, 8]), '1'); assert.strictEqual(t([11, 14]), '2');
+  assert.deepStrictEqual(r.utensili.map(u => [u.t, u.commento]), [[1, 'FRESA 10'], [2, 'PUNTA']]); assert.strictEqual(voci(r), '');
+  assert.ok(/avviso 3 T senza M6/.test(voci(ctl('G21 G90\nT1 M6\nT2\nG43 H2 Z50 S500 M3\nG0 Z2\nG1 Z-1 F100\nT3 M6\nG43 H3 Z50\nM30'))), 'T2 mai montato'); assert.strictEqual(ctl('T5\nS900 M3\nG0 X0 Y0 Z2\nG1 Z-1 F100\nM30').segmenti.pop().t, 5);
+});
+prova('programmi scritti attaccati, M13 e salti di blocco numerati', () => {
+  const a = 'G21G90G17\nN10T1M06\nN20G54G00X0Y0S1000M13\nN30G43H01Z50.\nN40G00Z2.\nN50G01Z-2.F100.\nN60X50.\nG00Z50.M30'; assert.strictEqual(voci(ctl(a)), ''); assert.strictEqual(O.indovinaModo(a), 'fresa');
+  const r = ctl(su('/2 G0 X10', '/N50 G0 X20', '/ G0 X30')); assert.strictEqual(voci(r), ''); assert.deepStrictEqual(r.segmenti.slice(-3).map(s => s.x), [10, 20, 30]);
+});
+prova('G83 con I J K: beccate che calano, e K non e una ripetizione', () => {
+  const r = ctl(su('G0 Z5', 'G83 X10 Y0 Z-20 R2 I8 J2 K3 F100', 'G80', 'G0 Z50')); assert.strictEqual(voci(r), ''); assert.deepStrictEqual(r.segmenti.filter(s => !s.rapido).map(s => s.z), [-6, -12, -16, -19, -20]);
+});
+prova('tornio: angolo A al posto di una quota', () => {
+  const T = 'G21 G99\nT0101\nG97 S800 M3\nG0 X20. Z0.\n', f = (l, m) => { const r = ctl(T + 'G1 F0.2 ' + l + '\nG0 X90. Z50.\nM30', 'tornio'), s = r.segmenti.filter(q => !q.rapido).pop(); return m ? voci(r) : [s.x, s.z].map(v => Math.round(v * 1000) / 1000).join(); };
+  assert.strictEqual(f('X30. A135.'), '30,-5'); assert.strictEqual(f('Z-10. A170.'), '23.527,-10'); assert.strictEqual(f('X30. ,A150.'), '30,-8.66'); assert.strictEqual(f('Z-10. A180.'), '20,-10'); assert.ok(/angolo A/.test(f('A135.\nX40. Z-20.', 1)));
+  // nel profilo di G71 lo stesso cono scritto con Z o con l'angolo da le stesse passate
+  const g = l => JSON.stringify(ctl('G21 G99\nT0101\nG97 S800 M3\nG0 X52. Z2.\nG71 U2. R0.5\nG71 P10 Q20 U0.4 W0.1 F0.25\nN10 G0 X20.\nG1 Z-10.\n' + l + '\nZ-40.\nN20 X52.\nG70 P10 Q20\nM30', 'tornio').segmenti.map(s => [s.x, s.z].map(v => Math.round(v * 1000) / 1000)));
+  assert.strictEqual(g('X40. A135.'), g('X40. Z-20.')); assert.notStrictEqual(g('X40. A135.'), g('X40.'));
+  assert.strictEqual(g('X40. Z-20. ,R3.'), g('X40. Z-20. R3.')); assert.notStrictEqual(g('X40. Z-20. R3.'), g('X40. Z-20.'));
+});
+prova('ritorno allo zero macchina: niente falsi urti, e G90 G28 Z0 e un errore', () => {
+  const giu = ['G0 Z2', 'G1 Z-5 F100', 'X50'], r = ctl(su(...giu, 'G91 G28 Z0', 'G90', 'G0 X0 Y0')); assert.ok(!/errore|avviso/.test(voci(r)), voci(r)); assert.strictEqual(r.segmenti[r.segmenti.length - 1].z, 50);
+  assert.ok(/errore 9 G28: prima di andare .* da Z0.*G91 G28 Z0/.test(voci(ctl(su(...giu, 'G0 Z20', 'G28 Z0').replace('G0 Z20\n', 'G0 Z20\n'))).replace(/errore \d+/, 'errore 9')));
+  assert.ok(!/errore/.test(voci(ctl(su(...giu, 'G53 G0 Z0', 'G0 X0 Y0'))))); assert.ok(/errore \d+ dopo G91 G28 manca G90/.test(voci(ctl(su(...giu, 'G91 G28 Z0', 'G0 X0 Y5')))));
+  const t = 'G21 G99\nT0101\nG97 S800 M3\nG0 X20. Z2.\nG1 Z-10. F0.2\nG0 X30.\n'; assert.ok(!/errore/.test(voci(ctl(t + 'G28 U0 W0\nM30', 'tornio')))); assert.ok(/errore 7 G28.*G28 U0 W0/.test(voci(ctl(t + 'G28 X0 Z0\nM30', 'tornio'))));
+});
+prova('controlli nuovi: G43, G40, D, arco, punto, passo del maschio, cambio utensile, G97', () => {
+  const ha = (re, t, modo) => assert.ok(re.test(voci(ctl(t, modo))), re + '\n' + voci(ctl(t, modo)) + '\n' + t), no = (t, modo) => assert.ok(!/errore|avviso/.test(voci(ctl(t, modo))), voci(ctl(t, modo)) + '\n' + t);
+  const due = g => su('G0 Z2', 'G1 Z-2 F100', 'G0 Z50', 'T2 M6', 'G0 X10 Y10 S2000 M3', g + 'G0 Z2', 'G1 Z-3 F100', 'G0 Z50'); ha(/errore 10 T2 scende senza G43/, due('')); no(due('G43 H2 Z50\n')); no(due('').replace(/G43 H1 /, 'G0 '));
+  const comp = (a, z) => su('G0 X-20 Y-20', 'G0 Z2', 'G1 Z-2 F100', a, 'G1 Y40', z, 'G0 Z50'); no(comp('G41 D1 X0 Y-10', 'G40 X-20')); ha(/avviso \d+ M30 con la compensazione G41/, comp('G41 D1 X0 Y-10', 'X10')); ha(/G41 senza D/, comp('G41 X0 Y-10', 'G40 X-20')); ha(/errore \d+ G41 nella riga di un arco/, comp('G41 D1 G2 X0 Y0 R20', 'G40 G1 X-20'));
+  ha(/errore \d+ M6 con la compensazione G42/, su('G0 Z2', 'G1 Z-1 F100', 'G42 D1 X10', 'G0 Z50', 'T2 M6')); ha(/cambio utensile con la punta/, su('G0 Z2', 'G1 Z-1 F100', 'T2 M6'));
+  // punto dimenticato: solo dove gli altri interi ce l'hanno
+  const P = su('G0 X10. Y10.', 'G0 Z2.', 'G1 Z-2. F100', 'G1 X50 F400', 'Y30.', 'G0 Z50.').replace('X0 Y0', 'X0. Y0.').replace('Z50\n', 'Z50.\n'); ha(/X50 senza punto: su molti controlli vale 0,05 mm/, P); no(P.replace('X50 ', 'X50. ')); no(su('G0 X10.5 Y10', 'G0 Z2', 'G1 Z-2 F100', 'X50.25 Y30', 'G0 Z50')); no(P.replace('X50 ', 'X0 '));
+  const c = O.correzioniISO(P, ctl(P)); assert.deepStrictEqual(c.map(x => x.etichetta), ['Aggiungi il punto']); no(O.applicaCorrezioni(P, c)); const q = su('G0 Z2', 'G1 Z-2 F100', 'N5 G91 G28 Z0', 'N6 G0 X9 Y9'), cq = O.correzioniISO(q, ctl(q)); assert.ok(/N6 G90 G0 X9 Y9/.test(O.applicaCorrezioni(q, cq))); no(O.applicaCorrezioni(q, cq));
+  const d = due(''), cd = O.correzioniISO(d, ctl(d)); assert.deepStrictEqual(cd.map(x => x.etichetta), ['Aggiungi G43 H2']); no(O.applicaCorrezioni(d, cd));
+  const m = (s, f, g) => su((g || 'G84') + ' X10 Y10 Z-15 R5 S' + s + ' F' + f, 'G80', 'G0 Z50'); [[500, 625], [382, 669], [318, 397], [637, 637], [300, 381], [800, 560]].forEach(x => no(m(...x))); ha(/passo di 1\.24 mm/, m(500, 620)); ha(/maschiatura/, m(500, 930, 'G74'));
+  ha(/G97 senza S.*\(2000\)/, 'G21 G99\nT0101\nG50 S2000\nG96 S180 M3\nG0 X20. Z2.\nG1 Z-10. F0.2\nG97\nG0 X50.\nM30', 'tornio'); ha(/K3 in quote assolute/, su('G0 Z5', 'G81 X9 Y9 Z-5 R2 F90 K3', 'G80', 'G0 Z50')); ha(/ciclo senza Z/, su('G81 X9 Y9 Z-5 R2 F90', 'G80', 'G83 X20 Q2 F90', 'G80', 'G0 Z50'));
+  ha(/errore \d+ lo smusso o il raccordo C30 è più lungo/, su('G0 Z2', 'G1 Z-1 F100', 'X20 ,C30', 'Y40', 'G0 Z50')); ha(/dopo ci vuole un tratto dritto/, su('G0 Z2', 'G1 Z-1 F100', 'X20 ,C3', 'G0 Z50')); no(su('G0 A90', 'G0 Z2', 'G1 Z-1 F100', 'G0 Z50'));
+});
+prova('gli altri linguaggi non traducono le righe che leggerebbero in un altro modo', () => {
+  const T = ['G21 G90', 'T1 M6', 'S900 M3', 'G54 G0 X0. Y0.', 'G43 H1 Z50.', 'G0 Z2.'], casi = [['G91 G81 X10. Y0. Z-10. R0. F100', 'G80 G90'], ['G81 X10. Y0. Z-5. R2. F100 K3', 'G80'], ['G1 Z-1. F100', 'X20. ,C2.', 'Y10.'], ['G1 Z-1. F100', 'X20. ,R2.', 'Y10.'], ['G52 X10.'], ['G92 X10.'], ['G68 X0. Y0. R30.'], ['G16'], ['M98 P1000'], ['G53 G0 Z0'], ['G0 A90.']];
+  casi.forEach(c => ['cicli', 'dialogo'].forEach(linguaggio => { const r = O.postProcessor(T.concat(c, 'G0 Z50.', 'M30'), { linguaggio, modo: 'fresa' }); assert.ok(/non si può tradurre/.test(r.errore) && !r.righe.length, linguaggio + ' ' + c); }));
+  ['cicli', 'dialogo'].forEach(linguaggio => assert.ok(!O.postProcessor(T.concat('G81 X10. Y0. Z-5. R2. F100', 'X20.', 'G80', 'G0 Z50.', 'M30'), { linguaggio, modo: 'fresa' }).errore));
+});
+prova('spiegazione: smussi e raccordi sullo spigolo, ripetizioni', () => {
+  const f = (l, modo) => O.spiegaRighe('G21 G90\nG0 X0\n' + l, modo || 'fresa').righe[2].frase;
+  assert.ok(/fino a X 50 .*Smusso di 2 mm sullo spigolo/.test(f('G1 X50. ,C2. F200')) && !/C 2/.test(f('G1 X50. ,C2. F200'))); assert.ok(/Raccordo di raggio 5 mm/.test(f('G1 Y30. ,R5.'))); assert.ok(/Smusso di 1 mm/.test(f('G1 X40. C1.', 'tornio')) && /Raccordo di raggio 3 mm/.test(f('G1 Z-20. R3.', 'tornio')));
+  assert.ok(/Ripete il foro 5 volte/.test(f('G91 G81 X10. Z-5. R-2. K5 F90')) && /qui non fora/.test(f('G81 Z-5. R2. L0 F90'))); assert.ok(!/Ripete|Smusso|Raccordo/.test(f('G2 X50. Z-25. R5.', 'tornio')) && !/Ripete/.test(f('G83 X1. Z-5. R2. I3. J1. K1. F90')));
+});
 console.log(process.exitCode ? 'PROVE FALLITE' : 'OK ' + n + ' prove');

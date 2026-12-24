@@ -37,6 +37,8 @@ passo('pezzi a caso', () => esegui(['prove/pezzi.js', '250', '1']));
 // disegni del CAD a caso (tasche, isole, contorni) e programmi scritti a mano con opzioni a caso
 passo('disegni a caso', () => esegui(['prove/disegni.js', '60', '1']));
 passo('programmi a mano a caso', () => esegui(['prove/mano.js', '200', '1']));
+// codici speciali (origini spostate, rotazione, polari, ripetizioni, pollici, spigoli) contro lo stesso programma scritto per esteso
+passo('codici speciali a caso', () => esegui(['prove/speciali.js', '3000', '1'], { timeout: 180000 }));
 passo('programmi rovinati', () => esegui(['prove/rovinati.js', '1500', '1'], { timeout: 180000 }));
 passo('file DXF a caso', () => esegui(['prove/dxf.js', '20000', '1']));
 passo('curve e blocchi DXF a caso', () => esegui(['prove/curve.js', '6000', '1']));

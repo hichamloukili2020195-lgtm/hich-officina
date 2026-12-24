@@ -2,13 +2,14 @@
 // Serve alla simulazione, all'apertura dei programmi, al foglio di attrezzaggio e alla prova delle macro.
 // Capisce: G0 G1 G2 G3 (I J K o R), G90 G91, G17 G18 G19, G20 G21, G94 G95/G98 G99, cicli di foratura G73 G81-G89
 // (fresa), G32 G33 e cicli del tornio G70-G76, G90 G92 G94 (con X o Z: cicli; senza: modi), U W incrementali (tornio), T S F M; variabili #, espressioni [ ], funzioni, IF GOTO,
-// IF THEN, WHILE DO END, GOTO, G65 (macro con argomenti), M98 / M99 (sottoprogrammi nello stesso testo).
+// G28 G30 G53 (ritorno in alto), G52 G92 G68 G16 (fresa), smussi e raccordi sullo spigolo (,C ,R), IF THEN, WHILE DO END, GOTO, G65 (macro con argomenti), M98 / M99 (sottoprogrammi nello stesso testo).
 // Quello che non capisce lo segnala negli avvisi e va avanti.
 (function (radice) {
   'use strict';
   const O = typeof module !== 'undefined' && module.exports ? require('./calcoli.js') : radice.Officina;
 
   const LETTERE_VAR = { A: 1, B: 2, C: 3, I: 4, J: 5, K: 6, D: 7, E: 8, F: 9, H: 11, M: 13, Q: 17, R: 18, S: 19, T: 20, U: 21, V: 22, W: 23, X: 24, Y: 25, Z: 26 };
+  const HA_M6 = /(^|[^A-Z])M0*6(?!\d)/;   // anche attaccato: T1M06
   const RAPIDO = 10000;   // mm/min per la stima del tempo dei rapidi
 
   /** Il programma diviso in righe e in sottoprogrammi (righe O....). */
@@ -29,9 +30,11 @@
     t = t.replace(/;.*$/, '').trim();
     if (t === '%' || /^[O:]\d+/i.test(t)) return { testo: '', n: null, commento, intestazione: true };
     let n = null;
+    const salto = () => { t = t.replace(/^\/[1-9]?\s*/, ''); };   // salto di blocco (/ oppure /2): si esegue
+    salto();
     const mn = /^N(\d+)\s*/i.exec(t);
     if (mn) { n = Number(mn[1]); t = t.slice(mn[0].length); }
-    if (t.startsWith('/')) t = t.slice(1);   // salto di blocco: si esegue
+    salto();
     return { testo: t.toUpperCase(), n, commento };
   }
 
@@ -142,8 +145,30 @@
       x: opz.inizio && opz.inizio.x !== undefined ? opz.inizio.x : 0, y: opz.inizio && opz.inizio.y !== undefined ? opz.inizio.y : 0,
       z: opz.inizio && opz.inizio.z !== undefined ? opz.inizio.z : (tornio ? 50 : 100),
       moto: 0, ass: true, piano: tornio ? 18 : 17, pollici: false, perGiro: tornio, f: 0, s: 0, t: 0, g96: false,
-      ciclo: null, ritornoR: false, zIniz: null, r: null, q: null, zc: null, pausa: 0, finito: false
+      ciclo: null, ritornoR: false, zIniz: null, r: null, q: null, zc: null, pausa: 0, finito: false,
+      dx: 0, dy: 0, dz: 0, ruota: null, polo: null   // fresa: origine spostata (G52, G92), rotazione (G68), coordinate polari (G16)
     };
+    // la fresa lavora con quote del pezzo (st.x, st.y, st.z); il programma, con G52 G92 G68, scrive in un altro sistema: qui si passa dall'uno all'altro
+    const giraPt = (x, y, v) => { const q = st.ruota, a = x - q.x, b = y - q.y; return [q.x + a * q.c - v * b * q.s, q.y + v * a * q.s + b * q.c]; };
+    const alPezzo = p => { const [x, y] = st.ruota ? giraPt(p.x, p.y, 1) : [p.x, p.y]; return { x: x + st.dx, y: y + st.dy, z: p.z + st.dz }; };
+    const scritta = () => { const [x, y] = st.ruota ? giraPt(st.x - st.dx, st.y - st.dy, -1) : [st.x - st.dx, st.y - st.dy]; return { x, y, z: st.z - st.dz }; };
+    /** Il punto di arrivo di una riga della fresa, nelle quote del pezzo. */
+    const arrivo = (w, sc) => {
+      const p = scritta(), o = Object.assign({}, p);
+      if (w.X !== undefined) p.x = st.ass ? w.X * sc : p.x + w.X * sc;
+      if (w.Y !== undefined) p.y = st.ass ? w.Y * sc : p.y + w.Y * sc;
+      if (w.Z !== undefined) p.z = st.ass ? w.Z * sc : p.z + w.Z * sc;
+      if (st.polo && (w.X !== undefined || w.Y !== undefined)) {   // G16: X = raggio, Y = angolo
+        const q = st.polo;
+        if (w.X !== undefined) { q.r = w.X * sc; q.x = st.ass ? 0 : o.x; q.y = st.ass ? 0 : o.y; }
+        if (w.Y !== undefined) q.a = st.ass ? w.Y : q.a + w.Y;
+        p.x = q.x + q.r * Math.cos(q.a * Math.PI / 180); p.y = q.y + q.r * Math.sin(q.a * Math.PI / 180);
+      }
+      return alPezzo(p);
+    };
+    const usaM6 = !tornio && P.righe.some(r => HA_M6.test(pulisci(r).testo));
+    let pronto = null;   // fresa: l'utensile prenotato con T, che si monta con M6
+    const usaG43 = !tornio && P.righe.some(r => /(^|[^A-Z])G43(?!\d)/.test(pulisci(r).testo));
     const utensili = [];
     let utAtt = null;
     const lim = { x: [Infinity, -Infinity], y: [Infinity, -Infinity], z: [Infinity, -Infinity], lavoro: { x: [Infinity, -Infinity], y: [Infinity, -Infinity], z: [Infinity, -Infinity] } };
@@ -162,6 +187,7 @@
       if (filettando && !rapido) s.fil = filettando;
       const l = Math.hypot((x - st.x) / (tornio ? 2 : 1), y - st.y, z - st.z);
       if (l < 1e-9) return;
+      if (st.montato && !st.lungOk && usaG43 && (!rapido || z < st.z - 1e-6)) { st.lungOk = true; avvisa('T' + st.montato + ' scende senza G43: la macchina usa una lunghezza sbagliata e può urtare. Gli altri utensili hanno G43', riga, 'errore'); }
       segmenti.push(s);
       segna('x', x, !rapido); segna('y', y, !rapido); segna('z', z, !rapido);
       if (!rapido && segmenti.length > 1) { segna('x', st.x, true); segna('y', st.y, true); segna('z', st.z, true); }
@@ -222,22 +248,32 @@
       st.inCiclo = true;
       try { cicloForoDentro(x, y, riga); } finally { st.inCiclo = false; }
     }
+    const passiVisti = new Set();
+    /** Maschiatura: F e S devono dare un passo che esiste (metrico, o filetti per pollice). */
+    function passoMaschio(riga) {
+      const p = st.perGiro ? st.f : st.s > 0 ? st.f / st.s : 0; if (!(p > 0)) return;
+      const k = p.toFixed(4); if (passiVisti.has(k)) return; passiVisti.add(k);
+      const tol = p * 0.006 + (st.perGiro ? 0 : 0.6 / st.s), giusto = [0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.6, 0.7, 0.75, 0.8, 1, 1.25, 1.5, 1.75, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6].concat([80, 72, 64, 56, 48, 44, 40, 36, 32, 28, 27, 24, 20, 19, 18, 16, 14, 13, 12, 11.5, 11, 10, 9, 8, 7, 6, 5, 4.5, 4].map(n => 25.4 / n)).some(q => Math.abs(q - p) <= tol);
+      if (!giusto) avvisa('maschiatura: F e S danno un passo di ' + O.gc(p).replace(/\.$/, '') + ' mm, che non è di un filetto normale. F = S × passo', riga, 'avviso');
+    }
     function cicloForoDentro(x, y, riga) {
       const c = st.ciclo, sc = scala();
+      if (c === 84 || c === 74) passoMaschio(riga);
       const zIn = st.zIniz !== null ? st.zIniz : st.z;
       const r = st.r !== null ? st.r : zIn, zf = st.zc;
       if (zf === null) { avvisa('ciclo senza Z', riga); return; }
       muovi(x, y, st.z, true, riga);
       muovi(x, y, r, true, riga);
       if ((c === 83 || c === 73) && st.q > 0) {
-        let z = r;
+        let z = r, q = st.q * sc;
         let n = 0;
         while (z > zf + 1e-9 && n++ < 1000) {
-          const zn = Math.max(z - st.q * sc, zf);
+          const zn = Math.max(z - q, zf);
           if (z < r) muovi(x, y, c === 83 ? z + 0.5 : z, true, riga);
           muovi(x, y, zn, false, riga, true);
           if (c === 83) muovi(x, y, r, true, riga); else muovi(x, y, zn + 0.5, true, riga);
           z = zn;
+          if (st.qCala) q = Math.max(st.qCala.min * sc || 0.05, q - st.qCala.di * sc);
         }
       } else muovi(x, y, zf, false, riga, true);
       // ritorno: avanzamento per alesatura e maschiatura, rapido per gli altri
@@ -263,7 +299,7 @@
         const punto = /Q[-+]?\d*\.\d*/.test(testo); c.q = Math.abs(w.Q) * (punto ? 1 : st.pollici ? 0.0001 : 0.001) * sc; c.i = 0;
         if (c.q > 0 && c.q < 0.05) { avvisa('G83: Q' + qt(w.Q) + ' vale ' + qt(c.q) + ' mm, una beccata troppo piccola (senza punto Q è in millesimi): simulo il foro in una volta sola', riga); c.q = 0; }
       } else if (w.I !== undefined) { c.q = Math.abs(w.I) * sc; c.i = Math.abs(w.J || 0) * sc; c.min = Math.max(0.05, Math.abs(w.K || 0) * sc); }
-      if (w.F !== undefined) st.f = w.F;
+      if (w.F !== undefined) st.f = w.F * scala();
       if (c.z === null) { avvisa('ciclo senza Z', riga); return; }
       if (Math.abs(x) > 0.01 && !c.fuori) { c.fuori = true; avvisa('G83 con la punta a X' + qt(x) + ': fuori dal centro serve l\'utensile motorizzato', riga); }
       muovi(x, st.y, st.z, true, riga); muovi(x, st.y, c.r, true, riga);
@@ -284,14 +320,14 @@
     const leggiVar = n => {
       if (n === 0) return null;
       if (n >= 1 && n <= 33) return locali[n] === undefined ? null : locali[n];
-      if (n === 5001 || n === 5021 || n === 5041) return st.x;
-      if (n === 5002 || n === 5022 || n === 5042) return st.y;
-      if (n === 5003 || n === 5023 || n === 5043) return st.z;
+      if (n === 5001 || n === 5021 || n === 5041) return scritta().x;
+      if (n === 5002 || n === 5022 || n === 5042) return scritta().y;
+      if (n === 5003 || n === 5023 || n === 5043) return scritta().z;
       if (n === 5061) return st.saltoX !== undefined ? st.saltoX : st.x;
       if (n === 5062) return st.saltoY !== undefined ? st.saltoY : st.y;
       if (n === 5063) return st.saltoZ !== undefined ? st.saltoZ : st.z;
       if (n === 4120) return st.t;
-      if (n === 4109) return st.f;
+      if (n === 4109) return st.f / scala();
       if (n === 4119) return st.s;
       return globali[n] === undefined ? null : globali[n];
     };
@@ -305,10 +341,11 @@
     /** Le parole di un blocco: lettera -> valore (numeri, #n, [espressioni]). */
     function parole(testo, riga) {
       const out = {}, G = [], M = [];
-      let i = 0;
+      let i = 0, spig = false;
       while (i < testo.length) {
         const c = testo[i];
         if (c === ' ' || c === '\t') { i++; continue; }
+        if (c === ',' && /^,\s*[CRA]\s*-?[\d.#[]/.test(testo.slice(i))) { spig = true; i++; continue; }   // ,C2. ,R5.: smusso o raccordo sullo spigolo
         if (!/[A-Z]/.test(c)) throw errore('mi aspettavo una lettera, trovo ' + c);
         i++;
         // il valore arriva fino alla prossima lettera fuori dalle parentesi
@@ -316,7 +353,7 @@
         while (j < testo.length) {
           const d = testo[j];
           if (d === '[') prof++; else if (d === ']') prof--;
-          else if (prof === 0 && /[A-Z]/.test(d)) {
+          else if (prof === 0 && (/[A-Z]/.test(d) || d === ',' && /^,\s*[CRA]\s*-?[\d.#[]/.test(testo.slice(j)))) {
             // funzioni dentro un valore senza parentesi non sono ammesse: lettera nuova
             break;
           }
@@ -328,11 +365,79 @@
         const T = pezzi(val), p = { i: 0 };
         const v = espr(T, p, leggiVar);
         if (p.i < T.length) throw errore('valore non capito dopo ' + c + ': ' + val);
-        if (c === 'G') G.push(v); else if (c === 'M') M.push(v); else out[c] = v;
+        if (spig && c === 'A') { out.angolo = v || 0; spig = false; } else if (spig) { out.spigolo = { tipo: c, v: Math.abs(v || 0), virgola: true }; spig = false; } else if (c === 'G') G.push(v); else if (c === 'M') M.push(v); else out[c] = v;
       }
       out.G = G; out.M = M;
       return out;
     }
+
+    /**
+     * Smusso o raccordo sullo spigolo b tra i tratti a-b e b-c (coordinate del piano). Ritorna i punti che prendono il posto di b, o null se i
+     * tratti sono troppo corti. Lo smusso ,C toglie la stessa misura dai due lati.
+     */
+    function puntiSpigolo(a, b, c, q) {
+      const La = Math.hypot(a.a - b.a, a.b - b.b), Lc = Math.hypot(c.a - b.a, c.b - b.b);
+      if (La < 1e-9 || Lc < 1e-9) return null;
+      const u = { a: (b.a - a.a) / La, b: (b.b - a.b) / La }, v = { a: (c.a - b.a) / Lc, b: (c.b - b.b) / Lc }, giro = Math.atan2(u.a * v.b - u.b * v.a, u.a * v.a + u.b * v.b);
+      if (Math.abs(giro) < 1e-6 || !(q.v > 0)) return [b];
+      const t = q.tipo === 'C' ? q.v : q.v * Math.tan(Math.abs(giro) / 2);
+      if (!(t < Math.min(La, Lc) + 1e-6)) return null;
+      const p1 = { a: b.a - u.a * t, b: b.b - u.b * t }, p2 = { a: b.a + v.a * t, b: b.b + v.b * t };
+      if (q.tipo === 'C') return [p1, p2];
+      const s = giro > 0 ? 1 : -1, ce = { a: p1.a - s * u.b * q.v, b: p1.b + s * u.a * q.v }, t0 = Math.atan2(p1.b - ce.b, p1.a - ce.a), n = Math.max(4, Math.min(180, Math.ceil(Math.abs(giro) * Math.max(q.v, 1) / 0.5))), out = [p1];
+      for (let k = 1; k < n; k++) out.push({ a: ce.a + q.v * Math.cos(t0 + giro * k / n), b: ce.b + q.v * Math.sin(t0 + giro * k / n) });
+      return out.concat(p2);
+    }
+    /** Lo smusso o il raccordo scritto in una riga G1: ,C ,R; al tornio anche C e R senza virgola. */
+    const spigoloDi = (w, g) => w.spigolo || (tornio && g === 1 && (w.X !== undefined || w.Z !== undefined || w.U !== undefined || w.W !== undefined) && (w.C || w.R) ? { tipo: w.C ? 'C' : 'R', v: Math.abs(w.C || w.R) } : null);
+    /**
+     * Tornio: tratto dritto con l'angolo A (o ,A) e una quota sola: l'altra si ricava. A si misura dall'asse Z verso X (180 = verso il mandrino).
+     * x e z sono gli arrivi letti dalle quote; ritorna {x, z}, o null se con quell'angolo la quota non si raggiunge.
+     */
+    function conAngolo(w, x0, z0, x, z) {
+      const g = w.angolo !== undefined ? w.angolo : w.A, haX = w.X !== undefined || w.U !== undefined, haZ = w.Z !== undefined || w.W !== undefined;
+      if (g === undefined || haX && haZ) return { x, z };
+      const c = Math.cos(g * Math.PI / 180), s = Math.sin(g * Math.PI / 180);
+      if (!haX && !haZ || Math.abs(haX ? s : c) < 1e-6 || (haX ? (x - x0) / 2 / s : (z - z0) / c) < -1e-9) return null;
+      return haX ? { x, z: z0 + (x - x0) / 2 / s * c } : { x: x0 + (z - z0) / c * s * 2, z };
+    }
+    let spigolo = null;   // quello della riga prima, che aspetta il tratto dopo
+    const pianoDi = (x, y, z) => (tornio ? { a: z, b: x / 2 } : { a: x, b: y });
+    /** Il tratto dopo e arrivato: si accorcia quello prima e si aggiunge lo smusso o l'arco. */
+    function faiSpigolo(g, x, y, z) {
+      const q = spigolo, sg = segmenti[segmenti.length - 1]; spigolo = null;
+      const male = 'smusso o raccordo sullo spigolo: dopo ci vuole un tratto dritto G1 nello stesso piano. Qui non è simulato';
+      if (g !== 1 || !sg || sg.riga !== q.riga || (!tornio && (st.piano !== 17 || Math.abs(sg.z - sg.z0) > 1e-9 || Math.abs(z - st.z) > 1e-9)) || Math.hypot(x - st.x, y - st.y, tornio ? z - st.z : 0) < 1e-9) { avvisa(male, q.riga); return; }
+      const a = pianoDi(sg.x0, sg.y0, sg.z0), b = pianoDi(sg.x, sg.y, sg.z), pt = puntiSpigolo(a, b, pianoDi(x, y, z), q);
+      if (!pt && q.asse) return;   // C senza virgola troppo grande per uno smusso: e l'asse C del tornio
+      if (!pt) { avvisa('lo smusso o il raccordo ' + q.tipo + O.gc(q.v).replace(/\.$/, '') + ' è più lungo del tratto dritto: la macchina va in allarme', q.riga, 'errore'); return; }
+      if (pt.length < 2) return;
+      const f = st.f, La = Math.hypot(a.a - b.a, a.b - b.b), L1 = Math.hypot(a.a - pt[0].a, a.b - pt[0].b), pezzoX = p => (tornio ? p.b * 2 : p.a), pezzoY = p => (tornio ? st.y : p.b), pezzoZ = p => (tornio ? p.a : st.z);
+      if (utAtt) utAtt.lunghezza -= La - L1;
+      tempo -= sg.dt * (1 - L1 / La); sg.dt *= L1 / La;
+      if (L1 < 1e-9) segmenti.pop(); else { sg.x = pezzoX(pt[0]); sg.y = pezzoY(pt[0]); sg.z = pezzoZ(pt[0]); }
+      st.x = pezzoX(pt[0]); st.y = pezzoY(pt[0]); st.z = pezzoZ(pt[0]); st.f = q.f;
+      pt.slice(1).forEach(p => muovi(pezzoX(p), pezzoY(p), pezzoZ(p), false, q.riga, true));
+      st.f = f;
+    }
+    /**
+     * G28, G30 (ritorno al punto di riferimento, passando dal punto intermedio) e G53 (quote della macchina). Dove sia lo zero macchina il programma
+     * non lo dice: si mostra come una salita alla quota piu alta usata (al tornio anche il diametro piu grande). X e Y della fresa restano dove sono.
+     */
+    function ritorno(gg, w, riga) {
+      const sc = scala(), alto = Math.max(isFinite(lim.z[1]) ? lim.z[1] : 0, st.z), zCasa = alto < 10 ? 50 : alto, ha = ['X', 'Y', 'Z', 'U', 'W'].some(k => w[k] !== undefined);
+      if (!st.ritornoDetto) { st.ritornoDetto = true; avvisa('G' + gg + ': la simulazione mostra una salita. Lo zero macchina vero è un altro punto', riga, 'nota'); }
+      if (st.comp && gg !== 53) compAccesa(riga, 'G' + gg);
+      if (gg !== 53 && ha) {
+        let p;
+        if (tornio) { p = { x: st.x, y: st.y, z: st.z }; if (w.X !== undefined) p.x = st.ass ? w.X * sc : st.x + w.X * sc; if (w.Z !== undefined) p.z = st.ass ? w.Z * sc : st.z + w.Z * sc; if (w.U !== undefined) p.x = st.x + w.U * sc; if (w.W !== undefined) p.z = st.z + w.W * sc; } else p = arrivo(w, sc);
+        if (st.ass && (w.Z !== undefined && p.z < 1e-6 && p.z < st.z - 1e-6 || tornio && w.X !== undefined && p.x < 1e-6 && p.x < st.x - 1e-6)) avvisa('G' + gg + ': prima di andare allo zero macchina passa in rapido da ' + (w.Z !== undefined && p.z < 1e-6 ? 'Z' + O.gc(p.z).replace(/\.$/, '') : 'X0') + ', cioè sul pezzo. Scrivi ' + (tornio ? 'G' + gg + ' U0 W0' : 'G91 G' + gg + ' Z0'), riga, 'errore');
+        muovi(p.x, p.y, p.z, true, riga);
+      }
+      const z = !ha || w.Z !== undefined || w.W !== undefined, x = tornio && (!ha || w.X !== undefined || w.U !== undefined);
+      muovi(x ? Math.max(isFinite(lim.x[1]) ? lim.x[1] : 0, st.x) : st.x, st.y, z ? Math.max(zCasa, st.z) : st.z, true, riga);
+    }
+    const compAccesa = (riga, dove) => { avvisa(dove + ' con la compensazione G' + st.comp + ' ancora accesa: manca G40', riga, dove === 'M30' ? 'avviso' : 'errore'); st.comp = 0; };
 
     // ----- cicli fissi del tornio (forma a due blocchi: il primo con U/R o P/Q/R, il secondo con i dati) -----
     const cicli = {};
@@ -341,7 +446,7 @@
       const kP = etichetta(nP, riga), kQ = etichetta(nQ, riga);
       if (kP < 0 || kQ < 0 || kQ < kP) return null;
       const pts = [{ a: st.z, b: st.x / 2 }];
-      let x = st.x, z = st.z, g = 0;
+      let x = st.x, z = st.z, g = 0, q = null, daRivedere = null;   // q = smusso o raccordo che aspetta il tratto dopo
       for (let k = kP; k <= kQ; k++) {
         const t = pulisci(P.righe[k]).testo;
         if (!t) continue;
@@ -350,7 +455,11 @@
         let xn = x, zn = z;
         if (w.X !== undefined) xn = w.X * sc; if (w.Z !== undefined) zn = w.Z * sc;
         if (w.U !== undefined) xn = x + w.U * sc; if (w.W !== undefined) zn = z + w.W * sc;
+        if (g === 1) { const p = conAngolo(w, x, z, xn, zn); if (p) { xn = p.x; zn = p.z; } }
         if (xn === x && zn === z) continue;
+        if (q && g === 1) { const pt = puntiSpigolo(q.a, q.b, { a: zn, b: xn / 2 }, q); if (pt) pts.splice(q.i, 1, ...pt); }
+        q = null; daRivedere = spigoloDi(w, g);
+        if (daRivedere) q = Object.assign({ a: pts[pts.length - 1], b: { a: zn, b: xn / 2 }, i: pts.length }, daRivedere, { v: daRivedere.v * sc });
         if ((g === 2 || g === 3) && (w.R !== undefined && O.centroArco || w.I !== undefined || w.K !== undefined)) {
           const p0 = { a: z, b: x / 2 }, p1 = { a: zn, b: xn / 2 };
           // come nei movimenti: vale R se c'e, altrimenti il centro e a I (sul raggio) e K dal punto di partenza
@@ -403,7 +512,7 @@
         const zLim = pr.pts.length > 1 && Math.abs(pr.pts[1].b - pr.pts[0].b) < 1e-9 ? pr.pts[1].a : pr.pts[0].a;
         let sg;
         try { sg = O.sgrossaTornio(pr.pts.slice(1), x0, ap, (w.U || 0) * sc, (w.W || 0) * sc, z0, zLim + (w.W || 0) * sc); } catch (e) { if (!e.troppoLungo) throw e; avvisa('la passata del ciclo G71 è troppo piccola: più di ' + O.MAX_PASSATE + ' passate', riga, 'errore'); return true; }
-        if (w.F !== undefined) st.f = w.F;
+        if (w.F !== undefined) st.f = w.F * scala();
         sg.passate.forEach(pa => {
           if (pa.tasca) return;   // il G71 (tipo I) non scava le gole
           muovi(pa.x, st.y, z0, true, riga);
@@ -431,7 +540,7 @@
         const pts = pr.pts.slice(1);
         const zFin = Math.max.apply(null, pts.map(q => q.a)) + (w.W || 0) * sc, xFin = 2 * Math.min.apply(null, pts.map(q => q.b)) + (w.U || 0) * sc;
         if (Math.max.apply(null, pts.map(q => q.a)) - Math.min.apply(null, pts.map(q => q.a)) > 0.01) avvisa('G72 con un profilo non piano: la simulazione fa solo le passate fino alla faccia più alta', riga);
-        if (w.F !== undefined) st.f = w.F;
+        if (w.F !== undefined) st.f = w.F * scala();
         let z = z0, k = 0;
         while (z > zFin + 1e-9 && k++ < 2000) {
           z = Math.max(z - ap, zFin);
@@ -453,7 +562,7 @@
         const pts = pr.pts.slice(1);
         if (!pts.length) return false;
         const fu = (w.U || 0) * sc, fw = (w.W || 0) * sc;
-        if (w.F !== undefined) st.f = w.F;
+        if (w.F !== undefined) st.f = w.F * scala();
         for (let i = 1; i <= nP; i++) {
           const k = nP > 1 ? (nP - i) / (nP - 1) : 0, ox = fu + 2 * di * k, oz = fw + dk * k;
           pts.forEach((q, j) => muovi(2 * q.b + ox, st.y, q.a + oz, j === 0, riga, j > 0));
@@ -470,7 +579,7 @@
       }
       if (gg === 74) {
         const zf = w.Z * sc, q = (w.Q || 0) / 1000 * sc || Math.abs(zf - z0);
-        if (w.F !== undefined) st.f = w.F;
+        if (w.F !== undefined) st.f = w.F * scala();
         // con X: gola frontale, piu affondamenti spostati di P (raggio, millesimi) verso X
         const xx = [x0];
         if (w.X !== undefined) { const xf = w.X * sc, dp = 2 * ((w.P || 0) / 1000 * sc || Math.abs(xf - x0) / 2), s = xf < x0 ? -1 : 1; for (let x = x0 + s * dp, k = 0; s * (xf - x) > 1e-9 && k < 500; x += s * dp, k++) xx.push(x); if (Math.abs(xx[xx.length - 1] - xf) > 1e-9) xx.push(xf); }
@@ -485,7 +594,7 @@
       }
       if (gg === 75) {
         const xf = w.X * sc, zf = w.Z !== undefined ? w.Z * sc : z0, dq = (w.Q || 0) / 1000 * sc;
-        if (w.F !== undefined) st.f = w.F;
+        if (w.F !== undefined) st.f = w.F * scala();
         const zz = [];
         if (dq > 0) { for (let z = z0; z > zf + 1e-9; z -= dq) zz.push(z); }
         zz.push(zf);
@@ -498,7 +607,7 @@
         const h = (w.P || 0) / 1000 * sc, d1 = (w.Q || 0) / 1000 * sc, xf = w.X * sc, zf = w.Z * sc, i = (w.R || 0) * sc * 2;
         if (!(h > 0) || !(d1 > 0)) return false;
         const fin = prima.P !== undefined ? Math.floor(Math.round(prima.P) / 10000) : 1;
-        if (w.F !== undefined) st.f = w.F;
+        if (w.F !== undefined) st.f = w.F * scala();
         const sg = xf > x0 ? -1 : 1;      // filetto interno: si va verso l'esterno
         const xs = xf + sg * 2 * h + i;    // diametro della cresta all'inizio
         const prof = [];
@@ -524,7 +633,7 @@
       const xf = w.X !== undefined ? w.X * sc : w.U !== undefined ? x0 + w.U * sc : st.cicloT && st.cicloT.xf !== undefined ? st.cicloT.xf : x0;
       const zf = w.Z !== undefined ? w.Z * sc : w.W !== undefined ? z0 + w.W * sc : st.cicloT && st.cicloT.zf !== undefined ? st.cicloT.zf : z0;
       const r = (w.R !== undefined ? w.R : st.cicloT && st.cicloT.gg === gg ? st.cicloT.r : 0) * sc;
-      if (w.F !== undefined) st.f = w.F;
+      if (w.F !== undefined) st.f = w.F * scala();
       st.cicloT = { gg, xf, zf, r: r / sc };
       if (gg === 94) {
         // sfacciatura: in Z, taglio verso X, ritorno in Z al lavoro, uscita in X
@@ -553,7 +662,7 @@
       while (inizio > 0 && !/^\s*[O:]\d+/i.test(P.righe[inizio])) inizio--;
       fine = inizio + 1;
       while (fine < P.righe.length && !/^\s*[O:]\d+/i.test(P.righe[fine])) fine++;
-      for (let k = inizio; k < fine; k++) { const m = /^\s*N(\d+)/i.exec(P.righe[k]); if (m && Number(m[1]) === n) return k; }
+      for (let k = inizio; k < fine; k++) { const m = /^\s*(?:\/[1-9]?\s*)?N(\d+)/i.exec(P.righe[k]); if (m && Number(m[1]) === n) return k; }
       return -1;
     };
     // si torna indietro dalla stessa riga con le stesse variabili (e la stessa posizione, se il programma la legge): non si esce mai.
@@ -645,25 +754,39 @@
           if (!st.primoErrore) st.primoErrore = e.message + ' (riga ' + (riga + 1) + ')';
           continue;
         }
+        for (const g of w.G) if (g === 20) st.pollici = true; else if (g === 21) st.pollici = false;   // vale gia per le quote di questa riga
         const sc = scala();
         let mossa = null, numG = null, senzaAssi = false;
         for (const g of w.G) {
           const gg = Math.round(g * 10) / 10;
-          if (gg === 0 || gg === 1 || gg === 2 || gg === 3) { if ((st.ciclo || st.foroT && st.foroT.g === 83) && !w.G.includes(80)) avvisa('ciclo fisso G' + (st.ciclo || st.foroT.g) + ' chiuso senza G80', riga, 'avviso'); st.moto = gg; mossa = gg; st.ciclo = null; st.cicloT = null; st.foroT = null; }
+          if (gg === 0 || gg === 1 || gg === 2 || gg === 3) { if ((st.ciclo || st.foroT && st.foroT.g === 83) && !w.G.includes(80)) avvisa('ciclo fisso G' + (st.ciclo || st.foroT.g) + ' chiuso senza G80', riga, 'avviso'); st.moto = gg; mossa = gg; st.ciclo = null; st.zc = st.r = st.q = null; st.cicloT = null; st.foroT = null; }
           else if (gg === 4) { st.pausa += (w.P !== undefined ? w.P / 1000 : (w.X || w.U || 0)); senzaAssi = true; }
           else if (gg === 17 || gg === 18 || gg === 19) st.piano = gg;
           else if (gg === 20) st.pollici = true; else if (gg === 21) st.pollici = false;
           else if (tornio && (gg === 90 || gg === 92 || gg === 94) && (w.X !== undefined || w.Z !== undefined || w.U !== undefined || w.W !== undefined) && !w.G.some(v => [0, 1, 2, 3, 32, 33].includes(Math.round(v)))) { if (gg === 90) st.cicloT = null; numG = 'semplice' + gg; }
-          else if (gg === 90) st.ass = true; else if (gg === 91) st.ass = false;
+          else if (gg === 90) { st.ass = true; st.g91Rimasto = false; } else if (gg === 91) { st.ass = false; st.g91Rimasto = !w.G.includes(90) && w.G.some(v => v === 28 || v === 30); }
           else if (gg === 94) st.perGiro = false; else if (gg === 95) st.perGiro = true;
-          else if (gg === 96) { st.g96 = true; if (tornio && !st.giriMax && !w.G.some(v => Math.round(v) === 50 || Math.round(v) === 92)) avvisa('G96 (Vc costante) senza limite dei giri G50 S... o G92 S...: vicino al centro il mandrino va al massimo', riga, 'errore'); } else if (gg === 97) st.g96 = false;
+          else if (gg === 96) { st.g96 = true; if (tornio && !st.giriMax && !w.G.some(v => Math.round(v) === 50 || Math.round(v) === 92)) avvisa('G96 (Vc costante) senza limite dei giri G50 S... o G92 S...: vicino al centro il mandrino va al massimo', riga, 'errore'); } else if (gg === 97) {
+            if (tornio && st.g96 && w.S === undefined) { st.s = Math.round(giriAttuali(st.x)); avvisa('G97 senza S: restano i giri di questo momento (' + st.s + '). Scrivi G97 S...', riga, 'avviso'); }
+            st.g96 = false;
+          }
           else if (gg === 98) { if (tornio) st.perGiro = false; else st.ritornoR = false; }
           else if (gg === 99) { if (tornio) st.perGiro = true; else st.ritornoR = true; }
           else if (gg === 50 && tornio) { if (w.S !== undefined) { st.giriMax = w.S; w.S = undefined; } senzaAssi = true; }
           else if (gg === 92 && tornio && w.S !== undefined && w.X === undefined && w.Z === undefined) { st.giriMax = w.S; w.S = undefined; }
-          else if ((gg === 10 || gg === 52 || gg === 92) && !tornio) { senzaAssi = true; if (gg !== 10) avvisa('G' + gg + ': spostamento dell\'origine non simulato', riga); }
+          else if (gg === 10 && !tornio) senzaAssi = true;
+          else if (gg === 52 && !tornio) { senzaAssi = true; if (w.X !== undefined) st.dx = w.X * sc; if (w.Y !== undefined) st.dy = w.Y * sc; if (w.Z !== undefined) st.dz = w.Z * sc; }
+          else if (gg === 92 && !tornio) { senzaAssi = true; const p = scritta(), q = Object.assign({}, p); if (w.X !== undefined) q.x = w.X * sc; if (w.Y !== undefined) q.y = w.Y * sc; if (w.Z !== undefined) q.z = w.Z * sc; const a = alPezzo(q); st.dx += st.x - a.x; st.dy += st.y - a.y; st.dz += st.z - a.z; }
+          else if (gg === 68 && !tornio) {
+            senzaAssi = true;
+            if (w.I !== undefined || w.J !== undefined || w.K !== undefined || st.piano !== 17) avvisa('G68 fuori dal piano XY non simulato', riga);
+            else { st.ruota = null; const p = scritta(), a = (w.R || 0) * Math.PI / 180; st.ruota = { x: w.X !== undefined ? w.X * sc : p.x, y: w.Y !== undefined ? w.Y * sc : p.y, c: Math.cos(a), s: Math.sin(a) }; if (w.R === undefined) avvisa('G68 senza l\'angolo R', riga); }
+          }
+          else if (gg === 69 && !tornio) st.ruota = null;
+          else if (gg === 16 && !tornio) st.polo = { r: 0, a: 0, x: 0, y: 0 };
+          else if (gg === 15 && !tornio) st.polo = null;
           else if (gg === 32 || gg === 33) { st.moto = 32; mossa = 32; st.cicloT = null; st.foroT = null; }
-          else if (gg === 80) { st.ciclo = null; st.cicloT = null; st.foroT = null; }
+          else if (gg === 80) { st.ciclo = null; st.zc = st.r = st.q = null; st.cicloT = null; st.foroT = null; }
           else if (tornio && gg >= 81 && gg <= 89 && gg % 1 === 0) { st.foroT = { g: gg, z0: st.z, r: st.z, z: null, q: 0, i: 0 }; st.cicloT = null; if (gg !== 83) avvisa('G' + gg + ' non simulato', riga); }
           else if ([73, 74, 76, 81, 82, 83, 84, 85, 86, 87, 88, 89].includes(gg) && !tornio) {
             st.ciclo = gg; st.zIniz = st.z;
@@ -675,7 +798,12 @@
           else if (gg === 31) { st.moto = 31; mossa = 31; }
           else if ([40, 41, 42, 43, 44, 49, 15, 16, 61, 64, 68, 69, 69.1, 54, 55, 56, 57, 58, 59, 54.1, 40.1, 5, 5.1, 8, 9].includes(gg)) {
             if (gg === 40) st.comp = 0;
-            if (gg === 41 || gg === 42) { st.comp = gg; avvisa('compensazione raggio G' + gg + ': la simulazione mostra il profilo programmato; il centro fresa si vede con il raggio', riga, 'nota'); }
+            if (gg === 43 || gg === 44) st.lungOk = true;
+            if (gg === 41 || gg === 42) {
+              if (w.D !== undefined) st.conD = true;
+              if (!tornio && !st.conD) { st.conD = true; avvisa('G' + gg + ' senza D: la macchina usa il correttore di raggio che trova, non quello di questo utensile', riga, 'avviso'); }
+              st.comp = gg; avvisa('compensazione raggio G' + gg + ': la simulazione mostra il profilo programmato; il centro fresa si vede con il raggio', riga, 'nota');
+            }
           }
           else avvisa('G' + gg + ' non simulato', riga);
         }
@@ -692,25 +820,36 @@
           pc = P.prog[num] + 1;
           continue;
         }
-        if (numG === 28 || numG === 30 || numG === 53) { avvisa('G' + numG + ': ritorno al punto macchina, non simulato', riga); continue; }
-        if (w.F !== undefined) st.f = w.F * (st.perGiro ? 1 : sc);
+        if (numG === 28 || numG === 30 || numG === 53) { ritorno(numG, w, riga); continue; }
+        if (w.F !== undefined) st.f = w.F * sc;
         if (w.F !== undefined && ((st.perGiro && w.F > 3 && !w.G.some(v => [32, 33, 76].includes(Math.round(v))) && st.moto !== 32) || (!st.perGiro && w.F > 20000))) avvisa('avanzamento F' + w.F + ' molto alto: controlla (numero letto male?)', riga, 'avviso');
         if (w.H !== undefined && w.G.some(v => Math.round(v) === 43) && st.t && Math.round(w.H) !== st.t) avvisa('G43 H' + Math.round(w.H) + ' con l\'utensile T' + st.t + ': correttore di un altro utensile?', riga, 'avviso');
-        if (w.S !== undefined) { st.s = w.S; if (utAtt && !utAtt.s.includes(Math.round(w.S))) utAtt.s.push(Math.round(w.S)); }
+        if (w.S !== undefined) st.s = w.S;
+        const monta = (t, commento) => {
+          st.t = t; utAtt = utensili.find(u => u.t === t);
+          if (!utAtt) { utAtt = { t, riga, s: [], f: [], lunghezza: 0, commento: '' }; utensili.push(utAtt); }
+          if (!utAtt.commento && commento) utAtt.commento = commento;
+        };
+        const cambio = !tornio && w.M.some(k => Math.round(k) === 6);
         if (w.T !== undefined) {
           const tt = Math.round(w.T);
-          st.t = tornio && tt > 99 ? Math.floor(tt / 100) : tt;
-          utAtt = utensili.find(u => u.t === st.t);
-          if (!utAtt) { utAtt = { t: st.t, riga, s: [], f: [], lunghezza: 0, commento: st.ultimoCommento && /T\s*\d/.test(raw) ? b.commento : '' }; utensili.push(utAtt); }
-          if (!utAtt.commento && b.commento) utAtt.commento = b.commento;
-        }
+          // con M6 altrove, un T da solo prenota: in lavoro resta l'utensile che c'e gia
+          if (usaM6 && !cambio && st.t) pronto = { t: tt, commento: b.commento }; else { monta(tornio && tt > 99 ? Math.floor(tt / 100) : tt, b.commento); pronto = null; }
+        } else if (cambio && pronto) { monta(pronto.t, pronto.commento || b.commento); pronto = null; } else if (utAtt && cambio && b.commento && !utAtt.commento) utAtt.commento = b.commento;
+        if (w.S !== undefined && utAtt && !utAtt.s.includes(Math.round(w.S))) utAtt.s.push(Math.round(w.S));
         if (w.F !== undefined && utAtt && !utAtt.f.includes(w.F)) utAtt.f.push(w.F);
         // M
         for (const mm of w.M) {
           const k = Math.round(mm);
-          if (k === 3 || k === 4) { st.mandrino = true; st.mandrinoAvvisato = false; if (!(st.s > 0) && w.S === undefined) avvisa('mandrino acceso senza giri S', riga, 'avviso'); }
+          if (k === 3 || k === 4 || k === 13 || k === 14) {   // M13 e M14: mandrino e refrigerante insieme
+            st.mandrino = true; st.mandrinoAvvisato = false; if (!(st.s > 0) && w.S === undefined) avvisa('mandrino acceso senza giri S', riga, 'avviso'); }
           else if (k === 5 || k === 6) st.mandrino = false;
-          if (k === 30 || k === 2) { st.mandrino = false; if (pila.length === 0) st.finito = true; }
+          if (k === 6 && !tornio) {
+            if (st.comp) compAccesa(riga, 'M6');
+            if (st.z < -1e-6 && segmenti.length) avvisa('cambio utensile con la punta ancora sotto Z0: alza Z prima di M6', riga, 'avviso');
+            st.montato = st.t; st.lungOk = w.G.some(v => v === 43 || v === 44); st.conD = false;
+          }
+          if (k === 30 || k === 2) { if (st.comp && !pila.length) compAccesa(riga, 'M30'); st.mandrino = false; if (pila.length === 0) st.finito = true; }
           else if (k === 0 || k === 1) messaggi.push({ tipo: 'stop', testo: 'M' + k + (st.ultimoCommento ? ': ' + st.ultimoCommento : ''), riga });
           else if (k === 98) {
             let num = Math.round(w.P || 0), ripeti = w.L;
@@ -737,9 +876,10 @@
           continue;
         }
         // coordinate
-        const haAssi = w.X !== undefined || w.Y !== undefined || w.Z !== undefined || w.U !== undefined || w.W !== undefined || (!tornio && w.V !== undefined);
+        const haAssi = w.X !== undefined || w.Y !== undefined || w.Z !== undefined || w.U !== undefined || w.W !== undefined || (!tornio && w.V !== undefined) || w.angolo !== undefined;
         if (!haAssi && mossa === null) continue;
         let x = st.x, y = st.y, z = st.z;
+        if (!st.ass && st.g91Rimasto) { st.g91Rimasto = false; avvisa('dopo G91 G28 manca G90: queste quote sono ancora incrementali', riga, 'errore'); }
         if (tornio) {
           if (w.X !== undefined) x = st.ass ? w.X * sc : st.x + w.X * sc;
           if (w.Z !== undefined) z = st.ass ? w.Z * sc : st.z + w.Z * sc;
@@ -747,27 +887,47 @@
           if (w.W !== undefined) z = st.z + w.W * sc;
           if (w.Y !== undefined) y = st.ass ? w.Y * sc : st.y + w.Y * sc;
         } else {
+          if (['A', 'B', 'C'].some(k => w[k] !== undefined) && !st.asseDetto) { st.asseDetto = true; avvisa('asse ' + ['A', 'B', 'C'].find(k => w[k] !== undefined) + ': la simulazione non gira il pezzo', riga, 'nota'); }
           if (st.ciclo && !mossa) {
             // nei cicli Z e R sono i dati del ciclo
-            if (w.Z !== undefined) st.zc = st.ass ? w.Z * sc : (st.r !== null ? st.r : st.z) + w.Z * sc;
-            if (w.R !== undefined) st.r = st.ass ? w.R * sc : st.z + w.R * sc;
-            if (w.Q !== undefined) st.q = w.Q;
-            const xc = w.X !== undefined ? (st.ass ? w.X * sc : st.x + w.X * sc) : st.x;
-            const yc = w.Y !== undefined ? (st.ass ? w.Y * sc : st.y + w.Y * sc) : st.y;
-            if (w.X !== undefined || w.Y !== undefined || w.Z !== undefined || w.R !== undefined || w.G.some(g => [73, 81, 82, 83, 84, 85, 86, 87, 88, 89].includes(Math.round(g)))) cicloForo(xc, yc, riga);
+            if (w.Z !== undefined) st.zc = st.ass ? w.Z * sc + st.dz : (st.r !== null ? st.r : st.z) + w.Z * sc;
+            if (w.R !== undefined) { const r = st.ass ? w.R * sc + st.dz : st.z + w.R * sc; if (!st.ass && w.Z !== undefined) st.zc = r + w.Z * sc; st.r = r; }
+            if (w.Q !== undefined) { st.q = w.Q; st.qCala = null; }
+            const cala = st.ciclo === 83 && w.I !== undefined && w.Q === undefined;   // I J K al posto di Q: prima beccata, di quanto cala, la piu piccola
+            if (cala) { st.q = Math.abs(w.I); st.qCala = { di: Math.abs(w.J || 0), min: Math.abs(w.K || 0) }; }
+            if (w.X !== undefined || w.Y !== undefined || w.Z !== undefined || w.R !== undefined || w.G.some(g => [73, 74, 81, 82, 83, 84, 85, 86, 87, 88, 89].includes(Math.round(g)))) {
+              // K o L = quante volte (in G91 una fila di fori); 0 = solo i dati, senza forare
+              const v = st.ciclo === 76 || st.ciclo === 87 || cala ? w.L : w.K !== undefined ? w.K : w.L, volte = v === undefined || v === null ? 1 : Math.min(1000, Math.max(0, Math.round(v)));
+              if (volte > 1 && st.ass) avvisa((w.K !== undefined ? 'K' : 'L') + volte + ' in quote assolute: fora ' + volte + ' volte nello stesso punto. Manca G91?', riga, 'avviso');
+              for (let n = 0; n < (st.ass ? Math.min(1, volte) : volte); n++) { const p = arrivo({ X: w.X, Y: w.Y }, sc); cicloForo(p.x, p.y, riga); }
+            }
             continue;
           }
-          if (w.X !== undefined) x = st.ass ? w.X * sc : st.x + w.X * sc;
-          if (w.Y !== undefined) y = st.ass ? w.Y * sc : st.y + w.Y * sc;
-          if (w.Z !== undefined) z = st.ass ? w.Z * sc : st.z + w.Z * sc;
+          const p = arrivo(w, sc); x = p.x; y = p.y; z = p.z;
         }
         const g = mossa !== null ? mossa : st.moto;
+        if ((g === 2 || g === 3) && w.G.some(v => v === 40 || v === 41 || v === 42)) avvisa('G' + w.G.find(v => v >= 40 && v <= 42) + ' nella riga di un arco: la macchina va in allarme. Accendi e spegni la compensazione in un tratto dritto', riga, 'errore');
+        if (tornio && g === 1 && (w.angolo !== undefined || w.A !== undefined)) {
+          const p = conAngolo(w, st.x, st.z, x, z);
+          if (p) { x = p.x; z = p.z; } else avvisa('angolo A senza una quota da raggiungere: il punto dipende dalla riga dopo, non è simulato', riga);
+        } else if (w.angolo !== undefined) avvisa('angolo A senza una quota da raggiungere: il punto dipende dalla riga dopo, non è simulato', riga);
+        if (spigolo) faiSpigolo(g, x, y, z);
+        const quanti = segmenti.length;
         if (g === 0) muovi(x, y, z, true, riga);
         else if (g === 1 || g === 32 || g === 31) {
-          if (g === 32) { const pf = w.F !== undefined ? w.F : (w.E !== undefined ? w.E : st.f); filettando = pf > 0 ? pf : 0; muovi(x, y, z, false, riga, true); filettando = 0; if (!(pf > 0)) avvisa('filettatura senza passo F', riga); }
+          if (g === 32) { const pf = w.F !== undefined ? w.F * sc : (w.E !== undefined ? w.E * sc : st.f); filettando = pf > 0 ? pf : 0; muovi(x, y, z, false, riga, true); filettando = 0; if (!(pf > 0)) avvisa('filettatura senza passo F', riga); }
           else muovi(x, y, z, false, riga, true);
           if (g === 31) { st.saltoX = x; st.saltoY = y; st.saltoZ = z; avvisa('G31 tastatura: simulata come se il tastatore toccasse alla fine della corsa', riga); }
-        } else if (g === 2 || g === 3) arco(x, y, z, g === 2, w, riga);
+        } else if (g === 2 || g === 3) {
+          if (st.ruota && st.piano !== 17) avvisa('G68 fuori dal piano XY non simulato', riga);
+          // con G68 anche il centro I J gira
+          arco(x, y, z, g === 2, st.ruota ? Object.assign({}, w, { I: (w.I || 0) * st.ruota.c - (w.J || 0) * st.ruota.s, J: (w.I || 0) * st.ruota.s + (w.J || 0) * st.ruota.c }) : w, riga);
+        }
+        const nuovo = spigoloDi(w, g);
+        if (nuovo && nuovo.v > 0) {
+          if (g !== 1) avvisa('smusso o raccordo sullo spigolo: dopo ci vuole un tratto dritto G1 nello stesso piano. Qui non è simulato', riga);
+          else if (segmenti.length > quanti) spigolo = { tipo: nuovo.tipo, v: nuovo.v * sc, riga, f: st.f, asse: !nuovo.virgola && nuovo.tipo === 'C' };
+        }
       }
     } catch (e) {
       if (!e.iso) throw e;
@@ -789,17 +949,18 @@
   function indovinaModo(testo) {
     const t = String(testo || '').toUpperCase().replace(/\([^)]*\)/g, '');
     let tor = 0, fre = 0;
-    if (/\bG18\b/.test(t)) tor += 2;
-    if (/\bG9[67]\b/.test(t)) tor += 2;
-    if (/\bG50\s*S/.test(t)) tor += 2;
-    if (/\bT\d{4}\b/.test(t)) tor += 2;
-    if (/\bG3[23]\b/.test(t)) tor += 1;
+    const G = q => new RegExp('(^|[^A-Z])G0*(' + q + ')(?![\\d.])').test(t);   // le parole possono essere attaccate: G90G17
+    if (G('18')) tor += 2;
+    if (G('96|97')) tor += 2;
+    if (/(^|[^A-Z])G50\s*S/.test(t)) tor += 2;
+    if (/(^|[^A-Z])T\d{4}(?!\d)/.test(t)) tor += 2;
+    if (G('32|33')) tor += 1;
     if (/[^A-Z]U-?\d|[^A-Z]W-?\d/.test(' ' + t) && !/#/.test(t)) tor += 1;
-    if (/\bG17\b/.test(t)) fre += 2;
-    if (/\bM0?6\b/.test(t)) fre += 2;
-    if (/\bG4[39]\b/.test(t)) fre += 2;
-    if (/\bG8[1-9]\b|\bG73\b/.test(t)) fre += 1;
-    if (/\bY-?[\d.#[]/.test(t)) fre += 2;
+    if (G('17')) fre += 2;
+    if (HA_M6.test(t)) fre += 2;
+    if (G('43|49')) fre += 2;
+    if (G('8[1-9]|73')) fre += 1;
+    if (/(^|[^A-Z])Y-?[\d.#[]/.test(t)) fre += 2;
     return tor > fre ? 'tornio' : 'fresa';
   }
 
@@ -919,23 +1080,44 @@
     chiudi(); return [...out];
   }
 
+  /**
+   * Quote intere senza il punto (X50) in un programma dove le altre l'hanno (X50.): quasi sempre un punto dimenticato, e su molti controlli
+   * X50 vale 0,05 mm. Se il programma scrive tutti gli interi senza punto (come fanno molti CAM) non si dice niente. Ritorna [{riga, parola, vale}].
+   */
+  function puntiMancanti(righe, tornio) {
+    const senza = []; let con = 0;
+    if (righe.some(l => /G20(?!\d)/.test(pulisci(l).testo))) return [];
+    righe.forEach((l, i) => {
+      const t = pulisci(l).testo;
+      if (!t || /[#[]|G65|G66|G10(?!\d)|G0?4(?!\d)|G28|G30|G53/.test(t) || tornio && /G7[0-6]|G8\d/.test(t)) return;
+      const re = /([XYZUVWIJR])\s*([-+]?)(\d+)(\.0*)?(?![\d.])/g; let m;
+      while ((m = re.exec(t))) { if (!Number(m[3])) continue; if (m[4] !== undefined) con++; else senza.push({ riga: i, parola: m[1] + m[2] + m[3], vale: (m[2] === '-' ? '-' : '') + String(Number(m[3]) / 1000).replace('.', ',') }); }
+    });
+    return con >= 4 && senza.length * 3 <= con ? senza.slice(0, 20) : [];
+  }
+
   /** Controllo del programma: esecuzione piu i controlli sul testo. Ritorna il risultato di esegui con le segnalazioni. */
   function controlla(testo, opz) {
     const r = esegui(testo, opz);
     const S = r.segnalazioni, righe = r.righe;
     const metti = (riga, livello, t) => { if (!S.some(x => x.riga === riga && x.testo === t)) S.push({ riga, livello, testo: t }); };
-    let fine = false;
+    let fine = false, T1 = null;
     righe.forEach((l, i) => {
       const senza = l.replace(/;.*$/, '');
       const ap = (senza.match(/\(/g) || []).length, ch = (senza.match(/\)/g) || []).length;
       if (ap !== ch) metti(i, 'errore', 'parentesi del commento non chiuse');
       const t = pulisci(l).testo;
-      if (/\bM0?(30|2|99)\b/.test(t)) fine = true;
-      if (r.modo === 'fresa' && /(^|[^A-Z#])T\d+/.test(t) && !/\bM0?6\b/.test(t)) {
-        const dopo = righe.slice(i + 1, i + 3).map(x => pulisci(x).testo).join(' ');
-        if (!/\bM0?6\b/.test(dopo) && !/G65|M98/.test(t)) metti(i, 'avviso', 'T senza M6: l\'utensile si prepara ma non si cambia');
+      if (/(^|[^A-Z])M0*(30|2|99)(?!\d)/.test(t)) fine = true;
+      const mt = r.modo === 'fresa' && /(^|[^A-Z#])T0*(\d+)/.exec(t);
+      if (mt && !HA_M6.test(t) && !/G65|M98/.test(t)) {
+        // prenotare l'utensile dopo e normale: si avvisa solo se prima del T seguente non c'e nessun M6 (e non e il primo utensile, prenotato per il pezzo dopo)
+        const primo = T1 !== null && T1 === mt[2]; let monta = false;
+        for (let k = i + 1; k < righe.length && !monta; k++) { const q = pulisci(righe[k]).testo; if (HA_M6.test(q) && !/(^|[^A-Z#])T\d/.test(q)) monta = true; else if (/(^|[^A-Z#])T\d/.test(q)) { monta = HA_M6.test(q) && new RegExp('(^|[^A-Z#])T0*' + mt[2] + '(?!\\d)').test(q); break; } }
+        if (!monta && !primo) metti(i, 'avviso', 'T senza M6: l\'utensile si prepara ma non si cambia');
       }
+      if (mt && T1 === null) T1 = mt[2];
     });
+    puntiMancanti(righe, r.modo === 'tornio').forEach(x => metti(x.riga, 'avviso', x.parola + ' senza punto: su molti controlli vale ' + x.vale + ' mm. Qui gli altri numeri interi hanno il punto'));
     if (!fine && righe.some(l => pulisci(l).testo)) metti(righe.length - 1, 'avviso', 'manca la fine del programma (M30 o M2)');
     giriSospetti(r.segmenti).forEach(i => metti(i, 'avviso', 'giro completo: l\'arrivo dell\'arco è uguale alla partenza. Se qui volevi un piccolo raccordo, la macchina gira tutto intorno ed entra nel pezzo'));
     S.sort((a, b) => (a.livello === b.livello ? 0 : a.livello === 'errore' ? -1 : 1) || a.riga - b.riga);
@@ -1026,7 +1208,7 @@
     return { testo: A.concat(B.slice(k)).join('\n'), ripetute: k };
   }
 
-  const Iso = { centroFresa, controllaIngombri, eseguiISO: esegui, controllaISO: controlla, pulisciLettura, uniscLetture, indovinaModo, pulisciRiga: pulisci };
+  const Iso = { centroFresa, controllaIngombri, eseguiISO: esegui, controllaISO: controlla, pulisciLettura, uniscLetture, indovinaModo, pulisciRiga: pulisci, puntiMancanti };
   Object.assign(O, Iso);
   if (typeof module !== 'undefined' && module.exports) module.exports = O;
 })(typeof self !== 'undefined' ? self : this);

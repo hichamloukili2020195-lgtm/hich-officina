@@ -2,6 +2,21 @@
 
 Hich-Officina: una voce per versione, la piu recente in alto.
 
+## 2.81.0 - Controllo dei programmi più severo
+**Errori corretti**
+- Importante: traducendo per i due linguaggi non ISO un programma scritto a mano, un ciclo in G91 usciva con la profondità sbagliata, e K, L, smussi ,C e raccordi ,R sparivano senza avviso. Ora l'app dice quale riga non sa tradurre e non traduce. I programmi fatti dall'app non erano toccati. Se hai tradotto programmi tuoi con questi codici, ricontrollali.
+- Simulazione: G52, G92, G68, G16, ripetizioni K e L dei cicli, smussi ,C e raccordi ,R (al tornio anche C e R senza virgola) erano ignorati o letti male. Ora si vedono nel posto giusto.
+- G20 valeva solo dalla riga dopo e l'avanzamento in pollici al giro era sbagliato.
+- G28, G30 e G53 non davano la salita: il rapido seguente sembrava un urto.
+- Utensile prenotato (T2 da solo, poi M6 più avanti): i tagli e i tempi finivano sotto l'utensile sbagliato.
+- Programmi scritti attaccati (G90G17, T1M06), M13, M14 e salti di blocco /2 letti male.
+**Novità**
+- Nuovi controlli: G43 dimenticato, G90 dimenticato dopo G91 G28, G90 G28 Z0 che passa dal pezzo, G40 mancante prima del cambio utensile o della fine, G41 senza D o su un arco, punto decimale dimenticato, passo della maschiatura che non torna con F e S, G97 senza S, smusso più lungo del tratto.
+- Correzioni con un tocco: aggiungi il punto, G90, G43.
+- Simulati anche G83 con I J K al posto di Q e l'angolo A al tornio.
+- La spiegazione del programma legge smussi, raccordi e ripetizioni.
+- Non provato: macchina reale e telefono vero. Alcuni codici cambiano da un controllo all'altro. Le traduzioni nuove non sono state riviste da persone di madrelingua.
+
 ## 2.80.0 - Impara
 **Novità**
 - "Impara" (in Archivio e nella home): 6 lezioni brevi. Giri e avanzamento, il primo programma di fresa, compensazione G41 e G42, sgrossatura al tornio con G71, controllare prima di lavorare, trova l'errore.

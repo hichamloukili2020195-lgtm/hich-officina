@@ -1805,3 +1805,33 @@ Avec G96 les tours montent quand le diamètre diminue. Sans la limite G50 S, la 
 #484
 Fraisage : le rayon R10 ne sort pas.
 I et J vont du départ au centre. Pour un rayon de 10 il faut I10 : avec I5 le centre est au mauvais endroit.
+T{} descend sans G43 : la machine utilise une mauvaise longueur et peut percuter. Les autres outils ont G43
+taraudage : F et S donnent un pas de {} mm, qui n'est pas celui d'un filetage courant. F = S × pas
+chanfrein ou rayon dans l'angle : il faut ensuite un trajet droit G1 dans le même plan. Ici il n'est pas simulé
+le chanfrein ou le rayon {*} est plus long que le trajet droit : la machine se met en alarme
+G{} : la simulation montre une montée. Le vrai zéro machine est un autre point
+G{} : avant d'aller au zéro machine, elle passe en rapide par {*}, donc sur la pièce. Écris {*}
+{*} avec la compensation G{} encore active : il manque G40
+G{} sur la ligne d'un arc : la machine se met en alarme. Active et coupe la compensation sur un trajet droit
+#485
+G{} sans D : la machine utilise le correcteur de rayon qu'elle trouve, pas celui de cet outil
+après G91 G28 il manque G90 : ces cotes sont encore en relatif
+changement d'outil avec la pointe encore sous Z0 : remonte Z avant M6
+G97 sans S : la vitesse du moment reste ({}). Écris G97 S...
+G68 hors du plan XY non simulé
+G68 sans l'angle R
+axe {*} : la simulation ne tourne pas la pièce
+{*} en cotes absolues : perce {} fois au même point. Il manque G91 ?
+{*} sans point : sur beaucoup de commandes cela vaut {} mm. Ici les autres nombres entiers ont le point
+angle A sans cote d'arrivée : le point dépend de la ligne suivante, il n'est pas simulé
+#486
+Chanfrein de {} mm dans l'angle à la fin du trajet
+Rayon de {} mm dans l'angle à la fin du trajet
+Données du cycle seulement : ici pas de perçage
+Répète le trou {} fois
+Ajoute le point
+Ajoute G90
+Ajoute G43 H{}
+Chanfrein ou rayon dans l'angle : à la fin de la ligne on écrit ,C2 (chanfrein de 2 mm) ou ,R5 (rayon 5). Il faut ensuite un autre trajet droit. Au tour, beaucoup de commandes veulent C et R sans virgule.
+G76, G87 et G88 de la fraiseuse simulés comme des trous simples, cycles de perçage du tour sauf G83, échelle G51 ; palpage G31 seulement simulé
+G0-G3, G17-G19, G28, G40-G43, G52, G54, G65, G68, G16, G73, G80-G89 avec répétitions, chanfreins et rayons ,C ,R, G32/G33, G50, G70-G76, G90, G92, G94 (tour), M3-M9, M30, macros avec variables

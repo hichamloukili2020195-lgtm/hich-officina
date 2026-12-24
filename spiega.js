@@ -55,7 +55,10 @@
     if ((m = /^END\s*(\d+)/.exec(t))) return { tipo: 'macro', frase: 'Macro: fine del blocco ripetuto ' + m[1] + '.' };
     if ((m = /^#(\d+)\s*=\s*(.+)$/.exec(t))) return { tipo: 'macro', frase: 'Macro: mette ' + m[2] + ' nella variabile #' + m[1] + '.' };
 
-    const W = parole(t), v = W.v, G = W.G, M = W.M;
+    // smusso o raccordo sullo spigolo: ,C2. ,R5. (al tornio anche senza virgola, nelle righe G1)
+    let spigolo = null; const senzaSp = t.replace(/,\s*([CR])\s*(-?(?:\d+\.?\d*|\.\d+))/, (x, a, b) => { spigolo = [a, b]; return ' '; });
+    const W = parole(senzaSp), v = W.v, G = W.G, M = W.M;
+    if (tor && !spigolo && !G.some(g => g !== 1 && !(g >= 90)) && (G.includes(1) || c.moto === 1) && !c.cicloT && ['X', 'Z', 'U', 'W'].some(k => v[k] !== undefined)) ['C', 'R'].forEach(k => { if (!spigolo && v[k] !== undefined && isFinite(num(v[k]))) { spigolo = [k, v[k]]; delete v[k]; } });
     const parti = [];
     let tipo = 'altro', cambioT = null, ciclo = null, punto = false, filetto = false;
     const moti = G.filter(g => g >= 0 && g <= 3);
@@ -184,8 +187,10 @@
       const q = [];
       if (v.Z !== undefined) q.push('fondo Z ' + vis(v.Z)); if (v.R !== undefined) q.push('piano R ' + vis(v.R));
       if (v.Q !== undefined) q.push('passo Q ' + vis(v.Q)); if (v.P !== undefined) q.push('sosta P ' + vis(v.P)); if (v.F !== undefined) q.push('F ' + vis(v.F));
+      const volte = tor || c.ciclo === 76 || c.ciclo === 87 ? undefined : v.K !== undefined ? v.K : v.L;
       const nome = CICLI[c.ciclo] || 'ciclo G' + c.ciclo;
       parti.push((ciclo ? 'Ciclo fisso G' + c.ciclo + ': ' : 'Ciclo G' + c.ciclo + ': ') + nome + (haXY ? ' nel punto ' + assi.filter(a => a !== 'Z').map(a => a + ' ' + vis(v[a])).join(', ') : ' (dati del ciclo)') + (q.length ? ' (' + q.join(', ') + ')' : ''));
+      if (volte !== undefined && num(volte) !== 1) parti.push(num(volte) === 0 ? 'Solo i dati del ciclo: qui non fora' : 'Ripete il foro ' + vis(volte) + ' volte');
       punto = tor || haXY; tipo = 'ciclo';
     } else if (haMoto) {
       const mt = moti.length ? c.moto : c.moto;
@@ -196,6 +201,7 @@
         parti.push('Arco in senso ' + (mt === 2 ? 'orario' : 'antiorario') + ' fino a ' + dove() + (v.R !== undefined ? ', raggio ' + vis(v.R) : cen ? ', centro a distanza ' + cen : '') + fTxt); tipo = 'lavoro';
       } else { parti.push('Si sposta ' + (incr ? 'di ' : 'a ') + dove() + fTxt); tipo = 'lavoro'; }
     } else if (v.F !== undefined && !parti.some(x => /Filettatura|passo|avanzamento/i.test(x))) parti.push('Avanzamento ' + vis(v.F) + (tor || c.perGiro ? ' mm/giro' : ' mm/min'));
+    if (spigolo) parti.push(spigolo[0] === 'C' ? 'Smusso di ' + vis(spigolo[1]) + ' mm sullo spigolo alla fine del tratto' : 'Raccordo di raggio ' + vis(spigolo[1]) + ' mm sullo spigolo alla fine del tratto');
     if (filetto) tipo = 'lavoro';
     if (!parti.length) parti.push('Riga che non so spiegare: controllala sul manuale');
     if (tipo === 'altro' && G.length) tipo = 'macchina';
@@ -308,6 +314,12 @@
         if (nuova !== l) out.push({ riga: i, testo: sg.testo, etichetta: 'Aggiungi M6', op: { riga: i, tipo: 'sostituisci', testo: nuova } });
       } else if (/^manca la fine del programma/.test(sg.testo)) out.push({ riga: i, testo: sg.testo, etichetta: 'Aggiungi M30 alla fine', op: { riga: Infinity, tipo: 'fine', testo: 'M30' } });
       else if (/^ciclo fisso G\d+ chiuso senza G80/.test(sg.testo) && i >= 0) out.push({ riga: i, testo: sg.testo, etichetta: 'Aggiungi G80 prima', op: { riga: i, tipo: 'prima', testo: 'G80' } });
+      else if (/ senza punto: /.test(sg.testo) && i >= 0) {
+        // tutte le quote intere della riga che l'app ha segnalato, in un colpo solo
+        const nuova = (r.segnalazioni || []).filter(x => x.riga === i && / senza punto: /.test(x.testo)).reduce((q, x) => { const k = /^([A-Z])([-+]?\d+)/.exec(x.testo); return q.replace(new RegExp('(' + k[1] + '\\s*' + k[2].replace('+', '\\+') + ')(?![\\d.])', 'i'), '$1.'); }, l);
+        if (nuova !== l) out.push({ riga: i, testo: sg.testo, etichetta: 'Aggiungi il punto', op: { riga: i, tipo: 'sostituisci', testo: nuova } });
+      } else if (/^dopo G91 G28 manca G90/.test(sg.testo) && i >= 0) out.push({ riga: i, testo: sg.testo, etichetta: 'Aggiungi G90', op: { riga: i, tipo: 'sostituisci', testo: l.replace(/^(\s*(?:N\d+\s*)?)/i, '$1G90 ') } });
+      else if (/^T\d+ scende senza G43/.test(sg.testo) && i >= 0 && /^\s*(N\d+\s*)?G0*[01](?!\d)[^XY]*Z/i.test(l) && !(r.segnalazioni || []).some(x => /manca G90/.test(x.testo))) { const T = /^T(\d+)/.exec(sg.testo)[1]; out.push({ riga: i, testo: sg.testo, etichetta: 'Aggiungi G43 H' + T, op: { riga: i, tipo: 'sostituisci', testo: l.replace(/^(\s*(?:N\d+\s*)?)/i, '$1G43 H' + T + ' ') } }); }
     });
     return out;
   }
