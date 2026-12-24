@@ -23,7 +23,7 @@ const parole=s=>(s.replace(/\{\d?\}/g,' ').replace(/<[^>]+>/g,' ').replace(/\b(C
 function metti(s,f){
   if(/\\n|\n/.test(s))return; if(/^(<|[^<]*="|\{\}<)/.test(s)||/<\/?(svg|path|div|rect|span|i|button|text|g|small|line|circle|linearG|defs|stop|pattern)\b/.test(s)){for(const m of s.matchAll(/>([^<>]+)</g))metti(m[1],f);return}
   s=s.trim(); if(!s||NO.test(s)||/^[MLHVCQAZ][\d. -]+[\d.]/.test(s)&&!/[a-z]{3}/.test(s)||/px |px"|rgba?\(|^\(prefers|^--|^\.|^#|:\{\}|[a-z]\{\}?\(|\{\}deg|^[a-z]+-\{\}/.test(s))return;
-  if(/^[a-z][a-z0-9]*([.\/][\w{}-]+)+$/.test(s)||/^(&\w+;|http.*|aria-.*|data-\w+|\{\}\.nc|_vista.*|\[data.*|ico \{\}|scheda t-.*|stato-prog \w+|v-\w+( v-\w+)?|t-\w+|modo\{\}|lathely-.*|XZUW|ATAN|MOD|AND|js6|JS7|[A-Z]{4} \d+T?\d+)$/.test(s))return; const p=parole(s); if(!p.length)return; if(/^[a-z]+([A-Z][a-z0-9]*)*$/.test(s)&&/^(app|tela|scena|motore|pezzo|s_|figure)/.test(f)&&!TIENI.has(s))return; if(/^(\S+ )*(f-|k-|q |q$)/.test(s))return;
+  if(!/^(mm|giri|kg)\//.test(s)&&/^[a-z][a-z0-9]*([.\/][\w{}-]+)+$/.test(s)||/^(&\w+;|http.*|aria-.*|data-\w+|\{\}\.nc|_vista.*|\[data.*|ico \{\}|scheda t-.*|stato-prog \w+|v-\w+( v-\w+)?|t-\w+|modo\{\}|lathely-.*|XZUW|ATAN|MOD|AND|js6|JS7|[A-Z]{4} \d+T?\d+)$/.test(s))return; const p=parole(s); if(!p.length)return; if(/^[a-z]+([A-Z][a-z0-9]*)*$/.test(s)&&/^(app|tela|scena|motore|pezzo|s_|figure)/.test(f)&&!TIENI.has(s))return; if(/^(\S+ )*(f-|k-|q |q$)/.test(s))return;
   if(!out.has(s))out.set(s,f)}
 const TIENI=new Set(['da','a','domande','minuti','lezioni','sfide','nuovo','fatto','adesso','superato','commento','gola','foro','manca']);
 for(const f of FILE){const t=fs.readFileSync(dir+f+'.js','utf8');va(acorn.parse(t,{ecmaVersion:2022,sourceType:'script'}),f)}

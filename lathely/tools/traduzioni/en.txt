@@ -1,0 +1,2320 @@
+16|Memory full: cannot save
+17|New rank
+20|You have reached {} points.
+25|Close
+28|Cancel
+29|Learn
+30|Machine
+31|Editor
+32|Draw
+33|Tools
+35|Back
+42|Save to the phone or a USB stick
+43|Share with another app
+49|Correct
+50|Not yet
+51|Next
+55|Choose an answer
+57|Confirm
+58|Type a number
+59|Answer
+64|Delete
+65|Minus
+66|Decimal point
+67|Check
+72|Then?
+73|Tap the first one
+74|Tap them in the right order
+76|X Z plane to tap
+78|Tap the drawing
+79|Tap the point, then confirm
+80|Part of the day
+81|A new part every day. Program it any way you like: only the inspection counts.
+82|Start with G71: there are several steps.
+83|Check chamfers, radii and threads on the drawing before you write.
+88|Your rank
+90|Days in a row
+91|Search
+92|Profile and settings
+94|Resume · {}
+95|Start here
+96|{} cards · about {} minutes
+98|Course completed
+99|Now test yourself
+100|Challenges and part of the day
+102|Challenges
+103|{} of {}
+104|Spot the error
+105|Gym
+106|Endless exercises
+107|Code review
+108|10 questions
+109|done
+110|+{} points
+111|Exam
+112|passed
+113|30 questions
+122|now
+132|Your path
+133|{} lessons of {}
+138|Leave the lesson
+143|Open in the editor
+145|Finish
+146|Later
+148|Lesson finished
+149|Mistakes: {}. Getting it wrong here costs no inserts.
+150|No mistakes.
+152|Path
+153|Next: {}
+154|Go to the challenges
+159|In tolerance · {} lines
+160|Read the drawing, write the program, pass the inspection.
+162|Today
+164|One line in each program does damage. Find it before you press CYCLE START.
+168|This line is fine
+169|Found it
+171|Next: {}
+172|Done
+173|Tap the wrong line.
+175|{} out of {}
+176|You know them all.
+177|The ones you missed come back in the next review.
+178|Again
+180|Which code do you need?
+181|What does it do?
+183|First chip
+184|Finish a lesson
+185|In tolerance
+186|Pass an inspection
+187|Sharp eye
+188|Find 5 errors
+189|Thread cutter
+190|Make the M20 screw
+191|Hands on the panel
+192|Complete the machine guides
+193|Consistent
+194|7 days in a row
+195|Well trained
+196|Gym: 90% in 5 topics
+197|Graduate
+198|Pass the exam
+199|Course finished
+200|All the lessons
+201|Masterpiece
+202|Pass all the challenges
+205|This file is not a Lathely backup
+208|{} points · {} to the next rank
+209|{} points
+211|lessons
+212|challenges
+213|errors found
+214|days in a row
+215|Achievements
+219|Settings
+221|Language
+223|Appearance
+224|Automatic
+225|Light
+226|Dark
+227|Sounds
+228|No
+229|Vibration
+230|Text
+231|Normal
+232|Large
+233|Keep screen on
+234|Backup
+235|Save
+237|Restore
+238|Start from scratch
+239|Reset
+240|Reset everything?
+241|Points, lessons, challenges and saved programs will be deleted. This cannot be undone.
+243|Works offline and collects no data. The language is the most common lathe ISO code (G-code type A): your machine's manual always has the last word. Programs and cutting data are only a guide: before real work, simulate and try in single block.
+245|Lathely {} ·
+247|Licences
+250|Component licences
+251|Exercises with new numbers every time. Ten questions a round.
+252|Ten mixed questions
+253|Train where you need it
+254|Starting with: {}
+255|Choose a topic
+260|new
+261|The percentage counts your last {} answers: train and watch it rise.
+263|Quit
+264|{} of {} · {}
+265|Perfect round.
+266|Almost. Do it again and complete the round.
+267|See below where you go wrong, then try again.
+268|To review
+269|Other topics
+270|Ten more
+274|Thirty questions on the whole course.
+277|Passed: {} out of {}
+278|Last attempt: {} out of {}
+279|You can retake it whenever you like, the certificate stays.
+280|You need {}. Train in the gym and try again.
+282|questions
+283|minutes
+284|correct to pass
+286|During the exam you do not see whether you answered correctly: you find out at the end, question by question. Calculator and tables are allowed, as in the shop.
+287|Certificate
+288|Go to the gym
+289|Retake the exam
+290|Start the exam
+292|Time left
+293|Time is up
+295|Leave the exam?
+296|The answers so far are lost and the attempt does not count.
+298|Result
+299|{} out of {}: passed
+300|{} out of {}: not yet
+303|In {} minutes. Well done.
+304|{} short. Review these, then come back.
+305|Wrong or unanswered questions
+307|First and last name
+308|Name
+310|Your name
+311|Your name stays on the phone: it only leaves if you share the image.
+312|Save or share
+314|in CNC lathe programming
+315|passed the final exam with {} correct answers out of {}
+316|coordinates · cycles · threads · offsets · measuring · tolerances
+317|Training test taken with the app: it is not an academic or professional qualification.
+319|Image
+320|Save to the phone
+321|Empty line
+324|Program line
+325|ISO program
+333|New line
+334|Left
+335|Right
+336|Up
+337|Down
+338|Space
+343|Letters
+344|Redo
+347|Program {}
+348|Example
+355|{} errors
+356|{} error
+357|{} warnings
+358|{} warning
+359|No errors
+360|The program has no errors. Runs for about {}.
+361|Program check
+364|Line {}: {}
+367|Stock Ø{}, sticks out {} mm
+368|{} · Vc {}
+370|Drawing
+371|Simulation
+374|Hint
+375|Hints
+377|Another one
+378|Show a solution
+379|See the solution?
+380|Your program stays in the draft until you replace it. With the solution the challenge is worth 5 points.
+381|Show
+382|Solution: {}
+384|Programs
+385|Send to the machine
+386|Tools
+388|Lines inserted
+389|New
+390|Open a file
+394|{} lines
+395|Duplicate {}
+396|{} copy
+397|Delete {}
+398|Delete “{}”?
+399|The program will be deleted from the phone.
+400|Delete
+401|File too large
+402|Stock and program
+404|Stock diameter
+405|Hole in the stock
+406|Overhang
+407|Material to face off
+408|Tools in the turret
+409|Done
+414|Cycles
+415|Inspect
+416|{} min {} s
+419|{} less
+420|{} more
+422|Stars: {}
+424|Inspection
+425|Dimensions are right, but the program has errors
+426|{} dimensions out
+427|Good part
+428|Fix it and try again: virtual material is free
+429|For the second star: no warnings in the program.
+430|For the third star: it takes {}, the target is {}.
+433|Dimension
+434|Measured
+436|Full profile
+437|max {}
+438|missing
+439|The profile is furthest off at Z{}.
+440|I'll fix it
+441|Other challenges
+442|Guided cycles
+443|Choose the operation, enter the sizes and the lines write themselves.
+447|Insert
+448|With tool and speed
+449|Cycle lines only
+451|Other cycles
+452|Nothing to change
+453|Find and replace
+454|N block numbers
+455|All capitals
+456|Share the program
+457|Replace with
+458|Found: {}
+459|Not found
+460|Line {}
+461|Find
+462|Replace all
+463|Replaced: {}
+464|P and Q of the cycles and GOTO follow the new numbers.
+465|Renumber only the existing N
+466|Number every line
+467|Remove the numbers not needed
+468|External turning
+469|Boring bar
+470|Grooving
+471|Parting off
+472|External threading
+473|Internal threading
+474|Twist drill
+475|Centre drill
+476|Tap
+477|Nose radius
+478|Insert angle
+479|Lead angle
+480|Blade width
+481|Diameter
+482|Pitch
+483|Minimum bore
+484|Enter the tools of your machine: simulation and inspection use these.
+485|Default turret
+486|Use for new ones
+487|New programs start from this turret
+488|Tool T{}
+489|Type
+490|Lesson
+491|Tool
+492|Word
+493|Remedy
+494|Challenge
+495|Machine guide
+496|Guided cycle
+497|Nothing with these words. Try just one.
+498|Lessons, codes, tables, words, problems and challenges.
+500|Search: thread, G76, vibration…
+504|Learn to program a lathe: short lessons, a simulator and a control panel where you can practise without breaking anything.
+505|Where do you start?
+506|I'm a beginner
+507|First lesson: the lathe axes
+508|I know something already
+509|Choose the lessons or try a challenge
+510|I want to program
+511|Editor, guided cycles and simulation
+512|Test pin
+513|Pin with two tools
+514|Emergency stop pressed: turn the red button
+515|There is an alarm: read it and press RESET
+516|ALARMS
+517|First home the machine (REF)
+518|Type a line
+519|CYCLE START works in MEM and in MDI
+520|Program finished
+521|Stop M00: press CYCLE START to continue
+522|Stop M01: press CYCLE START to continue
+523|The program is running: press FEED HOLD first
+524|Collision with the jaws
+525|Always check Z before moving down in X.
+526|Tool against a stationary part
+527|Start the spindle before touching the part.
+528|Manual cut too deep
+529|With the handwheel take a little at a time: 1 or 2 mm.
+530|Type X or Z with the value, for example Z0. or X48.62
+531|T{} is in use: MEASURE applies to the tool in position
+532|{} of tool {} set
+533|The diameter you typed does not match the tool position. Measure again without moving X.
+534|Type X or Z with the value, for example X-0.06
+535|Wear is a fine correction: 1 mm at most
+536|{} entered
+537|Never measure with the spindle turning: press RESET
+538|Caliper
+539|Diameters measured, from the face towards the chuck.
+541|from Z{} to Z{}
+542|Stop the program first
+543|New part in the jaws
+544|There are no tool changes in this program
+545|Restart from…
+546|Always restart from the T line: the machine then reads tool, offset, speed and feed again.
+551|Done. Now you can do it on the real machine too.
+552|Other guides
+553|Back to the lessons
+554|Step-by-step guides
+555|Free machine
+556|Machine view
+558|3D view
+561|This phone cannot show 3D
+562|New part
+564|Control screen
+567|Mode
+570|POSITION
+571|PROGRAM
+572|WEAR
+573|GEOMETRY
+574|MESSAGES
+575|READY
+576|MACHINE
+577|DISTANCE TO GO
+579|EMERGENCY
+580|Turn the red button to release it.
+581|No alarms.
+587|Spindle on
+588|Start spindle
+589|Coolant on
+590|Coolant
+591|Geometry
+592|Wear
+594|SINGLE BLOCK
+595|OPT. STOP
+596|BLOCK SKIP
+598|FEED
+599|RAPID
+600|Time speed
+603|Move {}
+608|JOG speed
+609|Slow
+610|Medium
+611|Rapid
+612|Axis
+615|X first: that takes the tool out of the part
+616|homed
+617|to do
+618|X first, then Z: come out of the part, then move away.
+619|Edit in the editor
+620|Load into memory
+621|Load another program
+629|Release emergency stop
+630|Emergency stop
+632|Handwheel
+634|Guides
+638|My part
+639|Cylinder
+640|Taper
+641|Arc
+642|Groove
+643|Stepped pin
+644|Screw with groove
+645|Ball end
+646|Bearing seat
+647|Complete shaft
+648|Bored fitting
+651|Finished part in 3D
+653|Part sections
+655|Create the program
+656|groove
+659|Add
+661|Add a section
+663|One diameter over a length
+664|From one diameter to another
+665|Convex or concave radius
+666|Relief for a thread or ring
+667|Thread
+668|Threaded cylinder with chamfer
+670|Add the first section.
+671|Ø bottom
+672|Ø towards the face
+673|Ø towards the chuck
+674|Length
+675|Radius
+676|Shape
+677|Convex
+678|Concave
+679|Leading edge
+680|Sharp
+681|Chamfer
+682|Chamfer × 45°
+683|Edge radius
+684|Inner fillet
+685|Section {} · {}
+686|Move towards the face
+687|Move towards the chuck
+688|Delete the section
+689|At least one section is needed
+690|Part
+692|Length
+693|Material
+694|Stock Ø
+695|To face off
+696|Hole
+697|Centre hole
+698|Drill Ø
+699|Depth
+700|Boring, from the face
+701|Add internal diameter
+702|End of machining
+703|Part off from the bar
+704|Part and stock
+705|{} (mine)
+706|Start from a model
+707|Random part
+709|Undo the last change
+710|Models
+713|I'll program it
+714|Speed and feed
+715|Vc, rpm, mm/min
+716|Roughness
+717|Ra from F and nose radius
+718|Tapers and angles
+719|Angle, diameters, length
+720|Chamfers and radii
+721|Points with and without nose radius
+722|Time and power
+723|Minutes, kW, chips
+724|Part weight
+725|Bar, tube, material
+726|Threads
+727|Metric, pipe, UNC, G76 line
+728|ISO tolerances
+729|H7, g6, k6 and more
+730|G and M codes
+731|Explained with examples
+732|Materials and speeds
+733|Starting Vc
+734|Inserts
+735|Read the code, wear types
+736|Problems and remedies
+737|Vibration, chips, taper
+738|Morse tapers
+739|From MT0 to MT6
+740|Glossary
+741|The words of the shop
+744|Check the values
+749|Operation
+750|Roughing
+751|Finishing
+752|HSS drilling
+753|Threading
+754|Feed
+755|mm/rev
+756|Maximum speed
+757|rpm
+758|Speed
+759|Cutting speed
+762|Actual Vc at the limit
+763|In the program
+764|Required Ra
+765|=
+766|Theoretical Ra
+767|Theoretical Rz
+768|Maximum F for Ra {}
+769|In practice
+770|a little worse
+771|vibration, wear
+772|Large diameter
+773|Small diameter
+774|Angle per side
+775|Included angle
+776|Taper ratio
+777|In degrees and minutes
+778|Slant length
+779|45° chamfer
+780|Convex radius
+781|Concave fillet
+782|Final diameter
+783|Chamfer or radius
+784|Z of the edge
+785|Fillet too small
+786|use an insert with a smaller radius
+787|With G42, from
+788|Without G42, from
+789|Length of cut
+790|Passes
+791|Cutting time
+792|Spindle power
+793|Cutting force
+794|Chips
+795|=
+796|Outer diameter
+797|Inner diameter
+798|Parts
+799|Weight of one part
+800|Total weight
+801|Bar per metre
+803|Family
+804|Tap drill
+805|Root Ø
+807|Tap a thread for the G76 line.
+808|Angle
+809|Screw thread height: {} mm. Root: Ø{}.
+810|Taper thread: the cycle also needs R with the taper. See the machine manual.
+811|You need a tool with this thread profile.
+812|Search: M12, 1/2
+815|Fit
+816|Clearance
+817|Interference
+818|Transition
+819|from {} to {} µm
+820|Hole {}  ({} / {} µm)
+821|Shaft {}  ({} / {} µm)
+822|Size to program, hole
+823|Size to program, shaft
+824|Shaft
+828|M functions
+829|No code with this name.
+830|Search: groove, G71, thread
+831|Starting values for coated carbide inserts, with coolant and a rigid setup. The insert box is always right.
+832|Vc rough
+833|Vc finish
+834|=
+836|Typical feeds
+837|F mm/rev
+838|Grooving and parting
+839|blade width
+840|Drilling Ø5 – Ø12
+841|Drilling Ø13 – Ø25
+842|Boring
+843|Type the full code, for example CNMG 120408 or DCMT 11T304.
+846|Insert code
+854|Shapes
+855|How they wear
+856|Remedy:
+857|Base Ø
+858|For the 1:20 metric taper the angle is 1.4321°. The angle per side is the one to set on the compound slide or to use in a taper with X and Z.
+860|Search a word
+864|Calculators
+865|Tables
+866|Machining simulation
+867|3D view of the part
+872|Simulation progress
+873|Start
+874|Speed
+875|Section
+877|Back to the start
+878|Next line
+879|Line {}. {}
+880|Pause
+881|80° rougher
+882|35° finisher
+883|3 mm grooving
+884|60° external threading
+885|Ø20 drill
+886|80° boring bar
+887|60° internal threading
+888|3 mm parting blade
+889|Ø8.5 drill
+890|M10 tap
+891|55° finisher
+892|Invalid # variable
+893|Variable #{} is empty
+894|Give it a value before using it, for example #{}=10.
+895|Missing square bracket ]
+897|Unexpected character “{}”
+898|A number is missing
+899|Division by zero
+902|Comma instead of a point
+903|Decimals are written with a point: X50.5
+904|After the comma comes C (chamfer) or R (radius)
+905|Every value needs its letter: X30. Z-20.
+906|The number is missing after the letter {}
+907|If you typed the letter O instead of zero, fix it.
+908|Arc with R: the end point is the same as the start point
+909|Impossible arc: radius {} is too small to join the two points
+910|The points are {} mm apart: you need a radius of at least {}.
+911|The drill reaches into the spindle
+912|Z{} is beyond the jaws: the part sticks out {} mm.
+913|Cutting with the spindle stopped
+914|Before feeding you need M03 (or M04) with speed S.
+915|Feed F is missing
+916|After G01, G02 and G03 the machine must know how fast to feed: for example F0.2.
+917|No tool called
+918|Before cutting you need T0101 (tool 1, offset 1).
+919|Drilling with G96: at the centre the speed goes to the maximum
+920|Drills and taps use fixed speed: G97 S800 M03.
+921|Feed F{} too high for nose radius {}
+922|Rule of thumb: F at most half the nose radius, here about F{}.
+923|Very high feed: F{} mm/rev
+924|In G99, F is in millimetres per revolution. Did you mean G98 (mm/min)?
+925|Spindle in reverse (M04)
+926|Right-hand drills and taps only cut with M03.
+927|The tools in this turret cut with M03. M04 is only for inserts mounted upside down.
+928|An automatic chamfer or fillet needs two straight lines in a row
+929|An automatic chamfer or fillet needs two lines that are not aligned
+930|Chamfer or fillet longer than the move
+931|Reduce the value after ,C or ,R.
+932|Cannot find lines N{} and N{} of the profile
+933|The P and Q numbers of the cycle must match the N lines that open and close the profile.
+934|N{} appears twice in the program
+935|The cycle uses the first N{} line: change the number of the other one (line {}).
+936|The profile ends before it begins
+937|P is the first line of the profile, Q the last.
+938|The profile between N{} and N{} is empty
+939|G{}: depth of cut is missing
+940|First line: G71 U2. R1.
+941|First line: G72 W1.5 R0.5
+942|G{}: the first line with the depth of cut is missing
+943|Before this line write G71 U2. R1.
+944|Before this line write G72 W1.5 R0.5
+945|Internal work with positive allowance
+946|In bores the X allowance must be negative (U-0.4), otherwise roughing eats the finish.
+947|External work with negative allowance
+948|On the outside the X allowance is positive: U0.5.
+949|G71: the first profile line must move X only
+950|Write only X in line N{}, Z comes next.
+951|G72: the first profile line must move Z only
+952|Write only Z in line N{}.
+953|The profile goes back in X: G71 cannot rough it
+954|Simple G71 needs diameters that always increase (outside) or decrease (inside). Grooves and undercuts are made afterwards with another tool.
+955|G73: the first line is missing (G73 U W R)
+956|G70 needs P and Q
+957|G70 P10 Q20 finishes the profile between N10 and N20.
+958|{}: {} is written in microns, without a point
+959|{} is written {}{}.
+960|G{}: the chip-breaking step P is missing
+961|G{}: the chip-breaking step Q is missing
+962|Without it the tool plunges in one go.
+963|Threading with G96: the speed changes from pass to pass
+964|For threading use G97, fixed speed.
+965|The thread pitch is missing
+966|In threading cycles F is the pitch: F1.5.
+967|Thread too short: the run-out is {} mm long and the move only {}
+968|Start further from the part or lengthen Z.
+969|G76: P is missing in the first line
+970|G76 P021060 Q100 R0.05: 02 finishing passes, 10 run-out, 60 degrees.
+971|G76: the first line is missing
+972|G76 needs two lines: the first with P Q R, the second with X Z P Q F.
+973|G76: P, the thread height, is missing
+974|P in microns: for a 1.5 pitch it is about P920.
+975|G76: Q, the first pass, is missing
+976|Q in microns: for example Q300.
+977|G76: F, the thread pitch, is missing
+978|Same axis written twice (X with U, or Z with W)
+979|X and Z are absolute, U and W incremental: use one per axis.
+980|G{}: depth Z is missing
+981|The drill is not on centre
+982|To drill on a lathe the drill goes to X0.
+983|Spindle reversal
+984|Tapping: F{} does not match the tap pitch ({})
+985|In G99, F must equal the pitch, otherwise the tap breaks.
+986|In G98, F is pitch × rpm: here F{}.
+987|G84 needs a tap
+988|Call the tap tool.
+989|Dwell {} s
+990|After #{} you need the = sign
+991|Unclear expression after #{}
+992|After IF[...] you need GOTO or THEN
+993|After WHILE[...] you need DO1
+994|The letter {} appears twice in the same line
+995|G{} does not exist on this lathe
+996|See the G code table.
+997|M{} depends on the machine: here it does nothing
+999|{} is written without a point
+1000|On many machines {}{} without a point means {} mm. Always write {}{}.
+1001|G20 switches the machine to inches
+1002|Lathely works in millimetres: use G21.
+1003|T{}: this tool is not in the turret
+1004|Tool change too close to the part
+1005|The turret rotates and can hit. Move away first: G00 X200. Z100. or G28 U0 W0.
+1006|Tool T{} · {}
+1007|T{}: offset missing
+1008|Write T{}{}: first two digits tool, last two offset.
+1009|Tool {} with offset {}
+1010|It is allowed, but normally the same number is used to avoid confusion.
+1011|Maximum speed {}
+1012|G50 with X and Z shifts the zero: it is an old method
+1013|Today G54 is used.
+1014|G96 without S
+1015|In G96, S is the cutting speed in m/min.
+1016|G97 without S
+1017|When you switch to fixed speed always say how much: G97 S800.
+1018|S{} is above the maximum of this machine
+1019|The spindle stops at {} rpm.
+1020|Spindle on without speed S
+1021|Write for example G97 S1000 M03.
+1022|Spindle on
+1023|G96 without a speed limit
+1024|Near the centre the speed rises to the maximum. Put G50 S2500 first: it is a safety rule.
+1025|Coolant on
+1026|Two movements in the same line: G{} and G{}
+1027|A cycle cannot sit inside the profile
+1028|G04 without a time
+1029|G04 X1. waits one second; G04 P1000 is the same in milliseconds.
+1030|{} second dwell
+1031|G04 X and G04 U are in seconds: G04 X0.5 is half a second.
+1032|G28 without axes
+1033|G28 U0 W0 sends X and Z to machine zero.
+1034|Wrong arc: with I and K the end point is not on the circle (difference {} mm)
+1035|I and K go from the start point to the centre: I is a radius, not a diameter.
+1036|Arc without a radius
+1037|G02 and G03 need R (radius) or I and K (centre).
+1038|G32 needs F, the pitch
+1039|G92: Z, the end of the thread, is missing
+1040|G{} needs X and Z
+1041|G{} without coordinates
+1042|Coolant off
+1043|Spindle stopped
+1044|Program stop M00
+1045|Optional stop M01
+1046|End of program
+1047|The program never ends
+1048|Check the WHILE loops, the GOTOs and the repeats.
+1049|GOTO {}: there is no line N{}
+1050|END{} is missing
+1051|END{} without WHILE
+1052|Subprogram O{} not found
+1053|Write it below M30, starting with O{} and ending with M99.
+1054|Too many nested subprograms
+1055|M99 in the main program: it starts over
+1056|Used with a bar feeder. Here we stop after one part.
+1057|M99 P{}: there is no line N{}
+1058|Automatic chamfer or fillet without the next move
+1059|M30 is missing at the end
+1060|M30 closes the program, stops everything and goes back to the start.
+1061|Compensation on the wrong side: G{}
+1062|Outside, towards the chuck, you need G42.
+1063|Outside, towards the chuck, you need G41.
+1064|Outside, towards the face, you need G42.
+1065|Outside, towards the face, you need G41.
+1066|In bores, towards the chuck, you need G42.
+1067|In bores, towards the chuck, you need G41.
+1068|In bores, towards the face, you need G42.
+1069|In bores, towards the face, you need G41.
+1074|Fillet R{} smaller than nose radius {}
+1075|With compensation on, the tool does not fit: use an insert with a smaller radius.
+1076|Move shorter than the nose radius: with G41 the tool overcuts
+1077|Move shorter than the nose radius: with G42 the tool overcuts
+1078|You need an insert with a smaller radius.
+1079|Z is too close to the chuck: the part sticks out {} mm.
+1080|The boring bar does not fit in the hole
+1081|The shank needs a hole of at least Ø{}: drill bigger first.
+1082|The drill is cutting off centre
+1083|On a lathe drills and taps stay at X0.: here the drill snaps.
+1084|Collision: rapid G00 into the material
+1085|With G00 you only move in air. To cut use G01 with F.
+1086|Cutting with the spindle stopped
+1087|Start the spindle first: G97 S1000 M03.
+1088|Cut too deep: {} mm
+1089|This insert takes about 2.5 mm depth. Split it into more passes.
+1090|This insert takes about 5 mm depth. Split it into more passes.
+1091|A section has zero length
+1092|A diameter is missing
+1093|The diameter drops towards the chuck (section {}): use a groove, or turn the part around
+1094|The cylinder needs a diameter greater than zero
+1095|Chamfer or radius larger than the shoulder (section {})
+1096|Chamfer and fillet longer than section {}
+1097|The inner fillet of section {} is larger than the shoulder
+1098|The taper narrows towards the chuck: turn the part around
+1099|The arc narrows towards the chuck
+1100|Arc radius too small: at least {}
+1101|The arc goes outside the shape (undercut): increase the radius
+1102|The groove bottom must be smaller than the diameters beside it
+1103|The part is empty: add a section
+1104|Part too large: at most Ø400 and 380 mm long
+1105|The part (Ø{}) does not fit in the Ø{} stock
+1106|The stock overhang is too short: you need at least {} mm
+1107|The Ø{} bore must be larger than the Ø{} hole
+1108|Internal diameters must decrease towards the bottom
+1109|The bore is deeper than the hole
+1110|The hole is too large for the first diameter
+1111|Face Z0
+1112|Groove bottom Ø{}
+1113|Taper at Z{}
+1114|Arc R{} at Z{}
+1115|Chamfer {}×45° (section {})
+1116|Radius R{} (section {})
+1117|Fillet R{} (section {})
+1118|Length {}
+1119|Hole Ø{}
+1120|Hole depth
+1121|Internal Ø{}
+1122|Unexpected hole
+1123|Thread M{}×{}
+1124|Internal thread M{}
+1125|Part cut off at {}
+1126|C45 steel
+1127|Quenched alloy steel
+1128|Stainless steel
+1129|Cast iron
+1130|Aluminium
+1131|Brass
+1134|Drill Ø{}
+1136|Tap M{}
+1140|Grooving {} mm
+1143|{} groove
+1144|hole Ø{}×{}
+1145|Internal: {}
+1150|Plain pin
+1151|Face to Z0 and turn the diameter to 46 for 30 mm.
+1152|Approach in G00, then cut in G01.
+1153|Face down to X-1.6: that way the nose radius leaves no pip at the centre.
+1154|For the diameter: G00 X46. Z2. then G01 Z-30. F0.2
+1156|Two steps
+1157|Two diameters and a shoulder. Watch the depth of cut: 5 mm at most.
+1158|From Ø50 to Ø40 is 5 mm deep: take two passes.
+1159|Large diameter first over the whole length, then the small one.
+1160|Clean chamfers
+1161|As before, with a 2×45° chamfer at the start.
+1162|The chamfer takes 2 mm per side: start from Ø26 (30 − 4) at Z0.
+1163|Reach X30. Z-2. in a straight line.
+1164|Without G42 the chamfer comes out small: try it and look at the inspection.
+1165|First G71
+1166|Three steps: here the G71 cycle saves many lines.
+1167|G71 U2. R1. and then G71 P10 Q20 U0.5 W0.1 F0.25
+1168|Between N10 and N20 describe only the finished profile.
+1169|Finish with T0202 and G70 P10 Q20.
+1170|Tapered tip
+1171|A taper from Ø16 to Ø30: G42 compensation is essential for the right size.
+1172|On a taper the nose radius shifts the cutting point: use G42.
+1173|G01 X30. Z-25. makes the taper in one move.
+1174|Radii
+1175|External radius R3 and internal fillet R4: G03 and G02.
+1176|Towards the chuck, a rounded outer edge is G03.
+1177|The inner fillet is G02.
+1178|The fillet ends at Ø30 + 2×4 = Ø38.
+1179|Ø30 half ball: you start from the centre.
+1180|The ball starts at X0 Z0 and ends at X30. Z-15.
+1181|The profile begins with N10 G00 G42 X0.
+1184|Relief groove
+1185|After finishing, a 4 mm groove with a 3 mm tool.
+1186|Tool T3 is 3 mm wide: the Z value is its left side.
+1187|First cut at Z-28 (−25 −3), second at Z-29.
+1188|You can use G75 with Q in microns.
+1189|M20 screw
+1190|M20×2.5 thread with relief groove. The classic exam part.
+1191|Thread height: 0.6134 × 2.5 = 1.534 mm. Root: 20 − 3.067 = Ø16.933.
+1192|G97, fixed speed: never thread in G96.
+1193|G76 P021060 Q100 R0.03 and then G76 X16.933 Z-27. P1534 Q350 F2.5
+1194|Drilled bush
+1195|Centre and Ø20 hole 35 deep, then the outside.
+1196|T12 centres, T5 is the Ø20 drill.
+1197|The drill has a cone: for 35 useful mm go 6 mm deeper.
+1198|G83 Z-41. Q8000 F0.18 breaks the chip.
+1199|Hole, then bore Ø32 and Ø26 with internal G71.
+1200|Inside, the X allowance is negative: U-0.4.
+1201|Start from a diameter smaller than the hole: X19. Z2.
+1202|Inside you use G41.
+1203|Plug from bar
+1204|Machine and part off: the finished part drops at 20 mm.
+1205|Parting tool T8 is 3 mm wide and the value is its left side: Z-23.
+1206|Limit the speed: G50 S1500 before parting off.
+1208|Thread, taper, fillet and groove: all in one program.
+1209|Order: facing, roughing, finishing, groove, thread.
+1210|The relief groove comes before the thread.
+1212|Hydraulic fitting
+1213|Threaded outside and stepped bore. Master level.
+1214|Do all the roughing before the finishing.
+1215|Boring bar T6 needs a hole of at least Ø16.
+1217|First parts
+1218|Profiles
+1219|Real shop work
+1220|Master
+1221|The rapid
+1222|G00 is the rapid: it enters the material at 12 metres a minute. To cut you need G01 with F.
+1223|No brakes
+1224|G50 S2500  (line before)
+1225|G96 raises the speed as X goes down: at the centre it goes to the maximum. Before G96 you need G50 with the limit.
+1226|The sign
+1227|The part is on the minus side: Z30. goes into the air, away from the chuck.
+1228|The offset
+1229|Tool 2 with the measurements of tool 1: the tip is not where the machine thinks. Result: wrong part or collision.
+1230|Convex or concave
+1231|A rounded outer edge is a counter-clockwise arc: G03. With G02 it gets hollowed out.
+1232|Dancing thread
+1233|In G96 the speed changes with the diameter and the passes no longer fall in the same groove. Threading is done in G97.
+1234|Microns
+1235|In G76, P and Q are written in microns, without a point: P1534.
+1236|Allowance
+1237|In bores the allowance is on the side of the smaller diameters: negative U.
+1238|Turret
+1239|The turret rotates 2 mm from the part: the other tools stick out and hit. Move away before changing.
+1240|Arc centre
+1241|I and K go from the start point to the centre: the centre is 5 mm towards the chuck, so K-5.
+1242|Check the values: one is zero or missing
+1244|Facing
+1245|Cleans the face and creates Z0
+1246|Final Z
+1247|Material to remove
+1248|Depth of cut
+1250|Too many passes: increase the depth
+1252|Turning
+1253|One diameter in several passes, with G90
+1255|Starting diameter
+1256|The final diameter must be smaller than the starting one
+1257|G90 stays active until G00 or G01.
+1259|Roughing and finishing
+1260|Up to three diameters with G71 and G70
+1261|First diameter
+1262|Length of the first
+1263|Second diameter
+1264|Length of the second
+1265|Third diameter (0 = none)
+1266|Length of the third
+1267|Chamfer on the edges
+1268|Diameters must increase towards the chuck
+1269|One diameter is larger than the stock
+1270|The chamfer is too large
+1271|For tapers, radii and grooves use Draw: the program writes itself.
+1273|One or two internal diameters with G71 and G70
+1275|Existing hole
+1276|Diameter at the face
+1277|Depth of the first
+1278|Second diameter (0 = none)
+1279|Boring bar T6 needs a hole of at least 16 mm
+1280|The diameter must be larger than the hole
+1281|The second diameter must be between the hole and the first
+1282|The hole must be deeper than the last Z.
+1283|Narrow with G01, wide with G75
+1284|Groove bottom
+1285|Distance of the side nearest the face
+1286|Width
+1287|The bottom must be smaller than the outer diameter
+1288|The groove is narrower than the blade
+1289|The Z value is the left side of the blade, the one towards the chuck.
+1291|Drilling
+1292|Centre and drill with G83
+1293|Drill diameter
+1294|Useful depth
+1295|Each peck
+1296|Z includes the drill point: {} mm more.
+1298|Tapping
+1299|Small internal thread with G84
+1301|Thread diameter
+1302|The pitch is too large for this diameter
+1303|Tap drill Ø{}, deeper than the thread.
+1305|G76 threading
+1306|Screw or nut thread in several passes
+1307|External
+1308|Internal
+1309|Ends in a groove
+1310|Finishing passes
+1311|Finishing passes go from 1 to 9
+1312|The internal tool needs a hole of at least 16 mm: for smaller diameters use the tap
+1313|The thread is too short
+1314|First the hole at Ø{}.
+1315|First the finished diameter at Ø{}, with the chamfer.
+1317|Cuts the part off the bar
+1318|Bar diameter
+1319|Part length
+1321|Near the centre F is halved: the part comes off without tearing.
+1327|Coordinates
+1328|Points, chained Z, U and W
+1330|Tap the point X{} Z{}
+1331|Diameter {}, {} mm in from the face.
+1332|Diameter {}, on the face.
+1334|Chain dimensions from the face: {}, {} and {} mm. At which Z does the third section end?
+1335|{} + {} + {} = {}, with a minus because it goes towards the chuck.
+1336|You are at X{}. Z{}. and write G01 W{}. Which Z do you reach?
+1337|{} {} = {}. W is added to the position.
+1338|You are at X{}. and write G01 U{}. Which X do you reach?
+1339|U is on the diameter: {} + {} = {}.
+1340|You are at X{}. Z{}. Back to work: go in G01 to Z{}. using incremental W.
+1341|From Z{} to Z{} is {} mm: W{}
+1343|Diameters and passes
+1344|Depth per side, number of passes
+1345|You go from X{}. to X{} How deep is the cut?
+1346|({} − {}) ÷ 2 = {} mm per side.
+1347|You are at X{}. You want a cut of {} mm per side. Which X do you write?
+1348|The diameter drops by double: {} − {}.
+1349|From Ø{} to Ø{} with cuts of {} mm per side. How many passes?
+1350|To remove: {} mm per side, divided by {}.
+1351|G71 leaves U{} of allowance. How much material per side is left for finishing?
+1352|U is on the diameter: per side it is half.
+1353|You are at X{}. Which line goes down {} mm per side?
+1354|U is incremental on the diameter: {} mm per side is {}.
+1356|Vc, G96, mm per minute, time
+1357|Vc {} m/min, diameter {}. How many rpm?
+1358|1000 × {} ÷ (3.14 × {}) = {}. Rounded is fine too.
+1359|The spindle runs at {} rpm and the diameter is {}. What is the cutting speed?
+1360|F{} in G99 at {} rpm. How many mm per minute does it feed?
+1361|A {} mm cut with F{} at {} rpm. How many seconds does it take?
+1362|{} ÷ ({} × {}) = {} minutes, that is {} seconds.
+1363|In G96 S{} the diameter halves. What does the speed do?
+1364|It doubles
+1365|It halves
+1366|It stays the same
+1367|It goes to {}
+1368|The cutting speed stays at {} m/min: half the diameter needs double the rpm, up to the G50 limit.
+1370|Chamfers, tapers and radii
+1371|Start and end points
+1372|Chamfer {}×45° on Ø{}. Which X does it start from on the face?
+1373|You are at X{} Z{} Make the {}×45° chamfer up to Ø{} (F already active).
+1374|X reaches the diameter, Z goes down by {}.
+1375|Inner fillet R{} at the end of Ø{}. At which X does it end?
+1376|It widens by {} per side: {} + {}.
+1377|You are at X{} Z0. Round the outer edge R{} up to Ø{}.
+1378|Outer edge, convex, towards the chuck: G03.
+1379|Taper from Ø{} to Ø{}, {} mm long. How many degrees per side?
+1380|Arctangent of {} ÷ {} = {}°.
+1381|Towards the chuck, rounded outer edge: which code?
+1382|Towards the chuck, fillet in the inner corner: which code?
+1383|Convex: counter-clockwise, G03.
+1384|Concave: clockwise, G02.
+1386|Height, root, tap drill, G76
+1387|Which drill do you use before tapping {}?
+1388|Diameter − pitch: {} − {}. In the shop you round to the nearest drill.
+1389|Thread height of the {} screw?
+1390|Which X does the last pass of the {} screw reach?
+1391|In G76, what number do you write after P for the height of {}?
+1392|0.6134 × {} = {} mm, written in microns and without a point.
+1393|Thread {} with G76: which F?
+1394|In threading F is the pitch.
+1395|You cut a {} pitch thread at {} rpm. How many mm per minute does the Z axis travel?
+1396|{} × {} = {}. That is why it needs room to accelerate.
+1398|Offsets and wear
+1399|How much to enter and with which sign
+1400|You wanted Ø{} and measure Ø{}. What do you add to the X wear?
+1401|Wanted − measured: {} − {} = {}.
+1402|Hole: you wanted Ø{} and measure Ø{}. What do you add to the boring bar's X wear?
+1403|Same rule inside: wanted − measured = {}. With a negative X the hole gets smaller.
+1404|The X wear already holds {}. The part is {} too large. What value should it become?
+1405|{} − {} = {}. The correction is added to the one already there.
+1406|The shoulder should be {} mm from the face, you measure {}. What do you add to the Z wear?
+1407|It is too far, that is too much towards the chuck: Z must move {} in plus.
+1408|It is too close to the face: Z must move {} in minus.
+1410|Measuring tools
+1411|Reading caliper and micrometer
+1412|What does the caliper read?
+1413|Whole {}, then the line that matches: {}.
+1414|What does the micrometer read?
+1415|On the sleeve {}, on the thimble {}: total {}.
+1416|The dial indicator moves {} in total in one turn. How far off centre is the part?
+1417|Half the total runout.
+1419|Tolerances
+1420|Limits, size to program, good part
+1421|Size Ø{} ±{}. You measure {}. The part is...
+1422|good
+1423|out of tolerance
+1424|to be measured in Z
+1425|Anything from {} to {} is fine.
+1426|Ø{} with {} / {}. Which X do you program?
+1427|The middle between {} and {}.
+1428|{} Ø{} with {} / {} microns. What is the maximum?
+1429|{} Ø{} with {} / {} microns. What is the minimum?
+1432|{} − {} = {}. A micron is a thousandth.
+1433|{} + {} = {}. A micron is a thousandth.
+1435|Ø30 {}: is it a hole or a shaft?
+1436|A hole
+1437|A shaft
+1438|A thread
+1439|Capital letter hole, small letter shaft.
+1441|Reading the program
+1442|What does this line do?
+1443|What does {} do?
+1444|T0{}0{}: what does it mean?
+1445|Tool {}0{}
+1446|Tool {} without offset
+1447|{} tools
+1448|First two digits the position, last two the measurements.
+1449|In G75, what does P{} mean?
+1450|Pecks of {} mm
+1451|{} second pause
+1452|Line N{}
+1453|In cycles G74, G75 and G76, P and Q are in microns.
+1454|G70 P{} Q{}: what does it do?
+1455|Finishes the profile between N{} and N{}
+1456|Roughs {} passes
+1457|Drills {} mm
+1458|Waits {} seconds
+1459|P and Q are the first and last line of the profile.
+1460|Taper: X and Z cutting together
+1461|Cylinder: only Z cutting
+1462|Face or shoulder: only X cutting
+1463|Fast move in air
+1464|Look at the G code and which axes move.
+1466|Find the error
+1467|Which line is dangerous or wrong?
+1468|The tool is in front of the part. Which line breaks it?
+1469|G00 is the rapid: never into the material.
+1470|G00 X{}. Z2.   (stock Ø{})
+1471|Which line is written correctly?
+1472|Letter, number, point. The letter O is not a zero.
+1473|What is missing before G96 S{} M03?
+1474|G50 with the maximum speed
+1475|At the centre the speed would rise without limit.
+1476|G71 in a bore: which second line is right?
+1477|Inside, the allowance is on the side of the smaller diameters: negative U.
+1478|Thread pitch {}: which second line of G76 is right?
+1479|P and Q in microns without a point, Z negative, F equal to the pitch.
+1480|You are at X{}. Z-20. Which line gives an alarm?
+1481|The radius is too small to join the two points: {} mm per side and {} in Z need a radius of at least {}.
+1482|Which tool call is dangerous?
+1483|Tool {} with the measurements of tool {}: the tip is not where the machine thinks.
+1484|Which value can send the tool almost to the centre of the part?
+1485|Without a point many machines read thousandths: X{} becomes {} mm.
+1486|You are at X52. Z{}. and the next line is T0202. What is missing in between?
+1487|The turret rotates {} mm from the part: move away first.
+1488|You are about to cut a {} pitch thread. Which spindle line is right?
+1489|Fixed speed: the passes must all fall in the same groove.
+1490|towards you
+1491|X50. → X46.  =  2 mm per side
+1492|U and W: how far you move
+1493|on many machines
+1494|dashed: in air  ·  solid: cutting
+1495|tool 1, offset 1
+1496|fixed 1000 rpm
+1497|spindle forward
+1498|coolant on
+1499|spindle stopped
+1500|past the centre: no pip
+1501|=
+1502|large Ø: lower rpm
+1503|small Ø: higher rpm
+1504|G50: limit
+1505|large X
+1506|more F = deeper grooves
+1507|half F, a quarter of the roughness
+1508|80°, two faces
+1509|0.8 mm radius
+1510|nose radius
+1511|theoretical tip
+1512|extra
+1513|wanted profile
+1514|G42  outside
+1515|G41  inside
+1516|Look along the arrow:
+1517|part on the left = G42, on the right = G41
+1518|OFFSET / WEAR
+1519|I0. K-5.: from start to centre
+1520|write the edge, the machine does the rest
+1521|you write the profile,
+1522|the machine makes the passes
+1523|passes towards the centre
+1524|profile from the chuck
+1525|layers parallel to the shape
+1526|Z value
+1527|cone ≈ 0.3 × Ø
+1528|X0. always
+1529|height = 0.6134 × pitch
+1530|finishing, run-out, angle
+1531|minimum cut 0.1 mm
+1532|last pass
+1533|root and end of thread
+1534|height, first pass
+1535|the pitch
+1536|each line one pass
+1537|GO
+1538|screws on fully
+1539|NO GO
+1540|2 turns at most
+1541|to get out: X towards the centre first, then Z+
+1542|G84: F = pitch
+1543|X48.62  MEASURE
+1544|SINGLE
+1545|one line at a time
+1546|RAPID 25%
+1547|you have time to stop
+1548|DIST. TO GO
+1549|does it match what you see?
+1550|your finger is already there
+1551|ALARM  line N120
+1552|ARC: THE END POINT
+1553|IS NOT ON THE CIRCLE
+1554|put 50 in variable 1
+1555|means X50.
+1556|means X46.
+1557|=
+1558|back to WHILE
+1559|100 ÷ (0.25 × 800) = 0.5 min
+1560|length ÷ (F × rpm)
+1561|below the axis: section, you see the bore
+1562|chained
+1563|from zero
+1564|30.05 maximum
+1565|29.95 minimum
+1566|Ø30 ±0.05: good across the whole band
+1567|Hole: capital
+1568|Shaft: small letter
+1569|between the two bands there is always some clearance
+1570|program here
+1571|same margin above and below
+1572|3.2 normal turning
+1573|1.6 finishing  ·  0.8 fine finishing
+1574|what: runout
+1575|how much: 0.02
+1576|relative to: surface A
+1577|the frame reads from left to right
+1578|turn by hand and watch the needle
+1579|GO: must enter
+1580|NO GO: must not
+1581|if NO GO enters too, the hole is too large
+1582|hard: three lines
+1583|soft: the whole surface
+1584|over 3 times the diameter: tailstock
+1585|without it the part bends
+1586|tip on the axis
+1587|high: rubs
+1588|low: pip and chipping
+1589|Face
+1590|External roughing
+1591|Centre and hole
+1592|Internal roughing
+1593|Finishing
+1594|Steels
+1595|Stainless
+1596|Cast irons
+1597|Aluminium, brass
+1598|Titanium, superalloys
+1599|Hardened
+1600|comma-shaped: good
+1601|falls by itself
+1602|tangled: danger
+1603|more F or more depth
+1604|refractometer: reading × factor
+1605|Yes
+2001|Goes to the point at maximum speed. Only in air, never into the material.
+2002|Movement
+2003|Straight line cutting
+2004|Goes to the point in a straight line at feed F. This is the move that cuts.
+2005|Clockwise arc
+2006|Clockwise arc, with R (radius) or I and K (centre). Towards the chuck it makes inner, concave fillets.
+2007|Counter-clockwise arc
+2008|Counter-clockwise arc. Towards the chuck it rounds outer, convex edges.
+2009|Dwell
+2010|Stops the axes for a time: X or U in seconds, P in milliseconds. Useful at the bottom of grooves.
+2011|Thread, one pass
+2012|Move with pitch F tied to the spindle. One line makes a single pass.
+2013|Inches
+2014|Measurements in inches. Check what your shop uses.
+2015|Millimetres
+2016|Measurements in millimetres. Goes at the start.
+2017|Machine zero
+2018|Sends the axes to the reference point. With U0 W0 it goes straight there.
+2019|Cancel compensation
+2020|Turns off G41 and G42. Goes at the start and after finishing.
+2021|Compensation left
+2022|The tool is to the left of the profile, looking along the feed. Used in bores, towards the chuck.
+2023|Compensation right
+2024|The tool is to the right of the profile. Used outside, towards the chuck.
+2025|Speed limit
+2026|With S it sets the maximum rpm. A safety must before G96.
+2027|Spindle
+2028|Machine coordinates
+2029|The values in this line start from machine zero, not from the part.
+2030|Part zero
+2031|Selects the origin of the part. There are six: G54 to G59.
+2032|Follows the profile from P to Q with no allowance, using the F values written in the profile.
+2033|Roughing along Z
+2034|Removes material in passes parallel to the axis, then leaves the allowance. Two lines.
+2035|Face roughing
+2036|Like G71 but the passes go towards the centre. For wide, short parts. The profile is written from the chuck towards the face.
+2037|Profile-parallel roughing
+2038|Repeats the profile, getting closer each time. For cast or forged parts that already have the shape.
+2039|Drilling or face groove
+2040|Feeds in Z and retracts every Q microns to break the chip.
+2041|Goes down in X in steps of P microns and shifts in Z by Q microns.
+2042|Threading in several passes
+2043|Makes the whole thread with two lines, with lighter and lighter passes.
+2044|End of drilling cycle
+2045|Turns off G83, G84 and G85.
+2046|Holes
+2047|Deep drilling
+2048|Drills at the centre and retracts every Q microns to clear the chip.
+2049|Goes in with the tap, reverses the spindle and comes out. F is the pitch.
+2050|Reaming
+2051|Goes in and out at cutting feed.
+2052|Simple turning
+2053|A rectangle: down in X, cut in Z, out and back. Each new X is one pass.
+2054|Thread, one pass per line
+2055|Like G90 but it threads. Each new line with X is one pass. F is the pitch.
+2056|Simple facing
+2057|A rectangle with the cut towards the centre.
+2058|Constant cutting speed
+2059|S is in m/min: the rpm changes by itself with the diameter.
+2060|Fixed speed
+2061|S is in rpm. For holes and threads.
+2062|Feed per minute
+2063|F is in mm/min.
+2064|Feed per revolution
+2065|F is in mm/rev: the normal mode on a lathe.
+2066|Program stop
+2067|The machine stops. Restart with CYCLE START. To measure or turn the part around.
+2068|Optional stop
+2069|Stops only if the OPT STOP key is on.
+2070|Like M30, but on some machines it does not rewind.
+2071|Spindle forward
+2072|Clockwise, looking from the chuck towards the part. The direction of almost all machining.
+2073|Spindle reverse
+2074|Counter-clockwise. Used when the insert is mounted upside down: always look at your turret.
+2075|Stops the rotation.
+2076|Opens the coolant.
+2077|Closes the coolant.
+2078|Close the chuck
+2079|Depends on the machine. On many it is M10 or M68.
+2080|Open the chuck
+2081|Depends on the machine. On many it is M11 or M69.
+2082|End and rewind
+2083|Stops everything and returns to the first line.
+2084|Call subprogram
+2085|M98 P100 runs O0100. With L it repeats.
+2086|Return
+2087|Closes the subprogram and returns to the caller. With P it returns to the given N line.
+2088|line skipped if BLOCK SKIP is on
+2089|start or end of the file
+2090|program name
+2091|comment: the machine does not read it
+2092|=
+2093|repeats the lines up to END while the condition is true
+2094|jumps only if the condition is true
+2095|jumps to the given N line
+2096|closes the WHILE loop
+2097|puts a value in a variable
+2098|uses the value of a variable
+2099|line number
+2100|part zero number {}
+2101|unknown code
+2102|depends on the machine
+2103|tool {}, offset {}
+2104|tool {}: the offset is missing
+2106|maximum speed {}
+2107|cutting speed {} m/min
+2108|{} rpm
+2109|pitch {} mm
+2110|feed {} mm/min: pitch × rpm
+2111|feed: it is the pitch, {} mm
+2112|feed {} mm/min
+2113|feed {} mm/rev
+2114|{} seconds
+2115|root diameter {}
+2116|diameter {}
+2117|on the face of the part
+2118|{} mm in, towards the chuck
+2119|{} mm outside the part
+2120|{} mm depth per pass (per side)
+2121|{} mm to remove in X (per side)
+2122|allowance {} on the diameter
+2123|X goes down by {} (diameter)
+2124|X goes up by {} (diameter)
+2127|{} mm depth per pass
+2128|{} mm to remove in Z
+2129|allowance {} on the face
+2130|Z moves by {}, towards the chuck
+2131|Z moves by {}, towards you
+2134|retract {} mm
+2135|{} passes
+2136|taper: radius difference between start and end {}
+2137|last pass of {} mm
+2138|approach distance {}
+2139|radius {} mm
+2140|arc centre: {} in X, on the radius
+2141|arc centre: {} in Z
+2142|program to call: O{}
+2143|returns to line N{}
+2144|the profile starts at N{}
+2145|each peck {} mm
+2146|thread height {} mm
+2147|{} finishing passes, run-out {} pitches, angle {}°
+2148|the profile ends at N{}
+2149|first pass {} mm
+2150|minimum cut {} mm
+2151|{} times
+2152|automatic chamfer {}×45°
+2153|automatic fillet R{}
+2154|value {}
+2155|(the point is missing!)
+2156|80° rhombus
+2157|Roughing and 90° shoulders: the most used
+2158|55° rhombus
+2159|Profiles and finishing
+2160|35° rhombus
+2161|Finishing narrow profiles, delicate
+2162|80° trigon
+2163|Like C but with six cutting edges
+2164|60° triangle
+2165|Three corners per side, general use
+2166|90° square
+2167|Strong, for facing and chamfering
+2168|Round
+2169|The strongest, for difficult materials
+2170|0°, negative: two usable faces
+2171|7°, positive: light cutting
+2172|11°, positive: for bores
+2173|5°, positive
+2174|20°, very positive
+2175|Medium: the normal one
+2176|Tight: ground
+2177|Wide
+2178|Hole and chipbreaker on two faces
+2179|Hole and chipbreaker on one face
+2180|Hole, no chipbreaker
+2181|Countersunk hole for screw, one face
+2182|Countersunk hole for screw, no chipbreaker
+2183|Clearance angle
+2184|Tolerance
+2185|Clamping
+2186|Edge length
+2187|about {} mm
+2188|Thickness
+2189|Flank wear
+2190|Normal: the edge wears slowly.
+2191|If it is too fast: lower Vc, or use a harder grade.
+2192|Crater wear
+2193|A pit on the face, where the chip slides.
+2194|Lower Vc and F, more coolant, a more positive insert.
+2195|Built-up edge
+2196|Material stuck on the tip. Torn surface.
+2197|Raise Vc, use coolant and a sharper insert.
+2198|Chipping
+2199|Small breaks along the edge.
+2200|Check vibration and overhang; tougher grade; lower F at entry.
+2201|Deformation
+2202|The tip is crushed by the heat.
+2203|Lower Vc and F, harder grade.
+2204|Breakage
+2205|The insert breaks.
+2206|Cut or F too high: reduce, use a stronger insert and a larger radius.
+2207|Notch wear
+2208|A notch at the depth of cut.
+2209|Vary the depth between passes, use an insert with a smaller lead angle.
+2210|Vibration and squealing
+2211|Shorten the overhang of tool and part
+2212|Lower the rpm by 20 %
+2213|Smaller nose radius
+2214|Raise F: too low makes it vibrate
+2215|Use the tailstock if L is over 3 times the diameter
+2216|Long chip
+2217|Raise F
+2218|Increase the depth of cut
+2219|Chipbreaker suited to finishing or roughing
+2220|Aim the coolant well
+2221|Poor surface
+2222|Lower F or increase the nose radius
+2223|Raise Vc
+2224|New insert
+2225|Check compensation and centre height
+2226|Pip at the centre
+2227|Face to X-1.6 (twice the nose radius)
+2228|Check the tool height: it must be on centre
+2229|Tapered diameter
+2230|The part bends: tailstock or a lighter finishing pass
+2231|Check the tailstock alignment
+2232|Short part: check the jaws
+2233|Diameter drifting during the batch
+2234|Wear: correct the offset by a few hundredths
+2235|Cold machine: warm it up for 15 minutes
+2236|Clean the jaws and the stop
+2237|Burr
+2238|Sharper insert
+2239|Add a chamfer before the end
+2240|Change the exit direction
+2241|Chuck
+2242|The three-jaw chuck that grips the part and keeps it centred.
+2243|How far the tool moves each revolution (mm/rev): F.
+2244|Zero setting
+2245|Telling the machine where the part is and where each tool ends.
+2246|A long tool for working inside a hole.
+2247|Single block
+2248|The machine runs one line at a time. Always used for the first part.
+2249|Compensation
+2250|G41 and G42: the machine takes the nose radius into account.
+2251|Tailstock
+2252|Supports the other end of long parts.
+2253|Offset
+2254|The measurements of each tool stored in the machine.
+2255|=
+2256|The display with the axis positions.
+2257|Soft jaws
+2258|Jaws turned to size, to grip on centre without marking.
+2259|The recess where the thread ends: the tool comes out without hitting.
+2260|Insert
+2261|The carbide tip that cuts.
+2262|A mode to write and run one line at once, without a program.
+2263|Modal
+2264|A code that stays active until another of the same group arrives.
+2265|=
+2266|The knob that slows down or speeds up feed, rapid and spindle.
+2267|Pass
+2268|Each time the tool removes material.
+2269|The distance between two thread crests.
+2270|Incremental dimension
+2271|A move from where you are: U and W.
+2272|The rounding of the insert: 0.4, 0.8 or 1.2 mm.
+2273|Roughness Ra
+2274|How rough the surface is, in thousandths of a millimetre (µm).
+2275|Machining the face of the part towards the centre.
+2276|The material left for finishing.
+2277|Shoulder
+2278|The step between two diameters.
+2279|Centre pip
+2280|The little stub left at the centre of the face if you do not go past X0.
+2281|The disc that carries the tools and changes them.
+2282|Cutting the part off the bar.
+2283|The fine correction of the offset, in hundredths.
+2284|The speed at which the material passes over the tool, in m/min: Vc.
+2285|The fixed point of the machine, set by the builder.
+2286|The origin of the program values: usually the centre of the face.
+2287|Mild steel (S235, C15)
+2288|Quenched and tempered (42CrMo4)
+2289|Free-cutting (11SMnPb37)
+2290|Stainless 304
+2291|Stainless 316
+2293|Grey cast iron
+2294|Ductile cast iron
+2295|Aluminium 6082
+2296|Brass CuZn39Pb3
+2297|Bronze
+2298|Titanium Ti6Al4V
+2299|Plastic (POM)
+2304|The machine
+2305|Parts, axes and safety
+2306|How a CNC lathe is made
+2307|The part turns, the tool moves
+2308|On a lathe the <b>chuck</b> spins the part. The tool sits on the <b>turret</b> and moves on two axes. Where it touches, it removes material.
+2310|The parts to know
+2314|Panel
+2315|What spins during turning?
+2316|The part
+2317|The tool
+2318|The turret
+2319|The tailstock
+2320|The part spins in the chuck. On a milling machine it is the opposite: the tool spins.
+2321|A part is 200 mm long with a diameter of 25. What do you need?
+2322|More coolant
+2323|Narrower jaws
+2324|Nothing
+2325|When the overhang exceeds about 3 times the diameter the part bends: you need the tailstock.
+2326|The two axes: X and Z
+2327|Z is the axis of the part
+2334|The tool must move towards the chuck. Which direction is it?
+2335|Towards the chuck is always Z minus. Get the sign wrong and you crash.
+2336|You want to move safely away from the part. Which axis first?
+2337|X+, then Z+
+2338|Z−, then X+
+2339|X−, then Z+
+2340|It makes no difference
+2341|First leave the diameter (X+), then move away from the face (Z+). In bores it is the opposite: Z+ first, then X.
+2342|If the turret is below or in front
+2343|On some lathes the tool is on the operator's side. Programs stay the same: X+ is always <b>away from the centre</b>, and G02, G03, G41 and G42 do not change either. Only your viewpoint changes.
+2344|Safety first
+2345|The rules that save your hands
+2351|The red button
+2352|The <b>emergency stop</b> stops everything at once. Before pressing CYCLE START, know where it is and keep your hand near <b>FEED HOLD</b>.
+2353|The chip has wrapped around the part. What do you do?
+2354|I stop the spindle and use the hook
+2355|I pull it off with a gloved hand
+2356|I blow air while it turns
+2357|I raise the rpm
+2358|The chip cuts like a razor and can drag your hand in. Stop first, then use the hook.
+2359|What is G50 S2500 for?
+2360|To limit the spindle speed
+2361|To make 50 turns
+2362|To stop the machine
+2363|To change tool
+2364|A heavy part or one gripped short can fly off if it spins too fast. Always set the limit.
+2365|Coordinates
+2366|Part zero, diameters, incrementals
+2367|The part zero
+2368|Where you measure from
+2369|All values start from one point: the <b>part zero</b>. It is usually at the centre of the face: <b>X0 Z0</b>.<br>The whole part is on the <b>Z−</b> side.
+2371|Tap the part zero: X0 Z0
+2372|Centre of the face: X0 because it is on the axis, Z0 because it is on the face.
+2373|Tap the point X30 Z0
+2374|On the face, at diameter 30.
+2375|A step is 25 mm from the face. Which Z do you write?
+2376|Inside the part, towards the chuck, Z is negative.
+2377|X is the diameter
+2378|Read the drawing and write
+2379|On a lathe X is programmed as a <b>diameter</b>. If the drawing says Ø40, write <b>X40.</b> No need to divide by two.
+2381|Mind the sums
+2382|Going from X50. to X46. the diameter drops by 4 mm, but the tool cuts <b>2 mm per side</b>: that is the depth of cut.
+2383|Tap the point X40 Z-20
+2384|Diameter 40, 20 mm from the face.
+2385|Tap the point X20 Z-35
+2386|Closer to the centre and closer to the chuck.
+2387|You go from X60. to X54. How deep is the cut?
+2388|(60 − 54) ÷ 2 = 3 mm per side.
+2389|Absolute and incremental
+2390|X and Z: where to go
+2391|With <b>X</b> and <b>Z</b> you write the end point measured from zero.<br>With <b>U</b> and <b>W</b> you write how far to move from where you are. U is on the diameter.
+2393|You are at X40. Z-10. and write G01 W-15. Where do you end up?
+2394|W is added: −10 − 15 = −25. X does not change.
+2395|You are at X30. Which line opens out by 2 mm per side?
+2396|U is on the diameter: 2 mm per side is 4 on the diameter.
+2397|You are at X50. Z2. Go in rapid to X50. Z-30. using the incremental.
+2398|From Z2 to Z−30 is 32 mm: W-32.
+2399|The decimal point
+2400|X50 or X50. ?
+2401|On many machines a number <b>without a point</b> is in thousandths: X50 becomes 0.050 mm. The tool goes straight to the centre of the part.<br>The rule: <b>always write the point</b>.
+2403|The letter, then the number with the point. A comma is not valid.
+2404|And the P and Q values of cycles G74, G75 and G76?
+2405|In microns, without a point
+2406|In millimetres, with a point
+2407|In inches
+2408|In degrees
+2409|An important exception: P2000 means 2 mm.
+2410|Reading the drawing
+2411|Dimensions, tolerances, symbols
+2412|Views and dimensions
+2413|One view is usually enough
+2414|A turned part is round: the <b>Ø</b> sign already says so. The dash-dot line is the <b>axis</b>.<br>The hatched part is a <b>section</b>: as if the part were cut, so you see the inside.
+2416|Where the dimension starts
+2417|If the lengths all start from the face, they are already your Z values.<br>If they are <b>chained</b>, one after another, add them up: 20 + 12 = <b>Z-32.</b>
+2419|From the face there are three chained sections: 18, 12 and 25 mm. At which Z does the third end?
+2420|18 + 12 + 25 = 55, with a minus sign because it goes towards the chuck.
+2421|The drawing says 2×45°. What does it mean?
+2422|Chamfer: 2 mm in Z and 2 mm per side in X
+2423|Two 45 mm chamfers
+2424|A taper 45 mm long
+2425|Radius 2
+2426|With a 2×45° chamfer the diameter on the face is 4 mm smaller.
+2427|Inside a shoulder you find R2. What is it?
+2428|A fillet with a 2 mm radius
+2429|The roughness
+2430|A repeat
+2431|A 2 mm hole
+2432|In the inner corner you make it with G02, or with ,R2.
+2433|Tolerances
+2434|No part is perfect
+2436|Letter and number
+2446|Aim for the middle
+2447|Ø40 with <b>0 / −0.05</b>: if you program X40. one hundredth is enough to scrap it.<br>Program the middle of the band: <b>X39.975</b>.
+2449|Ø25 with −0.02 / −0.06. Which diameter do you program?
+2450|Maximum 24.98, minimum 24.94: the middle is 24.96.
+2451|Hole Ø30 H7: from 30.000 to 30.021. You measure 30.030. What have you got?
+2452|Scrap: the hole is too large
+2453|A good part
+2454|A part to rework
+2455|A Z error
+2456|A small hole can still be opened up. A large one cannot: that is why you approach the size little by little.
+2457|Calculate tolerances
+2458|Type the diameter and choose the letter: you get maximum, minimum and the size to program.
+2459|Open the table
+2460|Roughness and frames
+2461|How smooth, how true
+2462|The <b>V</b> sign with <b>Ra</b> says how smooth the surface must be.<br>The <b>frame</b> says how accurate the shape must be, relative to a reference surface (A).
+2464|Which surface is smoother?
+2465|Ra 0.8
+2466|Ra 1.6
+2467|Ra 3.2
+2468|Ra 6.3
+2469|The smallest number. Ra 0.8 needs a low F, a good insert and the right Vc.
+2470|Runout 0.02 relative to A: what is the easiest way to get it?
+2471|Finishing both diameters in the same clamping
+2472|Turning the part around between the two
+2473|With a higher F
+2474|With more coolant
+2475|If the part does not leave the jaws, both diameters turn on the same centre.
+2476|The drawing asks for Ra 1.6 and your nose radius is 0.8. Which F do you choose for finishing?
+2477|F0.12 gives about 0.6 µm in theory: in practice you stay under 1.6. With F0.35 you get to about 5.
+2478|The first program
+2479|Rapid and cutting
+2480|Two moves, two speeds
+2484|See the difference
+2485|Dashed: rapid. Solid: cutting. The tool stops 2 mm from the part, then starts cutting.
+2486|The tool is at X46. Z2. Which line turns up to 30 mm?
+2487|Cutting (G01), towards the chuck (Z minus), with feed.
+2488|Approach in rapid to diameter 52, 2 mm from the face.
+2489|G00 because we are in air.
+2490|Tool, speed, coolant
+2491|Before cutting
+2497|What does T0303 mean?
+2498|Tool 3 with offset 3
+2499|Tool 33
+2500|The thirtieth tool
+2501|3 tools
+2502|First two digits: place in the turret. Last two: its measurements.
+2503|Which line is missing?
+2504|Without the spindle turning the insert breaks at first contact.
+2505|Put the start of the program in order
+2506|Name, settings, tool, spindle, approach.
+2507|Facing and turning
+2508|The face first
+2509|<b>Facing</b> creates Z0. You start outside the part and go <b>past the centre</b>: with a 0.8 nose radius you go to <b>X-1.6</b>. If you stop at X0 a pip remains.
+2510|Face and turn
+2511|One face, then one diameter. Tap a line to see what it does.
+2512|You are at X52. Z0. Face past the centre (radius 0.8) with F0.15
+2513|Twice the nose radius, with a minus sign.
+2514|How do you close a program?
+2515|M30 close to the part
+2516|M05 and nothing else
+2517|First move away, then M30 stops everything and goes back to the start.
+2518|Your turn
+2519|Program your first part: a plain pin. The inspection tells you at once whether the sizes are right.
+2520|Open the challenge
+2521|Cutting speed and rpm
+2522|Vc, G96, feed, roughness
+2523|Cutting speed
+2524|Speed matters, not rpm
+2525|<b>Vc</b> is the speed at which the material passes over the tool, in metres per minute. It depends on the material.<br><b>n = 1000 × Vc ÷ (3.14 × D)</b><br>Small diameter: more rpm. Large diameter: less rpm.
+2526|Steel, Vc 180 m/min, diameter 50. How many rpm?
+2527|about 1150
+2528|about 180
+2529|about 3600
+2530|about 570
+2531|Same Vc, diameter 25. The rpm...
+2532|doubles
+2533|halves
+2534|stays the same
+2535|goes to zero
+2536|Half the diameter, double the rpm.
+2537|Try the calculator
+2538|Change material and diameter: the rpm updates at once.
+2539|Open the calculator
+2540|Let the machine do it
+2541|With <b>G96 S180</b> the machine keeps 180 m/min and changes the rpm by itself as the diameter changes.<br>With <b>G97 S1000</b> the rpm stays fixed: for <b>holes</b> and <b>threads</b>.
+2542|Always with G50
+2543|Towards the centre the rpm would tend to infinity. <b>G50 S2500</b> sets the ceiling. Write it <b>before</b> G96.
+2544|Put in order
+2545|Tool, limit, constant speed, approach, cut.
+2546|You have to drill at the centre. Which one do you use?
+2547|The drill is at X0: with G96 the machine would go to maximum rpm.
+2548|Feed and roughness
+2549|F decides the surface
+2550|The insert leaves a small groove at every revolution. <b>Lower F</b> or <b>larger radius</b>: smoother surface.<br>Roughing: F0.2 – 0.35. Finishing: F0.08 – 0.15.
+2552|You want a smoother surface. What do you do?
+2553|Lower F
+2554|Raise F
+2555|Use a smaller nose radius
+2556|Turn off the coolant
+2557|With half the F, the theoretical roughness drops to a quarter.
+2558|Why not use a very low F?
+2559|The insert rubs, vibrates and wears out
+2560|The part cools down
+2561|The machine goes into alarm
+2562|The diameter gets larger
+2563|Below a certain thickness the chip does not form: the insert crushes the material, heats up and vibrates. The same goes for cuts that are too thin.
+2564|The tools
+2565|Inserts, offsets, G41 and G42
+2566|Reading an insert
+2567|=
+2568|Every letter has a meaning.<br><b>C</b>: 80° rhombus. <b>N</b>: zero clearance, two faces. <b>M</b>: tolerance. <b>G</b>: chipbreaker on two faces.<br><b>12</b> length, <b>04</b> thickness, <b>08</b> radius 0.8 mm.
+2570|Which insert gets into narrow profiles best?
+2571|R, round
+2572|The smaller the angle, the further the insert gets in. But it is also more delicate.
+2573|What radius does an insert ending in 04 have?
+2574|The last two digits are tenths of a millimetre.
+2575|Read your insert
+2576|Type the code on the box and see what it means.
+2577|The nose radius spoils tapers
+2578|The tip is not a point
+2579|The insert is rounded. On cylinders and faces you do not notice. On <b>tapers, chamfers and radii</b> extra material is left, because the cutting point shifts.
+2581|G42 outside, G41 inside
+2584|External finishing towards the chuck: which one do you use?
+2585|Look along the feed: the tool is to the right of the profile.
+2586|Without compensation, a 2×45° chamfer comes out...
+2587|smaller
+2588|larger
+2589|right
+2590|round
+2591|With a 0.8 radius almost 5 tenths are missing on the chamfer.
+2592|With G42 the chamfer is right
+2593|Remove G42 in the editor and run the inspection again: you will see the difference.
+2594|Every tool has its measurements
+2595|The machine must know where each tip ends. These measurements are on the <b>OFFSET</b> page: X and Z for each tool.<br>Beside it is the <b>wear</b> (WEAR), for the hundredths.
+2597|The part is 0.04 too large
+2598|You measure Ø30.04 and want Ø30.00. Enter <b>−0.04</b> in the X wear. The next part is right.<br>The rule: <b>wanted size − measured size</b>.
+2599|You wanted Ø40.00 and measure Ø39.94. What do you enter in the X wear?
+2600|40.00 − 39.94 = +0.06. X is on the diameter.
+2601|After fitting a new insert what do you check?
+2602|The wear and the size of the first part
+2603|Only the rpm
+2604|The coolant
+2605|A new insert is not worn: usually the wear goes back to zero.
+2606|Do it on the machine
+2607|Correct an out-of-size diameter from the panel.
+2608|Go to the machine
+2609|Measuring
+2610|Caliper, micrometer, dial indicator
+2611|The caliper
+2612|Reading the vernier
+2619|What does it read?
+2620|Zero has passed 37. Line 6 matches: six tenths.
+2621|And now?
+2622|12 whole. The line between 8 and 9 matches: 0.85.
+2623|Can you check a 0.02 tolerance with the caliper?
+2624|No, you need the micrometer
+2625|Yes, always
+2626|Yes, if it is clean
+2627|Only on holes
+2628|The caliper reads 0.05 and depends on how hard you squeeze. For hundredths you need the micrometer.
+2629|The micrometer
+2630|Millimetres, halves, hundredths
+2638|19, then you see the half millimetre: 19.5. The thimble reads 48: 19.98.
+2639|8 whole, the half is not visible yet. The thimble reads 22.
+2640|Ratchet, zero, temperature
+2641|Tighten only with the <b>ratchet</b>. Check the <b>zero</b> at the start of the shift, with clean tips.<br>A hot part is larger: a Ø50 steel part 20 degrees hotter grows by about <b>0.012 mm</b>.
+2642|Just turned and still hot it measures Ø50.01. Cold it will be...
+2643|the same
+2644|oval
+2645|It shrinks as it cools. For tight tolerances measure at room temperature.
+2646|Bores and centring
+2647|Go and no go
+2648|For batches of holes you use the <b>plug gauge</b>: the GO side must enter, the NO GO side must not.<br>To know the real size you need a <b>bore gauge</b> or an inside micrometer.
+2650|The NO GO side enters the hole too. What does it mean?
+2651|The hole is too large
+2652|The hole is right
+2653|The hole is too small
+2654|The gauge is dirty
+2655|The NO GO side is the maximum limit. If it enters, the part is scrap.
+2656|The dial indicator
+2657|It does not say how big the part is: it says how much it <b>changes</b>. Rest it on the diameter and turn the chuck by hand.<br>The total reading is <b>twice</b> the off-centre distance.
+2659|In one turn the needle goes from 0 to 0.10. How far off centre is the part?
+2660|Half the total reading: 0.10 ÷ 2 = 0.05.
+2661|When do you measure a part in the machine?
+2662|With the spindle stopped and the tool far away
+2663|At low rpm
+2664|As soon as the coolant starts
+2665|In FEED HOLD, with the spindle turning
+2666|FEED HOLD stops the axes, not the spindle. Before your hands go near, the spindle must be stopped.
+2667|Tapers, chamfers and radii
+2668|Chamfers and tapers
+2669|Two axes together
+2670|Write X and Z in the same <b>G01</b> line: the tool goes in a straight line and makes a taper.<br>Chamfer 2×45° on Ø30: it starts at X26. Z0. and ends at X30. Z-2.
+2672|You are at X26. Z0. Make the 2×45° chamfer up to Ø30 (F already active).
+2673|X grows by 4 (2 per side), Z goes down by 2.
+2674|A taper goes from Ø20 to Ø30 in 20 mm. What is the angle per side?
+2675|about 14°
+2676|about 27°
+2677|about 5°
+2678|5 mm per side in 20 mm: arctangent of 0.25 = 14°.
+2679|A taper from Ø16 to Ø30
+2680|Just one line: G01 X30. Z-25.
+2681|Challenge: clean chamfers
+2682|Radii: G02 and G03
+2683|Going towards the chuck:<br><b>G03</b> rounds the <b>outer</b> edge (convex).<br><b>G02</b> makes the <b>inner</b> fillet (concave).<br>Write the end point and the radius R.
+2684|Outer edge rounded R3 on Ø30. Which line?
+2685|It starts at X24. Z0. and ends at X30. Z-3.
+2686|You are at X30. Z-21. Inner fillet R4 up to the shoulder at Z-25.
+2687|The fillet widens by 4 per side: 30 + 8 = 38.
+2688|Convex and concave
+2689|With I and K
+2690|Instead of R you can give the centre. <b>I</b> and <b>K</b> go from the start point to the centre. I is a <b>radius</b>, even though X is a diameter.
+2692|Challenge: radii
+2693|Automatic chamfers
+2694|Many controls make the chamfer by themselves. Write the sharp corner and add <b>,C2.</b> (chamfer) or <b>,R3.</b> (radius). The machine works out the points.
+2696|Edges without sums
+2697|G01 X30. ,C2. on the face, ,R4. in the shoulder.
+2698|To which line do you add ,C2.?
+2699|The one that ends on the edge
+2700|The one after the edge
+2701|The G00 line
+2702|The first line of the program
+2703|The machine also reads the next line to know where to turn.
+2704|The cycles
+2705|Describe the finished part
+2706|With <b>G71</b> you write only the final profile. The machine works out all the passes and leaves the allowance. Then <b>G70</b> finishes.
+2707|The two lines
+2709|Watch it work
+2710|First it roughs in passes, then it follows the profile.
+2711|In the first line G71 U2. what does it mean?
+2712|2 mm depth per side
+2713|2 mm of allowance
+2714|2 passes
+2715|2 mm on the diameter
+2716|Careful: in the first line U is the depth, in the second it is the allowance.
+2717|What rule applies to line N10 of the profile?
+2718|It moves X only
+2719|It moves Z only
+2720|It always has F
+2721|It is empty
+2722|In simple G71 the first profile line moves the tool in X, without Z.
+2723|Challenge: first G71
+2724|G72: from the face
+2725|For wide, short discs the passes go towards the centre. The profile is written <b>backwards</b>: from the chuck towards the face. The first line moves Z only.
+2726|G72 on a disc
+2727|G73: follows the shape
+2728|If the stock already has the shape (cast, forged) G71 would cut air. <b>G73</b> repeats the profile, getting closer each time.
+2729|Forged part, with 3 mm of allowance everywhere. Which cycle?
+2730|G73 removes layers parallel to the final shape.
+2731|Grooves and parting off
+2732|A wide blade
+2733|A grooving tool has two corners. We use the <b>left corner</b> as the Z value. With a 3 mm blade, the groove from −25 to −29 is made at Z-28. and Z-29.
+2735|A 6 mm groove
+2736|3 mm blade. The groove goes from Z-20 to Z-23. Which Z do you write?
+2737|The value is the left side, the one towards the chuck.
+2738|Before parting off you lower the speed limit. Why?
+2739|The part comes off while spinning
+2740|To save electricity
+2741|To make more chips
+2742|Because of the coolant
+2743|With G96 and X going to zero the rpm rises just as the part drops.
+2744|Drilling
+2745|Centre, then drill
+2746|The drill stays on the centre: <b>X0</b>. First the <b>centre drill</b>, then the drill. Always <b>G97</b>.
+2747|G83 breaks the chip
+2750|Ø20 hole
+2751|Ø10 hole with 30 useful mm. How far do you go with the drill?
+2752|about Z-33.
+2753|The cone of a 118° drill is about 0.3 × diameter long: 3 mm.
+2754|Pitch, height, G76 and G92
+2755|The numbers of a thread
+2761|M10 has a 1.5 pitch. How high is the screw thread?
+2762|What hole do you drill before tapping M10×1.5?
+2763|Tap drill = diameter − pitch.
+2764|Thread table
+2765|Metric, pipe, UNC and more: diameter, pitch, tap drill and the G76 line ready to use.
+2766|First line
+2771|Second line
+2775|M20 in two lines
+2776|Each pass is lighter: the chip stays constant.
+2777|Why do you start 5 mm before the part?
+2778|The axis must get up to speed
+2779|To see better
+2780|To avoid hitting the jaws
+2781|If the axis is still accelerating the pitch is wrong in the first threads.
+2782|Which mode for threading?
+2783|Fixed speed: every pass must fall in the same groove.
+2784|Challenge: M20 screw
+2785|G92 and checking
+2786|One line, one pass
+2787|M20×1.5 with G92
+2788|Checking
+2789|Test with the <b>go / no go gauge</b>: the GO side must screw on fully, the NO GO side two turns at most.<br>If GO does not enter, take off a few hundredths with the <b>X wear</b> and run the thread again <b>without removing the part</b>.
+2791|The go gauge does not enter. What do you do?
+2792|More negative X wear and run the cycle again
+2793|Remove and refit the part
+2794|Increase the pitch
+2795|Change Z
+2796|If you remove the part you lose the thread position and ruin it.
+2797|Working inside
+2798|Boring and internal threads
+2799|The boring bar
+2800|The other way round
+2801|In bores X gets larger as you remove material. To get out: first <b>X towards the centre</b>, then <b>Z+</b>. Never X+ inside a bore.
+2802|Internal G71
+2803|The same two lines, but the X allowance is <b>negative</b>: U-0.4. Start from a diameter slightly smaller than the hole. Compensation is <b>G41</b>.
+2804|Ø32 seat
+2805|You must get out of a bore. What is the first move?
+2806|A little towards the centre, then Z+
+2807|X+ in rapid
+2808|Z− in rapid
+2809|G28 U0 inside a bore drives the bar into the wall: leave in Z first.
+2810|Ø16 steel boring bar. How far can it stick out at most, roughly?
+2811|With a steel shank 3–4 times the diameter. Beyond that it vibrates.
+2812|Internal threads and taps
+2813|Two ways
+2814|Small holes: <b>tap</b> with G84, in G97, F equal to the pitch.<br>Large holes: <b>internal threading tool</b> with G76. The end value is the nominal diameter: X20. for M20.
+2815|The hole is Ø8.5. The tap goes in, the spindle reverses, the tap comes out.
+2816|G84 with an M8×1.25 tap: which F in G99?
+2817|At each revolution the tap advances one pitch.
+2818|G76 for an M30×2 nut thread: which X?
+2819|Inside you cut outwards: the end value is the nominal diameter.
+2820|Setting up
+2821|Clamping, tools, order of work
+2822|Clamping the part
+2823|Hard or soft
+2824|Hard jaws
+2827|How far can it stick out
+2828|Grip as much material as you can. Over <b>3 times the diameter</b> you need the tailstock: otherwise the part bends and comes out tapered.
+2830|As the rpm rises, the grip of the jaws...
+2831|decreases
+2832|increases
+2833|stays the same
+2834|doubles
+2835|Centrifugal force pulls the jaws outwards. This is another reason for G50.
+2836|A thin bush is round in the machine and oval as soon as you take it out. Why?
+2837|Too much clamping pressure
+2838|Rpm too low
+2839|F too low
+2840|Wrong offset
+2841|The jaws deform it, you turn it round, then it springs back. Less pressure and wrap-around soft jaws.
+2842|Second clamping on a finished diameter: what do you use?
+2843|Soft jaws turned to size
+2844|Jaws clamped as hard as possible
+2845|They leave no mark and keep both sides on the same centre.
+2846|Fitting the tools
+2847|The tip on the axis
+2848|The insert tip must be at <b>centre height</b>. If it is low, facing leaves a pip; if it is high, the flank rubs.
+2850|Short is stiff
+2851|With <b>double</b> the overhang the tool bends <b>eight times</b> more. Steel boring bar: at most 3 or 4 times its diameter.
+2852|Changing the insert, in order
+2853|Stop the machine
+2854|Loosen the screw
+2855|Clean the seat
+2856|Fit the new insert
+2857|Tighten with the right key
+2858|Check the size of the part
+2859|One chip under the insert makes it break at first contact.
+2860|Facing leaves a stub at the centre, but the program goes to X-1.6. What do you check?
+2861|The height of the tip
+2862|The rpm
+2863|The Z zero
+2864|If X passes the centre and the stub stays, the tip is not at axis height.
+2865|The boring bar vibrates. What do you try first?
+2866|Less overhang
+2867|More rpm
+2868|Turn off the coolant
+2869|A larger nose radius
+2870|Overhang matters more than anything. After that: smaller radius, lower rpm, a bit more F.
+2871|What to do first
+2872|The normal order
+2873|First remove the bulk, outside and inside. Then finish. Grooves and threads at the end, when the diameters are to size.
+2875|Face
+2876|Rough outside
+2877|Rough inside
+2878|Finish
+2879|Thread
+2880|Part off
+2881|The thread is cut on the finished diameter; parting off is always last.
+2882|Why rough everything before finishing?
+2883|Roughing heats and moves the part
+2884|To use less coolant
+2885|Because G70 requires it
+2886|To use a single tool
+2887|If you finish straight away and then remove more material, the finished diameter can shift.
+2888|Thread with relief groove: what do you do first?
+2889|The groove
+2890|The thread
+2891|Parting off
+2892|The threading tool must exit into the groove: the groove must already be there.
+2893|At the machine
+2894|Panel, zero setting, first part
+2895|The panel and the modes
+2896|One mode at a time
+2903|You want to spin the spindle at 500 rpm to check the part. Which mode?
+2904|In MDI write G97 S500 M03 and press CYCLE START.
+2905|Which key stops the axes but not the spindle?
+2906|With FEED HOLD you stop and look, then carry on with CYCLE START.
+2907|Switch on the machine
+2908|Do it on the virtual panel, step by step.
+2909|Setting the tools
+2910|Z: touch the face
+2911|1. Spindle running, handwheel.<br>2. Touch the face of the part, or face it.<br>3. Without moving Z, come out in X.<br>4. OFFSET page, type <b>Z0.</b> and press <b>MEASURE</b>.
+2913|X: turn and measure
+2914|1. Take a short cut on the diameter.<br>2. Without moving X, come out in Z and stop the spindle.<br>3. Measure with the micrometer: for example 48.62.<br>4. Type <b>X48.62</b> and press <b>MEASURE</b>.
+2916|You measured Ø48.62 but type X48.26. What happens?
+2917|All the diameters come out wrong by 0.36
+2918|Only the length changes
+2919|The error repeats on every diameter made with that tool.
+2920|Why must you not move X before pressing MEASURE?
+2921|The machine uses the current position
+2922|The part gets ruined
+2923|The screen goes off
+2924|Out of habit
+2925|The sum is: current position minus the value you type.
+2926|Set tool 1
+2927|The first part
+2928|Take your time
+2929|1. Simulate the program on screen.<br>2. <b>SINGLE BLOCK</b> on.<br>3. Rapid at 25 % or less.<br>4. At every approach look at <b>DISTANCE TO GO</b>: it must match what you see.<br>5. One hand on FEED HOLD.
+2931|Put the first part in order
+2932|Simulate on screen
+2933|Turn on single block
+2934|Lower the rapid
+2935|Press CYCLE START
+2936|First the measurements, then the check, then the slow start.
+2937|The tool is 5 mm from the part and the distance to go says Z −40. What do you do?
+2938|FEED HOLD at once
+2939|Raise the rapid
+2940|Close the door
+2941|There are 40 mm to go but you only have 5: it is about to crash. The zero setting is wrong.
+2942|Alarms and restarting
+2943|Read, do not press at random
+2944|The message almost always gives the line and the reason. Fix it in EDIT, press <b>RESET</b>, go back to the start of the program.
+2946|Restarting from a tool
+2947|Find the line with the tool's <b>T</b> and start there: speed, offset and approach are already in place. Never start in the middle of a profile.
+2948|The insert broke halfway through finishing. Where do you restart?
+2949|From line T0202
+2950|From the line where it broke
+2951|From M30
+2952|From inside the profile
+2953|From the tool change the machine sets everything it needs again.
+2954|Ten wrong programs: find the line that does the damage.
+2955|Start
+2956|Everyday shop work
+2957|Materials, chips, maintenance
+2958|Materials and chips
+2959|Six families, six colours
+2960|On the insert box you find a letter and a colour: they say which <b>material</b> it is made for. With an insert of the right family half the problems disappear.
+2962|The chip talks
+2963|Short and <b>comma-shaped</b>: good. Long and <b>tangled</b>: it wraps around the part, spoils the surface and is dangerous.<br>Usually more <b>F</b> or more <b>depth</b> is enough.
+2965|You have to turn stainless 304. Which colour do you look for on the box?
+2966|Yellow, M
+2967|Blue, P
+2968|Red, K
+2969|Green, N
+2970|M is the stainless family. They work-harden: never rub, F not too low.
+2971|In finishing the chip is one long tangle. What do you try first?
+2972|Raise F a little
+2973|Turn off the coolant
+2974|Reduce the depth
+2975|A thicker chip breaks. If that is not enough, you need a finishing chipbreaker.
+2976|Speeds by material
+2977|Starting values for each family.
+2978|Finding the problem
+2979|One thing at a time
+2980|Change <b>one value only</b>, make a part, look. If you change three together you will never know which one worked.<br>The order: clamping and overhang, insert, then speed and feed.
+2981|The surface is torn and material is stuck to the tip. What do you do?
+2982|Raise Vc
+2983|Lower Vc
+2984|Increase the depth
+2985|Make the tool stick out more
+2986|It is built-up edge: it forms when the speed is low.
+2987|A long shaft comes out tapered: larger away from the jaws. Why?
+2988|It bends: the tailstock is missing
+2989|The spindle is slow
+2990|The offset is positive
+2991|The part is cold
+2992|The part moves away from the tool where it is less supported.
+2993|Sizes grow by a hundredth every twenty parts. What is happening?
+2994|The insert is wearing
+2995|Machine zero is lost
+2996|The program is wrong
+2997|The jaws are loose
+2998|It is normal: correct with a negative X wear before you leave the tolerance.
+2999|The list to keep in your pocket.
+3000|Open the remedies
+3001|Looking after the machine
+3002|Before you begin
+3008|It is measured with the <b>refractometer</b>: reading × product factor = concentration. Usually between 6 and 8 %, but the product sheet has the last word.<br>Too lean: rust. Too rich: foam and irritated skin.
+3010|The refractometer reads 4 and the product factor is 1.5. What is the concentration?
+3011|End of shift, in order
+3012|Move the axes away
+3013|Stop the spindle
+3014|Remove the chips with the hook
+3015|Clean the window and the jaws
+3016|Write down what is not right
+3017|Whoever comes after you must know how the machine is doing.
+3018|Why not blow the chips with air towards the guideways?
+3019|They get under the wipers and ruin the guideways
+3020|Air heats the machine
+3021|It uses up the oil
+3022|The program gets deleted
+3023|And they fly into your eyes. Use hook, brush and coolant.
+3024|Master level
+3025|Subprograms, macros, batches
+3026|Subprograms
+3027|Write once, use many times
+3031|Three identical grooves
+3032|What does M99 do?
+3033|It returns to the calling program
+3034|It ends everything
+3035|It stops the spindle
+3036|It opens the door
+3037|At the end of the subprogram you return to the line after M98.
+3038|Macros and variables
+3039|Numbers that change
+3043|Passes with WHILE
+3044|From Ø50 to Ø34, 4 mm at a time.
+3045|The bracket is worked out first: 46 − 6 = 40.
+3046|Time and batches
+3047|Where time is lost
+3048|Cutting time = <b>length ÷ (F × rpm)</b>.<br>In a batch what counts is: fewer passes, fewer tool changes, approaches that are short but safe.
+3050|A 100 mm cut, F0.25, 800 rpm. How long does it take?
+3051|30 seconds
+3052|2 minutes
+3053|5 seconds
+3054|80 seconds
+3055|100 ÷ (0.25 × 800) = 0.5 minutes.
+3056|Keeping the batch to size
+3057|Measure the first part, then one in every 5 or 10. When the size nears the limit, correct the wear by a few hundredths: <b>before</b> you make scrap.
+3058|The difficult part
+3059|Complete shaft: thread, taper, fillet and groove. If it passes the inspection, you are a programmer.
+3060|Final exam
+3061|Thirty questions, thirty minutes. Pass and you get the certificate.
+3062|Go to the exam
+3063|Switch on and home
+3064|Release the red emergency button
+3066|Select REF mode
+3068|Send X to machine zero: X+ key
+3069|Send Z to machine zero: Z+ key
+3070|Select MDI
+3072|Type G97 S500 M03 and press CYCLE START
+3074|Stop the spindle with RESET
+3076|In MDI call T0101 and start the spindle: T0101 G97 S800 M03, then CYCLE START
+3078|Select HANDLE
+3080|With the handwheel bring the tool to touch the face of the part (Z) without cutting more than 1 mm
+3082|Without moving Z open OFFSET, type Z0. and press MEASURE
+3084|Take a short cut on the diameter: go down in X by 1 or 2 mm and feed in Z at least 5 mm
+3086|Without moving X come back out in Z and stop the spindle (RESET)
+3088|Press CALIPER and read the diameter
+3090|In OFFSET type X with the measured diameter and press MEASURE
+3092|Select MEM
+3094|Turn on SINGLE BLOCK
+3096|Set the rapid to 25 % or less
+3098|Press CYCLE START: one line at a time
+3100|Continue up to the first cut and watch DISTANCE TO GO
+3102|All good: turn off SINGLE BLOCK and press CYCLE START
+3104|Wait for the end of the program
+3106|Correct the wear
+3107|The first part is already made. Press CALIPER and read the finished diameter
+3108|The drawing wants Ø40.00. Open OFFSET, WEAR tab
+3110|In the X of tool 1 type the difference: wanted − measured, and press ENTER
+3112|Fit a new part and select MEM
+3114|Press CYCLE START
+3115|Press CALIPER: now it must be to size
+3117|Set a drill
+3118|Select MDI: call the drill and start it with T0505 G97 S400 M03, then CYCLE START
+3120|The drill is already on the axis (X0). Select HANDLE
+3121|Z axis, step ×100: bring the drill to touch the face
+3122|Without moving Z open OFFSET, type Z0. on tool 5 and press MEASURE
+3123|Move the drill away in Z and stop the spindle with RESET
+3124|Restart mid-program
+3125|The finishing insert broke and you replaced it. Roughing is already done. Select MEM
+3126|Press RESTART FROM and choose line T0202
+3128|Press CYCLE START and check tool, speed and DISTANCE TO GO line by line
+3129|All good: turn off SINGLE BLOCK
+3130|Press CYCLE START and wait for the end
+3131|Apprentice
+3132|Operator
+3133|Setter
+3134|Programmer
+3135|Master turner
+3500|a
+3501|<b>Chuck</b>: the jaws that grip the part.<br><b>Turret</b>: carries the tools and changes them by itself.<br><b>Tailstock</b>: supports long parts.<br><b>Panel</b>: from here you program and run the machine.
+3502|<b>Z</b> runs along the part. <b>Z−</b> goes towards the chuck, <b>Z+</b> away from it.<br><b>X</b> is the distance from the centre. <b>X+</b> moves away from the part, <b>X−</b> goes towards the centre.
+3503|<b>1.</b> Never open the door with the spindle turning.<br><b>2.</b> Never leave the key in the chuck.<br><b>3.</b> No gloves, loose sleeves or rings near anything that spins.<br><b>4.</b> Remove chips with the hook, never by hand.<br><b>5.</b> Safety glasses always.
+3504|<b>Ø30 ±0.05</b>: the part is good from 29.95 to 30.05. The tolerance says how far off you can be.
+3505|<b>Capital letter</b>: hole (H7). <b>Small letter</b>: shaft (g6).<br>The letter says <b>where</b> the band is, the number how <b>wide</b> it is: the smaller, the tighter.
+3506|<b>G00</b> runs at maximum speed: only in air.<br><b>G01</b> moves at feed <b>F</b>: this is the one that cuts.<br>F0.2 means 0.2 mm for each revolution of the part.
+3507|<b>T0101</b>: tool 1 with offset 1.<br><b>G97 S1000 M03</b>: fixed 1000 rpm, spindle forward.<br><b>M08</b>: coolant on. <b>M09</b>: off.<br><b>M05</b>: spindle stopped.
+3508|<b>G42</b>: tool to the right of the profile. Outside, towards the chuck.<br><b>G41</b>: tool to the left. Inside, towards the chuck.<br><b>G40</b>: off. Turn it on in rapid, before touching the part.
+3509|<b>1.</b> Whole millimetres: the last line before the <b>zero</b> of the vernier.<br><b>2.</b> The vernier line that <b>matches</b> one above: that gives tenths and half tenths.<br><b>3.</b> Add up. Here 24 + 0.35 = <b>24.35</b>.
+3510|<b>Above</b> the line the millimetres, <b>below</b> it the half millimetres, on the <b>thimble</b> the hundredths.<br>Here 12 + 0.5 + 0.28 = <b>12.78</b>.
+3511|<b>G71 U2. R1.</b><br>U: depth per pass, per side. R: retract.<br><b>G71 P10 Q20 U0.5 W0.1 F0.25</b><br>P and Q: first and last line of the profile. U and W: allowance.
+3512|<b>G75 R0.5</b> retract.<br><b>G75 X24. Z-29. P2000 Q2500 F0.08</b><br>P: each step in X, microns. Q: shift in Z, microns, smaller than the blade.
+3513|<b>G83 Z-41. Q8000 F0.18</b><br>Every 8 mm it retracts and clears the chip. <b>G80</b> closes the cycle.<br>The drill point: for Ø20 it is about 6 mm more.
+3514|<b>20</b> is the outer diameter, <b>2.5</b> the pitch: how far the screw advances in one turn.<br>Height (screw): <b>0.6134 × pitch</b> = 1.534 mm.<br>Root: 20 − 2 × 1.534 = <b>Ø16.933</b>.
+3515|<b>G76 P021060 Q100 R0.03</b><br>P is three pairs: <b>02</b> final passes, <b>10</b> run-out (1 pitch), <b>60</b> degrees.<br>Q: minimum cut in microns. R: last pass.
+3516|<b>G76 X16.933 Z-27. P1534 Q350 F2.5</b><br>X: root. Z: end. <b>P</b>: height in microns. <b>Q</b>: first pass in microns. <b>F</b>: the pitch.
+3517|<b>G92 X19.2 Z-20. F1.5</b> makes one complete pass. Then just write the new X: X18.7, X18.4, X18.2, X18.16.
+3518|<b>Hard jaws</b>: for raw stock, they grip hard but leave marks.<br><b>Soft jaws</b>: turned on the machine to the diameter of the part. No marks, and the part runs on centre.
+3519|<b>EDIT</b>: write and correct.<br><b>MEM</b>: run the program.<br><b>MDI</b>: one line on the fly.<br><b>JOG</b>: move with the keys.<br><b>HANDLE</b>: move with the handwheel.<br><b>REF</b>: go to machine zero.
+3520|<b>Levels</b>: slideway and hydraulic oil, coolant.<br><b>Pressures</b>: air and chuck.<br><b>Warm-up</b>: 10–15 minutes at rising rpm. A cold machine changes the sizes.
+3521|<b>M98 P100 L3</b> runs program O0100 three times. <b>M99</b> closes it.<br>With incremental <b>W</b> values the same piece of program works in different places.
+3522|<b>#1=50.</b> puts 50 in variable 1. Then write <b>X#1</b>.<br><b>WHILE[#1GT30.]DO1 ... END1</b> repeats while the condition is true.<br>GT greater, LT less, EQ equal, GE and LE include equal.
+4001|material
+4002|rpm
+4003|axis
+4004|convex
+4005|concave
+4006|centre
+4007|start
+4008|end
+4009|towards the chuck
+4010|towards the face
+4011|pitch
+4012|rapid
+4013|maximum
+4014|minimum
+4015|Dimensioned drawing
+4016|Outside
+4017|In bores
+4018|#1=46. and then G00 X[#1-6.]. Where does it go?
+4019|Metric M
+4020|Metric fine MF
+4021|Pipe G (parallel)
+4022|Pipe R / Rc taper
+4023|Trapezoidal Tr
+4024|ISO 262, coarse pitch. Tap drill = D - P. Forming taps need a larger hole (D - 0.45 P).
+4025|Fine pitch (ISO 262): written M10x1. Tap drill = D - P.
+4026|Unified inch, coarse pitch. The number after the dash is the threads per inch.
+4027|Unified inch, fine pitch.
+4028|Unified inch, extra fine pitch.
+4029|American pipe, 1:16 taper (1°47'). The diameter is the one at the start of the thread. NPTF has the same sizes but seals without sealant. Tap drill for a taper tap, indicative.
+4030|ISO 228, parallel thread, not pressure-tight. The tap drill is indicative (D - 1.2 P): follow the tap maker.
+4031|ISO 7, 1:16 taper: R is the male (external), Rc the female, Rp the parallel female. The diameter is at the gauge plane. Tap drill for a taper tap, indicative.
+4032|Whitworth inch, coarse pitch.
+4033|Whitworth inch, fine pitch.
+4034|ISO 2904, lead screws. The root clearance changes with the pitch. Cut with a trapezoidal tool.
+4035|American trapezoidal in inches, lead screws.
+4036|German cable gland thread (withdrawn standard, still common). Outer diameter and threads per inch.
+4037|less
+4038|more
+4039|(stock Ø{})
+4040|coordinates

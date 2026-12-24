@@ -18,11 +18,17 @@
   };
   function cerca(s, n) {
     if (D[s] !== undefined) return D[s]; const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(s), c = m[2]; if (!c || !/\p{L}{2,}|°|×/u.test(c)) return punto(s); if (c !== s && D[c] !== undefined) return m[1] + D[c] + m[3];
-    if (n < 5) for (const q of MOD) { if (q.inizio && !c.startsWith(q.inizio)) continue; const v = q.re.exec(c); if (!v) continue; let k = 0; return m[1] + q.t.replace(/\{(\d?)\}/g, (_, i) => { const x = v[i ? +i : ++k]; return x === undefined ? '' : cerca(x, n + 1); }) + m[3]; }
-    if (manca && n === 0) manca(c); return punto(s);
+    if (n < 5) {
+      // fra gli schemi che combaciano si preferisce quello con le parti variabili tutte conosciute
+      let q = null, v = null; for (const k of MOD) { if (k.inizio && !c.startsWith(k.inizio)) continue; const w = k.re.exec(c); if (!w) continue; const noto = w.slice(1).every(x => !/\p{Ll}{2,}/u.test(x) || D[x.trim()] !== undefined); if (!q || noto) { q = k; v = w; } if (noto) break; }
+      if (q) { let k = 0; return m[1] + q.t.replace(/\{(\d?)\}/g, (_, i) => { const x = v[i ? +i : ++k]; return x === undefined ? '' : cerca(x, n + 1); }) + m[3]; }
+    }
+    // elenchi composti: ogni pezzo per conto suo
+    for (const u of ['  →  ', '  ·  ', ' · ', '  ']) if (n < 5 && c.includes(u)) return m[1] + c.split(u).map(x => cerca(x, n + 1)).join(L.lingua === 'ar' && u === '  →  ' ? '  ←  ' : u) + m[3];
+    if (manca) manca(c); return punto(s);
   }
   /** Testi dentro un disegno SVG o un pezzo di HTML */
-  L.tHtml = s => !D ? s : L.t(s) !== punto(s) ? L.t(s) : s.replace(/>([^<>]+)</g, (q, t) => '>' + L.t(t.replace(/&amp;/g, '&')).replace(/&/g, '&amp;') + '<').replace(/aria-label="([^"]+)"/g, (q, t) => 'aria-label="' + L.t(t).replace(/"/g, '') + '"');
+  L.tHtml = s => !D || typeof s !== 'string' ? s : !/^\s*<(?!b>|br>)/.test(s) && (!s.includes('<') || D[s] !== undefined) ? L.t(s) : ('>' + s + '<').replace(/>([^<>]+)(?=<)/g, (q, t) => '>' + L.t(t.replace(/&amp;/g, '&')).replace(/&(?!\w+;)/g, '&amp;')).slice(1, -1).replace(/aria-label="([^"]+)"/g, (q, t) => 'aria-label="' + L.t(t).replace(/"/g, '') + '"');
   // note dentro i programmi: solo lettere semplici, perche il controllo della macchina non ne legge altre
   const NOTE = ['SFACCIATURA E SGROSSATURA', 'CENTRO E FORO', 'BARENATURA', 'FINITURA', 'GOLE', 'FILETTATURA', 'TRONCATURA', 'SGROSSATURA', 'SFACCIATURA', 'ESTERNO', 'INTERNO', 'IL MIO PROGRAMMA', 'PERNO DI PROVA'], IN = { en: ['FACE AND ROUGH', 'CENTRE AND DRILL', 'BORING', 'FINISH', 'GROOVES', 'THREADING', 'PART OFF', 'ROUGHING', 'FACING', 'EXTERNAL', 'INTERNAL', 'MY PROGRAM', 'TEST PIN'], es: ['REFRENTADO Y DESBASTE', 'PUNTEADO Y TALADRO', 'MANDRINADO', 'ACABADO', 'RANURAS', 'ROSCADO', 'TRONZADO', 'DESBASTE', 'REFRENTADO', 'EXTERIOR', 'INTERIOR', 'MI PROGRAMA', 'EJE DE PRUEBA'], fr: ['DRESSAGE ET EBAUCHE', 'CENTRAGE ET PERCAGE', 'ALESAGE', 'FINITION', 'GORGES', 'FILETAGE', 'TRONCONNAGE', 'EBAUCHE', 'DRESSAGE', 'EXTERIEUR', 'INTERIEUR', 'MON PROGRAMME', 'AXE D ESSAI'], de: ['PLANEN UND SCHRUPPEN', 'ZENTRIEREN UND BOHREN', 'AUSDREHEN', 'SCHLICHTEN', 'EINSTICHE', 'GEWINDE', 'ABSTECHEN', 'SCHRUPPEN', 'PLANEN', 'AUSSEN', 'INNEN', 'MEIN PROGRAMM', 'PROBEBOLZEN'], tr: ['ALIN VE KABA TORNALAMA', 'PUNTA VE DELIK', 'DELIK GENISLETME', 'FINIS', 'KANALLAR', 'DIS ACMA', 'KESME', 'KABA TORNALAMA', 'ALIN TORNALAMA', 'DIS', 'IC', 'PROGRAMIM', 'DENEME PIMI'] };
   L.commenti = codice => { if (L.lingua === 'it') return codice; const v = IN[L.lingua] || IN.en; return String(codice).replace(/\(([^)]*)\)/g, (q, t) => { for (let i = 0; i < NOTE.length; i++) if (t === NOTE[i] || t.startsWith(NOTE[i] + ' D')) return '(' + v[i] + t.slice(NOTE[i].length) + ')'; return q; }); };

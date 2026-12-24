@@ -18,7 +18,7 @@ exports.controlla = function () {
       const cod = s => (s.replace(/<[^>]+>/g, ' ').match(/(?<![\p{L}\d.])(?:[GMT]\d{2,}|[XZUWRPQF]-?\d+\.\d*)/gu) || []).sort().join(' '); if (cod(a) !== cod(v)) dice(n + ' codici: ' + cod(a) + ' / ' + cod(v));
       if (PUNTO.includes(k)) v = v.replace(/(\d),(?=\d)/g, '$1.'); righe.push(JSON.stringify(a) + ':' + JSON.stringify(v));
     }
-    if (manca.length && process.argv[3]) console.log(k + ' mancano ' + manca.join(' ')); if (manca.length) dice('mancano ' + manca.length + ' testi (da ' + manca[0] + ')');
+    if (manca.length && process.argv[3]) console.log(k + ' mancano ' + manca.slice(0,60).join(' ')); if (manca.length) dice('mancano ' + manca.length + ' testi (da ' + manca[0] + ')');
     fs.mkdirSync(OUT, { recursive: true }); fs.writeFileSync(path.join(OUT, k + '.js'), "L.dizionario('" + k + "',{\n" + righe.join(',\n') + '\n});\n'); console.log(k + ': ' + righe.length + ' testi');
   }
   return guai;

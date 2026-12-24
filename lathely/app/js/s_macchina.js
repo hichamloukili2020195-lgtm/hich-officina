@@ -93,7 +93,7 @@
       else if (mc.pag === 'PROG') { const da = Math.max(0, Math.min(mc.riga - 2, mc.righe.length - 6)); c = '<div class="lst">' + mc.righe.slice(da, da + 6).map((x, i) => '<div class="' + (da + i === mc.riga ? 'ora' : '') + '">' + (L.testo(x) || '&nbsp;') + '</div>').join('') + '</div>'; }
       else if (mc.pag === 'OFFSET') { const t = mc.usura ? mc.us : mc.geo; c = '<div class="off"><div class="tst"><i>N.</i><b>X</b><b>Z</b><b>R</b></div>' + [1, 2, 3, 4, 5, 6].map(n => { const k = n + (mc.sel > 6 ? 6 : 0); return '<button type="button" data-ut="' + k + '" class="' + (k === mc.sel ? 'ora' : '') + '"><i>' + due(k) + '</i><b>' + f3(2 * t[k].x) + '</b><b>' + f3(t[k].z) + '</b><b>' + (mc.usura ? '0.000' : (mc.uts[k].r || 0).toFixed(1)) + '</b></button>'; }).join('') + '</div>'; }
       else c = '<div class="alm">' + (mc.allarme ? '<b>' + L.testo(mc.allarme.msg) + '</b>' + (mc.allarme.riga !== undefined ? '<code>' + L.testo((mc.righe[mc.allarme.riga] || '').trim()) + '</code>' : '') + '<span>' + L.testo(mc.allarme.aiuto || '') + '</span>' : mc.emerg ? '<b>EMERGENZA</b><span>Gira il fungo rosso per sbloccare.</span>' : '<span>Nessun allarme.</span>') + '</div>';
-      const s = testa + c + coda; if (s !== crtFirma) { crtFirma = s; crt.innerHTML = s; }
+      const s = testa + c + coda; if (s !== crtFirma) { crtFirma = s; crt.innerHTML = L.tHtml(s); }
     }
     crt.addEventListener('click', ev => { const b = ev.target.closest('[data-ut]'); if (b) { mc.sel = +b.dataset.ut; tutto(); } });
     // tasto che lavora finche lo tieni premuto

@@ -66,12 +66,12 @@
   }
   L.attestato = attestato;
   L.disegnaAttestato = function (cv, e) {
-    const x = cv.getContext('2d'), W = cv.width, H = cv.height, d = String(e.g), data = +d.slice(6) + '.' + d.slice(4, 6) + '.' + d.slice(0, 4), t = (s, y, f, c) => { x.font = f; x.fillStyle = c; x.fillText(s, W / 2, y); };
+    const x = cv.getContext('2d'), W = cv.width, H = cv.height, d = String(e.g), data = +d.slice(6) + '.' + d.slice(4, 6) + '.' + d.slice(0, 4), t = (s, y, f, c, no) => { s = no ? s : L.t(s); x.fillStyle = c; x.font = f; let q = +/(\d+)px/.exec(f)[1]; while (x.measureText(s).width > 1240 && q > 14) x.font = f.replace(/\d+px/, --q + 'px'); x.fillText(s, W / 2, y); };
     x.fillStyle = '#f7f9f6'; x.fillRect(0, 0, W, H); x.strokeStyle = 'rgba(29,92,77,.12)'; x.lineWidth = 1.5; for (let r = 60; r < 1500; r += 22) { x.beginPath(); x.arc(W, H * 1.05, r, 0, 7); x.stroke(); }
     // la barra a sinistra e un albero tornito
     let y = 0; for (const [q, l] of [[190, 150], [230, 10], [250, 171], [210, 150], [250, 10], [170, 170], [210, 10], [230, 170], [190, 160], [150, 130]].map(a => [a[0] * 0.55, a[1]])) { const g = x.createLinearGradient(110 - q / 2, 0, 110 + q / 2, 0); [[0, '#5b6970'], [0.3, '#f4f8f9'], [0.48, '#c4d0d4'], [0.85, '#6b7980'], [1, '#46525a']].forEach(([o, c]) => g.addColorStop(o, c)); x.fillStyle = g; x.fillRect(110 - q / 2, y, q, l + 1); y += l; }
     x.save(); x.translate(80, 0); x.textAlign = 'center'; t('LATHELY', 170, '700 44px "Barlow Condensed"', '#1d5c4d'); t('Attestato', 300, '700 130px "Barlow Condensed"', '#13211d'); t('di programmazione del tornio a controllo numerico', 360, '500 34px Barlow', '#4b5e57');
-    let n = (e.nome || '').trim() || '……………………………', f = 92; do { x.font = '700 ' + f + 'px "Barlow Condensed"'; f -= 4; } while (x.measureText(n).width > 1150 && f > 40); t(n, 540, x.font, '#13211d'); x.fillStyle = '#ff6a2b'; x.fillRect(W / 2 - 160, 580, 320, 6);
+    let n = (e.nome || '').trim() || '……………………………', f = 92; do { x.font = '700 ' + f + 'px "Barlow Condensed"'; f -= 4; } while (x.measureText(n).width > 1150 && f > 40); t(n, 540, x.font, '#13211d', true); x.fillStyle = '#ff6a2b'; x.fillRect(W / 2 - 160, 580, 320, 6);
     t('ha superato l\'esame finale con ' + e.giuste + ' risposte giuste su ' + L.ESAME.domande, 660, '500 36px Barlow', '#13211d'); t('coordinate · cicli · filetti · correttori · misure · tolleranze', 715, '500 28px Barlow', '#4b5e57');
     t('G01 X' + e.giuste + '. Z-' + L.ESAME.domande + '. F0.1', 830, '700 34px Codice', '#1d5c4d'); t(data, 925, '700 40px "Barlow Condensed"', '#13211d'); t('Prova di allenamento fatta con l\'app: non è un titolo di studio né un\'abilitazione professionale.', 1040, '500 24px Barlow', '#4b5e57'); x.restore();
   };

@@ -177,7 +177,6 @@
 310|Il tuo nome
 311|Il nome resta sul telefono: esce solo se condividi l'immagine.
 312|Salva o condividi
-313|attestato-lathely.png
 314|di programmazione del tornio a controllo numerico
 315|ha superato l'esame finale con {} risposte giuste su {}
 316|coordinate · cicli · filetti · correttori · misure · tolleranze
@@ -1502,6 +1501,7 @@
 2238|Inserto più affilato
 2239|Aggiungi uno smusso prima della fine
 2240|Cambia verso di uscita
+2241|Autocentrante
 2242|Il mandrino a tre ganasce che stringe il pezzo e lo tiene al centro.
 2243|Quanto si muove l'utensile a ogni giro (mm/giro): la F.
 2244|Azzeramento
@@ -1511,11 +1511,13 @@
 2248|La macchina esegue una riga alla volta. Si usa sempre per il primo pezzo.
 2249|Compensazione
 2250|G41 e G42: la macchina tiene conto del raggio di punta.
+2251|Contropunta
 2252|Sostiene l'altra estremità dei pezzi lunghi.
 2253|Correttore
 2254|Le misure di ogni utensile salvate in macchina.
 2255|DRO
 2256|Il quadro con le quote degli assi.
+2257|Ganasce tenere
 2258|Ganasce che si torniscono su misura, per stringere senza segnare e in centro.
 2259|Cava dove finisce il filetto: l'utensile esce senza urtare.
 2260|Inserto
@@ -2251,6 +2253,8 @@
 3133|Attrezzista
 3134|Programmatore
 3135|Maestro tornitore
+755|mm/giro
+757|giri/min
 3500|a
 3501|<b>Autocentrante</b>: le ganasce che stringono il pezzo.<br><b>Torretta</b>: porta gli utensili e li cambia da sola.<br><b>Contropunta</b>: sostiene i pezzi lunghi.<br><b>Pannello</b>: da qui programmi e comandi la macchina.
 3502|<b>Z</b> corre lungo il pezzo. <b>Z−</b> va verso il mandrino, <b>Z+</b> se ne allontana.<br><b>X</b> è la distanza dal centro. <b>X+</b> si allontana dal pezzo, <b>X−</b> va verso il centro.
@@ -2274,3 +2278,43 @@
 3520|<b>Livelli</b>: olio delle guide e dell'idraulica, refrigerante.<br><b>Pressioni</b>: aria e autocentrante.<br><b>Riscaldamento</b>: 10–15 minuti a giri crescenti. Una macchina fredda cambia le quote.
 3521|<b>M98 P100 L3</b> esegue tre volte il programma O0100. <b>M99</b> lo chiude.<br>Con le quote incrementali <b>W</b> lo stesso pezzo di programma lavora in punti diversi.
 3522|<b>#1=50.</b> mette 50 nella variabile 1. Poi scrivi <b>X#1</b>.<br><b>WHILE[#1GT30.]DO1 ... END1</b> ripete finché la condizione è vera.<br>GT maggiore, LT minore, EQ uguale, GE e LE con l'uguale.
+4001|materiale
+4002|giri
+4003|asse
+4004|convesso
+4005|concavo
+4006|centro
+4007|partenza
+4008|arrivo
+4009|verso il mandrino
+4010|verso la faccia
+4011|passo
+4012|rapido
+4013|massimo
+4014|minimo
+4015|Disegno quotato
+4016|All'esterno
+4017|Nei fori
+4018|#1=46. e poi G00 X[#1-6.]. Dove va?
+4019|Metrico M
+4020|Metrico fine MF
+4021|Gas G (cilindrico)
+4022|Gas R / Rc conico
+4023|Trapezio Tr
+4024|ISO 262, passo grosso. Preforo = D - P. Il maschio a rullare usa un foro più grande (D - 0,45 P).
+4025|Passo fine (ISO 262): si scrive M10x1. Preforo = D - P.
+4026|Unificato pollici, passo grosso. Il numero dopo il trattino sono i filetti per pollice.
+4027|Unificato pollici, passo fine.
+4028|Unificato pollici, passo extra fine.
+4029|Tubi americani, conico 1:16 (1°47'). Il diametro è quello all'inizio del filetto. NPTF ha le stesse misure ma tiene senza sigillante. Il preforo è per maschio conico, indicativo.
+4030|ISO 228, filetto cilindrico non a tenuta. Il preforo è indicativo (D - 1,2 P): vale il costruttore del maschio.
+4031|ISO 7, conico 1:16: R è il maschio (esterno), Rc la femmina, Rp la femmina cilindrica. Il diametro è sul piano di misura. Preforo per maschio conico, indicativo.
+4032|Whitworth pollici, passo grosso.
+4033|Whitworth pollici, passo fine.
+4034|ISO 2904, viti di manovra. Il gioco sul fondo cambia col passo. Si lavora con utensile da trapezio.
+4035|Trapezio americano in pollici, viti di manovra.
+4036|Passacavi tedeschi (norma ritirata, ancora diffusi). Diametro esterno e filetti per pollice.
+4037|meno
+4038|più
+4039|(grezzo Ø{})
+4040|coordinate
