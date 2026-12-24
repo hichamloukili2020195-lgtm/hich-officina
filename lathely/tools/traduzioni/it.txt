@@ -2319,3 +2319,4 @@
 4039|(grezzo Ø{})
 4040|coordinate
 4041|Codice
+4042|passate

@@ -7,7 +7,17 @@
 @font-face{font-family:"Barlow Condensed";font-weight:700;src:url(../font/barlow-condensed-latin-700.woff2) format("woff2")}
 @font-face{font-family:"Codice";font-weight:400;src:url(../font/codice-400.woff2) format("woff2")}
 @font-face{font-family:"Codice";font-weight:700;src:url(../font/codice-700.woff2) format("woff2")}
-:root{--fondo:#e6ece9;--carta:#fbfdfc;--carta2:#eff4f1;--inch:#13211d;--inch2:#4b5e57;--linea:#c9d5cf;--smalto:#1d5c4d;--smalto2:#164a3e;--verde:#1d6b58;--verde-chiaro:#d5e8e0;--verde-vivo:#12996e;--caldo:#ff6a2b;--caldo-testo:#b3400d;--su-caldo:#1d0d04;--oro:#e8b13a;--blu:#2a62b5;--ok:#167a50;--ok-f:#d9efe3;--ko:#b8261f;--ko-f:#fae1de;--av:#8a5a00;--av-f:#fbecc8;--griglia:#d3deD9;--asse:#8aa097;--rapido:#b06a00;--lavoro:#1f64c8;--crt:#0d1a17;--crt-t:#a9e8d1;--ombra:0 1px 2px rgba(19,33,29,.08),0 6px 20px rgba(19,33,29,.07);--r:8px;--tit:"Barlow Condensed","Arial Narrow",sans-serif;--mono:"Codice",ui-monospace,monospace;color-scheme:light}
+@font-face{font-family:Barlow;font-weight:400;src:url(../font/barlow-ext-400.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-017F}
+@font-face{font-family:Barlow;font-weight:500;src:url(../font/barlow-ext-500.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-017F}
+@font-face{font-family:Barlow;font-weight:600;src:url(../font/barlow-ext-600.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-017F}
+@font-face{font-family:Barlow;font-weight:700;src:url(../font/barlow-ext-700.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-017F}
+@font-face{font-family:"Barlow Condensed";font-weight:600;src:url(../font/barlow-condensed-ext-600.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-017F}
+@font-face{font-family:"Barlow Condensed";font-weight:700;src:url(../font/barlow-condensed-ext-700.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-017F}
+@font-face{font-family:"Codice";font-weight:400;src:url(../font/codice-ext-400.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-017F}
+@font-face{font-family:"Codice";font-weight:400;src:url(../font/codice-cir-400.woff2) format("woff2");unicode-range:U+0400-045F}
+@font-face{font-family:"Codice";font-weight:700;src:url(../font/codice-ext-700.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-017F}
+@font-face{font-family:"Codice";font-weight:700;src:url(../font/codice-cir-700.woff2) format("woff2");unicode-range:U+0400-045F}
+:root{--fondo:#e6ece9;--carta:#fbfdfc;--carta2:#eff4f1;--inch:#13211d;--inch2:#4b5e57;--linea:#c9d5cf;--smalto:#1d5c4d;--smalto2:#164a3e;--verde:#1d6b58;--verde-chiaro:#d5e8e0;--verde-vivo:#12996e;--caldo:#ff6a2b;--caldo-testo:#b3400d;--su-caldo:#1d0d04;--oro:#e8b13a;--blu:#2a62b5;--ok:#167a50;--ok-f:#d9efe3;--ko:#b8261f;--ko-f:#fae1de;--av:#8a5a00;--av-f:#fbecc8;--griglia:#d3deD9;--asse:#8aa097;--rapido:#b06a00;--lavoro:#1f64c8;--crt:#0d1a17;--crt-t:#a9e8d1;--ombra:0 1px 2px rgba(19,33,29,.08),0 6px 20px rgba(19,33,29,.07);--r:8px;--tit:"Barlow Condensed","Arial Narrow",sans-serif-condensed,sans-serif;--mono:"Codice",ui-monospace,monospace;color-scheme:light}
 :root[data-tema=scuro]{--fondo:#0f1815;--carta:#18241f;--carta2:#1f2e28;--inch:#e9f1ed;--inch2:#a3b7ae;--linea:#2e4038;--smalto:#1b4f43;--smalto2:#133b32;--verde:#6fcfb1;--verde-chiaro:#1f4237;--verde-vivo:#3fd6a0;--caldo:#ff7d42;--caldo-testo:#ff9a69;--blu:#7fb0f5;--ok:#5fd3a0;--ok-f:#173a2b;--ko:#ff8f85;--ko-f:#45201d;--av:#f0c060;--av-f:#3d3014;--griglia:#223129;--asse:#5d7469;--rapido:#e0a54a;--lavoro:#6ea8ff;--crt:#08110f;--ombra:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}

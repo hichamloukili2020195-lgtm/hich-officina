@@ -2309,3 +2309,4 @@
 4039|(Rohteil Ø{})
 4040|Koordinaten
 4041|Code
+4042|Schnitte

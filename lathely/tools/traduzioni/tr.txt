@@ -1,0 +1,2312 @@
+16|Bellek dolu: kaydedilemiyor
+17|Yeni rütbe
+20|{} puana ulaştın.
+25|Kapat
+28|İptal
+29|Öğren
+30|Tezgâh
+31|Editör
+32|Çiz
+33|Araçlar
+35|Geri
+42|Telefona veya USB belleğe kaydet
+43|Başka bir uygulamayla paylaş
+49|Doğru
+50|Henüz değil
+51|İleri
+55|Bir cevap seç
+57|Onayla
+58|Bir sayı yaz
+59|Cevap
+64|Sil
+65|Eksi
+66|Virgül
+67|Kontrol et
+72|Sonra?
+73|İlkine dokun
+74|Doğru sırayla dokun
+76|Dokunulacak X Z düzlemi
+78|Çizime dokun
+79|Noktaya dokun, sonra onayla
+80|Günün parçası
+81|Her gün yeni bir parça. İstediğin gibi programla: sadece ölçü kontrolü sayılır.
+82|G71 ile başla: birden çok kademe var.
+83|Yazmadan önce çizimde pahlara, radyuslara ve dişlere bak.
+88|Rütben
+90|Üst üste gün
+91|Ara
+92|Profil ve ayarlar
+94|Devam et · {}
+95|Buradan başla
+96|{} kart · yaklaşık {} dakika
+98|Kurs tamamlandı
+99|Şimdi kendini dene
+100|Görevler ve günün parçası
+102|Görevler
+103|{} / {}
+104|Hata avı
+105|Antrenman
+106|Sonsuz alıştırma
+107|Kod tekrarı
+108|10 soru
+109|tamam
+110|+{} puan
+111|Sınav
+112|geçildi
+113|30 soru
+122|şimdi
+132|Yolun
+133|{2} dersten {1} tamam
+138|Dersten çık
+143|Editörde aç
+145|Bitir
+146|Sonra
+148|Ders bitti
+149|Hata: {}. Burada yanılmak uç harcamaz.
+150|Hiç hata yok.
+152|Yol
+153|Sıradaki: {}
+154|Görevlere geç
+159|Ölçüde · {} satır
+160|Çizime bak, programı yaz, ölçü kontrolünden geç.
+162|Bugün
+164|Her programda bir satır zarar verir. CYCLE START'a basmadan önce onu bul.
+168|Bu satır doğru
+169|Buldun
+171|Sıradaki: {}
+172|Bitti
+173|Hatalı satıra dokun.
+175|{} / {}
+176|Hepsini biliyorsun.
+177|Yanlış olanlar sonraki tekrarda geri gelir.
+178|Bir daha
+180|Hangi kod gerekir?
+181|Ne yapar?
+183|İlk talaş
+184|Bir ders bitir
+185|Ölçüde
+186|Bir ölçü kontrolünden geç
+187|Keskin göz
+188|5 hata bul
+189|Diş ustası
+190|M20 vidayı yap
+191|Eller panoda
+192|Tezgâh rehberlerini tamamla
+193|Düzenli
+194|Üst üste 7 gün
+195|Antrenmanlı
+196|Antrenman: 5 konuda %90
+197|Mezun
+198|Sınavı geç
+199|Kurs bitti
+200|Bütün dersler
+201|Şaheser
+202|Bütün görevleri geç
+205|Bu dosya bir Lathely yedeği değil
+208|{} puan · sonraki rütbeye {}
+209|{} puan
+211|ders
+212|görev
+213|bulunan hata
+214|üst üste gün
+215|Başarılar
+219|Ayarlar
+221|Dil
+223|Görünüm
+224|Otomatik
+225|Açık
+226|Koyu
+227|Sesler
+228|Hayır
+229|Titreşim
+230|Yazı
+231|Normal
+232|Büyük
+233|Ekran hep açık
+234|Yedek
+235|Kaydet
+237|Geri yükle
+238|Sıfırdan başla
+239|Sıfırla
+240|Her şey sıfırlansın mı?
+241|Puanlar, dersler, görevler ve kayıtlı programlar silinir. Geri alınamaz.
+243|İnternetsiz çalışır ve veri toplamaz. Dil, en yaygın torna ISO dilidir (A tipi G kodları): son sözü her zaman tezgâhının el kitabı söyler. Programlar ve kesme değerleri yaklaşıktır: gerçekten çalışmadan önce simüle et ve tek blokta dene.
+245|Lathely {} ·
+247|Lisanslar
+250|Bileşen lisansları
+251|Her seferinde yeni sayılarla alıştırma. Bir turda on soru.
+252|On karışık soru
+253|Eksik yerini çalış
+254|Başlangıç: {}
+255|Bir konu seç
+260|yeni
+261|Yüzde, son {} cevabını sayar: çalıştıkça yükselir.
+263|Çık
+264|{} / {} · {}
+265|Kusursuz tur.
+266|Az kaldı. Bir daha yap, turu tamamla.
+267|Aşağıda nerede yanıldığına bak, sonra tekrar dene.
+268|Tekrar edilecek
+269|Diğer konular
+270|On tane daha
+274|Bütün kurs üzerine otuz soru.
+277|Geçildi: {1} / {2}
+278|Son deneme: {1} / {2}
+279|İstediğin zaman tekrar girebilirsin, belge sende kalır.
+280|{} doğru gerekir. Antrenman yap ve tekrar dene.
+282|soru
+283|dakika
+284|geçmek için doğru
+286|Sınav sırasında doğru cevaplayıp cevaplamadığını görmezsin: sonunda soru soru öğrenirsin. Hesap makinesi ve tablolar serbest, atölyedeki gibi.
+287|Belge
+288|Antrenmana git
+289|Sınavı tekrarla
+290|Sınava başla
+292|Kalan süre
+293|Süre bitti
+295|Sınavdan çıkılsın mı?
+296|Verdiğin cevaplar kaybolur ve deneme sayılmaz.
+298|Sonuç
+299|{} / {}: geçildi
+300|{} / {}: henüz değil
+303|{} dakikada. Tebrikler.
+304|{} eksik. Bunlara bak, sonra geri gel.
+305|Yanlış veya boş sorular
+307|Ad ve soyad
+308|Ad
+310|Adın
+311|Ad telefonda kalır: sadece resmi paylaşırsan dışarı çıkar.
+312|Kaydet veya paylaş
+314|CNC torna programlama
+315|{2} sorudan {1} doğru cevapla bitirme sınavını geçti
+316|koordinatlar · çevrimler · dişler · ofsetler · ölçme · toleranslar
+317|Uygulamayla yapılan alıştırma sınavıdır: diploma veya mesleki yeterlilik belgesi değildir.
+319|Resim
+320|Telefona kaydet
+321|Boş satır
+324|Program satırı
+325|ISO programı
+333|Yeni satır
+334|Sol
+335|Sağ
+336|Yukarı
+337|Aşağı
+338|Boşluk
+343|Harfler
+344|Yinele
+347|Program {}
+348|Örnek
+355|{} hata
+356|{} hata
+357|{} uyarı
+358|{} uyarı
+359|Hata yok
+360|Programda hata yok. Süre yaklaşık {}.
+361|Program kontrolü
+364|Satır {}: {}
+367|Ham parça Ø{}, dışarıda {} mm
+368|{} · Vc {}
+370|Çizim
+371|Simülasyon
+374|İpucu
+375|İpuçları
+377|Bir tane daha
+378|Bir çözüm göster
+379|Çözüme bakılsın mı?
+380|Programın sen değiştirmedikçe taslakta kalır. Çözüme bakarsan görev 5 puan eder.
+381|Göster
+382|Çözüm: {}
+384|Programlar
+385|Tezgâha gönder
+386|Araç kutusu
+388|Satırlar eklendi
+389|Yeni
+390|Dosya aç
+394|{} satır
+395|{} çoğalt
+396|{} kopya
+397|{} sil
+398|«{}» silinsin mi?
+399|Program telefondan silinir.
+400|Sil
+401|Dosya çok büyük
+402|Ham parça ve program
+404|Ham parça çapı
+405|Ham parçadaki delik
+406|Dışarıda kalan boy
+407|Alından alınacak malzeme
+408|Taretteki takımlar
+409|Tamam
+414|Çevrimler
+415|Ölç
+416|{} dk {} sn
+419|{} azalt
+420|{} artır
+422|Yıldız: {}
+424|Ölçü kontrolü
+425|Ölçüler doğru, ama programda hata var
+426|{} ölçü dışarıda
+427|Parça sağlam
+428|Düzelt ve tekrar dene: sanal malzeme bedava
+429|İkinci yıldız için: programda uyarı olmamalı.
+430|Üçüncü yıldız için: süre {}, gereken {}.
+433|Ölçü
+434|Ölçülen
+436|Bütün profil
+437|en çok {}
+438|yok
+439|Profil en çok Z{} noktasında sapıyor.
+440|Düzelteyim
+441|Diğer görevler
+442|Hazır çevrimler
+443|İşlemi seç, ölçüleri yaz, satırlar kendiliğinden oluşur.
+447|Ekle
+448|Takım ve devirle
+449|Sadece çevrim satırları
+451|Diğer çevrimler
+452|Değişecek bir şey yok
+453|Bul ve değiştir
+454|N blok numaraları
+455|Hepsi büyük harf
+456|Programı paylaş
+457|Yenisi
+458|Bulunan: {}
+459|Bulunamadı
+460|Satır {}
+461|Bul
+462|Hepsini değiştir
+463|Değiştirilen: {}
+464|Çevrimlerdeki P ve Q ile GOTO yeni numaralara uyar.
+465|Sadece var olan N'leri numarala
+466|Bütün satırları numarala
+467|Gereksiz numaraları kaldır
+468|Dış tornalama
+469|Delik kateri
+470|Kanal
+471|Kesme
+472|Dış diş
+473|İç diş
+474|Helisel matkap
+475|Punta matkabı
+476|Kılavuz
+477|Uç radyusu
+478|Uç açısı
+479|Yanaşma açısı
+480|Lama genişliği
+481|Çap
+482|Hatve
+483|En küçük delik
+484|Tezgâhındaki takımları gir: simülasyon ve ölçü kontrolü bunları kullanır.
+485|Varsayılan taret
+486|Yeniler için kullan
+487|Yeni programlar bu taretle başlar
+488|Takım T{}
+489|Tip
+490|Ders
+491|Araç
+492|Sözcük
+493|Çare
+494|Görev
+495|Tezgâh rehberi
+496|Hazır çevrim
+497|Bu sözcüklerle bir şey yok. Tek sözcükle dene.
+498|Dersler, kodlar, tablolar, sözcükler, sorunlar ve görevler.
+500|Ara: diş, G76, titreşim…
+504|Torna programlamayı öğren: kısa dersler, bir simülatör ve hiçbir şeyi kırmadan deneyeceğin bir pano.
+505|Nereden başlıyorsun?
+506|Sıfırdan başlıyorum
+507|İlk ders: tornanın eksenleri
+508|Biraz biliyorum
+509|Dersleri seç veya bir görev dene
+510|Programlamak istiyorum
+511|Editör, hazır çevrimler ve simülasyon
+512|Deneme pimi
+513|İki takımlı pim
+514|Acil durdurma basılı: kırmızı mantarı çevir
+515|Bir alarm var: oku ve RESET'e bas
+516|ALARMLAR
+517|Önce referansa git (REF)
+518|Bir satır yaz
+519|CYCLE START, MEM ve MDI modunda çalışır
+520|Program bitti
+521|M00 durması: devam için CYCLE START'a bas
+522|M01 durması: devam için CYCLE START'a bas
+523|Program çalışıyor: önce FEED HOLD
+524|Ayaklara çarpma
+525|X'te dalmadan önce her zaman Z'ye bak.
+526|Takım duran parçaya değdi
+527|Parçaya dokunmadan önce iş milini çalıştır.
+528|El ile çok derin paso
+529|El çarkıyla az az al: 1 veya 2 mm.
+530|X veya Z'yi değeriyle yaz, örneğin Z0. ya da X48.62
+531|Çalışan takım T{}: ÖLÇ, konumdaki takım için geçerlidir
+532|{2} numaralı takımın {1} değeri sıfırlandı
+533|Yazılan çap takımın konumuna uymuyor. X'i oynatmadan yeniden ölç.
+534|X veya Z'yi değeriyle yaz, örneğin X-0.06
+535|Aşınma ince bir düzeltmedir: en çok 1 mm
+536|{} girildi
+537|İş mili dönerken asla ölçme: RESET'e bas
+538|Kumpas
+539|Ölçülen çaplar, alından aynaya doğru.
+541|Z{} ile Z{} arası
+542|Önce programı durdur
+543|Ayaklarda yeni parça
+544|Bu programda takım değişimi yok
+545|Buradan başla…
+546|Her zaman T satırından yeniden başlanır: tezgâh böylece takımı, ofseti, devri ve ilerlemeyi yeniden okur.
+551|Tamam. Artık bunu gerçek tezgâhta da yapabilirsin.
+552|Diğer rehberler
+553|Derslere dön
+554|Adım adım rehberler
+555|Serbest tezgâh
+556|Tezgâh görünümü
+558|3D görünüm
+561|Bu telefon 3D gösteremiyor
+562|Yeni parça
+564|Kontrol ekranı
+567|Mod
+570|KONUM
+571|PROGRAM
+572|AŞINMA
+573|GEOMETRİ
+574|MESAJLAR
+575|HAZIR
+576|MAKİNE
+577|KALAN MESAFE
+579|ACİL
+580|Açmak için kırmızı mantarı çevir.
+581|Alarm yok.
+587|İş mili dönüyor
+588|İş milini çalıştır
+589|Soğutma açık
+590|Soğutma
+591|Geometri
+592|Aşınma
+594|TEK BLOK
+595|OPS. DURUŞ
+596|BLOK ATLA
+598|İLERLEME
+599|HIZLI
+600|Zaman hızı
+603|{} oynat
+608|JOG hızı
+609|Yavaş
+610|Orta
+611|Hızlı
+612|Eksen
+615|Önce X: böylece takım parçadan çıkar
+616|sıfırda
+617|yapılacak
+618|Önce X, sonra Z: parçadan çıkılır, sonra uzaklaşılır.
+619|Editörde düzenle
+620|Belleğe yükle
+621|Başka program yükle
+629|Acil durdurmayı aç
+630|Acil durdurma
+632|El çarkı
+634|Rehberler
+638|Benim parçam
+639|Silindir
+640|Konik
+641|Yay
+642|Kanal
+643|Kademeli pim
+644|Kanallı vida
+645|Küresel baş
+646|Rulman yuvası
+647|Tam mil
+648|Delikli rakor
+651|3D bitmiş parça
+653|Parçanın bölümleri
+655|Programı oluştur
+656|kanal
+659|Ekle
+661|Bölüm ekle
+663|Bir uzunluk boyunca tek çap
+664|Bir çaptan ötekine
+665|Dışbükey veya içbükey radyus
+666|Diş veya segman boşaltması
+667|Diş
+668|Pahlı dişli silindir
+670|İlk bölümü ekle.
+671|Ø dip
+672|Ø alın tarafı
+673|Ø ayna tarafı
+674|Uzunluk
+675|Radyus
+676|Biçim
+677|Dışbükey
+678|İçbükey
+679|Baştaki kenar
+680|Keskin
+681|Pah
+682|Pah × 45°
+683|Kenar radyusu
+684|İç köşe radyusu
+685|Bölüm {} · {}
+686|Alına doğru taşı
+687|Aynaya doğru taşı
+688|Bölümü sil
+689|En az bir bölüm gerekir
+690|Parça
+692|Boy
+693|Malzeme
+694|Ø ham
+695|Alın payı
+696|Delik
+697|Merkezde delik
+698|Ø matkap
+699|Derinlik
+700|Delik işleme, alından
+701|İç çap ekle
+702|İşlem sonu
+703|Çubuktan kes
+704|Parça ve ham malzeme
+705|{} (benim)
+706|Bir modelden başla
+707|Rastgele parça
+709|Son değişikliği geri al
+710|Modeller
+713|Kendim programlarım
+714|Devir ve ilerleme
+715|Vc, devir, mm/min
+716|Pürüzlülük
+717|F ve uç radyusundan Ra
+718|Konik ve açılar
+719|Açı, çaplar, uzunluk
+720|Pahlar ve radyuslar
+721|Uç radyuslu ve radyussuz noktalar
+722|Süre ve güç
+723|Dakika, kW, talaş
+724|Parça ağırlığı
+725|Çubuk, boru, malzeme
+726|Dişler
+727|Metrik, boru, UNC, G76 satırı
+728|ISO toleransları
+729|H7, g6, k6 ve diğerleri
+730|G ve M kodları
+731|Örnekle açıklanmış
+732|Malzemeler ve hızlar
+733|Başlangıç Vc değerleri
+734|Kesici uçlar
+735|Kodu oku, aşınmalar
+736|Sorunlar ve çareler
+737|Titreşim, talaş, koniklik
+738|Mors konikleri
+739|MK0'dan MK6'ya
+740|Sözlük
+741|Atölyenin sözcükleri
+744|Değerleri kontrol et
+749|İşlem
+750|Kaba
+751|Finiş
+752|HSS delme
+753|Diş açma
+754|İlerleme
+755|mm/dev
+756|En yüksek devir
+757|dev/dk
+758|Devir
+759|Kesme hızı
+762|Sınırdaki gerçek Vc
+763|Programda
+764|İstenen Ra
+766|Teorik Ra
+767|Teorik Rz
+768|Ra {} için en büyük F
+769|Gerçekte
+770|biraz daha kötü
+771|titreşim, aşınma
+772|Büyük çap
+773|Küçük çap
+774|Bir taraf açısı
+775|Toplam açı
+776|Koniklik
+777|Derece ve dakika
+778|Eğik uzunluk
+779|45° pah
+780|Dışbükey radyus
+781|İçbükey radyus
+782|Son çap
+783|Pah veya radyus
+784|Kenarın Z'si
+785|İç radyus çok küçük
+786|daha küçük radyuslu uç kullan
+787|G42 ile, başlangıç
+788|G42'siz, başlangıç
+789|Paso boyu
+790|Paso sayısı
+791|Kesme süresi
+792|İş milinde güç
+793|Kesme kuvveti
+794|Talaş
+796|Dış çap
+797|İç çap
+798|Adet
+799|Bir parçanın ağırlığı
+800|Toplam ağırlık
+801|Çubuğun metresi
+803|Aile
+804|Ön delik
+805|Diş dibi Ø
+807|G76 satırı için bir dişe dokun.
+808|Açı
+809|Vida diş yüksekliği: {} mm. Diş dibi: Ø{}.
+810|Konik diş: çevrimde koniklik için R de gerekir. Tezgâhın el kitabına bak.
+811|Bu dişin profiline uygun bir takım gerekir.
+812|Ara: M12, 1/2
+815|Geçme
+816|Boşluklu
+817|Sıkı
+818|Belirsiz
+819|{} ile {} µm arası
+820|Delik {}  ({} / {} µm)
+821|Mil {}  ({} / {} µm)
+822|Programlanacak ölçü, delik
+823|Programlanacak ölçü, mil
+824|Mil
+828|M kodları
+829|Bu adda kod yok.
+830|Ara: kanal, G71, diş
+831|Kaplamalı sert metal uçlar için başlangıç değerleri, soğutma ve sağlam bağlama ile. Uç kutusu her zaman haklıdır.
+832|Vc kaba
+833|Vc finiş
+836|Tipik ilerlemeler
+837|F mm/dev
+838|Kanal ve kesme
+839|lama genişliği
+840|Delme Ø5 – Ø12
+841|Delme Ø13 – Ø25
+842|Delik işleme
+843|Kodun tamamını yaz, örneğin CNMG 120408 veya DCMT 11T304.
+846|Uç kodu
+854|Biçimler
+855|Nasıl aşınır
+856|Çare:
+857|Ø taban
+858|1:20 metrik konikte açı 1,4321° olur. Bir taraf açısı, siperde ayarlanan veya X ve Z ile konikte kullanılan açıdır.
+860|Bir sözcük ara
+864|Hesaplar
+865|Tablolar
+866|İşleme simülasyonu
+867|Parçanın 3D görünümü
+872|Simülasyonun ilerleyişi
+873|Başlat
+874|Hız
+875|Kesit
+877|Başa dön
+878|Sonraki satır
+879|Satır {}. {}
+880|Duraklat
+881|Kaba kater 80°
+882|Finiş kater 35°
+883|Kanal 3 mm
+884|Dış diş 60°
+885|Matkap Ø20
+886|Delik kateri 80°
+887|İç diş 60°
+888|Kesme lamı 3 mm
+889|Matkap Ø8,5
+890|Kılavuz M10
+891|Finiş kater 55°
+892|Geçersiz # değişkeni
+893|#{} değişkeni boş
+894|Kullanmadan önce bir değer ver, örneğin #{}=10.
+895|] köşeli parantezi eksik
+897|Beklenmeyen karakter «{}»
+898|Bir sayı eksik
+899|Sıfıra bölme
+902|Nokta yerine virgül
+903|Ondalıklar noktayla yazılır: X50.5
+904|Virgülden sonra C (pah) veya R (radyus) gelir
+905|Her değerin kendi harfi olmalı: X30. Z-20.
+906|{} harfinden sonra sayı eksik
+907|Sıfır yerine O harfi yazdıysan düzelt.
+908|R'li yay: bitiş noktası başlangıçla aynı
+909|İmkânsız yay: {} radyusu iki noktayı birleştirmek için çok küçük
+910|Noktalar arası {} mm: en az {} radyus gerekir.
+911|Matkap iş milinin içine giriyor
+912|Z{} ayakların ötesinde: parça {} mm dışarıda.
+913|İş mili dururken kesme
+914|İlerlemeden önce M03 (veya M04) ve S devri gerekir.
+915|F ilerlemesi eksik
+916|G01, G02 ve G03'ten sonra tezgâh hangi hızla ilerleyeceğini bilmeli: örneğin F0.2.
+917|Takım çağrılmadı
+918|Kesmeden önce T0101 gerekir (takım 1, ofset 1).
+919|G96 ile delme: merkezde devir en yükseğe çıkar
+920|Matkap ve kılavuzda sabit devir kullanılır: G97 S800 M03.
+921|F{} ilerlemesi {} uç radyusu için çok yüksek
+922|Pratik kural: F en çok uç radyusunun yarısı, burada yaklaşık F{}.
+923|Çok yüksek ilerleme: F{} mm/dev
+924|G99'da F devir başına milimetredir. Belki G98 (mm/min) istiyordun?
+925|İş mili ters (M04)
+926|Sağ matkap ve kılavuzlar sadece M03 ile keser.
+927|Bu taretin takımları M03 ile keser. M04 sadece uç ters bağlıysa kullanılır.
+928|Otomatik pah veya radyus peş peşe iki doğru ister
+929|Otomatik pah veya radyus aynı hizada olmayan iki doğru ister
+930|Pah veya radyus yoldan uzun
+931|,C veya ,R sonrasındaki değeri küçült.
+932|Profilin N{} ve N{} satırlarını bulamıyorum
+933|Çevrimdeki P ve Q sayıları, profili açan ve kapatan N satırlarıyla aynı olmalı.
+934|N{} programda iki kez yazılmış
+935|Çevrim ilk N{} satırını alır: ötekinin (satır {}) numarasını değiştir.
+936|Profil başlamadan bitiyor
+937|P profilin ilk satırı, Q son satırıdır.
+938|N{} ile N{} arasındaki profil boş
+939|G{}: paso derinliği eksik
+940|İlk satır: G71 U2. R1.
+941|İlk satır: G72 W1.5 R0.5
+942|G{}: paso derinliğini veren ilk satır eksik
+943|Bu satırdan önce G71 U2. R1. yaz
+944|Bu satırdan önce G72 W1.5 R0.5 yaz
+945|İç işlemede pozitif finiş payı
+946|Deliklerde X payı negatif yazılır (U-0.4), yoksa kaba işleme finişi yer.
+947|Dış işlemede negatif finiş payı
+948|Dışta X payı pozitiftir: U0.5.
+949|G71: profilin ilk satırı sadece X'i oynatmalı
+950|N{} satırına sadece X yaz, Z sonra gelir.
+951|G72: profilin ilk satırı sadece Z'yi oynatmalı
+952|N{} satırına sadece Z yaz.
+953|Profil X'te geri dönüyor: G71 bunu kaba işleyemez
+954|Basit G71 hep büyüyen (dış) veya hep küçülen (iç) çaplar ister. Kanallar ve girintiler sonra başka takımla yapılır.
+955|G73: ilk satır eksik (G73 U W R)
+956|G70, P ve Q ister
+957|G70 P10 Q20, N10 ile N20 arasındaki profili finişler.
+958|{}: {} mikronla, noktasız yazılır
+959|{} şöyle yazılır: {}{}.
+960|G{}: talaş kırma adımı P eksik
+961|G{}: talaş kırma adımı Q eksik
+962|Bu olmadan takım tek seferde dalar.
+963|G96 ile diş: devir pasodan pasoya değişir
+964|Diş açmak için G97, sabit devir kullan.
+965|Diş hatvesi eksik
+966|Diş çevrimlerinde F hatvedir: F1.5.
+967|Diş çok kısa: çıkış {} mm, yol sadece {}
+968|Parçadan daha uzaktan başla veya Z'yi uzat.
+969|G76: ilk satırda P eksik
+970|G76 P021060 Q100 R0.05: 02 finiş, 10 çıkış, 60 derece.
+971|G76: ilk satır eksik
+972|G76 iki satır ister: ilki P Q R ile, ikincisi X Z P Q F ile.
+973|G76: P, yani diş yüksekliği eksik
+974|P mikronla: 1,5 hatve için yaklaşık P920.
+975|G76: Q, yani ilk paso eksik
+976|Q mikronla: örneğin Q300.
+977|G76: F, yani diş hatvesi eksik
+978|Aynı eksen iki kez yazılmış (X ile U veya Z ile W)
+979|X ve Z mutlak, U ve W artımlıdır: her eksen için birini kullan.
+980|G{}: Z derinliği eksik
+981|Matkap merkezde değil
+982|Tornada delmek için matkap X0. konumuna gider
+983|İş mili ters dönüşü
+984|Kılavuz çekme: F{} kılavuzun hatvesine ({}) uymuyor
+985|G99'da F hatveye eşit olmalı, yoksa kılavuz kırılır.
+986|G98'de F, hatve × devirdir: burada F{}.
+987|G84 kılavuz ister
+988|Kılavuz takımını çağır.
+989|Bekleme {} sn
+990|#{} sonrasında = işareti gerekir
+991|#{} sonrasındaki ifade anlaşılmıyor
+992|IF[...] sonrasında GOTO veya THEN gerekir
+993|WHILE[...] sonrasında DO1 gerekir
+994|{} harfi aynı satırda iki kez yazılmış
+995|G{} bu tornada yok
+996|G kodları tablosuna bak.
+997|M{} tezgâha bağlıdır: burada bir şey yapmaz
+999|{} noktasız yazılmış
+1000|Birçok tezgâhta noktasız {}{} {} mm demektir. Her zaman {}{}. yaz
+1001|G20 tezgâhı inç moduna alır
+1002|Lathely milimetreyle çalışır: G21 kullan.
+1003|T{}: bu takım tarette yok
+1004|Parçaya çok yakın takım değişimi
+1005|Taret döner ve çarpabilir. Önce uzaklaş: G00 X200. Z100. veya G28 U0 W0.
+1006|Takım T{} · {}
+1007|T{}: ofset eksik
+1008|T{}{} yaz: ilk iki rakam takım, son iki rakam ofset.
+1009|Ofset {2} ile takım {1}
+1010|İzin verilir, ama karışmasın diye genelde aynı numara kullanılır.
+1011|En yüksek devir {}
+1012|X ve Z'li G50 sıfırı kaydırır: eski bir yöntemdir
+1013|Bugün G54 kullanılır.
+1014|S'siz G96
+1015|G96'da S, m/min olarak kesme hızıdır.
+1016|S'siz G97
+1017|Sabit devre geçerken kaç olduğunu her zaman yaz: G97 S800.
+1018|S{} bu tezgâhın en yükseğini aşıyor
+1019|İş mili {} dev/dk'da kalır.
+1020|S devri olmadan iş mili dönüyor
+1021|Örneğin G97 S1000 M03 yaz.
+1022|İş mili dönüyor (M)
+1023|Devir sınırı olmadan G96
+1024|Merkeze yakın devir en yükseğe çıkar. Önce G50 S2500 koy: bu bir güvenlik kuralıdır.
+1025|Soğutma açıldı
+1026|Aynı satırda iki hareket: G{} ve G{}
+1027|Profilin içinde çevrim olamaz
+1028|Süresiz G04
+1029|G04 X1. bir saniye bekler; G04 P1000 milisaniyeyle aynısıdır.
+1030|{} saniye bekleme
+1031|G04 X ve G04 U saniyedir: G04 X0.5 yarım saniyedir.
+1032|Eksensiz G28
+1033|G28 U0 W0, X ve Z'yi makine sıfırına gönderir.
+1034|Hatalı yay: I ve K ile bitiş noktası çemberde değil (fark {} mm)
+1035|I ve K başlangıç noktasından merkeze gider: I yarıçaptadır, çapta değil.
+1036|Radyussuz yay
+1037|G02 ve G03, R (radyus) veya I ve K (merkez) ister.
+1038|G32, F yani hatve ister
+1039|G92: Z, yani dişin sonu eksik
+1040|G{}, X ve Z ister
+1041|Koordinatsız G{}
+1042|Soğutma kapandı
+1043|İş mili durdu
+1044|Program durması M00
+1045|İsteğe bağlı durma M01
+1046|Program sonu
+1047|Program hiç bitmiyor
+1048|WHILE döngülerine, GOTO'lara ve tekrarlara bak.
+1049|GOTO {}: N{} satırı yok
+1050|END{} eksik
+1051|WHILE olmadan END{}
+1052|O{} alt programı bulunamadı
+1053|M30'un altına yaz, O{} ile başlat ve M99 ile bitir.
+1054|İç içe çok fazla alt program
+1055|Ana programda M99: baştan başlar
+1056|Çubuk sürücüyle kullanılır. Burada bir parçadan sonra duruyoruz.
+1057|M99 P{}: N{} satırı yok
+1058|Sonrasında yol olmayan otomatik pah veya radyus
+1059|Sonda M30 eksik
+1060|M30 programı kapatır, her şeyi durdurur ve başa döner.
+1061|Kompanzasyon yanlış tarafta: G{}
+1062|Dışta, aynaya doğru G42 gerekir.
+1063|Dışta, aynaya doğru G41 gerekir.
+1064|Dışta, alına doğru G42 gerekir.
+1065|Dışta, alına doğru G41 gerekir.
+1066|Deliklerde, aynaya doğru G42 gerekir.
+1067|Deliklerde, aynaya doğru G41 gerekir.
+1068|Deliklerde, alına doğru G42 gerekir.
+1069|Deliklerde, alına doğru G41 gerekir.
+1074|R{} iç radyusu {} uç radyusundan küçük
+1075|Kompanzasyon açıkken takım oraya girmez: daha küçük radyuslu uç kullan.
+1076|Yol uç radyusundan kısa: G41 ile takım fazla keser
+1077|Yol uç radyusundan kısa: G42 ile takım fazla keser
+1078|Daha küçük radyuslu bir uç gerekir.
+1079|Z aynaya çok yakın: parça {} mm dışarıda.
+1080|Delik kateri deliğe girmiyor
+1081|Gövde en az Ø{} delik ister: önce daha büyük del.
+1082|Matkap merkezin dışında çalışıyor
+1083|Tornada matkap ve kılavuz X0. konumunda durur: burada matkap kırılır.
+1084|Çarpma: malzemenin içinde G00 hızlı hareket
+1085|G00 ile sadece havada gidilir. Kesmek için F ile G01 kullan.
+1086|İş mili durukken kesme
+1087|Önce iş milini çalıştır: G97 S1000 M03.
+1088|Paso çok derin: {} mm
+1089|Bu uç yaklaşık 2,5 mm derinlik kaldırır. Birkaç pasoya böl.
+1090|Bu uç yaklaşık 5 mm derinlik kaldırır. Birkaç pasoya böl.
+1091|Bir bölümün uzunluğu sıfır
+1092|Bir çap eksik
+1093|Çap aynaya doğru küçülüyor (bölüm {}): kanal kullan veya parçayı çevir
+1094|Silindir sıfırdan büyük çap ister
+1095|Pah veya radyus omuzdan büyük (bölüm {})
+1096|Pah ve radyus {} bölümünden uzun
+1097|{} bölümünün iç radyusu omuzdan büyük
+1098|Konik aynaya doğru daralıyor: parçayı çevir
+1099|Yay aynaya doğru daralıyor
+1100|Yaydaki radyus çok küçük: en az {}
+1101|Yay biçimin dışına çıkıyor (girinti): radyusu büyüt
+1102|Kanal dibi yanındaki çaplardan küçük olmalı
+1103|Parça boş: bir bölüm ekle
+1104|Parça çok büyük: en çok Ø400 ve 380 mm boy
+1105|Parça (Ø{}) Ø{} ham malzemeye sığmıyor
+1106|Ham parça az dışarıda: en az {} mm gerekir
+1107|Ø{} iç çap, Ø{} delikten büyük olmalı
+1108|İç çaplar dibe doğru küçülmeli
+1109|İç işleme delikten daha derin
+1110|Delik ilk çap için çok büyük
+1111|Alın Z0
+1112|Kanal dibi Ø{}
+1113|Z{} noktasında konik
+1114|Z{2} noktasında yay R{1}
+1115|Pah {}×45° (bölüm {})
+1116|Radyus R{} (bölüm {})
+1117|İç radyus R{} (bölüm {})
+1118|Boy {}
+1119|Delik Ø{}
+1120|Delik derinliği
+1121|İç Ø{}
+1122|Öngörülmeyen delik
+1123|Diş M{}×{}
+1124|İç diş M{}
+1125|Parça {} boyunda kesildi
+1126|C45 çelik
+1127|Islah edilmiş alaşımlı çelik
+1128|Paslanmaz çelik
+1129|Dökme demir
+1130|Alüminyum
+1131|Pirinç
+1134|Matkap Ø{}
+1136|Kılavuz M{}
+1140|Kanal {} mm
+1143|{} kanal
+1144|delik Ø{}×{}
+1145|İç: {}
+1150|Düz pim
+1151|Z0'a alın tornala ve çapı 30 mm boyunca 46 yap.
+1152|G00 ile yaklaş, sonra G01 ile işle.
+1153|X-1.6 noktasına kadar alın tornala: böylece uç radyusu merkezde meme bırakmaz.
+1154|Çap için: G00 X46. Z2. ve sonra G01 Z-30. F0.2
+1156|İki kademe
+1157|İki çap ve bir omuz. Paso derinliğine dikkat: en çok 5 mm.
+1158|Ø50'den Ø40'a 5 mm derinlik var: iki paso yap.
+1159|Önce bütün boyda büyük çap, sonra küçük.
+1160|Temiz pahlar
+1161|Öncekinin aynısı, başta 2×45° pahla.
+1162|Pah her taraftan 2 mm alır. Başlangıç: Ø26 (30 − 4), Z0.
+1163|Düz çizgiyle X30. Z-2. noktasına git.
+1164|G42 olmadan pah küçük çıkar: dene ve kontrole bak.
+1165|İlk G71
+1166|Üç kademe: burada G71 çevrimi çok satır kazandırır.
+1167|G71 U2. R1. ve sonra G71 P10 Q20 U0.5 W0.1 F0.25
+1168|N10 ile N20 arasında sadece bitmiş profili yaz.
+1169|T0202 ile bitir: G70 P10 Q20.
+1170|Konik uç
+1171|Ø16'dan Ø30'a bir konik: doğru ölçü için G42 kompanzasyonu şarttır.
+1172|Konikte uç radyusu kesme noktasını kaydırır: G42 kullan.
+1173|G01 X30. Z-25. koniği tek harekette yapar.
+1174|Radyuslar
+1175|Dış radyus R3 ve iç radyus R4: G03 ve G02.
+1176|Aynaya doğru, yuvarlatılmış dış kenar G03'tür.
+1177|İç radyus G02'dir.
+1178|Radyus Ø30 + 2×4 = Ø38 çapında biter.
+1179|Yarım küre Ø30: merkezden başlanır.
+1180|Küre X0 Z0'dan başlar ve X30. Z-15. noktasında biter.
+1181|Profil N10 G00 G42 X0. ile başlar
+1184|Boşaltma kanalı
+1185|Finişten sonra 3'lük takımla 4 mm kanal.
+1186|T3 takımı 3 mm geniştir: Z ölçüsü sol yüzüdür.
+1187|İlk paso Z-28 (−25 −3), ikincisi Z-29.
+1188|Q mikronla G75 kullanabilirsin.
+1189|M20 vida
+1190|Boşaltma kanallı M20×2,5 diş. Sınavın klasik parçası.
+1191|Diş yüksekliği: 0,6134 × 2,5 = 1,534 mm. Dip: 20 − 3,067 = Ø16,933.
+1192|G97, sabit devir: G96'da asla diş açma.
+1193|G76 P021060 Q100 R0.03 ve sonra G76 X16.933 Z-27. P1534 Q350 F2.5
+1194|Delikli burç
+1195|Punta ve 35 derinlikte Ø20 delik, sonra dış.
+1196|T12 puntalar, T5 Ø20 matkaptır.
+1197|Matkabın konisi var: 35 mm faydalı boy için 6 mm daha in.
+1198|G83 Z-41. Q8000 F0.18 talaşı kırar.
+1199|Delik, sonra iç G71 ile Ø32 ve Ø26.
+1200|İçte X payı negatiftir: U-0.4.
+1201|Delikten küçük bir çaptan başlanır: X19. Z2.
+1202|İçte G41 kullanılır.
+1203|Çubuktan tapa
+1204|İşle ve kes: bitmiş parça 20 mm boyda düşer.
+1205|T8 kesme lamı 3 mm geniştir ve ölçü sol yüzüdür: Z-23.
+1206|Devri sınırla: kesmeden önce G50 S1500.
+1208|Diş, konik, radyus ve kanal: hepsi tek programda.
+1209|Sıra: alın, kaba, finiş, kanal, diş.
+1210|Boşaltma kanalı dişten önce gelir.
+1212|Hidrolik rakor
+1213|Dişli dış ve kademeli delik. Usta seviyesi.
+1214|Bütün kabaları finişlerden önce yap.
+1215|T6 kateri en az Ø16 delik ister.
+1217|İlk parçalar
+1218|Profiller
+1219|Gerçek atölye
+1220|Usta
+1221|Hızlı hareket
+1222|G00 hızlı harekettir: malzemeye dakikada 12 metreyle girer. Kesmek için F ile G01 gerekir.
+1223|Frensiz
+1224|G50 S2500  (önceki satır)
+1225|X küçüldükçe G96 devri yükseltir: merkezde en yükseğe çıkar. G96'dan önce sınırla birlikte G50 gerekir.
+1226|İşaret
+1227|Parça eksi taraftadır: Z30. havaya, aynadan uzağa gider.
+1228|Ofset
+1229|1 numaralı takımın ölçüleriyle 2 numaralı takım: uç, tezgâhın sandığı yerde değil. Sonuç: bozuk parça veya çarpma.
+1230|Dışbükey mi içbükey mi
+1231|Yuvarlatılmış dış kenar saat yönünün tersine yaydır: G03. G02 ile oyulur.
+1232|Oynayan diş
+1233|G96'da devir çapla değişir ve pasolar artık aynı yive düşmez. Diş G97'de açılır.
+1234|Mikron
+1235|G76'da P ve Q mikronla, noktasız yazılır: P1534.
+1236|Finiş payı
+1237|Deliklerde pay küçük çaplar tarafındadır: U negatif.
+1238|Taret
+1239|Taret parçaya 2 mm kala dönüyor: diğer takımlar taşar ve çarpar. Değiştirmeden önce uzaklaşılır.
+1240|Yayın merkezi
+1241|I ve K başlangıç noktasından merkeze gider: merkez aynaya doğru 5 mm'dedir, yani K-5.
+1242|Değerlere bak: biri sıfır veya eksik
+1244|Alın tornalama
+1245|Alnı temizler ve Z0'ı oluşturur
+1246|Son Z ölçüsü
+1247|Alınacak malzeme
+1248|Paso derinliği
+1250|Çok fazla paso: derinliği artır
+1252|Boyuna tornalama
+1253|G90 ile birkaç pasoda bir çap
+1255|Başlangıç çapı
+1256|Son çap başlangıç çapından küçük olmalı
+1257|G90, G00 veya G01 gelene kadar etkin kalır.
+1259|Kaba ve finiş
+1260|G71 ve G70 ile üç çapa kadar
+1261|Birinci çap
+1262|Birincinin boyu
+1263|İkinci çap
+1264|İkincinin boyu
+1265|Üçüncü çap (0 = yok)
+1266|Üçüncünün boyu
+1267|Kenarlarda pah
+1268|Çaplar aynaya doğru büyümeli
+1269|Bir çap ham malzemeden büyük
+1270|Pah çok büyük
+1271|Konik, radyus ve kanallar için Çiz'i kullan: programı kendisi yazar.
+1273|G71 ve G70 ile bir veya iki iç çap
+1275|Hazır delik
+1276|Alındaki çap
+1277|Birincinin derinliği
+1278|İkinci çap (0 = yok)
+1279|T6 kateri en az 16 mm delik ister
+1280|Çap delikten büyük olmalı
+1281|İkinci çap delik ile birinci arasındadır
+1282|Delik son Z ölçüsünden daha derin olmalı.
+1283|Dar olan G01, geniş olan G75 ile
+1284|Kanal dibi
+1285|Alın tarafındaki yüzün uzaklığı
+1286|Genişlik
+1287|Dip dış çaptan küçük olmalı
+1288|Kanal lamadan dar
+1289|Z ölçüsü lamanın sol, yani ayna tarafındaki yüzüdür.
+1291|Delme
+1292|Punta ve G83 ile matkap
+1293|Matkap çapı
+1294|Faydalı derinlik
+1295|Her dalış
+1296|Z matkap konisini içerir: {} mm fazla.
+1298|Kılavuz çekme
+1299|G84 ile küçük iç diş
+1301|Diş çapı
+1302|Hatve bu çap için çok büyük
+1303|Ön delik Ø{}, dişten daha derin.
+1305|G76 diş açma
+1306|Birkaç pasoda vida veya somun
+1307|Dış
+1308|İç
+1309|Bir kanalda biter
+1310|Finiş pasoları
+1311|Finiş pasoları 1 ile 9 arasındadır
+1312|İç takım en az 16 mm delik ister: daha küçük çaplarda kılavuz kullan
+1313|Diş çok kısa
+1314|Önce Ø{} delik.
+1315|Önce pahlı bitmiş çap Ø{}.
+1317|Parçayı çubuktan ayırır
+1318|Çubuk çapı
+1319|Parça boyu
+1321|Merkeze yakın F yarıya iner: parça yırtılmadan ayrılır.
+1327|Koordinatlar
+1328|Noktalar, zincir Z, U ve W
+1330|X{} Z{} noktasına dokun
+1331|Çap {}, alından {} mm içeride.
+1332|Çap {}, alında.
+1334|Alından zincir ölçüler: {}, {} ve {} mm. Üçüncü bölüm hangi Z'de biter?
+1335|{} + {} + {} = {}, aynaya doğru gidildiği için eksiyle.
+1336|X{}. Z{}. noktasındasın ve G01 W{} yazıyorsun. Hangi Z'ye varırsın?
+1337|{} {} = {}. W konuma eklenir.
+1338|X{}. noktasındasın ve G01 U{} yazıyorsun. Hangi X'e varırsın?
+1339|U çaptadır: {} + {} = {}.
+1340|X{}. Z{}. noktasındasın. İşe dön: artımlı W ile G01'de Z{}. konumuna git.
+1341|Z{} ile Z{} arası {} mm: W{}
+1343|Çaplar ve pasolar
+1344|Yarıçapta derinlik, paso sayısı
+1345|X{}. konumundan X{} konumuna geçiyorsun. Paso ne kadar derin?
+1346|({} − {}) ÷ 2 = bir tarafta {} mm.
+1347|X{}. konumundasın. Bir tarafta {} mm paso istiyorsun. Hangi X'i yazarsın?
+1348|Çap iki katı kadar düşer: {} − {}.
+1349|Ø{}'den Ø{}'e, bir tarafta {} mm pasolarla. Kaç paso gerekir?
+1350|Alınacak: bir tarafta {} mm, bölü {}.
+1351|G71, U{} finiş payı bırakır. Finişe bir tarafta ne kadar malzeme kalır?
+1352|U çaptadır: bir tarafta yarısıdır.
+1353|X{}. konumundasın. Hangi satır bir tarafta {} mm iner?
+1354|U çapta artımlıdır: bir tarafta {} mm, {} eder.
+1356|Vc, G96, dakikada mm, süre
+1357|Vc {} m/min, çap {}. Kaç devir?
+1358|1000 × {} ÷ (3,14 × {}) = {}. Yuvarlanmışı da olur.
+1359|İş mili {} devir dönüyor ve çap {}. Kesme hızı ne kadar?
+1360|G99'da F{}, {} devirde. Dakikada kaç mm ilerler?
+1361|F{2} ve {3} devirle {1} mm paso. Kaç saniye sürer?
+1362|{} ÷ ({} × {}) = {} dakika, yani {} saniye.
+1363|G96 S{}'de çap yarıya iniyor. Devir ne yapar?
+1364|İki katına çıkar
+1365|Yarıya iner
+1366|Aynı kalır
+1367|{} olur
+1368|Kesme hızı {} m/min kalır: yarı çapta iki kat devir gerekir, G50 sınırına kadar.
+1370|Pahlar, konikler ve radyuslar
+1371|Başlangıç ve varış noktaları
+1372|Ø{2} üzerinde {1}×45° pah. Alında hangi X'ten başlar?
+1373|X{1} Z{2} noktasındasın. Ø{4} çapına kadar {3}×45° pah yap (F zaten etkin).
+1374|X çapa varır, Z {} iner.
+1375|Ø{2} sonunda iç radyus R{1}. Hangi X'te biter?
+1376|Bir tarafta {} genişletir: {} + {}.
+1377|Konumun X{} Z0. Dış kenarı R{} ile Ø{} çapına kadar yuvarlat.
+1378|Dış kenar, dışbükey, aynaya doğru: G03.
+1379|Ø{}'den Ø{}'e, {} mm boyunda konik. Bir tarafta kaç derece?
+1380|{} ÷ {} arktanjantı = {}°.
+1381|Aynaya doğru, yuvarlatılmış dış kenar: hangi kod?
+1382|Aynaya doğru, iç köşede radyus: hangi kod?
+1383|Dışbükey: saat yönünün tersi, G03.
+1384|İçbükey: saat yönü, G02.
+1386|Yükseklik, dip, ön delik, G76
+1387|{} kılavuz çekmeden önce hangi matkabı kullanırsın?
+1388|Çap − hatve: {} − {}. Atölyede en yakın matkaba yuvarlanır.
+1389|{} vidasının diş yüksekliği?
+1390|{} vidasının son pasosu hangi X'e varır?
+1391|G76'da {} yüksekliği için P'den sonra hangi sayıyı yazarsın?
+1392|0,6134 × {} = {} mm, mikronla ve noktasız yazılır.
+1393|G76 ile {} dişi: hangi F?
+1394|Diş açmada F hatvedir.
+1395|{} hatveyi {} devirde açıyorsun. Z ekseni dakikada kaç mm gider?
+1396|{} × {} = {}. Bu yüzden hızlanmak için yer gerekir.
+1398|Ofsetler ve aşınma
+1399|Ne kadar ve hangi işaretle yazılır
+1400|Ø{} istiyordun, Ø{} ölçtün. X aşınmasına ne eklersin?
+1401|İstenen − ölçülen: {} − {} = {}.
+1402|Delik: Ø{} istiyordun, Ø{} ölçtün. Katerin X aşınmasına ne eklersin?
+1403|İçte de aynı kural: istenen − ölçülen = {}. Negatif X ile delik daralır.
+1404|X aşınmasında zaten {} var. Parça {} büyük. Sonuçta hangi değer olmalı?
+1405|{} − {} = {}. Düzeltme var olana eklenir.
+1406|Omuz alından {} mm'de olmalıydı, {} ölçtün. Z aşınmasına ne eklersin?
+1407|Çok uzakta, yani aynaya fazla yakın: Z {} artı yöne kaymalı.
+1408|Alına çok yakın: Z {} eksi yöne kaymalı.
+1410|Ölçü aletleri
+1411|Kumpas ve mikrometre okuma
+1412|Kumpas kaç gösteriyor?
+1413|Tam {}, sonra çakışan çizgi: {}.
+1414|Mikrometre kaç gösteriyor?
+1415|Kovanda {}, tamburda {}: toplam {}.
+1416|Komparatör bir turda toplam {} oynuyor. Parça merkezden ne kadar kaçık?
+1417|Toplam oynamanın yarısı.
+1419|Toleranslar
+1420|Sınırlar, programlanacak ölçü, sağlam parça
+1421|Ölçü Ø{} ±{}. {} ölçtün. Parça...
+1422|sağlam
+1423|ölçü dışı
+1424|Z'de ölçülecek
+1425|{} ile {} arası uygundur.
+1426|Ø{}, {} / {}. Hangi X'i programlarsın?
+1427|{} ile {} ortası.
+1428|{} Ø{}, {} / {} mikron. En büyük ölçü kaç?
+1429|{} Ø{}, {} / {} mikron. En küçük ölçü kaç?
+1432|{} − {} = {}. Bir mikron binde bir milimetredir.
+1433|{} + {} = {}. Bir mikron binde bir milimetredir.
+1435|Ø30 {}: delik mi, mil mi?
+1436|Delik (iç)
+1437|Mil (dış)
+1438|Bir diş
+1439|Büyük harf delik, küçük harf mil.
+1441|Program okuma
+1442|Bu satır ne yapar?
+1443|{} ne yapar?
+1444|T0{}0{}: ne demek?
+1445|Takım {}0{}
+1446|Ofsetsiz takım {}
+1447|{} takım
+1448|İlk iki rakam yeri, son iki rakam ölçüleri.
+1449|G75'te P{} ne demek?
+1450|{} mm dalışlar
+1451|{} saniye duraklama
+1452|N{} satırı
+1453|G74, G75 ve G76 çevrimlerinde P ve Q mikrondur.
+1454|G70 P{} Q{}: ne yapar?
+1455|N{} ile N{} arasındaki profili finişler
+1456|{} paso kaba işler
+1457|{} mm deler
+1458|{} saniye durur
+1459|P ve Q profilin ilk ve son satırıdır.
+1460|Konik: X ve Z birlikte keserek
+1461|Silindir: sadece Z keserek
+1462|Alın veya omuz: sadece X keserek
+1463|Havada hızlı hareket
+1464|G koduna ve hangi eksenlerin oynadığına bak.
+1466|Hatayı bul
+1467|Hangi satır tehlikeli veya yanlış?
+1468|Takım parçanın önünde. Hangi satır onu kırar?
+1469|G00 hızlı harekettir: malzemede asla.
+1470|G00 X{}. Z2.   (ham Ø{})
+1471|Hangi satır doğru yazılmış?
+1472|Harf, sayı, nokta. O sıfır değildir.
+1473|G96 S{} M03'ten önce ne eksik?
+1474|En yüksek devirle G50
+1475|Merkezde devir sınırsız yükselirdi.
+1476|Delikte G71: hangi ikinci satır doğru?
+1477|İçte pay küçük çaplar tarafındadır: U negatif olur.
+1478|{} hatveli diş: G76'nın hangi ikinci satırı doğru?
+1479|P ve Q noktasız mikron, Z negatif, F hatveye eşit.
+1480|X{}. Z-20. noktasındasın. Hangi satır alarm verir?
+1481|Radyus iki noktayı birleştirmek için çok küçük: bir tarafta {} mm ve Z'de {} en az {} radyus ister.
+1482|Hangi takım çağrısı tehlikeli?
+1483|{2} numaralı takımın ölçüleriyle {1} numaralı takım: uç, tezgâhın sandığı yerde değil.
+1484|Hangi ölçü takımı neredeyse parçanın merkezine götürebilir?
+1485|Noktasız sayıyı birçok tezgâh binde bir okur: X{} {} mm olur.
+1486|X52. Z{}. noktasındasın ve sonraki satır T0202. Arada ne eksik?
+1487|Taret parçaya {} mm kala dönüyor: önce uzaklaşılır.
+1488|{} hatveli diş açacaksın. Hangi iş mili satırı doğru?
+1489|Sabit devir: bütün pasolar aynı yive düşmeli.
+1490|sana doğru
+1491|X50. → X46.  =  bir tarafta 2 mm
+1492|U ve W: ne kadar gittiğin
+1493|birçok tezgâhta
+1494|kesik çizgi: havada  ·  düz çizgi: keser
+1495|takım 1, ofset 1
+1496|sabit bin devir
+1497|iş mili ileri
+1498|soğutma açık
+1499|iş mili durur
+1500|merkezin ötesine: meme kalmaz
+1502|büyük Ø: az devir
+1503|küçük Ø: çok devir
+1504|G50: sınır
+1505|büyük X
+1506|büyük F = yüksek izler
+1507|F yarısı, pürüz dörtte biri
+1508|80°, iki yüz
+1509|radyus 0,8 mm
+1510|uç radyusu
+1511|teorik uç
+1512|fazla kalan
+1513|istenen profil
+1514|G42  dışta
+1515|G41  içte
+1516|Ok yönünde bak:
+1517|parça solda = G42, sağda = G41
+1518|OFSET / AŞINMA
+1519|I0. K-5.: başlangıçtan merkeze
+1520|kenarı yaz, gerisini tezgâh yapar
+1521|sen profili yazarsın,
+1522|tezgâh pasoları yapar
+1523|merkeze doğru pasolar
+1524|profil aynadan başlar
+1525|biçime paralel katmanlar
+1526|Z ölçüsü
+1527|koni ≈ 0,3 × Ø
+1528|hep X0.
+1529|yükseklik = 0,6134 × hatve
+1530|finiş, çıkış, açı
+1531|en küçük paso 0,1 mm
+1532|son paso
+1533|dişin dibi ve sonu
+1534|yükseklik, ilk paso
+1535|hatve
+1536|her satır bir paso
+1537|GEÇER
+1538|tamamen vidalanır
+1539|GEÇMEZ
+1540|en çok 2 tur
+1541|çıkış: önce X merkeze, sonra Z+
+1542|G84: F = hatve
+1543|X48.62  ÖLÇ
+1544|TEK
+1545|her seferinde bir satır
+1546|HIZLI 25%
+1547|durmaya vaktin olur
+1548|KALAN MES.
+1549|gördüğünle uyuyor mu?
+1550|parmağın hazır
+1551|ALARM  satır N120
+1552|YAY: BİTİŞ NOKTASI
+1553|ÇEMBERDE DEĞİL
+1554|1 numaralı değişkene 50 koy
+1555|X50. demektir
+1556|X46. demektir
+1558|WHILE'a döner
+1559|100 ÷ (0,25 × 800) = 0,5 min
+1560|boy ÷ (F × devir)
+1561|eksenin altı: kesit, delik görünür
+1562|zincir ölçü
+1563|sıfırdan
+1564|30,05 en büyük
+1565|29,95 en küçük
+1566|Ø30 ±0,05: bütün bant sağlam
+1567|Delik: büyük harf
+1568|Mil: küçük harf
+1569|iki bant arasında hep biraz boşluk var
+1570|burayı programla
+1571|üstte ve altta eşit pay
+1572|3,2 normal tornalama
+1573|1,6 finiş  ·  0,8 ince finiş
+1574|ne: salgı
+1575|ne kadar: 0,02
+1576|neye göre: A yüzeyi
+1577|çerçeve soldan sağa okunur
+1578|elle çevir ve ibreye bak
+1579|P: girmeli
+1580|NP: girmemeli
+1581|NP de girerse delik çok büyüktür
+1582|sert: üç çizgi
+1583|yumuşak: bütün yüzey
+1584|çapın 3 katından fazla: punta
+1585|yoksa parça eğilir
+1586|uç eksende
+1587|yüksek: sürtünür
+1588|alçak: meme ve kırılma
+1589|Alın (yüz)
+1590|Dış kaba
+1591|Punta ve delik
+1592|İç kaba
+1593|Finişler
+1594|Çelikler
+1595|Paslanmaz
+1596|Dökümler
+1597|Alüminyum, pirinç
+1598|Titanyum, süper alaşımlar
+1599|Sertleştirilmiş
+1600|virgül gibi: iyi
+1601|kendiliğinden düşer
+1602|yumak gibi: tehlike
+1603|daha çok F veya derinlik
+1604|refraktometre: okuma × faktör
+1605|Evet
+4042|paso
+2001|En yüksek hızla noktaya gider. Sadece havada, malzemede asla.
+2002|Hareket
+2003|Düz çizgide kesme
+2004|F hızıyla düz çizgide noktaya gider. Kesen hareket budur.
+2005|Saat yönünde yay
+2006|Saat yönünde yay, R (radyus) veya I ve K (merkez) ile. Aynaya doğru iç, içbükey radyusları yapar.
+2007|Saat yönünün tersine yay
+2008|Saat yönünün tersine yay. Aynaya doğru dış, dışbükey kenarları yuvarlatır.
+2009|Bekleme
+2010|Eksenleri bir süre durdurur: X veya U saniye, P milisaniye. Kanal dibinde işe yarar.
+2011|Diş, tek paso
+2012|Devre bağlı F hatveli hareket. Bir satır tek paso yapar.
+2013|İnç
+2014|İnç ölçüler. Bizde neredeyse hiç kullanılmaz.
+2015|Milimetre
+2016|Milimetre ölçüler. Başa yazılır.
+2017|Makine sıfırı
+2018|Eksenleri referans noktasına gönderir. U0 W0 ile doğrudan gider.
+2019|Kompanzasyon iptali
+2020|G41 ve G42'yi kapatır. Başta ve finişten sonra yazılır.
+2021|Sol kompanzasyon
+2022|İlerleme yönüne bakınca takım profilin solundadır. Deliklerde, aynaya doğru kullanılır.
+2023|Sağ kompanzasyon
+2024|Takım profilin sağındadır. Dışta, aynaya doğru kullanılır.
+2025|Devir sınırı
+2026|S ile en yüksek devri belirler. Güvenlik için G96'dan önce şarttır.
+2027|İş mili
+2028|Makine koordinatları
+2029|Bu satırdaki ölçüler parçadan değil makine sıfırından başlar.
+2030|İş parçası sıfırı
+2031|Parçanın sıfırını seçer. Altı tane vardır: G54'ten G59'a.
+2032|P'den Q'ya profili paysız, profilde yazılı F'lerle geçer.
+2033|Z boyunca kaba işleme
+2034|Eksene paralel pasolarla malzeme alır, sonra finiş payı bırakır. İki satırdır.
+2035|Alından kaba işleme
+2036|G71 gibidir ama pasolar merkeze gider. Geniş ve kısa parçalar için. Profil aynadan alına doğru yazılır.
+2037|Profile paralel kaba işleme
+2038|Profili yaklaşarak tekrarlar. Biçimi zaten olan döküm veya dövme parçalar için.
+2039|Delme veya alın kanalı
+2040|Z'de ilerler ve talaşı kırmak için her Q mikronda geri çekilir.
+2041|X'te P mikronluk dalışlarla iner ve Z'de Q mikron kayar.
+2042|Çok pasolu diş açma
+2043|Bütün dişi iki satırla, gittikçe hafifleyen pasolarla açar.
+2044|Delme çevrimi sonu
+2045|G83, G84 ve G85'i kapatır.
+2046|Delikler
+2047|Derin delik delme
+2048|Merkezde deler ve talaşı boşaltmak için her Q mikronda çekilir.
+2049|Kılavuzla girer, iş milini ters çevirir ve çıkar. F hatvedir.
+2050|Raybalama
+2051|Keserek girer ve çıkar.
+2052|Basit boyuna tornalama
+2053|Bir dikdörtgen: X'te iner, Z'de keser, çıkar ve döner. Her yeni X bir pasodur.
+2054|Diş, satır başına bir paso
+2055|G90 gibidir ama diş açar. X'li her yeni satır bir pasodur. F hatvedir.
+2056|Basit alın tornalama
+2057|Pasosu merkeze giden bir dikdörtgen.
+2058|Sabit kesme hızı
+2059|S, m/min'dir: devir çapla kendiliğinden değişir.
+2060|Sabit devir
+2061|S dakikadaki devirdir. Delikler ve dişler için.
+2062|Dakika başına ilerleme
+2063|F, mm/min'dir.
+2064|Devir başına ilerleme
+2065|F, mm/dev'dir: tornada normal olan budur.
+2066|Programlı durma
+2067|Tezgâh durur. CYCLE START ile devam eder. Ölçmek veya parçayı çevirmek için.
+2068|İsteğe bağlı durma
+2069|Sadece OPT STOP tuşu açıksa durur.
+2070|M30 gibidir, ama bazı tezgâhlarda başa sarmaz.
+2071|İş mili ileri
+2072|Aynadan parçaya bakınca saat yönü. Neredeyse bütün işlemlerin yönü.
+2073|İş mili geri
+2074|Saat yönünün tersi. Uç ters bağlıysa kullanılır: her zaman kendi taretine bak.
+2075|Dönmeyi durdurur.
+2076|Sıvıyı açar.
+2077|Sıvıyı kapatır.
+2078|Aynayı kapat
+2079|Tezgâha bağlıdır. Çoğunda M10 veya M68'dir.
+2080|Aynayı aç
+2081|Tezgâha bağlıdır. Çoğunda M11 veya M69'dur.
+2082|Son ve başa sar
+2083|Her şeyi durdurur ve ilk satıra döner.
+2084|Alt program çağır
+2085|M98 P100, O0100'ü çalıştırır. L ile tekrarlanır.
+2086|Dönüş
+2087|Alt programı kapatır ve çağırana döner. P ile belirtilen N satırına döner.
+2088|BLOCK SKIP açıksa atlanan satır
+2089|dosyanın başı veya sonu
+2090|program adı
+2091|yorum: tezgâh bunu okumaz
+2093|koşul doğru oldukça END'e kadar satırları tekrarlar
+2094|sadece koşul doğruysa atlar
+2095|belirtilen N satırına atlar
+2096|WHILE döngüsünü kapatır
+2097|bir değişkene değer koyar
+2098|bir değişkenin değerini kullanır
+2099|satır numarası
+2100|iş parçası sıfırı numara {}
+2101|bilinmeyen kod
+2102|tezgâha bağlıdır
+2103|takım {}, ofset {}
+2104|takım {}: ofset eksik
+2106|en yüksek devir {}
+2107|kesme hızı {} m/min
+2108|dakikada {} devir
+2109|hatve {} mm
+2110|ilerleme {} mm/min: hatve × devir
+2111|ilerleme: hatvedir, {} mm
+2112|ilerleme {} mm/min
+2113|ilerleme {} mm/dev
+2114|{} saniye
+2115|dip çapı {}
+2116|çap {}
+2117|parçanın alnında
+2118|{} mm içeride, aynaya doğru
+2119|parçanın {} mm dışında
+2120|paso başına {} mm derinlik (yarıçapta)
+2121|X'te alınacak {} mm (yarıçapta)
+2122|çapta {} finiş payı
+2123|X {} iner (çap)
+2124|X {} çıkar (çap)
+2127|paso başına {} mm derinlik
+2128|Z'de alınacak {} mm
+2129|alında {} finiş payı
+2130|Z {} kayar, aynaya doğru
+2131|Z {} kayar, sana doğru
+2134|geri çekilme {} mm
+2135|{} paso
+2136|koniklik: baş ve son arasında yarıçap farkı {}
+2137|son paso {} mm
+2138|yaklaşma mesafesi {}
+2139|radyus {} mm
+2140|yay merkezi: X'te {}, yarıçapta
+2141|yay merkezi: Z'de {}
+2142|çağrılacak program: O{}
+2143|N{} satırına döner
+2144|profil N{} ile başlar
+2145|her dalış {} mm
+2146|diş yüksekliği {} mm
+2147|{} finiş pasosu, çıkış {} hatve, açı {}°
+2148|profil N{} ile biter
+2149|ilk paso {} mm
+2150|en küçük paso {} mm
+2151|{} kez
+2152|otomatik pah {}×45°
+2153|otomatik radyus R{}
+2154|değer {}
+2155|(nokta eksik!)
+2156|Eşkenar dörtgen 80°
+2157|Kaba işleme ve 90° omuzlar: en çok kullanılan
+2158|Eşkenar dörtgen 55°
+2159|Profiller ve finiş
+2160|Eşkenar dörtgen 35°
+2161|Dar profillerin finişi, hassas
+2162|Trigon 80°
+2163|C gibi ama altı kesici kenarlı
+2164|Üçgen 60°
+2165|Yüz başına üç köşe, genel kullanım
+2166|Kare 90°
+2167|Sağlam, alın ve pah için
+2168|Yuvarlak
+2169|En sağlamı, zor malzemeler için
+2170|0°, negatif: iki yüzü kullanılır
+2171|7°, pozitif: hafif kesme
+2172|11°, pozitif: iç işleme için
+2173|5°, pozitif
+2174|20°, çok pozitif
+2175|Orta: normali
+2176|Dar: taşlanmış
+2177|Geniş
+2178|Delikli, iki yüzde talaş kırıcı
+2179|Delikli, bir yüzde talaş kırıcı
+2180|Delikli, talaş kırıcısız
+2181|Vida için havşalı delik, bir yüz
+2182|Vida için havşalı delik, talaş kırıcısız
+2183|Boşluk açısı
+2184|Tolerans
+2185|Bağlama
+2186|Kesme kenarı boyu
+2187|yaklaşık {} mm
+2188|Kalınlık
+2189|Yan yüzey aşınması
+2190|Normal: kesici kenar yavaşça aşınır.
+2191|Çok hızlıysa: Vc'yi düşür veya daha sert kalite kullan.
+2192|Krater aşınması
+2193|Talaşın sürtündüğü yüzde bir çukur.
+2194|Vc ve F'yi düşür, daha çok soğutma, daha pozitif uç.
+2195|Sıvama (yığma kenar)
+2196|Uca yapışmış malzeme. Yırtık yüzey.
+2197|Vc'yi artır, soğutma ve daha keskin uç kullan.
+2198|Kenar dökülmesi
+2199|Kesici kenarda küçük kırıklar.
+2200|Titreşime ve bağlama boyuna bak; daha tok kalite; girişte daha düşük F.
+2201|Plastik deformasyon
+2202|Uç ısıdan ezilir.
+2203|Vc ve F'yi düşür, daha sert kalite.
+2204|Kırılma
+2205|Uç kırılır.
+2206|Paso veya F çok yüksek: azalt, daha sağlam uç ve daha büyük radyus kullan.
+2207|Çentik aşınması
+2208|Paso derinliğinde bir çentik.
+2209|Pasolar arasında derinliği değiştir, yanaşma açısı daha küçük uç kullan.
+2210|Titreşim ve ötme
+2211|Takımın ve parçanın dışarıda kalan boyunu kısalt
+2212|Devri %20 düşür
+2213|Daha küçük uç radyusu
+2214|F'yi artır: çok yavaşı titretir
+2215|L çapın 3 katını geçerse punta kullan
+2216|Uzun talaş
+2217|F'yi artır
+2218|Paso derinliğini artır
+2219|Finişe veya kabaya uygun talaş kırıcı
+2220|Soğutmayı doğru yönelt
+2221|Kötü yüzey
+2222|F'yi azalt veya uç radyusunu büyüt
+2223|Vc'yi artır
+2224|Yeni uç
+2225|Kompanzasyona ve merkez yüksekliğine bak
+2226|Merkezde meme
+2227|X-1.6 noktasına kadar alın tornala (uç radyusunun iki katı)
+2228|Takım yüksekliğine bak: merkezde olmalı
+2229|Konik çıkan çap
+2230|Parça esniyor: punta veya daha hafif finiş pasosu
+2231|Punta hizasına bak
+2232|Kısa parça: ayaklara bak
+2233|Seride değişen çap
+2234|Aşınma: ofseti birkaç yüzde bir düzelt
+2235|Soğuk tezgâh: 15 dakika ısıt
+2236|Ayakları ve dayamayı temizle
+2237|Çapak
+2238|Daha keskin uç
+2239|Sondan önce bir pah ekle
+2240|Çıkış yönünü değiştir
+2241|Ayna
+2242|Parçayı sıkan ve merkezde tutan üç ayaklı bağlama.
+2243|Takımın her devirde ne kadar gittiği (mm/dev): F.
+2244|Sıfırlama
+2245|Tezgâha parçanın nerede olduğunu ve her takımın nerede bittiğini söylemek.
+2246|Deliğin içinde çalışmak için uzun takım.
+2247|Tek blok
+2248|Tezgâh her seferinde bir satır çalıştırır. İlk parçada her zaman kullanılır.
+2249|Kompanzasyon
+2250|G41 ve G42: tezgâh uç radyusunu hesaba katar.
+2251|Punta
+2252|Uzun parçaların öteki ucunu destekler.
+2253|Ofset
+2254|Her takımın tezgâhta kayıtlı ölçüleri.
+2256|Eksen konumlarını gösteren ekran.
+2257|Yumuşak ayaklar
+2258|İz bırakmadan ve merkezde sıkmak için ölçüye tornalanan ayaklar.
+2259|Dişin bittiği oluk: takım çarpmadan çıkar.
+2260|Kesici uç
+2261|Kesen sert metal parça.
+2262|Programsız, bir satırı hemen yazıp çalıştırma modu.
+2263|Modal kod
+2264|Aynı gruptan başkası gelene kadar etkin kalan kod.
+2266|İlerlemeyi, hızlıyı ve devri yavaşlatan veya hızlandıran düğme.
+2267|Paso
+2268|Takımın malzeme aldığı her sefer.
+2269|Dişin iki tepesi arasındaki uzaklık.
+2270|Artımlı ölçü
+2271|Bulunduğun noktadan bir kayma: U ve W.
+2272|Ucun yuvarlaklığı: 0,4, 0,8 veya 1,2 mm.
+2273|Pürüzlülük Ra
+2274|Yüzeyin ne kadar pürüzlü olduğu, milimetrenin binde biriyle (µm).
+2275|Parçanın alnını merkeze doğru işlemek.
+2276|Finiş için bırakılan malzeme.
+2277|Omuz
+2278|İki çap arasındaki basamak.
+2279|Meme
+2280|X0. ötesine geçilmezse alnın ortasında kalan küçük çıkıntı
+2281|Takımları taşıyan ve değiştiren disk.
+2282|Parçayı çubuktan ayırmak.
+2283|Ofsetin yüzde birlerle ince düzeltmesi.
+2284|Malzemenin takımın üzerinden geçme hızı, m/min: Vc.
+2285|Üreticinin verdiği, tezgâhın sabit noktası.
+2286|Program ölçülerinin başlangıcı: genelde alnın ortası.
+2287|Yumuşak çelik (S235, C15)
+2288|Islah çeliği (42CrMo4)
+2289|Otomat çeliği (11SMnPb37)
+2290|Paslanmaz 304
+2291|Paslanmaz 316
+2293|Gri dökme demir
+2294|Sfero dökme demir
+2295|Alüminyum 6082
+2296|Pirinç CuZn39Pb3
+2297|Bronz
+2298|Titanyum Ti6Al4V
+2299|Plastik (POM)
+2304|Tezgâhın yapısı
+2305|Parçalar, eksenler ve güvenlik
+2306|CNC torna nasıl yapılmıştır
+2307|Parça döner, takım hareket eder
+2308|Tornada <b>iş mili</b> parçayı döndürür. Takım <b>tarettedir</b> ve iki eksende gider. Dokunduğu yerden malzeme alır.
+2310|Bilinmesi gereken parçalar
+2314|Pano
+2315|Tornalamada ne döner?
+2316|İş parçası
+2317|Takım
+2318|Taret döner
+2319|Punta gövdesi
+2320|Parça iş milinde döner. Frezede tersidir: takım döner.
+2321|Bir parça 200 mm boyunda ve 25 çapında. Ne gerekir?
+2322|Daha çok soğutma
+2323|Daha dar ayaklar
+2324|Hiçbir şey
+2325|Dışarıda kalan boy çapın yaklaşık 3 katını geçince parça esner: punta gerekir.
+2326|İki eksen: X ve Z
+2327|Z parçanın eksenidir
+2334|Takım aynaya doğru gitmeli. Hangi yön?
+2335|Aynaya doğru her zaman Z eksidir. İşareti şaşırırsan çarparsın.
+2336|Parçadan güvenle uzaklaşmak istiyorsun. Önce hangi ekseni oynatırsın?
+2337|X+, sonra Z+
+2338|Z−, sonra X+
+2339|X−, sonra Z+
+2340|Fark etmez
+2341|Önce çaptan çıkarsın (X+), sonra alından uzaklaşırsın (Z+). Deliklerde tersidir: önce Z+, sonra X.
+2342|Taret altta veya öndeyse
+2343|Bazı tornalarda takım operatör tarafındadır. Programlar aynı kalır: X+ her zaman <b>merkezden uzağa</b> demektir; G02, G03, G41 ve G42 de değişmez. Sadece baktığın taraf değişir.
+2344|Önce güvenlik
+2345|Elleri kurtaran kurallar
+2351|Kırmızı mantar buton
+2352|<b>Acil durdurma</b> her şeyi hemen durdurur. CYCLE START'a basmadan önce yerini bil ve elini <b>FEED HOLD</b> yakınında tut.
+2353|Talaş parçaya sarıldı. Ne yaparsın?
+2354|İş milini durdurup kanca kullanırım
+2355|Eldivenli elle çekerim
+2356|Dönerken hava üflerim
+2357|Devri artırırım
+2358|Talaş jilet gibi keser ve eli çekebilir. Önce durdurulur, sonra kanca kullanılır.
+2359|G50 S2500 ne işe yarar?
+2360|İş mili devrini sınırlar
+2361|50 devir yapar
+2362|Tezgâhı durdurur
+2363|Takım değiştirir
+2364|Ağır veya kısa tutulmuş parça çok hızlı dönerse fırlayabilir. Sınır her zaman konur.
+2365|Koordinat sistemi
+2366|İş parçası sıfırı, çaplar, artımlı
+2367|İş parçası sıfır noktası
+2368|Nereden ölçülür
+2369|Bütün ölçüler bir noktadan başlar: <b>iş parçası sıfırı</b>. Genelde alnın ortasındadır: <b>X0 Z0</b>.<br>Parçanın tamamı <b>Z−</b> tarafındadır.
+2371|İş parçası sıfırına dokun: X0 Z0
+2372|Alnın ortası: eksende olduğu için X0, alında olduğu için Z0 olur.
+2373|X30 Z0 noktasına dokun
+2374|Alında, 30 çapında.
+2375|Bir kademe alından 25 mm uzakta. Hangi Z'yi yazarsın?
+2376|Parçanın içinde, aynaya doğru Z negatiftir.
+2377|X çaptır
+2378|Çizimi oku ve yaz
+2379|Tornada X <b>çap</b> olarak programlanır. Çizimde Ø40 yazıyorsa <b>X40.</b> yaz. İkiye bölmek gerekmez.
+2381|Hesaba dikkat
+2382|X50. konumundan X46. konumuna geçince çap 4 mm düşer, ama takım <b>her taraftan 2 mm</b> keser: paso derinliği budur.
+2383|X40 Z-20 noktasına dokun
+2384|40 çapında, alından 20 mm uzakta.
+2385|X20 Z-35 noktasına dokun
+2386|Merkeze daha yakın ve aynaya daha yakın.
+2387|X60. konumundan X54. konumuna geçiyorsun. Paso ne kadar derin?
+2388|(60 − 54) ÷ 2 = yarıçapta 3 mm.
+2389|Mutlak ve artımlı
+2390|X ve Z: nereye gidilecek
+2391|<b>X</b> ve <b>Z</b> ile sıfırdan ölçülen varış noktasını yazarsın.<br><b>U</b> ve <b>W</b> ile bulunduğun yerden ne kadar gideceğini yazarsın. U çaptadır.
+2393|X40. Z-10. noktasındasın ve G01 W-15. yazıyorsun. Nereye varırsın?
+2394|W eklenir: −10 − 15 = −25. X değişmez.
+2395|X30. konumundasın. Hangi satır her tarafta 2 mm genişletir?
+2396|U çaptadır: bir tarafta 2 mm, çapta 4 eder.
+2397|X50. Z2. noktasındasın. Artımlı kullanarak hızlıyla X50. Z-30. noktasına git.
+2398|Z2'den Z−30'a 32 mm vardır: W-32.
+2399|Ondalık nokta
+2400|X50 mi, X50. mı?
+2401|Birçok tezgâhta <b>noktasız</b> sayı binde birdir: X50, 0,050 mm olur. Takım doğruca parçanın merkezine gider.<br>Kural: <b>noktayı her zaman yaz</b>.
+2403|Harf, sonra noktalı sayı. Virgül geçerli değildir.
+2404|Peki G74, G75 ve G76 çevrimlerindeki P ve Q değerleri?
+2405|Mikronla, noktasız
+2406|Milimetreyle, noktalı
+2407|İnçle
+2408|Dereceyle
+2409|Önemli istisna: P2000, 2 mm demektir.
+2410|Çizim okuma
+2411|Ölçüler, toleranslar, semboller
+2412|Görünüşler ve ölçüler
+2413|Genelde tek görünüş yeter
+2414|Tornalanmış parça yuvarlaktır: <b>Ø</b> işareti bunu zaten söyler. Kesik noktalı çizgi <b>eksendir</b>.<br>Taralı kısım <b>kesittir</b>: parça kesilmiş gibidir ve içi görünür.
+2416|Ölçü nereden başlar
+2417|Boyların hepsi alından başlıyorsa onlar zaten senin Z'lerindir.<br><b>Zincir</b> şeklinde, art arda ise toplanır: 20 + 12 = <b>Z-32.</b>
+2419|Alından itibaren üç zincir ölçü var: 18, 12 ve 25 mm. Üçüncüsü hangi Z'de biter?
+2420|18 + 12 + 25 = 55, aynaya doğru gidildiği için eksi işaretli.
+2421|Çizimde 2×45° yazıyor. Ne demek?
+2422|Pah: Z'de 2 mm ve X'te her tarafta 2 mm
+2423|45 mm'lik iki pah
+2424|45 mm boyunda konik
+2425|2 radyus
+2426|2×45° pahla alındaki çap 4 mm küçüktür.
+2427|Bir omuzda şunu görüyorsun: R2. Nedir?
+2428|2 mm radyuslu iç köşe
+2429|Pürüzlülük değeri
+2430|Bir tekrar
+2431|2'lik bir delik
+2432|İç köşede G02 ile veya ,R2. ile yapılır
+2433|Tolerans nedir
+2434|Hiçbir parça kusursuz değildir
+2436|Harf ve sayı
+2446|Ortayı hedefle
+2447|<b>0 / −0,05</b> toleranslı Ø40: X40. programlarsan bir yüzde bir bile hurda çıkarır.<br>Bandın ortasını programla: <b>X39.975</b>.
+2449|−0,02 / −0,06 toleranslı Ø25. Hangi çapı programlarsın?
+2450|En büyük 24,98, en küçük 24,94: ortası 24,96.
+2451|Ø30 H7 delik: 30,000 ile 30,021 arası. 30,030 ölçtün. Elinde ne var?
+2452|Bir hurda: delik çok büyük
+2453|Sağlam bir parça
+2454|Tekrar işlenecek bir parça
+2455|Bir Z hatası
+2456|Küçük delik hâlâ büyütülebilir. Büyüğü küçültülemez: bu yüzden azar azar yaklaşılır.
+2457|Toleransları hesapla
+2458|Çapı yaz ve harfi seç: en büyük, en küçük ve programlanacak ölçüyü alırsın.
+2459|Tabloyu aç
+2460|Pürüzlülük ve çerçeveler
+2461|Ne kadar düz, ne kadar doğru
+2462|<b>Ra</b> yazılı <b>V</b> işareti yüzeyin ne kadar pürüzsüz olacağını söyler.<br><b>Çerçeve</b>, bir referans yüzeye (A) göre biçimin ne kadar hassas olacağını söyler.
+2464|Hangi yüzey daha pürüzsüz?
+2465|Ra 0,8
+2466|Ra 1,6
+2467|Ra 3,2
+2468|Ra 6,3
+2469|En küçük sayı. Ra 0,8 için düşük F, iyi uç ve doğru Vc gerekir.
+2470|A'ya göre 0,02 salgı: en kolay nasıl elde edersin?
+2471|İki çapı aynı bağlamada finişleyerek
+2472|İkisinin arasında parçayı çevirerek
+2473|Daha yüksek F ile
+2474|Daha çok soğutmayla
+2475|Parça ayaklardan çıkmazsa iki çap aynı merkezde döner.
+2476|Çizim Ra 1,6 istiyor ve uç radyusun 0,8. Finiş için hangi F'yi seçersin?
+2477|F0.12 teoride yaklaşık 0,6 µm verir: pratikte 1,6'nın altında kalınır. F0.35 ile yaklaşık 5'e çıkılır.
+2478|İlk program
+2479|Hızlı ve kesme
+2480|İki hareket, iki hız
+2484|Farka bak
+2485|Kesik çizgi: hızlı. Düz çizgi: kesme. Takım parçaya 2 mm kala durur, sonra kesmeye başlar.
+2486|Takım X46. Z2. noktasında. Hangi satır 30 mm'ye kadar tornalar?
+2487|Kesme (G01), aynaya doğru (Z eksi), ilerlemeyle.
+2488|Hızlıyla 52 çapına, alından 2 mm uzağa yaklaş.
+2489|G00, çünkü havadayız.
+2490|Takım, devir, soğutma
+2491|Kesmeden önce
+2497|T0303 ne demek?
+2498|3 numaralı ofsetle 3 numaralı takım
+2499|33 numaralı takım
+2500|Otuzuncu takım
+2501|3 tane takım
+2502|İlk iki rakam: taretteki yeri. Son iki: ölçüleri.
+2503|Hangi satır eksik?
+2504|İş mili dönmezse uç ilk değmede kırılır.
+2505|Programın başını sıraya koy
+2506|Ad, ayarlar, takım, iş mili, yaklaşma.
+2507|Alın ve boyuna tornalama
+2508|Önce alın
+2509|<b>Alın tornalama</b> şunu oluşturur: Z0. Parçanın dışından başlanır ve <b>merkezin ötesine</b> gidilir: 0,8 uç radyusuyla <b>X-1.6</b> noktasına varılır. X0'da durulursa meme kalır.
+2510|Alın al ve tornala
+2511|Bir alın, sonra bir çap. Ne yaptığını görmek için bir satıra dokun.
+2512|X52. Z0. noktasındasın. F0.15 ile merkezin ötesine kadar alın tornala (radyus 0,8)
+2513|Uç radyusunun iki katı, eksi işaretle.
+2514|Program nasıl kapatılır?
+2515|Parçanın yanında M30
+2516|Sadece M05
+2517|Önce uzaklaşılır, sonra M30 her şeyi durdurur ve başa döner.
+2518|Sıra sende
+2519|İlk parçanı programla: düz bir pim. Ölçü kontrolü sana hemen doğru olup olmadığını söyler.
+2520|Görevi aç
+2521|Hız ve devir
+2522|Vc, G96, ilerleme, pürüzlülük
+2523|Kesme hızı nedir
+2524|Önemli olan hızdır, devir değil
+2525|<b>Vc</b>, malzemenin takımın üzerinden geçme hızıdır, dakikada metre. Malzemeye bağlıdır.<br><b>n = 1000 × Vc ÷ (3,14 × D)</b><br>Küçük çap: çok devir. Büyük çap: az devir.
+2526|Çelik, Vc 180 m/min, çap 50. Kaç devir?
+2527|yaklaşık 1150
+2528|yaklaşık 180
+2529|yaklaşık 3600
+2530|yaklaşık 570
+2531|Aynı Vc, çap 25. Devir...
+2532|iki katına çıkar
+2533|yarıya iner
+2534|aynı kalır
+2535|sıfıra iner
+2536|Yarı çap, iki kat devir.
+2537|Hesaplayıcıyı dene
+2538|Malzemeyi ve çapı değiştir: devir hemen güncellenir.
+2539|Hesaplayıcıyı aç
+2540|Bırak tezgâh yapsın
+2541|<b>G96 S180</b> ile tezgâh 180 m/min tutar ve çap değişirken devri kendisi değiştirir.<br><b>G97 S1000</b> ile devir sabit kalır: <b>delikler</b> ve <b>dişler</b> için.
+2542|Her zaman G50 ile
+2543|Merkeze doğru devir sonsuza giderdi. <b>G50 S2500</b> tavanı koyar. G96'dan <b>önce</b> yazılır.
+2544|Sıraya koy
+2545|Takım, sınır, sabit hız, yaklaşma, kesme.
+2546|Merkezde delmen gerek. Hangisini kullanırsın?
+2547|Matkap X0'dadır: G96 ile tezgâh en yüksek devre çıkardı.
+2548|İlerleme ve pürüzlülük
+2549|Yüzeyi F belirler
+2550|Uç her devirde küçük bir iz bırakır. <b>Daha düşük F</b> veya <b>daha büyük radyus</b>: daha pürüzsüz yüzey.<br>Kaba: F0.2 – 0.35. Finiş: F0.08 – 0.15.
+2552|Daha pürüzsüz yüzey istiyorsun. Ne yaparsın?
+2553|F'yi düşürürüm
+2554|F'yi yükseltirim
+2555|Daha küçük uç radyusu kullanırım
+2556|Soğutmayı kapatırım
+2557|F yarıya inince teorik pürüzlülük dörtte bire iner.
+2558|Neden çok düşük F kullanılmaz?
+2559|Uç sürtünür, titrer ve aşınır
+2560|Parça soğur
+2561|Tezgâh alarma geçer
+2562|Çap büyür
+2563|Belli bir kalınlığın altında talaş oluşmaz: uç malzemeyi ezer, ısınır ve titrer. Çok ince pasolar için de geçerlidir.
+2564|Takımlar
+2565|Uçlar, ofsetler, G41 ve G42
+2566|Bir ucu okumak
+2568|Her harfin bir anlamı var.<br><b>C</b>: 80° eşkenar dörtgen. <b>N</b>: sıfır boşluk, iki yüz. <b>M</b>: tolerans. <b>G</b>: iki yüzde talaş kırıcı.<br><b>12</b> boy, <b>04</b> kalınlık, <b>08</b> radyus 0,8 mm.
+2570|Dar profillere en iyi hangi uç girer?
+2571|R, yuvarlak
+2572|Açı küçüldükçe uç daha çok girer. Ama daha da hassastır.
+2573|04 ile biten bir ucun radyusu kaçtır?
+2574|Son iki rakam milimetrenin onda biridir.
+2575|Kendi ucunu oku
+2576|Kutudaki kodu yaz ve ne demek olduğuna bak.
+2577|Uç radyusu konikleri bozar
+2578|Uç sivri değildir
+2579|Uç yuvarlaktır. Silindirlerde ve alınlarda fark edilmez. <b>Konik, pah ve radyuslarda</b> fazla malzeme kalır, çünkü kesen nokta kayar.
+2581|Dışta G42, içte G41
+2584|Aynaya doğru dış finiş: hangisini kullanırsın?
+2585|İlerleme yönüne bak: takım profilin sağındadır.
+2586|Kompanzasyonsuz 2×45° pah...
+2587|daha küçük çıkar
+2588|daha büyük çıkar
+2589|doğru çıkar
+2590|yuvarlak çıkar
+2591|0,8 radyusla pahta neredeyse 0,5 mm eksik kalır.
+2592|G42 ile pah doğru
+2593|Editörde G42'yi kaldır ve kontrolü tekrarla: farkı göreceksin.
+2594|Her takımın kendi ölçüleri var
+2595|Tezgâh her ucun nerede bittiğini bilmeli. Bu ölçüler <b>OFFSET</b> sayfasındadır: her takım için X ve Z.<br>Yanında yüzde birler için <b>aşınma</b> (WEAR) vardır.
+2597|Parça 0,04 büyük
+2598|Ø30,04 ölçtün ve Ø30,00 istiyorsun. X aşınmasına <b>−0.04</b> yaz. Sonraki parça doğru olur.<br>Kural: <b>istenen ölçü − ölçülen ölçü</b>.
+2599|Ø40,00 istiyordun, Ø39,94 ölçtün. X aşınmasına ne yazarsın?
+2600|40,00 − 39,94 = +0,06. X çaptadır.
+2601|Yeni uçtan sonra neyi kontrol edersin?
+2602|Aşınmayı ve ilk parçanın ölçüsünü
+2603|Sadece devri
+2604|Soğutma sıvısını
+2605|Yeni uç aşınmamıştır: genelde aşınma sıfıra döner.
+2606|Bunu tezgâhta yap
+2607|Ölçü dışı bir çapı panodan düzelt.
+2608|Tezgâha git
+2609|Ölçmek
+2610|Kumpas, mikrometre, komparatör
+2611|Kumpas nedir
+2612|Verniyer okuma
+2619|Kaç gösteriyor?
+2620|Sıfır 37'yi geçti. 6. çizgi çakışıyor: onda altı.
+2621|Ya şimdi?
+2622|12 tam. 8 ile 9 arasındaki çizgi çakışıyor: 0,85.
+2623|0,02 toleransı kumpasla kontrol edebilir misin?
+2624|Hayır, mikrometre gerekir
+2625|Evet, her zaman
+2626|Evet, temizse
+2627|Sadece deliklerde
+2628|Kumpas 0,05 okur ve ne kadar sıktığına bağlıdır. Yüzde birler için mikrometre gerekir.
+2629|Mikrometre
+2630|Milimetre, yarım, yüzde bir
+2638|19, sonra yarım milimetre görünür: 19,5. Tambur 48 gösteriyor: 19,98.
+2639|8 tam, yarım henüz görünmüyor. Tambur 22 gösteriyor.
+2640|Cırcır, sıfır, sıcaklık
+2641|Sadece <b>cırcırla</b> sık. Vardiya başında temiz uçlarla <b>sıfırı</b> kontrol et.<br>Sıcak parça daha büyüktür: Ø50 çelik 20 derece fazlasıyla yaklaşık <b>0,012 mm</b> büyür.
+2642|Yeni tornalanmış ve hâlâ sıcakken Ø50,01 ölçüyor. Soğuyunca...
+2643|aynı olur
+2644|oval olur
+2645|Soğurken küçülür. Dar toleranslarda oda sıcaklığında ölç.
+2646|Delikler ve merkezleme
+2647|Geçer ve geçmez
+2648|Seri deliklerde <b>tampon mastar</b> kullanılır: P tarafı girmeli, NP tarafı girmemeli.<br>Gerçek ölçü için <b>delik komparatörü</b> veya iç mikrometre gerekir.
+2650|Deliğe NP tarafı da giriyor. Ne demek?
+2651|Delik çok büyük
+2652|Delik doğru
+2653|Delik çok küçük
+2654|Mastar kirli
+2655|NP tarafı en büyük sınırdır. Girerse parça hurdadır.
+2656|Komparatör
+2657|Parçanın kaç olduğunu söylemez: ne kadar <b>değiştiğini</b> söyler. Çapa dayanır ve ayna elle çevrilir.<br>Toplam oynama, merkez kaçıklığının <b>iki katıdır</b>.
+2659|Bir turda ibre 0'dan 0,10'a gidiyor. Parça merkezden ne kadar kaçık?
+2660|Toplam oynamanın yarısı: 0,10 ÷ 2 = 0,05.
+2661|Tezgâhtaki parça ne zaman ölçülür?
+2662|İş mili dururken, takım uzaktayken
+2663|Düşük devirde
+2664|Soğutma açılır açılmaz
+2665|FEED HOLD'da, iş mili dönerken
+2666|FEED HOLD eksenleri durdurur, iş milini değil. Eller yaklaşmadan önce iş mili durmuş olmalı.
+2667|Konikler, pahlar ve radyuslar
+2668|Pahlar ve konikler
+2669|İki eksen birlikte
+2670|X ve Z'yi aynı <b>G01</b> satırına yaz: takım düz gider ve konik yapar.<br>Ø30 üzerinde 2×45° pah: X26. Z0. noktasından başlar ve X30. Z-2. noktasına varır
+2672|X26. Z0. noktasındasın. Ø30'a kadar 2×45° pahı yap (F zaten etkin).
+2673|X 4 artar (her tarafta 2), Z 2 iner.
+2674|Bir konik 20 mm'de Ø20'den Ø30'a gidiyor. Bir taraftaki açısı kaç?
+2675|yaklaşık 14°
+2676|yaklaşık 27°
+2677|yaklaşık 5°
+2678|20 mm'de bir tarafta 5 mm: 0,25 arktanjantı = 14°.
+2679|Ø16'dan Ø30'a bir konik
+2680|Tek satır: G01 X30. Z-25.
+2681|Görev: temiz pahlar
+2682|Radyuslar: G02 ve G03
+2683|Aynaya doğru giderken:<br><b>G03</b> <b>dış</b> kenarı yuvarlatır (dışbükey).<br><b>G02</b> <b>iç</b> radyusu yapar (içbükey).<br>Varış noktasını ve R radyusunu yaz.
+2684|Ø30 üzerinde R3 yuvarlatılmış dış kenar. Hangi satır?
+2685|X24. Z0. noktasından başlar, X30. Z-3. noktasına varır
+2686|X30. Z-21. noktasındasın. Z-25. konumundaki omuza kadar iç radyus R4 yap
+2687|Radyus her tarafta 4 genişletir: 30 + 8 = 38.
+2688|Dışbükey ve içbükey
+2689|I ve K ile
+2690|R yerine merkezi verebilirsin. <b>I</b> ve <b>K</b> başlangıç noktasından merkeze gider. X çapta olsa da I <b>yarıçaptadır</b>.
+2692|Görev: radyuslar
+2693|Otomatik pahlar
+2694|Birçok kontrol pahı kendisi yapar. Keskin kenarı yaz ve <b>,C2.</b> (pah) veya <b>,R3.</b> (radyus) ekle. Tezgâh noktaları hesaplar.
+2696|Hesapsız kenarlar
+2697|Alında G01 X30. ,C2. ve omuzda ,R4.
+2698|,C2. hangi satıra eklenir?
+2699|Kenara varan satıra
+2700|Kenardan sonrakine
+2701|G00 satırına
+2702|Programın ilk satırına
+2703|Tezgâh nereye döneceğini bilmek için sonraki satırı da okur.
+2704|Çevrim nedir
+2705|Bitmiş parçayı anlat
+2706|<b>G71</b> ile sadece son profili yazarsın. Tezgâh bütün pasoları hesaplar ve finiş payını bırakır. Sonra <b>G70</b> bitirir.
+2707|İki satır
+2709|Çalışırken izle
+2710|Önce pasolarla kaba işler, sonra profili izler.
+2711|İlk satırdaki G71 U2. ne demektir?
+2712|Yarıçapta 2 mm derinlik
+2713|2 mm finiş payı
+2714|2 adet paso
+2715|Çapta 2 mm
+2716|Dikkat: ilk satırda U pasodur, ikincisinde finiş payıdır.
+2717|Profilin N10 satırı için hangi kural geçerli?
+2718|Sadece X'i oynatır
+2719|Sadece Z'yi oynatır
+2720|Her zaman F'si olur
+2721|Boştur
+2722|Basit G71'de profilin ilk satırı takımı Z'siz X'e götürür.
+2723|Görev: ilk G71
+2724|G72: alından
+2725|Geniş ve kısa disklerde pasolar merkeze gider. Profil <b>tersten</b> yazılır: aynadan alına. İlk satır sadece Z'yi oynatır.
+2726|Bir diskte G72
+2727|G73: biçimi izler
+2728|Ham parça zaten biçimliyse (döküm, dövme) G71 havayı keserdi. <b>G73</b> her seferinde yaklaşarak profili tekrarlar.
+2729|Her yerinde 3 mm pay olan dövme parça. Hangi çevrim?
+2730|G73 son biçime paralel katmanlar alır.
+2731|Kanallar ve kesme
+2732|Geniş bir lama
+2733|Kanal takımının iki köşesi vardır. Biz Z ölçüsü olarak <b>sol köşeyi</b> kullanırız. 3 mm lamayla −25 ile −29 arasındaki kanal Z-28. ve Z-29. konumlarında yapılır.
+2735|6 mm'lik bir kanal
+2736|3 mm lama. Kanal: Z-20 ile Z-23. Hangi Z'yi yazarsın?
+2737|Ölçü, ayna tarafındaki sol yüzdür.
+2738|Kesmeden önce devir sınırını düşürürsün. Neden?
+2739|Parça dönerken ayrılır
+2740|Elektrikten tasarruf için
+2741|Daha çok talaş için
+2742|Soğutma için
+2743|G96 ve sıfıra giden X ile devir tam parça düşerken yükselir.
+2744|Delik delmek
+2745|Önce punta, sonra matkap
+2746|Matkap merkezde durur: <b>X0</b>. Önce <b>punta matkabı</b>, sonra matkap. Her zaman <b>G97</b>.
+2747|G83 talaşı kırar
+2750|Delik Ø20
+2751|30 mm faydalı Ø10 delik. Matkapla nereye kadar inersin?
+2752|yaklaşık Z-33.
+2753|118° matkabın konisi yaklaşık 0,3 × çap uzunluğundadır: 3 mm.
+2754|Hatve, yükseklik, G76 ve G92
+2755|Dişin sayıları
+2761|M10'un hatvesi 1,5'tir. Vidanın diş yüksekliği kaç?
+2762|M10×1,5 kılavuzdan önce hangi delik açılır?
+2763|Ön delik = çap − hatve.
+2764|Diş tablosu
+2765|Metrik, boru, UNC ve diğerleri: çap, hatve, ön delik ve hazır G76 satırı.
+2766|İlk satır
+2771|İkinci satır
+2775|İki satırda M20
+2776|Her paso daha hafiftir: talaş sabit kalır.
+2777|Neden parçadan 5 mm önce başlanır?
+2778|Eksen hıza ulaşmalı
+2779|Daha iyi görmek için
+2780|Ayaklara çarpmamak için
+2781|Eksen hâlâ hızlanıyorsa ilk dişlerde hatve yanlış çıkar.
+2782|Diş açmak için hangi mod?
+2783|Sabit devir: her paso aynı yive düşmeli.
+2784|Görev: M20 vida
+2785|G92 ve kontrol
+2786|Bir satır, bir paso
+2787|G92 ile M20×1,5
+2788|Kontrol
+2789|<b>Geçer / geçmez mastarla</b> dene: P tarafı tamamen vidalanmalı, NP tarafı en çok iki tur.<br>P girmiyorsa <b>X aşınmasıyla</b> birkaç yüzde bir al ve <b>parçayı sökmeden</b> dişi tekrar geç.
+2791|Geçer mastar girmiyor. Ne yaparsın?
+2792|X aşınmasını daha negatif yapıp çevrimi tekrarlarım
+2793|Parçayı söküp takarım
+2794|Hatveyi artırırım
+2795|Z'yi değiştiririm
+2796|Parçayı sökersen dişin konumunu kaybeder ve bozarsın.
+2797|İçeride çalışmak
+2798|Delik işleme ve iç dişler
+2799|Delik kateriyle çalışma
+2800|Tersine
+2801|Deliklerde malzeme alındıkça X büyür. Çıkmak için: önce <b>X merkeze doğru</b>, sonra <b>Z+</b>. Deliğin içinde asla X+ yok.
+2802|İç G71
+2803|Aynı iki satır, ama X payı <b>negatiftir</b>: U-0.4. Delikten biraz küçük bir çaptan başlanır. Kompanzasyon <b>G41</b>'dir.
+2804|Ø32 yuva
+2805|Bir delikten çıkman gerek. İlk hareket hangisi?
+2806|Biraz merkeze, sonra Z+
+2807|Hızlıyla X+
+2808|Hızlıyla Z−
+2809|Deliğin içinde G28 U0 kateri duvara götürür: önce Z'de çıkılır.
+2810|Ø16 çelik kater. En çok yaklaşık ne kadar dışarıda olabilir?
+2811|Çelik gövdeyle çapın 3–4 katı. Fazlasında titrer.
+2812|İç dişler ve kılavuzlar
+2813|İki yol
+2814|Küçük delikler: G97'de G84 ile <b>kılavuz</b>, F hatveye eşit.<br>Büyük delikler: G76 ile <b>iç diş takımı</b>. Dip nominal çaptır: M20 için X20. olur
+2815|Delik Ø8,5. Kılavuz girer, iş mili ters döner, kılavuz çıkar.
+2816|M8×1,25 kılavuzla G84: G99'da hangi F?
+2817|Kılavuz her devirde bir hatve ilerler.
+2818|M30×2 somun için G76: hangi X?
+2819|İçte dışa doğru oyulur: dip nominal çaptır.
+2820|Tezgâhı hazırlamak
+2821|Bağlama, takımlar, iş sırası
+2822|Parçayı bağlamak
+2823|Sert veya yumuşak
+2824|Sert ayaklar
+2827|Ne kadar dışarıda kalabilir
+2828|Alabildiğin kadar çok malzeme tut. <b>Çapın 3 katını</b> geçince punta gerekir: yoksa parça eğilir ve konik çıkar.
+2830|Devir arttıkça ayakların sıkma kuvveti...
+2831|azalır
+2832|artar
+2833|değişmez
+2834|ikiye katlanır
+2835|Merkezkaç kuvveti ayakları dışarı çeker. G50 bunun için de konur.
+2836|İnce bir burç tezgâhta yuvarlak, çıkarınca oval. Neden?
+2837|Fazla sıkma basıncı
+2838|Çok düşük devir
+2839|Çok düşük F
+2840|Yanlış ofset
+2841|Ayaklar onu bozar, sen yuvarlak işlersin, sonra geri döner. Daha az basınç ve saran yumuşak ayaklar.
+2842|Bitmiş bir çaptan ikinci bağlama: ne kullanırsın?
+2843|Ölçüye tornalanmış yumuşak ayaklar
+2844|Sonuna kadar sıkılmış ayaklar
+2845|İz bırakmazlar ve iki tarafı aynı merkezde tutarlar.
+2846|Takımları takmak
+2847|Uç eksende olmalı
+2848|Ucun sivri noktası <b>merkez yüksekliğinde</b> olmalı. Alçaksa alında meme kalır; yüksekse yan yüzey sürtünür.
+2850|Kısa olan rijittir
+2851|Dışarıda kalan boy <b>iki katına</b> çıkınca takım <b>sekiz kat</b> fazla eğilir. Çelik kater: en çok çapının 3 veya 4 katı.
+2852|Sırayla uç değişimi
+2853|Tezgâhı durdurmak
+2854|Vidayı gevşetmek
+2855|Yuvayı temizlemek
+2856|Yeni ucu takmak
+2857|Doğru anahtarla sıkmak
+2858|Parçanın ölçüsünü kontrol etmek
+2859|Ucun altındaki bir talaş onu ilk değmede kırar.
+2860|Program X-1.6 noktasına gittiği hâlde alında merkezde çıkıntı kalıyor. Neye bakarsın?
+2861|Ucun yüksekliğine
+2862|Devre
+2863|Z sıfırına
+2864|X merkezi geçiyor ve çıkıntı kalıyorsa uç eksen yüksekliğinde değildir.
+2865|Delik kateri titriyor. İlk ne denersin?
+2866|Daha kısa bağlamak
+2867|Devri artırmak
+2868|Soğutmayı kesmek
+2869|Daha büyük uç radyusu
+2870|En önemlisi dışarıda kalan boydur. Sonra: daha küçük radyus, daha az devir, biraz daha çok F.
+2871|Önce ne yapılır
+2872|Normal sıra
+2873|Önce içte ve dışta fazlalık alınır. Sonra finişlenir. Kanallar ve dişler en sonda, çaplar ölçüdeyken.
+2875|Alın almak
+2876|Dışı kabalamak
+2877|İçi kabalamak
+2878|Finişlemek
+2879|Diş açmak
+2880|Kesip ayırmak
+2881|Diş bitmiş çapa açılır; kesme her zaman en sondadır.
+2882|Neden finişten önce her şey kabalanır?
+2883|Kaba işleme parçayı ısıtır ve oynatır
+2884|Daha az su harcamak için
+2885|G70 istediği için
+2886|Tek takım kullanmak için
+2887|Hemen finişleyip sonra malzeme alırsan bitmiş çap kayabilir.
+2888|Boşaltma kanallı diş: önce ne yaparsın?
+2889|Kanalı
+2890|Dişi
+2891|Kesmeyi
+2892|Diş takımı kanala çıkmalıdır: kanal önceden orada olmalı.
+2893|Tezgâh başında
+2894|Pano, sıfırlama, ilk parça
+2895|Pano ve modlar
+2896|Her seferinde bir mod
+2903|Parçayı kontrol için iş milini 500 devirde döndürmek istiyorsun. Hangi mod?
+2904|MDI'da G97 S500 M03 yaz ve CYCLE START'a bas.
+2905|Hangi tuş eksenleri durdurur ama iş milini durdurmaz?
+2906|FEED HOLD ile durup bakarsın, sonra CYCLE START ile devam edersin.
+2907|Tezgâhı aç
+2908|Sanal panoda adım adım yap.
+2909|Takımları sıfırlamak
+2910|Z: alına değdir
+2911|1. İş mili döner, el çarkı.<br>2. Parçanın alnına değdir veya alın tornala.<br>3. Z'yi oynatmadan X'te çık.<br>4. OFFSET sayfası, <b>Z0.</b> yaz ve <b>ÖLÇ</b>'e bas.
+2913|X: tornala ve ölç
+2914|1. Çapta kısa bir paso yap.<br>2. X'i oynatmadan Z'de çık ve iş milini durdur.<br>3. Mikrometreyle ölç: örneğin 48,62.<br>4. <b>X48.62</b> yaz ve <b>ÖLÇ</b>'e bas.
+2916|Ø48,62 ölçtün ama X48.26 yazdın. Ne olur?
+2917|Bütün çaplar 0,36 hatalı çıkar
+2918|Sadece boy değişir
+2919|Hata o takımla yapılan her çapta tekrarlanır.
+2920|ÖLÇ'e basmadan önce X neden oynatılmaz?
+2921|Tezgâh o anki konumu kullanır
+2922|Parça bozulur
+2923|Ekran kapanır
+2924|Alışkanlıktan
+2925|Hesap şudur: şimdiki konum eksi yazdığın değer.
+2926|1 numaralı takımı sıfırla
+2927|İlk parça
+2928|Sakince
+2929|1. Programı ekranda simüle et.<br>2. <b>TEK BLOK</b> açık.<br>3. Hızlı %25 veya daha az.<br>4. Her yaklaşmada <b>KALAN MESAFE</b>'ye bak: gördüğünle uyuşmalı.<br>5. Bir el FEED HOLD'da.
+2931|İlk parçayı sıraya koy
+2932|Ekranda simüle etmek
+2933|Tek bloğu açmak
+2934|Hızlıyı düşürmek
+2935|CYCLE START'a basmak
+2936|Önce ölçüler, sonra kontrol, sonra yavaş başlangıç.
+2937|Takım parçaya 5 mm uzakta ve kalan mesafe Z −40 diyor. Ne yaparsın?
+2938|Hemen FEED HOLD
+2939|Hızlıyı artırırım
+2940|Kapıyı kapatırım
+2941|40 mm var ama sende 5 mm yer var: çarpmak üzere. Sıfırlama yanlış.
+2942|Alarmlar ve yeniden başlatma
+2943|Oku, rastgele basma
+2944|Mesaj neredeyse her zaman satırı ve nedeni söyler. EDIT'te düzelt, <b>RESET</b>'e bas, programın başına dön.
+2946|Bir takımdan yeniden başlamak
+2947|Takımın <b>T</b> satırını bul ve oradan başla: devir, ofset ve yaklaşma zaten oradadır. Asla profilin ortasından başlama.
+2948|Finişin ortasında uç kırıldı. Nereden başlarsın?
+2949|T0202 satırından
+2950|Kırıldığı satırdan
+2951|M30'dan
+2952|Profilin içinden
+2953|Takım değişiminden itibaren tezgâh gereken her şeyi geri koyar.
+2954|On hatalı program: zarar veren satırı bul.
+2955|Başla
+2956|Her günkü atölye
+2957|Malzemeler, talaş, bakım
+2958|Malzemeler ve talaş
+2959|Altı aile, altı renk
+2960|Uç kutusunda bir harf ve bir renk bulursun: hangi <b>malzeme</b> için yapıldıklarını söyler. Doğru ailenin ucuyla sorunların yarısı kaybolur.
+2962|Talaş konuşur
+2963|Kısa, <b>virgül</b> gibi: iyi. Uzun, <b>yumak</b> gibi: parçaya sarılır, yüzeyi bozar ve tehlikelidir.<br>Genelde daha çok <b>F</b> veya daha çok <b>derinlik</b> yeter.
+2965|304 paslanmaz tornalayacaksın. Kutuda hangi rengi ararsın?
+2966|Sarı, M
+2967|Mavi, P
+2968|Kırmızı, K
+2969|Yeşil, N
+2970|M paslanmazların ailesidir. Sertleşirler: asla sürtme, F çok düşük olmasın.
+2971|Finişte talaş uzun bir yumak. İlk ne denersin?
+2972|F'yi biraz artırırım
+2973|Soğutmayı keserim
+2974|Derinliği azaltırım
+2975|Daha kalın talaş kırılır. Yetmezse finiş talaş kırıcısı gerekir.
+2976|Malzemeye göre hız
+2977|Her aile için başlangıç değerleri.
+2978|Sorunu bulmak
+2979|Her seferinde bir şey
+2980|<b>Tek bir değeri</b> değiştir, bir parça yap, bak. Üçünü birden değiştirirsen hangisinin işe yaradığını bilemezsin.<br>Sıra: bağlama ve dışarıda kalan boy, uç, sonra devir ve ilerleme.
+2981|Yüzey yırtık ve uçta yapışmış malzeme var. Ne yaparsın?
+2982|Vc'yi yükseltirim
+2983|Vc'yi düşürürüm
+2984|Derinliği artırırım
+2985|Takımı uzatırım
+2986|Bu yığma kenardır: hız düşükken oluşur.
+2987|Uzun bir mil konik çıkıyor: ayaklardan uzakta daha büyük. Neden?
+2988|Esniyor: punta eksik
+2989|İş mili yavaş
+2990|Ofset pozitif
+2991|Parça soğuk
+2992|Parça, az desteklendiği yerde takımdan kaçar.
+2993|Ölçüler her yirmi parçada yüzde bir büyüyor. Ne oluyor?
+2994|Uç aşınıyor
+2995|Makine sıfırı kaybolmuş
+2996|Program yanlış
+2997|Ayaklar gevşek
+2998|Normaldir: toleranstan çıkmadan önce X aşınmasıyla negatif yönde düzeltilir.
+2999|Cepte taşınacak liste.
+3000|Çareleri aç
+3001|Tezgâhın bakımı
+3002|Başlamadan önce
+3008|<b>Refraktometre</b> ile ölçülür: okuma × ürün faktörü = derişim. Genelde %6 ile %8 arası, ama ürünün bilgi formu geçerlidir.<br>Çok zayıf: pas. Çok yoğun: köpük ve tahriş olmuş cilt.
+3010|Refraktometre 4 gösteriyor ve ürün faktörü 1,5. Derişim kaç?
+3011|Sırayla vardiya sonu
+3012|Eksenleri uzaklaştırmak
+3013|İş milini durdurmak
+3014|Talaşı kancayla almak
+3015|Camı ve ayakları temizlemek
+3016|Yolunda gitmeyeni yazmak
+3017|Senden sonra gelen tezgâhın durumunu bilmeli.
+3018|Talaş neden havayla kızaklara doğru üflenmez?
+3019|Sıyırıcıların altına girip kızakları bozar
+3020|Hava tezgâhı ısıtır
+3021|Yağ biter
+3022|Program silinir
+3023|Üstelik gözlere uçar. Kanca, fırça ve soğutma kullanılır.
+3024|Usta seviyesi
+3025|Alt programlar, makrolar, seri
+3026|Alt programlar
+3027|Bir kez yaz, çok kez kullan
+3031|Üç eşit kanal
+3032|M99 ne yapar?
+3033|Çağıran programa döner
+3034|Her şeyi bitirir
+3035|İş milini durdurur
+3036|Kapıyı açar
+3037|Alt program bitince M98'den sonraki satıra dönülür.
+3038|Makro ve değişkenler
+3039|Değişen sayılar
+3043|WHILE ile pasolar
+3044|Ø50'den Ø34'e, her seferinde 4 mm.
+3045|Önce parantez hesaplanır: 46 − 6 = 40.
+3046|Süre ve seri
+3047|Zaman nerede kaybolur
+3048|Paso süresi = <b>boy ÷ (F × devir)</b>.<br>Seride önemli olan: az paso, az takım değişimi, kısa ama güvenli yaklaşmalar.
+3050|100 mm paso, F0.25, 800 devir. Ne kadar sürer?
+3051|30 saniye
+3052|2 dakika
+3053|5 saniye
+3054|80 saniye
+3055|100 ÷ (0,25 × 800) = 0,5 dakika.
+3056|Seriyi ölçüde tutmak
+3057|İlk parçayı, sonra her 5 veya 10 parçada birini ölç. Ölçü sınıra yaklaşınca aşınmayı birkaç yüzde bir düzelt: hurda çıkmadan <b>önce</b>.
+3058|Zor parça
+3059|Tam mil: diş, konik, radyus ve kanal. Ölçü kontrolünden geçerse sen bir programcısın.
+3060|Bitirme sınavı
+3061|Otuz soru, otuz dakika. Geçen belgeyi alır.
+3062|Sınava git
+3063|Aç ve sıfıra gönder
+3064|Kırmızı acil butonunu aç
+3066|REF modunu seç
+3068|X'i makine sıfırına gönder: X+ tuşu
+3069|Z'yi makine sıfırına gönder: Z+ tuşu
+3070|MDI seç
+3072|G97 S500 M03 yaz ve CYCLE START'a bas
+3074|İş milini RESET ile durdur
+3076|MDI'da T0101 çağır ve iş milini çalıştır: T0101 G97 S800 M03, sonra CYCLE START
+3078|HANDLE seç
+3080|El çarkıyla takımı, 1 mm'den fazla kesmeden parçanın alnına (Z) değdir
+3082|Z'yi oynatmadan OFFSET'i aç, Z0. yaz ve ÖLÇ'e bas
+3084|Çapta kısa bir paso yap: X'te 1 veya 2 mm in ve Z'de en az 5 mm ilerle
+3086|X'i oynatmadan Z'de dışarı çık ve iş milini durdur (RESET)
+3088|KUMPAS'a bas ve çapı oku
+3090|OFFSET'te ölçülen çapla X yaz ve ÖLÇ'e bas
+3092|MEM seç
+3094|TEK BLOK'u aç
+3096|Hızlıyı %25 veya altına getir
+3098|CYCLE START'a bas: her seferinde bir satır
+3100|İlk kesmeye kadar devam et ve KALAN MESAFE'ye bak
+3102|Her şey yolunda: TEK BLOK'u kapat ve CYCLE START'a bas
+3104|Programın bitmesini bekle
+3106|Aşınmayı düzelt
+3107|İlk parça zaten yapıldı. KUMPAS'a bas ve bitmiş çapı oku
+3108|Çizim Ø40,00 istiyor. OFFSET'i aç, AŞINMA sekmesi
+3110|1 numaralı takımın X'ine farkı yaz: istenen − ölçülen, ve GİR'e bas
+3112|Yeni parça bağla ve MEM seç
+3114|CYCLE START'a bas
+3115|KUMPAS'a bas: artık ölçüde olmalı
+3117|Bir matkabı sıfırla
+3118|MDI seç: matkabı çağır ve T0505 G97 S400 M03 ile çalıştır, sonra CYCLE START
+3120|Matkap zaten eksende (X0). HANDLE seç
+3121|Z ekseni, ×100 adım: matkabı alına değdir
+3122|Z'yi oynatmadan OFFSET'i aç, 5 numaralı takıma Z0. yaz ve ÖLÇ'e bas
+3123|Matkabı Z'de uzaklaştır ve iş milini RESET ile durdur
+3124|Program ortasından yeniden başla
+3125|Finiş ucu kırıldı ve değiştirdin. Kaba işleme bitmişti. MEM seç
+3126|BURADAN BAŞLA'ya bas ve T0202 satırını seç
+3128|CYCLE START'a bas ve satır satır takımı, devri ve KALAN MESAFE'yi kontrol et
+3129|Her şey yolunda: TEK BLOK'u kapat
+3130|CYCLE START'a bas ve sonunu bekle
+3131|Çırak
+3132|Operatör
+3133|Ayarcı
+3134|Programcı
+3135|Torna ustası
+3501|<b>Ayna</b>: parçayı sıkan ayaklar.<br><b>Taret</b>: takımları taşır ve kendisi değiştirir.<br><b>Punta</b>: uzun parçaları destekler.<br><b>Pano</b>: buradan programlar ve tezgâhı yönetirsin.
+3502|<b>Z</b> parça boyunca gider. <b>Z−</b> aynaya doğru gider, <b>Z+</b> uzaklaşır.<br><b>X</b> merkezden uzaklıktır. <b>X+</b> parçadan uzaklaşır, <b>X−</b> merkeze gider.
+3503|<b>1.</b> İş mili dönerken kapıyı asla açma.<br><b>2.</b> Anahtarı asla aynada bırakma.<br><b>3.</b> Dönen şeylerin yanında eldiven, geniş kol veya yüzük yok.<br><b>4.</b> Talaş kancayla alınır, asla elle değil.<br><b>5.</b> Her zaman gözlük.
+3504|<b>Ø30 ±0,05</b>: parça 29,95 ile 30,05 arasında sağlamdır. Tolerans ne kadar şaşabileceğini söyler.
+3505|<b>Büyük harf</b>: delik (H7). <b>Küçük harf</b>: mil (g6).<br>Harf bandın <b>nerede</b> olduğunu, sayı ne kadar <b>geniş</b> olduğunu söyler: küçüldükçe ölçü daralır.
+3506|<b>G00</b> en yüksek hızla gider: sadece havada.<br><b>G01</b> <b>F</b> hızıyla ilerler: kesen odur.<br>F0.2 parçanın her devrinde 0,2 mm demektir.
+3507|<b>T0101</b>: 1 numaralı ofsetle 1 numaralı takım.<br><b>G97 S1000 M03</b>: sabit 1000 devir, iş mili ileri.<br><b>M08</b>: soğutma açık. <b>M09</b>: kapalı.<br><b>M05</b>: iş mili durur.
+3508|<b>G42</b>: takım profilin sağında. Dış, aynaya doğru.<br><b>G41</b>: takım solda. İç, aynaya doğru.<br><b>G40</b>: kapatır. Parçaya dokunmadan önce hızlı harekette açılır.
+3509|<b>1.</b> Tam milimetreler: verniyerin <b>sıfırından</b> önceki son çizgi.<br><b>2.</b> Verniyerin üsttekiyle <b>çakışan</b> çizgisi: onda birler ve yarımları.<br><b>3.</b> Topla. Burada 24 + 0,35 = <b>24,35</b>.
+3510|Çizginin <b>üstünde</b> milimetreler, <b>altında</b> yarım milimetreler, <b>tamburda</b> yüzde birler.<br>Burada 12 + 0,5 + 0,28 = <b>12,78</b>.
+3511|<b>G71 U2. R1.</b><br>U: paso derinliği, yarıçapta. R: geri çekilme.<br><b>G71 P10 Q20 U0.5 W0.1 F0.25</b><br>P ve Q: profilin ilk ve son satırı. U ve W: finiş payı.
+3512|<b>G75 R0.5</b> geri çekilme.<br><b>G75 X24. Z-29. P2000 Q2500 F0.08</b><br>P: X'te her dalış, mikron. Q: Z'de kayma, mikron, lamadan küçük.
+3513|<b>G83 Z-41. Q8000 F0.18</b><br>Her 8 mm'de çekilir ve talaşı boşaltır. <b>G80</b> çevrimi kapatır.<br>Matkabın konisi: Ø20 için yaklaşık 6 mm fazladır.
+3514|<b>20</b> dış çap, <b>2,5</b> hatvedir: vidanın bir turda ne kadar ilerlediği.<br>Yükseklik (vida): <b>0,6134 × hatve</b> = 1,534 mm.<br>Dip: 20 − 2 × 1,534 = <b>Ø16,933</b>.
+3515|<b>G76 P021060 Q100 R0.03</b><br>P üç çifttir: <b>02</b> son paso, <b>10</b> çıkış (1 hatve), <b>60</b> derece.<br>Q: mikronla en küçük paso. R: son paso.
+3516|<b>G76 X16.933 Z-27. P1534 Q350 F2.5</b><br>X: dip. Z: son. <b>P</b>: mikronla yükseklik. <b>Q</b>: mikronla ilk paso. <b>F</b>: hatve.
+3517|<b>G92 X19.2 Z-20. F1.5</b> tam bir paso yapar. Sonra yeni X'i yazmak yeter: X18.7, X18.4, X18.2, X18.16.
+3518|<b>Sert ayaklar</b>: ham malzeme için, çok sıkı tutar ama iz bırakır.<br><b>Yumuşak ayaklar</b>: tezgâhta parça çapına tornalanır. İz bırakmaz ve parça merkezde döner.
+3519|<b>EDIT</b>: yaz ve düzelt.<br><b>MEM</b>: programı çalıştır.<br><b>MDI</b>: hızlıca bir satır.<br><b>JOG</b>: tuşlarla oynat.<br><b>HANDLE</b>: el çarkıyla oynat.<br><b>REF</b>: makine sıfırına git.
+3520|<b>Seviyeler</b>: kızak ve hidrolik yağı, soğutma.<br><b>Basınçlar</b>: hava ve ayna.<br><b>Isınma</b>: artan devirle 10–15 dakika. Soğuk tezgâh ölçüleri değiştirir.
+3521|<b>M98 P100 L3</b>, O0100 programını üç kez çalıştırır. <b>M99</b> onu kapatır.<br>Artımlı <b>W</b> ölçüleriyle aynı program parçası farklı yerlerde çalışır.
+3522|<b>#1=50.</b> 1 numaralı değişkene 50 koyar. Sonra <b>X#1</b> yaz.<br><b>WHILE[#1GT30.]DO1 ... END1</b> koşul doğru oldukça tekrarlar.<br>GT büyük, LT küçük, EQ eşit, GE ve LE eşitlikle birlikte.
+4001|malzeme
+4002|devir
+4003|eksen
+4004|dışbükey
+4005|içbükey
+4006|merkez
+4007|başlangıç
+4008|varış
+4009|aynaya doğru
+4010|alına doğru
+4011|hatve (adım)
+4012|hızlı
+4013|en büyük
+4014|en küçük
+4015|Ölçülü çizim
+4016|Dışta
+4017|Deliklerde
+4018|#1=46. ve sonra G00 X[#1-6.]. Nereye gider?
+4019|Metrik M
+4020|İnce metrik MF
+4021|Boru G (silindirik)
+4022|Boru R / Rc konik
+4023|Trapez Tr
+4024|ISO 262, kalın hatve. Ön delik = D - P. Ovalama kılavuzu daha büyük delik ister (D - 0,45 P).
+4025|İnce hatve (ISO 262): M10x1 diye yazılır. Ön delik = D - P.
+4026|İnç birleşik diş, kalın hatve. Tireden sonraki sayı inç başına diş sayısıdır.
+4027|İnç birleşik diş, ince hatve.
+4028|İnç birleşik diş, çok ince hatve.
+4029|Amerikan boru dişi, 1:16 konik (1°47'). Çap dişin başındaki çaptır. NPTF aynı ölçülerdedir ama sızdırmazlık macunu istemez. Ön delik konik kılavuz içindir, yaklaşıktır.
+4030|ISO 228, sızdırmaz olmayan silindirik diş. Ön delik yaklaşıktır (D - 1,2 P): kılavuz üreticisinin değeri geçerlidir.
+4031|ISO 7, 1:16 konik: R dış, Rc iç, Rp silindirik iç diştir. Çap ölçme düzlemindedir. Konik kılavuz ön deliği, yaklaşık.
+4032|İnç Whitworth, kalın hatve.
+4033|İnç Whitworth, ince hatve.
+4034|ISO 2904, hareket vidaları. Dip boşluğu hatveyle değişir. Trapez takımla işlenir.
+4035|İnç Amerikan trapezi, hareket vidaları.
+4036|Alman kablo rakoru dişi (standart kaldırıldı, hâlâ yaygın). Dış çap ve inç başına diş.
+4037|eksi
+4038|artı
+4039|(ham Ø{})
+4040|koordinatlar
+4041|Kod
