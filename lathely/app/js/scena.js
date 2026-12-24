@@ -26,7 +26,7 @@
     function mostraAvviso(a) { avv.hidden = false; avv.replaceChildren(h('b', a.msg), h('span', 'Riga ' + (a.riga + 1) + '. ' + (a.aiuto || ''))); }
     function ridisegna(tutto) {
       if (!sim) return; const m = sim.attuale(), p = sim.posizione(); slitta.value = tot ? t0 / tot * 1000 : 0;
-      if (m) { const gi = L.giri(m.st, p.x), fx = m.t === 'r' ? 'RAPIDO' : m.fil ? '<i>P</i>' + +(m.fil.p || m.fil).toFixed(3) : m.st.f ? '<i>F</i>' + +m.st.f.toFixed(3) : ''; quadro.innerHTML = '<span><i>X</i>' + (2 * p.x).toFixed(2) + '</span><span><i>Z</i>' + p.z.toFixed(2) + '</span><span><i>S</i>' + Math.round(gi) + '</span><span>' + fx + '</span>' + (m.ciclo ? '<span class="cic">' + m.ciclo + '</span>' : ''); if (m.riga !== rigaU) { rigaU = m.riga; if (o.riga) o.riga(m.riga, m); } }
+      if (m) { const gi = L.giri(m.st, p.x), fx = m.t === 'r' ? L.t('RAPIDO') : m.fil ? '<i>P</i>' + +(m.fil.p || m.fil).toFixed(3) : m.st.f ? '<i>F</i>' + +m.st.f.toFixed(3) : ''; quadro.innerHTML = '<span><i>X</i>' + (2 * p.x).toFixed(2) + '</span><span><i>Z</i>' + p.z.toFixed(2) + '</span><span><i>S</i>' + Math.round(gi) + '</span><span>' + fx + '</span>' + (m.ciclo ? '<span class="cic">' + m.ciclo + '</span>' : ''); if (m.riga !== rigaU) { rigaU = m.riga; if (o.riga) o.riga(m.riga, m); } }
       if (d3) { const ora = performance.now(); if (tutto || !S.gioca || ora - ultMat > 90) { ultMat = ora; d3.materiale(sim.mat); } d3.utensile(m ? S.opz.utensili[m.st.ut] : null, p); d3.gira(giro); d3.disegna(); } else tela.disegna(scena());
     }
     S.ridisegna = ridisegna;
@@ -34,8 +34,8 @@
       raf = 0; if (morta) return; const dt = Math.min(0.05, (ora - ultimo) / 1000 || 0.016); ultimo = ora; const m = sim && sim.attuale(); if (S.gioca && m && m.st.sp) giro += dt * 14; if (S.gioca) { const m1 = m && m.t === 'e' ? 1 / 3 : 1; vaiA(t0 + dt * Math.max(1, VEL[L.mem.prefs.vel] * m1)); if (t0 >= tot - 1e-9) { S.ferma(); if (o.finito) o.finito(S); } } else if (tela.vivi()) ridisegna();
       if (S.gioca || tela.vivi()) raf = requestAnimationFrame(battito);
     }
-    S.parti = function () { if (!ris || !ris.mov.length) return; if (t0 >= tot - 1e-6) { t0 = 0; S.passato = false; vaiA(0); } avv.hidden = true; S.gioca = true; bPlay.replaceChildren(L.ico('pausa')); bPlay.setAttribute('aria-label', 'Pausa'); ultimo = performance.now(); if (!raf) raf = requestAnimationFrame(battito); };
-    S.ferma = function () { S.gioca = false; taglia = 0; bPlay.replaceChildren(L.ico('play')); bPlay.setAttribute('aria-label', 'Avvia'); };
+    S.parti = function () { if (!ris || !ris.mov.length) return; if (t0 >= tot - 1e-6) { t0 = 0; S.passato = false; vaiA(0); } avv.hidden = true; S.gioca = true; bPlay.replaceChildren(L.ico('pausa')); bPlay.setAttribute('aria-label', L.t('Pausa')); ultimo = performance.now(); if (!raf) raf = requestAnimationFrame(battito); };
+    S.ferma = function () { S.gioca = false; taglia = 0; bPlay.replaceChildren(L.ico('play')); bPlay.setAttribute('aria-label', L.t('Avvia')); };
     S.passo = function () { S.ferma(); if (!ris || !ris.mov.length) return; const r = sim.i < ris.mov.length ? ris.mov[sim.i].riga : -1; let k = sim.i; while (k < ris.mov.length && ris.mov[k].riga === r) k++; avv.hidden = true; vaiA(k >= ris.mov.length ? tot : cum[k] + 1e-6); if (S.urto !== null && sim.allarmi.length) mostraAvviso(sim.allarmi[0]); };
     S.allaRiga = r => { const k = ris.mov.findIndex(m => m.riga === r); if (k >= 0) { S.ferma(); let j = k; while (j + 1 < ris.mov.length && ris.mov[j + 1].riga === r) j++; vaiA(cum[j] + ris.mov[j].dur * 0.999); } };
     S.inizio = () => { S.passato = false; vaiA(0); }; S.fine = () => vaiA(tot); S.posizione = () => t0; S.sim = () => sim;

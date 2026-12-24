@@ -33,5 +33,29 @@
   L.valoriCiclo = c => { const v = {}; c.campi.forEach(k => { v[k[0]] = k[2]; }); return v; };
   /** Righe pronte: con = utensile e giri compresi */
   L.scriviCiclo = function (c, v, con) { let q; try { if (c.campi.some(k => !k[4] && !isFinite(v[k[0]]))) err('Controlla i valori: uno è zero o manca'); q = c.fai(v); } catch (e) { return { err: e.message }; } return Object.assign({ codice: (con ? q.prima : []).concat(q.righe, con ? q.dopo : []).join('\n'), tutto: q.prima.concat(q.righe, q.dopo).join('\n') }, q); };
+
+  /* ---------- attrezzi sul testo del programma ---------- */
+  const fuori = (r, f) => r.split(/(\([^)]*\)?)/).map((p, i) => i % 2 ? p : f(p)).join('');       // non tocca i commenti
+  const RIF = /\b(G\s*7[0-3]\b[^\n]*?)$/i;
+  /** cambia i numeri N con la tabella t e li segue in P e Q dei cicli, GOTO e M99 P */
+  function cambiaN(codice, t) {
+    const n = v => t[+v] !== undefined ? t[+v] : v; let usati = 0;
+    return codice.split('\n').map(r => fuori(r, p => { p = p.replace(/^(\s*\/?\s*)N\s*(\d+)/i, (q, a, v) => { usati++; return a + 'N' + n(v); }); if (RIF.test(p) || /\bM\s*99\b/i.test(p)) p = p.replace(/\b([PQ])\s*(\d+)(?![\d.])/gi, (q, a, v) => t[+v] !== undefined && (/P/i.test(a) || /G\s*7[0-3]/i.test(p)) ? a + n(v) : q); return p.replace(/(GOTO\s*)(\d+)/gi, (q, a, v) => a + n(v)); })).join('\n');
+  }
+  /** Numeri di blocco nuovi: o = {passo, tutti}. Senza tutti si rinumerano solo quelli che ci sono gia */
+  L.rinumera = function (codice, o) {
+    const passo = o.passo || 10, righe = codice.split('\n'), t = {}; let k = 0; const da = [];
+    righe.forEach((r, i) => { const s = r.replace(/\([^)]*\)?/g, '').trim(); if (/^O\s*\d+/i.test(s)) return; const m = /^\/?\s*N\s*(\d+)/i.exec(s); if (m) { k += passo; if (t[+m[1]] === undefined) t[+m[1]] = k; da[i] = k; } else if (o.tutti && s && s !== '%') { k += passo; da[i] = k; } });
+    return cambiaN(codice, t).split('\n').map((r, i) => da[i] && !/^\s*\/?\s*N\s*\d+/i.test(r) ? r.replace(/^(\s*\/?\s*)/, '$1N' + da[i] + ' ') : r).join('\n');
+  };
+  L.togliNumeri = codice => { const usati = new Set(); codice.split('\n').forEach(r => fuori(r, p => { for (const m of p.matchAll(RIF.test(p) || /\bM\s*99\b/i.test(p) ? /(?:\b[PQ]|GOTO)\s*(\d+)/gi : /GOTO\s*(\d+)/gi)) usati.add(+m[1]); return p; })); return codice.split('\n').map(r => r.replace(/^(\s*\/?\s*)N\s*(\d+)\s*/i, (q, a, n) => usati.has(+n) ? q : a)).join('\n'); };
+  L.maiuscolo = codice => codice.split('\n').map(r => fuori(r, p => p.toUpperCase())).join('\n');
+  /** un pezzo di programma da inserire: i suoi N non devono essere gia usati */
+  L.senzaDoppi = function (pezzo, codice) { const c = new Set([...codice.matchAll(/^\s*\/?\s*N\s*(\d+)/gmi)].map(m => +m[1])), t = {}; let n = 0; for (const v of c) n = Math.max(n, v); n = Math.ceil((n + 1) / 10) * 10; for (const m of pezzo.matchAll(/^\s*N\s*(\d+)/gm)) if (c.has(+m[1])) { t[+m[1]] = n; n += 10; } return cambiaN(pezzo, t); };
+  L.trova = function (codice, q) { if (!q) return []; const r = [], a = codice.toLowerCase(), b = q.toLowerCase(); let i = a.indexOf(b); while (i >= 0 && r.length < 5000) { r.push(i); i = a.indexOf(b, i + b.length); } return r; };
+  L.sostituisci = (codice, q, con) => { let s = '', p = 0; for (const i of L.trova(codice, q)) { s += codice.slice(p, i) + con; p = i + q.length; } return s + codice.slice(p); };
+  /** Stelle di una sfida: in quota; senza avvisi; tempo vicino a quello del programma di riferimento */
+  L.stelle = function (allarmi, tempo, rif) { if (allarmi.some(a => a.tipo === 'err')) return 0; return 1 + (allarmi.length ? 0 : 1) + (tempo <= rif * 1.25 ? 1 : 0); };
+  L.tempoRif = p => { const g = L.genera(p), s = L.simula(g.codice, { grezzo: p.grezzo, utensili: g.utensili }); return s.tempo || s.ris && s.ris.tempo; };
   if (nodo) module.exports = L;
 })(typeof window !== 'undefined' ? window : globalThis);

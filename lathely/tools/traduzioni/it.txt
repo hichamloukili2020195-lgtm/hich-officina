@@ -1,0 +1,2276 @@
+16|Memoria piena: non riesco a salvare
+17|Nuovo grado
+20|Hai raggiunto {} punti.
+25|Chiudi
+28|Annulla
+29|Impara
+30|Macchina
+31|Editor
+32|Disegna
+33|Strumenti
+35|Indietro
+42|Salva sul telefono o su chiavetta
+43|Condividi con un'altra app
+49|Giusto
+50|Non ancora
+51|Avanti
+55|Scegli una risposta
+57|Conferma
+58|Scrivi un numero
+59|Risposta
+64|Cancella
+65|Meno
+66|Virgola
+67|Controlla
+72|Poi?
+73|Tocca la prima
+74|Toccale nell'ordine giusto
+76|Piano X Z da toccare
+78|Tocca il disegno
+79|Tocca il punto, poi conferma
+80|Pezzo del giorno
+81|Ogni giorno un pezzo nuovo. Programmalo come vuoi: conta solo il collaudo.
+82|Comincia da G71: ci sono più gradini.
+83|Controlla sul disegno smussi, raggi e filetti prima di scrivere.
+88|Il tuo grado
+90|Giorni di fila
+91|Cerca
+92|Profilo e impostazioni
+94|Riprendi · {}
+95|Comincia da qui
+96|{} schede · circa {} minuti
+98|Corso completato
+99|Ora mettiti alla prova
+100|Sfide e pezzo del giorno
+102|Sfide
+103|{} di {}
+104|Caccia all'errore
+105|Palestra
+106|Esercizi infiniti
+107|Ripasso codici
+108|10 domande
+109|fatto
+110|+{} punti
+111|Esame
+112|superato
+113|30 domande
+122|adesso
+132|Il percorso
+133|{} lezioni su {}
+138|Esci dalla lezione
+143|Apri nell'editor
+145|Finisci
+146|Dopo
+148|Lezione finita
+149|Errori: {}. Sbagliare qui non costa inserti.
+150|Nessun errore.
+152|Percorso
+153|Prossima: {}
+154|Passa alle sfide
+159|In quota · {} righe
+160|Guarda il disegno, scrivi il programma, passa il collaudo.
+162|Oggi
+164|Una riga di ogni programma fa danni. Trovala prima di premere CYCLE START.
+168|Questa riga va bene
+169|Trovato
+171|Prossimo: {}
+172|Finito
+173|Tocca la riga sbagliata.
+175|{} su {}
+176|Li sai tutti.
+177|Quelli sbagliati tornano nel prossimo ripasso.
+178|Ancora
+180|Quale codice serve?
+181|Che cosa fa?
+183|Primo truciolo
+184|Finisci una lezione
+185|In quota
+186|Passa un collaudo
+187|Occhio fino
+188|Trova 5 errori
+189|Filettatore
+190|Fai la vite M20
+191|Mani sul pannello
+192|Completa le guide sulla macchina
+193|Costante
+194|7 giorni di fila
+195|Braccio allenato
+196|Palestra: 90% in 5 temi
+197|Diplomato
+198|Supera l'esame
+199|Corso finito
+200|Tutte le lezioni
+201|Capolavoro
+202|Passa tutte le sfide
+205|Questo file non è una copia di Lathely
+208|{} punti · {} al prossimo grado
+209|{} punti
+211|lezioni
+212|sfide
+213|errori trovati
+214|giorni di fila
+215|Traguardi
+219|Impostazioni
+221|Lingua
+223|Aspetto
+224|Automatico
+225|Chiaro
+226|Scuro
+227|Suoni
+228|No
+229|Vibrazione
+230|Testo
+231|Normale
+232|Grande
+233|Schermo sempre acceso
+234|Copia di sicurezza
+235|Salva
+237|Ripristina
+238|Ricomincia da zero
+239|Azzera
+240|Azzerare tutto?
+241|Si cancellano punti, lezioni, sfide e programmi salvati. Non si può annullare.
+243|Funziona senza rete e non raccoglie dati. Il linguaggio è l'ISO del tornio più diffuso (codici G di tipo A): il manuale della tua macchina ha sempre l'ultima parola. Programmi e dati di taglio sono indicativi: prima di lavorare davvero, simula e prova in blocco singolo.
+245|Lathely {} ·
+247|Licenze
+250|Licenze dei componenti
+251|Esercizi con numeri sempre nuovi. Dieci domande per volta.
+252|Dieci domande miste
+253|Allenati dove serve
+254|Si comincia da: {}
+255|Scegli un tema
+260|nuovo
+261|La percentuale conta le ultime {} risposte: chi si allena la vede salire.
+263|Esci
+264|{} di {} · {}
+265|Serie perfetta.
+266|Quasi. Rifalla e chiudi la serie.
+267|Guarda qui sotto dove sbagli, poi riprova.
+268|Da rivedere
+269|Altri temi
+270|Ancora dieci
+274|Trenta domande su tutto il corso.
+277|Superato: {} su {}
+278|Ultima prova: {} su {}
+279|Puoi rifarlo quando vuoi, l'attestato resta.
+280|Ne servono {}. Allenati in palestra e riprova.
+282|domande
+283|minuti
+284|giuste per passare
+286|Durante l'esame non vedi se hai risposto bene: lo scopri alla fine, domanda per domanda. Calcolatrice e tabelle si possono usare, come in officina.
+287|Attestato
+288|Vai in palestra
+289|Rifai l'esame
+290|Comincia l'esame
+292|Tempo rimasto
+293|Tempo finito
+295|Uscire dall'esame?
+296|Le risposte date fin qui si perdono e la prova non conta.
+298|Esito
+299|{} su {}: superato
+300|{} su {}: non ancora
+303|In {} minuti. Complimenti.
+304|Ne mancano {}. Rivedi queste, poi torna.
+305|Domande sbagliate o senza risposta
+307|Nome e cognome
+308|Nome
+310|Il tuo nome
+311|Il nome resta sul telefono: esce solo se condividi l'immagine.
+312|Salva o condividi
+313|attestato-lathely.png
+314|di programmazione del tornio a controllo numerico
+315|ha superato l'esame finale con {} risposte giuste su {}
+316|coordinate · cicli · filetti · correttori · misure · tolleranze
+317|Prova di allenamento fatta con l'app: non è un titolo di studio né un'abilitazione professionale.
+319|Immagine
+320|Salva sul telefono
+321|Riga vuota
+324|Riga di programma
+325|Programma ISO
+333|A capo
+334|Sinistra
+335|Destra
+336|Su
+337|Giù
+338|Spazio
+343|Lettere
+344|Ripeti
+347|Programma {}
+348|Esempio
+355|{} errori
+356|{} errore
+357|{} avvisi
+358|{} avviso
+359|Nessun errore
+360|Il programma non ha errori. Durata circa {}.
+361|Controllo del programma
+364|Riga {}: {}
+367|Grezzo Ø{}, sporge {} mm
+368|{} · Vc {}
+370|Disegno
+371|Simulazione
+374|Suggerimento
+375|Suggerimenti
+377|Un altro
+378|Mostra una soluzione
+379|Vedere la soluzione?
+380|Il tuo programma resta nella bozza finché non lo sostituisci. Con la soluzione la sfida vale 5 punti.
+381|Mostra
+382|Soluzione: {}
+384|Programmi
+385|Porta sulla macchina
+386|Attrezzi
+388|Righe inserite
+389|Nuovo
+390|Apri un file
+394|{} righe
+395|Duplica {}
+396|{} copia
+397|Elimina {}
+398|Eliminare «{}»?
+399|Il programma si cancella dal telefono.
+400|Elimina
+401|File troppo grande
+402|Grezzo e programma
+404|Diametro grezzo
+405|Foro nel grezzo
+406|Sporgenza
+407|Materiale da sfacciare
+408|Utensili in torretta
+409|Fatto
+414|Cicli
+415|Collauda
+416|{} min {} s
+419|{} meno
+420|{} più
+422|Stelle: {}
+424|Collaudo
+425|Quote giuste, ma il programma ha errori
+426|{} quote fuori
+427|Pezzo buono
+428|Correggi e riprova: il materiale virtuale è gratis
+429|Per la seconda stella: nessun avviso nel programma.
+430|Per la terza stella: durata {}, serve {}.
+433|Quota
+434|Misura
+436|Profilo completo
+437|max {}
+438|manca
+439|Il profilo si scosta di più a Z{}.
+440|Correggo
+441|Altre sfide
+442|Cicli guidati
+443|Scegli la lavorazione, scrivi le misure e le righe si compilano da sole.
+447|Inserisci
+448|Con utensile e giri
+449|Solo le righe del ciclo
+451|Altri cicli
+452|Niente da cambiare
+453|Cerca e sostituisci
+454|Numeri di blocco N
+455|Tutto maiuscolo
+456|Condividi il programma
+457|Sostituisci con
+458|Trovati: {}
+459|Non trovato
+460|Riga {}
+461|Trova
+462|Sostituisci tutti
+463|Sostituiti: {}
+464|P e Q dei cicli e i GOTO seguono i numeri nuovi.
+465|Rinumera solo gli N che ci sono
+466|Numera tutte le righe
+467|Togli i numeri che non servono
+468|Tornitura esterna
+469|Bareno
+470|Gole
+471|Troncatura
+472|Filetti esterni
+473|Filetti interni
+474|Punta elicoidale
+475|Punta da centro
+476|Maschio
+477|Raggio di punta
+478|Angolo dell'inserto
+479|Angolo di registrazione
+480|Larghezza della lama
+481|Diametro
+482|Passo
+483|Foro minimo
+484|Metti gli utensili della tua macchina: simulazione e collaudo usano questi.
+485|Torretta di fabbrica
+486|Usa per i nuovi
+487|I programmi nuovi partono da questa torretta
+488|Utensile T{}
+489|Tipo
+490|Lezione
+491|Strumento
+492|Parola
+493|Rimedio
+494|Sfida
+495|Guida sulla macchina
+496|Ciclo guidato
+497|Niente con queste parole. Prova con una sola.
+498|Lezioni, codici, tabelle, parole, problemi e sfide.
+500|Cerca: filetto, G76, vibra…
+504|Impara a programmare il tornio: lezioni brevi, un simulatore e un pannello su cui provare senza rompere niente.
+505|Da dove parti?
+506|Comincio da zero
+507|Prima lezione: gli assi del tornio
+508|So già qualcosa
+509|Scegli le lezioni o prova una sfida
+510|Voglio programmare
+511|Editor, cicli guidati e simulazione
+512|Perno di prova
+513|Perno in due utensili
+514|Emergenza inserita: gira il fungo rosso
+515|C'è un allarme: leggi e premi RESET
+516|ALLARMI
+517|Prima fai lo zero macchina (REF)
+518|Scrivi una riga
+519|CYCLE START funziona in MEM e in MDI
+520|Programma finito
+521|Stop M00: premi CYCLE START per continuare
+522|Stop M01: premi CYCLE START per continuare
+523|Il programma gira: prima FEED HOLD
+524|Collisione con le ganasce
+525|Controlla sempre la Z prima di scendere in X.
+526|Utensile contro il pezzo fermo
+527|Prima di toccare il pezzo accendi il mandrino.
+528|Passata troppo profonda a mano
+529|Con il volantino togli poco per volta: 1 o 2 mm.
+530|Scrivi X o Z con il valore, per esempio Z0. oppure X48.62
+531|In lavoro c'è T{}: MISURA vale per l'utensile in posizione
+532|{} dell'utensile {} azzerata
+533|Il diametro scritto non torna con la posizione dell'utensile. Misura di nuovo senza muovere X.
+534|Scrivi X o Z con il valore, per esempio X-0.06
+535|L'usura è una correzione fine: massimo 1 mm
+536|{} inserito
+537|Mai misurare con il mandrino in moto: premi RESET
+538|Calibro
+539|Diametri misurati, dalla faccia verso il mandrino.
+541|da Z{} a Z{}
+542|Prima ferma il programma
+543|Pezzo nuovo nelle ganasce
+544|In questo programma non ci sono cambi utensile
+545|Riparti da…
+546|Si riparte sempre dalla riga T: così la macchina rilegge utensile, correttore, giri e avanzamento.
+551|Fatto. Adesso sai farlo anche sulla macchina vera.
+552|Altre guide
+553|Torna alle lezioni
+554|Guide passo passo
+555|Macchina libera
+556|Vista della macchina
+558|Vista 3D
+561|Questo telefono non riesce a mostrare il 3D
+562|Pezzo nuovo
+564|Schermo del controllo
+567|Modo
+570|POSIZIONE
+571|PROGRAMMA
+572|USURA
+573|GEOMETRIA
+574|MESSAGGI
+575|PRONTO
+576|MACCHINA
+577|DISTANZA RIMANENTE
+579|EMERGENZA
+580|Gira il fungo rosso per sbloccare.
+581|Nessun allarme.
+587|Mandrino acceso
+588|Avvia mandrino
+589|Acqua aperta
+590|Acqua
+591|Geometria
+592|Usura
+594|BLOCCO SINGOLO
+595|STOP OPZ.
+596|SALTA BARRA
+598|AVANZAMENTO
+599|RAPIDO
+600|Velocità del tempo
+603|Muovi {}
+608|Velocità JOG
+609|Lento
+610|Medio
+611|Rapido
+612|Asse
+615|Prima X: così l'utensile esce dal pezzo
+616|a zero
+617|da fare
+618|Prima X, poi Z: si esce dal pezzo e poi ci si allontana.
+619|Modifica nell'editor
+620|Carica in memoria
+621|Carica un altro programma
+629|Sblocca emergenza
+630|Emergenza
+632|Volantino
+634|Guide
+638|Il mio pezzo
+639|Cilindro
+640|Cono
+641|Arco
+642|Gola
+643|Perno a gradini
+644|Vite con gola
+645|Testa sferica
+646|Sede cuscinetto
+647|Albero completo
+648|Raccordo forato
+651|Pezzo finito in 3D
+653|Tratti del pezzo
+655|Crea il programma
+656|gola
+659|Aggiungi
+661|Aggiungi un tratto
+663|Un diametro per una lunghezza
+664|Da un diametro a un altro
+665|Raggio convesso o concavo
+666|Scarico per filetto o anello
+667|Filetto
+668|Cilindro filettato con smusso
+670|Aggiungi il primo tratto.
+671|Ø fondo
+672|Ø verso la faccia
+673|Ø verso il mandrino
+674|Lunghezza
+675|Raggio
+676|Forma
+677|Convesso
+678|Concavo
+679|Spigolo iniziale
+680|Vivo
+681|Smusso
+682|Smusso × 45°
+683|Raggio spigolo
+684|Raccordo interno
+685|Tratto {} · {}
+686|Sposta verso la faccia
+687|Sposta verso il mandrino
+688|Elimina il tratto
+689|Serve almeno un tratto
+690|Pezzo
+692|Lung.
+693|Materiale
+694|Ø grezzo
+695|Da sfacciare
+696|Foro
+697|Foro al centro
+698|Ø punta
+699|Profondità
+700|Barenatura, dalla faccia
+701|Aggiungi diametro interno
+702|Fine lavorazione
+703|Tronca dalla barra
+704|Pezzo e grezzo
+705|{} (mio)
+706|Parti da un modello
+707|Pezzo a caso
+709|Annulla l'ultima modifica
+710|Modelli
+713|Lo programmo io
+714|Giri e avanzamento
+715|Vc, giri, mm/min
+716|Rugosità
+717|Ra da F e raggio di punta
+718|Cono e angoli
+719|Angolo, diametri, lunghezza
+720|Smussi e raggi
+721|Punti con e senza raggio di punta
+722|Tempo e potenza
+723|Minuti, kW, truciolo
+724|Peso del pezzo
+725|Barra, tubo, materiale
+726|Filetti
+727|Metrici, gas, UNC, riga G76
+728|Tolleranze ISO
+729|H7, g6, k6 e altre
+730|Codici G e M
+731|Spiegati con esempio
+732|Materiali e velocità
+733|Vc di partenza
+734|Inserti
+735|Leggi la sigla, usure
+736|Problemi e rimedi
+737|Vibrazioni, truciolo, conicità
+738|Coni Morse
+739|Da CM0 a CM6
+740|Glossario
+741|Le parole dell'officina
+744|Controlla i valori
+749|Lavorazione
+750|Sgrossatura
+751|Finitura
+752|Foratura HSS
+753|Filettatura
+754|Avanzamento
+756|Giri massimi
+758|Giri
+759|Velocità di taglio
+762|Vc reale al limite
+763|Nel programma
+764|Ra richiesta
+765|µm
+766|Ra teorica
+767|Rz teorica
+768|F massima per Ra {}
+769|Nella realtà
+770|un poco peggio
+771|vibrazioni, usura
+772|Diametro grande
+773|Diametro piccolo
+774|Angolo per lato
+775|Angolo totale
+776|Conicità
+777|In gradi e primi
+778|Lunghezza inclinata
+779|Smusso 45°
+780|Raggio convesso
+781|Raccordo concavo
+782|Diametro finale
+783|Smusso o raggio
+784|Z dello spigolo
+785|Raccordo troppo piccolo
+786|usa un inserto con raggio minore
+787|Con G42, da
+788|Senza G42, da
+789|Lunghezza passata
+790|Passate
+791|Tempo di taglio
+792|Potenza al mandrino
+793|Forza di taglio
+794|Truciolo
+795|cm³/min
+796|Diametro esterno
+797|Diametro interno
+798|Pezzi
+799|Peso di un pezzo
+800|Peso totale
+801|Barra al metro
+803|Famiglia
+804|Preforo
+805|Fondo vite
+807|Tocca un filetto per la riga G76.
+808|Angolo
+809|Altezza della vite: {} mm. Fondo vite: Ø{}.
+810|Filetto conico: nel ciclo serve anche R con la conicità. Consulta il manuale della macchina.
+811|Serve un utensile con il profilo di questo filetto.
+812|Cerca: M12, 1/2
+815|Accoppiamento
+816|Con gioco
+817|Con interferenza
+818|Incerto
+819|da {} a {} µm
+820|Foro {}  ({} / {} µm)
+821|Albero {}  ({} / {} µm)
+822|Quota da programmare, foro
+823|Quota da programmare, albero
+824|Albero
+828|Funzioni M
+829|Nessun codice con questo nome.
+830|Cerca: gola, G71, filetto
+831|Valori di partenza per inserti in metallo duro rivestito, con refrigerante e presa stabile. La scatola dell'inserto ha sempre ragione.
+832|Vc sgross.
+833|Vc finit.
+834|kc N/mm²
+836|Avanzamenti tipici
+837|F mm/giro
+838|Gola e troncatura
+839|larghezza lama
+840|Foratura Ø5 – Ø12
+841|Foratura Ø13 – Ø25
+842|Barenatura
+843|Scrivi la sigla completa, per esempio CNMG 120408 o DCMT 11T304.
+846|Sigla dell'inserto
+854|Forme
+855|Come si consuma
+856|Rimedio:
+857|Ø base
+858|Per il cono metrico 1:20 l'angolo è 1,4321°. L'angolo per lato è quello da impostare sul carrino o da usare nel cono con X e Z.
+860|Cerca una parola
+864|Calcoli
+865|Tabelle
+866|Simulazione della lavorazione
+867|Vista 3D del pezzo
+872|Avanzamento della simulazione
+873|Avvia
+874|Velocità
+875|Sezione
+877|Torna all'inizio
+878|Riga dopo
+879|Riga {}. {}
+880|Pausa
+881|Sgrossatore 80°
+882|Finitore 35°
+883|Gole 3 mm
+884|Filetti esterni 60°
+885|Punta Ø20
+886|Bareno 80°
+887|Filetti interni 60°
+888|Troncatore 3 mm
+889|Punta Ø8,5
+890|Maschio M10
+891|Finitore 55°
+892|Variabile # non valida
+893|La variabile #{} è vuota
+894|Assegna un valore prima di usarla, per esempio #{}=10.
+895|Manca la parentesi quadra ]
+897|Carattere inatteso «{}»
+898|Manca un numero
+899|Divisione per zero
+902|Virgola al posto del punto
+903|I decimali si scrivono col punto: X50.5
+904|Dopo la virgola va C (smusso) o R (raggio)
+905|Ogni valore vuole la sua lettera: X30. Z-20.
+906|Dopo la lettera {} manca il numero
+907|Se hai usato la lettera O al posto dello zero, correggila.
+908|Arco con R: il punto finale è uguale a quello di partenza
+909|Arco impossibile: il raggio {} è troppo piccolo per unire i due punti
+910|La distanza fra i punti è {} mm: serve un raggio di almeno {}.
+911|La punta arriva dentro il mandrino
+912|Z{} è oltre le ganasce: il pezzo sporge {} mm.
+913|Si lavora con il mandrino fermo
+914|Prima di avanzare in lavoro serve M03 (o M04) con i giri S.
+915|Manca l'avanzamento F
+916|Dopo G01, G02 e G03 la macchina deve sapere a che velocità avanzare: per esempio F0.2.
+917|Nessun utensile chiamato
+918|Prima di lavorare serve T0101 (utensile 1, correttore 1).
+919|Foratura con G96: al centro i giri vanno al massimo
+920|Con punte e maschi si usano i giri fissi: G97 S800 M03.
+921|Avanzamento F{} troppo alto per il raggio di punta {}
+922|Regola pratica: F al massimo metà del raggio di punta, qui circa F{}.
+923|Avanzamento molto alto: F{} mm/giro
+924|In G99 la F è in millimetri per giro. Forse volevi G98 (mm/min)?
+925|Mandrino al contrario (M04)
+926|Punte e maschi destri tagliano solo con M03.
+927|Gli utensili di questa torretta tagliano con M03. M04 serve solo se l'inserto è montato rovesciato.
+928|Lo smusso o il raccordo automatico vuole due rette di seguito
+929|Lo smusso o il raccordo automatico vuole due rette non allineate
+930|Smusso o raccordo più lungo del tratto
+931|Accorcia il valore dopo ,C o ,R.
+932|Non trovo le righe N{} e N{} del profilo
+933|I numeri P e Q del ciclo devono essere uguali alle righe N che aprono e chiudono il profilo.
+934|N{} è scritto due volte nel programma
+935|Il ciclo prende la prima riga N{}: cambia numero all'altra (riga {}).
+936|Il profilo finisce prima di cominciare
+937|P è la prima riga del profilo, Q l'ultima.
+938|Il profilo fra N{} e N{} è vuoto
+939|G{}: manca la profondità di passata
+940|Prima riga: G71 U2. R1.
+941|Prima riga: G72 W1.5 R0.5
+942|G{}: manca la prima riga con la profondità di passata
+943|Prima di questa riga scrivi G71 U2. R1.
+944|Prima di questa riga scrivi G72 W1.5 R0.5
+945|Interno con sovrametallo positivo
+946|Nei fori il sovrametallo in X va scritto negativo (U-0.4), altrimenti la sgrossatura mangia la finitura.
+947|Esterno con sovrametallo negativo
+948|All'esterno il sovrametallo in X è positivo: U0.5.
+949|G71: la prima riga del profilo deve muovere solo X
+950|Scrivi solo la X nella riga N{}, la Z viene dopo.
+951|G72: la prima riga del profilo deve muovere solo Z
+952|Scrivi solo la Z nella riga N{}.
+953|Il profilo torna indietro in X: G71 non lo può sgrossare
+954|G71 semplice vuole diametri sempre crescenti (esterno) o decrescenti (interno). Gole e rientranze si fanno dopo, con un altro utensile.
+955|G73: manca la prima riga (G73 U W R)
+956|G70 vuole P e Q
+957|G70 P10 Q20 finisce il profilo fra N10 e N20.
+958|{}: {} va scritto in micron, senza punto
+959|{} si scrive {}{}.
+960|G{}: manca il passo di rottura truciolo P
+961|G{}: manca il passo di rottura truciolo Q
+962|Senza, l'utensile scende tutto in un colpo.
+963|Filetto con G96: i giri cambiano da una passata all'altra
+964|Per filettare usa G97, giri fissi.
+965|Manca il passo del filetto
+966|Nei cicli di filettatura F è il passo: F1.5.
+967|Filetto troppo corto: l'uscita è lunga {} mm e il tratto solo {}
+968|Parti più lontano dal pezzo o allunga la Z.
+969|G76: manca P nella prima riga
+970|G76 P021060 Q100 R0.05: 02 finiture, 10 uscita, 60 gradi.
+971|G76: manca la prima riga
+972|G76 vuole due righe: la prima con P Q R, la seconda con X Z P Q F.
+973|G76: manca P, l'altezza del filetto
+974|P in micron: per passo 1,5 è circa P920.
+975|G76: manca Q, la prima passata
+976|Q in micron: per esempio Q300.
+977|G76: manca F, il passo del filetto
+978|Stesso asse scritto due volte (X con U, oppure Z con W)
+979|X e Z sono assolute, U e W incrementali: usane una per asse.
+980|G{}: manca la profondità Z
+981|La punta non è al centro
+982|Per forare sul tornio la punta va a X0.
+983|Inversione mandrino
+984|Maschiatura: F{} non segue il passo del maschio ({})
+985|In G99 la F deve essere uguale al passo, altrimenti il maschio si rompe.
+986|In G98 la F è passo × giri: qui F{}.
+987|G84 vuole un maschio
+988|Chiama l'utensile maschio.
+989|Sosta {} s
+990|Dopo #{} serve il segno =
+991|Espressione non chiara dopo #{}
+992|Dopo IF[...] serve GOTO oppure THEN
+993|Dopo WHILE[...] serve DO1
+994|La lettera {} è scritta due volte nella stessa riga
+995|G{} non esiste su questo tornio
+996|Guarda la tabella dei codici G.
+997|M{} dipende dalla macchina: qui non fa niente
+999|{} è scritto senza punto
+1000|Su molte macchine {}{} senza punto vale {} mm. Scrivi sempre {}{}.
+1001|G20 mette la macchina in pollici
+1002|In Lathely si lavora in millimetri: usa G21.
+1003|T{}: in torretta non c'è questo utensile
+1004|Cambio utensile troppo vicino al pezzo
+1005|La torretta gira e può urtare. Prima allontanati: G00 X200. Z100. oppure G28 U0 W0.
+1006|Utensile T{} · {}
+1007|T{}: correttore mancante
+1008|Scrivi T{}{}: prime due cifre utensile, ultime due correttore.
+1009|Utensile {} con correttore {}
+1010|È permesso, ma di solito si usa lo stesso numero per non confondersi.
+1011|Giri massimi {}
+1012|G50 con X e Z sposta lo zero: è un vecchio metodo
+1013|Oggi si usa G54.
+1014|G96 senza S
+1015|In G96 la S è la velocità di taglio in m/min.
+1016|G97 senza S
+1017|Passando ai giri fissi scrivi sempre quanti: G97 S800.
+1018|S{} è oltre il massimo di questa macchina
+1019|Il mandrino si ferma a {} giri al minuto.
+1020|Mandrino in moto senza giri S
+1021|Scrivi per esempio G97 S1000 M03.
+1022|Mandrino in moto
+1023|G96 senza limite di giri
+1024|Vicino al centro i giri salgono al massimo. Metti prima G50 S2500: è una regola di sicurezza.
+1025|Refrigerante acceso
+1026|Due movimenti nella stessa riga: G{} e G{}
+1027|Un ciclo non può stare dentro il profilo
+1028|G04 senza tempo
+1029|G04 X1. ferma un secondo; G04 P1000 lo stesso in millisecondi.
+1030|Sosta di {} secondi
+1031|G04 X e G04 U sono in secondi: G04 X0.5 è mezzo secondo.
+1032|G28 senza assi
+1033|G28 U0 W0 manda X e Z allo zero macchina.
+1034|Arco sbagliato: con I e K il punto finale non sta sul cerchio (differenza {} mm)
+1035|I e K vanno dal punto di partenza al centro: I è in raggio, non in diametro.
+1036|Arco senza raggio
+1037|G02 e G03 vogliono R (raggio) oppure I e K (centro).
+1038|G32 vuole F, il passo
+1039|G92: manca Z, la fine del filetto
+1040|G{} vuole X e Z
+1041|G{} senza coordinate
+1042|Refrigerante spento
+1043|Mandrino fermo
+1044|Stop programmato M00
+1045|Stop opzionale M01
+1046|Fine programma
+1047|Il programma non finisce mai
+1048|Controlla i cicli WHILE, i GOTO e le ripetizioni.
+1049|GOTO {}: non c'è la riga N{}
+1050|Manca END{}
+1051|END{} senza WHILE
+1052|Sottoprogramma O{} non trovato
+1053|Scrivilo sotto M30, comincia con O{} e finisce con M99.
+1054|Troppi sottoprogrammi uno dentro l'altro
+1055|M99 nel programma principale: ricomincia da capo
+1056|Si usa con la barra. Qui ci fermiamo dopo un pezzo.
+1057|M99 P{}: non c'è la riga N{}
+1058|Smusso o raccordo automatico senza il tratto dopo
+1059|Manca M30 alla fine
+1060|M30 chiude il programma, ferma tutto e torna all'inizio.
+1061|Compensazione dal lato sbagliato: G{}
+1062|All'esterno verso il mandrino serve G42.
+1063|All'esterno verso il mandrino serve G41.
+1064|All'esterno verso la faccia serve G42.
+1065|All'esterno verso la faccia serve G41.
+1066|Nei fori verso il mandrino serve G42.
+1067|Nei fori verso il mandrino serve G41.
+1068|Nei fori verso la faccia serve G42.
+1069|Nei fori verso la faccia serve G41.
+1074|Raccordo R{} più piccolo del raggio di punta {}
+1075|Con la compensazione attiva l'utensile non ci entra: usa un inserto con raggio minore.
+1076|Tratto più corto del raggio di punta: con G41 l'utensile taglia troppo
+1077|Tratto più corto del raggio di punta: con G42 l'utensile taglia troppo
+1078|Serve un inserto con raggio più piccolo.
+1079|La Z è troppo vicina al mandrino: il pezzo sporge {} mm.
+1080|Il bareno non entra nel foro
+1081|Il gambo vuole un foro di almeno Ø{}: prima fora più grande.
+1082|La punta lavora fuori dal centro
+1083|Sul tornio punte e maschi stanno a X0.: qui la punta si spezza.
+1084|Collisione: rapido G00 dentro il materiale
+1085|Con G00 ci si muove solo in aria. Per tagliare usa G01 con F.
+1086|Taglio con il mandrino fermo
+1087|Accendi il mandrino prima: G97 S1000 M03.
+1088|Passata troppo profonda: {} mm
+1089|Questo inserto regge circa 2,5 mm di profondità. Dividi in più passate.
+1090|Questo inserto regge circa 5 mm di profondità. Dividi in più passate.
+1091|Un tratto ha lunghezza zero
+1092|Manca un diametro
+1093|Il diametro scende verso il mandrino (tratto {}): usa una gola, oppure gira il pezzo
+1094|Il cilindro vuole un diametro maggiore di zero
+1095|Smusso o raggio più grande dello spallamento (tratto {})
+1096|Smusso e raccordo più lunghi del tratto {}
+1097|Il raccordo interno del tratto {} è più grande dello spallamento
+1098|Il cono si restringe verso il mandrino: gira il pezzo
+1099|L'arco si restringe verso il mandrino
+1100|Raggio troppo piccolo nell'arco: almeno {}
+1101|L'arco esce dalla forma (rientranza): aumenta il raggio
+1102|Il fondo della gola deve essere più piccolo dei diametri vicini
+1103|Il pezzo è vuoto: aggiungi un tratto
+1104|Pezzo troppo grande: al massimo Ø400 e 380 mm di lunghezza
+1105|Il pezzo (Ø{}) non sta nel grezzo Ø{}
+1106|La sporgenza del grezzo è corta: servono almeno {} mm
+1107|La barenatura Ø{} deve essere più grande del foro Ø{}
+1108|I diametri interni devono scendere verso il fondo
+1109|La barenatura è più profonda del foro
+1110|Il foro è troppo grande per il primo diametro
+1111|Faccia Z0
+1112|Fondo gola Ø{}
+1113|Cono a Z{}
+1114|Arco R{} a Z{}
+1115|Smusso {}×45° (tratto {})
+1116|Raggio R{} (tratto {})
+1117|Raccordo R{} (tratto {})
+1118|Lunghezza {}
+1119|Foro Ø{}
+1120|Profondità foro
+1121|Interno Ø{}
+1122|Foro non previsto
+1123|Filetto M{}×{}
+1124|Filetto interno M{}
+1125|Pezzo troncato a {}
+1126|Acciaio C45
+1127|Acciaio legato bonificato
+1128|Acciaio inox
+1129|Ghisa
+1130|Alluminio
+1131|Ottone
+1134|Punta Ø{}
+1136|Maschio M{}
+1140|Gole {} mm
+1143|{} gola
+1144|foro Ø{}×{}
+1145|Interno: {}
+1150|Perno liscio
+1151|Sfaccia a Z0 e porta il diametro a 46 per 30 mm.
+1152|Avvicinati in G00, poi lavora in G01.
+1153|Sfaccia fino a X-1.6: così il raggio di punta non lascia il testimone al centro.
+1154|Per il diametro: G00 X46. Z2. e poi G01 Z-30. F0.2
+1156|Due gradini
+1157|Due diametri e uno spallamento. Attento alla profondità di passata: massimo 5 mm.
+1158|Da Ø50 a Ø40 sono 5 mm di profondità: fai due passate.
+1159|Prima il diametro grande su tutta la lunghezza, poi il piccolo.
+1160|Smussi puliti
+1161|Come prima, con uno smusso 2×45° all'inizio.
+1162|Lo smusso toglie 2 mm per lato: parte da Ø26 (30 − 4) a Z0.
+1163|Arriva a X30. Z-2. in linea retta.
+1164|Senza G42 lo smusso esce piccolo: prova e guarda il collaudo.
+1165|Primo G71
+1166|Tre gradini: qui il ciclo G71 fa risparmiare molte righe.
+1167|G71 U2. R1. e poi G71 P10 Q20 U0.5 W0.1 F0.25
+1168|Fra N10 e N20 descrivi solo il profilo finito.
+1169|Finisci con T0202 e G70 P10 Q20.
+1170|Punta conica
+1171|Un cono da Ø16 a Ø30: la compensazione G42 è obbligatoria per la quota giusta.
+1172|Sul cono il raggio di punta sposta il punto di taglio: usa G42.
+1173|G01 X30. Z-25. fa il cono in un solo movimento.
+1174|Raggi
+1175|Raggio esterno R3 e raccordo interno R4: G03 e G02.
+1176|Verso il mandrino, lo spigolo esterno arrotondato è G03.
+1177|Il raccordo interno è G02.
+1178|Il raccordo finisce a Ø30 + 2×4 = Ø38.
+1179|Mezza sfera Ø30: si parte dal centro.
+1180|La sfera parte da X0 Z0 e finisce a X30. Z-15.
+1181|Il profilo comincia con N10 G00 G42 X0.
+1184|Gola di scarico
+1185|Dopo la finitura, una gola da 4 mm con utensile da 3.
+1186|L'utensile T3 è largo 3 mm: la quota Z è il fianco sinistro.
+1187|Prima passata a Z-28 (−25 −3), seconda a Z-29.
+1188|Puoi usare G75 con Q in micron.
+1189|Vite M20
+1190|Filetto M20×2,5 con gola di scarico. È il pezzo classico dell'esame.
+1191|Altezza del filetto: 0,6134 × 2,5 = 1,534 mm. Fondo: 20 − 3,067 = Ø16,933.
+1192|G97, giri fissi: mai filettare in G96.
+1193|G76 P021060 Q100 R0.03 e poi G76 X16.933 Z-27. P1534 Q350 F2.5
+1194|Bussola forata
+1195|Centro e foro Ø20 profondo 35, poi l'esterno.
+1196|T12 centra, T5 è la punta Ø20.
+1197|La punta ha il cono: per 35 mm utili scendi di altri 6 mm.
+1198|G83 Z-41. Q8000 F0.18 rompe il truciolo.
+1199|Foro, poi barenatura Ø32 e Ø26 con G71 interno.
+1200|All'interno il sovrametallo in X è negativo: U-0.4.
+1201|Si parte da un diametro più piccolo del foro: X19. Z2.
+1202|Dentro si usa G41.
+1203|Tappo da barra
+1204|Lavora e tronca: il pezzo finito cade a 20 mm.
+1205|Il troncatore T8 è largo 3 mm e la quota è il fianco sinistro: Z-23.
+1206|Limita i giri: G50 S1500 prima di troncare.
+1208|Filetto, cono, raccordo e gola: tutto in un programma.
+1209|Ordine: sfacciatura, sgrossatura, finitura, gola, filetto.
+1210|La gola di scarico viene prima del filetto.
+1212|Raccordo idraulico
+1213|Esterno filettato e foro a gradino. Livello maestro.
+1214|Fai tutti gli sgrossi prima delle finiture.
+1215|Il bareno T6 vuole un foro di almeno Ø16.
+1217|Primi pezzi
+1218|Profili
+1219|Officina vera
+1220|Maestro
+1221|Il rapido
+1222|G00 è il rapido: entra nel materiale a 12 metri al minuto. Per tagliare serve G01 con F.
+1223|Senza freno
+1224|G50 S2500  (riga prima)
+1225|G96 fa salire i giri man mano che X scende: al centro vanno al massimo. Prima di G96 ci vuole G50 con il limite.
+1226|Il segno
+1227|Il pezzo sta dalla parte dei meno: Z30. va in aria, lontano dal mandrino.
+1228|Il correttore
+1229|Utensile 2 con le misure dell'utensile 1: la punta non è dove la macchina crede. Risultato: pezzo sbagliato o collisione.
+1230|Convesso o concavo
+1231|Lo spigolo esterno arrotondato è un arco antiorario: G03. Con G02 viene scavato.
+1232|Filetto ballerino
+1233|In G96 i giri cambiano con il diametro e le passate non cadono più nello stesso solco. Si filetta in G97.
+1234|Micron
+1235|In G76 P e Q si scrivono in micron, senza punto: P1534.
+1236|Sovrametallo
+1237|Nei fori il sovrametallo sta dalla parte dei diametri piccoli: U negativo.
+1238|Torretta
+1239|La torretta gira a 2 mm dal pezzo: gli altri utensili sporgono e urtano. Prima di cambiare ci si allontana.
+1240|Centro dell'arco
+1241|I e K vanno dal punto di partenza al centro: il centro è 5 mm verso il mandrino, quindi K-5.
+1242|Controlla i valori: uno è zero o manca
+1244|Sfacciatura
+1245|Pulisce la faccia e crea Z0
+1246|Quota Z finale
+1247|Materiale da togliere
+1248|Profondità di passata
+1250|Troppe passate: aumenta la profondità
+1252|Cilindratura
+1253|Un diametro in più passate, con G90
+1255|Diametro di partenza
+1256|Il diametro finale deve essere più piccolo di quello di partenza
+1257|G90 resta attivo finché non arriva G00 o G01.
+1259|Sgrossatura e finitura
+1260|Fino a tre diametri con G71 e G70
+1261|Primo diametro
+1262|Lunghezza del primo
+1263|Secondo diametro
+1264|Lunghezza del secondo
+1265|Terzo diametro (0 = no)
+1266|Lunghezza del terzo
+1267|Smusso sugli spigoli
+1268|I diametri devono crescere verso il mandrino
+1269|Un diametro è più grande del grezzo
+1270|Lo smusso è troppo grande
+1271|Per coni, raggi e gole usa Disegna: il programma lo scrive da solo.
+1273|Uno o due diametri interni con G71 e G70
+1275|Foro già fatto
+1276|Diametro alla faccia
+1277|Profondità del primo
+1278|Secondo diametro (0 = no)
+1279|Il bareno T6 vuole un foro di almeno 16 mm
+1280|Il diametro deve essere più grande del foro
+1281|Il secondo diametro sta fra il foro e il primo
+1282|Il foro deve essere più profondo dell'ultima quota Z.
+1283|Stretta con G01, larga con G75
+1284|Fondo della gola
+1285|Fianco verso la faccia: distanza
+1286|Larghezza
+1287|Il fondo deve essere più piccolo del diametro esterno
+1288|La gola è più stretta della lama
+1289|La quota Z è il fianco sinistro della lama, quello verso il mandrino.
+1291|Foratura
+1292|Centro e punta con G83
+1293|Diametro della punta
+1294|Profondità utile
+1295|Ogni colpo
+1296|La Z comprende il cono della punta: {} mm in più.
+1298|Maschiatura
+1299|Filetto interno piccolo con G84
+1301|Diametro del filetto
+1302|Il passo è troppo grande per questo diametro
+1303|Preforo Ø{}, più profondo del filetto.
+1305|Filettatura G76
+1306|Vite o madrevite in più passate
+1307|Esterno
+1308|Interno
+1309|Finisce in una gola
+1310|Passate di finitura
+1311|Le passate di finitura vanno da 1 a 9
+1312|L'utensile per interni vuole un foro di almeno 16 mm: per diametri più piccoli usa il maschio
+1313|Il filetto è troppo corto
+1314|Prima il foro a Ø{}.
+1315|Prima il diametro finito a Ø{}, con lo smusso.
+1317|Stacca il pezzo dalla barra
+1318|Diametro della barra
+1319|Lunghezza del pezzo
+1321|Vicino al centro si dimezza F: il pezzo si stacca senza strappare.
+1327|Coordinate
+1328|Punti, Z in catena, U e W
+1330|Tocca il punto X{} Z{}
+1331|Diametro {}, {} mm dentro dalla faccia.
+1332|Diametro {}, sulla faccia.
+1334|Quote in catena dalla faccia: {}, {} e {} mm. A quale Z finisce il terzo tratto?
+1335|{} + {} + {} = {}, col meno perché si va verso il mandrino.
+1336|Sei a X{}. Z{}. e scrivi G01 W{}. A quale Z arrivi?
+1337|{} {} = {}. W si somma alla posizione.
+1338|Sei a X{}. e scrivi G01 U{}. A quale X arrivi?
+1339|U è in diametro: {} + {} = {}.
+1340|Sei a X{}. Z{}. Torna al lavoro: vai in G01 a Z{}. con l'incrementale W.
+1341|Da Z{} a Z{} sono {} mm: W{}
+1343|Diametri e passate
+1344|Profondità sul raggio, numero di passate
+1345|Passi da X{}. a X{} Quanto è profonda la passata?
+1346|({} − {}) ÷ 2 = {} mm per lato.
+1347|Sei a X{}. Vuoi una passata di {} mm per lato. Quale X scrivi?
+1348|Il diametro scende del doppio: {} − {}.
+1349|Da Ø{} a Ø{} con passate da {} mm per lato. Quante passate servono?
+1350|Da togliere: {} mm per lato, divisi {}.
+1351|G71 lascia U{} di sovrametallo. Quanto materiale resta per lato alla finitura?
+1352|U è sul diametro: per lato è la metà.
+1353|Sei a X{}. Quale riga scende di {} mm per lato?
+1354|U è incrementale in diametro: {} mm per lato sono {}.
+1356|Vc, G96, mm al minuto, tempo
+1357|Vc {} m/min, diametro {}. Quanti giri?
+1358|1000 × {} ÷ (3,14 × {}) = {}. Va bene anche arrotondato.
+1359|Il mandrino fa {} giri e il diametro è {}. Quanto è la velocità di taglio?
+1360|F{} in G99 a {} giri. A quanti mm al minuto avanza?
+1361|Passata di {} mm con F{} a {} giri. Quanti secondi dura?
+1362|{} ÷ ({} × {}) = {} minuti, cioè {} secondi.
+1363|In G96 S{} il diametro si dimezza. Che cosa fanno i giri?
+1364|Raddoppiano
+1365|Si dimezzano
+1366|Restano uguali
+1367|Vanno a {}
+1368|La velocità di taglio resta {} m/min: con metà diametro servono giri doppi, fino al limite di G50.
+1370|Smussi, coni e raggi
+1371|Punti di partenza e di arrivo
+1372|Smusso {}×45° su Ø{}. Da quale X parte sulla faccia?
+1373|Sei a X{} Z{} Fai lo smusso {}×45° fino a Ø{} (F già attiva).
+1374|La X arriva al diametro, la Z scende di {}.
+1375|Raccordo interno R{} alla fine di Ø{}. A quale X finisce?
+1376|Allarga di {} per lato: {} + {}.
+1377|Sei a X{} Z0. Arrotonda lo spigolo esterno R{} fino a Ø{}.
+1378|Spigolo esterno, convesso, verso il mandrino: G03.
+1379|Cono da Ø{} a Ø{} lungo {} mm. Quanti gradi per lato?
+1380|Arcotangente di {} ÷ {} = {}°.
+1381|Verso il mandrino, spigolo esterno arrotondato: quale codice?
+1382|Verso il mandrino, raccordo nell'angolo interno: quale codice?
+1383|Convesso: antiorario, G03.
+1384|Concavo: orario, G02.
+1386|Altezza, fondo, preforo, G76
+1387|Che punta usi prima di maschiare {}?
+1388|Diametro − passo: {} − {}. In officina si arrotonda alla punta più vicina.
+1389|Altezza del filetto della vite {}?
+1390|A quale X arriva l'ultima passata della vite {}?
+1391|In G76, che numero scrivi dopo P per l'altezza di {}?
+1392|0,6134 × {} = {} mm, scritto in micron e senza punto.
+1393|Filetto {} con G76: quale F?
+1394|In filettatura F è il passo.
+1395|Filetti passo {} a {} giri. A quanti mm al minuto corre l'asse Z?
+1396|{} × {} = {}. Per questo serve spazio per accelerare.
+1398|Correttori e usura
+1399|Quanto scrivere e con quale segno
+1400|Volevi Ø{} e misuri Ø{}. Che cosa aggiungi nell'usura X?
+1401|Voluto − misurato: {} − {} = {}.
+1402|Foro: volevi Ø{} e misuri Ø{}. Che cosa aggiungi nell'usura X del bareno?
+1403|Stessa regola anche dentro: voluto − misurato = {}. Con X negativo il foro si stringe.
+1404|Nell'usura X c'è già {}. Il pezzo è grande di {}. Quale valore deve risultare?
+1405|{} − {} = {}. La correzione si somma a quella che c'è.
+1406|Lo spallamento doveva essere a {} mm dalla faccia, misuri {}. Che cosa aggiungi nell'usura Z?
+1407|È troppo lontano, cioè troppo verso il mandrino: la Z va spostata in più di {}.
+1408|È troppo vicino alla faccia: la Z va spostata in meno di {}.
+1410|Strumenti di misura
+1411|Leggere calibro e micrometro
+1412|Quanto misura il calibro?
+1413|Interi {}, poi la tacca che coincide: {}.
+1414|Quanto misura il micrometro?
+1415|Sul cilindro {}, sul tamburo {}: totale {}.
+1416|Il comparatore si sposta in tutto di {} in un giro. Di quanto è fuori centro il pezzo?
+1417|La metà dello scarto totale.
+1419|Tolleranze
+1420|Limiti, quota da programmare, pezzo buono
+1421|Quota Ø{} ±{}. Misuri {}. Il pezzo è...
+1422|buono
+1423|fuori quota
+1424|da misurare in Z
+1425|Va bene da {} a {}.
+1426|Ø{} con {} / {}. Quale X programmi?
+1427|Il centro fra {} e {}.
+1428|{} Ø{} con {} / {} micron. Quanto vale il massimo?
+1429|{} Ø{} con {} / {} micron. Quanto vale il minimo?
+1432|{} − {} = {}. Un micron è un millesimo.
+1433|{} + {} = {}. Un micron è un millesimo.
+1435|Ø30 {}: è un foro o un albero?
+1436|Un foro
+1437|Un albero
+1438|Una filettatura
+1439|Maiuscola foro, minuscola albero.
+1441|Leggere il programma
+1442|Che cosa fa questa riga?
+1443|Che cosa fa {}?
+1444|T0{}0{}: che cosa vuol dire?
+1445|Utensile {}0{}
+1446|Utensile {} senza correttore
+1447|{} utensili
+1448|Prime due cifre il posto, ultime due le misure.
+1449|In G75, che cosa vuol dire P{}?
+1450|Colpi da {} mm
+1451|Pausa di {} secondi
+1452|Riga N{}
+1453|Nei cicli G74, G75 e G76 P e Q sono in micron.
+1454|G70 P{} Q{}: che cosa fa?
+1455|Finisce il profilo fra N{} e N{}
+1456|Sgrossa {} passate
+1457|Fora {} mm
+1458|Si ferma {} secondi
+1459|P e Q sono la prima e l'ultima riga del profilo.
+1460|Cono: X e Z insieme in lavoro
+1461|Cilindro: solo Z in lavoro
+1462|Faccia o spallamento: solo X in lavoro
+1463|Spostamento veloce in aria
+1464|Guarda il codice G e quali assi si muovono.
+1466|Trova l'errore
+1467|Quale riga è pericolosa o sbagliata?
+1468|L'utensile è davanti al pezzo. Quale riga lo rompe?
+1469|G00 è il rapido: mai dentro il materiale.
+1470|G00 X{}. Z2.   (grezzo Ø{})
+1471|Quale riga è scritta bene?
+1472|Lettera, numero, punto. La O non è uno zero.
+1473|Che cosa manca prima di G96 S{} M03?
+1474|G50 con i giri massimi
+1475|Al centro i giri salirebbero senza limite.
+1476|G71 in un foro: quale seconda riga è giusta?
+1477|Dentro il sovrametallo sta dalla parte dei diametri piccoli: U negativo.
+1478|Filetto passo {}: quale seconda riga di G76 è giusta?
+1479|P e Q in micron senza punto, Z negativa, F uguale al passo.
+1480|Sei a X{}. Z-20. Quale riga dà allarme?
+1481|Il raggio è troppo piccolo per unire i due punti: {} mm per lato e {} in Z vogliono almeno un raggio di {}.
+1482|Quale chiamata utensile è pericolosa?
+1483|Utensile {} con le misure dell'utensile {}: la punta non è dove la macchina crede.
+1484|Quale quota può portare l'utensile quasi al centro del pezzo?
+1485|Senza punto molte macchine leggono millesimi: X{} diventa {} mm.
+1486|Sei a X52. Z{}. e la riga dopo è T0202. Che cosa manca in mezzo?
+1487|La torretta gira a {} mm dal pezzo: prima ci si allontana.
+1488|Stai per filettare passo {}. Quale riga del mandrino è giusta?
+1489|Giri fissi: le passate devono cadere tutte nello stesso solco.
+1490|verso di te
+1491|X50. → X46.  =  2 mm per lato
+1492|U e W: quanto ti sposti
+1493|su molte macchine
+1494|tratteggiato: in aria  ·  pieno: taglia
+1495|utensile 1, correttore 1
+1496|mille giri fissi
+1497|mandrino avanti
+1498|refrigerante acceso
+1499|mandrino fermo
+1500|oltre il centro: niente testimone
+1501|Vc
+1502|Ø grande: meno giri
+1503|Ø piccolo: più giri
+1504|G50: limite
+1505|X grande
+1506|più F = solchi più alti
+1507|F a metà, rugosità un quarto
+1508|80°, due facce
+1509|raggio 0,8 mm
+1510|raggio di punta
+1511|punta teorica
+1512|in più
+1513|profilo voluto
+1514|G42  fuori
+1515|G41  dentro
+1516|Guarda nel verso della freccia:
+1517|pezzo a sinistra = G42, a destra = G41
+1518|OFFSET / USURA
+1519|I0. K-5.: dalla partenza al centro
+1520|scrivi lo spigolo, la macchina fa il resto
+1521|tu scrivi il profilo,
+1522|la macchina fa le passate
+1523|passate verso il centro
+1524|profilo dal mandrino
+1525|strati paralleli alla forma
+1526|quota Z
+1527|cono ≈ 0,3 × Ø
+1528|X0. sempre
+1529|altezza = 0,6134 × passo
+1530|finiture, uscita, angolo
+1531|passata minima 0,1 mm
+1532|ultima passata
+1533|fondo e fine del filetto
+1534|altezza, prima passata
+1535|il passo
+1536|ogni riga una passata
+1537|PASSA
+1538|si avvita tutto
+1539|NON PASSA
+1540|massimo 2 giri
+1541|per uscire: prima X verso il centro, poi Z+
+1542|G84: F = passo
+1543|X48.62  MISURA
+1544|SINGOLO
+1545|una riga per volta
+1546|RAPIDO 25%
+1547|hai tempo di fermarti
+1548|DIST. RIM.
+1549|torna con quello che vedi?
+1550|il dito è già lì
+1551|ALLARME  riga N120
+1552|ARCO: IL PUNTO FINALE
+1553|NON STA SUL CERCHIO
+1554|metti 50 nella variabile 1
+1555|vale X50.
+1556|vale X46.
+1557|END1
+1558|torna a WHILE
+1559|100 ÷ (0,25 × 800) = 0,5 min
+1560|lunghezza ÷ (F × giri)
+1561|sotto l'asse: sezione, si vede il foro
+1562|in catena
+1563|dallo zero
+1564|30,05 massimo
+1565|29,95 minimo
+1566|Ø30 ±0,05: buono in tutta la fascia
+1567|Foro: maiuscola
+1568|Albero: minuscola
+1569|fra le due fasce c'è sempre un poco di gioco
+1570|programma qui
+1571|margine uguale sopra e sotto
+1572|3,2 tornitura normale
+1573|1,6 finitura  ·  0,8 finitura fine
+1574|che cosa: oscillazione
+1575|quanto: 0,02
+1576|rispetto a: superficie A
+1577|il riquadro si legge da sinistra a destra
+1578|gira a mano e guarda la lancetta
+1579|P: deve entrare
+1580|NP: non deve
+1581|se entra anche NP il foro è troppo grande
+1582|dure: tre linee
+1583|tenere: tutta la superficie
+1584|più di 3 volte il diametro: contropunta
+1585|senza, il pezzo si piega
+1586|punta sull'asse
+1587|alta: struscia
+1588|bassa: testimone e scheggiature
+1589|Faccia
+1590|Sgrossatura esterna
+1591|Centro e foro
+1592|Sgrossatura interna
+1593|Finiture
+1594|Acciai
+1595|Inox
+1596|Ghise
+1597|Alluminio, ottone
+1598|Titanio, superleghe
+1599|Temprati
+1600|a virgola: bene
+1601|cade da solo
+1602|a matassa: pericolo
+1603|più F o più profondità
+1604|rifrattometro: lettura × fattore
+1605|Sì
+2001|Va al punto alla massima velocità. Solo in aria, mai nel materiale.
+2002|Movimento
+2003|Lavoro in linea retta
+2004|Va al punto in linea retta alla velocità F. È il movimento che taglia.
+2005|Arco orario
+2006|Arco in senso orario, con R (raggio) oppure I e K (centro). Verso il mandrino fa i raccordi interni, concavi.
+2007|Arco antiorario
+2008|Arco in senso antiorario. Verso il mandrino arrotonda gli spigoli esterni, convessi.
+2009|Sosta
+2010|Ferma gli assi per un tempo: X o U in secondi, P in millisecondi. Serve sul fondo delle gole.
+2011|Filetto, una passata
+2012|Movimento con passo F legato ai giri. Una riga fa una sola passata.
+2013|Pollici
+2014|Misure in pollici. Da noi quasi mai.
+2015|Millimetri
+2016|Misure in millimetri. Si mette all'inizio.
+2017|Zero macchina
+2018|Manda gli assi al punto di riferimento. Con U0 W0 ci va diritto.
+2019|Annulla compensazione
+2020|Spegne G41 e G42. Va messo all'inizio e dopo la finitura.
+2021|Compensazione a sinistra
+2022|L'utensile sta a sinistra del profilo, guardando nel verso di avanzamento. Si usa nei fori, verso il mandrino.
+2023|Compensazione a destra
+2024|L'utensile sta a destra del profilo. Si usa all'esterno, verso il mandrino.
+2025|Limite dei giri
+2026|Con S fissa i giri massimi. Obbligatorio per sicurezza prima di G96.
+2027|Mandrino
+2028|Coordinate macchina
+2029|Le quote di questa riga partono dallo zero macchina, non dal pezzo.
+2030|Zero pezzo
+2031|Sceglie l'origine del pezzo. Ce ne sono sei: da G54 a G59.
+2032|Ripassa il profilo da P a Q senza sovrametallo, con le F scritte nel profilo.
+2033|Sgrossatura lungo Z
+2034|Toglie materiale a passate parallele all'asse, poi lascia il sovrametallo. Due righe.
+2035|Sgrossatura frontale
+2036|Come G71 ma le passate vanno verso il centro. Per pezzi larghi e corti. Il profilo si scrive dal mandrino verso la faccia.
+2037|Sgrossatura parallela al profilo
+2038|Ripete il profilo avvicinandosi. Per pezzi fusi o stampati, che hanno già la forma.
+2039|Foratura o gola frontale
+2040|Avanza in Z e si ritira ogni Q micron per rompere il truciolo.
+2041|Scende in X a colpi di P micron e si sposta in Z di Q micron.
+2042|Filettatura in più passate
+2043|Fa tutto il filetto con due righe, con passate sempre più leggere.
+2044|Fine ciclo di foratura
+2045|Spegne G83, G84 e G85.
+2046|Fori
+2047|Foratura profonda
+2048|Fora al centro e si ritira ogni Q micron per scaricare il truciolo.
+2049|Entra col maschio, inverte il mandrino ed esce. F è il passo.
+2050|Alesatura
+2051|Entra ed esce in lavoro.
+2052|Cilindratura semplice
+2053|Un rettangolo: scende in X, lavora in Z, esce e torna. Ogni nuova X è una passata.
+2054|Filetto, una passata per riga
+2055|Come G90 ma filetta. Ogni riga nuova con X è una passata. F è il passo.
+2056|Sfacciatura semplice
+2057|Un rettangolo con la passata verso il centro.
+2058|Velocità di taglio costante
+2059|S è in m/min: i giri cambiano da soli con il diametro.
+2060|Giri fissi
+2061|S è in giri al minuto. Per fori e filetti.
+2062|Avanzamento al minuto
+2063|F è in mm/min.
+2064|Avanzamento al giro
+2065|F è in mm/giro: è il normale sul tornio.
+2066|Stop programmato
+2067|La macchina si ferma. Riparte con CYCLE START. Per misurare o girare il pezzo.
+2068|Stop opzionale
+2069|Si ferma solo se è acceso il tasto OPT STOP.
+2070|Come M30, ma su alcune macchine non riavvolge.
+2071|Mandrino avanti
+2072|Orario, guardando dal mandrino verso il pezzo. È il verso di quasi tutte le lavorazioni.
+2073|Mandrino indietro
+2074|Antiorario. Si usa se l'inserto è montato rovesciato: guarda sempre la tua torretta.
+2075|Ferma la rotazione.
+2076|Apre il liquido.
+2077|Chiude il liquido.
+2078|Chiudi autocentrante
+2079|Dipende dalla macchina. Su molte è M10 o M68.
+2080|Apri autocentrante
+2081|Dipende dalla macchina. Su molte è M11 o M69.
+2082|Fine e riavvolgi
+2083|Ferma tutto e torna alla prima riga.
+2084|Chiama sottoprogramma
+2085|M98 P100 lancia O0100. Con L si ripete.
+2086|Ritorno
+2087|Chiude il sottoprogramma e torna a chi l'ha chiamato. Con P torna alla riga N indicata.
+2088|riga saltata se è acceso BLOCK SKIP
+2089|inizio o fine del file
+2090|nome del programma
+2091|commento: la macchina non lo legge
+2092|MACRO
+2093|ripete le righe fino a END finché la condizione è vera
+2094|salta solo se la condizione è vera
+2095|salta alla riga N indicata
+2096|chiude il ciclo WHILE
+2097|mette un valore in una variabile
+2098|usa il valore di una variabile
+2099|numero di riga
+2100|zero pezzo numero {}
+2101|codice sconosciuto
+2102|dipende dalla macchina
+2103|utensile {}, correttore {}
+2104|utensile {}: manca il correttore
+2106|giri massimi {}
+2107|velocità di taglio {} m/min
+2108|{} giri al minuto
+2109|passo {} mm
+2110|avanzamento {} mm/min: passo × giri
+2111|avanzamento: è il passo, {} mm
+2112|avanzamento {} mm/min
+2113|avanzamento {} mm/giro
+2114|{} secondi
+2115|diametro di fondo {}
+2116|diametro {}
+2117|sulla faccia del pezzo
+2118|{} mm dentro, verso il mandrino
+2119|{} mm fuori dal pezzo
+2120|{} mm di profondità per passata (sul raggio)
+2121|{} mm da togliere in X (sul raggio)
+2122|sovrametallo {} sul diametro
+2123|X scende di {} (diametro)
+2124|X sale di {} (diametro)
+2127|{} mm di profondità per passata
+2128|{} mm da togliere in Z
+2129|sovrametallo {} sulla faccia
+2130|Z si sposta di {}, verso il mandrino
+2131|Z si sposta di {}, verso di te
+2134|stacco {} mm
+2135|{} passate
+2136|conicità: differenza di raggio fra inizio e fine {}
+2137|ultima passata di {} mm
+2138|distanza di avvicinamento {}
+2139|raggio {} mm
+2140|centro dell'arco: {} in X, sul raggio
+2141|centro dell'arco: {} in Z
+2142|programma da chiamare: O{}
+2143|torna alla riga N{}
+2144|il profilo comincia a N{}
+2145|ogni colpo {} mm
+2146|altezza del filetto {} mm
+2147|{} passate di finitura, uscita {} passi, angolo {}°
+2148|il profilo finisce a N{}
+2149|prima passata {} mm
+2150|passata minima {} mm
+2151|{} volte
+2152|smusso automatico {}×45°
+2153|raccordo automatico R{}
+2154|valore {}
+2155|(manca il punto!)
+2156|Rombo 80°
+2157|Sgrossatura e spallamenti a 90°: il più usato
+2158|Rombo 55°
+2159|Profili e finitura
+2160|Rombo 35°
+2161|Finitura di profili stretti, delicato
+2162|Trigono 80°
+2163|Come il C ma con sei taglienti
+2164|Triangolo 60°
+2165|Tre spigoli per lato, uso generale
+2166|Quadrato 90°
+2167|Robusto, per sfacciare e smussare
+2168|Tondo
+2169|Il più robusto, per materiali difficili
+2170|0°, negativo: due facce utili
+2171|7°, positivo: taglio leggero
+2172|11°, positivo: per interni
+2173|5°, positivo
+2174|20°, molto positivo
+2175|Media: il normale
+2176|Stretta: rettificato
+2177|Larga
+2178|Foro e rompitruciolo su due facce
+2179|Foro e rompitruciolo su una faccia
+2180|Foro, senza rompitruciolo
+2181|Foro svasato per vite, una faccia
+2182|Foro svasato per vite, senza rompitruciolo
+2183|Spoglia
+2184|Tolleranza
+2185|Fissaggio
+2186|Lunghezza tagliente
+2187|circa {} mm
+2188|Spessore
+2189|Usura sul fianco
+2190|Normale: il tagliente si consuma piano.
+2191|Se è troppo rapida: abbassa Vc, o usa un grado più duro.
+2192|Craterizzazione
+2193|Una buca sulla faccia, dove striscia il truciolo.
+2194|Abbassa Vc e F, più refrigerante, inserto più positivo.
+2195|Tagliente di riporto
+2196|Materiale incollato sulla punta. Superficie strappata.
+2197|Alza Vc, usa refrigerante e un inserto più affilato.
+2198|Scheggiatura
+2199|Piccole rotture del tagliente.
+2200|Controlla vibrazioni e sporgenza; grado più tenace; F più bassa in entrata.
+2201|Deformazione
+2202|La punta si schiaccia per il calore.
+2203|Abbassa Vc e F, grado più duro.
+2204|Rottura
+2205|L'inserto si spacca.
+2206|Passata o F troppo alte: riduci, usa inserto più robusto e raggio più grande.
+2207|Intaglio
+2208|Una tacca alla profondità di passata.
+2209|Cambia la profondità fra una passata e l'altra, inserto con meno angolo di attacco.
+2210|Vibrazioni e fischio
+2211|Accorcia la sporgenza dell'utensile e del pezzo
+2212|Abbassa i giri del 20 %
+2213|Raggio di punta più piccolo
+2214|Aumenta F: troppo piano fa vibrare
+2215|Usa la contropunta se L è più di 3 volte il diametro
+2216|Truciolo lungo
+2217|Aumenta F
+2218|Aumenta la profondità di passata
+2219|Rompitruciolo adatto alla finitura o alla sgrossatura
+2220|Dirigi bene il refrigerante
+2221|Superficie brutta
+2222|Riduci F o aumenta il raggio di punta
+2223|Alza Vc
+2224|Inserto nuovo
+2225|Controlla la compensazione e l'altezza di centro
+2226|Testimone al centro
+2227|Sfaccia fino a X-1.6 (il doppio del raggio di punta)
+2228|Controlla l'altezza dell'utensile: deve essere al centro
+2229|Diametro conico
+2230|Il pezzo flette: contropunta o passata di finitura più leggera
+2231|Controlla l'allineamento della contropunta
+2232|Pezzo corto: controlla le ganasce
+2233|Diametro che cambia nella serie
+2234|Usura: correggi il correttore di pochi centesimi
+2235|Macchina fredda: riscaldala 15 minuti
+2236|Pulisci ganasce e battuta
+2237|Bava
+2238|Inserto più affilato
+2239|Aggiungi uno smusso prima della fine
+2240|Cambia verso di uscita
+2242|Il mandrino a tre ganasce che stringe il pezzo e lo tiene al centro.
+2243|Quanto si muove l'utensile a ogni giro (mm/giro): la F.
+2244|Azzeramento
+2245|Dire alla macchina dove sta il pezzo e dove finisce ogni utensile.
+2246|Utensile lungo per lavorare dentro un foro.
+2247|Blocco singolo
+2248|La macchina esegue una riga alla volta. Si usa sempre per il primo pezzo.
+2249|Compensazione
+2250|G41 e G42: la macchina tiene conto del raggio di punta.
+2252|Sostiene l'altra estremità dei pezzi lunghi.
+2253|Correttore
+2254|Le misure di ogni utensile salvate in macchina.
+2255|DRO
+2256|Il quadro con le quote degli assi.
+2258|Ganasce che si torniscono su misura, per stringere senza segnare e in centro.
+2259|Cava dove finisce il filetto: l'utensile esce senza urtare.
+2260|Inserto
+2261|La placchetta di metallo duro che taglia.
+2262|Modo per scrivere ed eseguire una riga subito, senza programma.
+2263|Modale
+2264|Un codice che resta attivo finché non ne arriva un altro dello stesso gruppo.
+2265|Override
+2266|La manopola che rallenta o accelera avanzamento, rapido e giri.
+2267|Passata
+2268|Ogni volta che l'utensile toglie materiale.
+2269|La distanza fra due creste del filetto.
+2270|Quota incrementale
+2271|Uno spostamento dal punto dove sei: U e W.
+2272|L'arrotondamento dell'inserto: 0,4, 0,8 o 1,2 mm.
+2273|Rugosità Ra
+2274|Quanto è ruvida la superficie, in millesimi di millimetro (µm).
+2275|Lavorare la faccia del pezzo verso il centro.
+2276|Il materiale lasciato per la finitura.
+2277|Spallamento
+2278|Il gradino fra due diametri.
+2279|Testimone
+2280|Il codolino che resta al centro della faccia se non si passa oltre X0.
+2281|Il disco che porta gli utensili e li cambia.
+2282|Staccare il pezzo dalla barra.
+2283|La correzione fine del correttore, in centesimi.
+2284|La velocità con cui il materiale passa sull'utensile, in m/min: Vc.
+2285|Il punto fisso della macchina, dato dal costruttore.
+2286|L'origine delle quote del programma: di solito al centro della faccia.
+2287|Acciaio dolce (S235, C15)
+2288|Bonificato (42CrMo4)
+2289|Automatico (11SMnPb37)
+2290|Inox 304
+2291|Inox 316
+2293|Ghisa grigia
+2294|Ghisa sferoidale
+2295|Alluminio 6082
+2296|Ottone CuZn39Pb3
+2297|Bronzo
+2298|Titanio Ti6Al4V
+2299|Plastica (POM)
+2304|La macchina
+2305|Parti, assi e sicurezza
+2306|Com'è fatto un tornio CNC
+2307|Il pezzo gira, l'utensile si muove
+2308|Sul tornio il <b>mandrino</b> fa girare il pezzo. L'utensile sta sulla <b>torretta</b> e si muove su due assi. Dove tocca, toglie materiale.
+2310|Le parti da conoscere
+2314|Pannello
+2315|Che cosa gira durante la tornitura?
+2316|Il pezzo
+2317|L'utensile
+2318|La torretta
+2319|La contropunta
+2320|Il pezzo gira nel mandrino. Sulla fresatrice è il contrario: gira l'utensile.
+2321|Un pezzo è lungo 200 mm e ha diametro 25. Che cosa serve?
+2322|Più refrigerante
+2323|Ganasce più strette
+2324|Niente
+2325|Quando la sporgenza supera circa 3 volte il diametro il pezzo flette: ci vuole la contropunta.
+2326|I due assi: X e Z
+2327|Z è l'asse del pezzo
+2334|L'utensile deve andare verso il mandrino. Quale direzione è?
+2335|Verso il mandrino è sempre Z meno. Se sbagli il segno, urti.
+2336|Vuoi allontanarti in sicurezza dal pezzo. Quale asse muovi per primo?
+2337|X+, poi Z+
+2338|Z−, poi X+
+2339|X−, poi Z+
+2340|È uguale
+2341|Prima esci dal diametro (X+), poi ti allontani dalla faccia (Z+). Nei fori è il contrario: prima Z+, poi X.
+2342|Se la torretta sta sotto o davanti
+2343|Su alcuni torni l'utensile sta dalla parte dell'operatore. I programmi restano uguali: X+ è sempre <b>via dal centro</b>, e anche G02, G03, G41 e G42 non cambiano. Cambia solo da che parte guardi.
+2344|Sicurezza prima di tutto
+2345|Le regole che salvano le mani
+2351|Il fungo rosso
+2352|L'<b>emergenza</b> ferma tutto subito. Prima di premere CYCLE START, sappi dov'è e tieni la mano vicina al <b>FEED HOLD</b>.
+2353|Il truciolo si è avvolto attorno al pezzo. Che cosa fai?
+2354|Fermo il mandrino e uso il gancio
+2355|Lo tiro via con la mano guantata
+2356|Soffio con l'aria mentre gira
+2357|Aumento i giri
+2358|Il truciolo taglia come un rasoio e può trascinare la mano. Prima si ferma, poi si usa il gancio.
+2359|A cosa serve G50 S2500?
+2360|A limitare i giri del mandrino
+2361|A fare 50 giri
+2362|A fermare la macchina
+2363|A cambiare utensile
+2364|Un pezzo pesante o preso corto può volare via se gira troppo veloce. Il limite si mette sempre.
+2365|Le coordinate
+2366|Zero pezzo, diametri, incrementali
+2367|Lo zero pezzo
+2368|Da dove si misura
+2369|Tutte le quote partono da un punto: lo <b>zero pezzo</b>. Di solito sta al centro della faccia: <b>X0 Z0</b>.<br>Il pezzo sta tutto dalla parte di <b>Z−</b>.
+2371|Tocca lo zero pezzo: X0 Z0
+2372|Centro della faccia: X0 perché è sull'asse, Z0 perché è sulla faccia.
+2373|Tocca il punto X30 Z0
+2374|Sulla faccia, a diametro 30.
+2375|Un gradino è a 25 mm dalla faccia. Quale Z scrivi?
+2376|Dentro il pezzo, verso il mandrino, la Z è negativa.
+2377|X è il diametro
+2378|Leggi il disegno e scrivi
+2379|Sul tornio la X si programma in <b>diametro</b>. Se il disegno dice Ø40, scrivi <b>X40.</b> Non serve dividere per due.
+2381|Attento ai conti
+2382|Passando da X50. a X46. il diametro cala di 4 mm, ma l'utensile taglia <b>2 mm per lato</b>: è la profondità di passata.
+2383|Tocca il punto X40 Z-20
+2384|Diametro 40, a 20 mm dalla faccia.
+2385|Tocca il punto X20 Z-35
+2386|Più vicino al centro e più vicino al mandrino.
+2387|Passi da X60. a X54. Quanto è profonda la passata?
+2388|(60 − 54) ÷ 2 = 3 mm sul raggio.
+2389|Assolute e incrementali
+2390|X e Z: dove andare
+2391|Con <b>X</b> e <b>Z</b> scrivi il punto di arrivo misurato dallo zero.<br>Con <b>U</b> e <b>W</b> scrivi di quanto spostarti da dove sei. U è in diametro.
+2393|Sei a X40. Z-10. e scrivi G01 W-15. Dove arrivi?
+2394|W si somma: −10 − 15 = −25. La X non cambia.
+2395|Sei a X30. Quale riga allarga di 2 mm per lato?
+2396|U è in diametro: 2 mm per lato sono 4 in diametro.
+2397|Sei a X50. Z2. Vai in rapido a X50. Z-30. usando l'incrementale.
+2398|Da Z2 a Z−30 sono 32 mm: W-32.
+2399|Il punto decimale
+2400|X50 oppure X50. ?
+2401|Su molte macchine un numero <b>senza punto</b> è in millesimi: X50 diventa 0,050 mm. L'utensile va dritto al centro del pezzo.<br>La regola: <b>scrivi sempre il punto</b>.
+2403|La lettera, poi il numero con il punto. La virgola non è valida.
+2404|E i valori P e Q dei cicli G74, G75 e G76?
+2405|In micron, senza punto
+2406|In millimetri, con il punto
+2407|In pollici
+2408|In gradi
+2409|Eccezione importante: P2000 vuol dire 2 mm.
+2410|Leggere il disegno
+2411|Quote, tolleranze, simboli
+2412|Viste e quote
+2413|Di solito basta una vista
+2414|Un pezzo tornito è rotondo: il segno <b>Ø</b> lo dice già. La linea a tratto e punto è l'<b>asse</b>.<br>La parte rigata è in <b>sezione</b>: il pezzo è come tagliato, e si vede l'interno.
+2416|Da dove parte la quota
+2417|Se le lunghezze partono tutte dalla faccia, sono già le tue Z.<br>Se sono <b>in catena</b>, una dopo l'altra, vanno sommate: 20 + 12 = <b>Z-32.</b>
+2419|Dalla faccia ci sono tre tratti in catena: 18, 12 e 25 mm. A quale Z finisce il terzo?
+2420|18 + 12 + 25 = 55, col segno meno perché si va verso il mandrino.
+2421|Sul disegno c'è scritto 2×45°. Che cosa vuol dire?
+2422|Smusso: 2 mm in Z e 2 mm per lato in X
+2423|Due smussi da 45 mm
+2424|Cono lungo 45 mm
+2425|Raggio 2
+2426|Con lo smusso 2×45° il diametro sulla faccia è 4 mm più piccolo.
+2427|Dentro uno spallamento trovi R2. Che cosa è?
+2428|Un raccordo di raggio 2 mm
+2429|La rugosità
+2430|Una ripetizione
+2431|Un foro da 2
+2432|Nell'angolo interno si fa con G02, oppure con ,R2.
+2433|Le tolleranze
+2434|Nessun pezzo è perfetto
+2436|Lettera e numero
+2446|Mira al centro
+2447|Ø40 con <b>0 / −0,05</b>: se programmi X40. basta un centesimo per fare uno scarto.<br>Programma il centro della fascia: <b>X39.975</b>.
+2449|Ø25 con −0,02 / −0,06. Quale diametro programmi?
+2450|Massimo 24,98, minimo 24,94: il centro è 24,96.
+2451|Foro Ø30 H7: da 30,000 a 30,021. Misuri 30,030. Che cosa hai?
+2452|Uno scarto: il foro è troppo grande
+2453|Un pezzo buono
+2454|Un pezzo da ripassare
+2455|Un errore di Z
+2456|Un foro piccolo si può ancora allargare. Uno grande no: per questo ci si avvicina poco per volta.
+2457|Calcola le tolleranze
+2458|Scrivi il diametro e scegli la lettera: hai massimo, minimo e quota da programmare.
+2459|Apri la tabella
+2460|Rugosità e riquadri
+2461|Quanto liscio, quanto dritto
+2462|Il segno a <b>V</b> con <b>Ra</b> dice quanto deve essere liscia la superficie.<br>Il <b>riquadro</b> dice quanto deve essere precisa la forma, rispetto a una superficie di riferimento (A).
+2464|Quale superficie è più liscia?
+2465|Ra 0,8
+2466|Ra 1,6
+2467|Ra 3,2
+2468|Ra 6,3
+2469|Il numero più piccolo. Con Ra 0,8 servono F bassa, inserto buono e Vc giusta.
+2470|Oscillazione 0,02 rispetto ad A: come la ottieni più facilmente?
+2471|Finendo i due diametri nella stessa presa
+2472|Girando il pezzo fra i due
+2473|Con una F più alta
+2474|Con più refrigerante
+2475|Se il pezzo non esce dalle ganasce, i due diametri girano sullo stesso centro.
+2476|Il disegno chiede Ra 1,6 e hai raggio di punta 0,8. Quale F scegli per finire?
+2477|F0.12 dà circa 0,6 µm in teoria: in pratica si sta sotto 1,6. Con F0.35 si arriva a circa 5.
+2478|Il primo programma
+2479|Rapido e lavoro
+2480|Due movimenti, due velocità
+2484|Guarda la differenza
+2485|Tratteggiato: rapido. Pieno: lavoro. L'utensile si ferma a 2 mm dal pezzo, poi comincia a tagliare.
+2486|L'utensile è a X46. Z2. Quale riga tornisce fino a 30 mm?
+2487|Lavoro (G01), verso il mandrino (Z meno), con avanzamento.
+2488|Avvicinati in rapido a diametro 52, a 2 mm dalla faccia.
+2489|G00 perché siamo in aria.
+2490|Utensile, giri, refrigerante
+2491|Prima di tagliare
+2497|Che cosa vuol dire T0303?
+2498|Utensile 3 con correttore 3
+2499|Utensile 33
+2500|Trentesimo utensile
+2501|3 utensili
+2502|Prime due cifre: posto in torretta. Ultime due: le sue misure.
+2503|Quale riga manca?
+2504|Senza mandrino in moto l'inserto si spacca al primo contatto.
+2505|Metti in ordine l'inizio del programma
+2506|Nome, impostazioni, utensile, mandrino, avvicinamento.
+2507|Sfacciare e tornire
+2508|Prima la faccia
+2509|La <b>sfacciatura</b> crea lo Z0. Si parte fuori dal pezzo e si va <b>oltre il centro</b>: con raggio di punta 0,8 si arriva a <b>X-1.6</b>. Fermandosi a X0 resta un testimone.
+2510|Sfaccia e cilindra
+2511|Una faccia, poi un diametro. Tocca una riga per vedere cosa fa.
+2512|Sei a X52. Z0. Sfaccia fino a oltre il centro (raggio 0,8) con F0.15
+2513|Il doppio del raggio di punta, col segno meno.
+2514|Come si chiude un programma?
+2515|M30 vicino al pezzo
+2516|M05 e basta
+2517|Prima ci si allontana, poi M30 ferma tutto e torna all'inizio.
+2518|Tocca a te
+2519|Programma il tuo primo pezzo: un perno liscio. Il collaudo ti dice subito se le quote sono giuste.
+2520|Apri la sfida
+2521|Velocità e giri
+2522|Vc, G96, avanzamento, rugosità
+2523|La velocità di taglio
+2524|Conta la velocità, non i giri
+2525|La <b>Vc</b> è la velocità con cui il materiale passa sull'utensile, in metri al minuto. Dipende dal materiale.<br><b>n = 1000 × Vc ÷ (3,14 × D)</b><br>Diametro piccolo: più giri. Diametro grande: meno giri.
+2526|Acciaio, Vc 180 m/min, diametro 50. Quanti giri?
+2527|circa 1150
+2528|circa 180
+2529|circa 3600
+2530|circa 570
+2531|Stessa Vc, diametro 25. I giri...
+2532|raddoppiano
+2533|si dimezzano
+2534|restano uguali
+2535|vanno a zero
+2536|Metà diametro, doppio dei giri.
+2537|Prova il calcolatore
+2538|Cambia materiale e diametro: i giri si aggiornano subito.
+2539|Apri il calcolatore
+2540|Lascia fare alla macchina
+2541|Con <b>G96 S180</b> la macchina tiene 180 m/min e cambia i giri da sola mentre il diametro cambia.<br>Con <b>G97 S1000</b> i giri restano fissi: per <b>fori</b> e <b>filetti</b>.
+2542|Sempre con G50
+2543|Verso il centro i giri tenderebbero all'infinito. <b>G50 S2500</b> mette il tetto. Si scrive <b>prima</b> di G96.
+2544|Metti in ordine
+2545|Utensile, limite, velocità costante, avvicinamento, taglio.
+2546|Devi forare al centro. Quale usi?
+2547|La punta è a X0: con G96 la macchina andrebbe al massimo dei giri.
+2548|Avanzamento e rugosità
+2549|F decide la superficie
+2550|L'inserto lascia un piccolo solco a ogni giro. <b>F più bassa</b> o <b>raggio più grande</b>: superficie più liscia.<br>Sgrossatura: F0.2 – 0.35. Finitura: F0.08 – 0.15.
+2552|Vuoi una superficie più liscia. Che cosa fai?
+2553|Abbasso F
+2554|Alzo F
+2555|Uso un raggio di punta più piccolo
+2556|Spengo l'acqua
+2557|Con F a metà, la rugosità teorica diventa un quarto.
+2558|Perché non usare una F bassissima?
+2559|L'inserto struscia, vibra e si consuma
+2560|Il pezzo si raffredda
+2561|La macchina va in allarme
+2562|Si allarga il diametro
+2563|Sotto un certo spessore il truciolo non si forma: l'inserto schiaccia il materiale, si scalda e vibra. Vale anche per passate troppo sottili.
+2564|Gli utensili
+2565|Inserti, correttori, G41 e G42
+2566|Leggere un inserto
+2567|CNMG 12 04 08
+2568|Ogni lettera ha un significato.<br><b>C</b>: rombo da 80°. <b>N</b>: spoglia zero, due facce. <b>M</b>: tolleranza. <b>G</b>: rompitruciolo su due facce.<br><b>12</b> lunghezza, <b>04</b> spessore, <b>08</b> raggio 0,8 mm.
+2570|Quale inserto entra meglio nei profili stretti?
+2571|R, tondo
+2572|Più l'angolo è piccolo, più l'inserto entra. Ma è anche più delicato.
+2573|Che raggio ha un inserto che finisce con 04?
+2574|Le ultime due cifre sono i decimi di millimetro.
+2575|Leggi il tuo inserto
+2576|Scrivi la sigla della scatola e guarda cosa vuol dire.
+2577|Il raggio di punta sbaglia i coni
+2578|La punta non è a punta
+2579|L'inserto è arrotondato. Sui cilindri e sulle facce non si nota. Su <b>coni, smussi e raggi</b> resta materiale in più, perché il punto che taglia si sposta.
+2581|G42 fuori, G41 dentro
+2584|Finitura esterna verso il mandrino: quale usi?
+2585|Guarda nel verso di avanzamento: l'utensile sta a destra del profilo.
+2586|Senza compensazione, uno smusso 2×45° esce...
+2587|più piccolo
+2588|più grande
+2589|giusto
+2590|rotondo
+2591|Con raggio 0,8 mancano quasi 5 decimi sullo smusso.
+2592|Con G42 lo smusso è giusto
+2593|Togli G42 nell'editor e rifai il collaudo: vedrai la differenza.
+2594|Ogni utensile ha le sue misure
+2595|La macchina deve sapere dove finisce ogni punta. Queste misure stanno nella pagina <b>OFFSET</b>: X e Z per ogni utensile.<br>Accanto c'è l'<b>usura</b> (WEAR), per i centesimi.
+2597|Il pezzo è grande di 0,04
+2598|Misuri Ø30,04 e vuoi Ø30,00. Scrivi <b>−0.04</b> nell'usura X. Il prossimo pezzo è giusto.<br>La regola: <b>quota voluta − quota misurata</b>.
+2599|Volevi Ø40,00 e misuri Ø39,94. Che cosa scrivi nell'usura X?
+2600|40,00 − 39,94 = +0,06. La X è in diametro.
+2601|Dopo un inserto nuovo che cosa controlli?
+2602|L'usura e la quota del primo pezzo
+2603|Solo i giri
+2604|Il refrigerante
+2605|L'inserto nuovo non è consumato: di solito l'usura torna a zero.
+2606|Fallo sulla macchina
+2607|Correggi un diametro fuori quota dal pannello.
+2608|Vai alla macchina
+2609|Misurare
+2610|Calibro, micrometro, comparatore
+2611|Il calibro
+2612|Leggere il nonio
+2619|Quanto misura?
+2620|Lo zero ha passato il 37. Coincide la tacca 6: sei decimi.
+2621|E adesso?
+2622|12 interi. Coincide la tacca fra 8 e 9: 0,85.
+2623|Puoi controllare una tolleranza di 0,02 con il calibro?
+2624|No, serve il micrometro
+2625|Sì, sempre
+2626|Sì, se è pulito
+2627|Solo sui fori
+2628|Il calibro legge 0,05 e dipende da quanto stringi. Per i centesimi serve il micrometro.
+2629|Il micrometro
+2630|Millimetri, mezzi, centesimi
+2638|19, poi si vede il mezzo millimetro: 19,5. Il tamburo segna 48: 19,98.
+2639|8 interi, il mezzo non si vede ancora. Il tamburo segna 22.
+2640|Frizione, zero, temperatura
+2641|Stringi solo con la <b>frizione</b>. Controlla lo <b>zero</b> a inizio turno, con le punte pulite.<br>Il pezzo caldo è più grande: un Ø50 di acciaio con 20 gradi in più cresce di circa <b>0,012 mm</b>.
+2642|Appena tornito e ancora caldo misura Ø50,01. Da freddo sarà...
+2643|uguale
+2644|ovale
+2645|Raffreddandosi si ritira. Sulle tolleranze strette misura a temperatura ambiente.
+2646|Fori e centratura
+2647|Passa e non passa
+2648|Per i fori di serie si usa il <b>tampone</b>: il lato P deve entrare, il lato NP no.<br>Per sapere la misura vera serve l'<b>alesametro</b> o il micrometro per interni.
+2650|Nel foro entra anche il lato NP. Che cosa vuol dire?
+2651|Il foro è troppo grande
+2652|Il foro è giusto
+2653|Il foro è troppo piccolo
+2654|Il tampone è sporco
+2655|Il lato NP è il limite massimo. Se entra, il pezzo è scarto.
+2656|Il comparatore
+2657|Non dice quanto misura il pezzo: dice quanto <b>cambia</b>. Si appoggia al diametro e si gira il mandrino a mano.<br>Lo scarto totale è <b>il doppio</b> del fuori centro.
+2659|In un giro la lancetta passa da 0 a 0,10. Di quanto è fuori centro il pezzo?
+2660|Metà dello scarto totale: 0,10 ÷ 2 = 0,05.
+2661|Quando si misura un pezzo in macchina?
+2662|A mandrino fermo, con l'utensile lontano
+2663|A bassi giri
+2664|Appena si apre l'acqua
+2665|In FEED HOLD, col mandrino in moto
+2666|FEED HOLD ferma gli assi, non il mandrino. Prima di avvicinare le mani il mandrino deve essere fermo.
+2667|Coni, smussi e raggi
+2668|Smussi e coni
+2669|Due assi insieme
+2670|Scrivi X e Z nella stessa riga di <b>G01</b>: l'utensile va in linea retta e fa un cono.<br>Smusso 2×45° su Ø30: parte da X26. Z0. e arriva a X30. Z-2.
+2672|Sei a X26. Z0. Fai lo smusso 2×45° fino a Ø30 (F già attiva).
+2673|La X cresce di 4 (2 per lato), la Z scende di 2.
+2674|Un cono va da Ø20 a Ø30 in 20 mm. Che angolo ha per lato?
+2675|circa 14°
+2676|circa 27°
+2677|circa 5°
+2678|5 mm per lato in 20 mm: arcotangente di 0,25 = 14°.
+2679|Un cono da Ø16 a Ø30
+2680|Una sola riga: G01 X30. Z-25.
+2681|Sfida: smussi puliti
+2682|Raggi: G02 e G03
+2683|Andando verso il mandrino:<br><b>G03</b> arrotonda lo spigolo <b>esterno</b> (convesso).<br><b>G02</b> fa il raccordo <b>interno</b> (concavo).<br>Scrivi il punto di arrivo e il raggio R.
+2684|Spigolo esterno arrotondato R3 su Ø30. Quale riga?
+2685|Parte da X24. Z0. e arriva a X30. Z-3.
+2686|Sei a X30. Z-21. Raccordo interno R4 fino allo spallamento a Z-25.
+2687|Il raccordo allarga di 4 per lato: 30 + 8 = 38.
+2688|Convesso e concavo
+2689|Con I e K
+2690|Al posto di R puoi dare il centro. <b>I</b> e <b>K</b> vanno dal punto di partenza al centro. I è in <b>raggio</b>, anche se X è in diametro.
+2692|Sfida: raggi
+2693|Smussi automatici
+2694|Molti controlli fanno lo smusso da soli. Scrivi lo spigolo vivo e aggiungi <b>,C2.</b> (smusso) o <b>,R3.</b> (raggio). La macchina calcola i punti.
+2696|Spigoli senza calcoli
+2697|G01 X30. ,C2. sulla faccia, ,R4. nello spallamento.
+2698|A quale riga si aggiunge ,C2.?
+2699|A quella che arriva sullo spigolo
+2700|A quella dopo lo spigolo
+2701|Alla riga di G00
+2702|Alla prima riga del programma
+2703|La macchina legge anche la riga dopo per sapere dove girare.
+2704|I cicli
+2705|Descrivi il pezzo finito
+2706|Con <b>G71</b> scrivi solo il profilo finale. La macchina calcola tutte le passate e lascia il sovrametallo. Poi <b>G70</b> finisce.
+2707|Le due righe
+2709|Guardalo lavorare
+2710|Prima sgrossa a passate, poi segue il profilo.
+2711|Nella prima riga G71 U2. che cosa vuol dire?
+2712|2 mm di profondità sul raggio
+2713|2 mm di sovrametallo
+2714|2 passate
+2715|2 mm sul diametro
+2716|Attento: nella prima riga U è la passata, nella seconda è il sovrametallo.
+2717|Quale regola vale per la riga N10 del profilo?
+2718|Muove solo X
+2719|Muove solo Z
+2720|Ha sempre F
+2721|È vuota
+2722|Nel G71 semplice la prima riga del profilo porta l'utensile in X, senza Z.
+2723|Sfida: primo G71
+2724|G72: dalla faccia
+2725|Per dischi larghi e corti le passate vanno verso il centro. Il profilo si scrive <b>al contrario</b>: dal mandrino verso la faccia. La prima riga muove solo Z.
+2726|G72 su un disco
+2727|G73: segue la forma
+2728|Se il grezzo ha già la forma (fuso, stampato) G71 taglierebbe aria. <b>G73</b> ripete il profilo avvicinandosi ogni volta.
+2729|Pezzo stampato, con 3 mm di sovrametallo ovunque. Quale ciclo?
+2730|G73 toglie strati paralleli alla forma finale.
+2731|Gole e troncatura
+2732|Una lama larga
+2733|L'utensile per gole ha due spigoli. Noi usiamo lo <b>spigolo sinistro</b> come quota Z. Con una lama da 3 mm, la gola da −25 a −29 si fa a Z-28. e Z-29.
+2735|Una gola da 6 mm
+2736|Lama da 3 mm. La gola va da Z-20 a Z-23. Quale Z scrivi?
+2737|La quota è il fianco sinistro, quello verso il mandrino.
+2738|Prima di troncare abbassi il limite dei giri. Perché?
+2739|Il pezzo si stacca mentre gira
+2740|Per risparmiare corrente
+2741|Per fare più truciolo
+2742|Per l'acqua
+2743|Con G96 e X che va a zero i giri salgono proprio quando il pezzo cade.
+2744|Forare
+2745|Centro, poi punta
+2746|La punta sta ferma sul centro: <b>X0</b>. Prima la <b>punta da centro</b>, poi la punta. Sempre <b>G97</b>.
+2747|G83 rompe il truciolo
+2750|Foro Ø20
+2751|Foro Ø10 con 30 mm utili. Fin dove vai con la punta?
+2752|circa Z-33.
+2753|Il cono di una punta 118° è lungo circa 0,3 × diametro: 3 mm.
+2754|Passo, altezza, G76 e G92
+2755|I numeri del filetto
+2761|M10 ha passo 1,5. Quanto è alto il filetto della vite?
+2762|Che foro si fa prima di maschiare M10×1,5?
+2763|Preforo = diametro − passo.
+2764|Tabella dei filetti
+2765|Metrici, gas, UNC e altri: diametro, passo, preforo e la riga G76 già pronta.
+2766|Prima riga
+2771|Seconda riga
+2775|M20 in due righe
+2776|Ogni passata è più leggera: il truciolo resta costante.
+2777|Perché si parte 5 mm prima del pezzo?
+2778|L'asse deve arrivare a velocità
+2779|Per vedere meglio
+2780|Per non urtare le ganasce
+2781|Se l'asse sta ancora accelerando il passo esce sbagliato nei primi filetti.
+2782|Quale modo per filettare?
+2783|Giri fissi: ogni passata deve cadere nello stesso solco.
+2784|Sfida: vite M20
+2785|G92 e controllo
+2786|Una riga, una passata
+2787|M20×1,5 con G92
+2788|Il controllo
+2789|Prova con il <b>calibro passa / non passa</b>: il lato P deve avvitarsi tutto, il lato NP al massimo due giri.<br>Se il P non entra, togli qualche centesimo con l'<b>usura X</b> e ripassa il filetto <b>senza smontare il pezzo</b>.
+2791|Il calibro passa non entra. Che cosa fai?
+2792|Usura X più negativa e rifaccio il ciclo
+2793|Smonto e rimonto il pezzo
+2794|Aumento il passo
+2795|Cambio Z
+2796|Se smonti il pezzo perdi la posizione del filetto e lo rovini.
+2797|Lavorare dentro
+2798|Barenatura e filetti interni
+2799|Il bareno
+2800|Al contrario
+2801|Nei fori X si allarga togliendo materiale. Per uscire: prima <b>X verso il centro</b>, poi <b>Z+</b>. Mai X+ dentro un foro.
+2802|G71 interno
+2803|Stesse due righe, ma il sovrametallo in X è <b>negativo</b>: U-0.4. Si parte da un diametro poco più piccolo del foro. La compensazione è <b>G41</b>.
+2804|Sede da Ø32
+2805|Devi uscire da un foro. Qual è il primo movimento?
+2806|Un poco verso il centro, poi Z+
+2807|X+ in rapido
+2808|Z− in rapido
+2809|G28 U0 dentro un foro porta il bareno contro la parete: prima si esce in Z.
+2810|Bareno Ø16 in acciaio. Quanto può sporgere al massimo, circa?
+2811|Con stelo in acciaio 3–4 volte il diametro. Oltre, vibra.
+2812|Filetti interni e maschi
+2813|Due strade
+2814|Fori piccoli: <b>maschio</b> con G84, in G97, F uguale al passo.<br>Fori grandi: <b>utensile da filetti interni</b> con G76. Il fondo è il diametro nominale: X20. per M20.
+2815|Il foro è Ø8,5. Il maschio entra, il mandrino inverte, il maschio esce.
+2816|G84 con maschio M8×1,25: quale F in G99?
+2817|Ogni giro il maschio avanza di un passo.
+2818|G76 per una madrevite M30×2: quale X?
+2819|Dentro si scava verso l'esterno: il fondo è il diametro nominale.
+2820|Attrezzare
+2821|Presa, utensili, ordine dei lavori
+2822|Stringere il pezzo
+2823|Dure o tenere
+2824|Ganasce dure
+2827|Quanto può sporgere
+2828|Prendi più materiale che puoi. Oltre <b>3 volte il diametro</b> serve la contropunta: se no il pezzo si piega e viene conico.
+2830|Più aumentano i giri, più la presa delle ganasce...
+2831|diminuisce
+2832|aumenta
+2833|resta uguale
+2834|si raddoppia
+2835|La forza centrifuga tira le ganasce verso l'esterno. Anche per questo si mette G50.
+2836|Una bussola sottile è tonda in macchina e ovale appena la togli. Perché?
+2837|Troppa pressione di serraggio
+2838|Giri troppo bassi
+2839|F troppo bassa
+2840|Correttore sbagliato
+2841|Le ganasce la deformano, tu la lavori tonda, poi torna indietro. Meno pressione e ganasce tenere avvolgenti.
+2842|Seconda presa su un diametro già finito: che cosa usi?
+2843|Ganasce tenere tornite a misura
+2844|Le ganasce strette al massimo
+2845|Non lasciano il segno e tengono i due lati sullo stesso centro.
+2846|Montare gli utensili
+2847|La punta sull'asse
+2848|La punta dell'inserto deve stare all'<b>altezza del centro</b>. Se è bassa, sfacciando resta il testimone; se è alta, il fianco struscia.
+2850|Corto è rigido
+2851|Con il <b>doppio</b> della sporgenza l'utensile si piega <b>otto volte</b> di più. Bareno in acciaio: al massimo 3 o 4 volte il suo diametro.
+2852|Cambio dell'inserto, in ordine
+2853|Fermare la macchina
+2854|Allentare la vite
+2855|Pulire la sede
+2856|Montare l'inserto nuovo
+2857|Stringere con la chiave giusta
+2858|Controllare la quota del pezzo
+2859|Un truciolo sotto l'inserto lo fa rompere al primo contatto.
+2860|Sfacciando resta un codolino al centro, ma il programma arriva a X-1.6. Che cosa controlli?
+2861|L'altezza della punta
+2862|I giri
+2863|Lo zero in Z
+2864|Se X passa il centro e il codolino resta, la punta non è all'altezza dell'asse.
+2865|Il bareno vibra. La prima cosa da provare?
+2866|Farlo sporgere meno
+2867|Aumentare i giri
+2868|Togliere il refrigerante
+2869|Un raggio di punta più grande
+2870|La sporgenza conta più di tutto. Dopo: raggio più piccolo, meno giri, un poco più di F.
+2871|Che cosa si fa prima
+2872|L'ordine normale
+2873|Prima si toglie il grosso, dentro e fuori. Poi si finisce. Gole e filetti alla fine, quando i diametri sono in quota.
+2875|Sfacciare
+2876|Sgrossare fuori
+2877|Sgrossare dentro
+2878|Finire
+2879|Filettare
+2880|Troncare
+2881|Il filetto si fa sul diametro già finito; la troncatura è sempre l'ultima.
+2882|Perché si sgrossa tutto prima di finire?
+2883|La sgrossatura scalda e muove il pezzo
+2884|Per consumare meno acqua
+2885|Perché lo chiede G70
+2886|Per usare un solo utensile
+2887|Se finisci subito e poi togli altro materiale, il diametro finito può spostarsi.
+2888|Filetto con gola di scarico: che cosa fai prima?
+2889|La gola
+2890|Il filetto
+2891|La troncatura
+2892|L'utensile per filettare deve uscire nella gola: la gola deve già esserci.
+2893|A bordo macchina
+2894|Pannello, azzeramenti, primo pezzo
+2895|Il pannello e i modi
+2896|Un modo alla volta
+2903|Vuoi far girare il mandrino a 500 giri per controllare il pezzo. Quale modo?
+2904|In MDI scrivi G97 S500 M03 e premi CYCLE START.
+2905|Quale tasto ferma gli assi ma non il mandrino?
+2906|Con FEED HOLD ti fermi a guardare, poi riparti con CYCLE START.
+2907|Accendi la macchina
+2908|Fallo sul pannello virtuale, passo dopo passo.
+2909|Azzerare gli utensili
+2910|Z: tocca la faccia
+2911|1. Mandrino in moto, volantino.<br>2. Sfiora la faccia del pezzo, o sfacciala.<br>3. Senza muovere Z, esci in X.<br>4. Pagina OFFSET, scrivi <b>Z0.</b> e premi <b>MISURA</b>.
+2913|X: tornisci e misura
+2914|1. Fai una passata corta sul diametro.<br>2. Senza muovere X, esci in Z e ferma il mandrino.<br>3. Misura con il micrometro: per esempio 48,62.<br>4. Scrivi <b>X48.62</b> e premi <b>MISURA</b>.
+2916|Hai misurato Ø48,62 ma scrivi X48.26. Che cosa succede?
+2917|Tutti i diametri escono sbagliati di 0,36
+2918|Cambia solo la lunghezza
+2919|L'errore si ripete su ogni diametro fatto con quell'utensile.
+2920|Perché non si deve muovere X prima di premere MISURA?
+2921|La macchina usa la posizione attuale
+2922|Si rovina il pezzo
+2923|Si spegne lo schermo
+2924|Per abitudine
+2925|Il conto è: posizione attuale meno il valore che scrivi.
+2926|Azzera l'utensile 1
+2927|Il primo pezzo
+2928|Con calma
+2929|1. Simula il programma a video.<br>2. <b>BLOCCO SINGOLO</b> acceso.<br>3. Rapido al 25 % o meno.<br>4. A ogni avvicinamento guarda <b>DISTANZA RIMANENTE</b>: deve tornare con quello che vedi.<br>5. Una mano sul FEED HOLD.
+2931|Metti in ordine il primo pezzo
+2932|Simulare a video
+2933|Accendere il blocco singolo
+2934|Abbassare il rapido
+2935|Premere CYCLE START
+2936|Prima le misure, poi il controllo, poi la partenza lenta.
+2937|L'utensile è a 5 mm dal pezzo e la distanza rimanente dice Z −40. Che cosa fai?
+2938|FEED HOLD subito
+2939|Aumento il rapido
+2940|Chiudo la porta
+2941|Mancano 40 mm ma ne hai 5: sta per urtare. L'azzeramento è sbagliato.
+2942|Allarmi e ripartenza
+2943|Leggi, non premere a caso
+2944|Il messaggio dice quasi sempre la riga e il motivo. Correggi in EDIT, premi <b>RESET</b>, torna all'inizio del programma.
+2946|Ripartire da un utensile
+2947|Cerca la riga con il <b>T</b> dell'utensile e parti da lì: ci sono già giri, correttore e avvicinamento. Mai partire a metà di un profilo.
+2948|Si è rotto l'inserto a metà finitura. Da dove riparti?
+2949|Dalla riga T0202
+2950|Dalla riga dove si è rotto
+2951|Da M30
+2952|Da dentro il profilo
+2953|Dal cambio utensile la macchina rimette tutto quello che serve.
+2954|Dieci programmi sbagliati: trova la riga che fa danni.
+2955|Comincia
+2956|Officina di ogni giorno
+2957|Materiali, truciolo, manutenzione
+2958|Materiali e truciolo
+2959|Sei famiglie, sei colori
+2960|Sulla scatola degli inserti trovi una lettera e un colore: dicono per quale <b>materiale</b> sono fatti. Con l'inserto della famiglia giusta metà dei problemi sparisce.
+2962|Il truciolo parla
+2963|Corto, a <b>virgola</b>: va bene. Lungo, a <b>matassa</b>: si avvolge al pezzo, rovina la superficie ed è pericoloso.<br>Di solito basta più <b>F</b> o più <b>profondità</b>.
+2965|Devi tornire inox 304. Quale colore cerchi sulla scatola?
+2966|Giallo, M
+2967|Blu, P
+2968|Rosso, K
+2969|Verde, N
+2970|M è la famiglia degli inox. Si incrudiscono: mai strusciare, F non troppo bassa.
+2971|In finitura il truciolo è una lunga matassa. Che cosa provi per prima?
+2972|Alzo un poco F
+2973|Tolgo il refrigerante
+2974|Abbasso la profondità
+2975|Un truciolo più spesso si spezza. Se non basta, serve un rompitruciolo da finitura.
+2976|Velocità per materiale
+2977|I valori di partenza per ogni famiglia.
+2978|Trovare il problema
+2979|Una cosa per volta
+2980|Cambia <b>un solo valore</b>, fai un pezzo, guarda. Se ne cambi tre insieme non saprai mai quale ha funzionato.<br>L'ordine: presa e sporgenza, inserto, poi giri e avanzamento.
+2981|La superficie è strappata e sulla punta c'è materiale incollato. Che cosa fai?
+2982|Alzo la Vc
+2983|Abbasso la Vc
+2984|Alzo la profondità
+2985|Allungo l'utensile
+2986|È il tagliente di riporto: si forma quando la velocità è bassa.
+2987|Un albero lungo viene conico: più grande lontano dalle ganasce. Perché?
+2988|Flette: manca la contropunta
+2989|Il mandrino è lento
+2990|Il correttore è positivo
+2991|Il pezzo è freddo
+2992|Il pezzo scappa dall'utensile dove è meno sostenuto.
+2993|Le quote crescono di un centesimo ogni venti pezzi. Che cosa succede?
+2994|L'inserto si consuma
+2995|Lo zero macchina è perso
+2996|Il programma è sbagliato
+2997|Le ganasce sono allentate
+2998|È normale: si corregge con l'usura X, in negativo, prima di uscire dalla tolleranza.
+2999|L'elenco da tenere in tasca.
+3000|Apri i rimedi
+3001|La cura della macchina
+3002|Prima di cominciare
+3008|Si misura con il <b>rifrattometro</b>: lettura × fattore del prodotto = concentrazione. Di solito fra 6 e 8 %, ma vale la scheda del prodotto.<br>Troppo magro: ruggine. Troppo grasso: schiuma e pelle irritata.
+3010|Il rifrattometro segna 4 e il fattore del prodotto è 1,5. Quanto è la concentrazione?
+3011|Fine turno, in ordine
+3012|Allontanare gli assi
+3013|Fermare il mandrino
+3014|Togliere i trucioli con il gancio
+3015|Pulire vetro e ganasce
+3016|Segnare quello che non va
+3017|Chi arriva dopo di te deve sapere come sta la macchina.
+3018|Perché non soffiare i trucioli con l'aria verso le guide?
+3019|Entrano sotto i raschiatori e rovinano le guide
+3020|L'aria scalda la macchina
+3021|Si consuma l'olio
+3022|Il programma si cancella
+3023|E volano negli occhi. Si usano gancio, scopa e refrigerante.
+3024|Livello maestro
+3025|Sottoprogrammi, macro, serie
+3026|Sottoprogrammi
+3027|Scrivi una volta, usa molte
+3031|Tre gole uguali
+3032|Che cosa fa M99?
+3033|Torna al programma che ha chiamato
+3034|Finisce tutto
+3035|Ferma il mandrino
+3036|Apre la porta
+3037|Alla fine del sottoprogramma si torna alla riga dopo M98.
+3038|Macro e variabili
+3039|Numeri che cambiano
+3043|Passate con WHILE
+3044|Da Ø50 a Ø34, 4 mm alla volta.
+3045|Prima si calcola la parentesi: 46 − 6 = 40.
+3046|Il tempo e la serie
+3047|Dove si perde tempo
+3048|Tempo di passata = <b>lunghezza ÷ (F × giri)</b>.<br>In una serie contano: meno passate, meno cambi utensile, avvicinamenti corti ma sicuri.
+3050|Passata di 100 mm, F0.25, 800 giri. Quanto dura?
+3051|30 secondi
+3052|2 minuti
+3053|5 secondi
+3054|80 secondi
+3055|100 ÷ (0,25 × 800) = 0,5 minuti.
+3056|Tenere la serie in quota
+3057|Misura il primo pezzo, poi uno ogni 5 o 10. Quando la quota si avvicina al limite, correggi l'usura di pochi centesimi: <b>prima</b> di fare scarti.
+3058|Il pezzo difficile
+3059|Albero completo: filetto, cono, raccordo e gola. Se passa il collaudo, sei un programmatore.
+3060|Esame finale
+3061|Trenta domande, trenta minuti. Chi passa riceve l'attestato.
+3062|Vai all'esame
+3063|Accendi e fai lo zero
+3064|Sblocca il fungo rosso di emergenza
+3066|Scegli il modo REF
+3068|Manda X allo zero macchina: tasto X+
+3069|Manda Z allo zero macchina: tasto Z+
+3070|Scegli MDI
+3072|Scrivi G97 S500 M03 e premi CYCLE START
+3074|Ferma il mandrino con RESET
+3076|In MDI chiama T0101 e avvia il mandrino: T0101 G97 S800 M03, poi CYCLE START
+3078|Scegli HANDLE
+3080|Con il volantino porta l'utensile a sfiorare la faccia del pezzo (Z) senza tagliare oltre 1 mm
+3082|Senza muovere Z apri OFFSET, scrivi Z0. e premi MISURA
+3084|Fai una passata corta sul diametro: scendi in X di 1 o 2 mm e avanza in Z di almeno 5 mm
+3086|Senza muovere X torna fuori in Z e ferma il mandrino (RESET)
+3088|Premi CALIBRO e leggi il diametro
+3090|In OFFSET scrivi X con il diametro misurato e premi MISURA
+3092|Scegli MEM
+3094|Accendi BLOCCO SINGOLO
+3096|Porta il rapido al 25 % o meno
+3098|Premi CYCLE START: una riga per volta
+3100|Continua fino al primo taglio e guarda la DISTANZA RIMANENTE
+3102|Tutto bene: spegni BLOCCO SINGOLO e premi CYCLE START
+3104|Aspetta la fine del programma
+3106|Correggi l'usura
+3107|Il primo pezzo è già fatto. Premi CALIBRO e leggi il diametro finito
+3108|Il disegno vuole Ø40,00. Apri OFFSET, scheda USURA
+3110|Scrivi nella X dell'utensile 1 la differenza: voluto − misurato, e premi INSERISCI
+3112|Monta un pezzo nuovo e scegli MEM
+3114|Premi CYCLE START
+3115|Premi CALIBRO: ora deve essere in quota
+3117|Azzera una punta
+3118|Scegli MDI: chiama la punta e avviala con T0505 G97 S400 M03, poi CYCLE START
+3120|La punta è già sull'asse (X0). Scegli HANDLE
+3121|Asse Z, passo ×100: porta la punta a sfiorare la faccia
+3122|Senza muovere Z apri OFFSET, scrivi Z0. sull'utensile 5 e premi MISURA
+3123|Allontana la punta in Z e ferma il mandrino con RESET
+3124|Riparti a metà programma
+3125|L'inserto di finitura si è rotto e l'hai cambiato. La sgrossatura è già fatta. Scegli MEM
+3126|Premi RIPARTI DA e scegli la riga T0202
+3128|Premi CYCLE START e controlla riga per riga utensile, giri e DISTANZA RIMANENTE
+3129|Tutto bene: spegni BLOCCO SINGOLO
+3130|Premi CYCLE START e aspetta la fine
+3131|Apprendista
+3132|Operatore
+3133|Attrezzista
+3134|Programmatore
+3135|Maestro tornitore
+3500|a
+3501|<b>Autocentrante</b>: le ganasce che stringono il pezzo.<br><b>Torretta</b>: porta gli utensili e li cambia da sola.<br><b>Contropunta</b>: sostiene i pezzi lunghi.<br><b>Pannello</b>: da qui programmi e comandi la macchina.
+3502|<b>Z</b> corre lungo il pezzo. <b>Z−</b> va verso il mandrino, <b>Z+</b> se ne allontana.<br><b>X</b> è la distanza dal centro. <b>X+</b> si allontana dal pezzo, <b>X−</b> va verso il centro.
+3503|<b>1.</b> Mai aprire la porta col mandrino in moto.<br><b>2.</b> Mai lasciare la chiave nell'autocentrante.<br><b>3.</b> Niente guanti, maniche larghe o anelli vicino a ciò che gira.<br><b>4.</b> I trucioli si tolgono con il gancio, mai con le mani.<br><b>5.</b> Occhiali sempre.
+3504|<b>Ø30 ±0,05</b>: il pezzo è buono da 29,95 a 30,05. La tolleranza dice quanto puoi sbagliare.
+3505|<b>Maiuscola</b>: foro (H7). <b>Minuscola</b>: albero (g6).<br>La lettera dice <b>dove</b> sta la fascia, il numero quanto è <b>larga</b>: più è piccolo, più la quota è stretta.
+3506|<b>G00</b> corre alla massima velocità: solo in aria.<br><b>G01</b> avanza alla velocità <b>F</b>: è lui che taglia.<br>F0.2 vuol dire 0,2 mm a ogni giro del pezzo.
+3507|<b>T0101</b>: utensile 1 con correttore 1.<br><b>G97 S1000 M03</b>: 1000 giri fissi, mandrino avanti.<br><b>M08</b>: acqua aperta. <b>M09</b>: chiusa.<br><b>M05</b>: mandrino fermo.
+3508|<b>G42</b>: utensile a destra del profilo. Esterno, verso il mandrino.<br><b>G41</b>: utensile a sinistra. Interno, verso il mandrino.<br><b>G40</b>: spegne. Si accende in rapido, prima di toccare il pezzo.
+3509|<b>1.</b> I millimetri interi: l'ultima tacca prima dello <b>zero</b> del nonio.<br><b>2.</b> La tacca del nonio che <b>coincide</b> con una sopra: sono i decimi e i mezzi decimi.<br><b>3.</b> Somma. Qui 24 + 0,35 = <b>24,35</b>.
+3510|<b>Sopra</b> la linea i millimetri, <b>sotto</b> i mezzi millimetri, sul <b>tamburo</b> i centesimi.<br>Qui 12 + 0,5 + 0,28 = <b>12,78</b>.
+3511|<b>G71 U2. R1.</b><br>U: profondità per passata, sul raggio. R: stacco.<br><b>G71 P10 Q20 U0.5 W0.1 F0.25</b><br>P e Q: prima e ultima riga del profilo. U e W: sovrametallo.
+3512|<b>G75 R0.5</b> stacco.<br><b>G75 X24. Z-29. P2000 Q2500 F0.08</b><br>P: ogni colpo in X, micron. Q: spostamento in Z, micron, più piccolo della lama.
+3513|<b>G83 Z-41. Q8000 F0.18</b><br>Ogni 8 mm si ritira e scarica. <b>G80</b> chiude il ciclo.<br>Il cono della punta: per Ø20 sono circa 6 mm in più.
+3514|<b>20</b> è il diametro esterno, <b>2,5</b> il passo: quanto avanza la vite in un giro.<br>Altezza (vite): <b>0,6134 × passo</b> = 1,534 mm.<br>Fondo: 20 − 2 × 1,534 = <b>Ø16,933</b>.
+3515|<b>G76 P021060 Q100 R0.03</b><br>P sono tre coppie: <b>02</b> passate finali, <b>10</b> uscita (1 passo), <b>60</b> gradi.<br>Q: passata minima in micron. R: ultima passata.
+3516|<b>G76 X16.933 Z-27. P1534 Q350 F2.5</b><br>X: fondo. Z: fine. <b>P</b>: altezza in micron. <b>Q</b>: prima passata in micron. <b>F</b>: il passo.
+3517|<b>G92 X19.2 Z-20. F1.5</b> fa una passata completa. Poi basta scrivere la nuova X: X18.7, X18.4, X18.2, X18.16.
+3518|<b>Ganasce dure</b>: per il grezzo, tengono molto ma segnano.<br><b>Ganasce tenere</b>: si torniscono sulla macchina al diametro del pezzo. Non segnano e il pezzo gira in centro.
+3519|<b>EDIT</b>: scrivi e correggi.<br><b>MEM</b>: esegui il programma.<br><b>MDI</b>: una riga al volo.<br><b>JOG</b>: muovi con i tasti.<br><b>HANDLE</b>: muovi col volantino.<br><b>REF</b>: vai allo zero macchina.
+3520|<b>Livelli</b>: olio delle guide e dell'idraulica, refrigerante.<br><b>Pressioni</b>: aria e autocentrante.<br><b>Riscaldamento</b>: 10–15 minuti a giri crescenti. Una macchina fredda cambia le quote.
+3521|<b>M98 P100 L3</b> esegue tre volte il programma O0100. <b>M99</b> lo chiude.<br>Con le quote incrementali <b>W</b> lo stesso pezzo di programma lavora in punti diversi.
+3522|<b>#1=50.</b> mette 50 nella variabile 1. Poi scrivi <b>X#1</b>.<br><b>WHILE[#1GT30.]DO1 ... END1</b> ripete finché la condizione è vera.<br>GT maggiore, LT minore, EQ uguale, GE e LE con l'uguale.

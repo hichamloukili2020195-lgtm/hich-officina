@@ -19,3 +19,20 @@ body[data-pieno=si] #barra{display:none}
 .attestato{display:block;width:100%;height:auto;border-radius:6px;box-shadow:var(--ombra);margin:12px 0}
 /* testo grande */
 html.grande .scheda>p{font-size:21px}html.grande .opz,html.grande .esito p,html.grande .voce b,html.grande .cod p,html.grande .glo p,html.grande .guida p{font-size:20px}html.grande .nota,html.grande small,html.grande .testata p,html.grande .sp,html.grande .allarme span{font-size:16.5px!important}html.grande .tab{font-size:18px}html.grande .camp>span{font-size:16.5px}
+/* voci alte, cicli, benvenuto, lingue */
+.voce.alta{min-height:64px}.voce.alta>div{flex:1;min-width:0;text-align:start}.voce.alta b,.voce.alta small{display:block}.fig-mini{width:84px;flex:none;background:var(--carta);border-radius:6px;padding:2px}.fig-mini svg{display:block;width:100%;height:auto}
+.ciclo .griglia2,.ciclo .segmenti,.ciclo pre{margin:12px 0}.ciclo pre.codice{padding:10px 12px;overflow-x:auto}
+.benvenuto{max-width:560px;margin:0 auto;padding:28px 0 20px}.benvenuto .marca{display:flex;align-items:center;gap:12px}.benvenuto .marca svg{width:56px;height:56px}.benvenuto h1{font-size:52px}.benvenuto p.lunga{font-size:18px}
+.lingue{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.lingue button{min-height:46px;padding:6px 4px;border:1.5px solid var(--linea);border-radius:var(--r);background:var(--carta);font-weight:600;line-height:1.2;overflow-wrap:anywhere}.lingue button[aria-pressed=true]{border-color:var(--caldo);box-shadow:inset 0 0 0 1px var(--caldo)}
+@media(min-width:560px){.lingue{grid-template-columns:repeat(4,1fr)}}
+/* stelle */
+.stelle{display:flex;gap:3px;color:var(--linea)}.stelle .ico path{fill:currentColor;stroke:none}.stelle .si{color:var(--oro)}.verdetto .stelle{margin-top:8px}.verdetto .stelle .ico{width:30px;height:30px}.sfida .stelle .ico{width:15px;height:15px}
+@media(max-width:350px){.casa .nome b{display:none}}
+.riga-lingua h3{margin:0 0 8px}.riga-lingua{margin-bottom:14px}
+.attrezzo{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-content:center}.attrezzo .ico{grid-row:1/3;color:var(--caldo-testo);align-self:center}.lucido{display:block;width:100%;height:106px}
+.riga-stato .stato-prog{min-width:0}@media(max-width:380px){.riga-stato .tasto .ico{display:none}.riga-stato .tasto{padding:8px 10px}.stato-prog small{display:none}}
+.tastierino .tk,.tastierino .tk.nu{color:var(--inch)}.tastierino .tk.fz{color:var(--verde)}
+.voce.alta small{text-align:start;max-width:none;margin:2px 0 0}.occhio{margin-bottom:10px!important}
+.spie{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.spie .spia{font-size:13px;padding:6px 4px;min-width:0}
+.riga-stato .stato-prog small{white-space:nowrap}@media(max-width:430px){.stato-prog small{display:none}}
+.f-tr{fill:none;stroke:#c9772f;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}.f-bd2{fill:none;stroke:var(--inch);stroke-width:1.6}

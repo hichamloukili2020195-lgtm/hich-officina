@@ -135,6 +135,14 @@
   };
 
   /* ---------- disegno tecnico quotato (SVG) ---------- */
+  /** Miniatura del pezzo finito in metallo, senza quote */
+  L.lucido = function (p) {
+    const c = L.contorno(p); if (c.err || c.el.length < 2) return L.disegno(p, { w: 230, hmax: 84 }); const g = L.genera(p); let m; try { m = L.simula(g.codice, { grezzo: p.grezzo, utensili: g.utensili, h: 0.1 }).mat; } catch (e) { return ''; }
+    const W = 230, H = 106, s = Math.min((W - 30) / (c.lun + 6), 88 / c.dmax), x0 = W / 2 + (c.lun + 6) * s / 2, t = [], X = z => x0 + z * s; let pr = null;
+    const n = 150, dz = (c.lun + 6) / n; for (let i = 0; i < n; i++) { const z = -(i + 0.5) * dz; let r = L.raggioA(m, Math.max(z, -c.lun + 0.3)).e; const gre = z < -c.lun, fi = c.filetti.some(f => z < f.z1 && z > f.z2); if (gre) r = p.grezzo.d / 2; if (pr && Math.abs(pr.r - r) < 0.02 && pr.gre === gre && pr.fi === fi) pr.z = z - dz / 2; else t.push(pr = { r, z0: z + dz / 2, z: z - dz / 2, gre, fi }); }
+    const col = (id, a) => '<linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1">' + a.map(([o, k]) => '<stop offset="' + o + '" stop-color="' + k + '"/>').join('') + '</linearGradient>';
+    return '<svg class="lucido" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true"><defs>' + col('lm', [[0, '#5d6a70'], [0.22, '#dfe7ea'], [0.31, '#ffffff'], [0.42, '#d3dcdf'], [0.65, '#8c9aa1'], [1, '#434e55']]) + col('lg', [[0, '#2b2a2c'], [0.3, '#837b79'], [0.6, '#4a4648'], [1, '#232225']]) + col('lf', [[0, '#46525a'], [0.3, '#e2e9eb'], [0.6, '#7f8e95'], [1, '#374148']]) + '</defs>' + t.filter(q => q.r > 0.05).map(q => '<rect x="' + X(q.z).toFixed(1) + '" y="' + (H / 2 - q.r * s).toFixed(1) + '" width="' + ((q.z0 - q.z) * s + 0.4).toFixed(1) + '" height="' + (2 * q.r * s).toFixed(1) + '" fill="url(#' + (q.gre ? 'lg' : q.fi ? 'lf' : 'lm') + ')"/>').join('') + c.filetti.map(f => { let d = ''; for (let z = f.z2; z < f.z1 - f.p / 2; z += f.p) d += 'M' + X(z).toFixed(1) + ' ' + (H / 2 - f.d / 2 * s).toFixed(1) + 'l' + (f.p / 2 * s).toFixed(1) + ' ' + (f.d * s).toFixed(1); return '<path d="' + d + '" stroke="#2f3a40" stroke-opacity=".55" stroke-width="1" fill="none"/>'; }).join('') + '</svg>';
+  };
   L.disegno = function (p, o) {
     o = o || {}; const c = L.contorno(p); if (c.el.length < 2 || p.tratti.some(t => !(t.l > 0))) return ''; const W = o.w || 360, nq = p.tratti.length, D = Math.max(c.dmax, 1), sx = 16, dx = 26, basso = 15 * nq + 16, alto = 24;
     const s = Math.min((W - sx - dx) / c.lun, (o.hmax || 190) / D), H = Math.round(D * s + alto + basso), cy = alto + D * s / 2, x0 = sx + ((W - sx - dx) - c.lun * s) / 2 + c.lun * s, X = z => +(x0 + z * s).toFixed(2), Y = d => +(cy - d / 2 * s).toFixed(2), it = v => String(+(+v).toFixed(3)).replace('.', ',');

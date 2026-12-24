@@ -34,5 +34,14 @@ prova('cicli guidati', () => {
   }
   for (const c of L.CICLI) for (const k of c.campi) if (!k[4]) { const v = L.valoriCiclo(c); v[k[0]] = NaN; const q = L.scriviCiclo(c, v, true); assert(q.err || !/NaN/.test(q.codice), c.id + ' ' + k[0] + ' NaN nel codice'); }
 });
+prova('rinumera, cerca, inserisci', () => {
+  const c = 'O0001 (N10 PROVA)\nG21\nG71 U2. R1.\nG71 P10 Q20 U0.5 W0.1 F0.2\nN10 G00 X20.\nG01 Z-10.\nN20 X52.\nG70 P10 Q20\nIF [#1 GT 3] GOTO 20\nG76 X10. Z-5. P10 Q20 F1.\nM30';
+  const r = L.rinumera(c, { passo: 5 }); assert(r.includes('G71 P5 Q10 U') && r.includes('N5 G00') && r.includes('N10 X52.') && r.includes('G70 P5 Q10') && r.includes('GOTO 10') && r.includes('(N10 PROVA)') && r.includes('P10 Q20 F1.'), r);
+  const t = L.rinumera(c, { passo: 10, tutti: true }); assert(/^N10 G21$/m.test(t) && /^N30 G71 P40 Q60/m.test(t) && /^N40 G00/m.test(t) && !/^N\d+ O/m.test(t), t);
+  assert.equal(L.togliNumeri(t).match(/^N/gm).length, 2); assert.equal(L.maiuscolo('g01 x2. (ciao)'), 'G01 X2. (ciao)');
+  const p = L.senzaDoppi('G71 P10 Q20\nN10 G00 X1.\nN20 X5.', c); assert.equal(p, 'G71 P30 Q40\nN30 G00 X1.\nN40 X5.');
+  assert.equal(L.trova(c, 'x').length, 3 + 0); assert.equal(L.sostituisci('X10. X10.', 'x10.', 'X12.'), 'X12. X12.'); assert.equal(L.sostituisci('AA', 'a', 'AA'), 'AAAA');
+  for (const s of L.SFIDE) { const g = L.genera(s.p), o = { grezzo: s.p.grezzo, utensili: g.utensili }, a = L.simula(g.codice, o), b = L.simula(L.rinumera(g.codice, { passo: 10, tutti: true }), o); assert.equal(a.allarmi.length, b.allarmi.length, s.id); assert(Math.abs(L.raggioA(a.mat, -5).e - L.raggioA(b.mat, -5).e) < 1e-6); const T = L.tempoRif(s.p); assert(T > 1, 'tempo ' + s.id + T); assert.equal(L.stelle(a.allarmi, T, T), 3, s.id); }
+});
 prova('esame', () => { for (let s = 1; s < 80; s++) { const e = L.esame(s * 31); assert.equal(e.length, L.ESAME.domande); e.forEach(buona); assert.equal(new Set(e.filter(c => c.tema).map(c => c.tema)).size, L.TEMI.length); } });
 console.log(n + ' prove della palestra, ' + L.TEMI.length + ' temi, ' + L.TEMI.reduce((s, t) => s + t.fai.length, 0) + ' tipi di esercizio');

@@ -4,7 +4,7 @@
   'use strict';
   const nodo = typeof module !== 'undefined' && module.exports;
   const L = nodo ? require('./corsi.js') : radice.L, O = nodo ? require('../../../calcoli.js') : radice.Officina, N = L.iso;
-  const it = (v, d) => { let s = d === undefined ? String(+(+v).toFixed(3)) : (+v).toFixed(d); return s.replace('.', ','); }, t2 = v => +(+v).toFixed(2), t3 = v => +(+v).toFixed(3), seg = v => (v > 0 ? '+' : v < 0 ? '−' : '') + it(Math.abs(v));
+  const it = (v, d) => { let s = d === undefined ? String(+(+v).toFixed(3)) : (+v).toFixed(d); return L.virgola === false ? s : s.replace('.', ','); }, t2 = v => +(+v).toFixed(2), t3 = v => +(+v).toFixed(3), seg = v => (v > 0 ? '+' : v < 0 ? '−' : '') + it(Math.abs(v));
   const quiz = (d, giusta, sbagliate, s, o) => { const v = [giusta]; for (const x of sbagliate) if (!v.includes(x) && v.length < 4) v.push(x); return Object.assign({ t: 'quiz', d, o: v, s }, o); }, num = (d, sol, u, s, o) => Object.assign({ t: 'numero', d, sol, u, s }, o), scrivi = (d, sol, s) => ({ t: 'scrivi', d, sol: [].concat(sol), s });
   // un caso: i = intero, m = multiplo, sc = scelta
   const dado = r => ({ r, i: (a, b) => a + Math.floor(r() * (b - a + 1)), sc: a => a[Math.floor(r() * a.length)], m: (a, b, p) => t3(a + Math.floor(r() * (Math.round((b - a) / p) + 1)) * p) });
