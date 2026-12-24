@@ -123,6 +123,31 @@ const server = http.createServer((q, r) => {
   await pg.goto(url); await pg.waitForTimeout(300);
   ok(await pg.evaluate(() => Lingua.corrente === 'en'), 'telefono in svedese: inglese');
   await pg.context().close();
+  // 5) 2.74.0: ogni altra lingua: si carica da sola, barra tradotta, schermate senza errori e senza scorrere di lato, numeri e commenti giusti
+  const LOC = { es: 'es-ES', fr: 'fr-FR', de: 'de-DE', tr: 'tr-TR', ru: 'ru-RU', ar: 'ar-EG', hi: 'hi-IN', zh: 'zh-CN', ja: 'ja-JP', ko: 'ko-KR' };
+  await Promise.all(Object.keys(LOC).map(async l => {
+    const q = await nuova(LOC[l]);
+    await q.goto(url); await q.waitForTimeout(500);
+    ok(await q.evaluate(l => Lingua.corrente === l && document.documentElement.lang === l && document.documentElement.dir === (l === 'ar' ? 'rtl' : 'ltr'), l), l + ': lingua automatica e verso della pagina');
+    const barra = await q.$$eval('#barra button', x => x.map(e => e.textContent.trim()));
+    const trad = await q.evaluate(() => ['Home', 'Disegna', 'Controlla', 'Calcoli', 'Archivio'].map(x => Lingua.t(x)));
+    ok(barra.join() === trad.join() && new Set(barra).size === 5 && !barra.includes('Disegna') && !barra.includes('Draw'), l + ': barra ' + barra.join());
+    if (process.env.LINGUA_BARRE) console.log(l, barra.join(' | '));
+    for (const s of schermi) {
+      await q.evaluate(h => { location.hash = h; }, s); await q.waitForTimeout(90);
+      const r = await q.evaluate(() => ({ l: document.documentElement.scrollWidth - innerWidth, e: [...document.querySelectorAll('#schermo .errore')].map(e => e.textContent).filter(t => t === Lingua.t('Errore in questa schermata') || /Errore in questa/.test(t)) }));
+      ok(r.l <= 1, l + ' ' + s + ': la pagina scorre di lato di ' + r.l + ' px');
+      ok(!r.e.length, l + ' ' + s + ': ' + r.e.join());
+    }
+    // i commenti nei programmi restano in lettere latine, i segnaposto non si vedono, il ciclo proposto funziona
+    const g = await q.evaluate(() => {
+      const O = App.O, M = O.MODELLI_LAVORO[4], P = O.proponiLavoro(Object.assign({ modo: M.modo, scelte: {} }, M.dati()), { mat: O.MATERIALI[4], tab: [], nmax: 3000 }), r = O.programmaLavoro(P, {}, { num: 1, nome: 'P' });
+      return { strano: r.righe.filter(x => /[^\x20-\x7e]/.test(x)), segni: [document.body.textContent].filter(t => /\{\*?\d?\}/.test(t)).length, quante: r.righe.length };
+    });
+    ok(g.quante > 20 && !g.strano.length, l + ': lettere non ammesse nel programma: ' + g.strano.slice(0, 3).join(' '));
+    ok(!g.segni, l + ': segnaposto non riempiti nella pagina');
+    await q.context().close();
+  }));
   await b.close(); server.close();
   if (errori.length) { console.error('ERRORI:\n' + errori.join('\n')); process.exit(1); }
   console.log('OK lingua');

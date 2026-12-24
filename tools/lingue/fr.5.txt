@@ -147,4 +147,8 @@ celui actif sur la machine
 Outils trop courts
 Pièce serrée et bon porte-à-faux : les mors ne touchent pas l'outil
 Z0 sur la face de la pièce, X sur le diamètre
-Annuler @modifica
+Annuler
+Accueil
+Calculs
+Utilisés récemment
+Continuer le dernier travail

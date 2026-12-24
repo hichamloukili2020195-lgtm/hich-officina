@@ -12,7 +12,7 @@
   // cifre sempre 0-9: sono quelle della macchina. Virgola o punto dei decimali come si usa nella lingua
   const LOCALE = { it: 'it-IT', en: 'en-US', es: 'es-ES', fr: 'fr-FR', de: 'de-DE', tr: 'tr-TR', ru: 'ru-RU', ar: 'en-US', hi: 'en-US', zh: 'en-US', ja: 'en-US', ko: 'en-US' };
   const CON_FILE = ['es', 'fr', 'de', 'tr', 'ru', 'ar', 'hi', 'zh', 'ja', 'ko'], VIRGOLA = ['es', 'fr', 'de', 'tr', 'ru'], LATINE = ['en', 'es', 'fr', 'de', 'tr'];
-  const L = { LINGUE, corrente: 'it', dizionari: {}, mancanti: null, raccolta: radice.__linguaRaccolta || null };
+  const L = { LINGUE, corrente: 'it', dizionari: {}, mancanti: null, inglesi: null, raccolta: radice.__linguaRaccolta || null };
   const comp = {};   // lingua -> {esatte: Map, modelli: [{re, val}]}
 
   const compila = lingua => {
@@ -40,8 +40,8 @@
     if (r === null) { if (L.mancanti) L.mancanti.add(core); return s; }
     return m[1] + r + m[3];
   }
-  /** Nella lingua scelta; quello che manca, in inglese. */
-  const trR = (s, c, prof) => { const r = tr(s, c, prof); return r === null && c.riserva ? tr(s, c.riserva, prof) : r; };
+  /** Nella lingua scelta; quello che manca, in inglese (L.inglesi, solo per le prove: quali testi). */
+  const trR = (s, c, prof) => { const r = tr(s, c, prof); if (r !== null || !c.riserva) return r; const e = tr(s, c.riserva, prof); if (e !== null && L.inglesi) L.inglesi.add(s); return e; };
   function tr(core, c, prof) {
     if (c.esatte.has(core)) return c.esatte.get(core);
     if (prof > 4) return null;
@@ -63,7 +63,7 @@
       // prima le note di due o tre frasi che nel dizionario stanno insieme, poi la frase da sola
       let x = null, quante = 0;
       for (const n of [4, 2]) if (i + n < pezzi.length && (x = intero(pezzi.slice(i, i + n + 1).join(''), c, prof + 1)) !== null) { quante = n; break; }
-      if (x === null) { x = tr(p, c, prof + 1); if (x === null && c.riserva) { x = tr(p, c.riserva, prof + 1); if (x !== null) { out.push(x); continue; } } }
+      if (x === null) { x = tr(p, c, prof + 1); if (x === null && c.riserva) { x = tr(p, c.riserva, prof + 1); if (x !== null) { if (L.inglesi) L.inglesi.add(p); out.push(x); continue; } } }
       if (x !== null) fatte++;
       out.push(x === null ? p : x); i += quante;
     }

@@ -147,4 +147,8 @@ el activo en la máquina
 Herramientas demasiado cortas
 Pieza apretada y voladizo correcto: las garras no tocan la herramienta
 Z0 en la cara de la pieza, X en el diámetro
-Deshacer @modifica
+Deshacer
+Inicio
+Cálculos
+Usados hace poco
+Continuar el último trabajo

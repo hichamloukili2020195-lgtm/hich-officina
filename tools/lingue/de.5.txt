@@ -147,4 +147,4 @@ der an der Maschine aktive
 Werkzeuge zu kurz
 Teil gespannt und richtige Auskragung: die Backen berühren das Werkzeug nicht
 Z0 an der Stirnfläche, X auf dem Durchmesser
-@modifica rückgängig
+rückgängig

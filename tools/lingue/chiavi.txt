@@ -1914,3 +1914,907 @@ Utensili troppo corti
 Pezzo serrato e sporgenza giusta: le griffe non toccano l'utensile
 Z0 sulla faccia del pezzo, X sul diametro
 Annulla @modifica
+Home
+Calcoli
+Usati di recente
+Continua l'ultimo lavoro
+Aggiunto ai preferiti
+Cambia segno
+Campo dopo
+Cancella una cifra
+Conferma
+Non riesco a salvare i dati su questo telefono: fai la copia di sicurezza (Impostazioni)
+Ricerca
+Scrivi almeno due lettere: programmi, pezzi, materiali, filetti, tolleranze, codici G e M, utensili, durezze, schermate.
+Tastierino numerico
+Togli dai preferiti
+Virgola
+Non riesco a copiare: tieni premuto sul testo
+Stampa non disponibile qui: usa Condividi
+foto non leggibile
+Azzera i campi di questa schermata
+passo {} di {}
+Una misura è troppo grande ({*}): controlla gli zeri e la virgola.
+Riga {}: {*}
+Arco in senso antiorario fino a {*}
+Dentro l'utensile · riga {}
+Inizio utensile · riga {}
+X (diametro) {}
+X (diametro) {}, Z {}
+rapido dentro il materiale: l'utensile T{} arriva a X {} Z {} dove c'è ancora il grezzo
+{*} con avanzamento {} mm/giro
+Ripartenza da riga {}
+Ripartenza da T{} · {*}
+Pezzo {}
+Fase {}: {*}
+Ripartenza da T{}
+Parametro {}: la lettera {*} non si può usare (vanno {*}).
+Nota scritta dal programmatore: {*}
+Cerca in tutta l'app
+Navigazione principale
+Ciclo G{}: {*} nel punto {*}
+Programma {*}
+T{} tornitura
+Punto sicuro più vicino: riga {}.
+da {} a {} mm
+Mostra la lavorazione {} sul disegno
+Lavorazione {} accesa
+Cambia programma
+fn {} mm/giro
+X punto {}
+Z punto {}
+raccordo R punto {}
+smusso C punto {}
+Apri il programma
+Elimina
+Premi ancora per eliminare
+invece di {}
+Controllare il programma prima di lavorare
+Dove ti sei fermato
+numero di riga, oppure N120
+Oppure scegli tu da dove
+Controllato: da qui in poi i tagli sono gli stessi del programma intero.
+Fai i primi movimenti in blocco singolo con i rapidi bassi.
+Cosa cambiare
+Sposta lo zero
+Giri e avanzamenti in %
+Cambia numero utensile
+Righe N
+Specchia
+Destra e sinistra (X cambia segno)
+Sopra e sotto (Y cambia segno)
+Intorno alla quota
+0 = intorno allo zero pezzo
+Ruota di
+antiorario, intorno allo zero pezzo
+270° (90° orario)
+Avanzamenti
+100 = come adesso
+Numero di adesso
+Numero nuovo
+Numeri di riga
+Metti N10, N20...
+Di quanto in quanto
+Attrezzaggio {*}
+Foglio di attrezzaggio: {*}
+Tratto fino al punto {}
+Come sono messi
+A passo fisso, uno zero solo
+Ognuno con la sua origine (G54, G55...)
+Pezzi in X
+Pezzi in Y
+da un pezzo al successivo
+al massimo 6
+Giri (vuoto = {})
+Troncatura a {} T{}
+Schermata: {*}
+Riga non trovata nel programma.
+Attiva la correzione della lunghezza utensile (correttore H{})
+Avvia
+Azzerati {} pezzi. I taglienti restano.
+Regole personalizzate applicate al testo ISO: controlla le prime righe e prova a vuoto.
+Rimetti i materiali di serie
+Cosa non va (scrivi qui sotto):
+--- non cancellare ---
+Versione: {*}
+Telefono: {*}
+Schermo: {*}
+Serraggio e origine
+Anteprima del foglio
+Con Stampa scegli la stampante oppure "Salva come PDF".
+FUORI: bassa di {}
+sul diametro
+Avanzamento (vuoto = {})
+Scrivi il diametro.
+serve almeno {} mm
+min, prima {}
+Copia del
+Accende il mandrino in senso orario a {} giri/min.
+Porta la torretta nella posizione di cambio prima di partire.
+Pezzi per carico
+Tempo di lavoro di tutti
+Cambi utensile
+Righe
+Controllato: ogni pezzo ha gli stessi tagli del programma di partenza.
+Tra un pezzo e l'altro la fresa si sposta a Z{}: morse e staffe devono stare più in basso.
+Fai una foto del disegno, dritta e senza riflessi
+Materiale salvato
+Controllare a vuoto prima di lavorare
+Cambio utensile: monta il T{}.
+Numero T
+posto nel magazzino o sulla torretta
+es. fresa {} taglienti alluminio
+Lunghezza sporgente
+Raggio punta / spigolo
+Premi ancora Elimina per confermare
+Cerca: nome, cliente, commessa, codice, materiale, note
+Cerca un pezzo
+Salvato hich-officina-copia{}{}{}.json
+Ripristinare la copia?
+I dati di adesso su questo telefono vengono sostituiti.
+Giù
+Sposta su {}
+Sposta giù {}
+Elimina {}
+Scatta la foto del pezzo, dritta e vicina,
+con i due lati ben visibili
+Compila i campi per vedere il risultato.
+Nessun codice trovato. Prova con un'altra parola o togli il filtro della macchina.
+Nel testo non trovo la lista dei materiali.
+Scrivi l'orario così: 6-14 oppure 7:30-16:30.
+Fori a griglia
+su {}
+Altre {} righe cambiate.
+Fase
+Azzera solo il primo pezzo: gli altri devono stare al passo giusto.
+Aggiunta alla sequenza ({} lavorazioni)
+Finitura
+La lettura delle foto funziona nell'app Android (APK). Qui incolla il testo o scegli un file.
+Utensile salvato
+vista dall'alto
+Z0 sopra
+Niente con queste parole. Prova con una parola sola.
+Quote di lavoro X
+Quote di lavoro Z
+Montato
+Diametro alla fine Ø
+Diametro Ø
+Scrivi il campo come H7, g6, js6...
+X (diametro)
+Il programma ha un errore: {*}
+Incolla un programma o scegli un file.
+Incolla prima il programma
+più grosso del grezzo
+Passata in Z (vuoto = {})
+Passata in Z: {} mm (proposta dal materiale).
+Salvato materiali{}{}{}.json
+{} lavorazioni, {} utensili.
+L'invio alla macchina si fa dall'app Android (APK)
+Il testo non è un JSON valido: copia tutto, dalla prima { all'ultima }.
+Tocca (o trascina) per disegnare: il mirino sta sopra il dito e il punto si mette quando lo alzi. Per rettangolo, cerchio e asola: trascina dal primo punto al secondo, oppure tocca due volte.
+Grezzo ipotizzato: diametro {} mm (il più grande lavorato), da Z{} a Z{}. Scrivi il grezzo vero per un controllo più giusto.
+Righe cambiate
+Controllato: i movimenti tornano.
+Riga
+Prima
+Dopo
+Tieni e fai un'altra modifica
+Non ci sono macro tue da esportare
+Accende il refrigerante
+Ferma il mandrino.
+Ciclo fisso G{}: {*} nel punto {*}
+Controllo salvato
+Controlli fatti
+Data
+Specchia (pezzo destro o sinistro)
+Copia ripristinata
+{*} passante
+Correggi prima gli errori
+un arco G{}
+arco G{}
+Passata a vuoto
+da {} a {}
+Spegne il refrigerante.
+FUORI: alta di {}
+Scrivi di quanto spostare.
+Parametro {*}: manca il valore.
+Vivo
+Salvato utensili{}{}{}.json
+La misura è lontana {} mm dalla quota: non è usura. Controlla utensile, origine e programma.
+giri
+Elimina la linea
+Dividi a metà
+Diventa un arco
+Sposta di
+Sinistra
+Destra
++ Isola
+Resta in piedi dentro una tasca
+Tasche, fori e profili
+Aggiungi una forma
+Rettangolare, con raggio agli angoli
+Tasca tonda
+Fresata a elica
+Liscio, filettato o alesato
+Fori a cerchio
+Su una circonferenza
+File e colonne
+Tra due centri
+A punti, contorno o tasca
+minuti stimati
+utensili
+di {}
+Linea {}: Cono da Ø{} a Ø{}, lungo {} ({}°)
+Sfacciatura T{}
+Sgrossatura e finitura del profilo T{}
+Spianatura ({} mm) D{} T{}
+Porta l'asse Z in alto, lontano dal pezzo, prima di partire.
+Segno di inizio o di fine del file (%).
+Misurata
+Fino al diametro Ø
++ Contorno
+Taglia lungo la linea con G{}/G{}
+Niente per "{*}".
+Niente per "{*}". Prova M10, H7 25, 316, G83, T5 o il nome di un pezzo.
+Salvato in Programmi salvati
+{} mm · serve almeno {} mm
+da origine X{} Y{}
+Sezione
+X in diametro
+giri/min (Vc costante)
+Diametri lavorati
+La lettura delle foto funziona nell'app Android (APK). Qui puoi incollare il testo delle quote.
+Passo del filetto
+Arco in senso orario fino a {*}
+La riga è prima del primo utensile: riparti dall'inizio.
+Nessun utensile.
+Aggiungi i tuoi: poi in Nuovo programma ISO li scegli e si riempiono numero T, diametro e taglienti.
+Scrivi quanti pezzi dura il tagliente
++ Tasca
+Svuota l'interno
+Spianatura ({} mm) D{}
+Programma pronto
+righe
+Materiale a pezzo
+a pezzo
+{} pezzo
+minuti totali
+Stima: tempo di taglio più {} minuti a cambio utensile, a {} €/h (cambialo in Impostazioni). Il costo del materiale lo scrivi tu.
+Utensili da montare
+Programma indicativo: controllalo e provalo a vuoto prima di lavorare.
+Tabella utensili vuota
+Apri un programma
+griffe
+Z0 faccia
+asse X0
+Mancano
+Aggiungi prima le lavorazioni
+Attenzione: {*}
+Fresa {} · Punta {} · Maschio {} · Tornio {} m/min
+Arco in senso antiorario fino a X {}, Y {}, centro a distanza I {}, J {}.
+Centrino M{}x{} ({} fori) T{}
+Punta Ø{} per M{}x{} ({} fori) T{}
+Contorno esterno D{} T{}
+Tasca {}x{} D{} T{}
+Annulla la compensazione del raggio utensile
+Passata in Z
+Cerchio {}
+se non è passante
+Smusso all'imbocco
+vuoto = automatico
++ Maschio
++ Alesato
+Proposte dalle regole di officina. Tocca una lavorazione per vederne il percorso sul disegno e correggere giri, avanzamento e passate; spegni quelle che non servono.
+Note ({})
+Acciaio da bonifica non bonificato (circa 200 HB).
+Sovrametallo di finitura
+Centrino D{} T{}
+Smusso {}x{}° T{}
+Centrinatura · S{} F{}
+Smusso
+Ordina come in officina
+Svuota
+Fine modifica
+Apri o genera un programma, poi premi Simula.
+Prova un esempio
+Ø{} passante · {} fori
+oppure il semiangolo
+Semiangolo
+se il Ø è vuoto
+Taglia il pezzo per vedere l'interno
+Sezione: no
+Macro salvata
+{} su {}
+Nome del parametro {}
+Valore del parametro {}
+Per questo materiale non ci sono dati per questo utensile.
+Nessun errore, {} avvisi
+{} lati
+Smusso {}x{}° M{}x{} ({} fori) T{}
+Maschio M{}x{} ({} fori) T{}
+La tabella utensili è vuota
+Nei cicli torna al piano di partenza
+Annulla il ciclo fisso.
+Numero del programma: O{} ({*}). Con questo nome lo trovi sulla macchina.
+Bombato (convesso)
+Incavato (concavo)
+Rettangolo {}
+Condividi il disegno
+PDF del disegno
+in scala, con cartiglio e quote
+Immagine PNG
+da guardare sul telefono
+File DXF
+per un altro programma di disegno
+il testo del programma calcolato
+Usare il modello?
+Il disegno di adesso viene sostituito da "{*}". Puoi salvarlo prima con un nome.
+Usa il modello
+M{}x{} passante · {} fori
+lavorazioni
+Diametro del pezzo
+Punto {} X
+Punto {} Y
+Punta D{} T{}
+Nuova macro
+Primo parametro
+SCRIVI QUI IL SOTTOPROGRAMMA
+USA #1 PER A, #2 PER B, ...
+Numero del sottoprogramma da 1 a 9999.
+Quote di lavoro Y
+Sporgenza (minima)
+Spigolo alla fine della linea:
+Materiale: no
+Da tenere (centro tolleranza)
+{*} · giri limitati al massimo ({})
+nome
+valore o formula
+T{} filettatura
+quote in mm, da controllare
+Punto P{}: spigolo
+Ci si arriva con
+una retta
+Raggio dell'arco
+Raccordo nello spigolo
+Smusso nello spigolo
+Punto dopo
+Elimina il punto
+Passata di finitura (G{})
+Punti del profilo (X diametro, Z), dalla testa verso il mandrino
+inizio
+raccordo R
+smusso C
+retta
+Aggiungi punto
+Il tratto dice come si arriva al punto; raccordo e smusso stanno nello spigolo del punto (tra due rette). Il primo punto è l'inizio della finitura (es. X{} Z{}).
+Disegna col dito e vedi in {}D
+{} pezzi
+Punta Ø{} per {*}
+Piano di lavoro XY (vale per archi e compensazione)
+Annulla la correzione della lunghezza utensile
+Annulla il ciclo fisso
+Quote assolute (misurate dallo zero pezzo)
+Usa l'origine pezzo G{} (lo zero del pezzo)
+X sinistra
+Y sotto
+X destra
+Y sopra
+Raggio degli angoli
++ Incisione
+Linee a profondità fissa con una fresa piccola
+Eliminato. Premi Ripristina per riaverlo
+Fuori tolleranza
+Scrivi il diametro e un'eccentricità minore del raggio.
+Stato: {*}
+Quantità: {*}
+(Dati indicativi: controllali prima di lavorare)
+Premi ancora per eliminare il pezzo
+{} programmi
+Programma {*} · {*}
+Inserimento numerico
+Scegli uno strumento
+Chiudi l'inserimento numerico
+Poi scrivi qui il punto
+Cancella
+Fine profilo
+Chiudi profilo
+Scrivi le misure del pezzo (lunghezza, larghezza, spessore).
+Smusso dei bordi
+Tempo preso dal programma
+Lunghezza a {} °C
+Misure del pezzo mancanti.
+{} giri/min
+Nessuna quota.
+Aggiungile nel pezzo: nome, nominale e tolleranza.
+Limiti
+Centro
+Si scrive
+Copia l'esempio
+Disegna il profilo con il dito dalla testa (a destra) verso il mandrino: il tratto diventa rette sulla griglia. Tocca una linea o un punto per correggerlo.
+Utensile {} con correttore {}
+Limite massimo dei giri: {} giri/min
+Velocità di taglio costante a {} m/min: i giri cambiano col diametro
+Ciclo proposto: {} lavorazioni, {} utensili, circa {} min
+Anteprima del ciclo
+Controllo del programma: nessun errore. I dati vengono dai materiali e dalla tabella utensili: controlla utensili, origini e staffaggio prima di lavorare.
+Crea il pezzo con le misure da controllare
+Può venire con gioco o con interferenza: montaggio con il martello di plastica.
+Prova della macro
+Utensili non trovati nella tabella: numeri proposti T{} T{} T{} T{}, da controllare.
+Materiale: {*}
+. Contorno esterno con origine nello spigolo in basso a sinistra, fresatura concorde. Spigoli vivi.
+Il profilo esce dal grezzo (D{} oltre D{}).
+Già fatto: {*}.
+Benvenuto
+Disegni il pezzo scrivendo le quote, l'app propone le lavorazioni e scrive il programma. Dimmi la tua macchina:
+Tutte e due
+Giri massimi fresa
+Giri massimi tornio
+Prova con un esempio
+Salta
+Foratura a gradini
+Contorno esterno D{}
+Utensili non trovati nella tabella: numeri proposti T{}, da controllare.
+Giri limitati al massimo delle impostazioni ({}).
+Troppo di
+Lunghezza della barra
+Larghezza del taglio
+lama della sega
+Spezzone che si perde
+presa della morsa
+Pezzi: lunghezza x quantità, uno per riga
+Barre che servono
+Materiale usato
+Avanzo dell'ultima barra
+Tagli
+Avanzo
+Prima i pezzi lunghi, ognuno nella barra dove avanza meno: di solito è la soluzione migliore o a una barra dalla migliore.
+Modifica del programma
+Arco al punto {}: raggio troppo piccolo per la distanza tra i punti.
+Ghisa
+Rame
+Plastica (nylon)
+Temperatura di riferimento
+Temperatura del pezzo
+Variazione di lunghezza
+Coefficiente
+Si misura a {} °C: un pezzo di alluminio lungo {} mm a {} °C è più lungo di {} µm. Valori medi.
+Giri limitati al massimo: la Vc vera è {} m/min.
+{*}: profondità radiale {} mm in {} passate + 1 a vuoto.
+Premi ancora: le modifiche si perdono
+Scrivi la misura trovata.
+Centro fresa: sì
+Simula l'esempio
+Accende il mandrino in senso orario
+Ancora nessuna linea: tocca il disegno o usa Aggiungi.
+Scrivi lo spessore del pezzo.
+Salvato disegno.png
+Salvato disegno.pdf
+Esci
+Diametro esterno
+: Avanzamento = passo x giri.
+Conicità sulla lunghezza
+Ogni 100 mm
+Correggi la X finale
+Nella finitura scrivi la X di fine passata corretta di questo valore. Se cambia da un pezzo all'altro è flessione o usura: guarda Problemi e rimedi.
+Scrivi le percentuali: 100 = come adesso, al massimo 500.
+Passacavi tedeschi (norma ritirata, ancora diffusi). Diametro esterno e filetti per pollice.
+Filetti/"
+R arco punto {}
+Le origini arrivano a G59: da G{} ci stanno al massimo {} pezzi.
+Colori: profondità
+Salvato disegno.dxf
+Piastra
+Albero p{}
+Interferenza
+Montaggio a pressa o a caldo.
+Distanza tra due fori
+Angolo tra i fori
+Massimo
+Minimo
+Diametro dei fili
+vuoto = filo ideale
+Misura letta
+sopra i fili, facoltativa
+Misura sopra i fili (centro 6g)
+Misura minima 6g
+Misura massima 6g
+Filo ideale
+Misura senza tolleranza
+Peso al metro
+Lettura del rifrattometro
+Fattore del prodotto
+dalla scheda dell'olio
+Concentrazione voluta
+Litri nella vasca ora
+Litri a vasca piena
+vuoto = non rabbocchi
+Concentrazione
+Troppo magra
+Olio da aggiungere
+Acqua da aggiungere
+Rabbocco al
+Concentrazione finale
+Prepara il rabbocco a parte: prima l'acqua, poi l'olio versato piano mescolando, mai il contrario. Sotto il 4-5% arrivano ruggine e batteri; vale sempre la scheda del prodotto.
+Nessun errore, {} avviso
+Colori: metallo
+Avanzamento mm/min
+Metrico {}°
+Trapezio {}°
+Diametro alla fine
+per il conico; vuoto = cilindrico
+Lunghezza filetto da Z{}
+dal materiale, metà della tornitura
+Giri fissi S
+Lascia una gola di scarico o tieni conto della rampa di uscita del filetto.
+. Metrico: profondità radiale {} mm in {} passate + {} a vuoto. Lascia una gola di scarico o tieni conto della rampa di uscita del filetto.
+La tabella va da 6 a 110 mm di albero.
+Tempo che manca
+vuoto = la più grande che ci sta
+Linea {}: Cilindro Ø{} lungo {}
+quello che viene dopo si sposta
+Lavorazioni su questa linea
+Gola di scarico alla fine
+Gruppo del filetto
+Metrico grosso
+Metrico fine
+Gas conico R
+Gola alla fine della linea (larghezza):
+Zigrinatura (passo):
+Sovrametallo per la rettifica (sul diametro):
+Variabile contatore (500-999)
+Orizzontale
+Nome non valido: "{*}" (lettere e cifre, senza x, non pi/sqrt/sin...)
+Salvato macro{}{}{}.json
+Tolleranza non capita: scrivi H7, ±0,05 oppure +0,1 -0,05
+(riga {})
+Il disegno di adesso viene sostituito da "Piastra con tasca". Puoi salvarlo prima con un nome.
+Centrino M{}x{} ({} fori)
+Punta Ø{} per M{}x{} ({} fori)
+: Fresa a inserti: conta gli inserti come taglienti.
+Nessun programma: generane uno o aprine uno.
+Nuovo programma
+Z fianco destro
+Larghezza gola
+Larghezza utensile
+. {} affondamenti. Z riferita al fianco DESTRO dell'utensile.
+PDF salvato (senza QR: {*})
+Tasca {}x{} D{}
+Scrivi la velocità di taglio Vc e il diametro.
+Scegli prima un elemento (con Seleziona) o più elementi (con Finestra).
+Utensili non trovati nella tabella: numeri proposti T{} T{}, da controllare.
+Confronto col disegno: sì
+Preforo {} · nocciolo D{} {} · medio {}
+Pezzo · {*}
+Azzera ogni pezzo nella sua origine, da G{} a G{}, con le Z a quasi la stessa altezza.
+Troncatura con la lama larga {} (fianco destro a Z{}).
+Avanzamento di tastatura
+CONTROLLA IL CODICE DI TASTATURA E LE VARIABILI DELLA TUA MACCHINA
+Gola di scarico su Ø{} larga {}
+Troncatura a {}
+Percorso: no
+Trapezio americano in pollici, viti di manovra.
+Scrivi l'avanzamento al giro.
+Conico {}:{}
+Tubi americani, conico {}:{} ({}°{}'). Il diametro è quello all'inizio del filetto. NPTF ha le stesse misure ma tiene senza sigillante. Il preforo è per maschio conico, indicativo.
+fz {} mm/dente · ap {} mm · ae {} mm · giri limitati al massimo ({})
+Fuori dal disegno (il pezzo è dentro)
+Dentro il disegno
+Sulla linea, senza compensazione
+vuoto = scelta dalla tabella utensili
+vuoto = dal materiale
+Passa anche una fresa D20.
+Modello "{*}": correggi le quote
+Tutte le lavorazioni sono spente.
+Scrivi il diametro del grezzo.
+Router: fresa a 2 taglienti, aspirazione.
+Lunghezza tasca X
+Larghezza tasca Y
+Quota nominale
+h7, ±0,05 oppure +0,1 -0,05
+Misure prese
+separate da spazio o una per riga
+buona
+Media
+Scarto tipo
+Per centrare sposta di
+Cpk da 1,33 in su: serie sicura. Con meno di 25 misure il risultato è solo indicativo.
+Diametro del tastatore
+facoltativo
+Hai toccato
+Dentro un foro
+Fuori da un perno
+Pezzo storto: distanza tra le letture
+Differenza tra le letture
+Tre punti ben distanti sul bordo, letti con la stessa altezza Z. Pezzo storto: tocca lo stesso lato in due punti e scrivi distanza e differenza; l'angolo serve per raddrizzare il pezzo o per la rotazione G68.
+Quote, una per riga
+col meno quelle da togliere; tolleranza ±0,1 o h9
+Quota che risulta
+Campo in tutto
+Caso probabile
+Massimo e minimo valgono sempre. Il caso probabile vale per le serie, quando le quote variano ognuna per conto suo.
+Diametro medio trovato
+{*} prof. {}
+T{} · Tornitura
+Profondità (negativa)
+Scrivi l'avanzamento al dente fz.
+T{} · Fresatura
+Scrivi quanti pezzi in X e in Y: almeno 2 in tutto.
+Il disegno è vuoto: scegli uno strumento e disegna.
+Sul tornio, con S, fissa i giri massimi del mandrino: indispensabile con G96, perché avvicinandosi al centro i giri salirebbero troppo.
+giri massimi al minuto
+Su alcuni controlli G50 X.. Z.. imposta l'origine: guarda il manuale.
+Numero del programma del pezzo
+Etichetta del pezzo
+Codice QR del pezzo
+Salva come immagine
+Origine: {*}
+BUONA ({} dal centro)
+{} di {} pezzi
+Restano {}
+Cambiato
+quota oltre 3000 mm: forse un numero letto male
+Misura del filetto
+Smusso {}x{}° M{}x{} ({} fori)
+Maschio M{}x{} ({} fori)
+L'avanzamento lo decide il passo: cambia da solo con i giri.
+Più tenace della grigia: emulsione o aria.
+Con 100% e 100% non cambia niente.
+Scrivi due dati: due lati, oppure un lato e l'angolo (minore di 90°). Lascia vuoti gli altri.
+Premi ancora per svuotare
+Austenitico: si incrudisce, non fermare l'utensile nel taglio e non strisciare.
+Il programma usa più origini (G{}, G{}): in questo linguaggio usa i pezzi a passo fisso con uno zero solo. Qui sotto resta il programma ISO.
+Fuori campo: la tabella vale da 20 a 65 HRC.
+Sequenza delle lavorazioni
+Dati di taglio
+Fatta
+Linea {}: Arco R{} bombato fino a Ø{}, lungo {}
+Diventa una retta
+R arco
+Riga {}: taglio con il mandrino fermo: manca M{} o M{} (o la S)
+Variabili alla fine
+Passo fine (ISO 262): si scrive M10x1. Preforo = D - P.
+Confronto col disegno
+: il pezzo simulato corrisponde al disegno (tolleranza {} mm; spigoli, smussi e filetti non si confrontano).
+Scrivi quanti pezzi: almeno 2.
+Compensazione raggio a destra del profilo
+Testo da incidere
+Testo (lettere maiuscole, numeri e - . , : / + = ( ) % #)
+Altezza delle lettere (mm)
+Profondità (mm)
+Angolo (gradi)
+Crea il testo
+Codice QR del programma
+Scrivi un numero maggiore di zero.
+Modulo
+Numero di denti
+Denti della ruota accoppiata
+facoltativo, per l'interasse
+Angolo di pressione
+Rapporto del divisore
+di solito {}
+Diametro primitivo
+Diametro esterno (da tornire)
+Altezza del dente
+Spessore del dente
+Diametro di base
+Divisore {}:{} per {} divisioni
+{} giro e {}/{} di giro
+Denti dritti, dente normale (addendum = modulo). Il divisore da la frazione di giro: sul disco si conta il numero di fori che corrisponde.
+Niente trovato.
+Ferma il programma ogni N pezzi (controllo misura o cambio inserto) contando nella variabile scelta.
+Ogni quanti pezzi
+PAUSA OGNI #3 PEZZI, CONTATORE #[#22]
+CONTROLLA IL PEZZO
+ISO {}, filetto cilindrico non a tenuta. Il preforo è indicativo (D - {} P): vale il costruttore del maschio.
+Trova il centro di un foro con il tastatore: tocca a X+ X- Y+ Y- e scrive il centro nell'origine scelta.
+Diametro indicativo del foro
+Origine da scrivere (54-59)
+CENTRAGGIO: TASTATORE NEL FORO, SOTTO IL BORDO
+DIAMETRO MISURATO IN X: #121 - #122
+zigrinatura {}
+Gola di scarico larga {} alla fine del filetto M{*}.
+Ciclo G{}: foratura semplice nel punto X {}, Y {}. (movimento {} di {})
+Quota {}
+Linea {}: Spallamento da Ø{} a Ø{}
+Incisione
+Diametro della punta
+vuoto = dalla tabella
+: Vc della tornitura x0,6, avanzamento x0,3.
+Scrivi la velocità di taglio Vc e il diametro della fresa.
+Si incrudisce molto: avanzamento sempre deciso, refrigerazione abbondante.
+{} giri per livello, discesa a rampa di 3°. Raggio negli spigoli = raggio della fresa ({}).
+Super duplex: ancora più severo del F51.
+Campo di tolleranza H{}
+Scostamento superiore
+Scostamento inferiore
+Scanalatura dritta in X dal punto attuale, a passate in Z con andata e ritorno.
+Lunghezza in X (anche negativa)
+SCANALATURA DAL PUNTO ATTUALE
+T{} tornitura; T{} tornitura
+Scrivi la lunghezza
+S è la velocità di taglio in metri al minuto: i giri cambiano da soli con il diametro, così la finitura è uguale su tutto il pezzo.
+velocità di taglio (m/min)
+Sempre con il limite dei giri G50 prima.
+Tutte le quote e gli avanzamenti sono in millimetri. Si scrive all'inizio del programma.
+La passata è più larga della fresa.
+I giri superano il massimo impostato.
+Pezzi del lotto
+LOTTO: RIPETE IL PROGRAMMA DEL PEZZO #3 VOLTE
+CAMBIA IL PEZZO E PREMI START
+LOTTO FINITO
+Diametro preforo
+Diametro esterno pezzo
+Smusso {}° all'imbocco
+. {} passate interne. Controlla che il bareno entri nel preforo e che lo stelo non tocchi.
+Lunghezza e profondità di passata mancanti.
+Errore: {*}
+Verticale
+Grezzo troppo corto per troncare (servono {} mm): niente troncatura.
+Tutte le quote e gli avanzamenti sono in pollici. Si scrive all'inizio del programma.
+Non si cambia a metà programma: le correzioni degli utensili restano nelle loro unità.
+non basta
+Le misure variano troppo: guarda utensile, serraggio e temperatura prima del correttore.
+: Finitura con inserto.
+Percorso mostrato sul disegno ({} lavorazioni, {} righe). Con
+lo vedi in simulazione.
+Tasca {}: raggio negli angoli {} più piccolo di quello della fresa ({}): serve la ripresa degli angoli.
+Usa lo zero del pezzo salvato nella tabella delle origini: G54 la prima, poi G55, G56, G57, G58, G59. Ogni origine può avere un pezzo diverso sulla tavola.
+Modello "Piastra con tasca": correggi le quote
+Tipo di foro
+Liscio
+Alesato
+Acciaio automatico al piombo: truciolo corto, ottimo per barra e torneria.
+Centrino Ø{} ({} fori)
+Punta Ø{} per Ø{} ({} fori)
+Utensili non trovati nella tabella: numeri proposti T{} T{} T{}, da controllare.
+spessore {} mm
+: fn adattato alla radice del diametro. Acciaio da bonifica non bonificato (circa {} HB).
+anche {} {}/{} o {}/{}
+Millimetri
+pollici
+Frazione più vicina
+Centro iniziale X
+Centro iniziale Y
+Centro finale X
+Centro finale Y
+Larghezza asola
+Asola lunga {} e larga {}: discesa a rampa sulla linea di mezzo, {} giri sul bordo.
+Profondità e profondità di passata mancanti.
+Troppi pezzi: al massimo {}.
+Piano di lavoro ZX (vale per archi e compensazione)
+Avanzamento in millimetri al giro
+Filettatura con passo {} mm fino a {*}
+Morsa ipotizzata: il pezzo esce di {} mm dalle ganasce (lo spessore meno 3 mm). Se lo tieni in un altro modo, gli urti con la morsa non valgono.
+Confronto col disegno (a fine programma)
+resta materiale
+Contornatura {}x{} D{} T{}
+Spianatura dal grezzo ({}) al finito ({}): Z0 sulla faccia finita.
+Contornatura fino a 3 mm dal fondo ({} mm): il resto resta nella morsa.
+Modifica in Sequenza
+Sede della vite M{}
+Passante {} · lamatura Ø{} prof. {} · svasatura Ø{}
+Programma modificato a mano nel linguaggio della macchina: non si traduce più.
+Scrivi il diametro
+Accende il refrigerante (M7 su molte macchine è la nebbia).
+Una passata di filetto con ritorno: si ripete scrivendo il nuovo X. Sulla fresa G92 imposta l'origine.
+diametro della passata
+fine del filetto
+passo
+G92 con solo S (senza X e Z) è invece il limite dei giri, come G50 S.
+Inox A2-70
+Inox A4-80
+Stato della vite
+Leggermente oliata
+Oliata
+Ingrassata
+Asciutta
+Coppia di serraggio
+Forza che stringe
+Sezione resistente
+Valore massimo indicativo per viti intere in acciaio (90% dello snervamento). Per alluminio, ghisa o filetti corti stringi meno. Vale sempre quello che dice il costruttore della macchina.
+Commessa: {*}
+Scrivi almeno due punti del profilo.
+I diametri con tolleranza si finiscono al centro della tolleranza.
+Raggio agli angoli
+Impasta e fa truciolo lungo: utensili lucidati e molto affilati.
+Raccordo o smusso al punto {} tra un arco: non fatto.
+Quota nominale della superficie
+Distanza di partenza sopra la quota
+Tolleranza più o meno
+Variabile del risultato (500-999)
+MISURA IN Z AL PUNTO X Y ATTUALE
+Z TOCCATA
+ERRORE
+QUOTA FUORI TOLLERANZA
+MANCA LA TOLLERANZA
+Riga {}: taglio con il mandrino fermo: manca M{} o M{} (o la S) · Riga {}: G{} tastatura: simulata come se il tastatore toccasse alla fine della corsa
+Barra
+Diametro della barra
+Lunghezza fuori dal mandrino
+Z{} sulla faccia di testa, X in diametro.
+Perno con filetto
+Ø{} con filetto M{}x{} e gola, Ø{} h{}, Ø{}
+Albero a gradini
+Tre diametri con smussi e raccordo
+Boccola
+Ø{} con foro Ø{} barenato a Ø{}
+Disco con foro
+Ø{} spesso {} con foro centrale
+: Alto avanzamento: passata bassa e avanzamento grande, solo con macchina e fissaggio rigidi.
+Servirebbero {} giri: la macchina arriva a {}. La Vc vera è {} m/min.
+avanzamento F{} molto alto: controlla (numero letto male?)
+Esegue lo stesso programma su più pezzi montati, uno per origine da G54 in avanti.
+Quante origini (da 1 a 6, da G54)
+RIPETE IL PROGRAMMA DEL PEZZO SU #1 ORIGINI DA G54
+ORIGINI DA 1 A 6
+Whitworth pollici, passo fine.
+Non trovo cambi utensile: serve T con M6 (fresa) o T0101 (tornio).
+Un diametro è più grosso del grezzo.
+Foratura a beccate con risalita completa e scarico del truciolo, avanzamento che cala con la profondità.
+Profondità finale (negativa)
+Beccata
+Piano di partenza
+FORATURA PROFONDA: Z=#26 Q=#17 R=#18 F=#9
+DATI SBAGLIATI
+: Punta in acciaio super rapido al cobalto, fn per D10 adattato al diametro.
+Confrontali con la scheda del tuo fornitore.
+Il programma si ferma: {*}
+{} errore e {} avviso
+mi aspettavo una lettera, trovo {*}
+manca la fine del programma (M{} o M{})
+Aggiungi M{} alla fine
+La correzione cambia solo il testo del programma: rileggilo prima di usarlo.
+Antiorario
+Codice QR
+{} righe, {} byte (versione {}). Inquadralo con il lettore del telefono per portare il testo del programma. Controllalo sempre prima di lavorare.
+I cilindri con tolleranza si finiscono al centro della tolleranza.
+Esegue il sottoprogramma P (che finisce con M99) e torna alla riga dopo. Con L lo ripete più volte.
+numero del sottoprogramma
+Gli assi scritti vanno allo zero macchina passando dal punto intermedio scritto. Si usa a fine programma o prima del cambio utensile.
+punto intermedio (in G91: 0 = da dove sei)
+tornio: intermedio in incrementale X
+tornio: intermedio in incrementale Z
+In G90 con Z0 il punto intermedio è lo zero pezzo: prima scenderebbe sul pezzo. Per questo si scrive G91 G28 Z0.
+{} affondamenti. Z riferita al fianco DESTRO dell'utensile.
+Scrivi almeno un diametro con la sua lunghezza.
+Sporge troppo per questo gambo: aspettati vibrazioni e cono. Accorcia, usa un gambo più grosso o più rigido, oppure togli meno.
+Il valore di "{*}" non è valido (numero infinito, non numerico o enorme).
+Nessun foro: scrivi le coordinate o scegli uno schema.
+Scrivi dove sono i fori.
+Compensazione raggio a sinistra del profilo (correttore D{})
+Tipo di zigrinatura:
+Diritta
+Incrociata
+Tutte le misure del gruppo
+Tutte le misure ({})…
+Nessuna misura del gruppo vale Ø{}: scegliendone una il diametro del tratto cambia.
+Nome del lavoro
+Per esempio il codice del disegno.
+Gola di scarico del M{} T{}
+Vc {} · passo {}
+Tasca tonda a spirale di cerchi, dal centro verso il bordo, a passate in Z.
+Diametro tasca
+TASCA CIRCOLARE AL PUNTO X Y ATTUALE
+X ATTUALE
+Y ATTUALE
+RAGGIO DEL CENTRO FRESA
+PASSO LATERALE
+FRESA Più GRANDE DELLA TASCA
+il portautensile della T{} (Ø{}, sporgenza {} mm) tocca il pezzo a Z {}
+Altezza da comporre
+Cassetta
+Meno blocchetti ci sono, meno si sbaglia. Pulisci le facce, falli aderire ruotandoli e lasciali stare qualche minuto prima di misurare.
+Interasse della barra
+Angolo da ottenere
+oppure scrivi l'altezza sotto
+Altezza dei blocchetti
+per trovare l'angolo
+Cassetta dei blocchetti
+Altezza
+Angolo
+Errore per {} mm di altezza
+Altezza = interasse x seno(angolo). Il pezzo si appoggia sulla barra, i blocchetti sotto il rullo alto.
+Austenitico al molibdeno: più duro da lavorare del 304.
+Impegno a mano
+Non c'è niente da cambiare in questo programma.
