@@ -2,6 +2,16 @@
 
 Hich-Officina: una voce per versione, la piu recente in alto.
 
+## 2.80.0 - Impara
+**Novità**
+- "Impara" (in Archivio e nella home): 6 lezioni brevi. Giri e avanzamento, il primo programma di fresa, compensazione G41 e G42, sgrossatura al tornio con G71, controllare prima di lavorare, trova l'errore.
+- 17 esercizi: i numeri cambiano ogni volta, "Mostra il conto" spiega come si arriva al risultato, "Prova adesso nell'app" apre la schermata già pronta.
+- "Trova l'errore": sei programmi con uno sbaglio da toccare, la spiegazione e la riga corretta. Si possono aprire nel controllo.
+- Quando il controllo di un programma trova un errore, sotto c'è la lezione che spiega come si evita.
+- Ogni lezione ha un codice (V1, V2...): scritto nella ricerca apre la lezione. È lo stesso che si mostrerà nei video.
+- I progressi restano sul telefono. Funziona senza rete.
+- Non provato: telefono vero. Le traduzioni non sono state riviste da persone di madrelingua.
+
 ## 2.79.0 - Canale YouTube
 **Novità**
 - Link al canale YouTube dell'autore, con i video dell'app e della meccanica (in inglese): una voce nelle Impostazioni, un invito nella home una volta sola dopo tre giorni di uso, il link nel sito. Con il logo del canale.

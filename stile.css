@@ -1083,3 +1083,18 @@ nav#barra{background:linear-gradient(180deg,color-mix(in srgb,var(--pannello) 88
 .conto-simboli li{display:flex;gap:8px;min-width:0}
 .conto-simboli code{color:var(--accento2);min-width:26px}
 html[dir="rtl"] .conto-riga code,html[dir="rtl"] .conto-num{text-align:left}
+
+/* impara */
+.imp-testa{padding:14px}.imp-testa p{margin:10px 0 0}.imp-testa .pul{margin-top:12px;width:100%}
+.imp-barra{height:8px;border-radius:99px;background:var(--riga);border:1px solid var(--bordo);margin-top:10px;overflow:hidden}.imp-barra i{display:block;height:100%;background:var(--ok)}
+.imp-cod{font-weight:700;font-size:14px}.voce .ic.imp-cod.fine{color:var(--ok)}
+.imp-stato{display:block;margin-top:2px;opacity:.85}
+.imp-titolo{display:flex;gap:12px;align-items:center;margin:2px 2px 12px}.imp-titolo h2{margin:0;font-size:20px}.imp-titolo small{color:var(--tenue)}
+.imp-titolo .imp-cod{flex:0 0 auto;width:44px;height:44px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--accento) 18%,transparent);color:var(--accento2)}
+.imp-es{padding:12px 14px}.imp-es-testa{display:flex;justify-content:space-between;align-items:center;color:var(--tenue);font-size:13px}.imp-fatto{color:var(--ok);font-weight:700}
+.imp-dom{font-weight:600;margin:8px 0 10px}.imp-conto{font-family:ui-monospace,monospace;font-size:14px;overflow-wrap:anywhere;margin:8px 0 0;direction:ltr;unicode-bidi:isolate}
+.imp-scelte{display:grid;gap:8px}.imp-scelta,.imp-riga{font:inherit;color:inherit;text-align:start;background:var(--riga);border:1px solid var(--bordo);border-radius:10px;cursor:pointer}
+.imp-scelta{padding:12px;min-height:46px}.imp-listato{display:grid;gap:4px;direction:ltr}.imp-riga{display:flex;gap:10px;align-items:center;padding:8px 10px;min-height:42px;text-align:left}
+.imp-riga small{color:var(--tenue);min-width:18px}.imp-riga code,.imp-scelta code,.imp-giusta code{font-family:ui-monospace,monospace;font-size:14px;direction:ltr;unicode-bidi:isolate}
+.imp-scelta.si,.imp-riga.si{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}.imp-scelta.no,.imp-riga.no{border-color:var(--errore);box-shadow:inset 0 0 0 1px var(--errore)}
+.imp-esito:not(:empty){margin-top:10px}.imp-esito p{margin:8px 0 0}.imp-giusta code{display:block}.imp-aiuto{margin-top:10px}

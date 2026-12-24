@@ -1688,3 +1688,120 @@ Nein, danke
 Video ansehen
 Video auf YouTube ansehen (auf Englisch)
 Die Video-Links öffnen YouTube außerhalb der App: Dort gelten die Regeln dieses Dienstes.
+Lernen
+Kurze Lektionen mit Übungen: Drehzahl, erstes Programm, G41, G71, Fehler finden
+Kurze Lektionen mit Übungen
+Lernen, Teile, Werkzeuge, Anleitung
+#474
+Fertige Lektionen: {} von {}
+Hier weitermachen
+Anfangen
+Du hast alle Lektionen fertig. Die Zahlen der Übungen ändern sich jedes Mal: Du kannst sie jederzeit wiederholen.
+Fertig
+Übungen: {} von {}
+Der Code (V1, V2...) ist derselbe wie in den Videos: Gib ihn in der Suche ein und die Lektion öffnet sich.
+Programm ersetzen?
+In „Prüfen und simulieren“ steht schon ein Text: Beim Öffnen des Beispiels geht er verloren.
+Ersetzen
+#475
+Noch nicht: Versuch es noch einmal
+Deine Antwort
+Rechnung zeigen
+Andere Zahlen
+So ist es richtig:
+In der Prüfung öffnen
+Lektion
+Jetzt in der App ausprobieren
+Übungen
+Nächste Lektion
+#476
+Zurück zu den Lektionen
+Übung {}
+Lerne, wie du es vermeidest
+Mit den Lektionen lernen
+Archiv, Lernen: Wähle eine Lektion, lies die Punkte und tippe auf „Jetzt in der App ausprobieren“.
+Mach die Übungen: Die Zahlen ändern sich jedes Mal und „Rechnung zeigen“ erklärt den Weg zum Ergebnis.
+Findet die Prüfung einen Fehler, steht darunter die Lektion, die erklärt, wie man ihn vermeidet.
+Im Video steht der Code V3: Gib V3 in der Suche ein und die Lektion zur Radiuskorrektur öffnet sich.
+Der Fortschritt bleibt auf diesem Telefon.
+Drehzahl und Vorschub
+#477
+Von der Schnittgeschwindigkeit zu den Zahlen für die Maschine
+Die Schnittgeschwindigkeit Vc sagt, wie schnell die Schneide über den Werkstoff läuft, in Metern pro Minute. Sie hängt vom Werkstoff und vom Werkzeug ab.
+Die Drehzahl rechnet man so: Vc mal 1000, geteilt durch 3,14 und durch den Durchmesser. Kleinerer Fräser, mehr Umdrehungen.
+Der Vorschub des Fräsers ist Drehzahl mal Zähnezahl mal Vorschub pro Zahn.
+Schafft die Maschine die berechnete Drehzahl nicht, nimm ihr Maximum und rechne den Vorschub mit der echten Drehzahl neu.
+Fräser Ø{} mm, Schnittgeschwindigkeit {} m/min. Welche Drehzahl?
+Fräser mit {} Zähnen, {} U/min, {} mm pro Zahn. Welcher Vorschub F?
+Die Rechnung ergibt 12000 U/min, die Maschine schafft 8000. Was machst du?
+Ich nehme 8000 U/min und rechne den Vorschub neu
+Ich nehme 8000 U/min und lasse den Vorschub, wie er war
+#478
+Ich nehme einen kleineren Fräser
+Bei weniger Drehzahl und gleichem F schneidet jeder Zahn mehr und der Fräser kann brechen. Ein kleinerer Fräser bräuchte noch mehr Drehzahl.
+Das erste Fräsprogramm
+Die Zeilen, die man immer braucht, von Anfang bis Ende
+Bring die Maschine am Anfang in einen bekannten Zustand: G21 Millimeter, G90 absolut, G17 Ebene XY, G40 und G80 löschen Korrektur und Zyklen.
+Dann das Werkzeug (T und M6), der Nullpunkt (G54), die Drehzahl mit M3 und die Länge: G43 mit H gleich der Werkzeugnummer.
+G0 ist der Eilgang und nur fern vom Teil erlaubt. Zum Schneiden braucht man G1 mit dem Vorschub F.
+Am Ende Z hochfahren, die Spindel mit M5 stoppen und mit M30 schließen.
+Welche Zeile fährt richtig ins Material?
+G0 fährt im Eilgang und beachtet F nicht: Ins Material geht es mit G1 und seinem Vorschub.
+#479
+In der Spindel steckt T5. Welche Zeile nimmt seine Länge?
+G43 liest die Länge aus der Korrektur H, die meist dieselbe Nummer wie das Werkzeug hat. G41 nutzt den Radius, nicht die Länge.
+Radiuskorrektur G41 und G42
+Du schreibst die Maße der Zeichnung, die Maschine rechnet den Radius
+Mit G41 oder G42 schreibst du die Maße der Zeichnung: Die Maschine versetzt die Fräsermitte um den Radius aus der Korrektur D.
+Schau in Vorschubrichtung: Mit G41 läuft der Fräser links von der Kontur, mit G42 rechts.
+Bei Spindel M3 fräst G41 im Gleichlauf: zum Schlichten meist die richtige Wahl.
+Schalte die Korrektur auf einer geraden Strecke ein und aus, länger als der Radius und außerhalb des Teils. Aus geht sie mit G40.
+Außenkontur im Uhrzeigersinn. Welcher Code hält den Fräser außerhalb des Teils?
+Im Uhrzeigersinn liegt das Teil rechts, der Fräser also links: G41.
+#480
+Fräser Ø{} mm, du willst {} mm an der Seite stehen lassen. Welcher Radius kommt in die Korrektur D?
+Schruppen auf der Drehmaschine mit G71
+Du schreibst die Fertigkontur, die Schnitte macht die Maschine
+G71 nimmt das Material in Schnitten entlang Z ab, bis zur Kontur zwischen den Zeilen P und Q.
+Erste Zeile: U ist die Zustellung am Radius, R das Abheben. Zweite Zeile: U ist das Aufmaß am Durchmesser, W das in Z.
+In die Kontur schreibst du nur die fertige Form. Danach schlichtet G70 mit denselben P und Q.
+Mit G96 steigt die Drehzahl zur Mitte hin: Setz vorher immer die Grenze mit G50 S.
+Von Ø{} auf Ø{} mit {} mm Zustellung am Radius, ohne Aufmaß. Wie viele Schnitte?
+Wie viel kleiner wird der Durchmesser pro Schnitt bei G71 U2 R0.5?
+U in der ersten Zeile gilt am Radius: 2 mm am Radius sind 4 mm am Durchmesser.
+#481
+Prüfen, bevor es losgeht
+Vom Telefon zur Maschine ohne Überraschungen
+Öffne das Programm in „Prüfen und simulieren“: Die Fehler stehen dort mit Zeilennummer.
+Sieh dir die Simulation an: Eilgänge über dem Teil, richtige Tiefen, keine seltsamen Bewegungen.
+Prüfe an der Maschine den Nullpunkt, die Längen H und die Radien D. Dann ein Probelauf ohne Schnitt mit hoher Z.
+Fahr das erste Teil im Einzelsatz, mit reduziertem Eilgang und der Hand am Stopp.
+Die Prüfung findet keine Fehler. Was heißt das?
+Dass ich sofort im Automatikbetrieb starten kann
+Dass das Teil in der Toleranz liegen wird
+Dass der Text stimmt, aber Nullpunkt, Werkzeuge und Spanner prüfe ich selbst
+#482
+Die App liest das Programm, sie sieht die Maschine nicht: Einen falschen Nullpunkt oder einen Spanner im Weg kann sie nicht finden.
+Erster Lauf eines neuen Programms. Wie startest du?
+Einzelsatz und reduzierter Eilgang
+Automatik, Eilgang 100 %
+Ohne Werkzeug in der Spindel und mit der Z vom Teil
+Zeile für Zeile und mit langsamem Eilgang hast du Zeit zu stoppen, wenn etwas nicht stimmt.
+Finde den Fehler
+Sechs Programme mit einem Fehler: Tippe auf die Zeile
+In jedem Programm steckt nur ein Fehler. Lies es von oben und tippe auf die falsche Zeile.
+Frag dich immer: Wo steht Z gerade? Dreht die Spindel? Gibt es einen Vorschub? Ist es die richtige Korrektur?
+#483
+Fräsen: Der Fräser könnte brechen.
+Z steht noch auf -2: Der Eilgang geht durchs Teil. Erst Z hoch, dann verfahren.
+Fräsen: Die Maschine stoppt mit einem Alarm.
+Das erste G1 hat keinen Vorschub F: Die Maschine weiß nicht, wie schnell sie fahren soll.
+Bohren: Der Bohrer bricht, sobald er das Teil berührt.
+Die Drehzahl S ist da, aber M3 fehlt: Die Spindel steht.
+Fräsen: Die Tiefe stimmt nicht mit dem Programm überein.
+In der Spindel steckt T3, gelesen wird aber die Länge H2: Z ist um den Unterschied der beiden Werkzeuge falsch.
+Drehen: Beim Plandrehen bis zur Mitte dreht die Spindel zu schnell.
+Mit G96 steigt die Drehzahl, wenn der Durchmesser kleiner wird. Ohne die Grenze G50 S läuft die Spindel auf Maximum und das Teil kann herausfliegen.
+#484
+Fräsen: Der Radius R10 kommt nicht heraus.
+I und J gehen vom Startpunkt zur Mitte. Für Radius 10 braucht man I10: Mit I5 liegt die Mitte falsch.

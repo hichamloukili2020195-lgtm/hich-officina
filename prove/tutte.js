@@ -71,6 +71,7 @@ passo('fiducia: copie, annulla, controlli', () => {
   try { require.resolve('playwright'); } catch (e) { return { ok: true, nota: 'saltata: manca il browser di prova' }; }
   return esegui(['prove/fiducia.js'], { timeout: 300000 });
 });
+passo('impara: lezioni ed esercizi', () => esegui(['prove/impara.js'], { timeout: 180000 }));
 passo('canale e video', () => {
   try { require.resolve('playwright'); } catch (e) { return { ok: true, nota: 'saltata: manca il browser di prova' }; }
   return esegui(['prove/canale.js'], { timeout: 120000 });

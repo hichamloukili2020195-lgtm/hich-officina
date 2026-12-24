@@ -59,6 +59,7 @@ const FUNZIONI = [
   ['Dalla foto del disegno al pezzo', 'L\'app legge le quote e dove stanno sul disegno, le numera sulla foto e tu le confermi una per una: diventano il pezzo e il programma.'],
   ['Disegna e lavora in 4 passi', 'Grezzo, forma a quote con il tastierino grande, lavorazioni proposte dalle regole di officina, programma con tempo e utensili. Uguale per fresa e tornio.'],
   ['Mini CAD/CAM per fresa e tornio', 'Disegni col dito, a schermo intero e girando il telefono: profili, fori, tasche, asole, filetti e gole. A ogni disegno dai la lavorazione e l\'app scrive il programma e lo simula.'],
+  ['Impara: lezioni con esercizi', 'Giri e avanzamento, primo programma, G41 e G42, G71, controllo prima di lavorare e programmi con l\'errore da trovare. Numeri sempre diversi e conto spiegato, anche senza rete.'],
   ['Ciclo di lavoro proposto', 'Dal pezzo, o dalle quote di un disegno, alla lavorazione completa con utensili e dati di taglio.'],
   ['Dati di taglio e tabelle', 'Giri e avanzamenti per utensile e materiale, tolleranze ISO, codici G e M e la tabella dei filetti: metrici, pollici, gas, NPT, trapezi, Whitworth e altri.'],
   ['In 12 lingue', 'Italiano, inglese, spagnolo, francese, tedesco, turco, russo, arabo, hindi, cinese, giapponese e coreano.'],

@@ -459,6 +459,8 @@
     if (t.length < 2) return [];
     const T = t.toUpperCase().replace(',', '.'), out = [];
     const metti = (titolo, sotto, fn) => out.push({ titolo, sotto, vai: fn });
+    const lz = window.Lezioni && window.Lezioni.lezioneDaCodice(t);   // il codice che si vede nel video: V3
+    if (lz) metti(lz.codice + ' · ' + lz.t, 'Lezione', () => A.apriLezione(lz.id));
     // filetti: M10, M10x1, M10 x 1.25
     let m = /^M\s*(\d+(?:\.\d+)?)(?:\s*X\s*(\d+(?:\.\d+)?))?$/.exec(T);
     if (m) {

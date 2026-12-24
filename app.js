@@ -70,7 +70,7 @@
   // (copia rovinata, versione vecchia) si toglie: la schermata riparte dai suoi valori. "serve": senza questi il gruppo intero non vale.
   const FORMA = {
     valori: { '*': {} }, utensili: {}, tolleranze: {}, tabelleVista: {}, galleriaVista: {}, macroVista: {}, simVista: {}, angolo: {}, apri: {}, codici: {}, pezziVista: {}, correttore: {}, riparti: {}, serie: {}, rimediVista: {},
-    contapezzi: { utensili: [{}] }, costo: {}, trasforma: {}, programma: { tab: 'fresa|fori|tornio|seq', fresa: { punti: [{}] }, fori: {}, tornio: { punti: [{}] }, fasi: [{ c: {}, serve: ['op', 'c'] }] }, disegno: { punti: [{}] },
+    contapezzi: { utensili: [{}] }, impara: { fatti: {}, ultima: '' }, costo: {}, trasforma: {}, programma: { tab: 'fresa|fori|tornio|seq', fresa: { punti: [{}] }, fori: {}, tornio: { punti: [{}] }, fasi: [{ c: {}, serve: ['op', 'c'] }] }, disegno: { punti: [{}] },
     ciclo: { tab: 'albero|piastra', albero: { tratti: [{}], serve: ['tratti'] }, piastra: { fori: [{}], tasche: [{}], serve: ['fori', 'tasche'] } }, cad: { entita: [{ lav: [{}], punti: [{}], serve: ['tipo'] }], parametri: [{}] },
     lavoro: { modo: 'fresa|tornio', fresa: { grezzo: {}, forme: [{ punti: [{}], serve: ['tipo'] }], scelte: {}, serve: ['grezzo', 'forme', 'scelte'] }, tornio: { grezzo: {}, tratti: [{ serve: ['tipo'] }], scelte: {}, serve: ['grezzo', 'tratti', 'scelte'] } },
     dalDisegno: { prof: { tratti: [{}], fissate: [{}] }, quote: [{}] }, salvati: [{ righe: [''], iso: [''], serve: ['righe'] }], pezzi: [{ programmi: [''], foto: [''], misure: [{}], controlli: [{ valori: [{}], serve: ['valori'] }] }], macro: [{ parametri: [{}] }], tabellaUt: [{}],
@@ -544,7 +544,7 @@
     condividiBin,
     O, $, el, esc, tx, fmt, arrot, icona, mem, salva, sezione, imp, IMPOSTAZIONI_SERIE, applicaTema, materiali, materiale, sceltaMateriali,
     avviso, modulo, passoRighe, numeri, ANDROID, misuratore, griglia, info, vuoto, copia, scarica, scaricaBin, condividi, condividiFile, salvaIn, stampa, scegliTesto, Foto, riduciFoto, pulsantiFoto, schermoPieno, ruotaSchermo, campoNum, chiudiTastierino, mailSegnalazione, canale, videoDi, linkFuori, LOGO_CANALE,
-    guasto, schermi: {}, param: {}, VERSIONE: '2.79.0'
+    guasto, schermi: {}, param: {}, VERSIONE: '2.80.0'
   };
   window.App = App;
 
@@ -554,7 +554,7 @@
   const VOCI_BARRA = { 'g-disegna': ['g-disegna', 'lavoro', 'cad', 'disegno', 'dalDisegno', 'ciclo', 'programma', 'macro', 'macroModifica'],
     'g-controlla': ['g-controlla', 'apri', 'riparti', 'serie', 'trasforma', 'listato', 'pronto', 'simula', 'salvati', 'galleria', 'spiega', 'codici'],
     'g-calcola': ['g-calcola', 'calcoli', 'correttore', 'costo', 'rimedi', 'tolleranze', 'tabelle', 'angolo', 'misure', 'materiali', 'materiale', 'materialiImporta'],
-    'g-archivio': ['g-archivio', 'pezzi', 'pezzo', 'contapezzi', 'tabellaUtensili', 'utensile', 'utensili', 'preferiti', 'foglio', 'guida', 'note', 'ripristino', 'copie', 'verifica', 'scambio'] };
+    'g-archivio': ['g-archivio', 'impara', 'lezione', 'pezzi', 'pezzo', 'contapezzi', 'tabellaUtensili', 'utensile', 'utensili', 'preferiti', 'foglio', 'guida', 'note', 'ripristino', 'copie', 'verifica', 'scambio'] };
   function voceBarra(id) { if (id === 'home') return 'home'; for (const k of Object.keys(VOCI_BARRA)) if (VOCI_BARRA[k].includes(id)) return k; return ''; }
   // 2.47.0: durante la simulazione lo schermo resta acceso (il telefono non si spegne mentre si guarda il percorso).
   // Nell'APK lo fa il ponte Android; nel browser il blocco dello schermo, se c'e. Fuori dalla simulazione torna normale.
@@ -605,7 +605,7 @@
     document.querySelectorAll('#barra button').forEach(b => { const on = b.dataset.vai === voce; b.classList.toggle('attiva', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     $('b-imp').classList.toggle('attiva', id === 'impostazioni');
     // schermate usate di recente (per la home)
-    if (!['home', 'preferiti', 'impostazioni', 'listato', 'simula', 'foglio', 'ripristino', 'copie', 'verifica', 'pronto', 'macroModifica', 'materiale', 'utensile', 'pezzo', 'misure', 'materialiImporta'].includes(id)) {
+    if (!['home', 'preferiti', 'impostazioni', 'listato', 'simula', 'foglio', 'ripristino', 'copie', 'verifica', 'pronto', 'macroModifica', 'materiale', 'utensile', 'pezzo', 'misure', 'materialiImporta', 'lezione'].includes(id)) {
       const R = mem.recenti = (mem.recenti || []).filter(x => x !== id); R.unshift(id); if (R.length > 5) R.length = 5; salva();
     }
     const main = $('schermo'); main.innerHTML = '';
@@ -688,6 +688,7 @@
     ['pezzi', 'galleria', 'Pezzi e attrezzaggio', 'Foglio di attrezzaggio, note, foto e controllo misure'],
     ['tabellaUtensili', 'utensile', 'Tabella utensili', 'I tuoi utensili: numero T, diametro, lunghezza, taglienti'],
     ['preferiti', 'stella', 'Preferiti', 'Le schermate che hai segnato con la stella'],
+    ['impara', 'nuovo', 'Impara', 'Lezioni brevi con esercizi: giri, primo programma, G41, G71, errori da trovare'],
     ['guida', 'info', 'Come si fa', 'Ogni funzione in pochi passi, stampabile in PDF'],
     ['tabelle', 'tabella', 'Tabelle', 'Filetti, tolleranze, rugosità, pollici'],
     ['materiali', 'materiale', 'Materiali', 'Velocità di taglio e avanzamenti per materiale']
@@ -697,7 +698,7 @@
     disegna: { t: 'Disegna', s: 'Lavoro guidato, CAD, programma', ic: 'fresa', voci: ['lavoro', 'cad', 'disegno', 'dalDisegno', 'ciclo', 'programma', 'macro'] },
     controlla: { t: 'Controlla', s: 'Simula, riparti, salvati, codici G e M', ic: 'codice', voci: ['apri', 'riparti', 'serie', 'trasforma', 'salvati', 'galleria', 'codici'] },
     calcola: { t: 'Calcola', s: 'Giri, tolleranze, correttori, rimedi', ic: 'calcolo', voci: ['calcoli', 'correttore', 'costo', 'rimedi', 'tolleranze', 'tabelle', 'angolo', 'materiali'] },
-    archivio: { t: 'Archivio', s: 'Pezzi, utensili, preferiti, guida', ic: 'salvati', voci: ['pezzi', 'contapezzi', 'tabellaUtensili', 'preferiti', 'guida'] }
+    archivio: { t: 'Archivio', s: 'Impara, pezzi, utensili, guida', ic: 'salvati', voci: ['impara', 'pezzi', 'contapezzi', 'tabellaUtensili', 'preferiti', 'guida'] }
   };
   const TITOLO_BREVE = { cad: 'CAD fresa libero', disegno: 'CAD tornio libero', programma: 'Programma ISO a mano', macro: 'Macro CNC', ciclo: 'Ciclo di lavoro', calcoli: 'Calcolatrice di taglio', tolleranze: 'Tolleranze',
     angolo: 'Angolo da una foto', tabelle: 'Tabelle e filetti', apri: 'Controlla e simula', galleria: 'Esempi', riparti: 'Riparti da metà', trasforma: 'Modifica in blocco', costo: 'Costo del pezzo', correttore: 'Correttore di usura', rimedi: 'Problemi e rimedi', contapezzi: 'Contapezzi', pezzi: 'Pezzi e attrezzaggio', tabellaUtensili: 'Tabella utensili', salvati: 'Programmi salvati', codici: 'Codici G e M', materiali: 'Materiali', guida: 'Come si fa' };
@@ -742,6 +743,9 @@
         el('span', { class: 't' }, [el('b', { testo: 'Continua l\'ultimo lavoro' }), el('small', { testo: (L.modo === 'tornio' ? 'Tornio' : 'Fresa') + ' · passo ' + ((Number(L.passo) || 0) + 1) + ' di 4' })])]));
       menu.appendChild(el('div', { class: 'ingressi' }, Object.entries(GRUPPI).map(([k, g]) => el('button', { class: 'ingresso' + (k === 'disegna' ? ' primo' : ''), 'data-gruppo': k, onclick: () => App.vai(g.vai || 'g-' + k) }, [
         el('span', { class: 'ic', html: icona(g.ic) }), el('span', { class: 'tt' }, [el('b', { testo: g.t }), el('small', { testo: g.s })])]))));
+      const pi = App.progressiImpara ? App.progressiImpara() : null;   // le lezioni, finche non sono finite tutte
+      if (pi && pi.prossima) menu.appendChild(el('div', { class: 'menu', style: 'margin-top:12px' }, [el('button', { class: 'voce', id: 'h-impara', onclick: () => App.vai('impara') }, [el('span', { class: 'ic', html: icona('nuovo') }),
+        el('span', { class: 't' }, [el('b', { testo: 'Impara' }), el('small', { testo: pi.finite ? 'Lezioni finite: ' + pi.finite + ' di ' + pi.tutte : 'Lezioni brevi con esercizi' })]), el('span', { html: icona('avanti', 'freccia') })])]));
       const rec = (mem.recenti || []).map(id => MENU.find(x => x[0] === id)).filter(Boolean).slice(0, 4);
       // promemoria della copia di sicurezza: una settimana dall'ultima copia (o dal primo uso) se ci sono dati
       const ha = ['salvati', 'pezzi', 'macro', 'tabellaUt'].some(k => (mem[k] || []).length) || Array.isArray(mem.materiali);

@@ -95,6 +95,9 @@
     { id: 'autoprova', t: 'Controllo dell\'app', vai: 'verifica',
       passi: ['Impostazioni, Controllo dell\'app.', 'L\'app rifà dei calcoli con risultati già noti e dice se tornano.', 'Mostra anche quanti dati ci sono e quando hai fatto l\'ultima copia.'],
       esempio: '', attenzione: 'Il controllo riguarda l\'app: il programma va comunque provato a vuoto.' },
+    { id: 'impara', t: 'Imparare con le lezioni', vai: 'impara',
+      passi: ['Archivio, Impara: scegli una lezione, leggi i punti e premi "Prova adesso nell\'app".', 'Fai gli esercizi: i numeri cambiano ogni volta e "Mostra il conto" spiega come si arriva al risultato.', 'Quando il controllo trova un errore, sotto c\'è la lezione che spiega come si evita.'],
+      esempio: 'Nel video si vede il codice V3: scrivi V3 nella ricerca e si apre la lezione sulla compensazione.', attenzione: 'I progressi restano su questo telefono.' },
     { id: 'lingua', t: 'Cambiare lingua', vai: 'impostazioni',
       passi: ['Impostazioni, Lingua: scegli tra 12 lingue, o Automatica per seguire il telefono.', 'I numeri restano 0-9 e i programmi ISO non cambiano.', 'I commenti dei programmi sono sempre senza accenti, così la macchina li legge.'],
       esempio: '', attenzione: 'Se una traduzione non ti torna, segnalala dalle Impostazioni.' }

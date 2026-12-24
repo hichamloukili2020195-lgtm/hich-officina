@@ -4734,3 +4734,109 @@ No, grazie
 Guarda il video
 Guarda il video su YouTube (in inglese)
 I link ai video aprono YouTube fuori dall'app: lì valgono le regole di quel servizio.
+Impara
+Lezioni brevi con esercizi: giri, primo programma, G41, G71, errori da trovare
+Lezioni brevi con esercizi
+Impara, pezzi, utensili, guida
+Lezioni finite: {} di {}
+Riprendi da qui
+Comincia
+Hai finito tutte le lezioni. I numeri degli esercizi cambiano ogni volta: puoi ripeterli quando vuoi.
+Finita
+Esercizi: {} di {}
+Il codice (V1, V2...) è lo stesso che si vede nei video: scrivilo nella ricerca e si apre la lezione.
+Sostituire il programma?
+In "Controlla e simula" c'è già un testo: aprendo l'esempio si perde.
+Sostituisci
+Non ancora: riprova
+La tua risposta
+Mostra il conto
+Altri numeri
+Si corregge così:
+Aprilo nel controllo
+Lezione
+Prova adesso nell'app
+Esercizi
+Lezione dopo
+Torna alle lezioni
+Esercizio {}
+Impara come si evita
+Imparare con le lezioni
+Archivio, Impara: scegli una lezione, leggi i punti e premi "Prova adesso nell'app".
+Fai gli esercizi: i numeri cambiano ogni volta e "Mostra il conto" spiega come si arriva al risultato.
+Quando il controllo trova un errore, sotto c'è la lezione che spiega come si evita.
+Nel video si vede il codice V3: scrivi V3 nella ricerca e si apre la lezione sulla compensazione.
+I progressi restano su questo telefono.
+Giri e avanzamento
+Dalla velocità di taglio ai numeri da scrivere in macchina
+La velocità di taglio Vc è quanto corre il tagliente sul materiale, in metri al minuto. Dipende dal materiale e dall'utensile.
+I giri si calcolano così: Vc per 1000, diviso 3,14 e diviso il diametro. Fresa più piccola, più giri.
+L'avanzamento della fresa è giri per numero di denti per avanzamento al dente.
+Se la macchina non arriva ai giri calcolati, usa il suo massimo e ricalcola l'avanzamento con i giri veri.
+Fresa Ø{} mm, velocità di taglio {} m/min. Quanti giri al minuto?
+Fresa a {} denti, {} giri/min, {} mm per dente. Quale avanzamento F?
+Il calcolo dice 12000 giri ma la macchina arriva a 8000. Cosa fai?
+Metto 8000 giri e ricalcolo l'avanzamento
+Metto 8000 giri e lascio l'avanzamento com'era
+Prendo una fresa più piccola
+Con meno giri e lo stesso F ogni dente taglia di più e la fresa si può rompere. Una fresa più piccola vorrebbe ancora più giri.
+Il primo programma di fresa
+Le righe che servono sempre, dall'inizio alla fine
+All'inizio metti la macchina in uno stato conosciuto: G21 millimetri, G90 quote assolute, G17 piano XY, G40 e G80 per togliere compensazione e cicli.
+Poi l'utensile (T e M6), l'origine (G54), i giri con M3 e la lunghezza: G43 con H uguale al numero dell'utensile.
+G0 è il rapido e si usa solo lontano dal pezzo. Per tagliare serve G1 con l'avanzamento F.
+Alla fine alza la Z, ferma il mandrino con M5 e chiudi con M30.
+Quale riga entra nel materiale nel modo giusto?
+G0 va in rapido e non guarda F: nel materiale si entra con G1 e il suo avanzamento.
+Nel mandrino c'è T5. Quale riga prende la sua lunghezza?
+G43 legge la lunghezza dal correttore H, che di solito ha lo stesso numero dell'utensile. G41 usa il raggio, non la lunghezza.
+Compensazione G41 e G42
+Scrivi le quote del disegno, la macchina pensa al raggio
+Con G41 o G42 scrivi le quote del disegno: la macchina sposta il centro della fresa del raggio scritto nel correttore D.
+Guarda nel verso in cui va la fresa: con G41 sta a sinistra del profilo, con G42 a destra.
+Con il mandrino in M3, G41 lavora in concorde: di solito è la scelta giusta per finire.
+Accendi e spegni la compensazione su un tratto dritto, più lungo del raggio e fuori dal pezzo. Si spegne con G40.
+Contorno esterno percorso in senso orario. Quale codice tiene la fresa fuori dal pezzo?
+Girando in senso orario il pezzo resta a destra, quindi la fresa sta a sinistra: G41.
+Fresa Ø{} mm, vuoi lasciare {} mm sul fianco. Quale raggio scrivi nel correttore D?
+Sgrossare al tornio con G71
+Scrivi il profilo finito, le passate le fa la macchina
+G71 toglie il materiale a passate lungo Z, fino al profilo scritto tra le righe P e Q.
+Prima riga: U è la passata sul raggio, R il distacco. Seconda riga: U è il sovrametallo sul diametro, W quello in Z.
+Nel profilo scrivi solo la forma finita. Poi G70 con gli stessi P e Q fa la finitura.
+Con G96 i giri salgono verso il centro: prima metti sempre il limite con G50 S.
+Da Ø{} a Ø{} con passate di {} mm sul raggio, senza sovrametallo. Quante passate?
+Con G71 U2 R0.5 quanto scende il diametro a ogni passata?
+U nella prima riga è sul raggio: 2 mm sul raggio sono 4 mm sul diametro.
+Controllare prima di lavorare
+Dal telefono alla macchina senza sorprese
+Apri il programma in "Controlla e simula": gli errori sono scritti con il numero di riga.
+Guarda la simulazione: rapidi sopra il pezzo, profondità giuste, nessun movimento strano.
+In macchina controlla l'origine, le lunghezze H e i raggi D. Poi fai una prova a vuoto con la Z alta.
+Il primo pezzo fallo in blocco singolo, con i rapidi rallentati e la mano vicino all'arresto.
+Il controllo non trova errori. Cosa vuol dire?
+Che posso partire subito in automatico
+Che il pezzo sarà in tolleranza
+Che il testo è a posto, ma origine, utensili e staffe li controllo io
+L'app legge il programma, non vede la macchina: un'origine sbagliata o una staffa fuori posto non le può trovare.
+Prima prova di un programma nuovo. Come parti?
+Blocco singolo e rapidi rallentati
+In automatico, con i rapidi al 100%
+Senza utensile nel mandrino e con la Z del pezzo
+Una riga per volta, con i rapidi lenti, hai il tempo di fermarti se qualcosa non torna.
+Trova l'errore
+Sei programmi con uno sbaglio: tocca la riga
+In ogni programma c'è un errore solo. Leggilo dall'alto e tocca la riga sbagliata.
+Chiediti sempre: dove sta la Z adesso? Il mandrino gira? C'è l'avanzamento? Il correttore è quello giusto?
+Fresatura: la fresa rischia di rompersi.
+La Z è ancora a -2: il rapido attraversa il pezzo. Prima alza la Z, poi spostati.
+Fresatura: la macchina si ferma con un allarme.
+Il primo G1 non ha l'avanzamento F: la macchina non sa a che velocità muoversi.
+Foratura: la punta si rompe appena tocca.
+Ci sono i giri S ma manca M3: il mandrino resta fermo.
+Fresatura: la profondità non è quella scritta.
+C'è T3 nel mandrino ma si legge la lunghezza H2: la Z è sbagliata della differenza tra i due utensili.
+Tornitura: sfacciando fino al centro il mandrino va troppo forte.
+Con G96 i giri salgono mentre il diametro scende. Senza il limite G50 S il mandrino arriva al massimo e il pezzo può uscire.
+Fresatura: il raccordo R10 non viene.
+I e J vanno dalla partenza al centro. Per un raggio 10 serve I10: con I5 il centro è nel posto sbagliato.

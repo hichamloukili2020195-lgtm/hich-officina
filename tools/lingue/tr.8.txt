@@ -1688,3 +1688,120 @@ Hayır, teşekkürler
 Videoyu izle
 Videoyu YouTube'da izle (İngilizce)
 Video bağlantıları YouTube'u uygulamanın dışında açar: orada o hizmetin kuralları geçerlidir.
+Öğren
+Alıştırmalı kısa dersler: devir, ilk program, G41, G71, bulunacak hatalar
+Alıştırmalı kısa dersler
+Öğren, parçalar, takımlar, kılavuz
+#474
+Biten dersler: {} / {}
+Buradan devam et
+Başla
+Tüm dersleri bitirdin. Alıştırmalardaki sayılar her seferinde değişir: istediğin zaman tekrarla.
+Bitti
+Alıştırmalar: {} / {}
+Kod (V1, V2...) videolarda görünenle aynı: aramaya yaz, ders açılır.
+Program değiştirilsin mi?
+"Kontrol et ve simüle et" içinde zaten bir metin var: örneği açarsan kaybolur.
+Değiştir
+#475
+Henüz değil: tekrar dene
+Cevabın
+Hesabı göster
+Başka sayılar
+Böyle düzeltilir:
+Kontrolde aç
+Ders
+Şimdi uygulamada dene
+Alıştırmalar
+Sonraki ders
+#476
+Derslere dön
+Alıştırma {}
+Nasıl önleneceğini öğren
+Derslerle öğrenmek
+Arşiv, Öğren: bir ders seç, maddeleri oku ve "Şimdi uygulamada dene" düğmesine bas.
+Alıştırmaları yap: sayılar her seferinde değişir ve "Hesabı göster" sonuca nasıl ulaşıldığını anlatır.
+Kontrol bir hata bulduğunda, altında nasıl önleneceğini anlatan ders vardır.
+Videoda V3 kodu görünür: aramaya V3 yaz, telafi dersi açılır.
+İlerlemen bu telefonda kalır.
+Devir ve ilerleme
+#477
+Kesme hızından makineye yazılacak sayılara
+Kesme hızı Vc, kesici kenarın malzeme üzerinde dakikada kaç metre gittiğidir. Malzemeye ve takıma bağlıdır.
+Devir şöyle hesaplanır: Vc çarpı 1000, bölü 3,14 ve bölü çap. Freze küçüldükçe devir artar.
+Frezenin ilerlemesi devir çarpı diş sayısı çarpı diş başına ilerlemedir.
+Makine hesaplanan devre çıkamıyorsa en yüksek devrini kullan ve ilerlemeyi gerçek devirle yeniden hesapla.
+Freze Ø{} mm, kesme hızı {} m/dak. Dakikada kaç devir?
+{} dişli freze, {} dev/dak, diş başına {} mm. İlerleme F kaç?
+Hesap 12000 devir diyor ama makine 8000'e çıkıyor. Ne yaparsın?
+8000 devir verir, ilerlemeyi yeniden hesaplarım
+8000 devir verir, ilerlemeyi olduğu gibi bırakırım
+#478
+Daha küçük bir freze alırım
+Daha az devir ve aynı F ile her diş daha çok keser, freze kırılabilir. Daha küçük freze daha da çok devir ister.
+İlk freze programı
+Baştan sona her zaman gereken satırlar
+Başta makineyi bilinen bir duruma getir: G21 milimetre, G90 mutlak, G17 XY düzlemi, telafiyi ve çevrimleri iptal için G40 ve G80.
+Sonra takım (T ve M6), sıfır noktası (G54), M3 ile devir ve boy: G43, H takım numarasıyla aynı.
+G0 hızlı harekettir ve yalnızca parçadan uzakta kullanılır. Kesmek için F ilerlemesiyle G1 gerekir.
+Sonunda Z'yi kaldır, iş milini M5 ile durdur ve M30 ile bitir.
+Hangi satır malzemeye doğru şekilde girer?
+G0 hızlı gider ve F'ye bakmaz: malzemeye G1 ve ilerlemesiyle girilir.
+#479
+İş milinde T5 var. Hangi satır onun boyunu alır?
+G43 boyu genelde takımla aynı numaralı H ofsetinden okur. G41 yarıçapı kullanır, boyu değil.
+G41 ve G42 telafisi
+Resimdeki ölçüleri yaz, yarıçapı makine halleder
+G41 veya G42 ile resimdeki ölçüleri yazarsın: makine freze merkezini D ofsetindeki yarıçap kadar kaydırır.
+Frezenin gittiği yöne bak: G41 ile profilin solunda, G42 ile sağındadır.
+İş mili M3 iken G41 eş yönlü keser: finiş için genelde doğru seçimdir.
+Telafiyi yarıçaptan uzun, parça dışındaki düz bir harekette aç ve kapat. G40 ile kapanır.
+Dış kontur saat yönünde dolaşılıyor. Hangi kod frezeyi parçanın dışında tutar?
+Saat yönünde giderken parça sağda kalır, yani freze soldadır: G41.
+#480
+Freze Ø{} mm, yanda {} mm bırakmak istiyorsun. D ofsetine hangi yarıçap yazılır?
+Tornada G71 ile kaba talaş
+Bitmiş profili yaz, pasoları makine yapar
+G71 malzemeyi Z boyunca pasolarla, P ve Q satırları arasındaki profile kadar alır.
+İlk satır: U yarıçapta paso, R geri çekilme. İkinci satır: U çapta finiş payı, W ise Z'deki pay.
+Profilde yalnızca bitmiş şekli yaz. Sonra aynı P ve Q ile G70 finişi yapar.
+G96 ile merkeze doğru devir yükselir: önce her zaman G50 S ile sınır koy.
+Ø{} çaptan Ø{} çapa, yarıçapta {} mm pasoyla, paysız. Kaç paso?
+G71 U2 R0.5 ile çap her pasoda ne kadar düşer?
+İlk satırdaki U yarıçaptadır: yarıçapta 2 mm, çapta 4 mm eder.
+#481
+İşlemeden önce kontrol
+Telefondan makineye sürprizsiz
+Programı "Kontrol et ve simüle et" içinde aç: hatalar satır numarasıyla yazılır.
+Simülasyonu izle: hızlı hareketler parçanın üstünde, derinlikler doğru, garip hareket yok.
+Makinede sıfır noktasını, H boylarını ve D yarıçaplarını kontrol et. Sonra Z yukarıda boşta dene.
+İlk parçayı tek blokta, hızlılar yavaşlatılmış ve elin durdurmaya yakın yap.
+Kontrol hata bulmadı. Bu ne demek?
+Hemen otomatikte başlayabileceğim
+Parçanın toleransta olacağı
+Metnin düzgün olduğu, ama sıfır noktası, takımlar ve bağlamaları benim kontrol edeceğim
+#482
+Uygulama programı okur, makineyi görmez: yanlış sıfır noktasını veya yanlış yerdeki bağlamayı bulamaz.
+Yeni bir programın ilk denemesi. Nasıl başlarsın?
+Tek blok ve yavaşlatılmış hızlılar
+Otomatikte, hızlılar %100
+İş milinde takım yok, Z parça yüksekliğinde
+Satır satır ve yavaş hızlılarla, bir terslik olursa durmaya vaktin olur.
+Hatayı bul
+Bir hatalı altı program: satıra dokun
+Her programda yalnızca bir hata var. Baştan oku ve yanlış satıra dokun.
+Her zaman sor: Z şimdi nerede? İş mili dönüyor mu? İlerleme var mı? Ofset doğru mu?
+#483
+Frezeleme: freze kırılabilir.
+Z hâlâ -2'de: hızlı hareket parçanın içinden geçer. Önce Z'yi kaldır, sonra git.
+Frezeleme: makine alarm verip duruyor.
+İlk G1'de ilerleme F yok: makine hangi hızla gideceğini bilmiyor.
+Delme: matkap değer değmez kırılıyor.
+S devri var ama M3 yok: iş mili dönmüyor.
+Frezeleme: derinlik yazılan değil.
+İş milinde T3 var ama H2 boyu okunuyor: Z, iki takımın farkı kadar yanlış.
+Tornalama: merkeze kadar alın tornalarken iş mili çok hızlanıyor.
+G96 ile çap küçüldükçe devir artar. G50 S sınırı yoksa iş mili en yüksek devre çıkar ve parça fırlayabilir.
+#484
+Frezeleme: R10 radyusu çıkmıyor.
+I ve J başlangıçtan merkeze gider. 10 yarıçap için I10 gerekir: I5 ile merkez yanlış yerdedir.
