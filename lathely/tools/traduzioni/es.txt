@@ -1,0 +1,2320 @@
+16|Memoria llena: no se puede guardar
+17|Nuevo grado
+20|Has llegado a {} puntos.
+25|Cerrar
+28|Cancelar
+29|Aprende
+30|Máquina
+31|Editor
+32|Dibuja
+33|Utilidades
+35|Atrás
+42|Guardar en el teléfono o en un USB
+43|Compartir con otra app
+49|Correcto
+50|Todavía no
+51|Siguiente
+55|Elige una respuesta
+57|Confirmar
+58|Escribe un número
+59|Respuesta
+64|Borrar
+65|Menos
+66|Coma
+67|Comprobar
+72|¿Y luego?
+73|Toca la primera
+74|Tócalas en el orden correcto
+76|Plano X Z para tocar
+78|Toca el dibujo
+79|Toca el punto y confirma
+80|Pieza del día
+81|Una pieza nueva cada día. Prográmala como quieras: solo cuenta la verificación.
+82|Empieza con G71: hay varios escalones.
+83|Mira chaflanes, radios y rosca en el plano antes de escribir.
+88|Tu grado
+90|Días seguidos
+91|Buscar
+92|Perfil y ajustes
+94|Continúa · {}
+95|Empieza aquí
+96|{} fichas · unos {} minutos
+98|Curso completado
+99|Ahora ponte a prueba
+100|Retos y pieza del día
+102|Retos
+103|{} de {}
+104|Caza del error
+105|Gimnasio
+106|Ejercicios sin fin
+107|Repaso de códigos
+108|10 preguntas
+109|hecho
+110|+{} puntos
+111|Examen
+112|superado
+113|30 preguntas
+122|ahora
+132|Tu recorrido
+133|{} lecciones de {}
+138|Salir de la lección
+143|Abrir en el editor
+145|Terminar
+146|Después
+148|Lección terminada
+149|Errores: {}. Equivocarse aquí no cuesta plaquitas.
+150|Ningún error.
+152|Recorrido
+153|Siguiente: {}
+154|Ir a los retos
+159|En medida · {} líneas
+160|Lee el plano, escribe el programa, supera la verificación.
+162|Hoy
+164|En cada programa una línea hace daño. Encuéntrala antes de pulsar CYCLE START.
+168|Esta línea está bien
+169|Encontrado
+171|Siguiente: {}
+172|Hecho
+173|Toca la línea equivocada.
+175|{} de {}
+176|Los sabes todos.
+177|Los que has fallado vuelven en el próximo repaso.
+178|Otra vez
+180|¿Qué código hace falta?
+181|¿Qué hace?
+183|Primera viruta
+184|Termina una lección
+185|En medida
+186|Supera una verificación
+187|Buen ojo
+188|Encuentra 5 errores
+189|Roscador
+190|Haz el tornillo M20
+191|Manos en el panel
+192|Completa las guías de la máquina
+193|Constante
+194|7 días seguidos
+195|Entrenado
+196|Gimnasio: 90 % en 5 temas
+197|Titulado
+198|Supera el examen
+199|Curso terminado
+200|Todas las lecciones
+201|Obra maestra
+202|Supera todos los retos
+205|Este archivo no es una copia de Lathely
+208|{} puntos · faltan {} para el próximo grado
+209|{} puntos
+211|lecciones
+212|retos
+213|errores encontrados
+214|días seguidos
+215|Logros
+219|Ajustes
+221|Idioma
+223|Aspecto
+224|Automático
+225|Claro
+226|Oscuro
+227|Sonidos
+228|No
+229|Vibración
+230|Texto
+231|Normal
+232|Grande
+233|Pantalla siempre encendida
+234|Copia de seguridad
+235|Guardar
+237|Restaurar
+238|Empezar de cero
+239|Poner a cero
+240|¿Poner todo a cero?
+241|Se borran puntos, lecciones, retos y programas guardados. No se puede deshacer.
+243|Funciona sin red y no recoge datos. El lenguaje es el ISO de torno más habitual (códigos G, tipo A): manda siempre el manual de tu máquina. Programas y datos de corte son orientativos: antes de trabajar de verdad, simula y prueba en bloque a bloque.
+245|Lathely {} ·
+247|Licencias
+250|Licencias de los componentes
+251|Ejercicios con números siempre nuevos. Diez preguntas por ronda.
+252|Diez preguntas variadas
+253|Entrena donde lo necesitas
+254|Se empieza por: {}
+255|Elige un tema
+260|nuevo
+261|El porcentaje mira tus últimas {} respuestas: entrena y verás cómo sube.
+263|Salir
+264|{} de {} · {}
+265|Ronda perfecta.
+266|Casi. Repítela y cierras la ronda.
+267|Mira abajo dónde fallas y prueba otra vez.
+268|Para repasar
+269|Otros temas
+270|Otras diez
+274|Treinta preguntas de todo el curso.
+277|Superado: {} de {}
+278|Último intento: {} de {}
+279|Puedes repetirlo cuando quieras, el diploma se queda.
+280|Hacen falta {}. Entrena en el gimnasio y vuelve a intentarlo.
+282|preguntas
+283|minutos
+284|correctas para aprobar
+286|Durante el examen no ves si has respondido bien: lo sabes al final, pregunta por pregunta. Calculadora y tablas están permitidas, como en el taller.
+287|Diploma
+288|Ir al gimnasio
+289|Repetir el examen
+290|Empezar el examen
+292|Tiempo restante
+293|Tiempo agotado
+295|¿Dejar el examen?
+296|Las respuestas dadas hasta ahora se pierden y el intento no cuenta.
+298|Resultado
+299|{} de {}: superado
+300|{} de {}: todavía no
+303|En {} minutos. Muy bien.
+304|Faltan {}. Repasa estas y vuelve.
+305|Preguntas falladas o sin responder
+307|Nombre y apellidos
+308|Nombre
+310|Tu nombre
+311|El nombre se queda en el teléfono: solo sale si compartes la imagen.
+312|Guardar o compartir
+314|en programación de torno de control numérico
+315|ha superado el examen final con {} respuestas correctas de {}
+316|coordenadas · ciclos · roscas · correctores · medidas · tolerancias
+317|Prueba de entrenamiento hecha con la app: no es un título académico ni una habilitación profesional.
+319|Imagen
+320|Guardar en el teléfono
+321|Línea vacía
+324|Línea de programa
+325|Programa ISO
+333|Nueva línea
+334|Izquierda
+335|Derecha
+336|Arriba
+337|Abajo
+338|Espacio
+343|Letras
+344|Rehacer
+347|Programa {}
+348|Ejemplo
+355|{} errores
+356|{} error
+357|{} avisos
+358|{} aviso
+359|Ningún error
+360|El programa no tiene errores. Dura unos {}.
+361|Control del programa
+364|Línea {}: {}
+367|Bruto Ø{}, sobresale {} mm
+368|{} · Vc {}
+370|Plano
+371|Simulación
+374|Ayuda
+375|Ayudas
+377|Otra más
+378|Ver una solución
+379|¿Ver la solución?
+380|Tu programa queda en el borrador hasta que lo sustituyas. Con la solución el reto vale 5 puntos.
+381|Ver
+382|Solución: {}
+384|Programas
+385|Llevar a la máquina
+386|Herramientas
+388|Líneas insertadas
+389|Nuevo
+390|Abrir un archivo
+394|{} líneas
+395|Duplicar {}
+396|{} copia
+397|Eliminar {}
+398|¿Eliminar «{}»?
+399|El programa se borra del teléfono.
+400|Eliminar
+401|Archivo demasiado grande
+402|Bruto y programa
+404|Diámetro del bruto
+405|Agujero en el bruto
+406|Voladizo
+407|Material a refrentar
+408|Herramientas en la torreta
+409|Listo
+414|Ciclos
+415|Verificar
+416|{} min {} s
+419|{} menos
+420|{} más
+422|Estrellas: {}
+424|Verificación
+425|Medidas correctas, pero el programa tiene errores
+426|{} medidas fuera
+427|Pieza buena
+428|Corrige y prueba otra vez: el material virtual es gratis
+429|Para la segunda estrella: ningún aviso en el programa.
+430|Para la tercera estrella: dura {}, el objetivo es {}.
+433|Cota
+434|Medido
+436|Perfil completo
+437|máx {}
+438|falta
+439|El punto más alejado del perfil está en Z{}.
+440|Lo corrijo
+441|Otros retos
+442|Ciclos guiados
+443|Elige la operación, pon las medidas y las líneas se escriben solas.
+447|Insertar
+448|Con herramienta y giros
+449|Solo las líneas del ciclo
+451|Otros ciclos
+452|Nada que cambiar
+453|Buscar y sustituir
+454|Números de bloque N
+455|Todo en mayúsculas
+456|Compartir el programa
+457|Sustituir por
+458|Encontrados: {}
+459|No encontrado
+460|Línea {}
+461|Buscar
+462|Sustituir todo
+463|Sustituidos: {}
+464|P y Q de los ciclos y los GOTO siguen los números nuevos.
+465|Renumerar solo los N que ya hay
+466|Numerar cada línea
+467|Quitar los números que sobran
+468|Cilindrado exterior
+469|Barra de mandrinar
+470|Ranurado
+471|Tronzado
+472|Roscado exterior
+473|Roscado interior
+474|Broca helicoidal
+475|Broca de centrar
+476|Macho
+477|Radio de punta
+478|Ángulo de la plaquita
+479|Ángulo de posición
+480|Ancho de la lama
+481|Diámetro
+482|Paso
+483|Agujero mínimo
+484|Pon las herramientas de tu máquina: simulación y verificación usan estas.
+485|Torreta por defecto
+486|Usar para los nuevos
+487|Los programas nuevos parten de esta torreta
+488|Herramienta T{}
+489|Tipo
+490|Lección
+491|Utilidad
+492|Palabra
+493|Remedio
+494|Reto
+495|Guía de la máquina
+496|Ciclo guiado
+497|Nada con estas palabras. Prueba con una sola.
+498|Lecciones, códigos, tablas, palabras, problemas y retos.
+500|Busca: rosca, G76, vibración…
+504|Aprende a programar el torno: lecciones cortas, un simulador y un panel de máquina donde practicar sin romper nada.
+505|¿Por dónde empiezas?
+506|Empiezo de cero
+507|Primera lección: los ejes del torno
+508|Ya sé algo
+509|Elige las lecciones o prueba un reto
+510|Quiero programar
+511|Editor, ciclos guiados y simulación
+512|Eje de prueba
+513|Eje con dos herramientas
+514|Emergencia pulsada: gira la seta roja
+515|Hay una alarma: léela y pulsa RESET
+516|ALARMAS
+517|Primero lleva la máquina a cero (REF)
+518|Escribe una línea
+519|CYCLE START funciona en MEM y en MDI
+520|Programa terminado
+521|Parada M00: pulsa CYCLE START para seguir
+522|Parada M01: pulsa CYCLE START para seguir
+523|El programa está en marcha: pulsa antes FEED HOLD
+524|Choque contra las garras
+525|Mira siempre la Z antes de bajar en X.
+526|Herramienta contra la pieza parada
+527|Arranca el husillo antes de tocar la pieza.
+528|Pasada manual demasiado profunda
+529|Con el volante se quita poco cada vez: 1 o 2 mm.
+530|Escribe X o Z con el valor, por ejemplo Z0. o X48.62
+531|Está en trabajo T{}: MEDIDA vale para la herramienta en posición
+532|{} de la herramienta {} puesta a cero
+533|El diámetro escrito no cuadra con la posición de la herramienta. Mide otra vez sin mover X.
+534|Escribe X o Z con el valor, por ejemplo X-0.06
+535|El desgaste es una corrección fina: 1 mm como máximo
+536|{} introducido
+537|Nunca midas con el husillo girando: pulsa RESET
+538|Calibre
+539|Diámetros medidos, de la cara hacia el husillo.
+541|de Z{} a Z{}
+542|Primero para el programa
+543|Pieza nueva en las garras
+544|En este programa no hay cambios de herramienta
+545|Seguir desde…
+546|Se sigue siempre desde la línea T: así la máquina relee herramienta, corrector, giros y avance.
+551|Hecho. Ahora sabes hacerlo también en la máquina de verdad.
+552|Otras guías
+553|Volver a las lecciones
+554|Guías paso a paso
+555|Máquina libre
+556|Vista de la máquina
+558|Vista 3D
+561|Este teléfono no puede mostrar el 3D
+562|Pieza nueva
+564|Pantalla del control
+567|Modo
+570|POSICIÓN
+571|PROGRAMA
+572|DESGASTE
+573|GEOMETRÍA
+574|MENSAJES
+575|LISTO
+576|MÁQUINA
+577|DISTANCIA RESTANTE
+579|EMERGENCIA
+580|Gira la seta roja para desbloquear.
+581|Ninguna alarma.
+587|Husillo encendido
+588|Arrancar husillo
+589|Refrigerante encendido
+590|Refrigerante
+591|Geometría
+592|Desgaste
+594|BLOQUE A BLOQUE
+595|PARADA OPC.
+596|SALTAR BARRA
+598|AVANCE
+599|RÁPIDO
+600|Velocidad del tiempo
+603|Mueve {}
+608|Velocidad JOG
+609|Lento
+610|Medio
+611|Rápido
+612|Eje
+615|Primero X: así la herramienta sale de la pieza
+616|en cero
+617|falta
+618|Primero X, luego Z: sales de la pieza y te alejas.
+619|Editar en el editor
+620|Cargar en memoria
+621|Cargar otro programa
+629|Desbloquear emergencia
+630|Emergencia
+632|Volante
+634|Guías
+638|Mi pieza
+639|Cilindro
+640|Cono
+641|Arco
+642|Ranura
+643|Eje escalonado
+644|Tornillo con ranura
+645|Rótula
+646|Asiento de rodamiento
+647|Eje completo
+648|Racor mandrinado
+651|Pieza terminada en 3D
+653|Tramos de la pieza
+655|Crear el programa
+656|ranura
+659|Añadir
+661|Añadir un tramo
+663|Un diámetro a lo largo de una longitud
+664|De un diámetro a otro
+665|Radio convexo o cóncavo
+666|Descarga para rosca o anillo
+667|Rosca
+668|Cilindro roscado con chaflán
+670|Añade el primer tramo.
+671|Ø fondo
+672|Ø hacia la cara
+673|Ø hacia el husillo
+674|Longitud
+675|Radio
+676|Forma
+677|Convexo
+678|Cóncavo
+679|Arista al inicio
+680|Viva
+681|Chaflán
+682|Chaflán × 45°
+683|Radio de arista
+684|Acuerdo interior
+685|Tramo {} · {}
+686|Mover hacia la cara
+687|Mover hacia el husillo
+688|Eliminar el tramo
+689|Hace falta al menos un tramo
+690|Pieza
+692|Longitud
+693|Material
+694|Bruto Ø
+695|A refrentar
+696|Agujero
+697|Agujero en el centro
+698|Broca Ø
+699|Profundidad
+700|Mandrinado, desde la cara
+701|Añadir diámetro interior
+702|Fin del mecanizado
+703|Tronzar de la barra
+704|Pieza y bruto
+705|{} (mía)
+706|Partir de un modelo
+707|Pieza al azar
+709|Deshacer el último cambio
+710|Modelos
+713|Lo programo yo
+714|Giros y avance
+715|Vc, giros, mm/min
+716|Rugosidad
+717|Ra según F y radio de punta
+718|Conos y ángulos
+719|Ángulo, diámetros, longitud
+720|Chaflanes y radios
+721|Puntos con y sin radio de punta
+722|Tiempo y potencia
+723|Minutos, kW, viruta
+724|Peso de la pieza
+725|Barra, tubo, material
+726|Roscas
+727|Métrica, gas, UNC, línea G76
+728|Tolerancias ISO
+729|H7, g6, k6 y otras
+730|Códigos G y M
+731|Explicados con ejemplo
+732|Materiales y velocidades
+733|Vc de partida
+734|Plaquitas
+735|Leer el código, desgastes
+736|Problemas y remedios
+737|Vibración, viruta, cono
+738|Conos Morse
+739|De CM0 a CM6
+740|Glosario
+741|Las palabras del taller
+744|Revisa los valores
+749|Trabajo
+750|Desbaste
+751|Acabado
+752|Taladrado HSS
+753|Roscado
+754|Avance
+755|mm/vuelta
+756|Giros máximos
+757|rpm
+758|Giros
+759|Velocidad de corte
+762|Vc real al límite
+763|En el programa
+764|Ra pedida
+766|Ra teórica
+767|Rz teórica
+768|F máxima para Ra {}
+769|En la práctica
+770|un poco peor
+771|vibración, desgaste
+772|Diámetro grande
+773|Diámetro pequeño
+774|Ángulo por lado
+775|Ángulo total
+776|Conicidad
+777|En grados y minutos
+778|Longitud inclinada
+779|Chaflán 45°
+780|Radio convexo
+781|Acuerdo cóncavo
+782|Diámetro de llegada
+783|Chaflán o radio
+784|Z de la arista
+785|Acuerdo demasiado pequeño
+786|usa una plaquita de radio menor
+787|Con G42, desde
+788|Sin G42, desde
+789|Longitud a trabajar
+790|Pasadas
+791|Tiempo de corte
+792|Potencia en el husillo
+793|Fuerza de corte
+794|Viruta
+796|Diámetro exterior
+797|Diámetro interior
+798|Piezas
+799|Peso de una pieza
+800|Peso total
+801|Barra por metro
+803|Familia
+804|Broca previa
+805|Núcleo Ø
+807|Toca una rosca para ver la línea G76.
+808|Ángulo
+809|Altura del filete del tornillo: {} mm. Fondo: Ø{}.
+810|Rosca cónica: en el ciclo hace falta también R con la conicidad. Mira el manual de la máquina.
+811|Hace falta una herramienta con el perfil de esta rosca.
+812|Busca: M12, 1/2
+815|Ajuste
+816|Juego
+817|Apriete
+818|Indeterminado
+819|de {} a {} µm
+820|Agujero {}  ({} / {} µm)
+821|Eje {}  ({} / {} µm)
+822|Cota a programar, agujero
+823|Cota a programar, eje
+824|Eje
+828|Funciones M
+829|Ningún código con ese nombre.
+830|Busca: ranura, G71, rosca
+831|Valores de partida para plaquitas de metal duro recubierto, con refrigerante y amarre rígido. La caja de la plaquita siempre tiene razón.
+832|Vc desb.
+833|Vc acab.
+834|=
+836|Avances típicos
+837|F mm/vuelta
+838|Ranuras y tronzado
+839|ancho de la lama
+840|Taladrado Ø5 – Ø12
+841|Taladrado Ø13 – Ø25
+842|Mandrinado
+843|Escribe el código completo, por ejemplo CNMG 120408 o DCMT 11T304.
+846|Código de la plaquita
+854|Formas
+855|Cómo se desgastan
+856|Remedio:
+857|Ø base
+858|Para el cono métrico 1:20 el ángulo es 1,4321°. El ángulo por lado es el que se pone en el carro orientable o se usa en el cono con X y Z.
+860|Busca una palabra
+864|Cálculos
+865|Tablas
+866|Simulación del mecanizado
+867|Vista 3D de la pieza
+872|Punto de la simulación
+873|Iniciar
+874|Velocidad
+875|Sección
+877|Volver al inicio
+878|Línea siguiente
+879|Línea {}. {}
+880|Pausa
+881|Desbastador 80°
+882|Acabador 35°
+883|Ranurado 3 mm
+884|Roscado exterior 60°
+885|Broca Ø20
+886|Barra 80°
+887|Roscado interior 60°
+888|Tronzador 3 mm
+889|Broca Ø8,5
+890|Macho M10
+891|Acabador 55°
+892|Variable # no válida
+893|La variable #{} está vacía
+894|Dale un valor antes de usarla, por ejemplo #{}=10.
+895|Falta el corchete ]
+897|Carácter inesperado «{}»
+898|Falta un número
+899|División por cero
+902|Coma en lugar de punto
+903|Los decimales se escriben con punto: X50.5
+904|Tras la coma va C (chaflán) o R (radio)
+905|Cada valor quiere su letra: X30. Z-20.
+906|Falta el número después de la letra {}
+907|Si has escrito la letra O en vez de cero, corrígelo.
+908|Arco con R: el punto final es igual al de partida
+909|Arco imposible: el radio {} es demasiado pequeño para unir los dos puntos
+910|Los puntos distan {} mm: hace falta un radio de al menos {}.
+911|La broca llega dentro del husillo
+912|Z{} está más allá de las garras: la pieza sobresale {} mm.
+913|Corte con el husillo parado
+914|Antes de avanzar hace falta M03 (o M04) con los giros S.
+915|Falta el avance F
+916|Después de G01, G02 y G03 la máquina debe saber a qué velocidad avanzar: por ejemplo F0.2.
+917|Ninguna herramienta llamada
+918|Antes de cortar hace falta T0101 (herramienta 1, corrector 1).
+919|Taladrado con G96: en el centro los giros se van al máximo
+920|Para brocas y machos se usan giros fijos: G97 S800 M03.
+921|Avance F{} demasiado alto para el radio de punta {}
+922|Regla práctica: F como máximo la mitad del radio de punta, aquí unos F{}.
+923|Avance altísimo: F{} mm/vuelta
+924|Con G99 la F va en milímetros por vuelta. ¿Quizá querías G98 (mm/min)?
+925|Husillo al revés (M04)
+926|Brocas y machos a derechas cortan solo con M03.
+927|Las herramientas de esta torreta cortan con M03. M04 solo sirve con plaquitas montadas boca abajo.
+928|Chaflán o acuerdo automático solo entre dos rectas seguidas
+929|El chaflán o acuerdo automático necesita dos rectas no alineadas
+930|Chaflán o acuerdo más largo que el tramo
+931|Reduce el valor después de ,C o ,R.
+932|No encuentro las líneas N{} y N{} del perfil
+933|Los números P y Q del ciclo deben ser iguales a los N que abren y cierran el perfil.
+934|N{} aparece dos veces en el programa
+935|El ciclo toma la primera línea N{}: cambia el número de la otra (línea {}).
+936|El perfil termina antes de empezar
+937|P es la primera línea del perfil, Q la última.
+938|El perfil entre N{} y N{} está vacío
+939|G{}: falta la profundidad de pasada
+940|Primera línea: G71 U2. R1.
+941|Primera línea: G72 W1.5 R0.5
+942|G{}: falta la primera línea con la profundidad de pasada
+943|Antes de esta línea escribe G71 U2. R1.
+944|Antes de esta línea escribe G72 W1.5 R0.5
+945|Trabajo interior con demasía positiva
+946|En los agujeros la demasía en X va negativa (U-0.4), si no el desbaste se come el acabado.
+947|Trabajo exterior con demasía negativa
+948|Por fuera la demasía en X va positiva: U0.5.
+949|G71: la primera línea del perfil debe mover solo X
+950|Escribe solo la X en la línea N{}, la Z viene después.
+951|G72: la primera línea del perfil debe mover solo Z
+952|Escribe solo la Z en la línea N{}.
+953|El perfil vuelve atrás en X: G71 no puede desbastarlo
+954|El G71 simple quiere diámetros siempre crecientes (por fuera) o decrecientes (por dentro). Ranuras y descargas se hacen después, con otra herramienta.
+955|G73: falta la primera línea (G73 U W R)
+956|G70 necesita P y Q
+957|G70 P10 Q20 acaba el perfil entre N10 y N20.
+958|{}: {} se escribe en micras, sin punto
+959|{} se escribe {}{}.
+960|G{}: falta el paso P para romper la viruta
+961|G{}: falta el paso Q para romper la viruta
+962|Sin eso la herramienta baja de un solo golpe.
+963|Roscado con G96: los giros cambian de una pasada a otra
+964|Para roscar hace falta G97, giros fijos.
+965|Falta el paso de la rosca
+966|En los ciclos de roscado F es el paso: F1.5.
+967|Rosca demasiado corta: la salida mide {} mm y el tramo solo {}
+968|Empieza más lejos de la pieza o alarga la Z.
+969|G76: falta P en la primera línea
+970|G76 P021060 Q100 R0.05: 02 pasadas de acabado, 10 salida, 60 grados.
+971|G76: falta la primera línea
+972|G76 quiere dos líneas: la primera con P Q R, la segunda con X Z P Q F.
+973|G76: falta P, la altura del filete
+974|P en micras: para paso 1,5 es unos P920.
+975|G76: falta Q, la primera pasada
+976|Q en micras: por ejemplo Q300.
+977|G76: falta F, el paso de la rosca
+978|Mismo eje escrito dos veces (X con U, o Z con W)
+979|X y Z son absolutas, U y W incrementales: usa una por eje.
+980|G{}: falta la profundidad Z
+981|La broca no está en el centro
+982|Para taladrar en el torno la broca va a X0.
+983|Inversión del husillo
+984|Roscado con macho: F{} no corresponde al paso del macho ({})
+985|En G99 F debe ser igual al paso, si no el macho se rompe.
+986|En G98 F es paso × giros: aquí F{}.
+987|G84 quiere un macho
+988|Llama la herramienta con el macho.
+989|Espera {} s
+990|Tras #{} hace falta el signo =
+991|Expresión no clara después de #{}
+992|Tras IF[...] hace falta GOTO o THEN
+993|Tras WHILE[...] hace falta DO1
+994|La letra {} aparece dos veces en la misma línea
+995|G{} no existe en este torno
+996|Mira la tabla de códigos G.
+997|M{} depende de la máquina: aquí no hace nada
+999|{} está escrito sin punto
+1000|En muchas máquinas {}{} sin punto significa {} mm. Escribe siempre {}{}.
+1001|G20 pone la máquina en pulgadas
+1002|Lathely trabaja en milímetros: usa G21.
+1003|T{}: esta herramienta no está en la torreta
+1004|Cambio de herramienta demasiado cerca de la pieza
+1005|La torreta gira y puede chocar. Aléjate antes: G00 X200. Z100. o G28 U0 W0.
+1006|Herramienta T{} · {}
+1007|T{}: falta el corrector
+1008|Escribe T{}{}: las dos primeras cifras herramienta, las dos últimas corrector.
+1009|Herramienta {} con corrector {}
+1010|Se puede hacer, pero normalmente se usa el mismo número para no confundirse.
+1011|Giros máximos {}
+1012|G50 con X y Z desplaza el cero: es un método antiguo
+1013|Hoy se usa G54.
+1014|G96 sin S
+1015|En G96 S es la velocidad de corte en m/min.
+1016|G97 sin S
+1017|Al pasar a giros fijos di siempre cuántos: G97 S800.
+1018|S{} es más que los giros de esta máquina
+1019|El husillo se queda en {} rpm.
+1020|Husillo encendido sin giros S
+1021|Escribe por ejemplo G97 S1000 M03.
+1022|Husillo encendido
+1023|G96 sin límite de giros
+1024|Cerca del centro los giros suben al máximo. Pon antes G50 S2500: es una regla de seguridad.
+1025|Refrigerante encendido
+1026|Dos movimientos en la misma línea: G{} y G{}
+1027|Un ciclo no puede estar dentro del perfil
+1028|G04 sin tiempo
+1029|G04 X1. espera un segundo; G04 P1000 es lo mismo en milisegundos.
+1030|Pausa de {} segundos
+1031|G04 X y G04 U van en segundos: G04 X0.5 es medio segundo.
+1032|G28 sin ejes
+1033|G28 U0 W0 lleva X y Z al cero máquina.
+1034|Arco erróneo: con I y K el punto final no está en el círculo (diferencia {} mm)
+1035|I y K van del punto de partida al centro: I va en radio, no en diámetro.
+1036|Arco sin radio
+1037|G02 y G03 quieren R (radio) o I y K (centro).
+1038|G32 quiere F, el paso
+1039|G92: falta Z, el final de la rosca
+1040|G{} quiere X y Z
+1041|G{} sin coordenadas
+1042|Refrigerante apagado
+1043|Husillo parado
+1044|Parada del programa M00
+1045|Parada opcional M01
+1046|Fin del programa
+1047|El programa no termina nunca
+1048|Revisa los ciclos WHILE, los GOTO y las repeticiones.
+1049|GOTO {}: no está la línea N{}
+1050|Falta END{}
+1051|END{} sin WHILE
+1052|No encuentro el subprograma O{}
+1053|Escríbelo debajo de M30, empezando por O{} y terminando con M99.
+1054|Demasiados subprogramas uno dentro de otro
+1055|M99 en el programa principal: vuelve a empezar
+1056|Se usa con el cargador de barras. Aquí paramos tras una pieza.
+1057|M99 P{}: no está la línea N{}
+1058|Chaflán o acuerdo automático sin el tramo siguiente
+1059|Falta M30 al final
+1060|M30 cierra el programa, lo para todo y vuelve al inicio.
+1061|Compensación al revés: G{}
+1062|Por fuera, hacia el husillo, hace falta G42.
+1063|Por fuera, hacia el husillo, hace falta G41.
+1064|Por fuera, hacia la cara, hace falta G42.
+1065|Por fuera, hacia la cara, hace falta G41.
+1066|En los agujeros, hacia el husillo, hace falta G42.
+1067|En los agujeros, hacia el husillo, hace falta G41.
+1068|En los agujeros, hacia la cara, hace falta G42.
+1069|En los agujeros, hacia la cara, hace falta G41.
+1074|Acuerdo R{} menor que el radio de punta {}
+1075|Con la compensación activa la herramienta no entra: usa una plaquita de radio menor.
+1076|Tramo más corto que el radio de punta: con G41 la herramienta corta de más
+1077|Tramo más corto que el radio de punta: con G42 la herramienta corta de más
+1078|Hace falta una plaquita de radio menor.
+1079|La Z está demasiado cerca del husillo: la pieza sobresale {} mm.
+1080|La barra no cabe en el agujero
+1081|El mango quiere un agujero de al menos Ø{}: taladra más grande antes.
+1082|La broca trabaja fuera del centro
+1083|En el torno brocas y machos se quedan en X0.: aquí la broca se rompe.
+1084|Choque: rápido G00 dentro del material
+1085|Con G00 solo se mueve en el aire. Para cortar usa G01 con F.
+1086|Corte con el husillo parado
+1087|Arranca antes el husillo: G97 S1000 M03.
+1088|Pasada demasiado profunda: {} mm
+1089|Esta plaquita aguanta unos 2,5 mm de profundidad. Divide en más pasadas.
+1090|Esta plaquita aguanta unos 5 mm de profundidad. Divide en más pasadas.
+1091|Un tramo tiene longitud cero
+1092|Falta un diámetro
+1093|El diámetro baja hacia el husillo (tramo {}): usa una ranura o da la vuelta a la pieza
+1094|El cilindro quiere un diámetro mayor que cero
+1095|Chaflán o radio mayor que el resalte (tramo {})
+1096|Chaflán y acuerdo más largos que el tramo {}
+1097|El acuerdo interior del tramo {} es mayor que el resalte
+1098|El cono se estrecha hacia el husillo: da la vuelta a la pieza
+1099|El arco se estrecha hacia el husillo
+1100|Radio demasiado pequeño en el arco: al menos {}
+1101|El arco se sale de la forma (entrante): aumenta el radio
+1102|El fondo de la ranura debe ser menor que los diámetros vecinos
+1103|La pieza está vacía: añade un tramo
+1104|Pieza demasiado grande: como máximo Ø400 y 380 mm de longitud
+1105|La pieza (Ø{}) no cabe en el bruto Ø{}
+1106|El voladizo del bruto es corto: hacen falta al menos {} mm
+1107|El mandrinado Ø{} debe ser mayor que el agujero Ø{}
+1108|Los diámetros interiores deben bajar hacia el fondo
+1109|El mandrinado es más profundo que el agujero
+1110|El agujero es demasiado grande para el primer diámetro
+1111|Cara Z0
+1112|Fondo ranura Ø{}
+1113|Cono en Z{}
+1114|Arco R{} en Z{}
+1115|Chaflán {}×45° (tramo {})
+1116|Radio R{} (tramo {})
+1117|Acuerdo R{} (tramo {})
+1118|Longitud {}
+1119|Agujero Ø{}
+1120|Profundidad del agujero
+1121|Interior Ø{}
+1122|Agujero no previsto
+1123|Rosca M{}×{}
+1124|Rosca interior M{}
+1125|Pieza tronzada a {}
+1126|Acero C45
+1127|Acero aleado bonificado
+1128|Acero inoxidable
+1129|Fundición
+1130|Aluminio
+1131|Latón
+1134|Broca Ø{}
+1136|Macho M{}
+1140|Ranuras {} mm
+1143|{} ranura
+1144|agujero Ø{}×{}
+1145|Interior: {}
+1150|Eje liso
+1151|Refrenta a Z0 y deja el diámetro a 46 en 30 mm.
+1152|Acércate en G00 y luego trabaja en G01.
+1153|Refrenta hasta X-1.6: así el radio de punta no deja tetón en el centro.
+1154|Para el diámetro: G00 X46. Z2. y luego G01 Z-30. F0.2
+1156|Dos escalones
+1157|Dos diámetros y un resalte. Cuidado con la profundidad de pasada: máximo 5 mm.
+1158|De Ø50 a Ø40 hay 5 mm de profundidad: haz dos pasadas.
+1159|Primero el diámetro grande en toda la longitud, luego el pequeño.
+1160|Chaflanes limpios
+1161|Como antes, con un chaflán 2×45° al inicio.
+1162|El chaflán quita 2 mm por lado: parte de Ø26 (30 − 4) en Z0.
+1163|Llega a X30. Z-2. en línea recta.
+1164|Sin G42 el chaflán sale pequeño: prueba y mira la verificación.
+1165|Primer G71
+1166|Tres escalones: aquí el ciclo G71 ahorra muchas líneas.
+1167|G71 U2. R1. y luego G71 P10 Q20 U0.5 W0.1 F0.25
+1168|Entre N10 y N20 describe solo el perfil acabado.
+1169|Termina con T0202 y G70 P10 Q20.
+1170|Punta cónica
+1171|Un cono de Ø16 a Ø30: la compensación G42 es obligatoria para la medida correcta.
+1172|En el cono el radio de punta desplaza el punto de corte: usa G42.
+1173|G01 X30. Z-25. hace el cono en un solo movimiento.
+1174|Radios
+1175|Radio exterior R3 y acuerdo interior R4: G03 y G02.
+1176|Hacia el husillo, la arista exterior redondeada es G03.
+1177|El acuerdo interior es G02.
+1178|El acuerdo termina en Ø30 + 2×4 = Ø38.
+1179|Media esfera Ø30: se parte del centro.
+1180|La esfera parte de X0 Z0 y termina en X30. Z-15.
+1181|El perfil empieza con N10 G00 G42 X0.
+1184|Ranura de salida
+1185|Después del acabado, una ranura de 4 mm con herramienta de 3.
+1186|La herramienta T3 mide 3 mm de ancho: la cota Z es su lado izquierdo.
+1187|Primera pasada en Z-28 (−25 −3), segunda en Z-29.
+1188|Puedes usar G75 con Q en micras.
+1189|Tornillo M20
+1190|Rosca M20×2,5 con ranura de salida. Es la pieza clásica del examen.
+1191|Altura del filete: 0,6134 × 2,5 = 1,534 mm. Fondo: 20 − 3,067 = Ø16,933.
+1192|G97, giros fijos: nunca se rosca en G96.
+1193|G76 P021060 Q100 R0.03 y luego G76 X16.933 Z-27. P1534 Q350 F2.5
+1194|Casquillo taladrado
+1195|Centro y agujero Ø20 de 35 de fondo, luego el exterior.
+1196|T12 centra, T5 es la broca Ø20.
+1197|La broca tiene cono: para 35 mm útiles baja otros 6 mm.
+1198|G83 Z-41. Q8000 F0.18 rompe la viruta.
+1199|Agujero, luego mandrinado Ø32 y Ø26 con G71 interior.
+1200|En el interior la demasía en X es negativa: U-0.4.
+1201|Se parte de un diámetro menor que el agujero: X19. Z2.
+1202|Dentro se usa G41.
+1203|Tapón de barra
+1204|Mecaniza y tronza: la pieza terminada cae a 20 mm.
+1205|El tronzador T8 mide 3 mm de ancho y la cota es su lado izquierdo: Z-23.
+1206|Limita los giros: G50 S1500 antes de tronzar.
+1208|Rosca, cono, acuerdo y ranura: todo en un programa.
+1209|Orden: refrentado, desbaste, acabado, ranura, rosca.
+1210|La ranura de salida va antes que la rosca.
+1212|Racor hidráulico
+1213|Exterior roscado y agujero escalonado. Nivel maestro.
+1214|Haz todos los desbastes antes de los acabados.
+1215|La barra T6 quiere un agujero de al menos Ø16.
+1217|Primeras piezas
+1218|Perfiles
+1219|Taller de verdad
+1220|Maestro
+1221|El rápido
+1222|G00 es el rápido: entra en el material a 12 metros por minuto. Para cortar hace falta G01 con F.
+1223|Sin freno
+1224|G50 S2500  (línea antes)
+1225|G96 sube los giros a medida que X baja: en el centro van al máximo. Antes de G96 hace falta G50 con el límite.
+1226|El signo
+1227|La pieza está del lado de los menos: Z30. va al aire, lejos del husillo.
+1228|El corrector
+1229|Herramienta 2 con las medidas de la 1: la punta no está donde la máquina cree. Resultado: pieza mala o choque.
+1230|Convexo o cóncavo
+1231|La arista exterior redondeada es un arco antihorario: G03. Con G02 queda hundida.
+1232|Rosca bailarina
+1233|En G96 los giros cambian con el diámetro y las pasadas ya no caen en el mismo surco. Se rosca en G97.
+1234|Micras
+1235|En G76 P y Q se escriben en micras, sin punto: P1534.
+1236|Demasía
+1237|En los agujeros la demasía está del lado de los diámetros pequeños: U negativa.
+1238|Torreta
+1239|La torreta gira a 2 mm de la pieza: las otras herramientas sobresalen y chocan. Antes de cambiar hay que alejarse.
+1240|Centro del arco
+1241|I y K van del punto de partida al centro: el centro está 5 mm hacia el husillo, luego K-5.
+1242|Revisa los valores: uno es cero o falta
+1244|Refrentado
+1245|Limpia la cara y crea el Z0
+1246|Cota Z final
+1247|Material a quitar
+1248|Profundidad de pasada
+1250|Demasiadas pasadas: aumenta la profundidad
+1252|Cilindrado
+1253|Un diámetro en varias pasadas, con G90
+1255|Diámetro de partida
+1256|El diámetro final debe ser menor que el de partida
+1257|G90 sigue activo hasta que llega G00 o G01.
+1259|Desbaste y acabado
+1260|Hasta tres diámetros con G71 y G70
+1261|Primer diámetro
+1262|Longitud del primero
+1263|Segundo diámetro
+1264|Longitud del segundo
+1265|Tercer diámetro (0 = no)
+1266|Longitud del tercero
+1267|Chaflán en las aristas
+1268|Los diámetros deben crecer hacia el husillo
+1269|Un diámetro es mayor que el bruto
+1270|El chaflán es demasiado grande
+1271|Para conos, radios y ranuras usa Dibuja: el programa se escribe solo.
+1273|Uno o dos diámetros interiores con G71 y G70
+1275|Agujero ya hecho
+1276|Diámetro en la cara
+1277|Profundidad del primero
+1278|Segundo diámetro (0 = no)
+1279|La barra T6 quiere un agujero de al menos 16 mm
+1280|El diámetro debe ser mayor que el agujero
+1281|El segundo diámetro está entre el agujero y el primero
+1282|El agujero debe ser más profundo que la última cota Z.
+1283|Estrecha con G01, ancha con G75
+1284|Fondo de la ranura
+1285|Lado hacia la cara: distancia
+1286|Ancho
+1287|El fondo debe ser menor que el diámetro exterior
+1288|La ranura es más estrecha que la lama
+1289|La cota Z es el lado izquierdo de la lama, el que mira al husillo.
+1291|Taladrado
+1292|Centrado y broca con G83
+1293|Diámetro de la broca
+1294|Profundidad útil
+1295|Cada picada
+1296|La Z incluye el cono de la broca: {} mm más.
+1298|Roscado con macho
+1299|Rosca interior pequeña con G84
+1301|Diámetro de la rosca
+1302|El paso es demasiado grande para este diámetro
+1303|Broca previa Ø{}, más profunda que la rosca.
+1305|Roscado G76
+1306|Tornillo o tuerca en varias pasadas
+1307|Exterior
+1308|Interior
+1309|Termina en una ranura
+1310|Pasadas de acabado
+1311|Las pasadas de acabado van de 1 a 9
+1312|La herramienta de interiores quiere un agujero de al menos 16 mm: para diámetros menores usa el macho
+1313|La rosca es demasiado corta
+1314|Antes, el agujero a Ø{}.
+1315|Antes, el diámetro acabado a Ø{}, con el chaflán.
+1317|Separa la pieza de la barra
+1318|Diámetro de la barra
+1319|Longitud de la pieza
+1321|Cerca del centro se reduce F a la mitad: la pieza se separa sin arrancarse.
+1327|Coordenadas
+1328|Puntos, Z en cadena, U y W
+1330|Toca el punto X{} Z{}
+1331|Diámetro {}, {} mm hacia dentro desde la cara.
+1332|Diámetro {}, en la cara.
+1334|Cotas en cadena desde la cara: {}, {} y {} mm. ¿En qué Z termina el tercer tramo?
+1335|{} + {} + {} = {}, con menos porque se va hacia el husillo.
+1336|Estás en X{}. Z{}. y escribes G01 W{}. ¿A qué Z llegas?
+1337|{} {} = {}. W se suma a la posición.
+1338|Estás en X{}. y escribes G01 U{}. ¿A qué X llegas?
+1339|U va en diámetro: {} + {} = {}.
+1340|Estás en X{}. Z{}. Vuelve al trabajo: ve en G01 a Z{}. con la incremental W.
+1341|De Z{} a Z{} hay {} mm: W{}
+1343|Diámetros y pasadas
+1344|Profundidad en radio, número de pasadas
+1345|Pasas de X{}. a X{} ¿Qué profundidad tiene la pasada?
+1346|({} − {}) ÷ 2 = {} mm por lado.
+1347|Estás en X{}. Quieres una pasada de {} mm por lado. ¿Qué X escribes?
+1348|El diámetro baja el doble: {} − {}.
+1349|De Ø{} a Ø{} con pasadas de {} mm por lado. ¿Cuántas pasadas hacen falta?
+1350|A quitar: {} mm por lado, entre {}.
+1351|G71 deja U{} de demasía. ¿Cuánto material queda por lado para el acabado?
+1352|U va en el diámetro: por lado es la mitad.
+1353|Estás en X{}. ¿Qué línea baja {} mm por lado?
+1354|U es incremental en diámetro: {} mm por lado son {}.
+1356|Vc, G96, mm por minuto, tiempo
+1357|Vc {} m/min, diámetro {}. ¿Cuántas rpm?
+1358|1000 × {} ÷ (3,14 × {}) = {}. Vale también redondeado.
+1359|El husillo va a {} rpm y el diámetro es {}. ¿Cuál es la velocidad de corte?
+1360|F{} en G99 a {} rpm. ¿A cuántos mm por minuto avanza?
+1361|Pasada de {} mm con F{} a {} rpm. ¿Cuántos segundos dura?
+1362|{} ÷ ({} × {}) = {} minutos, es decir {} segundos.
+1363|En G96 S{} el diámetro se reduce a la mitad. ¿Qué hacen los giros?
+1364|Se duplican
+1365|Se reducen a la mitad
+1366|Quedan iguales
+1367|Van a {}
+1368|La velocidad de corte sigue en {} m/min: con medio diámetro hacen falta el doble de giros, hasta el límite de G50.
+1370|Chaflanes, conos y radios
+1371|Puntos de partida y de llegada
+1372|Chaflán {}×45° en Ø{}. ¿De qué X parte en la cara?
+1373|Estás en X{} Z{} Haz el chaflán {}×45° hasta Ø{} (F ya activa).
+1374|La X llega al diámetro, la Z baja {}.
+1375|Acuerdo interior R{} al final de Ø{}. ¿En qué X termina?
+1376|Se abre {} por lado: {} + {}.
+1377|Estás en X{} Z0. Redondea la arista exterior R{} hasta Ø{}.
+1378|Arista exterior, convexa, hacia el husillo: G03.
+1379|Cono de Ø{} a Ø{} de {} mm de largo. ¿Cuántos grados por lado?
+1380|Arcotangente de {} ÷ {} = {}°.
+1381|Hacia el husillo, arista exterior redondeada: ¿qué código?
+1382|Hacia el husillo, acuerdo en el ángulo interior: ¿qué código?
+1383|Convexo: antihorario, G03.
+1384|Cóncavo: horario, G02.
+1386|Altura, fondo, broca previa, G76
+1387|¿Qué broca usas antes de roscar {} con macho?
+1388|Diámetro − paso: {} − {}. En el taller se redondea a la broca más cercana.
+1389|¿Altura del filete del tornillo {}?
+1390|¿A qué X llega la última pasada del tornillo {}?
+1391|En G76, ¿qué número escribes tras P para la altura de {}?
+1392|0,6134 × {} = {} mm, escrito en micras y sin punto.
+1393|Rosca {} con G76: ¿qué F?
+1394|En roscado F es el paso.
+1395|Roscas paso {} a {} rpm. ¿A cuántos mm por minuto corre el eje Z?
+1396|{} × {} = {}. Por eso hace falta espacio para acelerar.
+1398|Correctores y desgaste
+1399|Cuánto escribir y con qué signo
+1400|Querías Ø{} y mides Ø{}. ¿Qué sumas en el desgaste X?
+1401|Querido − medido: {} − {} = {}.
+1402|Agujero: querías Ø{} y mides Ø{}. ¿Qué sumas en el desgaste X de la barra?
+1403|La misma regla por dentro: querido − medido = {}. Con X negativo el agujero se cierra.
+1404|En el desgaste X ya hay {}. La pieza es {} más grande. ¿Qué valor debe quedar?
+1405|{} − {} = {}. La corrección se suma a la que ya hay.
+1406|El resalte debía estar a {} mm de la cara, mides {}. ¿Qué sumas en el desgaste Z?
+1407|Está demasiado lejos, es decir demasiado hacia el husillo: la Z va movida en más {}.
+1408|Está demasiado cerca de la cara: la Z va movida en menos {}.
+1410|Instrumentos de medida
+1411|Leer calibre y micrómetro
+1412|¿Cuánto mide el calibre?
+1413|Enteros {}, luego la raya que coincide: {}.
+1414|¿Cuánto mide el micrómetro?
+1415|En el cilindro {}, en el tambor {}: total {}.
+1416|El reloj comparador se mueve en total {} en una vuelta. ¿Cuánto está descentrada la pieza?
+1417|La mitad de la desviación total.
+1419|Tolerancias
+1420|Límites, cota a programar, pieza buena
+1421|Cota Ø{} ±{}. Mides {}. La pieza está...
+1422|buena
+1423|fuera de medida
+1424|por medir en Z
+1425|Vale de {} a {}.
+1426|Ø{} con {} / {}. ¿Qué X programas?
+1427|El centro entre {} y {}.
+1428|{} Ø{} con {} / {} micras. ¿Cuánto vale el máximo?
+1429|{} Ø{} con {} / {} micras. ¿Cuánto vale el mínimo?
+1432|{} − {} = {}. Una micra es una milésima.
+1433|{} + {} = {}. Una micra es una milésima.
+1435|Ø30 {}: ¿es un agujero o un eje?
+1436|Un agujero
+1437|Un eje
+1438|Una rosca
+1439|Mayúscula agujero, minúscula eje.
+1441|Leer el programa
+1442|¿Qué hace esta línea?
+1443|¿Qué hace {}?
+1444|T0{}0{}: ¿qué significa?
+1445|Herramienta {}0{}
+1446|Herramienta {} sin corrector
+1447|{} herramientas
+1448|Dos primeras cifras el puesto, dos últimas las medidas.
+1449|En G75, ¿qué significa P{}?
+1450|Picadas de {} mm
+1451|Pausa de {} segundos
+1452|Línea N{}
+1453|En los ciclos G74, G75 y G76 P y Q van en micras.
+1454|G70 P{} Q{}: ¿qué hace?
+1455|Acaba el perfil entre N{} y N{}
+1456|Desbasta {} pasadas
+1457|Taladra {} mm
+1458|Se para {} segundos
+1459|P y Q son la primera y la última línea del perfil.
+1460|Cono: X y Z juntas cortando
+1461|Cilindro: solo Z cortando
+1462|Cara o resalte: solo X cortando
+1463|Desplazamiento rápido en el aire
+1464|Mira el código G y qué ejes se mueven.
+1466|Encuentra el error
+1467|¿Qué línea es peligrosa o errónea?
+1468|La herramienta está delante de la pieza. ¿Qué línea la rompe?
+1469|G00 es el rápido: nunca dentro del material.
+1470|G00 X{}. Z2.   (bruto Ø{})
+1471|¿Qué línea está bien escrita?
+1472|Letra, número, punto. La O no es un cero.
+1473|¿Qué falta antes de G96 S{} M03?
+1474|G50 con los giros máximos
+1475|En el centro los giros subirían sin límite.
+1476|G71 en un agujero: ¿qué segunda línea es correcta?
+1477|Dentro la demasía está del lado de los diámetros pequeños: U negativa.
+1478|Rosca paso {}: ¿qué segunda línea de G76 es correcta?
+1479|P y Q en micras sin punto, Z negativa, F igual al paso.
+1480|Estás en X{}. Z-20. ¿Qué línea da alarma?
+1481|El radio es demasiado pequeño para unir los dos puntos: {} mm por lado y {} en Z quieren al menos un radio de {}.
+1482|¿Qué llamada de herramienta es peligrosa?
+1483|Herramienta {} con las medidas de la {}: la punta no está donde la máquina cree.
+1484|¿Qué cota puede llevar la herramienta casi al centro de la pieza?
+1485|Sin punto muchas máquinas leen milésimas: X{} se convierte en {} mm.
+1486|Estás en X52. Z{}. y la línea siguiente es T0202. ¿Qué falta en medio?
+1487|La torreta gira a {} mm de la pieza: antes hay que alejarse.
+1488|Vas a roscar paso {}. ¿Qué línea del husillo es correcta?
+1489|Giros fijos: todas las pasadas deben caer en el mismo surco.
+1490|hacia ti
+1491|X50. → X46.  =  2 mm por lado
+1492|U y W: cuánto te mueves
+1493|en muchas máquinas
+1494|discontinua: en el aire  ·  continua: corta
+1495|herramienta 1, corrector 1
+1496|mil giros fijos
+1497|husillo adelante
+1498|refrigerante encendido
+1499|husillo parado
+1500|más allá del centro: sin tetón
+1501|=
+1502|Ø grande: menos giros
+1503|Ø pequeño: más giros
+1504|G50: límite
+1505|X grande
+1506|más F = surcos más altos
+1507|F a la mitad, rugosidad un cuarto
+1508|80°, dos caras
+1509|radio 0,8 mm
+1510|radio de punta
+1511|punta teórica
+1512|de más
+1513|perfil deseado
+1514|G42  fuera
+1515|G41  dentro
+1516|Mira en el sentido de la flecha:
+1517|pieza a la izquierda = G42, a la derecha = G41
+1518|OFFSET / DESGASTE
+1519|I0. K-5.: de la partida al centro
+1520|escribe la arista, la máquina hace el resto
+1521|tú escribes el perfil,
+1522|la máquina hace las pasadas
+1523|pasadas hacia el centro
+1524|perfil desde el husillo
+1525|capas paralelas a la forma
+1526|cota Z
+1527|cono ≈ 0,3 × Ø
+1528|X0. siempre
+1529|altura = 0,6134 × paso
+1530|acabados, salida, ángulo
+1531|pasada mínima 0,1 mm
+1532|última pasada
+1533|fondo y fin de la rosca
+1534|altura, primera pasada
+1535|el paso
+1536|cada línea una pasada
+1537|PASA
+1538|entra del todo
+1539|NO PASA
+1540|máximo 2 vueltas
+1541|para salir: primero X hacia el centro, luego Z+
+1542|G84: F = paso
+1543|X48.62  MEDIDA
+1544|BLOQUE
+1545|una línea cada vez
+1546|RÁPIDO 25%
+1547|tienes tiempo de parar
+1548|DIST. REST.
+1549|¿cuadra con lo que ves?
+1550|el dedo ya está ahí
+1551|ALARMA  línea N120
+1552|ARCO: EL PUNTO FINAL
+1553|NO ESTÁ EN EL CÍRCULO
+1554|pon 50 en la variable 1
+1555|vale X50.
+1556|vale X46.
+1557|=
+1558|vuelve a WHILE
+1559|100 ÷ (0,25 × 800) = 0,5 min
+1560|longitud ÷ (F × giros)
+1561|bajo el eje: sección, se ve el agujero
+1562|en cadena
+1563|desde el cero
+1564|30,05 máximo
+1565|29,95 mínimo
+1566|Ø30 ±0,05: bueno en toda la franja
+1567|Agujero: mayúscula
+1568|Eje: minúscula
+1569|entre las dos franjas siempre hay algo de juego
+1570|programa aquí
+1571|mismo margen arriba y abajo
+1572|3,2 torneado normal
+1573|1,6 acabado  ·  0,8 acabado fino
+1574|qué: oscilación
+1575|cuánto: 0,02
+1576|respecto a: superficie A
+1577|el recuadro se lee de izquierda a derecha
+1578|gira a mano y mira la aguja
+1579|P: debe entrar
+1580|NP: no debe
+1581|si entra también NP el agujero es demasiado grande
+1582|duras: tres líneas
+1583|blandas: toda la superficie
+1584|más de 3 veces el diámetro: contrapunto
+1585|sin él, la pieza se dobla
+1586|punta en el eje
+1587|alta: roza
+1588|baja: tetón y astillado
+1589|Cara
+1590|Desbaste exterior
+1591|Centro y agujero
+1592|Desbaste interior
+1593|Acabados
+1594|Aceros
+1595|Inox
+1596|Fundiciones
+1597|Aluminio, latón
+1598|Titanio, superaleaciones
+1599|Templados
+1600|en coma: bien
+1601|cae sola
+1602|en madeja: peligro
+1603|más F o más profundidad
+1604|refractómetro: lectura × factor
+1605|Sí
+2001|Va al punto a la máxima velocidad. Solo en el aire, nunca en el material.
+2002|Movimiento
+2003|Trabajo en línea recta
+2004|Va al punto en línea recta a la velocidad F. Es el movimiento que corta.
+2005|Arco horario
+2006|Arco en sentido horario, con R (radio) o I y K (centro). Hacia el husillo hace los acuerdos interiores, cóncavos.
+2007|Arco antihorario
+2008|Arco en sentido antihorario. Hacia el husillo redondea las aristas exteriores, convexas.
+2009|Espera
+2010|Para los ejes un tiempo: X o U en segundos, P en milisegundos. Sirve en el fondo de las ranuras.
+2011|Rosca, una pasada
+2012|Movimiento con paso F ligado a los giros. Una línea hace una sola pasada.
+2013|Pulgadas
+2014|Medidas en pulgadas. En Europa casi nunca.
+2015|Milímetros
+2016|Medidas en milímetros. Se pone al inicio.
+2017|Cero máquina
+2018|Lleva los ejes al punto de referencia. Con U0 W0 va directo.
+2019|Anula compensación
+2020|Apaga G41 y G42. Va al inicio y después del acabado.
+2021|Compensación a la izquierda
+2022|La herramienta está a la izquierda del perfil, mirando en el sentido del avance. Se usa en agujeros, hacia el husillo.
+2023|Compensación a la derecha
+2024|La herramienta está a la derecha del perfil. Se usa por fuera, hacia el husillo.
+2025|Límite de giros
+2026|Con S fija los giros máximos. Obligatorio por seguridad antes de G96.
+2027|Husillo
+2028|Coordenadas máquina
+2029|Las cotas de esta línea parten del cero máquina, no de la pieza.
+2030|Cero pieza
+2031|Elige el origen de la pieza. Hay seis: de G54 a G59.
+2032|Repasa el perfil de P a Q sin demasía, con las F escritas en el perfil.
+2033|Desbaste a lo largo de Z
+2034|Quita material en pasadas paralelas al eje y deja la demasía. Dos líneas.
+2035|Desbaste frontal
+2036|Como G71 pero las pasadas van hacia el centro. Para piezas anchas y cortas. El perfil se escribe del husillo hacia la cara.
+2037|Desbaste paralelo al perfil
+2038|Repite el perfil acercándose. Para piezas fundidas o forjadas, que ya tienen la forma.
+2039|Taladrado o ranura frontal
+2040|Avanza en Z y se retira cada Q micras para romper la viruta.
+2041|Baja en X a golpes de P micras y se desplaza en Z de Q micras.
+2042|Roscado en varias pasadas
+2043|Hace toda la rosca con dos líneas, con pasadas cada vez más ligeras.
+2044|Fin del ciclo de taladrado
+2045|Apaga G83, G84 y G85.
+2046|Agujeros
+2047|Taladrado profundo
+2048|Taladra en el centro y se retira cada Q micras para sacar la viruta.
+2049|Entra con el macho, invierte el husillo y sale. F es el paso.
+2050|Escariado
+2051|Entra y sale trabajando.
+2052|Cilindrado simple
+2053|Un rectángulo: baja en X, trabaja en Z, sale y vuelve. Cada nueva X es una pasada.
+2054|Rosca, una pasada por línea
+2055|Como G90 pero rosca. Cada línea nueva con X es una pasada. F es el paso.
+2056|Refrentado simple
+2057|Un rectángulo con la pasada hacia el centro.
+2058|Velocidad de corte constante
+2059|S va en m/min: los giros cambian solos con el diámetro.
+2060|Giros fijos
+2061|S va en vueltas por minuto. Para agujeros y roscas.
+2062|Avance por minuto
+2063|F va en mm/min.
+2064|Avance por vuelta
+2065|F va en mm/vuelta: es lo normal en el torno.
+2066|Parada programada
+2067|La máquina se para. Sigue con CYCLE START. Para medir o dar la vuelta a la pieza.
+2068|Parada opcional
+2069|Se para solo si está encendida la tecla OPT STOP.
+2070|Como M30, pero en algunas máquinas no rebobina.
+2071|Husillo adelante
+2072|Horario, mirando del husillo hacia la pieza. Es el sentido de casi todos los trabajos.
+2073|Husillo atrás
+2074|Antihorario. Se usa si la plaquita está montada boca abajo: mira siempre tu torreta.
+2075|Para la rotación.
+2076|Abre el líquido.
+2077|Cierra el líquido.
+2078|Cerrar el plato
+2079|Depende de la máquina. En muchas es M10 o M68.
+2080|Abrir el plato
+2081|Depende de la máquina. En muchas es M11 o M69.
+2082|Fin y rebobinado
+2083|Lo para todo y vuelve a la primera línea.
+2084|Llama subprograma
+2085|M98 P100 lanza O0100. Con L se repite.
+2086|Retorno
+2087|Cierra el subprograma y vuelve a quien lo llamó. Con P vuelve a la línea N indicada.
+2088|línea saltada si está encendido BLOCK SKIP
+2089|inicio o fin del archivo
+2090|nombre del programa
+2091|comentario: la máquina no lo lee
+2092|=
+2093|repite las líneas hasta END mientras la condición es verdadera
+2094|salta solo si la condición es verdadera
+2095|salta a la línea N indicada
+2096|cierra el ciclo WHILE
+2097|pone un valor en una variable
+2098|usa el valor de una variable
+2099|número de línea
+2100|cero pieza número {}
+2101|código desconocido
+2102|depende de la máquina
+2103|herramienta {}, corrector {}
+2104|herramienta {}: falta el corrector
+2106|giros máximos {}
+2107|velocidad de corte {} m/min
+2108|{} vueltas por minuto
+2109|paso {} mm
+2110|avance {} mm/min: paso × giros
+2111|avance: es el paso, {} mm
+2112|avance {} mm/min
+2113|avance {} mm/vuelta
+2114|{} segundos
+2115|diámetro de fondo {}
+2116|diámetro {}
+2117|en la cara de la pieza
+2118|{} mm dentro, hacia el husillo
+2119|{} mm fuera de la pieza
+2120|{} mm de profundidad por pasada (en radio)
+2121|{} mm a quitar en X (en radio)
+2122|demasía {} en el diámetro
+2123|X baja {} (diámetro)
+2124|X sube {} (diámetro)
+2127|{} mm de profundidad por pasada
+2128|{} mm a quitar en Z
+2129|demasía {} en la cara
+2130|Z se mueve {}, hacia el husillo
+2131|Z se mueve {}, hacia ti
+2134|retirada {} mm
+2135|{} pasadas
+2136|conicidad: diferencia de radio entre inicio y fin {}
+2137|última pasada de {} mm
+2138|distancia de acercamiento {}
+2139|radio {} mm
+2140|centro del arco: {} en X, en radio
+2141|centro del arco: {} en Z
+2142|programa a llamar: O{}
+2143|vuelve a la línea N{}
+2144|el perfil empieza en N{}
+2145|cada picada {} mm
+2146|altura del filete {} mm
+2147|{} pasadas de acabado, salida {} pasos, ángulo {}°
+2148|el perfil termina en N{}
+2149|primera pasada {} mm
+2150|pasada mínima {} mm
+2151|{} veces
+2152|chaflán automático {}×45°
+2153|acuerdo automático R{}
+2154|valor {}
+2155|(¡falta el punto!)
+2156|Rombo 80°
+2157|Desbaste y resaltes a 90°: la más usada
+2158|Rombo 55°
+2159|Perfiles y acabado
+2160|Rombo 35°
+2161|Acabado de perfiles estrechos, delicada
+2162|Trígono 80°
+2163|Como la C pero con seis filos
+2164|Triángulo 60°
+2165|Tres puntas por cara, uso general
+2166|Cuadrado 90°
+2167|Robusta, para refrentar y achaflanar
+2168|Redonda
+2169|La más robusta, para materiales difíciles
+2170|0°, negativa: dos caras útiles
+2171|7°, positiva: corte ligero
+2172|11°, positiva: para interiores
+2173|5°, positiva
+2174|20°, muy positiva
+2175|Media: la normal
+2176|Estrecha: rectificada
+2177|Amplia
+2178|Agujero y rompevirutas en dos caras
+2179|Agujero y rompevirutas en una cara
+2180|Agujero, sin rompevirutas
+2181|Agujero avellanado para tornillo, una cara
+2182|Agujero avellanado para tornillo, sin rompevirutas
+2183|Incidencia
+2184|Tolerancia
+2185|Fijación
+2186|Longitud del filo
+2187|unos {} mm
+2188|Espesor
+2189|Desgaste en el flanco
+2190|Normal: el filo se gasta despacio.
+2191|Si va demasiado rápido: baja la Vc o usa un grado más duro.
+2192|Craterización
+2193|Un hoyo en la cara, donde roza la viruta.
+2194|Baja Vc y F, más refrigerante, plaquita más positiva.
+2195|Filo recrecido
+2196|Material pegado en la punta. Superficie arrancada.
+2197|Sube la Vc, usa refrigerante y una plaquita más afilada.
+2198|Astillado
+2199|Pequeñas roturas del filo.
+2200|Revisa vibración y voladizo; grado más tenaz; F más baja al entrar.
+2201|Deformación
+2202|La punta se aplasta por el calor.
+2203|Baja Vc y F, grado más duro.
+2204|Rotura
+2205|La plaquita se parte.
+2206|Pasada o F demasiado altas: reduce, usa plaquita más robusta y radio mayor.
+2207|Entalla
+2208|Una muesca a la profundidad de pasada.
+2209|Cambia la profundidad entre pasadas, plaquita con menos ángulo de posición.
+2210|Vibración y silbido
+2211|Acorta el voladizo de la herramienta y de la pieza
+2212|Baja los giros un 20 %
+2213|Radio de punta más pequeño
+2214|Aumenta F: demasiado despacio hace vibrar
+2215|Usa el contrapunto si L es más de 3 veces el diámetro
+2216|Viruta larga
+2217|Aumenta F
+2218|Aumenta la profundidad de pasada
+2219|Rompevirutas adecuado al acabado o al desbaste
+2220|Dirige bien el refrigerante
+2221|Superficie fea
+2222|Reduce F o aumenta el radio de punta
+2223|Sube la Vc
+2224|Plaquita nueva
+2225|Revisa la compensación y la altura de centro
+2226|Tetón en el centro
+2227|Refrenta hasta X-1.6 (el doble del radio de punta)
+2228|Revisa la altura de la herramienta: debe estar en el centro
+2229|Diámetro cónico
+2230|La pieza se dobla: contrapunto o pasada de acabado más ligera
+2231|Revisa la alineación del contrapunto
+2232|Pieza corta: revisa las garras
+2233|Diámetro que cambia en la serie
+2234|Desgaste: corrige el corrector unas centésimas
+2235|Máquina fría: caliéntala 15 minutos
+2236|Limpia garras y tope
+2237|Rebaba
+2238|Plaquita más afilada
+2239|Añade un chaflán antes del final
+2240|Cambia el sentido de salida
+2241|Plato autocentrante
+2242|El plato de tres garras que aprieta la pieza y la mantiene centrada.
+2243|Cuánto se mueve la herramienta en cada vuelta (mm/vuelta): la F.
+2244|Puesta a cero
+2245|Decirle a la máquina dónde está la pieza y dónde acaba cada herramienta.
+2246|Herramienta larga para trabajar dentro de un agujero.
+2247|Bloque a bloque
+2248|La máquina ejecuta una línea cada vez. Se usa siempre en la primera pieza.
+2249|Compensación
+2250|G41 y G42: la máquina tiene en cuenta el radio de punta.
+2251|Contrapunto
+2252|Sostiene el otro extremo de las piezas largas.
+2253|Corrector
+2254|Las medidas de cada herramienta guardadas en la máquina.
+2255|=
+2256|El visor con las cotas de los ejes.
+2257|Garras blandas
+2258|Garras que se tornean a medida, para apretar sin marcar y centrado.
+2259|Hueco donde termina la rosca: la herramienta sale sin chocar.
+2260|Plaquita
+2261|La pastilla de metal duro que corta.
+2262|Modo para escribir y ejecutar una línea al momento, sin programa.
+2263|Modal
+2264|Un código que sigue activo hasta que llega otro del mismo grupo.
+2265|=
+2266|El mando que frena o acelera avance, rápido y giros.
+2267|Pasada
+2268|Cada vez que la herramienta quita material.
+2269|La distancia entre dos crestas de la rosca.
+2270|Cota incremental
+2271|Un desplazamiento desde donde estás: U y W.
+2272|El redondeo de la plaquita: 0,4, 0,8 o 1,2 mm.
+2273|Rugosidad Ra
+2274|Lo áspera que es la superficie, en milésimas de milímetro (µm).
+2275|Trabajar la cara de la pieza hacia el centro.
+2276|El material dejado para el acabado.
+2277|Resalte
+2278|El escalón entre dos diámetros.
+2279|Tetón
+2280|El resto que queda en el centro de la cara si no se pasa de X0.
+2281|El disco que lleva las herramientas y las cambia.
+2282|Separar la pieza de la barra.
+2283|La corrección fina del corrector, en centésimas.
+2284|La velocidad a la que el material pasa por la herramienta, en m/min: Vc.
+2285|El punto fijo de la máquina, dado por el fabricante.
+2286|El origen de las cotas del programa: normalmente en el centro de la cara.
+2287|Acero suave (S235, C15)
+2288|Bonificado (42CrMo4)
+2289|De fácil mecanizado (11SMnPb37)
+2290|Inox 304
+2291|Inox 316
+2293|Fundición gris
+2294|Fundición nodular
+2295|Aluminio 6082
+2296|Latón CuZn39Pb3
+2297|Bronce
+2298|Titanio Ti6Al4V
+2299|Plástico (POM)
+2304|La máquina
+2305|Partes, ejes y seguridad
+2306|Cómo es un torno CNC
+2307|La pieza gira, la herramienta se mueve
+2308|En el torno el <b>husillo</b> hace girar la pieza. La herramienta está en la <b>torreta</b> y se mueve en dos ejes. Donde toca, quita material.
+2310|Las partes que hay que conocer
+2314|Panel
+2315|¿Qué gira durante el torneado?
+2316|La pieza
+2317|La herramienta
+2318|La torreta
+2319|El contrapunto
+2320|La pieza gira en el husillo. En la fresadora es al revés: gira la herramienta.
+2321|Una pieza mide 200 mm de largo y tiene diámetro 25. ¿Qué hace falta?
+2322|Más refrigerante
+2323|Garras más estrechas
+2324|Nada
+2325|Cuando el voladizo supera unas 3 veces el diámetro la pieza se dobla: hace falta el contrapunto.
+2326|Los dos ejes: X y Z
+2327|Z es el eje de la pieza
+2334|La herramienta debe ir hacia el husillo. ¿Qué dirección es?
+2335|Hacia el husillo es siempre Z menos. Si te equivocas de signo, chocas.
+2336|Quieres alejarte con seguridad de la pieza. ¿Qué eje mueves primero?
+2337|X+, luego Z+
+2338|Z−, luego X+
+2339|X−, luego Z+
+2340|Da igual
+2341|Primero sales del diámetro (X+), luego te alejas de la cara (Z+). En los agujeros es al revés: primero Z+, luego X.
+2342|Si la torreta está debajo o delante
+2343|En algunos tornos la herramienta está del lado del operario. Los programas son iguales: X+ es siempre <b>alejarse del centro</b>, y tampoco cambian G02, G03, G41 y G42. Solo cambia desde dónde miras.
+2344|Seguridad ante todo
+2345|Las reglas que salvan las manos
+2351|La seta roja
+2352|La <b>emergencia</b> lo para todo al instante. Antes de pulsar CYCLE START, sabe dónde está y ten la mano cerca del <b>FEED HOLD</b>.
+2353|La viruta se ha enrollado en la pieza. ¿Qué haces?
+2354|Paro el husillo y uso el gancho
+2355|La quito con la mano enguantada
+2356|Soplo con aire mientras gira
+2357|Subo los giros
+2358|La viruta corta como una cuchilla y puede arrastrar la mano. Primero se para, luego se usa el gancho.
+2359|¿Para qué sirve G50 S2500?
+2360|Para limitar los giros del husillo
+2361|Para dar 50 vueltas
+2362|Para parar la máquina
+2363|Para cambiar de herramienta
+2364|Una pieza pesada o cogida corta puede salir volando si gira demasiado rápido. El límite se pone siempre.
+2365|Las coordenadas
+2366|Cero pieza, diámetros, incrementales
+2367|El cero pieza
+2368|Desde dónde se mide
+2369|Todas las cotas parten de un punto: el <b>cero pieza</b>. Suele estar en el centro de la cara: <b>X0 Z0</b>.<br>La pieza está toda del lado de <b>Z−</b>.
+2371|Toca el cero pieza: X0 Z0
+2372|Centro de la cara: X0 porque está en el eje, Z0 porque está en la cara.
+2373|Toca el punto X30 Z0
+2374|En la cara, a diámetro 30.
+2375|Un escalón está a 25 mm de la cara. ¿Qué Z escribes?
+2376|Dentro de la pieza, hacia el husillo, la Z es negativa.
+2377|X es el diámetro
+2378|Lee el plano y escribe
+2379|En el torno la X se programa en <b>diámetro</b>. Si el plano dice Ø40, escribe <b>X40.</b> No hace falta dividir entre dos.
+2381|Cuidado con las cuentas
+2382|Al pasar de X50. a X46. el diámetro baja 4 mm, pero la herramienta corta <b>2 mm por lado</b>: es la profundidad de pasada.
+2383|Toca el punto X40 Z-20
+2384|Diámetro 40, a 20 mm de la cara.
+2385|Toca el punto X20 Z-35
+2386|Más cerca del centro y más cerca del husillo.
+2387|Pasas de X60. a X54. ¿Qué profundidad tiene la pasada?
+2388|(60 − 54) ÷ 2 = 3 mm en radio.
+2389|Absolutas e incrementales
+2390|X y Z: a dónde ir
+2391|Con <b>X</b> y <b>Z</b> escribes el punto de llegada medido desde el cero.<br>Con <b>U</b> y <b>W</b> escribes cuánto moverte desde donde estás. U va en diámetro.
+2393|Estás en X40. Z-10. y escribes G01 W-15. ¿Dónde llegas?
+2394|W se suma: −10 − 15 = −25. La X no cambia.
+2395|Estás en X30. ¿Qué línea abre 2 mm por lado?
+2396|U va en diámetro: 2 mm por lado son 4 en diámetro.
+2397|Estás en X50. Z2. Ve en rápido a X50. Z-30. usando la incremental.
+2398|De Z2 a Z−30 hay 32 mm: W-32.
+2399|El punto decimal
+2400|¿X50 o X50. ?
+2401|En muchas máquinas un número <b>sin punto</b> va en milésimas: X50 se convierte en 0,050 mm. La herramienta va directa al centro de la pieza.<br>La regla: <b>escribe siempre el punto</b>.
+2403|La letra y luego el número con el punto. La coma no vale.
+2404|¿Y los valores P y Q de los ciclos G74, G75 y G76?
+2405|En micras, sin punto
+2406|En milímetros, con punto
+2407|En pulgadas
+2408|En grados
+2409|Excepción importante: P2000 quiere decir 2 mm.
+2410|Leer el plano
+2411|Cotas, tolerancias, símbolos
+2412|Vistas y cotas
+2413|Suele bastar una vista
+2414|Una pieza torneada es redonda: el signo <b>Ø</b> ya lo dice. La línea de trazo y punto es el <b>eje</b>.<br>La parte rayada está en <b>sección</b>: la pieza está como cortada y se ve el interior.
+2416|De dónde parte la cota
+2417|Si todas las longitudes parten de la cara, ya son tus Z.<br>Si van <b>en cadena</b>, una tras otra, hay que sumarlas: 20 + 12 = <b>Z-32.</b>
+2419|Desde la cara hay tres tramos en cadena: 18, 12 y 25 mm. ¿En qué Z termina el tercero?
+2420|18 + 12 + 25 = 55, con signo menos porque se va hacia el husillo.
+2421|En el plano pone 2×45°. ¿Qué significa?
+2422|Chaflán: 2 mm en Z y 2 mm por lado en X
+2423|Dos chaflanes de 45 mm
+2424|Cono de 45 mm de largo
+2425|Radio 2
+2426|Con el chaflán 2×45° el diámetro en la cara es 4 mm menor.
+2427|Dentro de un resalte encuentras R2. ¿Qué es?
+2428|Un acuerdo de radio 2 mm
+2429|La rugosidad
+2430|Una repetición
+2431|Un agujero de 2
+2432|En el ángulo interior se hace con G02, o con ,R2.
+2433|Las tolerancias
+2434|Ninguna pieza es perfecta
+2436|Letra y número
+2446|Apunta al centro
+2447|Ø40 con <b>0 / −0,05</b>: si programas X40. basta una centésima para tirar la pieza.<br>Programa el centro de la franja: <b>X39.975</b>.
+2449|Ø25 con −0,02 / −0,06. ¿Qué diámetro programas?
+2450|Máximo 24,98, mínimo 24,94: el centro es 24,96.
+2451|Agujero Ø30 H7: de 30,000 a 30,021. Mides 30,030. ¿Qué tienes?
+2452|Un rechazo: el agujero es demasiado grande
+2453|Una pieza buena
+2454|Una pieza para repasar
+2455|Un error de Z
+2456|Un agujero pequeño aún se puede agrandar. Uno grande no: por eso uno se acerca poco a poco.
+2457|Calcula las tolerancias
+2458|Escribe el diámetro y elige la letra: tienes máximo, mínimo y cota a programar.
+2459|Abrir la tabla
+2460|Rugosidad y recuadros
+2461|Cuánto de lisa, cuánto de recta
+2462|El signo en <b>V</b> con <b>Ra</b> dice lo lisa que debe ser la superficie.<br>El <b>recuadro</b> dice lo precisa que debe ser la forma, respecto a una superficie de referencia (A).
+2464|¿Qué superficie es más lisa?
+2465|Ra 0,8
+2466|Ra 1,6
+2467|Ra 3,2
+2468|Ra 6,3
+2469|El número más pequeño. Con Ra 0,8 hacen falta F baja, buena plaquita y Vc correcta.
+2470|Oscilación 0,02 respecto a A: ¿cómo la consigues más fácilmente?
+2471|Acabando los dos diámetros en el mismo amarre
+2472|Dando la vuelta a la pieza entre los dos
+2473|Con una F más alta
+2474|Con más refrigerante
+2475|Si la pieza no sale de las garras, los dos diámetros giran sobre el mismo centro.
+2476|El plano pide Ra 1,6 y tienes radio de punta 0,8. ¿Qué F eliges para acabar?
+2477|F0.12 da unas 0,6 µm en teoría: en la práctica se queda por debajo de 1,6. Con F0.35 se llega a unas 5.
+2478|El primer programa
+2479|Rápido y trabajo
+2480|Dos movimientos, dos velocidades
+2484|Mira la diferencia
+2485|Discontinua: rápido. Continua: trabajo. La herramienta se para a 2 mm de la pieza y luego empieza a cortar.
+2486|La herramienta está en X46. Z2. ¿Qué línea tornea hasta 30 mm?
+2487|Trabajo (G01), hacia el husillo (Z menos), con avance.
+2488|Acércate en rápido a diámetro 52, a 2 mm de la cara.
+2489|G00 porque estamos en el aire.
+2490|Herramienta, giros, refrigerante
+2491|Antes de cortar
+2497|¿Qué significa T0303?
+2498|Herramienta 3 con corrector 3
+2499|Herramienta 33
+2500|La herramienta número treinta
+2501|3 herramientas
+2502|Dos primeras cifras: puesto en la torreta. Dos últimas: sus medidas.
+2503|¿Qué línea falta?
+2504|Sin el husillo en marcha la plaquita se parte al primer contacto.
+2505|Ordena el inicio del programa
+2506|Nombre, ajustes, herramienta, husillo, acercamiento.
+2507|Refrentar y cilindrar
+2508|Primero la cara
+2509|El <b>refrentado</b> crea el Z0. Se empieza fuera de la pieza y se va <b>más allá del centro</b>: con radio de punta 0,8 se llega a <b>X-1.6</b>. Si paras en X0 queda un tetón.
+2510|Refrenta y cilindra
+2511|Una cara, luego un diámetro. Toca una línea para ver qué hace.
+2512|Estás en X52. Z0. Refrenta más allá del centro (radio 0,8) con F0.15
+2513|El doble del radio de punta, con signo menos.
+2514|¿Cómo se cierra un programa?
+2515|M30 cerca de la pieza
+2516|M05 y ya está
+2517|Primero uno se aleja, luego M30 lo para todo y vuelve al inicio.
+2518|Te toca
+2519|Programa tu primera pieza: un eje liso. La verificación te dice enseguida si las medidas son correctas.
+2520|Abrir el reto
+2521|Velocidad y giros
+2522|Vc, G96, avance, rugosidad
+2523|La velocidad de corte
+2524|Cuenta la velocidad, no los giros
+2525|La <b>Vc</b> es la velocidad a la que el material pasa por la herramienta, en metros por minuto. Depende del material.<br><b>n = 1000 × Vc ÷ (3,14 × D)</b><br>Diámetro pequeño: más giros. Diámetro grande: menos giros.
+2526|Acero, Vc 180 m/min, diámetro 50. ¿Cuántas rpm?
+2527|unas 1150
+2528|unas 180
+2529|unas 3600
+2530|unas 570
+2531|Misma Vc, diámetro 25. Los giros...
+2532|se duplican
+2533|se reducen a la mitad
+2534|quedan iguales
+2535|van a cero
+2536|Medio diámetro, doble de giros.
+2537|Prueba la calculadora
+2538|Cambia material y diámetro: los giros se actualizan al momento.
+2539|Abrir la calculadora
+2540|Deja que lo haga la máquina
+2541|Con <b>G96 S180</b> la máquina mantiene 180 m/min y cambia sola los giros al cambiar el diámetro.<br>Con <b>G97 S1000</b> los giros quedan fijos: para <b>agujeros</b> y <b>roscas</b>.
+2542|Siempre con G50
+2543|Hacia el centro los giros tenderían a infinito. <b>G50 S2500</b> pone el tope. Se escribe <b>antes</b> de G96.
+2544|Pon en orden
+2545|Herramienta, límite, velocidad constante, acercamiento, corte.
+2546|Tienes que taladrar en el centro. ¿Cuál usas?
+2547|La broca está en X0: con G96 la máquina iría al máximo de giros.
+2548|Avance y rugosidad
+2549|F decide la superficie
+2550|La plaquita deja un pequeño surco en cada vuelta. <b>F más baja</b> o <b>radio más grande</b>: superficie más lisa.<br>Desbaste: F0.2 – 0.35. Acabado: F0.08 – 0.15.
+2552|Quieres una superficie más lisa. ¿Qué haces?
+2553|Bajo la F
+2554|Subo la F
+2555|Uso un radio de punta más pequeño
+2556|Cierro el refrigerante
+2557|Con la mitad de F, la rugosidad teórica baja a un cuarto.
+2558|¿Por qué no usar una F bajísima?
+2559|La plaquita roza, vibra y se gasta
+2560|La pieza se enfría
+2561|La máquina entra en alarma
+2562|El diámetro se agranda
+2563|Por debajo de cierto espesor la viruta no se forma: la plaquita aplasta el material, se calienta y vibra. Vale también para pasadas demasiado finas.
+2564|Las herramientas
+2565|Plaquitas, correctores, G41 y G42
+2566|Leer una plaquita
+2567|=
+2568|Cada letra tiene un significado.<br><b>C</b>: rombo de 80°. <b>N</b>: incidencia cero, dos caras. <b>M</b>: tolerancia. <b>G</b>: rompevirutas en dos caras.<br><b>12</b> longitud, <b>04</b> espesor, <b>08</b> radio 0,8 mm.
+2570|¿Qué plaquita entra mejor en perfiles estrechos?
+2571|R, redonda
+2572|Cuanto menor el ángulo, más entra la plaquita. Pero también es más delicada.
+2573|¿Qué radio tiene una plaquita que acaba en 04?
+2574|Las dos últimas cifras son las décimas de milímetro.
+2575|Lee tu plaquita
+2576|Escribe el código de la caja y mira qué quiere decir.
+2577|El radio de punta estropea los conos
+2578|La punta no es una punta
+2579|La plaquita es redondeada. En cilindros y caras no se nota. En <b>conos, chaflanes y radios</b> queda material de más, porque el punto que corta se desplaza.
+2581|G42 fuera, G41 dentro
+2584|Acabado exterior hacia el husillo: ¿cuál usas?
+2585|Mira en el sentido del avance: la herramienta está a la derecha del perfil.
+2586|Sin compensación, un chaflán 2×45° sale...
+2587|más pequeño
+2588|más grande
+2589|correcto
+2590|redondo
+2591|Con radio 0,8 faltan casi 5 décimas en el chaflán.
+2592|Con G42 el chaflán es correcto
+2593|Quita G42 en el editor y repite la verificación: verás la diferencia.
+2594|Cada herramienta tiene sus medidas
+2595|La máquina debe saber dónde acaba cada punta. Estas medidas están en la página <b>OFFSET</b>: X y Z para cada herramienta.<br>Al lado está el <b>desgaste</b> (WEAR), para las centésimas.
+2597|La pieza es 0,04 más grande
+2598|Mides Ø30,04 y quieres Ø30,00. Escribe <b>−0.04</b> en el desgaste X. La próxima pieza sale bien.<br>La regla: <b>cota querida − cota medida</b>.
+2599|Querías Ø40,00 y mides Ø39,94. ¿Qué escribes en el desgaste X?
+2600|40,00 − 39,94 = +0,06. La X va en diámetro.
+2601|Tras una plaquita nueva, ¿qué compruebas?
+2602|El desgaste y la medida de la primera pieza
+2603|Solo los giros
+2604|El refrigerante
+2605|La plaquita nueva no está gastada: normalmente el desgaste vuelve a cero.
+2606|Hazlo en la máquina
+2607|Corrige desde el panel un diámetro fuera de medida.
+2608|Ir a la máquina
+2609|Medir
+2610|Calibre, micrómetro, reloj comparador
+2611|El calibre
+2612|Leer el nonio
+2619|¿Cuánto mide?
+2620|El cero ha pasado el 37. Coincide la raya 6: seis décimas.
+2621|¿Y ahora?
+2622|12 enteros. Coincide la raya entre 8 y 9: 0,85.
+2623|¿Puedes comprobar una tolerancia de 0,02 con el calibre?
+2624|No, hace falta el micrómetro
+2625|Sí, siempre
+2626|Sí, si está limpio
+2627|Solo en agujeros
+2628|El calibre lee 0,05 y depende de cuánto aprietes. Para las centésimas hace falta el micrómetro.
+2629|El micrómetro
+2630|Milímetros, medios, centésimas
+2638|19, luego se ve el medio milímetro: 19,5. El tambor marca 48: 19,98.
+2639|8 enteros, el medio aún no se ve. El tambor marca 22.
+2640|Trinquete, cero, temperatura
+2641|Aprieta solo con el <b>trinquete</b>. Comprueba el <b>cero</b> al empezar el turno, con los palpadores limpios.<br>La pieza caliente es más grande: un Ø50 de acero con 20 grados más crece unos <b>0,012 mm</b>.
+2642|Recién torneada y aún caliente mide Ø50,01. Fría será...
+2643|igual
+2644|ovalada
+2645|Al enfriarse encoge. Con tolerancias estrechas mide a temperatura ambiente.
+2646|Agujeros y centrado
+2647|Pasa y no pasa
+2648|Para agujeros en serie se usa el <b>calibre tampón</b>: el lado P debe entrar, el lado NP no.<br>Para saber la medida real hace falta el <b>alexómetro</b> o el micrómetro de interiores.
+2650|En el agujero entra también el lado NP. ¿Qué significa?
+2651|El agujero es demasiado grande
+2652|El agujero está bien
+2653|El agujero es demasiado pequeño
+2654|El tampón está sucio
+2655|El lado NP es el límite máximo. Si entra, la pieza es rechazo.
+2656|El reloj comparador
+2657|No dice cuánto mide la pieza: dice cuánto <b>cambia</b>. Se apoya en el diámetro y se gira el husillo a mano.<br>La desviación total es <b>el doble</b> del descentrado.
+2659|En una vuelta la aguja va de 0 a 0,10. ¿Cuánto está descentrada la pieza?
+2660|La mitad de la desviación total: 0,10 ÷ 2 = 0,05.
+2661|¿Cuándo se mide una pieza en la máquina?
+2662|Con el husillo parado y la herramienta lejos
+2663|A pocas vueltas
+2664|En cuanto se abre el refrigerante
+2665|En FEED HOLD, con el husillo girando
+2666|FEED HOLD para los ejes, no el husillo. Antes de acercar las manos el husillo debe estar parado.
+2667|Conos, chaflanes y radios
+2668|Chaflanes y conos
+2669|Dos ejes a la vez
+2670|Escribe X y Z en la misma línea de <b>G01</b>: la herramienta va en línea recta y hace un cono.<br>Chaflán 2×45° en Ø30: parte de X26. Z0. y llega a X30. Z-2.
+2672|Estás en X26. Z0. Haz el chaflán 2×45° hasta Ø30 (F ya activa).
+2673|La X crece 4 (2 por lado), la Z baja 2.
+2674|Un cono va de Ø20 a Ø30 en 20 mm. ¿Qué ángulo tiene por lado?
+2675|unos 14°
+2676|unos 27°
+2677|unos 5°
+2678|5 mm por lado en 20 mm: arcotangente de 0,25 = 14°.
+2679|Un cono de Ø16 a Ø30
+2680|Una sola línea: G01 X30. Z-25.
+2681|Reto: chaflanes limpios
+2682|Radios: G02 y G03
+2683|Yendo hacia el husillo:<br><b>G03</b> redondea la arista <b>exterior</b> (convexa).<br><b>G02</b> hace el acuerdo <b>interior</b> (cóncavo).<br>Escribe el punto de llegada y el radio R.
+2684|Arista exterior redondeada R3 en Ø30. ¿Qué línea?
+2685|Parte de X24. Z0. y llega a X30. Z-3.
+2686|Estás en X30. Z-21. Acuerdo interior R4 hasta el resalte en Z-25.
+2687|El acuerdo abre 4 por lado: 30 + 8 = 38.
+2688|Convexo y cóncavo
+2689|Con I y K
+2690|En lugar de R puedes dar el centro. <b>I</b> y <b>K</b> van del punto de partida al centro. I va en <b>radio</b>, aunque X vaya en diámetro.
+2692|Reto: radios
+2693|Chaflanes automáticos
+2694|Muchos controles hacen el chaflán solos. Escribe la arista viva y añade <b>,C2.</b> (chaflán) o <b>,R3.</b> (radio). La máquina calcula los puntos.
+2696|Aristas sin cálculos
+2697|G01 X30. ,C2. en la cara, ,R4. en el resalte.
+2698|¿A qué línea se añade ,C2.?
+2699|A la que llega a la arista
+2700|A la de después de la arista
+2701|A la línea de G00
+2702|A la primera línea del programa
+2703|La máquina lee también la línea siguiente para saber hacia dónde girar.
+2704|Los ciclos
+2705|Describe la pieza acabada
+2706|Con <b>G71</b> escribes solo el perfil final. La máquina calcula todas las pasadas y deja la demasía. Luego <b>G70</b> acaba.
+2707|Las dos líneas
+2709|Míralo trabajar
+2710|Primero desbasta por pasadas, luego sigue el perfil.
+2711|En la primera línea G71 U2. ¿qué significa?
+2712|2 mm de profundidad en radio
+2713|2 mm de demasía
+2714|2 pasadas
+2715|2 mm en el diámetro
+2716|Cuidado: en la primera línea U es la pasada, en la segunda es la demasía.
+2717|¿Qué regla vale para la línea N10 del perfil?
+2718|Mueve solo X
+2719|Mueve solo Z
+2720|Siempre lleva F
+2721|Está vacía
+2722|En el G71 simple la primera línea del perfil lleva la herramienta en X, sin Z.
+2723|Reto: primer G71
+2724|G72: desde la cara
+2725|Para discos anchos y cortos las pasadas van hacia el centro. El perfil se escribe <b>al revés</b>: del husillo hacia la cara. La primera línea mueve solo Z.
+2726|G72 en un disco
+2727|G73: sigue la forma
+2728|Si el bruto ya tiene la forma (fundido, forjado) G71 cortaría aire. <b>G73</b> repite el perfil acercándose cada vez.
+2729|Pieza forjada, con 3 mm de demasía en todas partes. ¿Qué ciclo?
+2730|G73 quita capas paralelas a la forma final.
+2731|Ranuras y tronzado
+2732|Una lama ancha
+2733|La herramienta de ranurar tiene dos puntas. Nosotros usamos la <b>punta izquierda</b> como cota Z. Con una lama de 3 mm, la ranura de −25 a −29 se hace en Z-28. y Z-29.
+2735|Una ranura de 6 mm
+2736|Lama de 3 mm. La ranura va de Z-20 a Z-23. ¿Qué Z escribes?
+2737|La cota es el lado izquierdo, el que mira al husillo.
+2738|Antes de tronzar bajas el límite de giros. ¿Por qué?
+2739|La pieza se separa mientras gira
+2740|Para ahorrar electricidad
+2741|Para hacer más viruta
+2742|Por el refrigerante
+2743|Con G96 y X yendo a cero los giros suben justo cuando la pieza cae.
+2744|Taladrar
+2745|Centro, luego broca
+2746|La broca se queda en el centro: <b>X0</b>. Primero la <b>broca de centrar</b>, luego la broca. Siempre <b>G97</b>.
+2747|G83 rompe la viruta
+2750|Agujero Ø20
+2751|Agujero Ø10 con 30 mm útiles. ¿Hasta dónde vas con la broca?
+2752|unos Z-33.
+2753|El cono de una broca de 118° mide unas 0,3 × diámetro: 3 mm.
+2754|Paso, altura, G76 y G92
+2755|Los números de la rosca
+2761|M10 tiene paso 1,5. ¿Qué altura tiene el filete del tornillo?
+2762|¿Qué agujero se hace antes de roscar con macho M10×1,5?
+2763|Broca previa = diámetro − paso.
+2764|Tabla de roscas
+2765|Métricas, gas, UNC y otras: diámetro, paso, broca previa y la línea G76 ya lista.
+2766|Primera línea
+2771|Segunda línea
+2775|M20 en dos líneas
+2776|Cada pasada es más ligera: la viruta queda constante.
+2777|¿Por qué se empieza 5 mm antes de la pieza?
+2778|El eje debe alcanzar la velocidad
+2779|Para ver mejor
+2780|Para no chocar con las garras
+2781|Si el eje aún acelera, el paso sale mal en los primeros hilos.
+2782|¿Qué modo para roscar?
+2783|Giros fijos: cada pasada debe caer en el mismo surco.
+2784|Reto: tornillo M20
+2785|G92 y control
+2786|Una línea, una pasada
+2787|M20×1,5 con G92
+2788|El control
+2789|Prueba con el <b>calibre pasa / no pasa</b>: el lado P debe entrar del todo, el lado NP dos vueltas como mucho.<br>Si el P no entra, quita unas centésimas con el <b>desgaste X</b> y repasa la rosca <b>sin soltar la pieza</b>.
+2791|El calibre pasa no entra. ¿Qué haces?
+2792|Desgaste X más negativo y repito el ciclo
+2793|Suelto y vuelvo a montar la pieza
+2794|Aumento el paso
+2795|Cambio la Z
+2796|Si sueltas la pieza pierdes la posición de la rosca y la estropeas.
+2797|Trabajar dentro
+2798|Mandrinado y roscas interiores
+2799|La barra de mandrinar
+2800|Al revés
+2801|En los agujeros X crece al quitar material. Para salir: primero <b>X hacia el centro</b>, luego <b>Z+</b>. Nunca X+ dentro de un agujero.
+2802|G71 interior
+2803|Las mismas dos líneas, pero la demasía en X es <b>negativa</b>: U-0.4. Se parte de un diámetro algo menor que el agujero. La compensación es <b>G41</b>.
+2804|Asiento de Ø32
+2805|Tienes que salir de un agujero. ¿Cuál es el primer movimiento?
+2806|Un poco hacia el centro, luego Z+
+2807|X+ en rápido
+2808|Z− en rápido
+2809|G28 U0 dentro de un agujero lleva la barra contra la pared: antes se sale en Z.
+2810|Barra Ø16 de acero. ¿Cuánto puede sobresalir como máximo, más o menos?
+2811|Con mango de acero 3–4 veces el diámetro. Más allá, vibra.
+2812|Roscas interiores y machos
+2813|Dos caminos
+2814|Agujeros pequeños: <b>macho</b> con G84, en G97, F igual al paso.<br>Agujeros grandes: <b>herramienta de roscar interior</b> con G76. El fondo es el diámetro nominal: X20. para M20.
+2815|El agujero es Ø8,5. El macho entra, el husillo invierte, el macho sale.
+2816|G84 con macho M8×1,25: ¿qué F en G99?
+2817|En cada vuelta el macho avanza un paso.
+2818|G76 para una tuerca M30×2: ¿qué X?
+2819|Por dentro se corta hacia fuera: el fondo es el diámetro nominal.
+2820|Preparar la máquina
+2821|Amarre, herramientas, orden de trabajo
+2822|Amarrar la pieza
+2823|Duras o blandas
+2824|Garras duras
+2827|Cuánto puede sobresalir
+2828|Coge todo el material que puedas. Más de <b>3 veces el diámetro</b> hace falta el contrapunto: si no, la pieza se dobla y sale cónica.
+2830|Cuanto más suben los giros, el agarre de las garras...
+2831|disminuye
+2832|aumenta
+2833|queda igual
+2834|se duplica
+2835|La fuerza centrífuga tira de las garras hacia fuera. También por eso se pone G50.
+2836|Un casquillo fino es redondo en la máquina y ovalado al sacarlo. ¿Por qué?
+2837|Demasiada presión de amarre
+2838|Giros demasiado bajos
+2839|F demasiado baja
+2840|Corrector equivocado
+2841|Las garras lo deforman, tú lo torneas redondo y luego vuelve atrás. Menos presión y garras blandas envolventes.
+2842|Segundo amarre sobre un diámetro ya acabado: ¿qué usas?
+2843|Garras blandas torneadas a medida
+2844|Las garras apretadas al máximo
+2845|No dejan marca y mantienen los dos lados en el mismo centro.
+2846|Montar las herramientas
+2847|La punta en el eje
+2848|La punta de la plaquita debe estar a la <b>altura del centro</b>. Si está baja, al refrentar queda el tetón; si está alta, el flanco roza.
+2850|Corto es rígido
+2851|Con el <b>doble</b> de voladizo la herramienta se dobla <b>ocho veces</b> más. Barra de acero: como máximo 3 o 4 veces su diámetro.
+2852|Cambio de plaquita, en orden
+2853|Parar la máquina
+2854|Aflojar el tornillo
+2855|Limpiar el asiento
+2856|Montar la plaquita nueva
+2857|Apretar con la llave correcta
+2858|Comprobar la medida de la pieza
+2859|Una viruta bajo la plaquita la rompe al primer contacto.
+2860|Al refrentar queda un tetón en el centro, pero el programa llega a X-1.6. ¿Qué revisas?
+2861|La altura de la punta
+2862|Los giros
+2863|El cero en Z
+2864|Si X pasa del centro y el tetón queda, la punta no está a la altura del eje.
+2865|La barra de mandrinar vibra. ¿Qué pruebas primero?
+2866|Que sobresalga menos
+2867|Aumentar los giros
+2868|Quitar el refrigerante
+2869|Un radio de punta más grande
+2870|El voladizo cuenta más que todo. Después: radio menor, menos giros, un poco más de F.
+2871|Qué se hace primero
+2872|El orden normal
+2873|Primero se quita lo gordo, fuera y dentro. Luego se acaba. Ranuras y roscas al final, con los diámetros en medida.
+2875|Refrentar
+2876|Desbastar por fuera
+2877|Desbastar por dentro
+2878|Acabar
+2879|Roscar
+2880|Tronzar
+2881|La rosca se hace sobre el diámetro ya acabado; el tronzado es siempre lo último.
+2882|¿Por qué se desbasta todo antes de acabar?
+2883|El desbaste calienta y mueve la pieza
+2884|Para gastar menos refrigerante
+2885|Porque lo pide G70
+2886|Para usar una sola herramienta
+2887|Si acabas enseguida y luego quitas más material, el diámetro acabado puede moverse.
+2888|Rosca con ranura de salida: ¿qué haces primero?
+2889|La ranura
+2890|La rosca
+2891|El tronzado
+2892|La herramienta de roscar debe salir en la ranura: la ranura ya tiene que estar.
+2893|A pie de máquina
+2894|Panel, puesta a cero, primera pieza
+2895|El panel y los modos
+2896|Un modo cada vez
+2903|Quieres hacer girar el husillo a 500 rpm para comprobar la pieza. ¿Qué modo?
+2904|En MDI escribes G97 S500 M03 y pulsas CYCLE START.
+2905|¿Qué tecla para los ejes pero no el husillo?
+2906|Con FEED HOLD te paras a mirar y luego sigues con CYCLE START.
+2907|Enciende la máquina
+2908|Hazlo en el panel virtual, paso a paso.
+2909|Poner a cero las herramientas
+2910|Z: toca la cara
+2911|1. Husillo en marcha, volante.<br>2. Roza la cara de la pieza o refréntala.<br>3. Sin mover Z, sal en X.<br>4. Página OFFSET, escribe <b>Z0.</b> y pulsa <b>MEDIDA</b>.
+2913|X: tornea y mide
+2914|1. Haz una pasada corta en el diámetro.<br>2. Sin mover X, sal en Z y para el husillo.<br>3. Mide con el micrómetro: por ejemplo 48,62.<br>4. Escribe <b>X48.62</b> y pulsa <b>MEDIDA</b>.
+2916|Has medido Ø48,62 pero escribes X48.26. ¿Qué pasa?
+2917|Todos los diámetros salen mal en 0,36
+2918|Cambia solo la longitud
+2919|El error se repite en cada diámetro hecho con esa herramienta.
+2920|¿Por qué no hay que mover X antes de pulsar MEDIDA?
+2921|La máquina usa la posición actual
+2922|Se estropea la pieza
+2923|Se apaga la pantalla
+2924|Por costumbre
+2925|La cuenta es: posición actual menos el valor que escribes.
+2926|Pon a cero la herramienta 1
+2927|La primera pieza
+2928|Con calma
+2929|1. Simula el programa en pantalla.<br>2. <b>BLOQUE A BLOQUE</b> encendido.<br>3. Rápido al 25 % o menos.<br>4. En cada acercamiento mira la <b>DISTANCIA RESTANTE</b>: debe cuadrar con lo que ves.<br>5. Una mano en el FEED HOLD.
+2931|Ordena la primera pieza
+2932|Simular en pantalla
+2933|Encender el bloque a bloque
+2934|Bajar el rápido
+2935|Pulsar CYCLE START
+2936|Primero las medidas, luego el control, luego el arranque lento.
+2937|La herramienta está a 5 mm de la pieza y la distancia restante dice Z −40. ¿Qué haces?
+2938|FEED HOLD enseguida
+2939|Subo el rápido
+2940|Cierro la puerta
+2941|Faltan 40 mm pero tienes 5: va a chocar. La puesta a cero está mal.
+2942|Alarmas y reinicio
+2943|Lee, no pulses al azar
+2944|El mensaje casi siempre dice la línea y el motivo. Corrige en EDIT, pulsa <b>RESET</b>, vuelve al inicio del programa.
+2946|Seguir desde una herramienta
+2947|Busca la línea con la <b>T</b> de la herramienta y arranca ahí: ya están los giros, el corrector y el acercamiento. Nunca arranques en mitad de un perfil.
+2948|Se ha roto la plaquita a mitad del acabado. ¿Desde dónde sigues?
+2949|Desde la línea T0202
+2950|Desde la línea donde se rompió
+2951|Desde M30
+2952|Desde dentro del perfil
+2953|Desde el cambio de herramienta la máquina repone todo lo necesario.
+2954|Diez programas con error: encuentra la línea que hace daño.
+2955|Empezar
+2956|Taller de cada día
+2957|Materiales, viruta, mantenimiento
+2958|Materiales y viruta
+2959|Seis familias, seis colores
+2960|En la caja de las plaquitas hay una letra y un color: dicen para qué <b>material</b> están hechas. Con la plaquita de la familia correcta desaparece la mitad de los problemas.
+2962|La viruta habla
+2963|Corta, en forma de <b>coma</b>: bien. Larga, en <b>madeja</b>: se enrolla en la pieza, estropea la superficie y es peligrosa.<br>Suele bastar con más <b>F</b> o más <b>profundidad</b>.
+2965|Tienes que tornear inox 304. ¿Qué color buscas en la caja?
+2966|Amarillo, M
+2967|Azul, P
+2968|Rojo, K
+2969|Verde, N
+2970|M es la familia de los inox. Se endurecen al trabajarlos: nunca rozar, F no demasiado baja.
+2971|En el acabado la viruta es una madeja larga. ¿Qué pruebas primero?
+2972|Subo un poco la F
+2973|Quito el refrigerante
+2974|Bajo la profundidad
+2975|Una viruta más gruesa se parte. Si no basta, hace falta un rompevirutas de acabado.
+2976|Velocidad por material
+2977|Los valores de partida de cada familia.
+2978|Encontrar el problema
+2979|Una cosa cada vez
+2980|Cambia <b>un solo valor</b>, haz una pieza, mira. Si cambias tres a la vez nunca sabrás cuál funcionó.<br>El orden: amarre y voladizo, plaquita, luego giros y avance.
+2981|La superficie está arrancada y hay material pegado en la punta. ¿Qué haces?
+2982|Subo la Vc
+2983|Bajo la Vc
+2984|Subo la profundidad
+2985|Alargo la herramienta
+2986|Es el filo recrecido: se forma cuando la velocidad es baja.
+2987|Un eje largo sale cónico: más grande lejos de las garras. ¿Por qué?
+2988|Se dobla: falta el contrapunto
+2989|El husillo va lento
+2990|El corrector es positivo
+2991|La pieza está fría
+2992|La pieza huye de la herramienta donde está menos sujeta.
+2993|Las medidas crecen una centésima cada veinte piezas. ¿Qué pasa?
+2994|La plaquita se gasta
+2995|Se ha perdido el cero máquina
+2996|El programa está mal
+2997|Las garras están flojas
+2998|Es normal: se corrige con el desgaste X, en negativo, antes de salir de la tolerancia.
+2999|La lista para llevar en el bolsillo.
+3000|Abrir los remedios
+3001|El cuidado de la máquina
+3002|Antes de empezar
+3008|Se mide con el <b>refractómetro</b>: lectura × factor del producto = concentración. Suele estar entre 6 y 8 %, pero manda la ficha del producto.<br>Demasiado pobre: óxido. Demasiado rica: espuma y piel irritada.
+3010|El refractómetro marca 4 y el factor del producto es 1,5. ¿Cuál es la concentración?
+3011|Fin de turno, en orden
+3012|Alejar los ejes
+3013|Parar el husillo
+3014|Quitar la viruta con el gancho
+3015|Limpiar cristal y garras
+3016|Apuntar lo que no va bien
+3017|Quien llega después de ti debe saber cómo está la máquina.
+3018|¿Por qué no soplar la viruta con aire hacia las guías?
+3019|Entra bajo los rascadores y estropea las guías
+3020|El aire calienta la máquina
+3021|Se gasta el aceite
+3022|El programa se borra
+3023|Y salta a los ojos. Se usan gancho, cepillo y refrigerante.
+3024|Nivel maestro
+3025|Subprogramas, macros, series
+3026|Subprogramas
+3027|Escribe una vez, usa muchas
+3031|Tres ranuras iguales
+3032|¿Qué hace M99?
+3033|Vuelve al programa que lo llamó
+3034|Termina todo
+3035|Para el husillo
+3036|Abre la puerta
+3037|Al final del subprograma se vuelve a la línea después de M98.
+3038|Macros y variables
+3039|Números que cambian
+3043|Pasadas con WHILE
+3044|De Ø50 a Ø34, 4 mm cada vez.
+3045|Primero se calcula el paréntesis: 46 − 6 = 40.
+3046|El tiempo y la serie
+3047|Dónde se pierde tiempo
+3048|Tiempo de pasada = <b>longitud ÷ (F × giros)</b>.<br>En una serie cuentan: menos pasadas, menos cambios de herramienta, acercamientos cortos pero seguros.
+3050|Pasada de 100 mm, F0.25, 800 rpm. ¿Cuánto dura?
+3051|30 segundos
+3052|2 minutos
+3053|5 segundos
+3054|80 segundos
+3055|100 ÷ (0,25 × 800) = 0,5 minutos.
+3056|Mantener la serie en medida
+3057|Mide la primera pieza y luego una de cada 5 o 10. Cuando la medida se acerca al límite, corrige el desgaste unas centésimas: <b>antes</b> de hacer rechazos.
+3058|La pieza difícil
+3059|Eje completo: rosca, cono, acuerdo y ranura. Si pasa la verificación, eres programador.
+3060|Examen final
+3061|Treinta preguntas, treinta minutos. Quien aprueba recibe el diploma.
+3062|Ir al examen
+3063|Enciende y haz el cero
+3064|Desbloquea la seta roja de emergencia
+3066|Elige el modo REF
+3068|Lleva X al cero máquina: tecla X+
+3069|Lleva Z al cero máquina: tecla Z+
+3070|Elige MDI
+3072|Escribe G97 S500 M03 y pulsa CYCLE START
+3074|Para el husillo con RESET
+3076|En MDI llama T0101 y arranca el husillo: T0101 G97 S800 M03, luego CYCLE START
+3078|Elige HANDLE
+3080|Con el volante lleva la herramienta a rozar la cara de la pieza (Z) sin cortar más de 1 mm
+3082|Sin mover Z abre OFFSET, escribe Z0. y pulsa MEDIDA
+3084|Haz una pasada corta en el diámetro: baja en X 1 o 2 mm y avanza en Z al menos 5 mm
+3086|Sin mover X vuelve fuera en Z y para el husillo (RESET)
+3088|Pulsa CALIBRE y lee el diámetro
+3090|En OFFSET escribe X con el diámetro medido y pulsa MEDIDA
+3092|Elige MEM
+3094|Enciende BLOQUE A BLOQUE
+3096|Pon el rápido al 25 % o menos
+3098|Pulsa CYCLE START: una línea cada vez
+3100|Sigue hasta el primer corte y mira la DISTANCIA RESTANTE
+3102|Todo bien: apaga BLOQUE A BLOQUE y pulsa CYCLE START
+3104|Espera al final del programa
+3106|Corrige el desgaste
+3107|La primera pieza ya está hecha. Pulsa CALIBRE y lee el diámetro acabado
+3108|El plano quiere Ø40,00. Abre OFFSET, pestaña DESGASTE
+3110|Escribe en la X de la herramienta 1 la diferencia: querido − medido, y pulsa INTRODUCIR
+3112|Monta una pieza nueva y elige MEM
+3114|Pulsa CYCLE START
+3115|Pulsa CALIBRE: ahora debe estar en medida
+3117|Pon a cero una broca
+3118|Elige MDI: llama la broca y arráncala con T0505 G97 S400 M03, luego CYCLE START
+3120|La broca ya está en el eje (X0). Elige HANDLE
+3121|Eje Z, paso ×100: lleva la broca a rozar la cara
+3122|Sin mover Z abre OFFSET, escribe Z0. en la herramienta 5 y pulsa MEDIDA
+3123|Aleja la broca en Z y para el husillo con RESET
+3124|Sigue a mitad del programa
+3125|La plaquita de acabado se ha roto y la has cambiado. El desbaste ya está hecho. Elige MEM
+3126|Pulsa SEGUIR DESDE y elige la línea T0202
+3128|Pulsa CYCLE START y comprueba línea a línea herramienta, giros y DISTANCIA RESTANTE
+3129|Todo bien: apaga BLOQUE A BLOQUE
+3130|Pulsa CYCLE START y espera al final
+3131|Aprendiz
+3132|Operario
+3133|Preparador
+3134|Programador
+3135|Maestro tornero
+3500|a
+3501|<b>Plato</b>: las garras que aprietan la pieza.<br><b>Torreta</b>: lleva las herramientas y las cambia sola.<br><b>Contrapunto</b>: sostiene las piezas largas.<br><b>Panel</b>: desde aquí programas y mandas la máquina.
+3502|<b>Z</b> corre a lo largo de la pieza. <b>Z−</b> va hacia el husillo, <b>Z+</b> se aleja.<br><b>X</b> es la distancia al centro. <b>X+</b> se aleja de la pieza, <b>X−</b> va hacia el centro.
+3503|<b>1.</b> Nunca abras la puerta con el husillo en marcha.<br><b>2.</b> Nunca dejes la llave en el plato.<br><b>3.</b> Nada de guantes, mangas anchas o anillos cerca de lo que gira.<br><b>4.</b> La viruta se quita con el gancho, nunca con las manos.<br><b>5.</b> Gafas siempre.
+3504|<b>Ø30 ±0,05</b>: la pieza es buena de 29,95 a 30,05. La tolerancia dice cuánto puedes equivocarte.
+3505|<b>Mayúscula</b>: agujero (H7). <b>Minúscula</b>: eje (g6).<br>La letra dice <b>dónde</b> está la franja, el número lo <b>ancha</b> que es: cuanto menor, más estrecha la cota.
+3506|<b>G00</b> corre a la máxima velocidad: solo en el aire.<br><b>G01</b> avanza a la velocidad <b>F</b>: es el que corta.<br>F0.2 quiere decir 0,2 mm en cada vuelta de la pieza.
+3507|<b>T0101</b>: herramienta 1 con corrector 1.<br><b>G97 S1000 M03</b>: 1000 rpm fijas, husillo adelante.<br><b>M08</b>: refrigerante abierto. <b>M09</b>: cerrado.<br><b>M05</b>: husillo parado.
+3508|<b>G42</b>: herramienta a la derecha del perfil. Exterior, hacia el husillo.<br><b>G41</b>: herramienta a la izquierda. Interior, hacia el husillo.<br><b>G40</b>: apaga. Se enciende en rápido, antes de tocar la pieza.
+3509|<b>1.</b> Los milímetros enteros: la última raya antes del <b>cero</b> del nonio.<br><b>2.</b> La raya del nonio que <b>coincide</b> con una de arriba: son las décimas y medias décimas.<br><b>3.</b> Suma. Aquí 24 + 0,35 = <b>24,35</b>.
+3510|<b>Encima</b> de la línea los milímetros, <b>debajo</b> los medios milímetros, en el <b>tambor</b> las centésimas.<br>Aquí 12 + 0,5 + 0,28 = <b>12,78</b>.
+3511|<b>G71 U2. R1.</b><br>U: profundidad por pasada, en radio. R: retirada.<br><b>G71 P10 Q20 U0.5 W0.1 F0.25</b><br>P y Q: primera y última línea del perfil. U y W: demasía.
+3512|<b>G75 R0.5</b> retirada.<br><b>G75 X24. Z-29. P2000 Q2500 F0.08</b><br>P: cada golpe en X, micras. Q: desplazamiento en Z, micras, menor que la lama.
+3513|<b>G83 Z-41. Q8000 F0.18</b><br>Cada 8 mm se retira y descarga. <b>G80</b> cierra el ciclo.<br>El cono de la broca: para Ø20 son unos 6 mm más.
+3514|<b>20</b> es el diámetro exterior, <b>2,5</b> el paso: cuánto avanza el tornillo en una vuelta.<br>Altura (tornillo): <b>0,6134 × paso</b> = 1,534 mm.<br>Fondo: 20 − 2 × 1,534 = <b>Ø16,933</b>.
+3515|<b>G76 P021060 Q100 R0.03</b><br>P son tres parejas: <b>02</b> pasadas finales, <b>10</b> salida (1 paso), <b>60</b> grados.<br>Q: pasada mínima en micras. R: última pasada.
+3516|<b>G76 X16.933 Z-27. P1534 Q350 F2.5</b><br>X: fondo. Z: final. <b>P</b>: altura en micras. <b>Q</b>: primera pasada en micras. <b>F</b>: el paso.
+3517|<b>G92 X19.2 Z-20. F1.5</b> hace una pasada completa. Luego basta escribir la nueva X: X18.7, X18.4, X18.2, X18.16.
+3518|<b>Garras duras</b>: para el bruto, agarran mucho pero marcan.<br><b>Garras blandas</b>: se tornean en la máquina al diámetro de la pieza. No marcan y la pieza gira centrada.
+3519|<b>EDIT</b>: escribe y corrige.<br><b>MEM</b>: ejecuta el programa.<br><b>MDI</b>: una línea al vuelo.<br><b>JOG</b>: mueve con las teclas.<br><b>HANDLE</b>: mueve con el volante.<br><b>REF</b>: ve al cero máquina.
+3520|<b>Niveles</b>: aceite de guías y de hidráulica, refrigerante.<br><b>Presiones</b>: aire y plato.<br><b>Calentamiento</b>: 10–15 minutos a giros crecientes. Una máquina fría cambia las medidas.
+3521|<b>M98 P100 L3</b> ejecuta tres veces el programa O0100. <b>M99</b> lo cierra.<br>Con las cotas incrementales <b>W</b> el mismo trozo de programa trabaja en puntos distintos.
+3522|<b>#1=50.</b> pone 50 en la variable 1. Luego escribe <b>X#1</b>.<br><b>WHILE[#1GT30.]DO1 ... END1</b> repite mientras la condición es verdadera.<br>GT mayor, LT menor, EQ igual, GE y LE con el igual.
+4001|material
+4002|giros
+4003|eje
+4004|convexo
+4005|cóncavo
+4006|centro
+4007|partida
+4008|llegada
+4009|hacia el husillo
+4010|hacia la cara
+4011|paso
+4012|rápido
+4013|máximo
+4014|mínimo
+4015|Plano acotado
+4016|Por fuera
+4017|En los agujeros
+4018|#1=46. y luego G00 X[#1-6.]. ¿A dónde va?
+4019|Métrica M
+4020|Métrica fina MF
+4021|Gas G (cilíndrica)
+4022|Gas R / Rc cónica
+4023|Trapezoidal Tr
+4024|ISO 262, paso grueso. Broca previa = D - P. El macho de laminar usa un agujero mayor (D - 0,45 P).
+4025|Paso fino (ISO 262): se escribe M10x1. Broca previa = D - P.
+4026|Unificada en pulgadas, paso grueso. El número tras el guion son los hilos por pulgada.
+4027|Unificada en pulgadas, paso fino.
+4028|Unificada en pulgadas, paso extrafino.
+4029|Tubos americanos, cónica 1:16 (1°47'). El diámetro es el del inicio de la rosca. NPTF tiene las mismas medidas pero cierra sin sellante. Broca previa para macho cónico, orientativa.
+4030|ISO 228, rosca cilíndrica no estanca. La broca previa es orientativa (D - 1,2 P): manda el fabricante del macho.
+4031|ISO 7, cónica 1:16: R es el macho (exterior), Rc la hembra, Rp la hembra cilíndrica. El diámetro está en el plano de medida. Broca previa para macho cónico, orientativa.
+4032|Whitworth en pulgadas, paso grueso.
+4033|Whitworth en pulgadas, paso fino.
+4034|ISO 2904, tornillos de maniobra. El juego en el fondo cambia con el paso. Se trabaja con herramienta trapezoidal.
+4035|Trapezoidal americana en pulgadas, tornillos de maniobra.
+4036|Prensaestopas alemán (norma retirada, aún común). Diámetro exterior e hilos por pulgada.
+4037|menos
+4038|más
+4039|(bruto Ø{})
+4040|coordenadas
+765|=
+795|=
