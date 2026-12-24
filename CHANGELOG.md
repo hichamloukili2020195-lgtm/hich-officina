@@ -2,6 +2,11 @@
 
 Hich-Officina: una voce per versione, la piu recente in alto.
 
+## 2.76.1 - Archi con I e K nei cicli del tornio
+**Errori corretti**
+- G71 e G73: nel profilo gli archi scritti con I e K erano simulati come linee dritte nelle passate di sgrossatura. Ora sono uguali a quelli scritti con R (la finitura G70 era già giusta).
+- M98 P30200 (ripetizioni e numero insieme: tre volte O0200) non trovava il sottoprogramma. Ora la simulazione e la spiegazione del programma lo leggono; se nel testo c'è davvero un O30200, vale quello.
+
 ## 2.76.0 - Come si calcola
 **Novità**
 - "Come si calcola" sotto il risultato di quasi tutti i calcolatori: la formula, la formula con i tuoi numeri e il significato di ogni lettera. Così puoi rifare il conto con una calcolatrice e controllare l'app.

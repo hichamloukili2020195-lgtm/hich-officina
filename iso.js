@@ -318,9 +318,10 @@
         if (w.X !== undefined) xn = w.X * sc; if (w.Z !== undefined) zn = w.Z * sc;
         if (w.U !== undefined) xn = x + w.U * sc; if (w.W !== undefined) zn = z + w.W * sc;
         if (xn === x && zn === z) continue;
-        if ((g === 2 || g === 3) && w.R !== undefined && O.centroArco) {
+        if ((g === 2 || g === 3) && (w.R !== undefined && O.centroArco || w.I !== undefined || w.K !== undefined)) {
           const p0 = { a: z, b: x / 2 }, p1 = { a: zn, b: xn / 2 };
-          const c = O.centroArco(p0, p1, w.R * sc, g === 2);
+          // come nei movimenti: vale R se c'e, altrimenti il centro e a I (sul raggio) e K dal punto di partenza
+          const c = w.R !== undefined ? O.centroArco(p0, p1, w.R * sc, g === 2) : { a: z + (w.K || 0) * sc, b: x / 2 + (w.I || 0) * sc };
           if (c) {
             const a0 = Math.atan2(p0.b - c.b, p0.a - c.a), a1 = Math.atan2(p1.b - c.b, p1.a - c.a), rr = Math.hypot(p0.a - c.a, p0.b - c.b);
             let d = a1 - a0; if (g === 2) { while (d > 1e-9) d -= 2 * Math.PI; } else { while (d < -1e-9) d += 2 * Math.PI; }
@@ -678,9 +679,11 @@
           if (k === 30 || k === 2) { st.mandrino = false; if (pila.length === 0) st.finito = true; }
           else if (k === 0 || k === 1) messaggi.push({ tipo: 'stop', testo: 'M' + k + (st.ultimoCommento ? ': ' + st.ultimoCommento : ''), riga });
           else if (k === 98) {
-            const num = Math.round(w.P || 0);
+            let num = Math.round(w.P || 0), ripeti = w.L;
+            // P30200 = tre volte O0200: le ultime quattro cifre sono il programma, a meno che ci sia davvero un O30200
+            if (P.prog[num] === undefined && num > 9999 && w.L === undefined) { ripeti = Math.floor(num / 10000); num %= 10000; }
             if (P.prog[num] === undefined) { avvisa('M98 P' + num + ': il sottoprogramma O' + num + ' non è nel testo', riga); continue; }
-            const volte = Math.max(1, Math.round(w.L || 1));
+            const volte = Math.max(1, Math.round(ripeti || 1));
             pila.push({ ritorno: pc, locali, volte: volte - 1, inizio: P.prog[num] + 1, args: null, m98: true });
             if (pila.length > 8) throw errore('troppe chiamate una dentro l\'altra');
             pc = P.prog[num] + 1;
