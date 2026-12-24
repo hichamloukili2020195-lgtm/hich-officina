@@ -45,5 +45,6 @@ b,small,h1,h2,h3,p,button,a,label,td,th,li{overflow-wrap:break-word;-webkit-hyph
 /* scritture alte: piu aria sopra e sotto */
 :lang(ar) h1,:lang(ar) h2,:lang(ar) h3,:lang(hi) h1,:lang(hi) h2,:lang(hi) h3{line-height:1.3}:lang(ar) b,:lang(hi) b{line-height:1.35!important}:lang(ar) .crt b,:lang(hi) .crt b,:lang(ar) .regole b,:lang(hi) .regole b{line-height:1!important}
 /* cinese e giapponese vanno a capo ovunque, il coreano fra le parole */
+:lang(ja) *{word-break:auto-phrase}
 :lang(ko) *{word-break:keep-all;overflow-wrap:anywhere}
 [dir=rtl] svg text{unicode-bidi:plaintext}
