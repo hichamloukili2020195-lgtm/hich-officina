@@ -35,20 +35,23 @@ CONTROLLO E SIMULAZIONE 3D
 - Vista 3D: il grezzo si scava mentre la macchina lavora e il pezzo tornito si vede in sezione.
 - Spiegazione semplice di ogni riga e correzione con un tocco degli errori più comuni.
 
+IMPARA
+- 6 lezioni brevi con esercizi su fresa, tornio e controllo dei programmi.
+
 TABELLE
 - Tolleranze ISO da IT01 a IT18 con accoppiamenti, filetti metrici, UNC, UNF, NPT, gas, trapezi, ACME con preforo, coni, durezze, codici G e M.
 - Barra seno, ingranaggi, potenza e coppia, peso del grezzo, rugosità, angolo da una foto.
 
 IN OFFICINA
 - Tabella utensili, pezzi con foto e misure da controllare.
-- Funziona senza rete. Modalità guanti, tema chiaro e scuro, telefono e tablet. Italiano e inglese.
+- Funziona senza rete. Modalità guanti, tema chiaro e scuro, telefono e tablet. 12 lingue.
 
 I tuoi pezzi e i tuoi programmi restano sul telefono. Nessun account, nessuna pubblicità.
 
 IMPORTANTE: i valori di taglio e i programmi sono indicativi. Controllali sempre e provali a vuoto prima di lavorare.
 
 ## Novità della versione (massimo 500 caratteri)
-Prima versione: dati di taglio per 26 materiali, dal disegno al programma in 4 passi per fresa e tornio, foto del disegno con conferma delle quote, controllo dei programmi con spiegazione riga per riga, simulazione 3D con il materiale che si asporta, tabelle di filetti e tolleranze.
+Novità: app in 12 lingue (italiano, inglese, spagnolo, francese, tedesco, turco, russo, arabo, hindi, cinese, giapponese, coreano). Impara: 6 lezioni con esercizi. Controllo dei programmi più severo: G43, G90 e G40 dimenticati, punto decimale mancante, passo del maschio sbagliato. Simulazione più completa: G52, G68, G16, smussi e raccordi. Controlla sempre il programma prima di lavorare.
 
 # ENGLISH (en-US)
 
@@ -83,20 +86,25 @@ CHECK AND 3D SIMULATION
 - 3D view: the stock is cut while the machine works, and the turned part is shown in section.
 - Plain explanation of every line and one-tap fixes for the most common errors.
 
+LEARN
+- 6 short lessons with exercises on milling, turning and program checking.
+
 TABLES
 - ISO tolerances IT01 to IT18 with fits, metric, UNC, UNF, NPT, pipe, trapezoidal and ACME threads with tap drill, tapers, hardness, G and M codes.
 - Sine bar, gears, power and torque, stock weight, roughness, angle from a photo.
 
 IN THE WORKSHOP
 - Tool table, parts with photos and dimensions to check.
-- Works offline. Glove mode, light and dark theme, phone and tablet. Italian and English.
+- Works offline. Glove mode, light and dark theme, phone and tablet. 12 languages.
 
 Your parts and programs stay on your phone. No account, no ads.
 
 IMPORTANT: cutting values and programs are indicative. Always check them and dry run before machining.
 
 ## Release notes
-First version: cutting data for 26 materials, from drawing to program in 4 steps for mill and lathe, drawing photo with dimension confirmation, program check with line-by-line explanation, 3D simulation with material removal, thread and tolerance tables.
+New: app in 12 languages (Italian, English, Spanish, French, German, Turkish, Russian, Arabic, Hindi, Chinese, Japanese, Korean). Learn: 6 lessons with exercises. Stricter program check: missing G43, G90 and G40, missing decimal points, wrong tapping pitch. More complete simulation: G52, G68, G16, chamfers and radii. Always check the program before machining.
+
+Le altre 10 lingue: `docs/SCHEDA_STORE_LINGUE.md`.
 
 # IMPOSTAZIONI DELLA CONSOLE
 
