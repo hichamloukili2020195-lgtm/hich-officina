@@ -19,10 +19,10 @@
     const d = L.dizionari[lingua] || {}, esatte = new Map(), modelli = [];
     Object.keys(d).forEach(k => {
       if (k.indexOf('{}') < 0 && k.indexOf('{*}') < 0) { esatte.set(k, d[k]); return; }
-      // {} = un numero (anche con segno e decimali, e col punto finale dei programmi: Z-60.); {*} = un pezzo di testo qualunque (si traduce a sua volta) ma dentro
+      // {} = un numero (anche con segno e decimali, e col punto finale dei programmi: Z-60.) o una variabile delle macro (#1, [#1*2]); {*} = un pezzo di testo qualunque (si traduce a sua volta) ma dentro
       // una frase sola: le frasi unite da "; " si traducono una per una
-      const re = new RegExp('^' + k.split(/(\{\*\}|\{\})/).map(p => (p === '{}' ? '([-+]?\\d+(?:\\.\\d*|,\\d+)?)' : p === '{*}' ? '((?:(?!; )[\\s\\S])+?)' : p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))).join('') + '$');
-      modelli.push({ re, val: d[k], lung: k.length, frasi: /[.!?] /.test(k) });
+      const re = new RegExp('^' + k.split(/(\{\*\}|\{\})/).map(p => (p === '{}' ? '([-+]?\\d+(?:\\.\\d*|,\\d+)?|-?#\\d+|\\[[^\\[\\]]*\\])' : p === '{*}' ? '((?:(?!; )[\\s\\S])+?)' : p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))).join('') + '$');
+      modelli.push({ re, val: d[k], lung: k.length, frasi: /[.!?] /.test(k), punti: /; /.test(k) });
     });
     modelli.sort((a, b) => b.lung - a.lung);   // il modello piu specifico prima
     comp[lingua] = { esatte, modelli, virgola: VIRGOLA.includes(lingua), riserva: CON_FILE.includes(lingua) && L.dizionari.en ? comp.en || compila('en') : null };
@@ -48,10 +48,13 @@
     // la stessa frase con il punto, il punto e virgola o i due punti in fondo: vince il modello piu specifico (piu lungo)
     const fine = /^([\s\S]*[^.;:])([.;:]+)$/.exec(core);
     if (fine && c.esatte.has(fine[1])) return c.esatte.get(fine[1]) + fine[2];
+    // 'Riga 9: prima cosa; seconda cosa': se il dizionario ha tutta la frase dopo 'Riga 9:' vince quella
+    const riga = /^(Riga \d+): ([\s\S]+; [\s\S]+)$/.exec(core);
+    if (riga && prof < 4) { const x = c.esatte.get(riga[2]) || (trModelli(riga[2], c, prof + 1, '; ') || {}).testo, q = x && tr(riga[1] + ':', c, prof + 1); if (q) return q + ' ' + x; }
     const r = trModelli(core, c, prof), r1 = fine ? trModelli(fine[1], c, prof) : null;
     if (r && !(r1 && r1.lung > r.lung)) return r.testo;
     if (r1) return r1.testo + fine[2];
-    if (core.length < 16 || prof > 2) return null;
+    if ((core.length < 16 && !/ · /.test(core)) || prof > 2) return null;
     // un testo lungo fatto di piu frasi (note unite una dopo l'altra): si traduce frase per frase, quelle senza traduzione restano
     const pezzi = core.split(/; /.test(core) ? /((?<=;) )/ : /((?<=[.!?])\s+|\s+·\s+)/);
     if (pezzi.length < 3) return null;
@@ -79,7 +82,7 @@
   const decimali = (p, c) => (!c.virgola && /^(?:[A-Z] ?)?[-+]?\d*(?:[.,]\d+)?(?:, [A-Z] ?[-+]?\d*(?:[.,]\d+)?)*$/.test(p) ? p.replace(/(\d),(\d)/g, '$1.$2') : p);
   function trModelli(core, c, prof, soloFrasi) {
     for (const mo of c.modelli) {
-      if (soloFrasi && !mo.frasi) continue;
+      if (soloFrasi && !(soloFrasi === '; ' ? mo.punti : mo.frasi)) continue;
       const g = mo.re.exec(core);
       if (!g) continue;
       let i = 1;

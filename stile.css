@@ -1065,3 +1065,17 @@ nav#barra{background:linear-gradient(180deg,color-mix(in srgb,var(--pannello) 88
 .cod-t,.tessera b,.lav-passi button{min-width:0;max-width:100%}
 .cod-t span,.cod-t small,.tessera b,.lav-passi .t{overflow-wrap:anywhere;hyphens:auto}
 .lav-passi .t{max-width:100%;text-align:center;line-height:1.15}
+/* 2.76.0: "Come si calcola": formule con i numeri dell'utente */
+.conto{margin-top:10px;background:var(--riga);border:1px solid var(--bordo);border-radius:12px;padding:0 12px}
+.conto[open]{padding-bottom:12px}
+.conto>summary{font-weight:650;color:var(--accento2);cursor:pointer}
+.conto>.nota{margin:0 0 6px}
+.conto-riga{padding:9px 0;border-top:1px solid var(--bordo);display:flex;flex-direction:column;gap:3px;min-width:0}
+.conto-riga b{font-size:14px}
+.conto code{font-family:var(--mono);font-size:13.5px;overflow-wrap:anywhere;color:var(--tenue)}
+.conto-num{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+.conto-num code{color:var(--testo)}
+.conto-simboli{list-style:none;margin:4px 0 0;padding:9px 0 0;border-top:1px solid var(--bordo);display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 12px;font-size:12.5px;color:var(--tenue)}
+.conto-simboli li{display:flex;gap:8px;min-width:0}
+.conto-simboli code{color:var(--accento2);min-width:26px}
+html[dir="rtl"] .conto-riga code,html[dir="rtl"] .conto-num{text-align:left}

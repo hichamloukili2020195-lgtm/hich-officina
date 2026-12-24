@@ -220,7 +220,7 @@
     if (!(d > 0 && p > 0 && mu > 0 && Rp) || p > d / 2) return null;
     const d2 = d - 0.649519 * p, d3 = d - 1.226869 * p, ds = (d2 + d3) / 2, As = Math.PI / 4 * ds * ds;
     const t = 2 * d2 / ds * (p / (Math.PI * d2) + 1.155 * mu), F = 0.9 * Rp * As / Math.sqrt(1 + 3 * t * t);
-    return { precarico: F / 1000, coppia: F * (0.159 * p + 0.577 * d2 * mu + 0.675 * d * mu) / 1000, sezione: As };
+    return { precarico: F / 1000, coppia: F * (0.159 * p + 0.577 * d2 * mu + 0.675 * d * mu) / 1000, sezione: As, snervamento: Rp };
   }
   /** Centro e diametro da tre punti toccati sul foro o sul perno; dTasto > 0: diametro della sfera (dentro +, fuori -). */
   function centroTrePunti(P, dTasto, dentro) {

@@ -363,6 +363,17 @@
     if (r.html) uscita.appendChild(el('div', { class: 'pannello', style: 'margin-top:10px;padding:4px 8px', html: r.html }));
   }
 
+  // "Come si calcola": resta aperto o chiuso mentre si cambiano i numeri
+  let contoAperto = false;
+  A.mostraConto = function (uscita, id, campi, v, g, dati) {
+    const c = O.comeSiCalcola(id, campi, v, g, { nmaxTornio: A.imp().nmaxTornio, nmaxFresa: A.imp().nmaxFresa, dati }, fmt); if (!c) return;
+    const formula = t => el('code', { translate: 'no', dir: 'ltr', testo: t });
+    uscita.appendChild(el('details', { class: 'conto', open: contoAperto ? '' : null, ontoggle: e => { contoAperto = e.target.open; } }, [el('summary', { testo: 'Come si calcola' }),
+      el('p', { class: 'nota', testo: 'Le formule con i tuoi numeri: puoi rifare il conto con una calcolatrice. Gli angoli sono in gradi.' }),
+      ...c.righe.map(r => el('div', { class: 'conto-riga' }, [el('b', { testo: r.nome }), formula(r.formula), el('div', { class: 'conto-num', dir: 'ltr' }, [formula('= ' + r.numeri), el('strong', {}, [el('span', { translate: 'no', testo: '= ' + fmt(r.valore, r.dec) + ' ' }), el('span', { testo: r.u })])])])),
+      el('ul', { class: 'conto-simboli' }, c.simboli.map(([s, n]) => el('li', {}, [formula(s), el('span', { testo: n })])))]));
+  };
+
   /** Una calcolatrice con materiale, moduli e risultati: usata anche da altre schermate. */
   function calcolatore(m, c) {
     const valori = A.sezione('valori')[c.id] = A.sezione('valori')[c.id] || {};
@@ -385,6 +396,7 @@
       const n = A.numeri(valori), r = c.calc(n, valori);
       if (r) r.insoliti = O.insolito(c.id, n, A.imp());
       mostraRisultato(uscita, r);
+      if (r && !r.errore) A.mostraConto(uscita, c.id, c.campi, n, valori);
     };
     f = A.modulo(pan, c.campi, valori, aggiorna);
     aggiorna();
@@ -451,6 +463,7 @@
             r.ae !== undefined ? ['Passo laterale ae', fmt(r.ae, 1), 'mm'] : null]));
           uscita.appendChild(A.info('<b>' + A.esc(mt.n) + '</b>: ' + A.esc(r.testo) + '. ' + A.esc(mt.note || '') +
             (r.n >= nmax ? ' <b>Giri limitati al massimo delle impostazioni (' + nmax + ').</b>' : '')));
+          A.mostraConto(uscita, 'utensile', campi, n, v, r);
         }
         // tutti gli utensili per questo materiale e diametro
         if (mt && n.d > 0) {

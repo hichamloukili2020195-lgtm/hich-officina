@@ -130,8 +130,10 @@
     // ---- utensile ----
     if (v.T !== undefined) {
       const raw = String(v.T).replace('-', '');
-      const nT = tor && raw.length >= 3 ? Number(raw.slice(0, raw.length - 2)) : Number(raw);
-      const corr = tor && raw.length >= 3 ? Number(raw.slice(-2)) : null;
+      // T scritta con una variabile (T#100): si mostra com'e scritta, il numero si sa solo in macchina
+      const conto = /^\d+$/.test(raw), due = tor && conto && raw.length >= 3;
+      const nT = !conto ? raw : due ? Number(raw.slice(0, raw.length - 2)) : Number(raw);
+      const corr = due ? Number(raw.slice(-2)) : null;
       if (tor) { c.ut = nT; cambioT = nT; parti.push('Utensile ' + nT + (corr ? ' con correttore ' + corr : '') + (p.commento ? ' (' + p.commento + ')' : '')); } else if (M.includes(6)) { c.ut = nT; cambioT = nT; parti.push('Cambio utensile: monta il T' + nT + (p.commento ? ' (' + p.commento + ')' : '')); } else { c.preparato = nT; parti.push('Prepara il T' + nT + ' (si monta con M6)'); }
       tipo = 'utensile';
     } else if (M.includes(6)) {

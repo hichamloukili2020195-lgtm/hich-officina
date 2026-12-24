@@ -1435,3 +1435,230 @@ Platte {*}
 Buchse {*}
 {*}: Wert ungültig ()
 {*} T{}
+So wird gerechnet
+Die Formeln mit deinen Zahlen: du kannst sie mit einem Taschenrechner nachrechnen. Winkel in Grad.
+Zeitspanvolumen
+Tatsächliche Vc
+#451
+Höhe der Spitze
+Kerndurchmesser Mutter D1
+Tiefe des ersten Schnitts
+X der ersten Bohrung
+Y der ersten Bohrung
+Volumen
+Achsabstand
+Endlänge
+Zeit für alle Teile
+Kerndurchmesser
+#452
+Torsion in der Schraube
+Abweichung in X
+Abweichung in Y
+Drehzahl aus Vc
+Spitzenwinkel
+Koeffizient (10⁻⁶/K)
+Seiten
+Reibung
+Streckgrenze (N/mm²)
+Gewünschte Rautiefe (mm)
+#453
+Obere Grenze
+Untere Grenze
+Mittelwert der Messungen
+Steifigkeit des Schafts (N/mm²)
+Verwendete Drehzahl (gerundet oder Maschinenmaximum)
+Öffne "So wird gerechnet" unter dem Ergebnis: dort stehen die Formeln mit deinen Zahlen, zum Nachrechnen von Hand.
+Datei gespeichert
+Fehler auf dieser Seite: {*}
+Aus Favoriten entfernt
+über N12
+#454
+µm über N12
+Gesamtlänge
+Unbekannte Skala (HRC, HV oder HB).
+Tausendstel Zoll
+Reibahle auf der Achse Ø{} {*}
+Kegel bis Ø{}
+Bogen R{} bis Ø{}
+Form des Bogens
+Abstand von der Planfläche
+Mitte {} X
+#455
+Mitte {} Y
+Erstes X
+Erstes Y
+Ecke unten links, Z0 auf der fertigen Fläche
+Radien und Fasen gehen nur an Profilen und Rechtecken.
+Unbekannte Sprache: {*}
+Ø{} im Foto gemessen (kein Maß in der Nähe passt): prüfen.
+Position Z{} im Foto gemessen: prüfen.
+Im Foto gemessen: prüfen
+mittleres Drehen und Fräsen
+#456
+gutes Drehen und Fräsen
+Typische Bearbeitung
+Dezimal
+Programme entstehen in ISO und werden übersetzt. Keine Sprache wurde auf einer Maschine getestet: beim ersten Mal immer im Leerlauf testen.
+Übersetzt nicht:
+Kein Gewinde gefunden.
+Neuer Werkstoff
+Meine Werkstoffe
+Der Name darf nicht leer sein.
+{*}: eine Zahl größer als null ist nötig.
+#457
+Ein Werkstoff mit diesem Namen existiert schon.
+Beispiel: {} Bohrungen mit Entspanen
+Gewindebohren M{} im Raster
+Gewindebohrer M{}x{}, G{}
+Reiben D{} {*}
+{} Element gewählt
+Kein Element im Fenster
+Bewegung abgebrochen: {*}
+Fang: einschalten
+Die beiden Mittelpunkte sind gleich
+#458
+Fertig: die beiden Enden treffen sich in der Ecke
+Nach Anwenden das andere offene Profil antippen: die beiden Enden treffen sich in der Ecke.
+Senkrechte Achse
+Waagerechte Achse
+Zwei Punkte
+X der Achse
+Y der Achse
+Erster Punkt
+Zweiter Punkt
+Gesamtwinkel
+#459
+Am gewählten Eckpunkt ({})
+z. B. TEIL {}
+PDF gespeichert
+Übergang
+{} hinzugefügt, {} ersetzt
+{} Makros hinzugefügt
+{} Makros hinzugefügt, {} neu nummeriert
+{*} · verworfen: {*}
+Hich-Officina: so geht's
+(keiner)
+#460
+Änderungen gespeichert
+Unsicher, gelesen: {*}
+Unsicher, gelesen:
+Zuletzt Gelöschtes wiederherstellen
+T-Nummer von {} bis {}.
+T{} steht schon in der Tabelle.
+G54: Ecke unten links, Z0 auf der Oberseite
+Z0 auf der Stirnfläche
+Vollbild verlassen
+Kopf links
+#461
+Maßstab von Hand: ändern
+Reibahle D{}
+Bohrstange D{}
+Gehärteter Werkstoff: Gewindebohren nicht empfohlen.
+Vergleich mit Zeichnung: nein
+zu viel abgetragen
+Weitere {} Zeilen: im Listing lesen.
+Länge fehlt.
+Durchmesser, Steigung und Länge fehlen.
+Reibahle auf der Achse: fährt im Vorschub hinein und heraus.
+#462
+Zusammenfallende Punkte
+Schnitt: ja
+Mindestens zwei Punkte nötig.
+Mindestens zwei Punkte nötig
+Geschlossenes Profil: außen, innen oder Mitte wählen.
+Offenes Profil: links, rechts oder Mitte wählen.
+Unbekannte Bearbeitung.
+unvollständiger Ausdruck
+Wie G{}, aber gegen den Uhrzeigersinn.
+Sekunden (bei manchen Drehmaschinen auch U)
+#463
+Zusätzliche Nullpunkte: G54.1 P1...P48 (bei vielen Steuerungen).
+Versatz am Grund
+Verweilzeit in Millisekunden
+Abheben beim Rückzug
+Aufmaß am Durchmesser
+Aufmaß in Z
+Rückzug je Zustellung
+Zustellung in X (Mikrometer)
+Zurück zu normalen Koordinaten (X Y) nach G16.
+Winkel in Grad
+#464
+U (1. Zeile)
+U (2. Zeile)
+W (1. Zeile)
+G2 X.. Y.. I.. J.. F..  oder  G2 X.. Y.. R.. F..
+G3 X.. Y.. I.. J.. F..  oder  G3 X.. Y.. R.. F..
+G4 X..  oder  G4 P..
+Kontur
+Ballig
+Hohl
+Auf der Linie
+#465
+Innendurchmesser (Bohrung)
+Länge ab Planfläche
+Außenkontur (G41/G42)
+Tasche oder Bohrung (G41/G42)
+Zentrieren
+Ausdrehen
+Freie Tasche
+Es sind dieselben Werte, die das parametrische Programm nutzt, wenn du die Werkstoffe aus Hich-CAM nimmst.
+Punkt
+Endmittelpunkt
+#466
+Startmittelpunkt
+Im Uhrzeigersinn
+Links
+Rechts
+Anfang
+Dieses: {*}
+Ende: {*}
+Tippe auf einen Profilpunkt und wähle, was am dorthin führenden Segment festgelegt wird.
+mm oder Formel
+mm oder Formel, z. B. L/2
+#467
+Gleiche Länge wie...
+Insel
+Messungen
+Werkzeuganfang
+Mitten im Werkzeug
+Der erste Punkt ist der Anfang des Schlichtens (z. B. X0 Z0).
+Drehzyklus
+Gewindezyklus
+Planzyklus
+Parallel
+#468
+Senkrecht
+Gleiche Länge
+Fester Punkt
+Zustellung (Q)
+Bohrungen in X
+Bohrungen in Y
+Mitte X
+Mitte Y
+Kreisdurchmesser
+Anzahl der Bohrungen
+#469
+Zwischenpunkt
+Mittelpunkt: Abstand in X
+Mittelpunkt: Abstand in Y
+Grad, + gegen den Uhrzeigersinn
+{} Bohrung
+{} Bohrung {*}
+{*} (angenommener Schraubstock)
+Kontur
+Insel
+Kontur links D{} T{}
+#470
+Kontur rechts D{} T{}
+Innengewinde {*} T{}
+Bohrung Ø{} gefräst {} D{} T{}
+Bohrer Ø{} ({} Bohrungen) T{}
+Bohrstange Ø{} ({} Bohrungen) T{}
+Zentrierbohrer Ø{} {*} ({} Bohrungen) T{}
+Bohrer Ø{} {*} ({} Bohrungen) T{}
+Reibahle Ø{} {*} ({} Bohrungen) T{}
+Rändeln {*} Teilung {} auf Ø{} T{}
+G73: vom Startpunkt (X{}) bis zum Profil sind es {} mm im Radius, aber der Versatz U ist {} mm: ist das Rohteil eine Stange, schneidet der erste Schnitt etwa {} mm tief. G73 ist für vorgeformte Rohteile (gegossen, geschmiedet); bei Stange U auf etwa {} setzen oder zuerst mit G71 schruppen
+#471
+Insel (bleibt stehen)
+Bohrer Ø{} für {*} ({} Bohrungen) T{}

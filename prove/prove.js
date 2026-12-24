@@ -31,6 +31,7 @@ prova('giri', () => { vicino(O.giri(100, 10), 3183.0989, 1e-3); vicino(O.vcDaGir
 prova('fresatura', () => { const r = O.fresatura({ d: 10, z: 3, vc: 100, fz: .05 }); vicino(r.vf, r.n * .15); });
 prova('tornitura con limite giri', () => {
   const r = O.tornitura({ d: 10, vc: 200, f: .2, nmax: 3000, r: .8 });
+  { const q = O.tornitura({ d: 10, vc: 200, f: .2, nmax: 3000, ap: 2 }); vicino(q.q, Math.PI * 10 * 3000 / 1000 * 2 * .2, 1e-9, 'truciolo con la Vc vera quando i giri sono al massimo'); }
   assert.strictEqual(r.n, 3000); assert.ok(r.limitato); vicino(r.ra, .04 / 25.6 * 1000, 1e-9);
 });
 prova('tolleranze note', () => {
@@ -1234,6 +1235,13 @@ prova('spiegazione: righe, lavorazioni a blocchi, riassunto, commento della simu
   assert.ok(/Utensile 2 con correttore 2/.test(st.righe[1].frase) && /Limite massimo dei giri: 2500/.test(st.righe[2].frase) && /Velocità di taglio costante a 180 m\/min/.test(st.righe[3].frase), st.righe.map(x => x && x.frase).join(' | '));
   assert.ok(/diametro\) 52/.test(st.righe[4].frase) && /Sgrossatura longitudinale/.test(st.righe[7].frase));
   assert.ok(/Sgrossatura/.test(st.blocchi.find(b => b.t === 2).titolo));
+});
+prova('spiegazione: utensile e giri scritti con una variabile (T#1, S#2) si mostrano come sono, mai NaN', () => {
+  for (const modo of ['fresa', 'tornio']) for (const t of ['T#1', 'T#100 M6', 'T[#1+1] M6', 'T#100\nM6', 'T-#1 M6', 'M3 S#2', 'G0 X#1 Z#2', 'G1 X[#1/2] F#9']) {
+    const prog = (modo === 'tornio' ? 'G18 G99 G96 S100 M3\n' : 'G17 G21\n') + t, sp = O.spiegaProgramma(prog, O.controllaISO(prog, { modo }));
+    assert.ok(!/NaN|undefined/.test(JSON.stringify(sp)), modo + ' ' + t + ': ' + JSON.stringify(sp).slice(0, 300));
+    if (/^T#100/.test(t)) assert.ok(/T#100|Utensile #100/.test(JSON.stringify(sp.righe)), JSON.stringify(sp.righe));
+  }
 });
 prova('correzioni: parentesi, T senza M6, G80, M30 alla fine (e il programma corretto non ha più quegli errori)', () => {
   const bad = 'G21\nG0 X1 (nota\nT2\nM3 S500\nG1 X5 F100\nG81 X1 Y1 Z-3 R2 F50\nG0 Z50';

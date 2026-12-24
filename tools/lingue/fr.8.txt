@@ -1435,3 +1435,230 @@ Plaque {*}
 Bague {*}
 {*} : valeur non valide ()
 {*} T{}
+Comment on calcule
+Les formules avec tes nombres : tu peux refaire le calcul avec une calculatrice. Les angles sont en degrés.
+Copeaux enlevés
+Vc réelle
+#451
+Hauteur de la pointe
+Noyau du taraudage D1
+Profondeur de la première passe
+X du premier trou
+Y du premier trou
+Volume
+Entraxe
+Longueur finale
+Temps de toutes les pièces
+Diamètre du noyau
+#452
+Torsion dans la vis
+Différence en X
+Différence en Y
+Tours d'après la Vc
+Angle de pointe
+Coefficient (10⁻⁶/K)
+Côtés
+Frottement
+Limite élastique (N/mm²)
+Crête voulue (mm)
+#453
+Limite supérieure
+Limite inférieure
+Moyenne des mesures
+Rigidité de la queue (N/mm²)
+Tours utilisés (arrondis ou maximum de la machine)
+Ouvre "Comment on calcule" sous le résultat : il y a les formules avec tes nombres, à refaire à la main si tu veux vérifier.
+Fichier enregistré
+Erreur dans cet écran : {*}
+Retiré des favoris
+au-delà de N12
+#454
+µm au-delà de N12
+Longueur totale
+Échelle inconnue (HRC, HV ou HB).
+millièmes de pouce
+Alésoir dans l'axe Ø{} {*}
+Cône jusqu'à Ø{}
+Arc R{} jusqu'à Ø{}
+Forme de l'arc
+Distance de la face
+Centre {} X
+#455
+Centre {} Y
+Premier X
+Premier Y
+Coin en bas à gauche, Z0 sur la face finie
+Les congés et chanfreins se font sur les profils et les rectangles.
+Langage inconnu : {*}
+Ø{} mesuré sur la photo (aucune cote proche ne correspond) : vérifie-le.
+Position Z{} mesurée sur la photo : vérifie-la.
+Mesurée sur la photo : vérifie-la
+tournage et fraisage moyens
+#456
+tournage et fraisage soignés
+Usinage typique
+Décimal
+Les programmes naissent en ISO puis sont traduits. Aucun langage n'a été essayé sur une machine : la première fois, essaie toujours à vide.
+Ne traduit pas :
+Aucun filetage trouvé.
+Nouvelle matière
+Mes matières
+Le nom ne peut pas être vide.
+{*} : il faut un nombre supérieur à zéro.
+#457
+Une matière avec ce nom existe déjà.
+Exemple : {} trous avec débourrage
+Taraudage M{} en grille
+Taraud M{}x{}, G{}
+Alésage D{} {*}
+{} élément choisi
+Aucun élément dans la fenêtre
+Déplacement annulé : {*}
+Accrochage : activer
+Les deux centres sont identiques
+#458
+Fait : les deux extrémités se rejoignent dans l'angle
+Après Appliquer, touche l'autre profil ouvert : les deux extrémités se rejoignent dans l'angle.
+Axe vertical
+Axe horizontal
+Deux points
+X de l'axe
+Y de l'axe
+Premier point
+Deuxième point
+Angle total
+#459
+Sur le sommet choisi ({})
+ex. PIÈCE {}
+PDF enregistré
+Incertain
+{} ajoutés, {} remplacés
+{} macros ajoutées
+{} macros ajoutées, {} renumérotées
+{*} · écartée : {*}
+Hich-Officina : comment faire
+(aucun)
+#460
+Modifications enregistrées
+Douteuse, lu : {*}
+Douteuse, lu :
+Rétablir le dernier supprimé
+Numéro T de {} à {}.
+T{} est déjà dans le tableau.
+G54 : coin en bas à gauche, Z0 sur la face du dessus
+Z0 sur la face avant
+Quitter le plein écran
+Tête à gauche
+#461
+Échelle saisie à la main : changer
+Alésoir D{}
+Barre d'alésage D{}
+Matière trempée : taraudage déconseillé.
+Comparaison avec le dessin : non
+trop coupé
+{} autres lignes : lis-les dans le listing.
+Longueur manquante.
+Diamètre, pas et longueur manquants.
+Alésoir dans l'axe : entre et sort en avance de travail.
+#462
+Points confondus
+Coupe : oui
+Il faut au moins deux points.
+Il faut au moins deux points
+Profil fermé : choisis extérieur, intérieur ou centre.
+Profil ouvert : choisis à gauche, à droite ou centre.
+Usinage inconnu.
+expression incomplète
+Comme G{}, mais dans le sens antihoraire.
+secondes (aussi U sur certains tours)
+#463
+Origines supplémentaires : G54.1 P1...P48 (sur beaucoup de commandes).
+décalage au fond
+temporisation en millisecondes
+dégagement en sortie
+surépaisseur sur le diamètre
+surépaisseur en Z
+retrait à chaque débourrage
+débourrage en X (microns)
+Revient aux coordonnées normales (X Y) après G16.
+angle en degrés
+#464
+U (1re ligne)
+U (2e ligne)
+W (1re ligne)
+G2 X.. Y.. I.. J.. F..  ou  G2 X.. Y.. R.. F..
+G3 X.. Y.. I.. J.. F..  ou  G3 X.. Y.. R.. F..
+G4 X..  ou  G4 P..
+Contour
+Bombé
+Creux
+Sur la ligne
+#465
+Diamètre intérieur (trou)
+Longueur depuis la face
+Contour extérieur (G41/G42)
+Poche ou trou (G41/G42)
+Centrage
+Alésage à la barre
+Poche libre
+Ce sont les mêmes valeurs que celles du programme paramétrique quand tu prends les matières de Hich-CAM.
+Point
+Centre final
+#466
+Centre initial
+Horaire
+À gauche
+À droite
+Début
+Celui-ci : {*}
+Extrémité : {*}
+Touche un point du profil et choisis quoi contraindre sur le segment qui y arrive.
+mm ou formule
+mm ou formule, ex. L/2
+#467
+Même longueur que...
+Îlot
+Mesures
+Début de l'outil
+Dans la section de l'outil
+Le premier point est le début de la finition (ex. X0 Z0).
+Cycle de tournage
+Cycle de filetage
+Cycle de dressage
+Parallèle
+#468
+Perpendiculaire
+Même longueur
+Point bloqué
+Débourrage (Q)
+trous en X
+trous en Y
+centre X
+centre Y
+diamètre du cercle
+nombre de trous
+#469
+point intermédiaire
+centre : distance en X
+centre : distance en Y
+degrés, + antihoraire
+{} trou
+{} trou {*}
+{*} (étau supposé)
+contour
+îlot
+Contour à gauche D{} T{}
+#470
+Contour à droite D{} T{}
+Filetage intérieur {*} T{}
+Trou Ø{} à la fraise {} D{} T{}
+Foret Ø{} ({} trous) T{}
+Barre d'alésage Ø{} ({} trous) T{}
+Foret à centrer Ø{} {*} ({} trous) T{}
+Foret Ø{} {*} ({} trous) T{}
+Alésoir Ø{} {*} ({} trous) T{}
+Moletage {*} pas {} sur Ø{} T{}
+G73 : du point de départ (X{}) au profil il y a {} mm au rayon, mais le décalage U est de {} mm : si le brut est une barre, la première passe entre d'environ {} mm. G73 est pour les bruts déjà formés (moulés, forgés) ; depuis une barre mets U à environ {} ou ébauche d'abord avec G71
+#471
+îlot (reste debout)
+Foret Ø{} pour {*} ({} trous) T{}
