@@ -5,12 +5,14 @@
 const fs = require('fs'), path = require('path'), D = path.join(__dirname, 'traduzioni'), OUT = path.join(__dirname, '../app/lingue');
 const leggi = f => { const o = {}; fs.readFileSync(path.join(D, f), 'utf8').split('\n').forEach((r, i) => { if (!r.trim()) return; const k = r.indexOf('|'); if (!(+r.slice(0, k) > 0)) throw new Error(f + ' riga ' + (i + 1) + ': ' + r.slice(0, 60)); if (o[+r.slice(0, k)] !== undefined) throw new Error(f + ': numero doppio ' + r.slice(0, k)); o[+r.slice(0, k)] = r.slice(k + 1); }); return o; };
 const it = leggi('it.txt'), solo = process.argv[2], PUNTO = ['en', 'ar', 'hi', 'zh', 'ja', 'ko'], conta = (s, re) => (s.match(re) || []).length; let guai = 0;
+// sigle uguali in tutte le lingue
+const UGUALI = [765, 795, 834, 1501, 1557, 2092, 2255, 2265, 2567, 3500];
 exports.controlla = function () {
   for (const f of fs.readdirSync(D).filter(f => f !== 'it.txt' && (!solo || f === solo + '.txt'))) {
     const k = f.slice(0, 2), t = leggi(f), righe = [], manca = [], dice = m => { guai++; console.log(k + ' ' + m); };
     for (const n in t) if (it[n] === undefined) dice('numero in piu ' + n);
     for (const n in it) {
-      let v = t[n]; if (v === undefined) { manca.push(n); continue; } if (v === '=') v = it[n]; const a = it[n], q = conta(a, /\{\}/g);
+      let v = t[n]; if (v === undefined && UGUALI.includes(+n)) v = '='; if (v === undefined) { manca.push(n); continue; } if (v === '=') v = it[n]; const a = it[n], q = conta(a, /\{\}/g);
       if (/\{\d\}/.test(v)) { if (conta(v, /\{\}/g)) dice(n + ' {} e {1} insieme'); for (const m of v.matchAll(/\{(\d)\}/g)) if (+m[1] > q) dice(n + ' ' + m[0] + ' non esiste'); } else if (conta(v, /\{\}/g) !== q) dice(n + ' parti variabili: ' + v);
       if (conta(v, /<b>/g) !== conta(v, /<\/b>/g) || conta(v, /<br>/g) !== conta(a, /<br>/g)) dice(n + ' <b> o <br>: ' + v);
       if (/[àèìòù]\b|\b(della|dello|delle|degli|perché|però)\b/i.test(v) && k !== 'fr' && k !== 'es') dice(n + ' sembra italiano: ' + v);

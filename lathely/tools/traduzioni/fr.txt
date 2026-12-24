@@ -1,0 +1,2320 @@
+16|Mémoire pleine : impossible d'enregistrer
+17|Nouveau grade
+20|Tu as atteint {} points.
+25|Fermer
+28|Annuler
+29|Apprendre
+30|Machine
+31|Éditeur
+32|Dessiner
+33|Outils
+35|Retour
+42|Enregistrer sur le téléphone ou une clé USB
+43|Partager avec une autre appli
+49|Juste
+50|Pas encore
+51|Suivant
+55|Choisis une réponse
+57|Valider
+58|Écris un nombre
+59|Réponse
+64|Effacer
+65|Moins
+66|Virgule
+67|Vérifier
+72|Et ensuite ?
+73|Touche la première
+74|Touche-les dans le bon ordre
+76|Plan X Z à toucher
+78|Touche le dessin
+79|Touche le point, puis valide
+80|Pièce du jour
+81|Une nouvelle pièce chaque jour. Programme-la comme tu veux : seul le contrôle compte.
+82|Commence par G71 : il y a plusieurs épaulements.
+83|Regarde chanfreins, rayons et filetage sur le plan avant d'écrire.
+88|Ton grade
+90|Jours d'affilée
+91|Chercher
+92|Profil et réglages
+94|Reprendre · {}
+95|Commence ici
+96|{} fiches · environ {} minutes
+98|Cours terminé
+99|Maintenant, à l'épreuve
+100|Défis et pièce du jour
+102|Défis
+103|{} sur {}
+104|Chasse à l'erreur
+105|Salle d'entraînement
+106|Exercices sans fin
+107|Révision des codes
+108|10 questions
+109|fait
+110|+{} points
+111|Examen
+112|réussi
+113|30 questions
+122|maintenant
+132|Ton parcours
+133|{} leçons sur {}
+138|Quitter la leçon
+143|Ouvrir dans l'éditeur
+145|Terminer
+146|Après
+148|Leçon terminée
+149|Erreurs : {}. Se tromper ici ne coûte pas de plaquettes.
+150|Aucune erreur.
+152|Parcours
+153|Prochaine : {}
+154|Voir les défis
+159|À la cote · {} lignes
+160|Lis le plan, écris le programme, passe le contrôle.
+162|Aujourd'hui
+164|Dans chaque programme, une ligne fait des dégâts. Trouve-la avant d'appuyer sur CYCLE START.
+168|Cette ligne est bonne
+169|Trouvée
+171|Suivante : {}
+172|Fait
+173|Touche la ligne fausse.
+175|{} sur {}
+176|Tu les connais tous.
+177|Ceux que tu as manqués reviennent à la prochaine révision.
+178|Encore
+180|Quel code faut-il ?
+181|Que fait-il ?
+183|Premier copeau
+184|Finis une leçon
+185|À la cote
+186|Réussis un contrôle
+187|Bon œil
+188|Trouve 5 erreurs
+189|Fileteur
+190|Fais la vis M20
+191|Mains au pupitre
+192|Termine les guides de la machine
+193|Régulier
+194|7 jours d'affilée
+195|Bien entraîné
+196|Entraînement : 90 % dans 5 thèmes
+197|Diplômé
+198|Réussis l'examen
+199|Cours fini
+200|Toutes les leçons
+201|Chef-d'œuvre
+202|Réussis tous les défis
+205|Ce fichier n'est pas une sauvegarde de Lathely
+208|{} points · {} avant le prochain grade
+209|{} points
+211|leçons
+212|défis
+213|erreurs trouvées
+214|jours d'affilée
+215|Trophées
+219|Réglages
+221|Langue
+223|Apparence
+224|Automatique
+225|Clair
+226|Sombre
+227|Sons
+228|Non
+229|Vibration
+230|Texte
+231|Normal
+232|Grand
+233|Écran toujours allumé
+234|Sauvegarde
+235|Enregistrer
+237|Restaurer
+238|Repartir de zéro
+239|Remettre à zéro
+240|Tout remettre à zéro ?
+241|Points, leçons, défis et programmes enregistrés sont effacés. C'est irréversible.
+243|Fonctionne sans réseau et ne collecte aucune donnée. Le langage est l'ISO de tour le plus courant (codes G, type A) : le manuel de ta machine a toujours le dernier mot. Programmes et données de coupe sont indicatifs : avant d'usiner pour de vrai, simule et essaie en bloc à bloc.
+245|Lathely {} ·
+247|Licences
+250|Licences des composants
+251|Exercices avec des nombres toujours nouveaux. Dix questions par tour.
+252|Dix questions mélangées
+253|Entraîne-toi là où il faut
+254|On commence par : {}
+255|Choisis un thème
+260|nouveau
+261|Le pourcentage regarde tes {} dernières réponses : entraîne-toi et tu le verras monter.
+263|Quitter
+264|{} sur {} · {}
+265|Tour parfait.
+266|Presque. Refais-le et le tour est bouclé.
+267|Regarde plus bas où tu te trompes, puis réessaie.
+268|À revoir
+269|Autres thèmes
+270|Encore dix
+274|Trente questions sur tout le cours.
+277|Réussi : {} sur {}
+278|Dernier essai : {} sur {}
+279|Tu peux le refaire quand tu veux, le diplôme reste.
+280|Il en faut {}. Entraîne-toi et réessaie.
+282|questions
+283|minutes
+284|justes pour réussir
+286|Pendant l'examen tu ne vois pas si tu as bien répondu : tu le sais à la fin, question par question. Calculatrice et tableaux sont permis, comme à l'atelier.
+287|Diplôme
+288|Aller à l'entraînement
+289|Repasser l'examen
+290|Commencer l'examen
+292|Temps restant
+293|Temps écoulé
+295|Quitter l'examen ?
+296|Les réponses données sont perdues et l'essai ne compte pas.
+298|Résultat
+299|{} sur {} : réussi
+300|{} sur {} : pas encore
+303|En {} minutes. Très bien.
+304|Il en manque {}. Revois celles-ci, puis reviens.
+305|Questions fausses ou sans réponse
+307|Prénom et nom
+308|Nom
+310|Ton nom
+311|Le nom reste sur le téléphone : il ne sort que si tu partages l'image.
+312|Enregistrer ou partager
+314|de programmation de tour à commande numérique
+315|a réussi l'examen final avec {} réponses justes sur {}
+316|coordonnées · cycles · filetages · correcteurs · mesures · tolérances
+317|Test d'entraînement fait avec l'appli : ce n'est ni un diplôme scolaire ni une habilitation professionnelle.
+319|Image
+320|Enregistrer sur le téléphone
+321|Ligne vide
+324|Ligne de programme
+325|Programme ISO
+333|Nouvelle ligne
+334|Gauche
+335|Droite
+336|Haut
+337|Bas
+338|Espace
+343|Lettres
+344|Rétablir
+347|Programme {}
+348|Exemple
+355|{} erreurs
+356|{} erreur
+357|{} avertissements
+358|{} avertissement
+359|Aucune erreur
+360|Le programme n'a pas d'erreurs. Durée environ {}.
+361|Contrôle du programme
+364|Ligne {} : {}
+367|Brut Ø{}, dépasse de {} mm
+368|{} · Vc {}
+370|Plan
+371|Simulation
+374|Indice
+375|Indices
+377|Un autre
+378|Voir une solution
+379|Voir la solution ?
+380|Ton programme reste dans le brouillon tant que tu ne le remplaces pas. Avec la solution le défi vaut 5 points.
+381|Voir
+382|Solution : {}
+384|Programmes
+385|Envoyer à la machine
+386|Boîte à outils
+388|Lignes insérées
+389|Nouveau
+390|Ouvrir un fichier
+394|{} lignes
+395|Dupliquer {}
+396|{} copie
+397|Supprimer {}
+398|Supprimer « {} » ?
+399|Le programme est effacé du téléphone.
+400|Supprimer
+401|Fichier trop grand
+402|Brut et programme
+404|Diamètre du brut
+405|Trou dans le brut
+406|Porte-à-faux
+407|Matière à dresser
+408|Outils sur la tourelle
+409|C'est fait
+414|Cycles
+415|Contrôler
+416|{} min {} s
+419|{} moins
+420|{} plus
+422|Étoiles : {}
+424|Contrôle
+425|Cotes justes, mais le programme a des erreurs
+426|{} cotes hors tolérance
+427|Pièce bonne
+428|Corrige et réessaie : la matière virtuelle est gratuite
+429|Pour la deuxième étoile : aucun avertissement dans le programme.
+430|Pour la troisième étoile : durée {}, objectif {}.
+433|Cote
+434|Mesuré
+436|Profil complet
+437|max {}
+438|manque
+439|Le point le plus éloigné du profil est à Z{}.
+440|Je corrige
+441|Autres défis
+442|Cycles guidés
+443|Choisis l'usinage, mets les cotes et les lignes s'écrivent toutes seules.
+447|Insérer
+448|Avec outil et vitesse
+449|Seulement les lignes du cycle
+451|Autres cycles
+452|Rien à changer
+453|Chercher et remplacer
+454|Numéros de bloc N
+455|Tout en majuscules
+456|Partager le programme
+457|Remplacer par
+458|Trouvés : {}
+459|Introuvable
+460|Ligne {}
+461|Trouver
+462|Tout remplacer
+463|Remplacés : {}
+464|P et Q des cycles et les GOTO suivent les nouveaux numéros.
+465|Renuméroter seulement les N présents
+466|Numéroter chaque ligne
+467|Enlever les numéros inutiles
+468|Chariotage extérieur
+469|Barre d'alésage
+470|Gorge
+471|Tronçonnage
+472|Filetage extérieur
+473|Filetage intérieur
+474|Foret hélicoïdal
+475|Foret à centrer
+476|Taraud
+477|Rayon de bec
+478|Angle de la plaquette
+479|Angle d'attaque
+480|Largeur de lame
+481|Diamètre
+482|Pas
+483|Trou minimum
+484|Mets les outils de ta machine : simulation et contrôle les utilisent.
+485|Tourelle par défaut
+486|Utiliser pour les nouveaux
+487|Les nouveaux programmes partent de cette tourelle
+488|Outil T{}
+489|Type
+490|Leçon
+491|Outil
+492|Mot
+493|Remède
+494|Défi
+495|Guide de la machine
+496|Cycle guidé
+497|Rien avec ces mots. Essaie avec un seul.
+498|Leçons, codes, tableaux, mots, problèmes et défis.
+500|Cherche : filetage, G76, vibration…
+504|Apprends à programmer le tour : des leçons courtes, un simulateur et un pupitre pour t'exercer sans rien casser.
+505|Par où commences-tu ?
+506|Je pars de zéro
+507|Première leçon : les axes du tour
+508|Je connais déjà un peu
+509|Choisis les leçons ou essaie un défi
+510|Je veux programmer
+511|Éditeur, cycles guidés et simulation
+512|Axe d'essai
+513|Axe avec deux outils
+514|Arrêt d'urgence enfoncé : tourne le bouton rouge
+515|Il y a une alarme : lis-la et appuie sur RESET
+516|ALARMES
+517|D'abord, fais la prise d'origine (REF)
+518|Écris une ligne
+519|CYCLE START fonctionne en MEM et en MDI
+520|Programme terminé
+521|Arrêt M00 : appuie sur CYCLE START pour continuer
+522|Arrêt M01 : appuie sur CYCLE START pour continuer
+523|Le programme tourne : appuie d'abord sur FEED HOLD
+524|Choc contre les mors
+525|Regarde toujours Z avant de descendre en X.
+526|Outil contre la pièce à l'arrêt
+527|Lance la broche avant de toucher la pièce.
+528|Passe manuelle trop profonde
+529|À la manivelle on enlève peu à la fois : 1 ou 2 mm.
+530|Écris X ou Z avec la valeur, par exemple Z0. ou X48.62
+531|T{} est en place : MESURE vaut pour l'outil en position
+532|{} de l'outil {} réglé
+533|Le diamètre écrit ne correspond pas à la position de l'outil. Mesure encore sans bouger X.
+534|Écris X ou Z avec la valeur, par exemple X-0.06
+535|L'usure est une correction fine : 1 mm au maximum
+536|{} saisi
+537|Ne jamais mesurer broche en marche : appuie sur RESET
+538|Pied à coulisse
+539|Diamètres mesurés, de la face vers la broche.
+541|de Z{} à Z{}
+542|Arrête d'abord le programme
+543|Pièce neuve dans les mors
+544|Il n'y a pas de changement d'outil dans ce programme
+545|Repartir de…
+546|On repart toujours de la ligne T : la machine relit outil, correcteur, vitesse et avance.
+551|C'est fait. Maintenant tu sais le faire aussi sur la vraie machine.
+552|Autres guides
+553|Retour aux leçons
+554|Guides pas à pas
+555|Machine libre
+556|Vue de la machine
+558|Vue 3D
+561|Ce téléphone ne peut pas afficher la 3D
+562|Pièce neuve
+564|Écran de la commande
+567|Mode
+570|POSITION
+571|PROGRAMME
+572|USURE
+573|GÉOMÉTRIE
+574|MESSAGES
+575|PRÊT
+576|MACHINE
+577|DISTANCE RESTANTE
+579|URGENCE
+580|Tourne le bouton rouge pour déverrouiller.
+581|Aucune alarme.
+587|Broche en marche
+588|Lancer la broche
+589|Arrosage en marche
+590|Arrosage
+591|Géométrie
+592|Usure
+594|BLOC À BLOC
+595|STOP OPT.
+596|SAUT DE BLOC
+598|AVANCE
+599|RAPIDE
+600|Vitesse du temps
+603|Déplace {}
+608|Vitesse JOG
+609|Lent
+610|Moyen
+611|Rapide
+612|Axe
+615|D'abord X : ainsi l'outil sort de la pièce
+616|à zéro
+617|à faire
+618|D'abord X, puis Z : tu sors de la pièce et tu t'éloignes.
+619|Modifier dans l'éditeur
+620|Charger en mémoire
+621|Charger un autre programme
+629|Déverrouiller l'urgence
+630|Urgence
+632|Manivelle
+634|Guides
+638|Ma pièce
+639|Cylindre
+640|Cône
+641|Arc
+642|Gorge
+643|Axe épaulé
+644|Vis avec gorge
+645|Bout sphérique
+646|Portée de roulement
+647|Arbre complet
+648|Raccord alésé
+651|Pièce finie en 3D
+653|Tronçons de la pièce
+655|Créer le programme
+656|gorge
+659|Ajouter
+661|Ajouter un tronçon
+663|Un diamètre sur une longueur
+664|D'un diamètre à un autre
+665|Rayon convexe ou concave
+666|Dégagement pour filetage ou circlips
+667|Filetage
+668|Cylindre fileté avec chanfrein
+670|Ajoute le premier tronçon.
+671|Ø fond
+672|Ø côté face
+673|Ø côté broche
+674|Longueur
+675|Rayon
+676|Forme
+677|Convexe
+678|Concave
+679|Arête au début
+680|Vive
+681|Chanfrein
+682|Chanfrein × 45°
+683|Rayon d'arête
+684|Congé intérieur
+685|Tronçon {} · {}
+686|Déplacer vers la face
+687|Déplacer vers la broche
+688|Supprimer le tronçon
+689|Il faut au moins un tronçon
+690|Pièce
+692|Longueur
+693|Matière
+694|Brut Ø
+695|À dresser
+696|Trou
+697|Trou au centre
+698|Foret Ø
+699|Profondeur
+700|Alésage, depuis la face
+701|Ajouter un diamètre intérieur
+702|Fin d'usinage
+703|Tronçonner de la barre
+704|Pièce et brut
+705|{} (à moi)
+706|Partir d'un modèle
+707|Pièce au hasard
+709|Annuler la dernière modification
+710|Modèles
+713|Je le programme moi-même
+714|Vitesse et avance
+715|Vc, tr/min, mm/min
+716|Rugosité
+717|Ra selon F et rayon de bec
+718|Cônes et angles
+719|Angle, diamètres, longueur
+720|Chanfreins et rayons
+721|Points avec et sans rayon de bec
+722|Temps et puissance
+723|Minutes, kW, copeaux
+724|Poids de la pièce
+725|Barre, tube, matière
+726|Filetages
+727|Métrique, gaz, UNC, ligne G76
+728|Tolérances ISO
+729|H7, g6, k6 et autres
+730|Codes G et M
+731|Expliqués avec exemple
+732|Matières et vitesses
+733|Vc de départ
+734|Plaquettes
+735|Lire le code, les usures
+736|Problèmes et remèdes
+737|Vibration, copeau, conicité
+738|Cônes Morse
+739|De CM0 à CM6
+740|Glossaire
+741|Les mots de l'atelier
+744|Vérifie les valeurs
+749|Usinage
+750|Ébauche
+751|Finition
+752|Perçage HSS
+753|Filetage
+754|Avance
+755|mm/tr
+756|Vitesse maximum
+757|tr/min
+758|Vitesse de rotation
+759|Vitesse de coupe
+762|Vc réelle à la limite
+763|Dans le programme
+764|Ra demandée
+765|=
+766|Ra théorique
+767|Rz théorique
+768|F maximum pour Ra {}
+769|En pratique
+770|un peu moins bien
+771|vibration, usure
+772|Grand diamètre
+773|Petit diamètre
+774|Angle par côté
+775|Angle total
+776|Conicité
+777|En degrés et minutes
+778|Longueur de la pente
+779|Chanfrein 45°
+780|Rayon convexe
+781|Congé concave
+782|Diamètre d'arrivée
+783|Chanfrein ou rayon
+784|Z de l'arête
+785|Congé trop petit
+786|utilise une plaquette de rayon plus petit
+787|Avec G42, de
+788|Sans G42, de
+789|Longueur à usiner
+790|Passes
+791|Temps de coupe
+792|Puissance à la broche
+793|Effort de coupe
+794|Copeaux
+795|=
+796|Diamètre extérieur
+797|Diamètre intérieur
+798|Pièces
+799|Poids d'une pièce
+800|Poids total
+801|Barre au mètre
+803|Famille
+804|Avant-trou
+805|Noyau Ø
+807|Touche un filetage pour la ligne G76.
+808|Angle
+809|Hauteur du filet de la vis : {} mm. Fond : Ø{}.
+810|Filetage conique : dans le cycle il faut aussi R avec la conicité. Vois le manuel de la machine.
+811|Il faut un outil au profil de ce filetage.
+812|Cherche : M12, 1/2
+815|Ajustement
+816|Jeu
+817|Serrage
+818|Incertain
+819|de {} à {} µm
+820|Alésage {}  ({} / {} µm)
+821|Arbre {}  ({} / {} µm)
+822|Cote à programmer, alésage
+823|Cote à programmer, arbre
+824|Arbre
+828|Fonctions M
+829|Aucun code avec ce nom.
+830|Cherche : gorge, G71, filetage
+831|Valeurs de départ pour plaquettes carbure revêtu, avec arrosage et prise rigide. La boîte de la plaquette a toujours raison.
+832|Vc éb.
+833|Vc fin.
+834|=
+836|Avances typiques
+837|F mm/tr
+838|Gorges et tronçonnage
+839|largeur de lame
+840|Perçage Ø5 – Ø12
+841|Perçage Ø13 – Ø25
+842|Alésage
+843|Écris le code complet, par exemple CNMG 120408 ou DCMT 11T304.
+846|Code de la plaquette
+854|Formes
+855|Comment elles s'usent
+856|Remède :
+857|Ø base
+858|Pour le cône métrique 1:20 l'angle est 1,4321°. L'angle par côté est celui à régler sur le chariot ou à utiliser dans le cône avec X et Z.
+860|Cherche un mot
+864|Calculs
+865|Tableaux
+866|Simulation de l'usinage
+867|Vue 3D de la pièce
+872|Avancement de la simulation
+873|Lancer
+874|Vitesse
+875|Coupe
+877|Retour au début
+878|Ligne suivante
+879|Ligne {}. {}
+880|Pause
+881|Ébauche 80°
+882|Finition 35°
+883|Gorge 3 mm
+884|Filetage extérieur 60°
+885|Foret Ø20
+886|Barre d'alésage 80°
+887|Filetage intérieur 60°
+888|Lame à tronçonner 3 mm
+889|Foret Ø8,5
+890|Taraud M10
+891|Finition 55°
+892|Variable # non valable
+893|La variable #{} est vide
+894|Donne-lui une valeur avant de l'utiliser, par exemple #{}=10.
+895|Il manque le crochet ]
+897|Caractère inattendu « {} »
+898|Il manque un nombre
+899|Division par zéro
+902|Virgule à la place du point
+903|Les décimales s'écrivent avec un point : X50.5
+904|Après la virgule il faut C (chanfrein) ou R (rayon)
+905|Chaque valeur veut sa lettre : X30. Z-20.
+906|Il manque le nombre après la lettre {}
+907|Si tu as écrit la lettre O au lieu de zéro, corrige-la.
+908|Arc avec R : le point final est le même que le départ
+909|Arc impossible : le rayon {} est trop petit pour relier les deux points
+910|Les points sont à {} mm : il faut un rayon d'au moins {}.
+911|Le foret arrive dans la broche
+912|Z{} est au-delà des mors : la pièce dépasse de {} mm.
+913|Coupe broche arrêtée
+914|Avant d'avancer il faut M03 (ou M04) avec la vitesse S.
+915|Il manque l'avance F
+916|Après G01, G02 et G03 la machine doit savoir à quelle vitesse avancer : par exemple F0.2.
+917|Aucun outil appelé
+918|Avant de couper il faut T0101 (outil 1, correcteur 1).
+919|Perçage avec G96 : au centre la vitesse part au maximum
+920|Pour forets et tarauds on utilise la vitesse fixe : G97 S800 M03.
+921|Avance F{} trop forte pour le rayon de bec {}
+922|Règle pratique : F au plus la moitié du rayon de bec, ici environ F{}.
+923|Avance très forte : F{} mm/tr
+924|Avec G99, F est en millimètres par tour. Voulais-tu G98 (mm/min) ?
+925|Broche à l'envers (M04)
+926|Forets et tarauds à droite ne coupent qu'avec M03.
+927|Les outils de cette tourelle coupent avec M03. M04 ne sert qu'avec des plaquettes montées à l'envers.
+928|Chanfrein ou congé automatique seulement entre deux droites de suite
+929|Le chanfrein ou congé automatique veut deux droites non alignées
+930|Chanfrein ou congé plus long que le trait
+931|Réduis la valeur après ,C ou ,R.
+932|Je ne trouve pas les lignes N{} et N{} du profil
+933|Les numéros P et Q du cycle doivent être ceux des N qui ouvrent et ferment le profil.
+934|N{} est écrit deux fois dans le programme
+935|Le cycle prend la première ligne N{} : change le numéro de l'autre (ligne {}).
+936|Le profil finit avant de commencer
+937|P est la première ligne du profil, Q la dernière.
+938|Le profil entre N{} et N{} est vide
+939|G{} : il manque la profondeur de passe
+940|Première ligne : G71 U2. R1.
+941|Première ligne : G72 W1.5 R0.5
+942|G{} : il manque la première ligne avec la profondeur de passe
+943|Avant cette ligne écris G71 U2. R1.
+944|Avant cette ligne écris G72 W1.5 R0.5
+945|Usinage intérieur avec surépaisseur positive
+946|Dans les alésages la surépaisseur en X est négative (U-0.4), sinon l'ébauche mange la finition.
+947|Usinage extérieur avec surépaisseur négative
+948|À l'extérieur la surépaisseur en X est positive : U0.5.
+949|G71 : la première ligne du profil ne doit bouger que X
+950|Écris seulement X dans la ligne N{}, Z vient après.
+951|G72 : la première ligne du profil ne doit bouger que Z
+952|Écris seulement Z dans la ligne N{}.
+953|Le profil revient en arrière en X : G71 ne peut pas l'ébaucher
+954|Le G71 simple veut des diamètres toujours croissants (dehors) ou décroissants (dedans). Gorges et dégagements se font après, avec un autre outil.
+955|G73 : il manque la première ligne (G73 U W R)
+956|G70 veut P et Q
+957|G70 P10 Q20 finit le profil entre N10 et N20.
+958|{} : {} s'écrit en microns, sans point
+959|{} s'écrit {}{}.
+960|G{} : il manque le pas P pour casser le copeau
+961|G{} : il manque le pas Q pour casser le copeau
+962|Sans lui l'outil descend d'un seul coup.
+963|Filetage avec G96 : la vitesse change d'une passe à l'autre
+964|Pour fileter il faut G97, vitesse fixe.
+965|Il manque le pas du filetage
+966|Dans les cycles de filetage F est le pas : F1.5.
+967|Filetage trop court : la sortie fait {} mm et le trait seulement {}
+968|Pars plus loin de la pièce ou allonge Z.
+969|G76 : il manque P dans la première ligne
+970|G76 P021060 Q100 R0.05 : 02 passes de finition, 10 sortie, 60 degrés.
+971|G76 : il manque la première ligne
+972|G76 veut deux lignes : la première avec P Q R, la seconde avec X Z P Q F.
+973|G76 : il manque P, la hauteur du filet
+974|P en microns : pour un pas de 1,5 c'est environ P920.
+975|G76 : il manque Q, la première passe
+976|Q en microns : par exemple Q300.
+977|G76 : il manque F, le pas du filetage
+978|Même axe écrit deux fois (X avec U, ou Z avec W)
+979|X et Z sont absolus, U et W incrémentaux : un seul par axe.
+980|G{} : il manque la profondeur Z
+981|Le foret n'est pas au centre
+982|Pour percer au tour le foret va à X0.
+983|Inversion de la broche
+984|Taraudage : F{} ne correspond pas au pas du taraud ({})
+985|En G99 F doit être égal au pas, sinon le taraud casse.
+986|En G98 F est pas × tours : ici F{}.
+987|G84 veut un taraud
+988|Appelle l'outil taraud.
+989|Attente {} s
+990|Après #{} il faut le signe =
+991|Expression pas claire après #{}
+992|Après IF[...] il faut GOTO ou THEN
+993|Après WHILE[...] il faut DO1
+994|La lettre {} est deux fois dans la même ligne
+995|G{} n'existe pas sur ce tour
+996|Regarde le tableau des codes G.
+997|M{} dépend de la machine : ici il ne fait rien
+999|{} est écrit sans point
+1000|Sur beaucoup de machines {}{} sans point veut dire {} mm. Écris toujours {}{}.
+1001|G20 met la machine en pouces
+1002|Lathely travaille en millimètres : utilise G21.
+1003|T{} : cet outil n'est pas sur la tourelle
+1004|Changement d'outil trop près de la pièce
+1005|La tourelle tourne et peut heurter. Éloigne-toi d'abord : G00 X200. Z100. ou G28 U0 W0.
+1006|Outil T{} · {}
+1007|T{} : il manque le correcteur
+1008|Écris T{}{} : deux premiers chiffres l'outil, deux derniers le correcteur.
+1009|Outil {} avec correcteur {}
+1010|C'est possible, mais d'habitude on prend le même numéro pour ne pas se tromper.
+1011|Vitesse maximum {}
+1012|G50 avec X et Z décale le zéro : c'est une vieille méthode
+1013|Aujourd'hui on utilise G54.
+1014|G96 sans S
+1015|En G96 S est la vitesse de coupe en m/min.
+1016|G97 sans S
+1017|En passant à la vitesse fixe dis toujours combien : G97 S800.
+1018|S{} dépasse la vitesse de cette machine
+1019|La broche s'arrête à {} tr/min.
+1020|Broche en marche sans vitesse S
+1021|Écris par exemple G97 S1000 M03.
+1022|Broche en marche
+1023|G96 sans limite de vitesse
+1024|Près du centre la vitesse monte au maximum. Mets d'abord G50 S2500 : c'est une règle de sécurité.
+1025|Arrosage en marche
+1026|Deux mouvements dans la même ligne : G{} et G{}
+1027|Un cycle ne peut pas être dans le profil
+1028|G04 sans temps
+1029|G04 X1. attend une seconde ; G04 P1000 est pareil en millisecondes.
+1030|Pause de {} secondes
+1031|G04 X et G04 U sont en secondes : G04 X0.5 fait une demi-seconde.
+1032|G28 sans axes
+1033|G28 U0 W0 envoie X et Z au zéro machine.
+1034|Arc faux : avec I et K le point final n'est pas sur le cercle (écart {} mm)
+1035|I et K vont du point de départ au centre : I est en rayon, pas en diamètre.
+1036|Arc sans rayon
+1037|G02 et G03 veulent R (rayon) ou I et K (centre).
+1038|G32 veut F, le pas
+1039|G92 : il manque Z, la fin du filetage
+1040|G{} veut X et Z
+1041|G{} sans coordonnées
+1042|Arrosage arrêté
+1043|Broche arrêtée
+1044|Arrêt programme M00
+1045|Arrêt optionnel M01
+1046|Fin du programme
+1047|Le programme ne finit jamais
+1048|Vérifie les boucles WHILE, les GOTO et les répétitions.
+1049|GOTO {} : il n'y a pas de ligne N{}
+1050|Il manque END{}
+1051|END{} sans WHILE
+1052|Je ne trouve pas le sous-programme O{}
+1053|Écris-le sous M30, en commençant par O{} et en finissant par M99.
+1054|Trop de sous-programmes imbriqués
+1055|M99 dans le programme principal : il recommence
+1056|On l'utilise avec un embarreur. Ici on s'arrête après une pièce.
+1057|M99 P{} : il n'y a pas de ligne N{}
+1058|Chanfrein ou congé automatique sans le trait suivant
+1059|Il manque M30 à la fin
+1060|M30 ferme le programme, arrête tout et revient au début.
+1061|Compensation à l'envers : G{}
+1062|À l'extérieur, vers la broche, il faut G42.
+1063|À l'extérieur, vers la broche, il faut G41.
+1064|À l'extérieur, vers la face, il faut G42.
+1065|À l'extérieur, vers la face, il faut G41.
+1066|Dans les alésages, vers la broche, il faut G42.
+1067|Dans les alésages, vers la broche, il faut G41.
+1068|Dans les alésages, vers la face, il faut G42.
+1069|Dans les alésages, vers la face, il faut G41.
+1074|Congé R{} plus petit que le rayon de bec {}
+1075|Avec la compensation active l'outil n'entre pas : utilise une plaquette de rayon plus petit.
+1076|Trait plus court que le rayon de bec : avec G41 l'outil coupe trop
+1077|Trait plus court que le rayon de bec : avec G42 l'outil coupe trop
+1078|Il faut une plaquette de rayon plus petit.
+1079|Z est trop près de la broche : la pièce dépasse de {} mm.
+1080|La barre d'alésage n'entre pas dans le trou
+1081|Le corps veut un trou d'au moins Ø{} : perce plus grand d'abord.
+1082|Le foret travaille hors du centre
+1083|Au tour forets et tarauds restent à X0. : ici le foret casse.
+1084|Choc : rapide G00 dans la matière
+1085|Avec G00 on se déplace seulement dans l'air. Pour couper utilise G01 avec F.
+1086|Coupe broche arrêtée
+1087|Lance d'abord la broche : G97 S1000 M03.
+1088|Passe trop profonde : {} mm
+1089|Cette plaquette supporte environ 2,5 mm de profondeur. Divise en plusieurs passes.
+1090|Cette plaquette supporte environ 5 mm de profondeur. Divise en plusieurs passes.
+1091|Un tronçon a une longueur nulle
+1092|Il manque un diamètre
+1093|Le diamètre descend vers la broche (tronçon {}) : utilise une gorge, ou retourne la pièce
+1094|Le cylindre veut un diamètre plus grand que zéro
+1095|Chanfrein ou rayon plus grand que l'épaulement (tronçon {})
+1096|Chanfrein et congé plus longs que le tronçon {}
+1097|Le congé intérieur du tronçon {} est plus grand que l'épaulement
+1098|Le cône se resserre vers la broche : retourne la pièce
+1099|L'arc se resserre vers la broche
+1100|Rayon trop petit dans l'arc : au moins {}
+1101|L'arc sort de la forme (creux) : augmente le rayon
+1102|Le fond de la gorge doit être plus petit que les diamètres voisins
+1103|La pièce est vide : ajoute un tronçon
+1104|Pièce trop grande : au maximum Ø400 et 380 mm de long
+1105|La pièce (Ø{}) ne tient pas dans le brut Ø{}
+1106|Le brut dépasse trop peu : il faut au moins {} mm
+1107|L'alésage Ø{} doit être plus grand que le trou Ø{}
+1108|Les diamètres intérieurs doivent descendre vers le fond
+1109|L'alésage est plus profond que le trou
+1110|Le trou est trop grand pour le premier diamètre
+1111|Face Z0
+1112|Fond de gorge Ø{}
+1113|Cône à Z{}
+1114|Arc R{} à Z{}
+1115|Chanfrein {}×45° (tronçon {})
+1116|Rayon R{} (tronçon {})
+1117|Congé R{} (tronçon {})
+1118|Longueur {}
+1119|Trou Ø{}
+1120|Profondeur du trou
+1121|Intérieur Ø{}
+1122|Trou non prévu
+1123|Filetage M{}×{}
+1124|Filetage intérieur M{}
+1125|Pièce tronçonnée à {}
+1126|Acier C45
+1127|Acier allié trempé revenu
+1128|Acier inoxydable
+1129|Fonte
+1130|Aluminium
+1131|Laiton
+1134|Foret Ø{}
+1136|Taraud M{}
+1140|Gorges {} mm
+1143|{} gorge
+1144|trou Ø{}×{}
+1145|Intérieur : {}
+1150|Axe lisse
+1151|Dresse à Z0 et amène le diamètre à 46 sur 30 mm.
+1152|Approche en G00, puis usine en G01.
+1153|Dresse jusqu'à X-1.6 : ainsi le rayon de bec ne laisse pas de téton au centre.
+1154|Pour le diamètre : G00 X46. Z2. puis G01 Z-30. F0.2
+1156|Deux épaulements
+1157|Deux diamètres et un épaulement. Attention à la profondeur de passe : 5 mm maximum.
+1158|De Ø50 à Ø40 il y a 5 mm de profondeur : fais deux passes.
+1159|D'abord le grand diamètre sur toute la longueur, puis le petit.
+1160|Chanfreins propres
+1161|Comme avant, avec un chanfrein 2×45° au début.
+1162|Le chanfrein enlève 2 mm par côté : pars de Ø26 (30 − 4) à Z0.
+1163|Arrive à X30. Z-2. en ligne droite.
+1164|Sans G42 le chanfrein sort trop petit : essaie et regarde le contrôle.
+1165|Premier G71
+1166|Trois épaulements : ici le cycle G71 économise beaucoup de lignes.
+1167|G71 U2. R1. puis G71 P10 Q20 U0.5 W0.1 F0.25
+1168|Entre N10 et N20 décris seulement le profil fini.
+1169|Finis avec T0202 et G70 P10 Q20.
+1170|Pointe conique
+1171|Un cône de Ø16 à Ø30 : la compensation G42 est obligatoire pour la bonne cote.
+1172|Sur le cône le rayon de bec déplace le point de coupe : utilise G42.
+1173|G01 X30. Z-25. fait le cône en un seul mouvement.
+1174|Rayons
+1175|Rayon extérieur R3 et congé intérieur R4 : G03 et G02.
+1176|Vers la broche, l'arête extérieure arrondie est G03.
+1177|Le congé intérieur est G02.
+1178|Le congé finit à Ø30 + 2×4 = Ø38.
+1179|Demi-sphère Ø30 : on part du centre.
+1180|La sphère part de X0 Z0 et finit à X30. Z-15.
+1181|Le profil commence par N10 G00 G42 X0.
+1184|Gorge de dégagement
+1185|Après la finition, une gorge de 4 mm avec un outil de 3.
+1186|L'outil T3 fait 3 mm de large : la cote Z est son flanc gauche.
+1187|Première passe à Z-28 (−25 −3), seconde à Z-29.
+1188|Tu peux utiliser G75 avec Q en microns.
+1189|Vis M20
+1190|Filetage M20×2,5 avec gorge de dégagement. C'est la pièce classique de l'examen.
+1191|Hauteur du filet : 0,6134 × 2,5 = 1,534 mm. Fond : 20 − 3,067 = Ø16,933.
+1192|G97, vitesse fixe : ne jamais fileter en G96.
+1193|G76 P021060 Q100 R0.03 puis G76 X16.933 Z-27. P1534 Q350 F2.5
+1194|Bague percée
+1195|Centre et trou Ø20 profond de 35, puis l'extérieur.
+1196|T12 centre, T5 est le foret Ø20.
+1197|Le foret a un cône : pour 35 mm utiles descends encore de 6 mm.
+1198|G83 Z-41. Q8000 F0.18 casse le copeau.
+1199|Trou, puis alésage Ø32 et Ø26 avec G71 intérieur.
+1200|À l'intérieur la surépaisseur en X est négative : U-0.4.
+1201|On part d'un diamètre plus petit que le trou : X19. Z2.
+1202|Dedans on utilise G41.
+1203|Bouchon de barre
+1204|Usine et tronçonne : la pièce finie tombe à 20 mm.
+1205|La lame T8 fait 3 mm de large et la cote est son flanc gauche : Z-23.
+1206|Limite la vitesse : G50 S1500 avant de tronçonner.
+1208|Filetage, cône, congé et gorge : tout dans un programme.
+1209|Ordre : dressage, ébauche, finition, gorge, filetage.
+1210|La gorge de dégagement vient avant le filetage.
+1212|Raccord hydraulique
+1213|Extérieur fileté et trou étagé. Niveau maître.
+1214|Fais toutes les ébauches avant les finitions.
+1215|La barre T6 veut un trou d'au moins Ø16.
+1217|Premières pièces
+1218|Profils
+1219|Vrai atelier
+1220|Maître
+1221|Le rapide
+1222|G00 est le rapide : il entre dans la matière à 12 mètres par minute. Pour couper il faut G01 avec F.
+1223|Sans frein
+1224|G50 S2500  (ligne avant)
+1225|G96 fait monter la vitesse quand X descend : au centre elle va au maximum. Avant G96 il faut G50 avec la limite.
+1226|Le signe
+1227|La pièce est du côté des moins : Z30. va dans l'air, loin de la broche.
+1228|Le correcteur
+1229|Outil 2 avec les mesures de l'outil 1 : la pointe n'est pas où la machine croit. Résultat : pièce fausse ou choc.
+1230|Convexe ou concave
+1231|L'arête extérieure arrondie est un arc antihoraire : G03. Avec G02 elle est creusée.
+1232|Filet qui danse
+1233|En G96 la vitesse change avec le diamètre et les passes ne tombent plus dans le même sillon. On filete en G97.
+1234|Microns
+1235|Dans G76, P et Q s'écrivent en microns, sans point : P1534.
+1236|Surépaisseur
+1237|Dans les alésages la surépaisseur est du côté des petits diamètres : U négatif.
+1238|Tourelle
+1239|La tourelle tourne à 2 mm de la pièce : les autres outils dépassent et heurtent. Avant de changer on s'éloigne.
+1240|Centre de l'arc
+1241|I et K vont du point de départ au centre : le centre est 5 mm vers la broche, donc K-5.
+1242|Vérifie les valeurs : une est nulle ou manque
+1244|Dressage
+1245|Nettoie la face et crée le Z0
+1246|Cote Z finale
+1247|Matière à enlever
+1248|Profondeur de passe
+1250|Trop de passes : augmente la profondeur
+1252|Chariotage
+1253|Un diamètre en plusieurs passes, avec G90
+1255|Diamètre de départ
+1256|Le diamètre final doit être plus petit que celui de départ
+1257|G90 reste actif jusqu'à G00 ou G01.
+1259|Ébauche et finition
+1260|Jusqu'à trois diamètres avec G71 et G70
+1261|Premier diamètre
+1262|Longueur du premier
+1263|Deuxième diamètre
+1264|Longueur du deuxième
+1265|Troisième diamètre (0 = non)
+1266|Longueur du troisième
+1267|Chanfrein sur les arêtes
+1268|Les diamètres doivent augmenter vers la broche
+1269|Un diamètre est plus grand que le brut
+1270|Le chanfrein est trop grand
+1271|Pour cônes, rayons et gorges utilise Dessiner : le programme s'écrit tout seul.
+1273|Un ou deux diamètres intérieurs avec G71 et G70
+1275|Trou déjà fait
+1276|Diamètre à la face
+1277|Profondeur du premier
+1278|Deuxième diamètre (0 = non)
+1279|La barre T6 veut un trou d'au moins 16 mm
+1280|Le diamètre doit être plus grand que le trou
+1281|Le deuxième diamètre est entre le trou et le premier
+1282|Le trou doit être plus profond que la dernière cote Z.
+1283|Étroite avec G01, large avec G75
+1284|Fond de la gorge
+1285|Distance du flanc côté face
+1286|Largeur
+1287|Le fond doit être plus petit que le diamètre extérieur
+1288|La gorge est plus étroite que la lame
+1289|La cote Z est le flanc gauche de la lame, celui côté broche.
+1291|Perçage
+1292|Centrage et foret avec G83
+1293|Diamètre du foret
+1294|Profondeur utile
+1295|Chaque débourrage
+1296|Z comprend le cône du foret : {} mm de plus.
+1298|Taraudage
+1299|Petit filetage intérieur avec G84
+1301|Diamètre du filetage
+1302|Le pas est trop grand pour ce diamètre
+1303|Avant-trou Ø{}, plus profond que le filetage.
+1305|Filetage G76
+1306|Vis ou écrou en plusieurs passes
+1307|Extérieur
+1308|Intérieur
+1309|Finit dans une gorge
+1310|Passes de finition
+1311|Les passes de finition vont de 1 à 9
+1312|L'outil intérieur veut un trou d'au moins 16 mm : pour des diamètres plus petits utilise le taraud
+1313|Le filetage est trop court
+1314|D'abord le trou à Ø{}.
+1315|D'abord le diamètre fini à Ø{}, avec le chanfrein.
+1317|Détache la pièce de la barre
+1318|Diamètre de la barre
+1319|Longueur de la pièce
+1321|Près du centre F est divisée par deux : la pièce se détache sans s'arracher.
+1327|Coordonnées
+1328|Points, Z en chaîne, U et W
+1330|Touche le point X{} Z{}
+1331|Diamètre {}, {} mm à l'intérieur depuis la face.
+1332|Diamètre {}, sur la face.
+1334|Cotes en chaîne depuis la face : {}, {} et {} mm. À quel Z finit le troisième tronçon ?
+1335|{} + {} + {} = {}, avec un moins car on va vers la broche.
+1336|Tu es à X{}. Z{}. et tu écris G01 W{}. À quel Z arrives-tu ?
+1337|{} {} = {}. W s'ajoute à la position.
+1338|Tu es à X{}. et tu écris G01 U{}. À quel X arrives-tu ?
+1339|U est au diamètre : {} + {} = {}.
+1340|Tu es à X{}. Z{}. Reprends l'usinage : va en G01 à Z{}. avec l'incrémental W.
+1341|De Z{} à Z{} il y a {} mm : W{}
+1343|Diamètres et passes
+1344|Profondeur au rayon, nombre de passes
+1345|Tu passes de X{}. à X{} Quelle est la profondeur de passe ?
+1346|({} − {}) ÷ 2 = {} mm par côté.
+1347|Tu es à X{}. Tu veux une passe de {} mm par côté. Quel X écris-tu ?
+1348|Le diamètre descend du double : {} − {}.
+1349|De Ø{} à Ø{} avec des passes de {} mm par côté. Combien de passes ?
+1350|À enlever : {} mm par côté, divisés par {}.
+1351|G71 laisse U{} de surépaisseur. Combien de matière reste par côté pour la finition ?
+1352|U est au diamètre : par côté c'est la moitié.
+1353|Tu es à X{}. Quelle ligne descend de {} mm par côté ?
+1354|U est incrémental au diamètre : {} mm par côté font {}.
+1356|Vc, G96, mm par minute, temps
+1357|Vc {} m/min, diamètre {}. Combien de tr/min ?
+1358|1000 × {} ÷ (3,14 × {}) = {}. Arrondi, ça va aussi.
+1359|La broche tourne à {} tr/min et le diamètre est {}. Quelle est la vitesse de coupe ?
+1360|F{} en G99 à {} tr/min. À combien de mm par minute avance-t-il ?
+1361|Passe de {} mm avec F{} à {} tr/min. Combien de secondes dure-t-elle ?
+1362|{} ÷ ({} × {}) = {} minutes, soit {} secondes.
+1363|En G96 S{} le diamètre est divisé par deux. Que fait la vitesse de rotation ?
+1364|Elle double
+1365|Elle est divisée par deux
+1366|Elle reste égale
+1367|Elle va à {}
+1368|La vitesse de coupe reste à {} m/min : avec la moitié du diamètre il faut deux fois plus de tours, jusqu'à la limite de G50.
+1370|Chanfreins, cônes et rayons
+1371|Points de départ et d'arrivée
+1372|Chanfrein {}×45° sur Ø{}. De quel X part-il sur la face ?
+1373|Tu es à X{} Z{} Fais le chanfrein {}×45° jusqu'à Ø{} (F déjà active).
+1374|X arrive au diamètre, Z descend de {}.
+1375|Congé intérieur R{} au bout de Ø{}. À quel X finit-il ?
+1376|Il élargit de {} par côté : {} + {}.
+1377|Tu es à X{} Z0. Arrondis l'arête extérieure R{} jusqu'à Ø{}.
+1378|Arête extérieure, convexe, vers la broche : G03.
+1379|Cône de Ø{} à Ø{} long de {} mm. Combien de degrés par côté ?
+1380|Arctangente de {} ÷ {} = {}°.
+1381|Vers la broche, arête extérieure arrondie : quel code ?
+1382|Vers la broche, congé dans l'angle intérieur : quel code ?
+1383|Convexe : antihoraire, G03.
+1384|Concave : horaire, G02.
+1386|Hauteur, fond, avant-trou, G76
+1387|Quel foret utilises-tu avant de tarauder {} ?
+1388|Diamètre − pas : {} − {}. À l'atelier on arrondit au foret le plus proche.
+1389|Hauteur du filet de la vis {} ?
+1390|À quel X arrive la dernière passe de la vis {} ?
+1391|Dans G76, quel nombre écris-tu après P pour la hauteur de {} ?
+1392|0,6134 × {} = {} mm, écrit en microns et sans point.
+1393|Filetage {} avec G76 : quel F ?
+1394|En filetage F est le pas.
+1395|Filetage au pas de {} à {} tr/min. À combien de mm par minute court l'axe Z ?
+1396|{} × {} = {}. Voilà pourquoi il faut de la place pour accélérer.
+1398|Correcteurs et usure
+1399|Combien écrire et avec quel signe
+1400|Tu voulais Ø{} et tu mesures Ø{}. Qu'ajoutes-tu dans l'usure X ?
+1401|Voulu − mesuré : {} − {} = {}.
+1402|Alésage : tu voulais Ø{} et tu mesures Ø{}. Qu'ajoutes-tu dans l'usure X de la barre ?
+1403|Même règle à l'intérieur : voulu − mesuré = {}. Avec X négatif le trou se resserre.
+1404|Dans l'usure X il y a déjà {}. La pièce est trop grande de {}. Quelle valeur faut-il obtenir ?
+1405|{} − {} = {}. La correction s'ajoute à celle qui existe.
+1406|L'épaulement devait être à {} mm de la face, tu mesures {}. Qu'ajoutes-tu dans l'usure Z ?
+1407|Il est trop loin, donc trop vers la broche : Z doit bouger de {} en plus.
+1408|Il est trop près de la face : Z doit bouger de {} en moins.
+1410|Instruments de mesure
+1411|Lire pied à coulisse et micromètre
+1412|Que mesure le pied à coulisse ?
+1413|Entiers {}, puis le trait qui coïncide : {}.
+1414|Que mesure le micromètre ?
+1415|Sur le fourreau {}, sur le tambour {} : total {}.
+1416|Le comparateur bouge en tout de {} sur un tour. De combien la pièce est-elle excentrée ?
+1417|La moitié de l'écart total.
+1419|Tolérances
+1420|Limites, cote à programmer, pièce bonne
+1421|Cote Ø{} ±{}. Tu mesures {}. La pièce est...
+1422|bonne
+1423|hors tolérance
+1424|à mesurer en Z
+1425|C'est bon de {} à {}.
+1426|Ø{} avec {} / {}. Quel X programmes-tu ?
+1427|Le milieu entre {} et {}.
+1428|{} Ø{} avec {} / {} microns. Combien vaut le maximum ?
+1429|{} Ø{} avec {} / {} microns. Combien vaut le minimum ?
+1432|{} − {} = {}. Un micron est un millième.
+1433|{} + {} = {}. Un micron est un millième.
+1435|Ø30 {} : est-ce un alésage ou un arbre ?
+1436|Un alésage
+1437|Un arbre
+1438|Un filetage
+1439|Majuscule alésage, minuscule arbre.
+1441|Lire le programme
+1442|Que fait cette ligne ?
+1443|Que fait {} ?
+1444|T0{}0{} : qu'est-ce que ça veut dire ?
+1445|Outil {}0{}
+1446|Outil {} sans correcteur
+1447|{} outils
+1448|Deux premiers chiffres la place, deux derniers les mesures.
+1449|Dans G75, que veut dire P{} ?
+1450|Coups de {} mm
+1451|Pause de {} secondes
+1452|Ligne N{}
+1453|Dans les cycles G74, G75 et G76, P et Q sont en microns.
+1454|G70 P{} Q{} : que fait-il ?
+1455|Il finit le profil entre N{} et N{}
+1456|Il ébauche {} passes
+1457|Il perce {} mm
+1458|Il s'arrête {} secondes
+1459|P et Q sont la première et la dernière ligne du profil.
+1460|Cône : X et Z ensemble en coupe
+1461|Cylindre : seulement Z en coupe
+1462|Face ou épaulement : seulement X en coupe
+1463|Déplacement rapide dans l'air
+1464|Regarde le code G et quels axes bougent.
+1466|Trouve l'erreur
+1467|Quelle ligne est dangereuse ou fausse ?
+1468|L'outil est devant la pièce. Quelle ligne le casse ?
+1469|G00 est le rapide : jamais dans la matière.
+1470|G00 X{}. Z2.   (brut Ø{})
+1471|Quelle ligne est bien écrite ?
+1472|Lettre, nombre, point. Le O n'est pas un zéro.
+1473|Que manque-t-il avant G96 S{} M03 ?
+1474|G50 avec la vitesse maximum
+1475|Au centre la vitesse monterait sans limite.
+1476|G71 dans un alésage : quelle seconde ligne est juste ?
+1477|Dedans la surépaisseur est du côté des petits diamètres : U négatif.
+1478|Filetage au pas {} : quelle seconde ligne de G76 est juste ?
+1479|P et Q en microns sans point, Z négatif, F égal au pas.
+1480|Tu es à X{}. Z-20. Quelle ligne donne une alarme ?
+1481|Le rayon est trop petit pour relier les deux points : {} mm par côté et {} en Z veulent un rayon d'au moins {}.
+1482|Quel appel d'outil est dangereux ?
+1483|Outil {} avec les mesures de l'outil {} : la pointe n'est pas où la machine croit.
+1484|Quelle cote peut amener l'outil presque au centre de la pièce ?
+1485|Sans point beaucoup de machines lisent des millièmes : X{} devient {} mm.
+1486|Tu es à X52. Z{}. et la ligne suivante est T0202. Que manque-t-il entre les deux ?
+1487|La tourelle tourne à {} mm de la pièce : d'abord on s'éloigne.
+1488|Tu vas fileter au pas de {}. Quelle ligne de broche est juste ?
+1489|Vitesse fixe : toutes les passes doivent tomber dans le même sillon.
+1490|vers toi
+1491|X50. → X46.  =  2 mm par côté
+1492|U et W : de combien tu bouges
+1493|sur beaucoup de machines
+1494|pointillé : dans l'air  ·  plein : il coupe
+1495|outil 1, correcteur 1
+1496|mille tours fixes
+1497|broche en avant
+1498|arrosage en marche
+1499|broche arrêtée
+1500|au-delà du centre : pas de téton
+1501|=
+1502|grand Ø : moins de tours
+1503|petit Ø : plus de tours
+1504|G50 : limite
+1505|grand X
+1506|plus de F = sillons plus hauts
+1507|F divisée par 2, rugosité par 4
+1508|80°, deux faces
+1509|rayon 0,8 mm
+1510|rayon de bec
+1511|pointe théorique
+1512|en trop
+1513|profil voulu
+1514|G42  dehors
+1515|G41  dedans
+1516|Regarde dans le sens de la flèche :
+1517|pièce à gauche = G42, à droite = G41
+1518|OFFSET / USURE
+1519|I0. K-5. : du départ au centre
+1520|écris l'arête, la machine fait le reste
+1521|tu écris le profil,
+1522|la machine fait les passes
+1523|passes vers le centre
+1524|profil depuis la broche
+1525|couches parallèles à la forme
+1526|cote Z
+1527|cône ≈ 0,3 × Ø
+1528|X0. toujours
+1529|hauteur = 0,6134 × pas
+1530|finitions, sortie, angle
+1531|passe minimum 0,1 mm
+1532|dernière passe
+1533|fond et fin du filetage
+1534|hauteur, première passe
+1535|le pas
+1536|chaque ligne une passe
+1537|ENTRE
+1538|se visse en entier
+1539|N'ENTRE PAS
+1540|2 tours maximum
+1541|pour sortir : d'abord X vers le centre, puis Z+
+1542|G84 : F = pas
+1543|X48.62  MESURE
+1544|BLOC
+1545|une ligne à la fois
+1546|RAPIDE 25%
+1547|tu as le temps d'arrêter
+1548|DIST. REST.
+1549|ça colle avec ce que tu vois ?
+1550|le doigt est déjà là
+1551|ALARME  ligne N120
+1552|ARC : LE POINT FINAL
+1553|N'EST PAS SUR LE CERCLE
+1554|mets 50 dans la variable 1
+1555|vaut X50.
+1556|vaut X46.
+1557|=
+1558|retourne à WHILE
+1559|100 ÷ (0,25 × 800) = 0,5 min
+1560|longueur ÷ (F × tours)
+1561|sous l'axe : coupe, on voit le trou
+1562|en chaîne
+1563|depuis le zéro
+1564|30,05 maximum
+1565|29,95 minimum
+1566|Ø30 ±0,05 : bon dans toute la bande
+1567|Alésage : majuscule
+1568|Arbre : minuscule
+1569|entre les deux bandes il y a toujours un peu de jeu
+1570|programme ici
+1571|même marge en haut et en bas
+1572|3,2 tournage normal
+1573|1,6 finition  ·  0,8 finition fine
+1574|quoi : battement
+1575|combien : 0,02
+1576|par rapport à : surface A
+1577|le cadre se lit de gauche à droite
+1578|tourne à la main et regarde l'aiguille
+1579|P : doit entrer
+1580|NP : ne doit pas
+1581|si NP entre aussi, le trou est trop grand
+1582|durs : trois lignes
+1583|doux : toute la surface
+1584|plus de 3 fois le diamètre : contre-pointe
+1585|sans elle la pièce plie
+1586|pointe sur l'axe
+1587|haute : elle frotte
+1588|basse : téton et écaillage
+1589|Face
+1590|Ébauche extérieure
+1591|Centre et trou
+1592|Ébauche intérieure
+1593|Finitions
+1594|Aciers
+1595|Inox
+1596|Fontes
+1597|Aluminium, laiton
+1598|Titane, superalliages
+1599|Trempés
+1600|en virgule : bien
+1601|tombe tout seul
+1602|en pelote : danger
+1603|plus de F ou plus de profondeur
+1604|réfractomètre : lecture × facteur
+1605|Oui
+2001|Va au point à la vitesse maximum. Seulement dans l'air, jamais dans la matière.
+2002|Mouvement
+2003|Usinage en ligne droite
+2004|Va au point en ligne droite à l'avance F. C'est le mouvement qui coupe.
+2005|Arc horaire
+2006|Arc dans le sens horaire, avec R (rayon) ou I et K (centre). Vers la broche il fait les congés intérieurs, concaves.
+2007|Arc antihoraire
+2008|Arc dans le sens antihoraire. Vers la broche il arrondit les arêtes extérieures, convexes.
+2009|Temporisation
+2010|Arrête les axes un certain temps : X ou U en secondes, P en millisecondes. Utile au fond des gorges.
+2011|Filetage, une passe
+2012|Mouvement au pas F lié à la rotation. Une ligne fait une seule passe.
+2013|Pouces
+2014|Mesures en pouces. En Europe presque jamais.
+2015|Millimètres
+2016|Mesures en millimètres. Se met au début.
+2017|Zéro machine
+2018|Envoie les axes au point de référence. Avec U0 W0 il y va tout droit.
+2019|Annule la compensation
+2020|Coupe G41 et G42. À mettre au début et après la finition.
+2021|Compensation à gauche
+2022|L'outil est à gauche du profil, en regardant dans le sens d'avance. Sert dans les alésages, vers la broche.
+2023|Compensation à droite
+2024|L'outil est à droite du profil. Sert à l'extérieur, vers la broche.
+2025|Limite de vitesse
+2026|Avec S il fixe la vitesse maximum. Obligatoire par sécurité avant G96.
+2027|Broche
+2028|Coordonnées machine
+2029|Les cotes de cette ligne partent du zéro machine, pas de la pièce.
+2030|Zéro pièce
+2031|Choisit l'origine de la pièce. Il y en a six : de G54 à G59.
+2032|Suit le profil de P à Q sans surépaisseur, avec les F écrits dans le profil.
+2033|Ébauche le long de Z
+2034|Enlève la matière par passes parallèles à l'axe, puis laisse la surépaisseur. Deux lignes.
+2035|Ébauche frontale
+2036|Comme G71 mais les passes vont vers le centre. Pour pièces larges et courtes. Le profil s'écrit de la broche vers la face.
+2037|Ébauche parallèle au profil
+2038|Répète le profil en se rapprochant. Pour pièces moulées ou forgées, qui ont déjà la forme.
+2039|Perçage ou gorge frontale
+2040|Avance en Z et se retire tous les Q microns pour casser le copeau.
+2041|Descend en X par coups de P microns et se décale en Z de Q microns.
+2042|Filetage en plusieurs passes
+2043|Fait tout le filetage en deux lignes, avec des passes de plus en plus légères.
+2044|Fin du cycle de perçage
+2045|Coupe G83, G84 et G85.
+2046|Trous
+2047|Perçage profond
+2048|Perce au centre et se retire tous les Q microns pour évacuer le copeau.
+2049|Entre avec le taraud, inverse la broche et ressort. F est le pas.
+2050|Alésage à l'alésoir
+2051|Entre et sort en travail.
+2052|Chariotage simple
+2053|Un rectangle : descend en X, usine en Z, sort et revient. Chaque nouveau X est une passe.
+2054|Filetage, une passe par ligne
+2055|Comme G90 mais il filete. Chaque nouvelle ligne avec X est une passe. F est le pas.
+2056|Dressage simple
+2057|Un rectangle avec la passe vers le centre.
+2058|Vitesse de coupe constante
+2059|S est en m/min : la rotation change toute seule avec le diamètre.
+2060|Vitesse fixe
+2061|S est en tours par minute. Pour trous et filetages.
+2062|Avance par minute
+2063|F est en mm/min.
+2064|Avance par tour
+2065|F est en mm/tr : c'est le normal sur le tour.
+2066|Arrêt programmé
+2067|La machine s'arrête. Repart avec CYCLE START. Pour mesurer ou retourner la pièce.
+2068|Arrêt optionnel
+2069|S'arrête seulement si la touche OPT STOP est allumée.
+2070|Comme M30, mais sur certaines machines il ne rembobine pas.
+2071|Broche en avant
+2072|Horaire, en regardant de la broche vers la pièce. C'est le sens de presque tous les usinages.
+2073|Broche en arrière
+2074|Antihoraire. S'utilise si la plaquette est montée à l'envers : regarde toujours ta tourelle.
+2075|Arrête la rotation.
+2076|Ouvre le liquide.
+2077|Ferme le liquide.
+2078|Fermer le mandrin
+2079|Dépend de la machine. Sur beaucoup c'est M10 ou M68.
+2080|Ouvrir le mandrin
+2081|Dépend de la machine. Sur beaucoup c'est M11 ou M69.
+2082|Fin et rembobinage
+2083|Arrête tout et revient à la première ligne.
+2084|Appel de sous-programme
+2085|M98 P100 lance O0100. Avec L il se répète.
+2086|Retour
+2087|Ferme le sous-programme et revient à celui qui l'a appelé. Avec P il revient à la ligne N indiquée.
+2088|ligne sautée si BLOCK SKIP est allumé
+2089|début ou fin du fichier
+2090|nom du programme
+2091|commentaire : la machine ne le lit pas
+2092|=
+2093|répète les lignes jusqu'à END tant que la condition est vraie
+2094|saute seulement si la condition est vraie
+2095|saute à la ligne N indiquée
+2096|ferme la boucle WHILE
+2097|met une valeur dans une variable
+2098|utilise la valeur d'une variable
+2099|numéro de ligne
+2100|zéro pièce numéro {}
+2101|code inconnu
+2102|dépend de la machine
+2103|outil {}, correcteur {}
+2104|outil {} : il manque le correcteur
+2106|vitesse maximum {}
+2107|vitesse de coupe {} m/min
+2108|{} tours par minute
+2109|pas {} mm
+2110|avance {} mm/min : pas × tours
+2111|avance : c'est le pas, {} mm
+2112|avance {} mm/min
+2113|avance {} mm/tr
+2114|{} secondes
+2115|diamètre de fond {}
+2116|diamètre {}
+2117|sur la face de la pièce
+2118|{} mm à l'intérieur, vers la broche
+2119|{} mm hors de la pièce
+2120|{} mm de profondeur par passe (au rayon)
+2121|{} mm à enlever en X (au rayon)
+2122|surépaisseur {} au diamètre
+2123|X descend de {} (diamètre)
+2124|X monte de {} (diamètre)
+2127|{} mm de profondeur par passe
+2128|{} mm à enlever en Z
+2129|surépaisseur {} sur la face
+2130|Z bouge de {}, vers la broche
+2131|Z bouge de {}, vers toi
+2134|dégagement {} mm
+2135|{} passes
+2136|conicité : écart de rayon entre début et fin {}
+2137|dernière passe de {} mm
+2138|distance d'approche {}
+2139|rayon {} mm
+2140|centre de l'arc : {} en X, au rayon
+2141|centre de l'arc : {} en Z
+2142|programme à appeler : O{}
+2143|retourne à la ligne N{}
+2144|le profil commence à N{}
+2145|chaque coup {} mm
+2146|hauteur du filet {} mm
+2147|{} passes de finition, sortie {} pas, angle {}°
+2148|le profil finit à N{}
+2149|première passe {} mm
+2150|passe minimum {} mm
+2151|{} fois
+2152|chanfrein automatique {}×45°
+2153|congé automatique R{}
+2154|valeur {}
+2155|(il manque le point !)
+2156|Losange 80°
+2157|Ébauche et épaulements à 90° : la plus utilisée
+2158|Losange 55°
+2159|Profils et finition
+2160|Losange 35°
+2161|Finition de profils étroits, fragile
+2162|Trigone 80°
+2163|Comme la C mais avec six arêtes
+2164|Triangle 60°
+2165|Trois pointes par face, usage général
+2166|Carré 90°
+2167|Solide, pour dresser et chanfreiner
+2168|Ronde
+2169|La plus solide, pour matières difficiles
+2170|0°, négative : deux faces utiles
+2171|7°, positive : coupe légère
+2172|11°, positive : pour intérieurs
+2173|5°, positive
+2174|20°, très positive
+2175|Moyenne : la normale
+2176|Serrée : rectifiée
+2177|Large
+2178|Trou et brise-copeaux sur deux faces
+2179|Trou et brise-copeaux sur une face
+2180|Trou, sans brise-copeaux
+2181|Trou fraisé pour vis, une face
+2182|Trou fraisé pour vis, sans brise-copeaux
+2183|Dépouille
+2184|Tolérance
+2185|Fixation
+2186|Longueur d'arête
+2187|environ {} mm
+2188|Épaisseur
+2189|Usure en dépouille
+2190|Normal : l'arête s'use lentement.
+2191|Si elle est trop rapide : baisse Vc, ou prends une nuance plus dure.
+2192|Usure en cratère
+2193|Un creux sur la face, là où frotte le copeau.
+2194|Baisse Vc et F, plus d'arrosage, plaquette plus positive.
+2195|Arête rapportée
+2196|Matière collée sur la pointe. Surface arrachée.
+2197|Monte Vc, utilise l'arrosage et une plaquette plus vive.
+2198|Écaillage
+2199|Petites cassures de l'arête.
+2200|Vérifie vibrations et porte-à-faux ; nuance plus tenace ; F plus basse à l'entrée.
+2201|Déformation
+2202|La pointe s'écrase sous la chaleur.
+2203|Baisse Vc et F, nuance plus dure.
+2204|Rupture
+2205|La plaquette casse.
+2206|Passe ou F trop fortes : réduis, prends une plaquette plus solide et un rayon plus grand.
+2207|Entaille
+2208|Une encoche à la profondeur de passe.
+2209|Change la profondeur d'une passe à l'autre, plaquette avec moins d'angle d'attaque.
+2210|Vibrations et sifflement
+2211|Raccourcis le porte-à-faux de l'outil et de la pièce
+2212|Baisse la vitesse de 20 %
+2213|Rayon de bec plus petit
+2214|Augmente F : trop lent fait vibrer
+2215|Utilise la contre-pointe si L dépasse 3 fois le diamètre
+2216|Copeau long
+2217|Augmente F
+2218|Augmente la profondeur de passe
+2219|Brise-copeaux adapté à la finition ou à l'ébauche
+2220|Dirige bien l'arrosage
+2221|Mauvaise surface
+2222|Réduis F ou augmente le rayon de bec
+2223|Monte Vc
+2224|Plaquette neuve
+2225|Vérifie la compensation et la hauteur de pointe
+2226|Téton au centre
+2227|Dresse jusqu'à X-1.6 (le double du rayon de bec)
+2228|Vérifie la hauteur de l'outil : il doit être au centre
+2229|Diamètre conique
+2230|La pièce fléchit : contre-pointe ou passe de finition plus légère
+2231|Vérifie l'alignement de la contre-pointe
+2232|Pièce courte : vérifie les mors
+2233|Diamètre qui change dans la série
+2234|Usure : corrige le correcteur de quelques centièmes
+2235|Machine froide : chauffe-la 15 minutes
+2236|Nettoie mors et butée
+2237|Bavure
+2238|Plaquette plus vive
+2239|Ajoute un chanfrein avant la fin
+2240|Change le sens de sortie
+2241|Mandrin
+2242|Le mandrin à trois mors qui serre la pièce et la garde au centre.
+2243|De combien l'outil avance à chaque tour (mm/tr) : F.
+2244|Prise d'origine
+2245|Dire à la machine où est la pièce et où finit chaque outil.
+2246|Outil long pour travailler dans un trou.
+2247|Bloc à bloc
+2248|La machine exécute une ligne à la fois. Toujours pour la première pièce.
+2249|Compensation
+2250|G41 et G42 : la machine tient compte du rayon de bec.
+2251|Contre-pointe
+2252|Soutient l'autre bout des pièces longues.
+2253|Correcteur
+2254|Les mesures de chaque outil enregistrées dans la machine.
+2255|=
+2256|L'afficheur des cotes des axes.
+2257|Mors doux
+2258|Mors qu'on tourne sur mesure, pour serrer sans marquer et au centre.
+2259|Le creux où finit le filetage : l'outil sort sans heurter.
+2260|Plaquette
+2261|Le petit carbure qui coupe.
+2262|Mode pour écrire et exécuter une ligne tout de suite, sans programme.
+2263|Modal
+2264|Un code qui reste actif jusqu'à l'arrivée d'un autre du même groupe.
+2265|=
+2266|Le bouton qui ralentit ou accélère avance, rapide et rotation.
+2267|Passe
+2268|Chaque fois que l'outil enlève de la matière.
+2269|La distance entre deux crêtes du filetage.
+2270|Cote incrémentale
+2271|Un déplacement depuis l'endroit où tu es : U et W.
+2272|L'arrondi de la plaquette : 0,4, 0,8 ou 1,2 mm.
+2273|Rugosité Ra
+2274|À quel point la surface est rugueuse, en millièmes de millimètre (µm).
+2275|Usiner la face de la pièce vers le centre.
+2276|La matière laissée pour la finition.
+2277|Épaulement
+2278|La marche entre deux diamètres.
+2279|Téton
+2280|Le petit bout qui reste au centre de la face si on ne dépasse pas X0.
+2281|Le disque qui porte les outils et les change.
+2282|Détacher la pièce de la barre.
+2283|La correction fine du correcteur, en centièmes.
+2284|La vitesse à laquelle la matière passe sur l'outil, en m/min : Vc.
+2285|Le point fixe de la machine, donné par le constructeur.
+2286|L'origine des cotes du programme : d'habitude au centre de la face.
+2287|Acier doux (S235, C15)
+2288|Trempé revenu (42CrMo4)
+2289|De décolletage (11SMnPb37)
+2290|Inox 304
+2291|Inox 316
+2293|Fonte grise
+2294|Fonte ductile
+2295|Aluminium 6082
+2296|Laiton CuZn39Pb3
+2297|Bronze
+2298|Titane Ti6Al4V
+2299|Plastique (POM)
+2304|La machine
+2305|Parties, axes et sécurité
+2306|Comment est fait un tour CNC
+2307|La pièce tourne, l'outil se déplace
+2308|Sur le tour la <b>broche</b> fait tourner la pièce. L'outil est sur la <b>tourelle</b> et bouge sur deux axes. Là où il touche, il enlève de la matière.
+2310|Les parties à connaître
+2314|Pupitre
+2315|Qu'est-ce qui tourne pendant le tournage ?
+2316|La pièce
+2317|L'outil
+2318|La tourelle
+2319|La contre-pointe
+2320|La pièce tourne dans la broche. Sur la fraiseuse c'est l'inverse : l'outil tourne.
+2321|Une pièce fait 200 mm de long et a un diamètre de 25. Que faut-il ?
+2322|Plus d'arrosage
+2323|Des mors plus étroits
+2324|Rien
+2325|Quand elle dépasse d'environ 3 fois le diamètre la pièce fléchit : il faut la contre-pointe.
+2326|Les deux axes : X et Z
+2327|Z est l'axe de la pièce
+2334|L'outil doit aller vers la broche. Quelle direction est-ce ?
+2335|Vers la broche c'est toujours Z moins. Si tu te trompes de signe, tu heurtes.
+2336|Tu veux t'éloigner de la pièce en sécurité. Quel axe bouges-tu d'abord ?
+2337|X+, puis Z+
+2338|Z−, puis X+
+2339|X−, puis Z+
+2340|C'est pareil
+2341|D'abord tu sors du diamètre (X+), puis tu t'éloignes de la face (Z+). Dans les alésages c'est l'inverse : d'abord Z+, puis X.
+2342|Si la tourelle est en dessous ou devant
+2343|Sur certains tours l'outil est du côté de l'opérateur. Les programmes restent les mêmes : X+ c'est toujours <b>s'éloigner du centre</b>, et G02, G03, G41 et G42 ne changent pas non plus. Seul ton point de vue change.
+2344|La sécurité avant tout
+2345|Les règles qui sauvent les mains
+2351|Le bouton rouge
+2352|L'<b>arrêt d'urgence</b> stoppe tout immédiatement. Avant d'appuyer sur CYCLE START, sache où il est et garde la main près de <b>FEED HOLD</b>.
+2353|Le copeau s'est enroulé autour de la pièce. Que fais-tu ?
+2354|J'arrête la broche et je prends le crochet
+2355|Je le tire avec la main gantée
+2356|Je souffle de l'air pendant que ça tourne
+2357|J'augmente la vitesse
+2358|Le copeau coupe comme un rasoir et peut entraîner la main. D'abord on arrête, puis on prend le crochet.
+2359|À quoi sert G50 S2500 ?
+2360|À limiter la vitesse de la broche
+2361|À faire 50 tours
+2362|À arrêter la machine
+2363|À changer d'outil
+2364|Une pièce lourde ou serrée court peut s'envoler si elle tourne trop vite. La limite se met toujours.
+2365|Les coordonnées
+2366|Zéro pièce, diamètres, incrémentaux
+2367|Le zéro pièce
+2368|D'où l'on mesure
+2369|Toutes les cotes partent d'un point : le <b>zéro pièce</b>. D'habitude il est au centre de la face : <b>X0 Z0</b>.<br>La pièce est toute du côté de <b>Z−</b>.
+2371|Touche le zéro pièce : X0 Z0
+2372|Centre de la face : X0 car c'est sur l'axe, Z0 car c'est sur la face.
+2373|Touche le point X30 Z0
+2374|Sur la face, au diamètre 30.
+2375|Un épaulement est à 25 mm de la face. Quel Z écris-tu ?
+2376|Dans la pièce, vers la broche, Z est négatif.
+2377|X est le diamètre
+2378|Lis le plan et écris
+2379|Sur le tour X se programme au <b>diamètre</b>. Si le plan dit Ø40, écris <b>X40.</b> Pas besoin de diviser par deux.
+2381|Attention aux calculs
+2382|En passant de X50. à X46. le diamètre baisse de 4 mm, mais l'outil coupe <b>2 mm par côté</b> : c'est la profondeur de passe.
+2383|Touche le point X40 Z-20
+2384|Diamètre 40, à 20 mm de la face.
+2385|Touche le point X20 Z-35
+2386|Plus près du centre et plus près de la broche.
+2387|Tu passes de X60. à X54. Quelle est la profondeur de passe ?
+2388|(60 − 54) ÷ 2 = 3 mm au rayon.
+2389|Absolues et incrémentales
+2390|X et Z : où aller
+2391|Avec <b>X</b> et <b>Z</b> tu écris le point d'arrivée mesuré depuis le zéro.<br>Avec <b>U</b> et <b>W</b> tu écris de combien bouger depuis où tu es. U est au diamètre.
+2393|Tu es à X40. Z-10. et tu écris G01 W-15. Où arrives-tu ?
+2394|W s'ajoute : −10 − 15 = −25. X ne change pas.
+2395|Tu es à X30. Quelle ligne élargit de 2 mm par côté ?
+2396|U est au diamètre : 2 mm par côté font 4 au diamètre.
+2397|Tu es à X50. Z2. Va en rapide à X50. Z-30. avec l'incrémental.
+2398|De Z2 à Z−30 il y a 32 mm : W-32.
+2399|Le point décimal
+2400|X50 ou X50. ?
+2401|Sur beaucoup de machines un nombre <b>sans point</b> est en millièmes : X50 devient 0,050 mm. L'outil va tout droit au centre de la pièce.<br>La règle : <b>écris toujours le point</b>.
+2403|La lettre, puis le nombre avec le point. La virgule n'est pas valable.
+2404|Et les valeurs P et Q des cycles G74, G75 et G76 ?
+2405|En microns, sans point
+2406|En millimètres, avec point
+2407|En pouces
+2408|En degrés
+2409|Exception importante : P2000 veut dire 2 mm.
+2410|Lire le plan
+2411|Cotes, tolérances, symboles
+2412|Vues et cotes
+2413|D'habitude une vue suffit
+2414|Une pièce tournée est ronde : le signe <b>Ø</b> le dit déjà. Le trait mixte est l'<b>axe</b>.<br>La partie hachurée est en <b>coupe</b> : la pièce est comme sciée, et on voit l'intérieur.
+2416|D'où part la cote
+2417|Si les longueurs partent toutes de la face, ce sont déjà tes Z.<br>Si elles sont <b>en chaîne</b>, l'une après l'autre, il faut les additionner : 20 + 12 = <b>Z-32.</b>
+2419|Depuis la face il y a trois tronçons en chaîne : 18, 12 et 25 mm. À quel Z finit le troisième ?
+2420|18 + 12 + 25 = 55, avec le signe moins car on va vers la broche.
+2421|Sur le plan il est écrit 2×45°. Qu'est-ce que ça veut dire ?
+2422|Chanfrein : 2 mm en Z et 2 mm par côté en X
+2423|Deux chanfreins de 45 mm
+2424|Cône de 45 mm de long
+2425|Rayon 2
+2426|Avec le chanfrein 2×45° le diamètre sur la face est plus petit de 4 mm.
+2427|Dans un épaulement tu trouves R2. Qu'est-ce que c'est ?
+2428|Un congé de rayon 2 mm
+2429|La rugosité
+2430|Une répétition
+2431|Un trou de 2
+2432|Dans l'angle intérieur on le fait avec G02, ou avec ,R2.
+2433|Les tolérances
+2434|Aucune pièce n'est parfaite
+2436|Lettre et chiffre
+2446|Vise le milieu
+2447|Ø40 avec <b>0 / −0,05</b> : si tu programmes X40. un centième suffit pour un rebut.<br>Programme le milieu de la bande : <b>X39.975</b>.
+2449|Ø25 avec −0,02 / −0,06. Quel diamètre programmes-tu ?
+2450|Maximum 24,98, minimum 24,94 : le milieu est 24,96.
+2451|Alésage Ø30 H7 : de 30,000 à 30,021. Tu mesures 30,030. Qu'as-tu ?
+2452|Un rebut : le trou est trop grand
+2453|Une pièce bonne
+2454|Une pièce à retoucher
+2455|Une erreur de Z
+2456|Un trou petit peut encore être agrandi. Un grand non : c'est pourquoi on s'approche petit à petit.
+2457|Calcule les tolérances
+2458|Écris le diamètre et choisis la lettre : tu as maximum, minimum et cote à programmer.
+2459|Ouvrir le tableau
+2460|Rugosité et cadres
+2461|Lisse comment, droit comment
+2462|Le signe en <b>V</b> avec <b>Ra</b> dit à quel point la surface doit être lisse.<br>Le <b>cadre</b> dit à quel point la forme doit être précise, par rapport à une surface de référence (A).
+2464|Quelle surface est la plus lisse ?
+2465|Ra 0,8
+2466|Ra 1,6
+2467|Ra 3,2
+2468|Ra 6,3
+2469|Le plus petit nombre. Avec Ra 0,8 il faut une F basse, une bonne plaquette et la bonne Vc.
+2470|Battement 0,02 par rapport à A : comment l'obtenir le plus facilement ?
+2471|En finissant les deux diamètres dans la même prise
+2472|En retournant la pièce entre les deux
+2473|Avec une F plus forte
+2474|Avec plus d'arrosage
+2475|Si la pièce ne sort pas des mors, les deux diamètres tournent sur le même centre.
+2476|Le plan demande Ra 1,6 et ton rayon de bec est 0,8. Quelle F choisis-tu pour finir ?
+2477|F0.12 donne environ 0,6 µm en théorie : en pratique on reste sous 1,6. Avec F0.35 on arrive à environ 5.
+2478|Le premier programme
+2479|Rapide et travail
+2480|Deux mouvements, deux vitesses
+2484|Regarde la différence
+2485|Pointillé : rapide. Plein : travail. L'outil s'arrête à 2 mm de la pièce, puis commence à couper.
+2486|L'outil est à X46. Z2. Quelle ligne tourne jusqu'à 30 mm ?
+2487|Travail (G01), vers la broche (Z moins), avec avance.
+2488|Approche en rapide au diamètre 52, à 2 mm de la face.
+2489|G00 car on est dans l'air.
+2490|Outil, vitesse, arrosage
+2491|Avant de couper
+2497|Que veut dire T0303 ?
+2498|Outil 3 avec correcteur 3
+2499|Outil 33
+2500|Trentième outil
+2501|3 outils
+2502|Deux premiers chiffres : place sur la tourelle. Deux derniers : ses mesures.
+2503|Quelle ligne manque ?
+2504|Sans broche en marche la plaquette casse au premier contact.
+2505|Mets en ordre le début du programme
+2506|Nom, réglages, outil, broche, approche.
+2507|Dresser et charioter
+2508|D'abord la face
+2509|Le <b>dressage</b> crée le Z0. On part hors de la pièce et on va <b>au-delà du centre</b> : avec un rayon de bec de 0,8 on arrive à <b>X-1.6</b>. En s'arrêtant à X0 il reste un téton.
+2510|Dresse et chariote
+2511|Une face, puis un diamètre. Touche une ligne pour voir ce qu'elle fait.
+2512|Tu es à X52. Z0. Dresse au-delà du centre (rayon 0,8) avec F0.15
+2513|Le double du rayon de bec, avec le signe moins.
+2514|Comment finit un programme ?
+2515|M30 près de la pièce
+2516|M05 et c'est tout
+2517|D'abord on s'éloigne, puis M30 arrête tout et revient au début.
+2518|À toi
+2519|Programme ta première pièce : un axe lisse. Le contrôle te dit tout de suite si les cotes sont justes.
+2520|Ouvrir le défi
+2521|Vitesse et rotation
+2522|Vc, G96, avance, rugosité
+2523|La vitesse de coupe
+2524|C'est la vitesse qui compte, pas les tours
+2525|La <b>Vc</b> est la vitesse à laquelle la matière passe sur l'outil, en mètres par minute. Elle dépend de la matière.<br><b>n = 1000 × Vc ÷ (3,14 × D)</b><br>Petit diamètre : plus de tours. Grand diamètre : moins de tours.
+2526|Acier, Vc 180 m/min, diamètre 50. Combien de tr/min ?
+2527|environ 1150
+2528|environ 180
+2529|environ 3600
+2530|environ 570
+2531|Même Vc, diamètre 25. La rotation...
+2532|double
+2533|est divisée par deux
+2534|reste égale
+2535|va à zéro
+2536|Moitié du diamètre, double de tours.
+2537|Essaie le calculateur
+2538|Change matière et diamètre : la vitesse se met à jour tout de suite.
+2539|Ouvrir le calculateur
+2540|Laisse faire la machine
+2541|Avec <b>G96 S180</b> la machine garde 180 m/min et change la rotation toute seule quand le diamètre change.<br>Avec <b>G97 S1000</b> la rotation reste fixe : pour <b>trous</b> et <b>filetages</b>.
+2542|Toujours avec G50
+2543|Vers le centre la rotation tendrait vers l'infini. <b>G50 S2500</b> met le plafond. Il s'écrit <b>avant</b> G96.
+2544|Mets en ordre
+2545|Outil, limite, vitesse constante, approche, coupe.
+2546|Tu dois percer au centre. Lequel utilises-tu ?
+2547|Le foret est à X0 : avec G96 la machine irait à la vitesse maximum.
+2548|Avance et rugosité
+2549|F décide de la surface
+2550|La plaquette laisse un petit sillon à chaque tour. <b>F plus basse</b> ou <b>rayon plus grand</b> : surface plus lisse.<br>Ébauche : F0.2 – 0.35. Finition : F0.08 – 0.15.
+2552|Tu veux une surface plus lisse. Que fais-tu ?
+2553|Je baisse F
+2554|Je monte F
+2555|Je prends un rayon de bec plus petit
+2556|Je coupe l'arrosage
+2557|Avec F divisée par deux, la rugosité théorique est divisée par quatre.
+2558|Pourquoi ne pas prendre une F très basse ?
+2559|La plaquette frotte, vibre et s'use
+2560|La pièce refroidit
+2561|La machine se met en alarme
+2562|Le diamètre s'agrandit
+2563|Sous une certaine épaisseur le copeau ne se forme pas : la plaquette écrase la matière, chauffe et vibre. C'est vrai aussi pour les passes trop fines.
+2564|Les outils
+2565|Plaquettes, correcteurs, G41 et G42
+2566|Lire une plaquette
+2567|=
+2568|Chaque lettre a un sens.<br><b>C</b> : losange 80°. <b>N</b> : dépouille nulle, deux faces. <b>M</b> : tolérance. <b>G</b> : brise-copeaux sur deux faces.<br><b>12</b> longueur, <b>04</b> épaisseur, <b>08</b> rayon 0,8 mm.
+2570|Quelle plaquette entre le mieux dans les profils étroits ?
+2571|R, ronde
+2572|Plus l'angle est petit, plus la plaquette entre. Mais elle est aussi plus fragile.
+2573|Quel rayon a une plaquette qui finit par 04 ?
+2574|Les deux derniers chiffres sont les dixièmes de millimètre.
+2575|Lis ta plaquette
+2576|Écris le code de la boîte et regarde ce qu'il veut dire.
+2577|Le rayon de bec fausse les cônes
+2578|La pointe n'est pas pointue
+2579|La plaquette est arrondie. Sur cylindres et faces ça ne se voit pas. Sur <b>cônes, chanfreins et rayons</b> il reste de la matière en trop, car le point qui coupe se déplace.
+2581|G42 dehors, G41 dedans
+2584|Finition extérieure vers la broche : lequel utilises-tu ?
+2585|Regarde dans le sens d'avance : l'outil est à droite du profil.
+2586|Sans compensation, un chanfrein 2×45° sort...
+2587|plus petit
+2588|plus grand
+2589|juste
+2590|rond
+2591|Avec un rayon de 0,8 il manque presque 5 dixièmes sur le chanfrein.
+2592|Avec G42 le chanfrein est juste
+2593|Enlève G42 dans l'éditeur et refais le contrôle : tu verras la différence.
+2594|Chaque outil a ses mesures
+2595|La machine doit savoir où finit chaque pointe. Ces mesures sont dans la page <b>OFFSET</b> : X et Z pour chaque outil.<br>À côté il y a l'<b>usure</b> (WEAR), pour les centièmes.
+2597|La pièce est trop grande de 0,04
+2598|Tu mesures Ø30,04 et tu veux Ø30,00. Écris <b>−0.04</b> dans l'usure X. La prochaine pièce est juste.<br>La règle : <b>cote voulue − cote mesurée</b>.
+2599|Tu voulais Ø40,00 et tu mesures Ø39,94. Qu'écris-tu dans l'usure X ?
+2600|40,00 − 39,94 = +0,06. X est au diamètre.
+2601|Après une plaquette neuve que vérifies-tu ?
+2602|L'usure et la cote de la première pièce
+2603|Seulement la vitesse
+2604|L'arrosage
+2605|La plaquette neuve n'est pas usée : d'habitude l'usure revient à zéro.
+2606|Fais-le sur la machine
+2607|Corrige un diamètre hors cote depuis le pupitre.
+2608|Aller à la machine
+2609|Mesurer
+2610|Pied à coulisse, micromètre, comparateur
+2611|Le pied à coulisse
+2612|Lire le vernier
+2619|Combien mesure-t-il ?
+2620|Le zéro a dépassé 37. Le trait 6 coïncide : six dixièmes.
+2621|Et maintenant ?
+2622|12 entiers. Le trait entre 8 et 9 coïncide : 0,85.
+2623|Peux-tu contrôler une tolérance de 0,02 au pied à coulisse ?
+2624|Non, il faut le micromètre
+2625|Oui, toujours
+2626|Oui, s'il est propre
+2627|Seulement sur les trous
+2628|Le pied à coulisse lit 0,05 et dépend de ta force. Pour les centièmes il faut le micromètre.
+2629|Le micromètre
+2630|Millimètres, demis, centièmes
+2638|19, puis on voit le demi-millimètre : 19,5. Le tambour indique 48 : 19,98.
+2639|8 entiers, le demi ne se voit pas encore. Le tambour indique 22.
+2640|Friction, zéro, température
+2641|Serre seulement avec la <b>friction</b>. Contrôle le <b>zéro</b> en début de poste, touches propres.<br>La pièce chaude est plus grande : un Ø50 en acier avec 20 degrés de plus grandit d'environ <b>0,012 mm</b>.
+2642|Juste tournée et encore chaude elle mesure Ø50,01. Froide elle sera...
+2643|pareille
+2644|ovale
+2645|En refroidissant elle rétrécit. Pour les tolérances serrées mesure à température ambiante.
+2646|Trous et centrage
+2647|Entre et n'entre pas
+2648|Pour les trous de série on utilise le <b>tampon</b> : le côté P doit entrer, le côté NP non.<br>Pour connaître la vraie mesure il faut l'<b>alésomètre</b> ou le micromètre d'intérieur.
+2650|Le côté NP entre aussi dans le trou. Qu'est-ce que ça veut dire ?
+2651|Le trou est trop grand
+2652|Le trou est juste
+2653|Le trou est trop petit
+2654|Le tampon est sale
+2655|Le côté NP est la limite maximum. S'il entre, la pièce est au rebut.
+2656|Le comparateur
+2657|Il ne dit pas combien mesure la pièce : il dit de combien elle <b>change</b>. On l'appuie sur le diamètre et on tourne la broche à la main.<br>L'écart total est <b>le double</b> de l'excentration.
+2659|Sur un tour l'aiguille passe de 0 à 0,10. De combien la pièce est-elle excentrée ?
+2660|La moitié de l'écart total : 0,10 ÷ 2 = 0,05.
+2661|Quand mesure-t-on une pièce dans la machine ?
+2662|Broche arrêtée, avec l'outil loin
+2663|À basse vitesse
+2664|Dès que l'arrosage s'ouvre
+2665|En FEED HOLD, broche en marche
+2666|FEED HOLD arrête les axes, pas la broche. Avant d'approcher les mains la broche doit être arrêtée.
+2667|Cônes, chanfreins et rayons
+2668|Chanfreins et cônes
+2669|Deux axes ensemble
+2670|Écris X et Z dans la même ligne de <b>G01</b> : l'outil va en ligne droite et fait un cône.<br>Chanfrein 2×45° sur Ø30 : il part de X26. Z0. et arrive à X30. Z-2.
+2672|Tu es à X26. Z0. Fais le chanfrein 2×45° jusqu'à Ø30 (F déjà active).
+2673|X augmente de 4 (2 par côté), Z descend de 2.
+2674|Un cône va de Ø20 à Ø30 en 20 mm. Quel angle a-t-il par côté ?
+2675|environ 14°
+2676|environ 27°
+2677|environ 5°
+2678|5 mm par côté en 20 mm : arctangente de 0,25 = 14°.
+2679|Un cône de Ø16 à Ø30
+2680|Une seule ligne : G01 X30. Z-25.
+2681|Défi : chanfreins propres
+2682|Rayons : G02 et G03
+2683|En allant vers la broche :<br><b>G03</b> arrondit l'arête <b>extérieure</b> (convexe).<br><b>G02</b> fait le congé <b>intérieur</b> (concave).<br>Écris le point d'arrivée et le rayon R.
+2684|Arête extérieure arrondie R3 sur Ø30. Quelle ligne ?
+2685|Elle part de X24. Z0. et arrive à X30. Z-3.
+2686|Tu es à X30. Z-21. Congé intérieur R4 jusqu'à l'épaulement à Z-25.
+2687|Le congé élargit de 4 par côté : 30 + 8 = 38.
+2688|Convexe et concave
+2689|Avec I et K
+2690|À la place de R tu peux donner le centre. <b>I</b> et <b>K</b> vont du point de départ au centre. I est au <b>rayon</b>, même si X est au diamètre.
+2692|Défi : rayons
+2693|Chanfreins automatiques
+2694|Beaucoup de commandes font le chanfrein toutes seules. Écris l'arête vive et ajoute <b>,C2.</b> (chanfrein) ou <b>,R3.</b> (rayon). La machine calcule les points.
+2696|Arêtes sans calculs
+2697|G01 X30. ,C2. sur la face, ,R4. dans l'épaulement.
+2698|À quelle ligne ajoute-t-on ,C2. ?
+2699|À celle qui arrive sur l'arête
+2700|À celle d'après l'arête
+2701|À la ligne de G00
+2702|À la première ligne du programme
+2703|La machine lit aussi la ligne d'après pour savoir où tourner.
+2704|Les cycles
+2705|Décris la pièce finie
+2706|Avec <b>G71</b> tu écris seulement le profil final. La machine calcule toutes les passes et laisse la surépaisseur. Puis <b>G70</b> finit.
+2707|Les deux lignes
+2709|Regarde-le travailler
+2710|D'abord il ébauche par passes, puis il suit le profil.
+2711|Dans la première ligne G71 U2. que veut-elle dire ?
+2712|2 mm de profondeur au rayon
+2713|2 mm de surépaisseur
+2714|2 passes
+2715|2 mm au diamètre
+2716|Attention : dans la première ligne U est la passe, dans la seconde c'est la surépaisseur.
+2717|Quelle règle vaut pour la ligne N10 du profil ?
+2718|Elle ne bouge que X
+2719|Elle ne bouge que Z
+2720|Elle a toujours F
+2721|Elle est vide
+2722|Dans le G71 simple la première ligne du profil amène l'outil en X, sans Z.
+2723|Défi : premier G71
+2724|G72 : depuis la face
+2725|Pour les disques larges et courts les passes vont vers le centre. Le profil s'écrit <b>à l'envers</b> : de la broche vers la face. La première ligne ne bouge que Z.
+2726|G72 sur un disque
+2727|G73 : suit la forme
+2728|Si le brut a déjà la forme (moulé, forgé) G71 couperait de l'air. <b>G73</b> répète le profil en s'approchant chaque fois.
+2729|Pièce forgée, avec 3 mm de surépaisseur partout. Quel cycle ?
+2730|G73 enlève des couches parallèles à la forme finale.
+2731|Gorges et tronçonnage
+2732|Une lame large
+2733|L'outil à gorges a deux pointes. Nous utilisons la <b>pointe gauche</b> comme cote Z. Avec une lame de 3 mm, la gorge de −25 à −29 se fait à Z-28. et Z-29.
+2735|Une gorge de 6 mm
+2736|Lame de 3 mm. La gorge va de Z-20 à Z-23. Quel Z écris-tu ?
+2737|La cote est le flanc gauche, celui côté broche.
+2738|Avant de tronçonner tu baisses la limite de vitesse. Pourquoi ?
+2739|La pièce se détache en tournant
+2740|Pour économiser du courant
+2741|Pour faire plus de copeaux
+2742|À cause de l'arrosage
+2743|Avec G96 et X qui va à zéro la vitesse monte juste quand la pièce tombe.
+2744|Percer
+2745|Centrer, puis percer
+2746|Le foret reste au centre : <b>X0</b>. D'abord le <b>foret à centrer</b>, puis le foret. Toujours <b>G97</b>.
+2747|G83 casse le copeau
+2750|Trou Ø20
+2751|Trou Ø10 avec 30 mm utiles. Jusqu'où vas-tu avec le foret ?
+2752|environ Z-33.
+2753|Le cône d'un foret 118° fait environ 0,3 × diamètre : 3 mm.
+2754|Pas, hauteur, G76 et G92
+2755|Les nombres du filetage
+2761|M10 a un pas de 1,5. Quelle est la hauteur du filet de la vis ?
+2762|Quel trou fait-on avant de tarauder M10×1,5 ?
+2763|Avant-trou = diamètre − pas.
+2764|Tableau des filetages
+2765|Métriques, gaz, UNC et autres : diamètre, pas, avant-trou et la ligne G76 toute prête.
+2766|Première ligne
+2771|Seconde ligne
+2775|M20 en deux lignes
+2776|Chaque passe est plus légère : le copeau reste constant.
+2777|Pourquoi part-on 5 mm avant la pièce ?
+2778|L'axe doit prendre sa vitesse
+2779|Pour mieux voir
+2780|Pour ne pas heurter les mors
+2781|Si l'axe accélère encore le pas sort faux dans les premiers filets.
+2782|Quel mode pour fileter ?
+2783|Vitesse fixe : chaque passe doit tomber dans le même sillon.
+2784|Défi : vis M20
+2785|G92 et contrôle
+2786|Une ligne, une passe
+2787|M20×1,5 avec G92
+2788|Le contrôle
+2789|Essaie avec le <b>calibre entre / n'entre pas</b> : le côté P doit se visser en entier, le côté NP deux tours au maximum.<br>Si P n'entre pas, enlève quelques centièmes avec l'<b>usure X</b> et repasse le filetage <b>sans démonter la pièce</b>.
+2791|Le calibre entre ne rentre pas. Que fais-tu ?
+2792|Usure X plus négative et je refais le cycle
+2793|Je démonte et remonte la pièce
+2794|J'augmente le pas
+2795|Je change Z
+2796|Si tu démontes la pièce tu perds la position du filet et tu l'abîmes.
+2797|Travailler dedans
+2798|Alésage et filetages intérieurs
+2799|La barre d'alésage
+2800|À l'envers
+2801|Dans les alésages X augmente en enlevant de la matière. Pour sortir : d'abord <b>X vers le centre</b>, puis <b>Z+</b>. Jamais X+ dans un trou.
+2802|G71 intérieur
+2803|Les deux mêmes lignes, mais la surépaisseur en X est <b>négative</b> : U-0.4. On part d'un diamètre un peu plus petit que le trou. La compensation est <b>G41</b>.
+2804|Logement de Ø32
+2805|Tu dois sortir d'un alésage. Quel est le premier mouvement ?
+2806|Un peu vers le centre, puis Z+
+2807|X+ en rapide
+2808|Z− en rapide
+2809|G28 U0 dans un trou envoie la barre contre la paroi : d'abord on sort en Z.
+2810|Barre Ø16 en acier. De combien peut-elle dépasser au maximum, environ ?
+2811|Avec un corps en acier 3–4 fois le diamètre. Au-delà, elle vibre.
+2812|Filetages intérieurs et tarauds
+2813|Deux méthodes
+2814|Petits trous : <b>taraud</b> avec G84, en G97, F égal au pas.<br>Grands trous : <b>outil à fileter intérieur</b> avec G76. Le fond est le diamètre nominal : X20. pour M20.
+2815|Le trou est Ø8,5. Le taraud entre, la broche s'inverse, le taraud sort.
+2816|G84 avec taraud M8×1,25 : quel F en G99 ?
+2817|À chaque tour le taraud avance d'un pas.
+2818|G76 pour un écrou M30×2 : quel X ?
+2819|Dedans on creuse vers l'extérieur : le fond est le diamètre nominal.
+2820|Régler la machine
+2821|Prise, outils, ordre des travaux
+2822|Serrer la pièce
+2823|Durs ou doux
+2824|Mors durs
+2827|De combien peut-elle dépasser
+2828|Prends le plus de matière possible. Au-delà de <b>3 fois le diamètre</b> il faut la contre-pointe : sinon la pièce plie et sort conique.
+2830|Plus la vitesse augmente, plus le serrage des mors...
+2831|diminue
+2832|augmente
+2833|reste égal
+2834|double
+2835|La force centrifuge tire les mors vers l'extérieur. C'est aussi pour ça qu'on met G50.
+2836|Une bague mince est ronde en machine et ovale dès qu'on la sort. Pourquoi ?
+2837|Trop de pression de serrage
+2838|Vitesse trop basse
+2839|F trop basse
+2840|Mauvais correcteur
+2841|Les mors la déforment, tu la tournes ronde, puis elle revient. Moins de pression et mors doux enveloppants.
+2842|Deuxième prise sur un diamètre déjà fini : qu'utilises-tu ?
+2843|Mors doux tournés à la cote
+2844|Les mors serrés au maximum
+2845|Ils ne marquent pas et gardent les deux côtés sur le même centre.
+2846|Monter les outils
+2847|La pointe sur l'axe
+2848|La pointe de la plaquette doit être à la <b>hauteur du centre</b>. Trop basse, au dressage il reste le téton ; trop haute, le flanc frotte.
+2850|Court c'est rigide
+2851|Avec le <b>double</b> de porte-à-faux l'outil plie <b>huit fois</b> plus. Barre en acier : au maximum 3 ou 4 fois son diamètre.
+2852|Changement de plaquette, dans l'ordre
+2853|Arrêter la machine
+2854|Desserrer la vis
+2855|Nettoyer le logement
+2856|Monter la plaquette neuve
+2857|Serrer avec la bonne clé
+2858|Contrôler la cote de la pièce
+2859|Un copeau sous la plaquette la fait casser au premier contact.
+2860|Au dressage il reste un téton au centre, mais le programme arrive à X-1.6. Que vérifies-tu ?
+2861|La hauteur de la pointe
+2862|La vitesse
+2863|Le zéro en Z
+2864|Si X dépasse le centre et que le téton reste, la pointe n'est pas à la hauteur de l'axe.
+2865|La barre d'alésage vibre. Qu'essaies-tu d'abord ?
+2866|La faire dépasser moins
+2867|Augmenter la vitesse
+2868|Couper l'arrosage
+2869|Un rayon de bec plus grand
+2870|Le porte-à-faux compte plus que tout. Ensuite : rayon plus petit, moins de tours, un peu plus de F.
+2871|Que fait-on d'abord
+2872|L'ordre normal
+2873|D'abord on enlève le gros, dehors et dedans. Puis on finit. Gorges et filetages à la fin, quand les diamètres sont à la cote.
+2875|Dresser
+2876|Ébaucher dehors
+2877|Ébaucher dedans
+2878|Finir
+2879|Fileter
+2880|Tronçonner
+2881|Le filetage se fait sur le diamètre déjà fini ; le tronçonnage est toujours le dernier.
+2882|Pourquoi ébauche-t-on tout avant de finir ?
+2883|L'ébauche chauffe et bouge la pièce
+2884|Pour consommer moins de liquide
+2885|Parce que G70 le demande
+2886|Pour utiliser un seul outil
+2887|Si tu finis tout de suite puis enlèves encore de la matière, le diamètre fini peut bouger.
+2888|Filetage avec gorge de dégagement : que fais-tu d'abord ?
+2889|La gorge
+2890|Le filetage
+2891|Le tronçonnage
+2892|L'outil à fileter doit sortir dans la gorge : elle doit déjà y être.
+2893|À la machine
+2894|Pupitre, prises d'origine, première pièce
+2895|Le pupitre et les modes
+2896|Un mode à la fois
+2903|Tu veux faire tourner la broche à 500 tr/min pour contrôler la pièce. Quel mode ?
+2904|En MDI écris G97 S500 M03 et appuie sur CYCLE START.
+2905|Quelle touche arrête les axes mais pas la broche ?
+2906|Avec FEED HOLD tu t'arrêtes pour regarder, puis tu repars avec CYCLE START.
+2907|Allume la machine
+2908|Fais-le sur le pupitre virtuel, pas à pas.
+2909|Régler les outils
+2910|Z : touche la face
+2911|1. Broche en marche, manivelle.<br>2. Effleure la face de la pièce, ou dresse-la.<br>3. Sans bouger Z, sors en X.<br>4. Page OFFSET, écris <b>Z0.</b> et appuie sur <b>MESURE</b>.
+2913|X : tourne et mesure
+2914|1. Fais une passe courte sur le diamètre.<br>2. Sans bouger X, sors en Z et arrête la broche.<br>3. Mesure au micromètre : par exemple 48,62.<br>4. Écris <b>X48.62</b> et appuie sur <b>MESURE</b>.
+2916|Tu as mesuré Ø48,62 mais tu écris X48.26. Que se passe-t-il ?
+2917|Tous les diamètres sortent faux de 0,36
+2918|Seule la longueur change
+2919|L'erreur se répète sur chaque diamètre fait avec cet outil.
+2920|Pourquoi ne faut-il pas bouger X avant d'appuyer sur MESURE ?
+2921|La machine utilise la position actuelle
+2922|La pièce s'abîme
+2923|L'écran s'éteint
+2924|Par habitude
+2925|Le calcul est : position actuelle moins la valeur que tu écris.
+2926|Règle l'outil 1
+2927|La première pièce
+2928|Avec calme
+2929|1. Simule le programme à l'écran.<br>2. <b>BLOC À BLOC</b> allumé.<br>3. Rapide à 25 % ou moins.<br>4. À chaque approche regarde la <b>DISTANCE RESTANTE</b> : elle doit coller avec ce que tu vois.<br>5. Une main sur FEED HOLD.
+2931|Mets en ordre la première pièce
+2932|Simuler à l'écran
+2933|Allumer le bloc à bloc
+2934|Baisser le rapide
+2935|Appuyer sur CYCLE START
+2936|D'abord les mesures, puis le contrôle, puis le départ lent.
+2937|L'outil est à 5 mm de la pièce et la distance restante dit Z −40. Que fais-tu ?
+2938|FEED HOLD tout de suite
+2939|J'augmente le rapide
+2940|Je ferme la porte
+2941|Il reste 40 mm mais tu en as 5 : il va heurter. La prise d'origine est fausse.
+2942|Alarmes et reprise
+2943|Lis, n'appuie pas au hasard
+2944|Le message dit presque toujours la ligne et la raison. Corrige en EDIT, appuie sur <b>RESET</b>, retourne au début du programme.
+2946|Repartir d'un outil
+2947|Cherche la ligne avec le <b>T</b> de l'outil et pars de là : vitesse, correcteur et approche y sont déjà. Jamais au milieu d'un profil.
+2948|La plaquette a cassé au milieu de la finition. D'où repars-tu ?
+2949|De la ligne T0202
+2950|De la ligne où elle a cassé
+2951|De M30
+2952|De l'intérieur du profil
+2953|Depuis le changement d'outil la machine remet tout ce qu'il faut.
+2954|Dix programmes faux : trouve la ligne qui fait des dégâts.
+2955|Commencer
+2956|L'atelier au quotidien
+2957|Matières, copeau, entretien
+2958|Matières et copeau
+2959|Six familles, six couleurs
+2960|Sur la boîte des plaquettes il y a une lettre et une couleur : elles disent pour quelle <b>matière</b> elles sont faites. Avec la plaquette de la bonne famille la moitié des problèmes disparaît.
+2962|Le copeau parle
+2963|Court, en <b>virgule</b> : c'est bien. Long, en <b>pelote</b> : il s'enroule sur la pièce, abîme la surface et il est dangereux.<br>D'habitude il suffit de plus de <b>F</b> ou de plus de <b>profondeur</b>.
+2965|Tu dois tourner de l'inox 304. Quelle couleur cherches-tu sur la boîte ?
+2966|Jaune, M
+2967|Bleu, P
+2968|Rouge, K
+2969|Vert, N
+2970|M est la famille des inox. Ils s'écrouissent : jamais frotter, F pas trop basse.
+2971|En finition le copeau est une longue pelote. Qu'essaies-tu d'abord ?
+2972|J'augmente un peu F
+2973|Je coupe l'arrosage
+2974|Je baisse la profondeur
+2975|Un copeau plus épais casse. Si ça ne suffit pas, il faut un brise-copeaux de finition.
+2976|Vitesses par matière
+2977|Les valeurs de départ pour chaque famille.
+2978|Trouver le problème
+2979|Une chose à la fois
+2980|Change <b>une seule valeur</b>, fais une pièce, regarde. Si tu en changes trois ensemble tu ne sauras jamais laquelle a marché.<br>L'ordre : prise et porte-à-faux, plaquette, puis vitesse et avance.
+2981|La surface est arrachée et de la matière est collée sur la pointe. Que fais-tu ?
+2982|Je monte Vc
+2983|Je baisse Vc
+2984|J'augmente la profondeur
+2985|J'allonge l'outil
+2986|C'est l'arête rapportée : elle se forme quand la vitesse est basse.
+2987|Un arbre long sort conique : plus grand loin des mors. Pourquoi ?
+2988|Il fléchit : il manque la contre-pointe
+2989|La broche est lente
+2990|Le correcteur est positif
+2991|La pièce est froide
+2992|La pièce fuit l'outil là où elle est moins tenue.
+2993|Les cotes grandissent d'un centième toutes les vingt pièces. Que se passe-t-il ?
+2994|La plaquette s'use
+2995|Le zéro machine est perdu
+2996|Le programme est faux
+2997|Les mors sont desserrés
+2998|C'est normal : on corrige avec l'usure X, en négatif, avant de sortir de la tolérance.
+2999|La liste à garder en poche.
+3000|Ouvrir les remèdes
+3001|Le soin de la machine
+3002|Avant de commencer
+3008|On mesure avec le <b>réfractomètre</b> : lecture × facteur du produit = concentration. D'habitude entre 6 et 8 %, mais la fiche du produit a le dernier mot.<br>Trop maigre : rouille. Trop gras : mousse et peau irritée.
+3010|Le réfractomètre indique 4 et le facteur du produit est 1,5. Quelle est la concentration ?
+3011|Fin de poste, dans l'ordre
+3012|Éloigner les axes
+3013|Arrêter la broche
+3014|Enlever les copeaux au crochet
+3015|Nettoyer vitre et mors
+3016|Noter ce qui ne va pas
+3017|Celui qui arrive après toi doit savoir comment va la machine.
+3018|Pourquoi ne pas souffler les copeaux à l'air vers les glissières ?
+3019|Ils passent sous les racleurs et abîment les glissières
+3020|L'air chauffe la machine
+3021|L'huile s'use
+3022|Le programme s'efface
+3023|Et ils volent dans les yeux. On utilise crochet, balayette et arrosage.
+3024|Niveau maître
+3025|Sous-programmes, macros, séries
+3026|Sous-programmes
+3027|Écris une fois, utilise souvent
+3031|Trois gorges égales
+3032|Que fait M99 ?
+3033|Il retourne au programme qui l'a appelé
+3034|Il finit tout
+3035|Il arrête la broche
+3036|Il ouvre la porte
+3037|À la fin du sous-programme on revient à la ligne après M98.
+3038|Macros et variables
+3039|Des nombres qui changent
+3043|Passes avec WHILE
+3044|De Ø50 à Ø34, 4 mm à la fois.
+3045|D'abord on calcule la parenthèse : 46 − 6 = 40.
+3046|Le temps et la série
+3047|Où l'on perd du temps
+3048|Temps de passe = <b>longueur ÷ (F × tours)</b>.<br>En série comptent : moins de passes, moins de changements d'outil, approches courtes mais sûres.
+3050|Passe de 100 mm, F0.25, 800 tr/min. Combien dure-t-elle ?
+3051|30 secondes
+3052|2 minutes
+3053|5 secondes
+3054|80 secondes
+3055|100 ÷ (0,25 × 800) = 0,5 minute.
+3056|Garder la série à la cote
+3057|Mesure la première pièce, puis une toutes les 5 ou 10. Quand la cote approche de la limite, corrige l'usure de quelques centièmes : <b>avant</b> de faire des rebuts.
+3058|La pièce difficile
+3059|Arbre complet : filetage, cône, congé et gorge. S'il passe le contrôle, tu es programmeur.
+3060|Examen final
+3061|Trente questions, trente minutes. Qui réussit reçoit le diplôme.
+3062|Aller à l'examen
+3063|Allume et fais l'origine
+3064|Déverrouille le bouton rouge d'urgence
+3066|Choisis le mode REF
+3068|Envoie X au zéro machine : touche X+
+3069|Envoie Z au zéro machine : touche Z+
+3070|Choisis MDI
+3072|Écris G97 S500 M03 et appuie sur CYCLE START
+3074|Arrête la broche avec RESET
+3076|En MDI appelle T0101 et lance la broche : T0101 G97 S800 M03, puis CYCLE START
+3078|Choisis HANDLE
+3080|À la manivelle amène l'outil à effleurer la face de la pièce (Z) sans couper plus de 1 mm
+3082|Sans bouger Z ouvre OFFSET, écris Z0. et appuie sur MESURE
+3084|Fais une passe courte sur le diamètre : descends en X de 1 ou 2 mm et avance en Z d'au moins 5 mm
+3086|Sans bouger X reviens dehors en Z et arrête la broche (RESET)
+3088|Appuie sur PIED À COULISSE et lis le diamètre
+3090|Dans OFFSET écris X avec le diamètre mesuré et appuie sur MESURE
+3092|Choisis MEM
+3094|Allume BLOC À BLOC
+3096|Mets le rapide à 25 % ou moins
+3098|Appuie sur CYCLE START : une ligne à la fois
+3100|Continue jusqu'à la première coupe et regarde la DISTANCE RESTANTE
+3102|Tout va bien : éteins BLOC À BLOC et appuie sur CYCLE START
+3104|Attends la fin du programme
+3106|Corrige l'usure
+3107|La première pièce est déjà faite. Appuie sur PIED À COULISSE et lis le diamètre fini
+3108|Le plan veut Ø40,00. Ouvre OFFSET, onglet USURE
+3110|Écris dans le X de l'outil 1 la différence : voulu − mesuré, et appuie sur ENTRER
+3112|Monte une pièce neuve et choisis MEM
+3114|Appuie sur CYCLE START
+3115|Appuie sur PIED À COULISSE : elle doit être à la cote
+3117|Règle un foret
+3118|Choisis MDI : appelle le foret et lance-le avec T0505 G97 S400 M03, puis CYCLE START
+3120|Le foret est déjà sur l'axe (X0). Choisis HANDLE
+3121|Axe Z, pas ×100 : amène le foret à effleurer la face
+3122|Sans bouger Z ouvre OFFSET, écris Z0. sur l'outil 5 et appuie sur MESURE
+3123|Éloigne le foret en Z et arrête la broche avec RESET
+3124|Repartir au milieu du programme
+3125|La plaquette de finition a cassé et tu l'as changée. L'ébauche est déjà faite. Choisis MEM
+3126|Appuie sur REPARTIR DE et choisis la ligne T0202
+3128|Appuie sur CYCLE START et contrôle ligne par ligne outil, vitesse et DISTANCE RESTANTE
+3129|Tout va bien : éteins BLOC À BLOC
+3130|Appuie sur CYCLE START et attends la fin
+3131|Apprenti
+3132|Opérateur
+3133|Régleur
+3134|Programmeur
+3135|Maître tourneur
+3500|a
+3501|<b>Mandrin</b> : les mors qui serrent la pièce.<br><b>Tourelle</b> : porte les outils et les change toute seule.<br><b>Contre-pointe</b> : soutient les pièces longues.<br><b>Pupitre</b> : d'ici tu programmes et commandes la machine.
+3502|<b>Z</b> court le long de la pièce. <b>Z−</b> va vers la broche, <b>Z+</b> s'en éloigne.<br><b>X</b> est la distance au centre. <b>X+</b> s'éloigne de la pièce, <b>X−</b> va vers le centre.
+3503|<b>1.</b> Ne jamais ouvrir la porte broche en marche.<br><b>2.</b> Ne jamais laisser la clé dans le mandrin.<br><b>3.</b> Pas de gants, manches larges ou bagues près de ce qui tourne.<br><b>4.</b> Les copeaux s'enlèvent au crochet, jamais à la main.<br><b>5.</b> Lunettes toujours.
+3504|<b>Ø30 ±0,05</b> : la pièce est bonne de 29,95 à 30,05. La tolérance dit de combien tu peux te tromper.
+3505|<b>Majuscule</b> : alésage (H7). <b>Minuscule</b> : arbre (g6).<br>La lettre dit <b>où</b> est la bande, le chiffre combien elle est <b>large</b> : plus il est petit, plus la cote est serrée.
+3506|<b>G00</b> court à la vitesse maximum : seulement dans l'air.<br><b>G01</b> avance à la vitesse <b>F</b> : c'est lui qui coupe.<br>F0.2 veut dire 0,2 mm à chaque tour de la pièce.
+3507|<b>T0101</b> : outil 1 avec correcteur 1.<br><b>G97 S1000 M03</b> : 1000 tours fixes, broche en avant.<br><b>M08</b> : arrosage ouvert. <b>M09</b> : fermé.<br><b>M05</b> : broche arrêtée.
+3508|<b>G42</b> : outil à droite du profil. Extérieur, vers la broche.<br><b>G41</b> : outil à gauche. Intérieur, vers la broche.<br><b>G40</b> : coupe. On l'active en rapide, avant de toucher la pièce.
+3509|<b>1.</b> Les millimètres entiers : le dernier trait avant le <b>zéro</b> du vernier.<br><b>2.</b> Le trait du vernier qui <b>coïncide</b> avec un trait au-dessus : ce sont les dixièmes et demi-dixièmes.<br><b>3.</b> Additionne. Ici 24 + 0,35 = <b>24,35</b>.
+3510|<b>Au-dessus</b> de la ligne les millimètres, <b>en dessous</b> les demi-millimètres, sur le <b>tambour</b> les centièmes.<br>Ici 12 + 0,5 + 0,28 = <b>12,78</b>.
+3511|<b>G71 U2. R1.</b><br>U : profondeur par passe, au rayon. R : dégagement.<br><b>G71 P10 Q20 U0.5 W0.1 F0.25</b><br>P et Q : première et dernière ligne du profil. U et W : surépaisseur.
+3512|<b>G75 R0.5</b> dégagement.<br><b>G75 X24. Z-29. P2000 Q2500 F0.08</b><br>P : chaque coup en X, microns. Q : décalage en Z, microns, plus petit que la lame.
+3513|<b>G83 Z-41. Q8000 F0.18</b><br>Tous les 8 mm il se retire et débourre. <b>G80</b> ferme le cycle.<br>Le cône du foret : pour Ø20 c'est environ 6 mm de plus.
+3514|<b>20</b> est le diamètre extérieur, <b>2,5</b> le pas : de combien la vis avance en un tour.<br>Hauteur (vis) : <b>0,6134 × pas</b> = 1,534 mm.<br>Fond : 20 − 2 × 1,534 = <b>Ø16,933</b>.
+3515|<b>G76 P021060 Q100 R0.03</b><br>P est fait de trois paires : <b>02</b> passes finales, <b>10</b> sortie (1 pas), <b>60</b> degrés.<br>Q : passe minimum en microns. R : dernière passe.
+3516|<b>G76 X16.933 Z-27. P1534 Q350 F2.5</b><br>X : fond. Z : fin. <b>P</b> : hauteur en microns. <b>Q</b> : première passe en microns. <b>F</b> : le pas.
+3517|<b>G92 X19.2 Z-20. F1.5</b> fait une passe complète. Ensuite il suffit d'écrire le nouveau X : X18.7, X18.4, X18.2, X18.16.
+3518|<b>Mors durs</b> : pour le brut, ils tiennent fort mais marquent.<br><b>Mors doux</b> : on les tourne sur la machine au diamètre de la pièce. Ils ne marquent pas et la pièce tourne au centre.
+3519|<b>EDIT</b> : écris et corrige.<br><b>MEM</b> : exécute le programme.<br><b>MDI</b> : une ligne à la volée.<br><b>JOG</b> : bouge avec les touches.<br><b>HANDLE</b> : bouge à la manivelle.<br><b>REF</b> : va au zéro machine.
+3520|<b>Niveaux</b> : huile des glissières et de l'hydraulique, arrosage.<br><b>Pressions</b> : air et mandrin.<br><b>Mise en chauffe</b> : 10–15 minutes à vitesse croissante. Une machine froide change les cotes.
+3521|<b>M98 P100 L3</b> exécute trois fois le programme O0100. <b>M99</b> le ferme.<br>Avec les cotes incrémentales <b>W</b> le même morceau de programme travaille à des endroits différents.
+3522|<b>#1=50.</b> met 50 dans la variable 1. Puis écris <b>X#1</b>.<br><b>WHILE[#1GT30.]DO1 ... END1</b> répète tant que la condition est vraie.<br>GT plus grand, LT plus petit, EQ égal, GE et LE avec l'égal.
+4001|matière
+4002|tours
+4003|axe
+4004|convexe
+4005|concave
+4006|centre
+4007|départ
+4008|arrivée
+4009|vers la broche
+4010|vers la face
+4011|pas
+4012|rapide
+4013|maximum
+4014|minimum
+4015|Plan coté
+4016|À l'extérieur
+4017|Dans les alésages
+4018|#1=46. puis G00 X[#1-6.]. Où va-t-il ?
+4019|Métrique M
+4020|Métrique fin MF
+4021|Gaz G (cylindrique)
+4022|Gaz R / Rc conique
+4023|Trapézoïdal Tr
+4024|ISO 262, pas gros. Avant-trou = D - P. Le taraud à refouler veut un trou plus grand (D - 0,45 P).
+4025|Pas fin (ISO 262) : s'écrit M10x1. Avant-trou = D - P.
+4026|Unifié en pouces, pas gros. Le nombre après le tiret est le nombre de filets par pouce.
+4027|Unifié en pouces, pas fin.
+4028|Unifié en pouces, pas extra-fin.
+4029|Tubes américains, conique 1:16 (1°47'). Le diamètre est celui au début du filetage. NPTF a les mêmes cotes mais étanche sans produit. Avant-trou pour taraud conique, indicatif.
+4030|ISO 228, filetage cylindrique non étanche. L'avant-trou est indicatif (D - 1,2 P) : suis le fabricant du taraud.
+4031|ISO 7, conique 1:16 : R est le mâle (extérieur), Rc la femelle, Rp la femelle cylindrique. Le diamètre est au plan de jauge. Avant-trou pour taraud conique, indicatif.
+4032|Whitworth en pouces, pas gros.
+4033|Whitworth en pouces, pas fin.
+4034|ISO 2904, vis de manœuvre. Le jeu au fond change avec le pas. S'usine avec un outil trapézoïdal.
+4035|Trapézoïdal américain en pouces, vis de manœuvre.
+4036|Presse-étoupes allemand (norme retirée, encore courant). Diamètre extérieur et filets par pouce.
+4037|moins
+4038|plus
+4039|(brut Ø{})
+4040|coordonnées
