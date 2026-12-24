@@ -2,6 +2,15 @@
 
 Hich-Officina: una voce per versione, la piu recente in alto.
 
+## 2.75.0 - Tutte le lingue complete
+**Novità**
+- Spagnolo, tedesco, francese, turco, russo, arabo, hindi, cinese, giapponese e coreano: tradotto tutto, anche le guide, le schede dei codici G e M, i problemi e rimedi, i messaggi del controllo e la spiegazione dei programmi. Prima circa metà dei testi si vedeva in inglese. In russo, arabo, hindi, cinese, giapponese e coreano i commenti dentro i programmi restano in inglese, perché i controlli leggono solo le lettere latine.
+**Errori corretti**
+- Alcuni titoli composti (per esempio "Albero h7", "Piastra" con la data, due lavorazioni nello stesso blocco) restavano in italiano anche in inglese.
+- Parole lunghe in tedesco, russo e francese uscivano dai pulsanti, e in tre schermate la pagina scorreva di lato. Ora vanno a capo.
+- Prove nuove: nessun testo in inglese nelle altre lingue, nessun numero scambiato di posto nelle traduzioni (assi, diametri, gradi), nessuna parola fuori dai pulsanti sui telefoni stretti.
+- Non provato: telefono vero, macchina reale. Le traduzioni non sono state riviste da persone di madrelingua.
+
 ## 2.74.0 - Dodici lingue e più controlli prima della macchina
 **Errori corretti**
 - Un numero scritto per sbaglio (per esempio un miliardo al posto di un diametro) poteva bloccare l'app. Ora c'è un messaggio, e tutti i campi sono stati provati con numeri impossibili.

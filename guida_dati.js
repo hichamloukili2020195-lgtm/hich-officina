@@ -97,7 +97,7 @@
       esempio: '', attenzione: 'Il controllo riguarda l\'app: il programma va comunque provato a vuoto.' },
     { id: 'lingua', t: 'Cambiare lingua', vai: 'impostazioni',
       passi: ['Impostazioni, Lingua: scegli tra 12 lingue, o Automatica per seguire il telefono.', 'I numeri restano 0-9 e i programmi ISO non cambiano.', 'I commenti dei programmi sono sempre senza accenti, così la macchina li legge.'],
-      esempio: '', attenzione: 'Se un testo non è ancora tradotto lo vedi in inglese.' }
+      esempio: '', attenzione: 'Se una traduzione non ti torna, segnalala dalle Impostazioni.' }
   ];
   if (typeof module !== 'undefined' && module.exports) module.exports = GUIDA;
   else radice.GuidaDati = GUIDA;

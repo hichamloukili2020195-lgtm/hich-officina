@@ -136,10 +136,17 @@ const server = http.createServer((q, r) => {
     await q.evaluate(() => { Lingua.inglesi = new Set(); });
     for (const s of schermi) {
       await q.evaluate(h => { location.hash = h; }, s); await q.waitForTimeout(90);
-      const r = await q.evaluate(() => ({ l: document.documentElement.scrollWidth - innerWidth, e: [...document.querySelectorAll('#schermo .errore')].map(e => e.textContent).filter(t => t === Lingua.t('Errore in questa schermata') || /Errore in questa/.test(t)) }));
+      const r = await q.evaluate(LARGO => ({ l: document.documentElement.scrollWidth - LARGO, e: [...document.querySelectorAll('#schermo .errore')].map(e => e.textContent).filter(t => t === Lingua.t('Errore in questa schermata') || /Errore in questa/.test(t)) }), q.viewportSize().width);
       ok(r.l <= 1, l + ' ' + s + ': la pagina scorre di lato di ' + r.l + ' px');
       ok(!r.e.length, l + ' ' + s + ': ' + r.e.join());
     }
+    // 2.75.0: su un telefono stretto nessuna parola esce dal suo pulsante o dallo schermo
+    { const largo = q.viewportSize(); await q.setViewportSize({ width: 340, height: 700 }); const esce = [];
+      for (const s of ['home', 'cad', 'codici', 'lavoro', 'g-calcola', 'g-disegna', 'g-controlla', 'g-archivio'].filter(x => schermi.includes(x))) {
+        await q.evaluate(h => { location.hash = h; }, s); await q.waitForTimeout(110);
+        esce.push(...await q.evaluate(s => [...document.querySelectorAll('#schermo button')].filter(e => { const b = e.getBoundingClientRect(); if (!b.width || getComputedStyle(e).overflowX === 'auto') return false; const g = document.createRange(); g.selectNodeContents(e); return [...g.getClientRects()].some(a => a.width && (a.right > b.right + 1.5 || a.left < b.left - 1.5)); }).map(e => s + ': ' + e.textContent.trim().slice(0, 30)), s));
+      }
+      ok(!esce.length, l + ', parole fuori dal pulsante: ' + esce.join(' | ')); await q.setViewportSize(largo); }
     // titoli interi e senza parole spezzate su un telefono stretto
     { const largo = q.viewportSize(); await q.setViewportSize({ width: 340, height: 700 });
       const rotti = await q.evaluate(async () => {

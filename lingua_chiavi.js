@@ -2835,7 +2835,7 @@ Lingua.chiavi([
 "Impostazioni, Lingua: scegli tra 12 lingue, o Automatica per seguire il telefono.",
 "I numeri restano 0-9 e i programmi ISO non cambiano.",
 "I commenti dei programmi sono sempre senza accenti, così la macchina li legge.",
-"Se un testo non è ancora tradotto lo vedi in inglese.",
+"Se una traduzione non ti torna, segnalala dalle Impostazioni.",
 "(versione {}.{}): {} programmi, {} macro, {} pezzi, {} utensili, {} foto.",
 "Dentro",
 "movimento di lavoro senza avanzamento F",

@@ -169,7 +169,7 @@ Dil değiştirme
 Ayarlar, Dil: 12 dilden birini veya telefona uyan Otomatik i seç.
 Rakamlar 0-9 kalır ve ISO programları değişmez.
 Program açıklamaları her zaman aksansızdır, böylece tezgah okur.
-Bir metin henüz çevrilmediyse İngilizce görürsün.
+Bir çeviri yanlış geliyorsa Ayarlar’dan bildir.
 (sürüm {}.{}): {} program, {} makro, {} parça, {} takım, {} fotoğraf.
 İçeride
 F ilerlemesi olmayan iş hareketi

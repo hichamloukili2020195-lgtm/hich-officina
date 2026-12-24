@@ -169,7 +169,7 @@ Sprache wechseln
 Einstellungen, Sprache: unter 12 Sprachen wählen, oder Automatisch wie das Handy.
 Die Ziffern bleiben 0-9 und die ISO-Programme ändern sich nicht.
 Programmkommentare sind immer ohne Umlaute und Akzente, damit die Maschine sie liest.
-Ist ein Text noch nicht übersetzt, siehst du ihn auf Englisch.
+Wenn dir eine Übersetzung falsch vorkommt, melde sie in den Einstellungen.
 (Version {}.{}): {} Programme, {} Makros, {} Teile, {} Werkzeuge, {} Fotos.
 Innen
 Arbeitsbewegung ohne Vorschub F

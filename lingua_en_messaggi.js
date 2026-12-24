@@ -18,7 +18,7 @@
   "Impostazioni, Lingua: scegli tra 12 lingue, o Automatica per seguire il telefono.": "Settings, Language: choose among 12 languages, or Automatic to follow the phone.",
   "I numeri restano 0-9 e i programmi ISO non cambiano.": "Digits stay 0-9 and ISO programs do not change.",
   "I commenti dei programmi sono sempre senza accenti, così la macchina li legge.": "Program comments never have accents, so the machine can read them.",
-  "Se un testo non è ancora tradotto lo vedi in inglese.": "If a text is not translated yet you see it in English.",
+  "Se una traduzione non ti torna, segnalala dalle Impostazioni.": "If a translation looks wrong to you, report it from Settings.",
   // ----- 2.74: lingue -----
   "passo {} di {}": "step {} of {}",
   "Una misura è troppo grande ({*}): controlla gli zeri e la virgola.": "A dimension is too large ({*}): check the zeros and the decimal point.",

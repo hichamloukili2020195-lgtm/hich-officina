@@ -2835,7 +2835,7 @@ Lingua.registraLista('fr', [
 "Réglages, Langue : choisis parmi 12 langues, ou Automatique pour suivre le téléphone.",
 "Les chiffres restent 0-9 et les programmes ISO ne changent pas.",
 "Les commentaires des programmes sont toujours sans accents, ainsi la machine les lit.",
-"Si un texte n'est pas encore traduit tu le vois en anglais.",
+"Si une traduction te semble fausse, signale-la depuis les Réglages.",
 "(version {}.{}) : {} programmes, {} macros, {} pièces, {} outils, {} photos.",
 "Dedans",
 "mouvement de travail sans avance F",
