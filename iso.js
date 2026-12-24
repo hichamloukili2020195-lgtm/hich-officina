@@ -172,6 +172,7 @@
       if (!rapido && !(st.f > 0)) avvisa('movimento di lavoro senza avanzamento F', riga, 'errore');
       if (!rapido && !st.mandrino && !st.mandrinoAvvisato && opz.controlloMandrino !== false) { avvisa('taglio con il mandrino fermo: manca M3 o M4 (o la S)', riga, 'errore'); st.mandrinoAvvisato = true; }
       if (rapido && !tornio && z < -1e-6 && st.z < -1e-6 && Math.hypot(x - st.x, y - st.y) > 1e-6) avvisa('rapido in X Y sotto Z0: possibile urto con il pezzo', riga, 'errore');
+      if (!rapido && tornio && Math.abs(x) < 0.02 && Math.abs(st.x) < 0.02) st.zAsse = Math.min(st.zAsse || 0, z);   // fin dove il centro e gia forato
       if (!rapido) st.zTaglioMin = Math.min(st.zTaglioMin === undefined ? 0 : st.zTaglioMin, z, st.z);
       if (rapido && !tornio && !st.inCiclo && z < Math.min(0, st.zTaglioMin === undefined ? 0 : st.zTaglioMin) - 1e-6 && st.z >= Math.min(0, st.zTaglioMin === undefined ? 0 : st.zTaglioMin) - 1e-6) avvisa('rapido che scende sotto Z0: controlla che lì non ci sia materiale', riga, 'avviso');
       if ([x, y, z].some(v => Math.abs(v) > 3000)) avvisa('quota oltre 3000 mm: forse un numero letto male', riga, 'errore');
@@ -243,6 +244,38 @@
       const lento = c === 85 || c === 84 || c === 89 || c === 74;
       muovi(x, y, r, !lento, riga);
       if (!st.ritornoR) muovi(x, y, zIn, true, riga);
+    }
+
+    /**
+     * G83 al tornio: foro frontale a beccate, con uscita fino a R dopo ogni beccata e ritorno al punto di partenza. I controlli scrivono R in due
+     * modi: negativo = distanza dal punto di partenza, positivo = quota. Q: col punto in mm, senza punto in millesimi. I J K: beccate che calano.
+     */
+    function foroTornio(w, testo, riga) {
+      const c = st.foroT, sc = scala(), qt = v => O.gc(v).replace(/\.$/, '');
+      if (w.R !== undefined) c.r = w.R < 0 ? c.z0 + w.R * sc : w.R > 0 ? w.R * sc : c.z0;
+      if (w.Z !== undefined) c.z = w.Z * sc; else if (w.W !== undefined) c.z = c.r + w.W * sc;
+      const x = w.X !== undefined ? w.X * sc : w.U !== undefined ? st.x + w.U * sc : st.x;
+      if (w.R < 0) {
+        if (c.r < (Math.abs(x) < 0.02 ? st.zAsse || 0 : 0) - 1e-6) avvisa('G83: con R' + qt(w.R) + ' il rapido arriva a Z' + qt(c.r) + ', dentro il pezzo: controlla la partenza e R', riga);
+        else avvisa('G83: R' + qt(w.R) + ' è letta come distanza dal punto di partenza, il rapido arriva a Z' + qt(c.r) + '. Se sul tuo controllo R è una quota, scendi in rapido a Z' + qt(w.R * sc) + ': guarda il manuale', riga, 'nota');
+      }
+      if (w.Q !== undefined) {
+        const punto = /Q[-+]?\d*\.\d*/.test(testo); c.q = Math.abs(w.Q) * (punto ? 1 : st.pollici ? 0.0001 : 0.001) * sc; c.i = 0;
+        if (c.q > 0 && c.q < 0.05) { avvisa('G83: Q' + qt(w.Q) + ' vale ' + qt(c.q) + ' mm, una beccata troppo piccola (senza punto Q è in millesimi): simulo il foro in una volta sola', riga); c.q = 0; }
+      } else if (w.I !== undefined) { c.q = Math.abs(w.I) * sc; c.i = Math.abs(w.J || 0) * sc; c.min = Math.max(0.05, Math.abs(w.K || 0) * sc); }
+      if (w.F !== undefined) st.f = w.F;
+      if (c.z === null) { avvisa('ciclo senza Z', riga); return; }
+      if (Math.abs(x) > 0.01 && !c.fuori) { c.fuori = true; avvisa('G83 con la punta a X' + qt(x) + ': fuori dal centro serve l\'utensile motorizzato', riga); }
+      muovi(x, st.y, st.z, true, riga); muovi(x, st.y, c.r, true, riga);
+      let z = c.r, q = c.q > 0 ? c.q : Infinity;
+      for (let n = 0; z > c.z + 1e-9 && n < 1000; n++) {
+        if (n) muovi(x, st.y, z + 0.5, true, riga);
+        z = n === 999 ? c.z : Math.max(z - q, c.z); muovi(x, st.y, z, false, riga, true);
+        if (z > c.z + 1e-9) muovi(x, st.y, c.r, true, riga);
+        if (c.i) q = Math.max(c.min, q - c.i);
+      }
+      if (w.P > 0) st.pausa += w.P / 1000;
+      muovi(x, st.y, c.r, true, riga); muovi(x, st.y, c.z0, true, riga);
     }
 
     // pila delle chiamate: {riga di ritorno, locali, ripetizioni}
@@ -616,7 +649,7 @@
         let mossa = null, numG = null, senzaAssi = false;
         for (const g of w.G) {
           const gg = Math.round(g * 10) / 10;
-          if (gg === 0 || gg === 1 || gg === 2 || gg === 3) { if (st.ciclo) avvisa('ciclo fisso G' + st.ciclo + ' chiuso senza G80', riga, 'avviso'); st.moto = gg; mossa = gg; st.ciclo = null; st.cicloT = null; }
+          if (gg === 0 || gg === 1 || gg === 2 || gg === 3) { if ((st.ciclo || st.foroT && st.foroT.g === 83) && !w.G.includes(80)) avvisa('ciclo fisso G' + (st.ciclo || st.foroT.g) + ' chiuso senza G80', riga, 'avviso'); st.moto = gg; mossa = gg; st.ciclo = null; st.cicloT = null; st.foroT = null; }
           else if (gg === 4) { st.pausa += (w.P !== undefined ? w.P / 1000 : (w.X || w.U || 0)); senzaAssi = true; }
           else if (gg === 17 || gg === 18 || gg === 19) st.piano = gg;
           else if (gg === 20) st.pollici = true; else if (gg === 21) st.pollici = false;
@@ -629,13 +662,14 @@
           else if (gg === 50 && tornio) { if (w.S !== undefined) { st.giriMax = w.S; w.S = undefined; } senzaAssi = true; }
           else if (gg === 92 && tornio && w.S !== undefined && w.X === undefined && w.Z === undefined) { st.giriMax = w.S; w.S = undefined; }
           else if ((gg === 10 || gg === 52 || gg === 92) && !tornio) { senzaAssi = true; if (gg !== 10) avvisa('G' + gg + ': spostamento dell\'origine non simulato', riga); }
-          else if (gg === 32 || gg === 33) { st.moto = 32; mossa = 32; st.cicloT = null; }
-          else if (gg === 80) { st.ciclo = null; st.cicloT = null; }
+          else if (gg === 32 || gg === 33) { st.moto = 32; mossa = 32; st.cicloT = null; st.foroT = null; }
+          else if (gg === 80) { st.ciclo = null; st.cicloT = null; st.foroT = null; }
+          else if (tornio && gg >= 81 && gg <= 89 && gg % 1 === 0) { st.foroT = { g: gg, z0: st.z, r: st.z, z: null, q: 0, i: 0 }; st.cicloT = null; if (gg !== 83) avvisa('G' + gg + ' non simulato', riga); }
           else if ([73, 74, 76, 81, 82, 83, 84, 85, 86, 87, 88, 89].includes(gg) && !tornio) {
             st.ciclo = gg; st.zIniz = st.z;
             if (gg === 76 || gg === 87 || gg === 88) avvisa('ciclo G' + gg + ' simulato come foratura semplice', riga);
           }
-          else if (tornio && [70, 71, 72, 73, 74, 75, 76].includes(gg)) { if (!cicloTornio(gg, w, riga)) avvisa('ciclo G' + gg + ' scritto in un modo che non simulo: il percorso manca', riga); senzaAssi = true; numG = 'ciclo'; }
+          else if (tornio && [70, 71, 72, 73, 74, 75, 76].includes(gg)) { st.foroT = null; if (!cicloTornio(gg, w, riga)) avvisa('ciclo G' + gg + ' scritto in un modo che non simulo: il percorso manca', riga); senzaAssi = true; numG = 'ciclo'; }
           else if (gg === 65) numG = 65;
           else if (gg === 28 || gg === 30 || gg === 53) { numG = gg; }
           else if (gg === 31) { st.moto = 31; mossa = 31; }
@@ -697,6 +731,11 @@
         if (w.M.some(k => Math.round(k) === 98 || Math.round(k) === 99) || senzaAssi) continue;
         if (tornio && typeof numG === 'string' && numG.startsWith('semplice')) { cicloSemplice(Number(numG.slice(8)), w, riga); continue; }
         if (tornio && st.cicloT && mossa === null && (w.X !== undefined || w.Z !== undefined || w.U !== undefined || w.W !== undefined)) { cicloSemplice(st.cicloT.gg, w, riga); continue; }
+        // cicli di foratura del tornio: restano attivi, e Z e R sono dati del ciclo e non un movimento
+        if (st.foroT && mossa === null && !numG) {
+          if (st.foroT.g === 83 && ['X', 'Z', 'U', 'W', 'C', 'H', 'R'].some(k => w[k] !== undefined)) { if (!cicloBloccato(83, riga)) foroTornio(w, t, riga); }
+          continue;
+        }
         // coordinate
         const haAssi = w.X !== undefined || w.Y !== undefined || w.Z !== undefined || w.U !== undefined || w.W !== undefined || (!tornio && w.V !== undefined);
         if (!haAssi && mossa === null) continue;

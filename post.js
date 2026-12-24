@@ -127,6 +127,7 @@
       if (gs.includes(97) || (p.S !== undefined && !gs.length)) { s = p.S; out.push(r.replace(/\.(?=\s|$)/g, '')); continue; }
       // qui G70 e G71 vogliono dire pollici e millimetri: un ciclo lasciato com'e sarebbe pericoloso
       if (tornio && gs.some(g => g >= 70 && g <= 76)) return { errore: 'I cicli fissi del tornio (G70-G76) non esistono in questo linguaggio: rifai il programma scegliendo "Passate scritte una per una". Qui sotto resta il programma ISO.', righe: [] };
+      if (tornio && gs.some(g => g >= 81 && g <= 89)) return { errore: 'I cicli di foratura del tornio (G81-G89) non esistono in questo linguaggio: scrivi le beccate una per una. Qui sotto resta il programma ISO.', righe: [] };
       if (gs.includes(4)) { out.push('G4 F' + numero(p.X !== undefined ? p.X : (p.P || 0) / 1000)); continue; }
       const ciclo = !tornio ? gs.find(g => [73, 81, 82, 83, 84, 85, 86].includes(g)) : undefined;
       if (ciclo) {

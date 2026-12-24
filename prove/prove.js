@@ -1043,9 +1043,9 @@ prova('codici G e M: schede complete, fresa e tornio separati, esempi che si sim
     assert.ok(!err.length, k.c + ' ' + k.m + ': errori nel controllo: ' + JSON.stringify(err.map(x => x.testo)));
   });
   // i codici che cambiano significato tra fresa e tornio hanno due schede
-  ['G73', 'G74', 'G76', 'G90', 'G92', 'G94', 'G98', 'G99'].forEach(c => assert.ok(visti.has(c + 'f') && visti.has(c + 't'), c + ': manca una delle due schede'));
+  ['G73', 'G74', 'G76', 'G83', 'G90', 'G92', 'G94', 'G98', 'G99'].forEach(c => assert.ok(visti.has(c + 'f') && visti.has(c + 't'), c + ': manca una delle due schede'));
   // ricerca: per codice (anche con lo zero o lo spazio), per parola, per macchina
-  assert.deepStrictEqual(O.cercaCodici('G83').map(k => k.c), ['G83']);
+  assert.deepStrictEqual(O.cercaCodici('G83').map(k => k.c + k.m), ['G83f', 'G83t']);
   assert.deepStrictEqual(O.cercaCodici('g 01').map(k => k.c), ['G1']);
   assert.deepStrictEqual(O.cercaCodici('G56').map(k => k.c), ['G54']);
   assert.deepStrictEqual(O.cercaCodici('G76', 't').map(k => k.t), ['Filettatura a più passate']);
@@ -2648,5 +2648,37 @@ prova('M98 con le ripetizioni davanti al numero (P30200)', () => {
   assert.strictEqual(conta('M98 P30200', 'O30200').x, 1, 'se il programma a cinque cifre c\'e, vale quello');
   const dice = t => O.spiegaRighe(t, 'fresa').righe[0].frase; assert.ok(/O0200, 3 volte/.test(dice('M98 P30200\nM30\nO0200\nM99')), dice('M98 P30200')); assert.ok(/O30200\./.test(dice('M98 P30200\nM30\nO30200\nM99'))); assert.ok(/O1000, 2 volte/.test(dice('M98 P1000 L2')));
   assert.ok(/O201/.test(conta('M98 P30201', 'O0200').avvisi), 'il messaggio dice il programma che manca');
+});
+prova('G83 sul tornio: beccate, R come distanza o come quota, chiusura', () => {
+  const T = 'G21 G40 G99\nT0505\nG97 S400 M3\nG0 X0. Z5.\n', F = '\nG80\nG0 Z100.\nM30', sim = (c, testa) => { const r = O.eseguiISO((testa || T) + c + F, { modo: 'tornio' }); assert.ok(!r.errore, r.errore); return r; };
+  const seg = r => r.segmenti.filter(s => s.riga === 4), fondi = r => seg(r).filter(s => !s.rapido).map(s => +s.z.toFixed(3)), dice = r => r.segnalazioni.map(s => s.livello + ' ' + s.testo).join(' | ');
+  // R-3 = 3 mm dal punto di partenza (Z5): si comincia a Z2; Q in millesimi; dopo ogni beccata fino a R, alla fine al punto di partenza
+  const a = sim('G83 Z-41. R-3. Q8000 F0.18'); assert.deepStrictEqual(fondi(a), [-6, -14, -22, -30, -38, -41]); vicino(seg(a)[0].z, 2); assert.ok(seg(a)[0].rapido); vicino(seg(a).pop().z, 5);
+  const su = seg(a).filter(s => s.rapido && s.z > s.z0); assert.strictEqual(su.filter(s => Math.abs(s.z - 2) < 1e-9).length, 6, 'fuori dal foro dopo ogni beccata');
+  seg(a).filter(s => s.rapido && s.z < s.z0).slice(1).forEach((s, i) => vicino(s.z, fondi(a)[i] + 0.5)); assert.ok(/nota .*Z2/.test(dice(a)) && !/errore|avviso/.test(dice(a)), dice(a));
+  // R positivo = quota; Q col punto = millimetri
+  assert.deepStrictEqual(fondi(sim('G83 Z-41. R2. Q8. F0.18')), fondi(a)); assert.strictEqual(dice(sim('G83 Z-41. R2. Q8. F0.18')), '');
+  assert.deepStrictEqual(fondi(sim('G83 Z-20. F0.18')), [-20]); assert.deepStrictEqual(fondi(sim('G83 X0. Z-20. Q10000 F0.18')), [-5, -15, -20]);
+  assert.deepStrictEqual(fondi(sim('G83 Z-20. R2. I10. J2. K5. F0.18')), [-8, -16, -20]);
+  // beccata di pochi millesimi: quasi sempre manca il punto
+  const q = sim('G83 Z-41. R2. Q8 F0.18'); assert.deepStrictEqual(fondi(q), [-41]); assert.ok(/avviso .*Q8 /.test(dice(q)), dice(q));
+  assert.ok(/avviso .*dentro il pezzo/.test(dice(sim('G83 Z-41. R-9. Q8000 F0.18'))));
+  // una passata esterna profonda non vuol dire che al centro c'e gia il foro; un foro gia fatto si
+  const dopo = c => dice(O.eseguiISO('G21 G99\nT0101\nG97 S400 M3\n' + c + '\nG0 Z5.\nG0 X0.\nG83 Z-41. R-9. Q8000 F0.18\nG80\nM30', { modo: 'tornio' }));
+  assert.ok(/dentro il pezzo/.test(dopo('G0 X40. Z2.\nG1 Z-30. F0.2\nG0 X60.')), 'passata esterna'); assert.ok(!/dentro il pezzo/.test(dopo('G0 X0. Z2.\nG1 Z-20. F0.1')), 'foro gia fatto');
+  // resta attivo fino a G80 o a un movimento
+  const due = O.eseguiISO(T + 'G83 Z-10. R2. Q5. F0.1\nZ-30.\nG80\nZ20.\nM30', { modo: 'tornio' }); assert.ok(due.segmenti.some(s => s.riga === 5 && !s.rapido && Math.abs(s.z + 30) < 1e-9)); assert.ok(due.segmenti.filter(s => s.riga === 7).every(s => s.rapido && s.z === 20));
+  assert.ok(/G83 chiuso senza G80/.test(dice(O.eseguiISO(T + 'G83 Z-10. R2. Q5. F0.1\nG0 Z50.\nM30', { modo: 'tornio' })))); assert.ok(!/senza G80/.test(dice(O.eseguiISO(T + 'G83 Z-10. R2. Q5. F0.1\nG0 G80 Z50.\nM30', { modo: 'tornio' }))));
+  assert.ok(/motorizzato/.test(dice(O.eseguiISO(T.replace('X0.', 'X40.') + 'G83 Z-10. R2. Q5. F0.1\nG80\nM30', { modo: 'tornio' }))));
+  const frase = O.spiegaRighe(T + 'G83 Z-41. R-3. Q8000 F0.18', 'tornio').righe[4].frase; assert.ok(/foratura profonda/.test(frase));
+  const L = require('../lingua.js'); ['lingua_en', 'lingua_en_messaggi', 'lingua_en_pratica'].forEach(f => require('../' + f + '.js')); assert.ok(!/passo|fondo|piano/.test(L.t(frase, 'en')), L.t(frase, 'en'));
+  // tempo: il taglio dura quanto un foro senza beccate, piu 0,5 mm di rientro per beccata
+  const taglio = r => seg(r).filter(s => !s.rapido).reduce((t, s) => t + s.dt, 0); vicino(taglio(a), (43 + 5 * 0.5) / (0.18 * 400), 1e-6);
+});
+prova('G83 del tornio non passa in un linguaggio che non lo ha', () => {
+  const r = O.postProcessor(['T0505', 'G97 S400 M3', 'G0 X0. Z5.', 'G83 Z-41. R-3. Q8000 F0.18', 'G80', 'M30'], { linguaggio: 'cicli', modo: 'tornio' }); assert.ok(/G81-G89/.test(r.errore) && !r.righe.length);
+});
+prova('tornio: un ciclo che non si simula non disegna un rapido dentro il pezzo', () => {
+  for (const g of [81, 82, 84, 85, 86, 87, 88, 89]) { const r = O.eseguiISO('G21 G99\nT0505\nG97 S400 M3\nG0 X0. Z5.\nG' + g + ' Z-20. F1.5\nZ-25.\nG80\nG0 Z100.\nM30', { modo: 'tornio' }); assert.ok(r.segmenti.every(s => s.z >= 0), 'G' + g + ' entra in rapido'); assert.ok(r.segnalazioni.some(s => s.testo.includes('G' + g + ' non simulato'))); vicino(r.segmenti[r.segmenti.length - 1].z, 100); }
 });
 console.log(process.exitCode ? 'PROVE FALLITE' : 'OK ' + n + ' prove');

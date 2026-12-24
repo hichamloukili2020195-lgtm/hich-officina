@@ -1667,3 +1667,15 @@ Broca Ø{} para {*} ({} agujeros) T{}
 {} agujero con {*}, plano R{}, retorno al plano inicial (G98).
 fondo {*}
 vuelta completa: el final del arco es igual al inicio. Si aquí querías un radio pequeño, la máquina da toda la vuelta y entra en la pieza
+G83: R{} se lee como distancia desde el punto de partida, el rápido llega a Z{}. Si en tu control R es una cota, bajas en rápido a Z{}: mira el manual
+G83: con R{} el rápido llega a Z{}, dentro de la pieza: revisa el punto de partida y R
+G83: Q{} vale {} mm, un picoteo demasiado pequeño (sin punto Q va en micras): simulo el agujero de una sola vez
+#472
+G83 con la broca en X{}: fuera del centro hace falta herramienta motorizada
+Los ciclos de taladrado del torno (G81-G89) no existen en este lenguaje: escribe los picoteos uno por uno. Aquí abajo queda el programa ISO.
+Taladrado frontal profundo con picoteo
+Taladra a lo largo de Z en pasadas de Q: después de cada pasada la broca sale hasta R para sacar la viruta y vuelve a entrar. Al final vuelve al punto de partida. Sigue activo hasta G80.
+inicio del agujero: negativo = distancia desde el punto de partida, positivo = cota
+pasada: sin punto en micras (8000 = 8 mm), con punto en mm
+R y Q cambian de un control a otro, y en muchos se elige si la broca sale del todo o solo un poco: mira el manual. La simulación sale siempre hasta R.
+T{} taladrado profundo o ranura frontal

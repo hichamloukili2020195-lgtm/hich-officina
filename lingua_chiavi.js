@@ -4716,5 +4716,16 @@ Lingua.chiavi([
 "(piano R {*})",
 "{} foro con {*}, piano R{}, ritorno al piano iniziale (G98).",
 "fondo {*}",
-"giro completo: l'arrivo dell'arco è uguale alla partenza. Se qui volevi un piccolo raccordo, la macchina gira tutto intorno ed entra nel pezzo"
+"giro completo: l'arrivo dell'arco è uguale alla partenza. Se qui volevi un piccolo raccordo, la macchina gira tutto intorno ed entra nel pezzo",
+"G83: R{} è letta come distanza dal punto di partenza, il rapido arriva a Z{}. Se sul tuo controllo R è una quota, scendi in rapido a Z{}: guarda il manuale",
+"G83: con R{} il rapido arriva a Z{}, dentro il pezzo: controlla la partenza e R",
+"G83: Q{} vale {} mm, una beccata troppo piccola (senza punto Q è in millesimi): simulo il foro in una volta sola",
+"G83 con la punta a X{}: fuori dal centro serve l'utensile motorizzato",
+"I cicli di foratura del tornio (G81-G89) non esistono in questo linguaggio: scrivi le beccate una per una. Qui sotto resta il programma ISO.",
+"Foratura profonda frontale a beccate",
+"Fora lungo Z a passate di Q: dopo ogni passata la punta esce fino a R per scaricare il truciolo, poi rientra. Alla fine torna al punto di partenza. Resta attivo fino a G80.",
+"inizio del foro: negativo = distanza dal punto di partenza, positivo = quota",
+"passata: senza punto in micron (8000 = 8 mm), col punto in mm",
+"R e Q cambiano da un controllo all'altro, e su molti si sceglie se la punta esce del tutto o solo di poco: guarda il manuale. La simulazione esce sempre fino a R.",
+"T{} foratura profonda o gola frontale"
 ]);

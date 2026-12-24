@@ -2,6 +2,16 @@
 
 Hich-Officina: una voce per versione, la piu recente in alto.
 
+## 2.78.0 - G83 al tornio
+**Errori corretti**
+- Tornio: con un ciclo di foratura non simulato (G81-G89) l'app avvisava, ma disegnava un rapido dentro il pezzo fino al fondo del foro. Ora il movimento finto non c'è più.
+- G83 del tornio veniva lasciato com'era anche nel linguaggio con i cicli a nome, dove non esiste. Ora l'app lo dice e non traduce.
+**Novità**
+- G83 al tornio (foro frontale a beccate): simulazione, controllo, spiegazione e scheda del codice. La punta esce fino a R dopo ogni beccata, rientra a mezzo millimetro dal fondo e alla fine torna al punto di partenza.
+- R cambia da un controllo all'altro: negativo è letto come distanza dal punto di partenza, positivo come quota. Con R negativo l'app scrive dove arriva il rapido nei due casi. Q senza punto è in micron, col punto in millimetri.
+- Avvisi: rapido che arriva dentro il pezzo, beccata di pochi millesimi (di solito manca il punto), punta fuori dal centro, G80 dimenticato.
+- Non provato: macchina reale. G84 e G85 del tornio e i cicli radiali restano non simulati.
+
 ## 2.77.1 - Archi con I e K nei cicli del tornio
 **Errori corretti**
 - G71 e G73: nel profilo gli archi scritti con I e K erano simulati come linee dritte nelle passate di sgrossatura. Ora sono uguali a quelli scritti con R (la finitura G70 era già giusta).

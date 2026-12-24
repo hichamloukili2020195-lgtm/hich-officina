@@ -13,6 +13,7 @@
     82: 'foratura con sosta sul fondo', 83: 'foratura profonda a gradini con ritorno', 84: 'maschiatura', 85: 'alesatura (entra e esce in lavoro)',
     86: 'alesatura con arresto del mandrino', 87: 'alesatura con rotazione inversa', 88: 'alesatura con sosta e arresto', 89: 'alesatura con sosta'
   };
+  const FORI_T = [83, 84, 85];   // cicli di foratura frontale del tornio
   const GRUPPO_CICLO = { 73: 'foratura', 81: 'foratura', 82: 'foratura', 83: 'foratura', 84: 'maschiatura', 74: 'maschiatura', 76: 'alesatura', 85: 'alesatura', 86: 'alesatura', 87: 'alesatura', 88: 'alesatura', 89: 'alesatura' };
 
   /** Divide una riga pulita in parole: {G:[numeri], M:[numeri], v:{lettera: testo}}. */
@@ -78,7 +79,7 @@
     // ---- codici G (senza il movimento) ----
     G.forEach(g => {
       const D = dis('D'), H = dis('H'), P = dis('P');
-      if (!tor && CICLI[g]) { c.ciclo = g; ciclo = g; return; }
+      if (tor ? FORI_T.includes(g) : CICLI[g]) { c.ciclo = g; ciclo = g; return; }
       switch (g) {
         case 0: case 1: case 2: case 3: break;
         case 4: parti.push('Pausa' + (v.X !== undefined || v.U !== undefined ? ' di ' + vis(v.X !== undefined ? v.X : v.U) + ' secondi' : P ? ' (P' + P + ' millisecondi)' : '')); break;
@@ -125,7 +126,7 @@
     });
     if (moti.length || G.some(g => g === 32 || g === 33)) c.cicloT = null;
     if (moti.length) { c.moto = moti[moti.length - 1]; c.ciclo = null; ciclo = null; }
-    if (G.some(g => CICLI[g]) && !tor) ciclo = G.filter(g => CICLI[g]).pop();
+    if (G.some(g => tor ? FORI_T.includes(g) : CICLI[g])) ciclo = G.filter(g => tor ? FORI_T.includes(g) : CICLI[g]).pop();
 
     // ---- utensile ----
     if (v.T !== undefined) {
@@ -179,13 +180,13 @@
     const fTxt = v.F !== undefined ? ' con avanzamento ' + vis(v.F) + (tor || c.perGiro ? ' mm/giro' : ' mm/min') : '';
     if (tor && c.cicloT && semplice === undefined && conAssiT && haMoto) {
       parti.push(passataSemplice(c.cicloT, false)); tipo = 'lavoro'; if (c.cicloT === 92) filetto = true;
-    } else if (c.ciclo && !tor && !moti.length && (ciclo || haXY || v.Z !== undefined)) {
+    } else if (c.ciclo && !moti.length && (ciclo || haXY || v.Z !== undefined)) {
       const q = [];
       if (v.Z !== undefined) q.push('fondo Z ' + vis(v.Z)); if (v.R !== undefined) q.push('piano R ' + vis(v.R));
       if (v.Q !== undefined) q.push('passo Q ' + vis(v.Q)); if (v.P !== undefined) q.push('sosta P ' + vis(v.P)); if (v.F !== undefined) q.push('F ' + vis(v.F));
       const nome = CICLI[c.ciclo] || 'ciclo G' + c.ciclo;
       parti.push((ciclo ? 'Ciclo fisso G' + c.ciclo + ': ' : 'Ciclo G' + c.ciclo + ': ') + nome + (haXY ? ' nel punto ' + assi.filter(a => a !== 'Z').map(a => a + ' ' + vis(v[a])).join(', ') : ' (dati del ciclo)') + (q.length ? ' (' + q.join(', ') + ')' : ''));
-      punto = haXY; tipo = 'ciclo';
+      punto = tor || haXY; tipo = 'ciclo';
     } else if (haMoto) {
       const mt = moti.length ? c.moto : c.moto;
       if (mt === 0) { parti.push('Rapido (senza tagliare) ' + (incr ? 'di ' : 'a ') + dove()); tipo = 'rapido'; }

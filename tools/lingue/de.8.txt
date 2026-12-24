@@ -1667,3 +1667,15 @@ Bohrer Ø{} für {*} ({} Bohrungen) T{}
 {} Bohrung mit {*}, Ebene R{}, Rückzug auf die Ausgangsebene (G98).
 Grund {*}
 voller Kreis: der Bogen endet, wo er anfängt. Falls hier ein kleiner Radius gemeint war, fährt die Maschine ganz herum und schneidet ins Teil
+G83: R{} wird als Abstand vom Startpunkt gelesen, der Eilgang endet bei Z{}. Ist R an deiner Steuerung eine Position, fährst du im Eilgang auf Z{}: sieh im Handbuch nach
+G83: mit R{} endet der Eilgang bei Z{}, im Werkstück: Startpunkt und R prüfen
+G83: Q{} bedeutet {} mm, ein zu kleiner Bohrhub (ohne Punkt gilt Q in Mikrometern): die Bohrung wird in einem Zug simuliert
+#472
+G83 mit dem Bohrer auf X{}: außerhalb der Mitte braucht es ein angetriebenes Werkzeug
+Die Bohrzyklen der Drehmaschine (G81-G89) gibt es in dieser Sprache nicht: schreib die Bohrhübe einzeln. Unten steht weiter das ISO-Programm.
+Tieflochbohren an der Stirnseite mit Entspänen
+Bohrt entlang Z in Hüben von Q: nach jedem Hub fährt der Bohrer bis R heraus, um die Späne zu entfernen, und dann wieder hinein. Am Ende fährt er zum Startpunkt zurück. Bleibt bis G80 aktiv.
+Beginn der Bohrung: negativ = Abstand vom Startpunkt, positiv = Position
+Bohrhub: ohne Punkt in Mikrometern (8000 = 8 mm), mit Punkt in mm
+R und Q sind je nach Steuerung verschieden, und oft lässt sich wählen, ob der Bohrer ganz oder nur wenig zurückfährt: sieh im Handbuch nach. Die Simulation fährt immer bis R zurück.
+T{} Tieflochbohren oder Axialeinstich
