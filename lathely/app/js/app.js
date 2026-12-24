@@ -6,7 +6,7 @@
   const h = L.h = function (sel, a, ...figli) {
     const [tag, ...cl] = sel.split('.'), e = document.createElement(tag || 'div'); if (cl.length) e.className = cl.join(' ');
     if (a && (a.nodeType || typeof a !== 'object' || Array.isArray(a))) { figli.unshift(a); a = null; }
-    for (const k in a || {}) { const v = a[k]; if (v === undefined || v === null || v === false) continue; if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (k === 'html') { e.innerHTML = L.tHtml(v); if (L.lingua !== 'it' && v.includes('<text')) requestAnimationFrame(() => L.adatta(e)); } else if (k === 'style') e.style.cssText = v; else if (k === 'value') e.value = v; else e.setAttribute(k, v === true ? '' : k === 'aria-label' || k === 'title' || k === 'placeholder' ? L.t(v) : v); }
+    for (const k in a || {}) { const v = a[k]; if (v === undefined || v === null || v === false) continue; if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (k === 'html') { e.innerHTML = L.tHtml(v); if (v.includes('<text')) (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(() => L.adatta(e))); } else if (k === 'style') e.style.cssText = v; else if (k === 'value') e.value = v; else e.setAttribute(k, v === true ? '' : k === 'aria-label' || k === 'title' || k === 'placeholder' ? L.t(v) : v); }
     const fermo = a && a['data-no'] !== undefined;                 // testo che non si traduce
     figli.flat(9).forEach(f => { if (f !== null && f !== undefined && f !== false) e.append(f.nodeType ? f : fermo ? String(f) : L.t(String(f))); }); return e;
   };
@@ -15,8 +15,10 @@
   // testi piu lunghi dell'italiano nei disegni: si stringono finche non escono e non si toccano
   L.adatta = function (e) {
     e.querySelectorAll('svg').forEach(v => { const vb = v.viewBox.baseVal; if (!vb || !vb.width) return; const t = [...v.querySelectorAll('text')].filter(x => !x.getAttribute('transform')).map(x => ({ x, b: x.getBBox(), k: 1 })).filter(q => q.b.width);
+      // una scritta dentro un riquadro grigio non deve uscirne
+      const gr = [...v.querySelectorAll('rect.f-gr')].map(x => x.getBBox()); t.forEach(q => { const y = q.b.y + q.b.height / 2, g = gr.find(g => q.b.x >= g.x && q.b.x < g.x + g.width && y > g.y && y < g.y + g.height); q.fine = g ? g.x + g.width - 5 : vb.x + vb.width - 1; });
       const fascia = q => { const a = getComputedStyle(q.x).textAnchor, c = q.b.x + q.b.width / 2, w = q.b.width * q.k; return a === 'middle' ? [c - w / 2, c + w / 2] : a === 'end' ? [q.b.x + q.b.width - w, q.b.x + q.b.width] : [q.b.x, q.b.x + w]; };
-      for (let g = 0; g < 14; g++) { let mosso = false; const giu = q => { if (q.k > 0.56) { q.k *= 0.94; mosso = true; } }; t.forEach((q, i) => { const [a, b] = fascia(q); if (a < vb.x + 1 && q.k * q.b.width > 8 || b > vb.x + vb.width - 1) giu(q); for (let j = i + 1; j < t.length; j++) { const r = t[j], [c, d] = fascia(r); if (Math.min(q.b.y + q.b.height, r.b.y + r.b.height) - Math.max(q.b.y, r.b.y) > 4 && Math.min(b, d) - Math.max(a, c) > -2) { giu(q); giu(r); } } }); if (!mosso) break; }
+      for (let g = 0; g < 14; g++) { let mosso = false; const giu = q => { if (q.k > 0.56) { q.k *= 0.94; mosso = true; } }; t.forEach((q, i) => { const [a, b] = fascia(q); if (a < vb.x + 1 && q.k * q.b.width > 8 || b > q.fine) giu(q); for (let j = i + 1; j < t.length; j++) { const r = t[j], [c, d] = fascia(r); if (Math.min(q.b.y + q.b.height, r.b.y + r.b.height) - Math.max(q.b.y, r.b.y) > 4 && Math.min(b, d) - Math.max(a, c) > -2) { giu(q); giu(r); } } }); if (!mosso) break; }
       t.forEach(q => { if (q.k < 1) q.x.style.fontSize = parseFloat(getComputedStyle(q.x).fontSize) * q.k + 'px'; }); });
   };
   L.testo = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

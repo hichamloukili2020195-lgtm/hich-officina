@@ -8,7 +8,7 @@ body[data-pieno=si] #barra{display:none}
 .risposta{display:flex;align-items:baseline;justify-content:center;gap:8px;margin:18px auto 12px;padding:8px 16px;max-width:320px;background:var(--carta);border:1.5px solid var(--linea);border-radius:var(--r)}
 .risposta:focus-within{border-color:var(--caldo)}.risposta.ok{border-color:var(--ok);background:var(--ok-f)}.risposta.ko{border-color:var(--ko);background:var(--ko-f)}
 .risposta input{width:100%;min-width:0;border:0;background:none;outline:none;font:700 32px/1.3 var(--mono);text-align:center}.risposta b{font:700 32px/1.3 var(--mono);color:var(--caldo-testo)}.risposta em{font-style:normal;color:var(--inch2);white-space:nowrap}
-.tastierino{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:360px;margin:0 auto}.tastierino .tk{height:50px;border:0;border-radius:6px;font:600 21px Barlow;background:var(--carta);box-shadow:0 1px 0 var(--linea),0 0 0 1px var(--linea)}.tastierino .tk.fz{background:var(--carta2);color:var(--verde)}.tastierino .tk:last-child{grid-column:span 4}.tastierino .tk:active{background:var(--verde-chiaro)}
+.tastierino{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:360px;margin:0 auto}.tastierino .tk{height:50px;border:0;border-radius:6px;font:600 21px var(--testo);background:var(--carta);box-shadow:0 1px 0 var(--linea),0 0 0 1px var(--linea)}.tastierino .tk.fz{background:var(--carta2);color:var(--verde)}.tastierino .tk:last-child{grid-column:span 4}.tastierino .tk:active{background:var(--verde-chiaro)}
 /* temi */
 .temi{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}.tema{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;background:var(--carta);border-radius:var(--r);padding:12px 14px}.tema b{display:block;font:700 20px/1.1 var(--tit)}.tema small{color:var(--inch2);font-size:14px}.tema .voto{font:700 20px var(--tit);color:var(--inch2);font-variant-numeric:tabular-nums}.tema.ok .voto{color:var(--ok)}
 .tema .barra{grid-column:1/3;height:5px;border-radius:3px;background:var(--carta2);overflow:hidden}.tema .barra i{display:block;height:100%;background:var(--caldo)}.tema.ok .barra i{background:var(--ok)}
@@ -50,3 +50,5 @@ b,small,h1,h2,h3,p,button,a,label,td,th,li{overflow-wrap:break-word;-webkit-hyph
 [dir=rtl] svg text{unicode-bidi:plaintext}
 
 .tk .ico{width:20px;height:20px;display:block;margin:auto}.tastierino .tk .ico{width:25px;height:25px}
+@media (max-width:359px){.grandi{grid-template-columns:minmax(0,1.15fr) minmax(0,1.1fr) minmax(0,1.1fr) 58px;gap:6px}.gr{font-size:13px;letter-spacing:0;padding:0 2px}.fungo{width:58px;height:58px}}
+@media (max-height:640px){.vista-dis .foglio-dis{flex-basis:108px;height:108px}}

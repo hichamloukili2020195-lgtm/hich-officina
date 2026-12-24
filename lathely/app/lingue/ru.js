@@ -39,7 +39,7 @@ L.dizionario('ru',{
 "Profilo e impostazioni":"Профиль и настройки",
 "Riprendi · {}":"Продолжить · {}",
 "Comincia da qui":"Начни отсюда",
-"{} schede · circa {} minuti":"{} карточек · около {} мин",
+"{} schede · circa {} minuti":"карточек: {} · около {} мин",
 "Corso completato":"Курс пройден",
 "Ora mettiti alla prova":"Теперь проверь себя",
 "Sfide e pezzo del giorno":"Задания и деталь дня",
