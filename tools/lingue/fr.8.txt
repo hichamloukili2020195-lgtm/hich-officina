@@ -1667,10 +1667,22 @@ Foret Ø{} pour {*} ({} trous) T{}
 {} trou avec {*}, plan R{}, retour au plan initial (G98).
 fond {*}
 tour complet : l'arrivée de l'arc est égale au départ. Si tu voulais ici un petit congé, la machine fait tout le tour et entre dans la pièce
+G83 : R{} est lu comme distance depuis le point de départ, le rapide arrive à Z{}. Si R est une cote sur ta commande, tu descends en rapide à Z{} : regarde le manuel
+G83 : avec R{} le rapide arrive à Z{}, dans la pièce : vérifie le départ et R
+G83 : Q{} vaut {} mm, un débourrage trop petit (sans point Q est en microns) : je simule le trou en une seule fois
+#472
+G83 avec le foret à X{} : hors du centre il faut un outil tournant
+Les cycles de perçage du tour (G81-G89) n'existent pas dans ce langage : écris les débourrages un par un. Le programme ISO reste ci-dessous.
+Perçage profond en bout avec débourrage
+Perce le long de Z par passes de Q : après chaque passe le foret ressort jusqu'à R pour évacuer les copeaux, puis rentre. À la fin il revient au point de départ. Reste actif jusqu'à G80.
+début du trou : négatif = distance depuis le point de départ, positif = cote
+passe : sans point en microns (8000 = 8 mm), avec point en mm
+R et Q changent d'une commande à l'autre, et souvent on choisit si le foret ressort complètement ou juste un peu : regarde le manuel. La simulation ressort toujours jusqu'à R.
+T{} perçage profond ou gorge frontale
 Chaîne YouTube
 Vidéos sur l'app et l'usinage, en anglais. S'ouvre hors de l'app.
+#473
 Sur la chaîne YouTube tu trouves des vidéos sur l'app et l'usinage, en anglais.
-#472
 Ouvrir la chaîne
 Non, merci
 Voir la vidéo

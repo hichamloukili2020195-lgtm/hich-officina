@@ -1667,10 +1667,22 @@ Matkap Ø{}, {*} için ({} delik) T{}
 {} delik, {*} ile, R{} düzlemi, başlangıç düzlemine dönüş (G98).
 dip {*}
 tam tur: yayın bitişi başlangıcıyla aynı. Burada küçük bir radyus istediysen makine tüm çevreyi döner ve parçaya girer
+G83: R{} başlangıç noktasından mesafe olarak okunur, hızlı hareket Z{} noktasında biter. Senin kontrolünde R bir koordinat ise hızlıda Z{} noktasına inersin: kılavuza bak
+G83: R{} ile hızlı hareket Z{} noktasına, parçanın içine iner: başlangıcı ve R değerini kontrol et
+G83: Q{} değeri {} mm eder, gaga çok küçük (noktasız Q mikrondur): deliği tek seferde simüle ediyorum
+#472
+G83, matkap X{} konumunda: merkez dışında tahrikli takım gerekir
+Tornanın delme çevrimleri (G81-G89) bu dilde yok: gagaları tek tek yaz. ISO programı aşağıda kalıyor.
+Alından gagalamalı derin delme
+Z boyunca Q kadar pasolarla deler: her pasodan sonra matkap talaşı boşaltmak için R noktasına çıkar, sonra tekrar girer. Sonunda başlangıç noktasına döner. G80'e kadar etkin kalır.
+deliğin başı: negatif = başlangıç noktasından mesafe, pozitif = koordinat
+paso: noktasız mikron (8000 = 8 mm), noktalı mm
+R ve Q kontrolden kontrole değişir; çoğunda matkabın tamamen mi yoksa az mı çıkacağı seçilir: kılavuza bak. Simülasyon her zaman R noktasına kadar çıkar.
+T{} derin delme veya alın kanalı
 YouTube kanalı
 Uygulama ve talaşlı imalat videoları, İngilizce. Uygulamanın dışında açılır.
+#473
 YouTube kanalında uygulama ve talaşlı imalat videoları var, İngilizce.
-#472
 Kanalı aç
 Hayır, teşekkürler
 Videoyu izle

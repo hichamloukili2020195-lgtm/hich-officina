@@ -2,12 +2,22 @@
 
 Hich-Officina: una voce per versione, la piu recente in alto.
 
-## 2.78.0 - Canale YouTube
+## 2.79.0 - Canale YouTube
 **Novità**
 - Link al canale YouTube dell'autore, con i video dell'app e della meccanica (in inglese): una voce nelle Impostazioni, un invito nella home una volta sola dopo tre giorni di uso, il link nel sito. Con il logo del canale.
 - Già pronto per i video delle singole funzioni: quando ci sono, una telecamera in alto nella schermata e un pulsante nella guida aprono il video giusto.
 - I video si aprono fuori dall'app: dentro l'app non cambia niente, non c'è pubblicità e funziona sempre senza rete. Aggiornate la privacy e le note legali.
 - Non provato: telefono vero. Le traduzioni nuove non sono state riviste da persone di madrelingua.
+
+## 2.78.0 - G83 al tornio
+**Errori corretti**
+- Tornio: con un ciclo di foratura non simulato (G81-G89) l'app avvisava, ma disegnava un rapido dentro il pezzo fino al fondo del foro. Ora il movimento finto non c'è più.
+- G83 del tornio veniva lasciato com'era anche nel linguaggio con i cicli a nome, dove non esiste. Ora l'app lo dice e non traduce.
+**Novità**
+- G83 al tornio (foro frontale a beccate): simulazione, controllo, spiegazione e scheda del codice. La punta esce fino a R dopo ogni beccata, rientra a mezzo millimetro dal fondo e alla fine torna al punto di partenza.
+- R cambia da un controllo all'altro: negativo è letto come distanza dal punto di partenza, positivo come quota. Con R negativo l'app scrive dove arriva il rapido nei due casi. Q senza punto è in micron, col punto in millimetri.
+- Avvisi: rapido che arriva dentro il pezzo, beccata di pochi millesimi (di solito manca il punto), punta fuori dal centro, G80 dimenticato.
+- Non provato: macchina reale. G84 e G85 del tornio e i cicli radiali restano non simulati.
 
 ## 2.77.1 - Archi con I e K nei cicli del tornio
 **Errori corretti**
