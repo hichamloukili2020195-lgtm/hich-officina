@@ -52,3 +52,4 @@ b,small,h1,h2,h3,p,button,a,label,td,th,li{overflow-wrap:break-word;-webkit-hyph
 .tk .ico{width:20px;height:20px;display:block;margin:auto}.tastierino .tk .ico{width:25px;height:25px}
 @media (max-width:359px){.grandi{grid-template-columns:minmax(0,1.15fr) minmax(0,1.1fr) minmax(0,1.1fr) 58px;gap:6px}.gr{font-size:13px;letter-spacing:0;padding:0 2px}.fungo{width:58px;height:58px}}
 @media (max-height:640px){.vista-dis .foglio-dis{flex-basis:108px;height:108px}}
+@media (max-width:380px){.comandi{gap:0;padding:4px 2px}.comandi .tondo{width:38px}.comandi input[type=range]{margin:0 4px;min-width:28px}.comandi .vel{min-width:46px}}

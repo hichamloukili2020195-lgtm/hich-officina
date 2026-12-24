@@ -1,0 +1,29 @@
+// Immagini per il negozio (italiano e inglese): presentazione 1024x500 e schermate 1080x1920. node strumenti/negozio.js
+'use strict';
+const fs = require('fs'), path = require('path'), { chromium } = require('playwright'), APP = path.join(__dirname, '../app'), DOVE = path.join(__dirname, '../negozio'), svg = fs.readFileSync(APP + '/icone/icona.svg', 'utf8');
+const FOTO = [['impara', 'chiaro', 'Dalla prima riga<br>al pezzo in quota', 'From your first line<br>to a part on size'], ['lezione', 'chiaro', 'Lezioni corte,<br>si prova subito', 'Short lessons,<br>try it right away'], ['editor/s9', 'scuro', 'Scrivi in ISO<br>e guarda il taglio', 'Write G-code,<br>watch it cut'], ['macchina', 'chiaro', 'Il pannello,<br>senza rischi', 'The control panel,<br>without the risk'], ['tre', 'scuro', 'Il pezzo in 3D,<br>in sezione', 'Your part in 3D,<br>cut open'], ['disegna', 'chiaro', 'Disegna il pezzo,<br>il programma è pronto', 'Draw the part,<br>get the program'], ['palestra', 'chiaro', 'Esercizi con numeri<br>sempre nuovi', 'Practice with<br>new numbers every time'], ['strumenti/filetti', 'scuro', 'Calcoli e tabelle<br>a portata di mano', 'Calculators and tables<br>at your fingertips']];
+const carattere = f => fs.readFileSync(APP + '/font/' + f).toString('base64'), STILE = '<style>@font-face{font-family:T;src:url(data:font/woff2;base64,' + carattere('barlow-condensed-latin-700.woff2') + ')}@font-face{font-family:B;src:url(data:font/woff2;base64,' + carattere('barlow-latin-500.woff2') + ')}*{box-sizing:border-box;margin:0}body{background:#1d5c4d;color:#fff;font-family:B;overflow:hidden}';
+const cerchi = (x, y) => 'background:repeating-radial-gradient(circle at ' + x + ' ' + y + ',#1d5c4d 0 20px,#22665600 20px 21.5px),#2a7362;';
+(async () => {
+  const b = await chromium.launch();
+  const una = async lin => {
+    const dir = path.join(DOVE, lin); fs.mkdirSync(dir, { recursive: true }); const c = await b.newContext({ viewport: { width: 360, height: 566 }, deviceScaleFactor: 2.5, hasTouch: true, isMobile: true }), p = await c.newPage(), w = await (await b.newContext({ viewport: { width: 1080, height: 1920 } })).newPage();
+    await p.goto('file://' + APP + '/index.html'); await p.evaluate(async l => { L.mem.visto = true; L.mem.xp = 320; L.mem.prefs.suoni = false; for (const x of L.LEZIONI.slice(0, 9)) L.mem.fatte[x.id] = { voto: 100 }; await L.cambiaLingua(l); }, lin);
+    for (let i = 0; i < FOTO.length; i++) {
+      const [s, tema, it, en] = FOTO[i], v = x => p.evaluate(x => L.vai('#' + x), x), aspetta = t => p.waitForTimeout(t); await p.evaluate(t => { L.mem.prefs.tema = t; L.tema(); }, tema);
+      if (s === 'lezione') { await v('lezione/' + await p.evaluate(() => L.LEZIONI.find(l => l.c[0].t === 'testo' && l.c[0].f === 'assi') ? L.LEZIONI.find(l => l.c[0].f === 'assi').id : L.LEZIONI[1].id)); await aspetta(600); }
+      else if (s === 'macchina' || s === 'editor/s9' || s === 'tre') {
+        await p.evaluate(q => { const s = L.SFIDE[q].p, g = L.genera(s); L.nuovoProgramma({ nome: L.t(L.SFIDE[q].nome), codice: g.codice, grezzo: s.grezzo, utensili: g.utensili, pezzo: s }); }, s === 'tre' ? 12 : 8);
+        if (s === 'macchina') { await v('macchina'); await aspetta(500); await p.locator('.modi button', { hasText: 'MEM' }).click(); await p.evaluate(() => { L.mem.prefs.vel = 2; }); await p.getByRole('button', { name: 'CYCLE START' }).click(); await p.waitForFunction(() => L._mc().tagliato, null, { timeout: 15000 }); await aspetta(1500); await p.getByRole('button', { name: 'FEED HOLD' }).click(); await p.locator('.molli button', { hasText: 'POS' }).click(); await p.evaluate(() => { document.getElementById('vista').scrollTop = 0; }); }
+        else { await v('editor'); await aspetta(500); await p.locator('.segmenti button').nth(1).click(); await p.locator('.comandi input[type=range]').evaluate((e, k) => { e.value = +e.min + (+e.max - e.min) * k; e.dispatchEvent(new Event('input', { bubbles: true })); }, s === 'tre' ? 1 : 0.62); if (s === 'tre') { await p.locator('.comandi button').last().click(); await aspetta(1500); } }
+      } else await v(s);
+      await aspetta(500); const foto = (await p.screenshot()).toString('base64');
+      await w.setContent(STILE + 'body{' + cerchi('110%', '20%') + '}h1{font:700 104px/1.04 T;letter-spacing:.005em;padding:92px 80px 0;height:392px}img{position:absolute;left:90px;top:420px;width:900px;border-radius:44px;box-shadow:0 0 0 12px #10201b,0 40px 90px rgba(0,0,0,.45)}</style><h1>' + (lin === 'it' ? it : en) + '</h1><img src="data:image/png;base64,' + foto + '">'); await w.evaluate(() => document.fonts.ready); await w.waitForTimeout(80);
+      await w.screenshot({ path: path.join(dir, (i + 1) + '-' + ['impara', 'lezioni', 'simulazione', 'macchina', 'vista-3d', 'disegna', 'palestra', 'tabelle'][i] + '.jpg'), type: 'jpeg', quality: 88 });
+      if (s === 'tre') await p.evaluate(() => history.back());
+    }
+    await w.setViewportSize({ width: 1024, height: 500 }); await w.setContent(STILE + 'body{' + cerchi('78%', '52%') + '}.l{position:absolute;left:64px;top:92px}h1{font:700 118px/1 T}p{font:500 33px/1.25 B;margin-top:14px;color:#d6ebe4;width:520px}svg{position:absolute;right:92px;top:98px;width:304px;height:304px;filter:drop-shadow(0 24px 40px rgba(0,0,0,.4))}code{display:inline-block;margin-top:30px;background:#0f1815;color:#ffb27a;border-radius:10px;padding:11px 20px;font:500 27px B}</style><div class="l"><h1>Lathely</h1><p>' + (lin === 'it' ? 'Impara a programmare il tornio, a bordo macchina.' : 'Learn to program a CNC lathe, right at the machine.') + '</p><code>G01 X36. Z-20. F0.2</code></div>' + svg); await w.evaluate(() => document.fonts.ready);
+    await w.screenshot({ path: path.join(dir, 'presentazione-1024x500.jpg'), type: 'jpeg', quality: 92 });
+  };
+  await Promise.all([una('it'), una('en')]); await b.close();
+})().catch(e => { console.log(e.message); process.exit(1); });

@@ -23,7 +23,7 @@
       if (S.urto !== null && sim.i >= S.urto && S.gioca && !S.passato) { S.passato = true; S.ferma(); const a = sim.allarmi[0]; if (a) { L.suono('urto'); mostraAvviso(a); } }
       ridisegna();
     }
-    function mostraAvviso(a) { avv.hidden = false; avv.replaceChildren(h('b', a.msg), h('span', 'Riga ' + (a.riga + 1) + '. ' + (a.aiuto || ''))); }
+    function mostraAvviso(a) { avv.hidden = false; avv.replaceChildren(h('b', a.msg), h('span', 'Riga ' + (a.riga + 1), '. ', a.aiuto || '')); }
     function ridisegna(tutto) {
       if (!sim) return; const m = sim.attuale(), p = sim.posizione(); slitta.value = tot ? t0 / tot * 1000 : 0;
       if (m) { const gi = L.giri(m.st, p.x), fx = m.t === 'r' ? L.t('RAPIDO') : m.fil ? '<i>P</i>' + +(m.fil.p || m.fil).toFixed(3) : m.st.f ? '<i>F</i>' + +m.st.f.toFixed(3) : ''; quadro.innerHTML = '<span><i>X</i>' + (2 * p.x).toFixed(2) + '</span><span><i>Z</i>' + p.z.toFixed(2) + '</span><span><i>S</i>' + Math.round(gi) + '</span><span>' + fx + '</span>' + (m.ciclo ? '<span class="cic">' + m.ciclo + '</span>' : ''); if (m.riga !== rigaU) { rigaU = m.riga; if (o.riga) o.riga(m.riga, m); } }

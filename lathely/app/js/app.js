@@ -1,7 +1,7 @@
 // Lathely - base dell'interfaccia: elementi, memoria, schermate, avvisi, pannelli dal basso
 (function (radice) {
   'use strict';
-  const L = radice.L; L.VERSIONE = '1.0.0';
+  const L = radice.L; L.VERSIONE = '1.1.0';
   /** Crea un elemento: h('div.classe', {attr}, figli...) */
   const h = L.h = function (sel, a, ...figli) {
     const [tag, ...cl] = sel.split('.'), e = document.createElement(tag || 'div'); if (cl.length) e.className = cl.join(' ');

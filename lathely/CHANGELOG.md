@@ -1,5 +1,28 @@
 # Lathely: novità
 
+## 1.1.0 - 2026-12-24
+**Dodici lingue**
+- Oltre all'italiano: inglese, spagnolo, francese, tedesco, turco, russo, arabo (da destra a sinistra), hindi, cinese, giapponese, coreano. Si sceglie al primo avvio o nelle impostazioni; cambiano anche il segno dei decimali, la ricerca, le note dentro i programmi e i messaggi del telefono.
+
+**Per imparare**
+- Quattro moduli nuovi: misurare, attrezzare, officina di ogni giorno, livello maestro. Ora 47 lezioni e 208 schede.
+- **Palestra**: 10 temi, 53 tipi di esercizio con numeri sempre nuovi, calibro e micrometro da leggere; la percentuale dice dove allenarsi.
+- **Esame** di trenta domande con attestato da salvare o condividere.
+- Stelle alle sfide, ricerca in tutta l'app.
+
+**Per programmare**
+- Cicli guidati nell'editor: scegli la lavorazione, scrivi le misure, vedi la simulazione e inserisci le righe.
+- Cerca e sostituisci, rinumera, torretta con i propri utensili.
+- Macchina: guide «Azzera una punta» e «Riparti a metà programma», tasto «Riparti da…».
+
+**Telefono**
+- Schermo sempre acceso (si sceglie), salvataggio e condivisione delle immagini.
+
+**Correzioni**
+- Motore: archi, cicli e lunghezze impossibili; il 3D si libera quando si lascia la schermata.
+- Azzera una punta: chiamata la punta, l'asse X segnava 10,94 invece di 0.
+- Scritte delle figure sempre dentro il riquadro, tasti interi anche a 320 pixel, segni della tastiera disegnati (mancavano su alcuni telefoni).
+
 ## 1.0.0 - 2026-12-23
 Prima versione.
 - **Impara**: 11 moduli, 35 lezioni, 149 schede (testo con figura, programma da provare, domande, punto da toccare, riga da scrivere, righe da ordinare). Punti, gradi, traguardi, ripasso dei codici.
