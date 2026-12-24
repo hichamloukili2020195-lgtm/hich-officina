@@ -1,0 +1,150 @@
+#178
+Réglages : Machine en réseau, adresse, utilisateur, dossier.
+Dans le listing appuie sur "Envoyer à la machine" : le mot de passe est demandé à chaque envoi.
+Pour un dossier partagé utilise "Enregistrer dans...".
+L'envoi fonctionne depuis l'appli Android, avec le téléphone sur le même réseau que la machine.
+Réglages, Faire la copie : envoie-la sur Drive ou par mail.
+Restaurer : choisis le fichier, regarde ce qu'il contient, confirme.
+L'appli te rappelle la copie chaque semaine.
+Programmes, macros, pièces et outils sont seulement sur le téléphone.
+Usage et responsabilité
+les valeurs de coupe, les calculs, les programmes générés, le contrôle des erreurs et la simulation sont indicatifs
+#179
+, sans aucune garantie d'exactitude ni d'aptitude à l'usage.
+Chaque programme doit être contrôlé par l'opérateur et essayé à vide avant de travailler. L'appli ne remplace pas le manuel de la machine, les règles de sécurité et la formation.
+La responsabilité de ce qui est usiné, des dommages aux machines, outils et pièces et de la sécurité des personnes revient à celui qui utilise le programme.
+Tes données restent sur ce téléphone
+: programmes, macros, pièces, photos, outils et matériaux ne sont envoyés à aucun serveur de l'appli. Il n'y a pas de compte et pas de publicité.
+Tes données n'utilisent le réseau que si tu le demandes : l'envoi à la machine (vers l'adresse que tu écris) et le partage (vers l'appli que tu choisis).
+Les photos de programmes, plans et pièces sont lues sur le téléphone et ne sont pas envoyées. Le composant qui lit le texte peut envoyer à son fournisseur seulement des données techniques de diagnostic (modèle du téléphone, versions, performances, erreurs). Les copies de sécurité, c'est toi qui les crées et les conserves ; elles ne contiennent pas le mot de passe de la machine.
+En effaçant les données de l'appli ou en la désinstallant, les données du téléphone sont perdues : fais la copie de sécurité.
+Marques et composants
+Les noms des commandes cités dans les langages machine servent seulement à indiquer la compatibilité et appartiennent à leurs propriétaires. L'appli n'est ni produite, ni approuvée, ni liée à ces entreprises.
+#180
+Dans l'appli Android la reconnaissance du texte des photos utilise un composant tiers, installé avec l'appli, qui travaille sur le téléphone.
+Code ou mot : G{}, M{}, perçage, rayon…
+Codes
+Lettres
+Toutes
+Mouvements
+Fraise et tour · reste actif
+Fraise et tour · seulement sur cette ligne
+Plans et unités
+Fraise · reste actif
+#181
+Compensations
+Origines et références
+Tour · reste actif
+Fraise · seulement sur cette ligne
+Cycles fixes de la fraiseuse
+Cycles du tour
+Tour · seulement sur cette ligne
+Vitesse et avances
+Programme, macros et sous-programmes
+Broche et arrosage
+#182
+Fonctions spéciales
+Numéro de ligne (facultatif ; sert aux cycles de tour P et Q)
+Numéro du programme
+Fonction préparatoire (comment se déplacer, cycles, modes)
+Fonction auxiliaire (broche, arrosage, arrêt, fin)
+Cotes des axes (au tour X est le diamètre)
+Tour : cotes incrémentales en X (diamètre) et Z ; dans certains cycles surépaisseurs ou passes
+Axes rotatifs (degrés)
+Centre de l'arc : distance du point de départ en X Y Z
+Rayon de l'arc ; dans les cycles fixes le plan d'approche
+#183
+Avance (mm/min ou mm/tour) ; pour les filetages le pas
+Tours par minute (ou m/min avec G{})
+Outil (au tour T{} = outil {}, correcteur {})
+Correcteur de rayon (fraise)
+Correcteur de longueur (fraise)
+Temporisation (G{}), numéro de programme (M{}, G{}), ligne de début du profil (G{}-G{})
+Passe dans les cycles de perçage ; ligne de fin du profil (G{}-G{})
+Répétitions (M{}) ou type de donnée (G{})
+Variable des macros (#{}, #{}, #{}...)
+Commentaire : la machine ne l'exécute pas
+#184
+Début et fin du fichier
+Ouvre un code et touche l'étoile.
+Un seul achat, pour toujours, sur tous tes téléphones.
+Ici, sur le site, tout est déjà ouvert. Pro ne sert que dans l'appli Android du Play Store.
+Simulation 3D avec matière et parcours
+Vue {}D de la fraise et du tour, comparaison avec le dessin
+Lecture depuis une photo
+Programmes, plans et cotes lus par l'appareil photo
+Travail guidé et CAO
+Dessiner et usiner en {} étapes, CAO fraise et CAO tour
+#185
+Éditeur de programmes
+Couleurs, suggestions des codes G et M, erreurs sur la ligne
+Cycles du tour dans la simulation
+G{}-G{}, G{}, G{}, G{} avec les passes
+Toujours gratuits : calculs de coupe, tolérances, filetages, tables, matériaux, codes G et M, programme ISO écrit à la main, contrôle et simulation {}D, macros, pièces et outils.
+Avant la restauration du {*}
+Aucune copie automatique pour l'instant : la première se fait toute seule quand il y a des programmes, pièces ou outils.
+illisible
+Copie faite
+Rien à copier, ou mémoire pleine
+#186
+Les données enregistrées sur ce téléphone ne se lisent plus. L'appli repart vide ; le texte abîmé a été mis de côté.
+Sur ce téléphone les données enregistrées ne sont plus là, mais il y a une copie automatique.
+Récupérer les données
+Restaurer depuis un fichier
+Repartir de zéro
+Remis comme avant
+Programme supprimé
+Pièce supprimée
+Outil supprimé
+Matériau supprimé
+#187
+Macro supprimée
+Travail supprimé
+Photo supprimée
+Cote enlevée
+Phase enlevée
+Phases enlevées
+Toutes les données actuelles de ce téléphone sont remplacées par celles de la copie. Avant, l'appli en garde une copie automatique.
+Les photos restent celles de ce téléphone.
+{} calculs sur {} ne sont pas justes : n'utilise pas l'appli et signale-le
+N'écrit pas
+#188
+aucune
+Le programme a des avertissements : regarde-les avant de lancer
+Ne lance pas : il y a quelque chose à corriger
+Voir erreurs et avertissements
+{} mm : il faut au moins {} mm
+{} mm (minimum {})
+Tout est contrôlé.
+Le contrôle lit seulement le programme ISO
+Le programme a des erreurs
+{*}. L'envoyer quand même à la machine ?
+#189
+Envoyer quand même
+Il faudrait {} tr/min : la machine arrive à {}. À cette vitesse la Vc est {} m/min.
+Vitesse de coupe très élevée ({} m/min). Il manque une virgule ?
+Avance par dent très élevée pour une fraise Ø{}. Il manque une virgule ?
+La largeur ae est plus grande que la fraise.
+La profondeur ap dépasse 5 fois le diamètre de la fraise.
+Avance par tour très élevée ({} mm). Il manque une virgule ?
+L'avance dépasse 80% du rayon de bec : la plaquette peut casser.
+Profondeur de passe très élevée ({} mm). Il manque une virgule ?
+Avance par tour très élevée pour un foret Ø{}. Il manque une virgule ?
+#190
+Pas très grand pour un filetage de {} mm. Il manque une virgule ?
+Vitesse élevée pour un taraud ({} m/min). Il manque une virgule ?
+Densité inhabituelle : l'acier est à 7,85 kg/dm³, l'aluminium à 2,7.
+Le rendement va de 0 à 1 (en général 0,8).
+{} erreurs
+{} erreur
+{} avertissements
+{} avertissement
+Aucun mouvement lu
+Course X (diamètre)
+#191
+de {} à {} mm (machine {})
+celui actif sur la machine
+Outils trop courts
+Pièce serrée et bon porte-à-faux : les mors ne touchent pas l'outil
+Z0 sur la face de la pièce, X sur le diamètre
+Annuler @modifica

@@ -1,0 +1,150 @@
+#178
+Einstellungen: Maschine im Netz, Adresse, Benutzer, Ordner.
+Im Programmtext "An die Maschine senden" drücken: das Passwort wird bei jedem Senden abgefragt.
+Für einen freigegebenen Ordner "Speichern in..." nutzen.
+Das Senden geht aus der Android-App, mit dem Handy im selben Netz wie die Maschine.
+Einstellungen, Kopie machen: an Drive oder per Mail schicken.
+Wiederherstellen: Datei wählen, Inhalt prüfen, bestätigen.
+Die App erinnert dich jede Woche an die Kopie.
+Programme, Makros, Teile und Werkzeuge sind nur auf dem Handy.
+Nutzung und Verantwortung
+Schnittwerte, Berechnungen, erzeugte Programme, Fehlerprüfung und Simulation sind Richtwerte
+#179
+, ohne jede Gewähr für Richtigkeit oder Eignung.
+Jedes Programm muss vom Bediener geprüft und vor der Arbeit im Leerlauf getestet werden. Die App ersetzt nicht das Maschinenhandbuch, die Sicherheitsregeln und die Ausbildung.
+Die Verantwortung für das Bearbeitete, für Schäden an Maschinen, Werkzeugen und Teilen und für die Sicherheit von Personen liegt beim Benutzer des Programms.
+Deine Daten bleiben auf diesem Handy
+: Programme, Makros, Teile, Fotos, Werkzeuge und Werkstoffe werden an keinen Server der App gesendet. Es gibt kein Konto und keine Werbung.
+Deine Daten nutzen das Netz nur, wenn du es verlangst: Senden an die Maschine (an die von dir eingegebene Adresse) und Teilen (an die von dir gewählte App).
+Fotos von Programmen, Zeichnungen und Teilen werden auf dem Handy gelesen und nicht gesendet. Der Baustein, der den Text liest, kann seinem Anbieter nur technische Diagnosedaten senden (Handymodell, Versionen, Leistung, Fehler). Sicherungskopien erstellst und verwahrst du selbst; sie enthalten nicht das Passwort der Maschine.
+Wenn du die App-Daten löschst oder die App entfernst, gehen die Daten auf dem Handy verloren: mach die Sicherungskopie.
+Marken und Bausteine
+Die in den Maschinensprachen genannten Namen von Steuerungen dienen nur als Hinweis auf die Kompatibilität und gehören ihren Eigentümern. Die App ist von diesen Firmen weder hergestellt noch genehmigt noch mit ihnen verbunden.
+#180
+In der Android-App nutzt die Texterkennung der Fotos einen Baustein eines Dritten, der mit der App installiert wird und auf dem Handy arbeitet.
+Code oder Wort: G{}, M{}, Bohren, Radius…
+Codes
+Buchstaben
+Alle
+Bewegungen
+Fräsen und Drehen · bleibt aktiv
+Fräsen und Drehen · nur in dieser Zeile
+Ebenen und Einheiten
+Fräsen · bleibt aktiv
+#181
+Korrekturen
+Nullpunkte und Referenzen
+Drehen · bleibt aktiv
+Fräsen · nur in dieser Zeile
+Festzyklen beim Fräsen
+Drehzyklen
+Drehen · nur in dieser Zeile
+Drehzahl und Vorschub
+Programm, Makros und Unterprogramme
+Spindel und Kühlmittel
+#182
+Sonderfunktionen
+Zeilennummer (kann entfallen; für die Drehzyklen P und Q nötig)
+Programmnummer
+Wegbedingung (wie bewegen, Zyklen, Arten)
+Zusatzfunktion (Spindel, Kühlmittel, Stopp, Ende)
+Achsmaße (beim Drehen ist X der Durchmesser)
+Drehen: Kettenmaße in X (Durchmesser) und Z; in manchen Zyklen Aufmaße oder Schnitte
+Drehachsen (Grad)
+Bogenmittelpunkt: Abstand vom Startpunkt in X Y Z
+Bogenradius; in Festzyklen die Anfahrebene
+#183
+Vorschub (mm/min oder mm/U); beim Gewinde die Steigung
+Umdrehungen pro Minute (oder m/min mit G{})
+Werkzeug (beim Drehen T{} = Werkzeug {}, Korrektur {})
+Radiuskorrektur (Fräsen)
+Längenkorrektur (Fräsen)
+Verweilzeit (G{}), Programmnummer (M{}, G{}), Anfangszeile des Profils (G{}-G{})
+Zustellung in Bohrzyklen; Endzeile des Profils (G{}-G{})
+Wiederholungen (M{}) oder Datentyp (G{})
+Makrovariable (#{}, #{}, #{}...)
+Kommentar: die Maschine führt ihn nicht aus
+#184
+Anfang und Ende der Datei
+Öffne einen Code und tippe auf den Stern.
+Ein einziger Kauf, für immer, auf allen deinen Handys.
+Hier auf der Website ist schon alles offen. Pro gibt es nur in der Android-App aus dem Play Store.
+3D-Simulation mit Material und Weg
+{}D-Ansicht für Fräsen und Drehen, Vergleich mit der Zeichnung
+Lesen vom Foto
+Programme, Zeichnungen und Maße mit der Kamera gelesen
+Geführte Arbeit und CAD
+Zeichnen und bearbeiten in {} Schritten, Fräs-CAD und Dreh-CAD
+#185
+Programmeditor
+Farben, Vorschläge für G- und M-Codes, Fehler in der Zeile
+Drehzyklen in der Simulation
+G{}-G{}, G{}, G{}, G{} mit den Schnitten
+Immer kostenlos: Schnittdaten, Toleranzen, Gewinde, Tabellen, Werkstoffe, G- und M-Codes, handgeschriebenes ISO-Programm, Prüfung und {}D-Simulation, Makros, Teile und Werkzeuge.
+Vor dem Wiederherstellen vom {*}
+Noch keine automatische Kopie: die erste entsteht von selbst, sobald es Programme, Teile oder Werkzeuge gibt.
+nicht lesbar
+Kopie gemacht
+Nichts zu kopieren, oder Speicher voll
+#186
+Die auf diesem Handy gespeicherten Daten sind nicht mehr lesbar. Die App startet leer; der beschädigte Text wurde beiseitegelegt.
+Auf diesem Handy sind die gespeicherten Daten nicht mehr da, aber es gibt eine automatische Kopie.
+Daten zurückholen
+Aus einer Datei wiederherstellen
+Neu beginnen
+Wieder wie vorher
+Programm gelöscht
+Teil gelöscht
+Werkzeug gelöscht
+Werkstoff gelöscht
+#187
+Makro gelöscht
+Arbeit gelöscht
+Foto gelöscht
+Maß entfernt
+Schritt entfernt
+Schritte entfernt
+Alle jetzigen Daten auf diesem Handy werden durch die der Kopie ersetzt. Vorher legt die App davon eine automatische Kopie an.
+Die Fotos bleiben die dieses Handys.
+{} von {} Berechnungen stimmen nicht: App nicht benutzen und melden
+Schreibt nicht
+#188
+keine
+Das Programm hat Warnungen: vor dem Start ansehen
+Nicht starten: es gibt etwas zu beheben
+Fehler und Warnungen ansehen
+{} mm: mindestens {} mm nötig
+{} mm (mindestens {})
+Alles geprüft.
+Die Prüfung liest nur das ISO-Programm
+Das Programm hat Fehler
+{*}. Trotzdem an die Maschine senden?
+#189
+Trotzdem senden
+Nötig wären {} U/min: die Maschine schafft {}. Bei dieser Drehzahl ist Vc {} m/min.
+Sehr hohe Schnittgeschwindigkeit ({} m/min). Fehlt ein Komma?
+Sehr hoher Zahnvorschub für einen Fräser Ø{}. Fehlt ein Komma?
+Die Breite ae ist größer als der Fräser.
+Die Tiefe ap ist mehr als das 5-Fache des Fräserdurchmessers.
+Sehr hoher Vorschub pro Umdrehung ({} mm). Fehlt ein Komma?
+Der Vorschub liegt über 80% des Eckenradius: die Platte kann brechen.
+Sehr große Schnitttiefe ({} mm). Fehlt ein Komma?
+Sehr hoher Vorschub pro Umdrehung für einen Bohrer Ø{}. Fehlt ein Komma?
+#190
+Sehr große Steigung für ein Gewinde von {} mm. Fehlt ein Komma?
+Hohe Geschwindigkeit für einen Gewindebohrer ({} m/min). Fehlt ein Komma?
+Ungewöhnliche Dichte: Stahl hat 7,85 kg/dm³, Aluminium 2,7.
+Der Wirkungsgrad geht von 0 bis 1 (meist 0,8).
+{} Fehler
+{} Fehler
+{} Warnungen
+{} Warnung
+Keine Bewegung gelesen
+Weg X (Durchmesser)
+#191
+von {} bis {} mm (Maschine {})
+der an der Maschine aktive
+Werkzeuge zu kurz
+Teil gespannt und richtige Auskragung: die Backen berühren das Werkzeug nicht
+Z0 an der Stirnfläche, X auf dem Durchmesser
+@modifica rückgängig

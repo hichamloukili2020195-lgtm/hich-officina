@@ -1,0 +1,150 @@
+#178
+Ajustes: Máquina en red, dirección, usuario, carpeta.
+En el listado pulsa "Enviar a la máquina": la contraseña se pide en cada envío.
+Para una carpeta compartida usa "Guardar en...".
+El envío funciona desde la app Android, con el teléfono en la misma red que la máquina.
+Ajustes, Hacer la copia: envíala a Drive o por correo.
+Restaurar: elige el archivo, mira lo que contiene, confirma.
+La app te recuerda la copia cada semana.
+Programas, macros, piezas y herramientas están solo en el teléfono.
+Uso y responsabilidad
+los valores de corte, los cálculos, los programas generados, el control de errores y la simulación son orientativos
+#179
+, sin ninguna garantía de exactitud ni de idoneidad para el uso.
+Cada programa debe ser revisado por el operario y probado en vacío antes de trabajar. La app no sustituye al manual de la máquina, las normas de seguridad ni la formación.
+La responsabilidad de lo que se mecaniza, de los daños a máquinas, herramientas y piezas y de la seguridad de las personas es de quien usa el programa.
+Tus datos se quedan en este teléfono
+: programas, macros, piezas, fotos, herramientas y materiales no se envían a ningún servidor de la app. No hay cuenta y no hay publicidad.
+Tus datos usan la red solo cuando lo pides: el envío a la máquina (a la dirección que escribes tú) y compartir (a la app que eliges).
+Las fotos de programas, planos y piezas se leen en el teléfono y no se envían. El componente que lee el texto puede enviar a su proveedor solo datos técnicos de diagnóstico (modelo del teléfono, versiones, rendimiento, errores). Las copias de seguridad las creas y conservas tú; no contienen la contraseña de la máquina.
+Si borras los datos de la app o la desinstalas, los datos del teléfono se pierden: haz la copia de seguridad.
+Marcas y componentes
+Los nombres de los controles citados en los lenguajes de máquina sirven solo para indicar la compatibilidad y pertenecen a sus propietarios. La app no está producida, aprobada ni vinculada a esas empresas.
+#180
+En la app Android el reconocimiento del texto de las fotos usa un componente de terceros, instalado con la app, que trabaja en el teléfono.
+Código o palabra: G{}, M{}, taladrado, radio…
+Códigos
+Letras
+Todas
+Movimientos
+Fresa y torno · queda activo
+Fresa y torno · solo en esa línea
+Planos y unidades
+Fresa · queda activo
+#181
+Compensaciones
+Orígenes y referencias
+Torno · queda activo
+Fresa · solo en esa línea
+Ciclos fijos de la fresa
+Ciclos del torno
+Torno · solo en esa línea
+Giro y avances
+Programa, macros y subprogramas
+Husillo y refrigerante
+#182
+Funciones especiales
+Número de línea (se puede omitir; lo usan los ciclos de torno P y Q)
+Número del programa
+Función preparatoria (cómo moverse, ciclos, modos)
+Función auxiliar (husillo, refrigerante, parada, fin)
+Cotas de los ejes (en el torno X es el diámetro)
+Torno: cotas incrementales en X (diámetro) y Z; en algunos ciclos sobremetales o pasadas
+Ejes rotativos (grados)
+Centro del arco: distancia desde el punto de partida en X Y Z
+Radio del arco; en los ciclos fijos el plano de aproximación
+#183
+Avance (mm/min o mm/vuelta); en las roscas el paso
+Vueltas por minuto (o m/min con G{})
+Herramienta (en el torno T{} = herramienta {}, corrector {})
+Corrector del radio (fresa)
+Corrector de la longitud (fresa)
+Espera (G{}), número de programa (M{}, G{}), línea de inicio del perfil (G{}-G{})
+Pasada en los ciclos de taladrado; línea de fin del perfil (G{}-G{})
+Repeticiones (M{}) o tipo de dato (G{})
+Variable de las macros (#{}, #{}, #{}...)
+Comentario: la máquina no lo ejecuta
+#184
+Inicio y fin del archivo
+Abre un código y toca la estrella.
+Una sola compra, para siempre, en todos tus teléfonos.
+Aquí, en la web, ya está todo abierto. Pro solo sirve en la app Android de Play Store.
+Simulación 3D con material y recorrido
+Vista {}D de la fresa y del torno, comparación con el dibujo
+Lectura desde foto
+Programas, planos y cotas leídos con la cámara
+Trabajo guiado y CAD
+Dibujar y mecanizar en {} pasos, CAD fresa y CAD torno
+#185
+Editor de programas
+Colores, sugerencias de códigos G y M, errores en la línea
+Ciclos del torno en la simulación
+G{}-G{}, G{}, G{}, G{} con las pasadas
+Siempre gratis: cálculos de corte, tolerancias, roscas, tablas, materiales, códigos G y M, programa ISO escrito a mano, control y simulación {}D, macros, piezas y herramientas.
+Antes de restaurar el {*}
+Ninguna copia automática por ahora: la primera se hace sola cuando hay programas, piezas o herramientas.
+no legible
+Copia hecha
+Nada que copiar, o memoria llena
+#186
+Los datos guardados en este teléfono ya no se leen. La app empieza vacía; el texto dañado se ha apartado.
+En este teléfono ya no están los datos guardados, pero hay una copia automática.
+Recuperar los datos
+Restaurar desde un archivo
+Empezar de cero
+Repuesto como antes
+Programa eliminado
+Pieza eliminada
+Herramienta eliminada
+Material eliminado
+#187
+Macro eliminada
+Trabajo eliminado
+Foto eliminada
+Cota quitada
+Fase quitada
+Fases quitadas
+Todos los datos actuales de este teléfono se sustituyen por los de la copia. Antes la app guarda una copia automática.
+Las fotos siguen siendo las de este teléfono.
+{} cálculos de {} no cuadran: no uses la app y avísanos
+No escribe
+#188
+ninguna
+El programa tiene avisos: míralos antes de empezar
+No empieces: hay algo que corregir
+Ver errores y avisos
+{} mm: hacen falta al menos {} mm
+{} mm (mínimo {})
+Todo revisado.
+El control lee solo el programa ISO
+El programa tiene errores
+{*}. ¿Enviarlo igualmente a la máquina?
+#189
+Enviar igualmente
+Harían falta {} rpm: la máquina llega a {}. A ese giro la Vc es {} m/min.
+Velocidad de corte muy alta ({} m/min). ¿Falta una coma?
+Avance por diente muy alto para una fresa Ø{}. ¿Falta una coma?
+El ancho ae es mayor que la fresa.
+La profundidad ap es más de 5 veces el diámetro de la fresa.
+Avance por vuelta muy alto ({} mm). ¿Falta una coma?
+El avance supera el 80% del radio de punta: la plaquita se puede romper.
+Profundidad de pasada muy alta ({} mm). ¿Falta una coma?
+Avance por vuelta muy alto para una broca Ø{}. ¿Falta una coma?
+#190
+Paso muy grande para una rosca de {} mm. ¿Falta una coma?
+Velocidad alta para un macho ({} m/min). ¿Falta una coma?
+Densidad inusual: el acero es 7,85 kg/dm³, el aluminio 2,7.
+El rendimiento va de 0 a 1 (normalmente 0,8).
+{} errores
+{} error
+{} avisos
+{} aviso
+Ningún movimiento leído
+Recorrido X (diámetro)
+#191
+de {} a {} mm (máquina {})
+el activo en la máquina
+Herramientas demasiado cortas
+Pieza apretada y voladizo correcto: las garras no tocan la herramienta
+Z0 en la cara de la pieza, X en el diámetro
+Deshacer @modifica
