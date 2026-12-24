@@ -10,6 +10,8 @@ const SOLO = process.argv[2]; let fatte = 0; const guai = [];
   // batte con la tastiera dell'app
   const NOMI = { ' ': 'Spazio', '\n': 'A capo' };
   const batti = async (p, s) => { for (const k of s) await p.locator('.editor.attivo .tk[aria-label="' + (NOMI[k] || k) + '"]').tap(); };
+  // risposta numerica: col tastierino dell'app o scritta
+  const scriviNumero = async (p, v, dito) => { const t = String(v).replace('.', ','); if (dito) for (const c of t) await p.locator('.tastierino .tk[aria-label="' + ({ '-': 'Meno', ',': 'Virgola' }[c] || c) + '"]').tap(); else await p.locator('.risposta input').fill(t); };
   const pulito = async (p, dove) => { const r = await p.evaluate(() => { const v = document.getElementById('app'), t = document.body.innerText, m = /undefined|\bNaN\b|\[object|\bnull\b|\bfalse\b|Infinity/.exec(t); return { m: m && t.slice(Math.max(0, m.index - 30), m.index + 30), largo: document.getElementById('vista').scrollWidth - document.getElementById('vista').clientWidth, v: v.innerText.length }; }); sia(!r.m, dove + ': testo rotto "' + r.m + '"'); sia(r.largo <= 0, dove + ': esce di lato di ' + r.largo); sia(r.v > 12, dove + ': vuota'); };
 
   await prova('tutte le schermate, telefono piccolo e tablet', async p => {
@@ -22,11 +24,12 @@ const SOLO = process.argv[2]; let fatte = 0; const guai = [];
   await prova('tutte le lezioni, rispondendo giusto', async p => {
     const n = await p.evaluate(() => { L.mem.xp = 5000; return L.LEZIONI.length; });
     for (let i = 0; i < n; i++) {
-      const id = await p.evaluate(i => L.LEZIONI[i].id, i); await vai(p, '#lezione/' + id); const c = await p.evaluate(i => L.LEZIONI[i].c.map(c => ({ t: c.t, o: c.o && c.o[0], x: c.x, z: c.z, sol: c.sol && String(c.sol[0]), r: c.r })), i);
+      const id = await p.evaluate(i => L.LEZIONI[i].id, i); await vai(p, '#lezione/' + id); const c = await p.evaluate(i => L.LEZIONI[i].c.map(c => ({ t: c.t, o: c.o && c.o[0], x: c.x, z: c.z, sol: c.t === 'numero' ? c.sol : c.sol && String(c.sol[0]), r: c.r })), i);
       for (let k = 0; k < c.length; k++) {
         const q = c[k]; await pulito(p, id + '/' + (k + 1));
         if (q.t === 'quiz') await p.evaluate(o => [...document.querySelectorAll('.opz')].find(b => b.textContent === o).click(), q.o);
         else if (q.t === 'scrivi') { if (i % 6 === 0) await batti(p, q.sol.toUpperCase()); else await p.locator('.area textarea').fill(q.sol); await tasto(p, 'Controlla').click(); }
+        else if (q.t === 'numero') { await scriviNumero(p, q.sol, i % 3 === 0); await tasto(p, 'Controlla').click(); }
         else if (q.t === 'ordina') { for (const r of q.r) await p.evaluate(r => [...document.querySelectorAll('.banco .pezzo')].find(b => b.textContent === r).click(), r); await tasto(p, 'Controlla').click(); }
         else if (q.t === 'tocca') { await p.waitForTimeout(60); const w = await p.evaluate(q => { const c = document.querySelector('.tocca'), b = c.getBoundingClientRect(); return { b: { x: b.x, y: b.y, w: b.width, h: b.height } }; }, q); let ok = false; const L0 = w.b.w / 66, s = Math.min(w.b.w / 66, w.b.h / 42); void L0; const cx = w.b.x + w.b.w / 2 + (q.z + 19) * s, cy = w.b.y + w.b.h / 2 + (13 - q.x / 2) * s; for (let g = 0; g < 14 && !ok; g++) { const [ax, ay] = p.pos || [cx, cy]; const px = p.pos ? ax : cx, py = p.pos ? ay : cy; await p.touchscreen.tap(px, py); const t = await p.locator('.lettura').innerText(), m = /X(-?\d+)\.\s+Z(-?\d+)/.exec(t); sia(m, 'tocco non letto: ' + t); const ex = q.x - +m[1], ez = q.z - +m[2]; if (Math.abs(ex) <= 2 && Math.abs(ez) <= 1) ok = true; else p.pos = [px + ez * s * 0.8, py - ex / 2 * s * 0.8]; } p.pos = null; sia(ok, 'punto non raggiunto'); await tasto(p, 'Controlla').click(); }
         if (['quiz', 'scrivi', 'ordina', 'tocca'].includes(q.t)) { const e = await p.locator('.esito').getAttribute('class'); sia(e.includes('ok'), id + ' scheda ' + (k + 1) + ' (' + q.t + ') data per sbagliata'); }

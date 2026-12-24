@@ -89,7 +89,7 @@
     const T = Lettore(s, vars || {}), r = [];
     while (!T.fine()) {
       const da = T.i; let l = s[da];
-      if (l === ',') { const c = s.slice(da + 1).match(/^\s*([RCA])/); if (!c) throw errore('Dopo la virgola va C (smusso) o R (raggio)'); l = ',' + c[1]; T.i = da + 1 + c[0].length; }
+      if (l === ',') { if (/^,\s*\d/.test(s.slice(da))) throw errore('Virgola al posto del punto', 'I decimali si scrivono col punto: X50.5'); const c = s.slice(da + 1).match(/^\s*([RCA])/); if (!c) throw errore('Dopo la virgola va C (smusso) o R (raggio)'); l = ',' + c[1]; T.i = da + 1 + c[0].length; }
       else if (/[A-Z]/.test(l)) T.i = da + 1;
       else throw errore('Carattere inatteso «' + l + '»', 'Ogni valore vuole la sua lettera: X30. Z-20.');
       T.punto = false; let v;
@@ -139,14 +139,20 @@
   }
   L.centroDaR = centroDaR;
 
+  // giri reali del mandrino: s = stato (sp, sm, s, smax, limite), x = raggio
+  L.giri = function (s, x) {
+    if (!s.sp) return 0; const max = s.limite || 6000, lim = Math.min(s.smax || 1e9, max);
+    return s.sm === 96 ? Math.min(lim, 1000 * s.s / (Math.PI * Math.max(0.1, Math.abs(2 * x)))) : Math.min(s.s, max);
+  };
+
   /* ---------- interprete ---------- */
   // opz: {utensili, grezzo, stato, salta, m1, riga (parti dalla riga)}
   L.esegui = function (testo, opz) {
     opz = opz || {};
     const righe = Array.isArray(testo) ? testo : String(testo).split(/\r?\n/);
     const ut = opz.utensili || L.UTENSILI;
-    const pul = righe.map(pulisci), nRiga = {}, oRiga = {};
-    pul.forEach((p, i) => { let m = /^\s*N\s*(\d+)/.exec(p.s); if (m && nRiga[+m[1]] === undefined) nRiga[+m[1]] = i; m = /^\s*O\s*(\d+)/.exec(p.s); if (m) oRiga[+m[1]] = i; });
+    const pul = righe.map(pulisci), nRiga = {}, nDoppi = {}, oRiga = {};
+    pul.forEach((p, i) => { let m = /^\s*N\s*(\d+)/.exec(p.s); if (m) { if (nRiga[+m[1]] === undefined) nRiga[+m[1]] = i; else nDoppi[+m[1]] = i; } m = /^\s*O\s*(\d+)/.exec(p.s); if (m) oRiga[+m[1]] = i; });
     let mov = [];
     const allarmi = [], vars = Object.assign({}, opz.vars);
     const st = Object.assign({ x: CASA.x, z: CASA.z, g1: 0, f: 0, fm: 99, s: 0, sm: 97, smax: 0, sp: 0, ut: 0, co: 0, acqua: false, comp: 0, wcs: 54, limite: 6000 }, opz.stato);
@@ -154,15 +160,12 @@
     const all = (tipo, msg, aiuto, r) => { r = r === undefined ? riga : r; if (!allarmi.some(a => a.riga === r && a.msg === msg)) allarmi.push({ riga: r, tipo, msg, aiuto: aiuto || '' }); };
     const avv = (m, a) => all('avv', m, a);
 
-    L.giri = L.giri || function (s, x) {
-      if (!s.sp) return 0; const lim = Math.min(s.smax || 1e9, s.limite || 6000);
-      return s.sm === 96 ? Math.min(lim, 1000 * s.s / (Math.PI * Math.max(0.1, Math.abs(2 * x)))) : Math.min(s.s, s.limite || 6000);
-    };
     const foto = () => ({ f: st.f, fm: st.fm, s: st.s, sm: st.sm, smax: st.smax, sp: st.sp, ut: st.ut, co: st.co, acqua: st.acqua, comp: st.comp, wcs: st.wcs, limite: st.limite, g1: st.g1 });
 
     function metti(t, x, z, extra) {
       const m = Object.assign({ t, x0: st.x, z0: st.z, x1: x, z1: z, riga, ciclo, st: foto(), comp: st.comp }, extra);
       if (t !== 'e' && t !== 'd' && lung(m) < 1e-7) { return null; }
+      if (t === 'l' && opz.grezzo && z < -opz.grezzo.sporg - 30 && ut[st.ut] && L.assialeTipo(ut[st.ut].tipo)) avv('La punta arriva dentro il mandrino', 'Z' + +z.toFixed(1) + ' è oltre le ganasce: il pezzo sporge ' + opz.grezzo.sporg + ' mm.');
       mov.push(m); st.x = x; st.z = z; return m;
     }
     const evento = (testo, dur, ev) => mov.push({ t: 'e', x0: st.x, z0: st.z, x1: st.x, z1: st.z, riga, ciclo, st: foto(), testo, dur: dur || 0, ev: ev || '' });
@@ -172,8 +175,13 @@
       if (!st.sp) all('err', 'Si lavora con il mandrino fermo', 'Prima di avanzare in lavoro serve M03 (o M04) con i giri S.');
       if (!(st.f > 0)) throw errore('Manca l\'avanzamento F', 'Dopo G01, G02 e G03 la macchina deve sapere a che velocità avanzare: per esempio F0.2.');
       if (!st.ut) all('err', 'Nessun utensile chiamato', 'Prima di lavorare serve T0101 (utensile 1, correttore 1).');
+      verso(); const u = ut[st.ut];
+      if (u && L.assialeTipo(u.tipo) && st.sm === 96) avv('Foratura con G96: al centro i giri vanno al massimo', 'Con punte e maschi si usano i giri fissi: G97 S800 M03.');
+      if (u && (u.tipo === 'est' || u.tipo === 'int') && st.fm === 99 && st.f > 0.8 * u.r && st.f <= 5) avv('Avanzamento F' + st.f + ' troppo alto per il raggio di punta ' + u.r, 'Regola pratica: F al massimo metà del raggio di punta, qui circa F' + +(u.r / 2).toFixed(2) + '.');
       if (st.fm === 99 && st.f > 5) avv('Avanzamento molto alto: F' + st.f + ' mm/giro', 'In G99 la F è in millimetri per giro. Forse volevi G98 (mm/min)?');
     }
+
+    function verso() { const u = ut[st.ut]; if (!u || st.sp !== 4) return; const a = L.assialeTipo(u.tipo); all(a ? 'err' : 'avv', 'Mandrino al contrario (M04)', a ? 'Punte e maschi destri tagliano solo con M03.' : 'Gli utensili di questa torretta tagliano con M03. M04 serve solo se l\'inserto è montato rovesciato.'); }
 
     function smussi(E, C, R) {                      // ,C e ,R fra due rette: si applicano al movimento dopo
       cons.ang = C !== undefined ? { c: C } : { r: R }; cons.angMov = E; }
@@ -197,6 +205,7 @@
     function profilo(P, Q) {
       const a = nRiga[P], b = nRiga[Q];
       if (a === undefined || b === undefined) throw errore('Non trovo le righe N' + P + ' e N' + Q + ' del profilo', 'I numeri P e Q del ciclo devono essere uguali alle righe N che aprono e chiudono il profilo.');
+      for (const q of [P, Q]) if (nDoppi[q] !== undefined) avv('N' + q + ' è scritto due volte nel programma', 'Il ciclo prende la prima riga N' + q + ': cambia numero all\'altra (riga ' + (nDoppi[q] + 1) + ').');
       if (b < a) throw errore('Il profilo finisce prima di cominciare', 'P è la prima riga del profilo, Q l\'ultima.');
       const salvaMov = mov, salva = Object.assign({}, st), salvaRiga = riga, salvaCiclo = ciclo; mov = []; ciclo = '';
       let el;
@@ -286,13 +295,14 @@
       }
       rap(A.x, A.z); ciclo = '';
     }
-    function passataFiletto(x, z, F, A, chX, dzf) {    // una passata: discesa, filetto, uscita, ritorno
-      const p0 = st.sp; if (!p0) pronto(); if (st.sm === 96) avv('Filetto con G96: i giri cambiano da una passata all\'altra', 'Per filettare usa G97, giri fissi.');
+    function passataFiletto(x, z, F, A, chX, dzf, R) {   // una passata: discesa, filetto, uscita, ritorno. R = differenza di raggio fra partenza e fine
+      if (!st.sp) pronto(); verso(); if (st.sm === 96) avv('Filetto con G96: i giri cambiano da una passata all\'altra', 'Per filettare usa G97, giri fissi.');
       if (!(F > 0)) throw errore('Manca il passo del filetto', 'Nei cicli di filettatura F è il passo: F1.5.');
       const s = Math.sign(A.x - x) || 1, dir = Math.sign(z - A.z) || -1;
-      rap(x + (dzf ? 0 : 0), A.z + (dzf || 0));
+      const z0 = A.z + (dzf || 0), lun = Math.abs(z - z0); R = R || 0; if (chX >= lun) { all('err', 'Filetto troppo corto: l\'uscita è lunga ' + +chX.toFixed(2) + ' mm e il tratto solo ' + +lun.toFixed(2), 'Parti più lontano dal pezzo o allunga la Z.'); chX = 0; }
+      rap(x + R, z0);
       const fx = st.f; st.f = F;
-      if (chX) { metti('l', x, z - dir * chX, { fil: F }); metti('l', x + s * chX, z, { fil: F, uscita: 1 }); } else metti('l', x, z, { fil: F });
+      if (chX) { const k = R * chX / lun; metti('l', x + k, z - dir * chX, { fil: F }); metti('l', x + k + s * chX, z, { fil: F, uscita: 1 }); } else metti('l', x, z, { fil: F });
       st.f = fx; rap(A.x, st.z); rap(A.x, A.z);
     }
     function g76(w) {
@@ -309,7 +319,7 @@
       let d = 0, n = 0; const prof = [], meta = H - c.res;
       while (d < meta - EPS && n < 200) { n++; let dn = q1 * Math.sqrt(n); if (dn - d < c.min) dn = d + c.min; d = Math.min(meta, dn); prof.push(d); }
       for (let i = 1; i <= c.fin; i++) prof.push(meta + c.res * i / c.fin);
-      prof.forEach((p, i) => passataFiletto(cima - s * p, B.z, F, A, c.usc * F, -Math.min(p, meta) * tn));
+      prof.forEach((p, i) => passataFiletto(cima - s * p, B.z, F, A, c.usc * F, -Math.min(p, meta) * tn, w.R));
       filetto({ x: B.x, z1: A.z, z2: B.z, p: F, int, h: H }); ciclo = ''; cons.nfil = prof.length;
     }
     function filetto(o) { mov.push({ t: 'e', x0: st.x, z0: st.z, x1: st.x, z1: st.z, riga, ciclo, st: foto(), testo: '', dur: 0, ev: 'filetto', fil: o }); }
@@ -324,7 +334,7 @@
       if (w.X !== undefined && Math.abs(w.X) > EPS || Math.abs(st.x) > 1e-4 && w.X === undefined) avv('La punta non è al centro', 'Per forare sul tornio la punta va a X0.');
       if (w.X !== undefined) rap(w.X / 2, st.z);
       const z0 = st.z, zr = z0 + (f.R || 0); ciclo = 'G' + f.g; if (zr !== z0) rap(st.x, zr);
-      if (f.g === 84) { const p = st.fm === 99 ? st.f : 0; lav(st.x, f.z, { fil: p || 1 }); evento('Inversione mandrino', 0.4); lav(st.x, zr, { fil: p || 1 }); const t = ut[st.ut]; if (t && t.tipo === 'maschio') { if (p && Math.abs(p - t.p) > 0.01) all('err', 'Maschiatura: F' + p + ' non è il passo del maschio (' + t.p + ')', 'In G99 la F deve essere uguale al passo, altrimenti il maschio si rompe.'); filetto({ x: t.d / 2, z1: zr, z2: f.z, p: t.p, int: true, h: t.p * 0.54 }); } else avv('G84 vuole un maschio', 'Chiama l\'utensile maschio.'); }
+      if (f.g === 84) { const p = st.fm === 99 ? st.f : st.s > 0 ? st.f / st.s : 0; lav(st.x, f.z, { fil: p || 1 }); evento('Inversione mandrino', 0.4); lav(st.x, zr, { fil: p || 1 }); const t = ut[st.ut]; if (t && t.tipo === 'maschio') { if (p && Math.abs(p - t.p) > 0.01) all('err', 'Maschiatura: F' + st.f + ' non segue il passo del maschio (' + t.p + ')', st.fm === 99 ? 'In G99 la F deve essere uguale al passo, altrimenti il maschio si rompe.' : 'In G98 la F è passo × giri: qui F' + +(t.p * st.s).toFixed(1) + '.'); filetto({ x: t.d / 2, z1: zr, z2: f.z, p: t.p, int: true, h: t.p * 0.54 }); } else avv('G84 vuole un maschio', 'Chiama l\'utensile maschio.'); }
       else if (f.g === 85) { lav(st.x, f.z); lav(st.x, zr); }
       else {
         let z = zr; const q = f.q || 1e9;
@@ -383,6 +393,7 @@
       if (has(96)) { st.sm = 96; if (w.S === undefined) avv('G96 senza S', 'In G96 la S è la velocità di taglio in m/min.'); }
       if (has(97)) { if (st.sm === 96 && w.S === undefined) avv('G97 senza S', 'Passando ai giri fissi scrivi sempre quanti: G97 S800.'); st.sm = 97; }
       if (w.S !== undefined) st.s = w.S;
+      if (st.sm === 97 && w.S > st.limite) avv('S' + w.S + ' è oltre il massimo di questa macchina', 'Il mandrino si ferma a ' + st.limite + ' giri al minuto.');
       if (m3) { st.sp = M.includes(4) || M.includes(14) ? 4 : 3; if (!(st.s > 0)) all('err', 'Mandrino in moto senza giri S', 'Scrivi per esempio G97 S1000 M03.'); evento('Mandrino in moto', 0.8, 'mand'); }
       if ((has(96) || m3) && st.sm === 96 && !st.smax) avv('G96 senza limite di giri', 'Vicino al centro i giri salgono al massimo. Metti prima G50 S2500: è una regola di sicurezza.');
       if (M.includes(8) || M.includes(7) || M.includes(13)) { st.acqua = true; evento('Refrigerante acceso', 0.2, 'acqua'); }
@@ -395,7 +406,7 @@
       if (una !== undefined && una >= 70 && inProfilo) throw errore('Un ciclo non può stare dentro il profilo');
       if (una !== undefined && una >= 70 && una <= 76) applicaAngolo(null);
       let salto;
-      if (una === 4) { const t = w.X !== undefined ? w.X : w.U !== undefined ? w.U : (w.P || 0) / 1000; if (!t) avv('G04 senza tempo', 'G04 X1. ferma un secondo; G04 P1000 lo stesso in millisecondi.'); mov.push({ t: 'd', x0: st.x, z0: st.z, x1: st.x, z1: st.z, riga, ciclo, st: foto(), dur: t, testo: 'Sosta ' + t + ' s' }); }
+      if (una === 4) { const t = w.X !== undefined ? w.X : w.U !== undefined ? w.U : (w.P || 0) / 1000; if (!t) avv('G04 senza tempo', 'G04 X1. ferma un secondo; G04 P1000 lo stesso in millisecondi.'); else if (t > 60) avv('Sosta di ' + t + ' secondi', 'G04 X e G04 U sono in secondi: G04 X0.5 è mezzo secondo.'); mov.push({ t: 'd', x0: st.x, z0: st.z, x1: st.x, z1: st.z, riga, ciclo, st: foto(), dur: t, testo: 'Sosta ' + t + ' s' }); }
       else if (una === 28 || una === 30) { if (!assi) avv('G28 senza assi', 'G28 U0 W0 manda X e Z allo zero macchina.'); const B = arrivo(w); if (assi) { const K = casa(); rap(B.x, B.z); rap(w.X !== undefined || w.U !== undefined ? K.x : st.x, w.Z !== undefined || w.W !== undefined ? K.z : st.z); } }
       else if (una === 53) rap(w.X !== undefined ? casa().x + w.X / 2 : st.x, w.Z !== undefined ? casa().z + w.Z : st.z);
       else if (una === 71 || una === 72) salto = g71(una, w);
@@ -419,7 +430,7 @@
         else if (g === 32 || g === 33) { const F = w.F || cons.f32; cons.f32 = F; if (!(F > 0)) throw errore('G32 vuole F, il passo'); const fx = st.f; st.f = F; if (!st.sp) pronto(); nuovo = metti('l', B.x, B.z, { fil: F }); st.f = fx; if (nuovo && Math.abs(nuovo.z1 - nuovo.z0) > F) filetto({ x: B.x, z1: nuovo.z0, z2: B.z, p: F, int: L.internoTipo((ut[st.ut] || {}).tipo), h: 0 }); }
         else if (g === 92) {
           const A = { x: st.x, z: st.z }; if (w.F !== undefined) cons.f92 = w.F; if (w.Z !== undefined || w.W !== undefined) cons.z92 = B.z; const z = cons.z92, F = cons.f92; if (z === undefined) throw errore('G92: manca Z, la fine del filetto');
-          ciclo = 'G92'; passataFiletto(B.x, z, F, A, F * 0.5, 0); filetto({ x: B.x, z1: A.z, z2: z, p: F, int: B.x > A.x, h: 0 }); ciclo = '';
+          ciclo = 'G92'; if (w.R !== undefined) cons.r92 = w.R; else if (has(92)) cons.r92 = 0; passataFiletto(B.x, z, F, A, F * 0.5, 0, cons.r92); filetto({ x: B.x, z1: A.z, z2: z, p: F, int: B.x > A.x, h: 0 }); ciclo = '';
         }
         else if (g === 90 || g === 94) {
           const A = { x: st.x, z: st.z }; ciclo = 'G' + g; if (w.Z !== undefined || w.W !== undefined) cons.z90 = B.z; if (w.X !== undefined || w.U !== undefined) cons.x90 = B.x; const z = cons.z90, x = cons.x90, R = w.R || 0;
@@ -463,13 +474,13 @@
           if (oRiga[P] === undefined) throw errore('Sottoprogramma O' + P + ' non trovato', 'Scrivilo sotto M30, comincia con O' + P + ' e finisce con M99.');
           if (pila.length > 3) throw errore('Troppi sottoprogrammi uno dentro l\'altro'); pila.push({ i, da: oRiga[P] + 1, rip }); i = oRiga[P] + 1;
         }
-        else if (r.torna) { const f = pila[pila.length - 1]; if (!f) { avv('M99 nel programma principale: ricomincia da capo', 'Si usa con la barra. Qui ci fermiamo dopo un pezzo.'); fine = true; } else if (--f.rip > 0) i = f.da; else { pila.pop(); i = f.i; } }
+        else if (r.torna) { const f = pila[pila.length - 1]; if (!f) { avv('M99 nel programma principale: ricomincia da capo', 'Si usa con la barra. Qui ci fermiamo dopo un pezzo.'); fine = true; } else if (--f.rip > 0) i = f.da; else { pila.pop(); i = f.i; if (r.p !== undefined) { const n = Math.round(r.p); if (nRiga[n] === undefined) throw errore('M99 P' + n + ': non c\'è la riga N' + n); i = nRiga[n]; } } }
         else if (r.fine) fine = true;
       } catch (e) { if (!e.iso) throw e; riga = i - 1; all('err', e.message, e.aiuto); errFatale = i - 1; break; }
     }
     if (cons.ang) avv('Smusso o raccordo automatico senza il tratto dopo');
     if (!fine && errFatale === null && !opz.mdi && righe.some(r => r.trim())) all('avv', 'Manca M30 alla fine', 'M30 chiude il programma, ferma tutto e torna all\'inizio.', righe.length - 1);
-    try { compensa(mov, ut, (r, m, a) => all('err', m, a, r)); } catch (e) { if (!e.iso) throw e; all('err', e.message, e.aiuto); }
+    try { compensa(mov, ut, (r, m, a, t) => all(t || 'err', m, a, r)); } catch (e) { if (!e.iso) throw e; all('err', e.message, e.aiuto); }
     for (const m of mov) { m.dur = durata(m); tempo += m.dur; }
     return { mov, allarmi, st, vars, tempo, righe, fatale: errFatale, primaO };
   };
@@ -496,6 +507,9 @@
     if (!u || !(u.r > 0) || !(u.tipo === 'est' || u.tipo === 'int')) return;
     const r = u.r, lato = el[0].comp === 41 ? 1 : -1, sx = u.tipo === 'int' ? -1 : 1;   // 1 sinistra, -1 destra
     const norm = d => ({ z: -d.x * lato, x: d.z * lato });
+    // esterno verso il mandrino G42, interno G41; verso la faccia il contrario
+    const taglia = el.filter(m => m.t !== 'r'), va = taglia.reduce((s, m) => s + m.z1 - m.z0, 0);
+    if (Math.abs(va) > 2 && Math.sign(va) * lato * sx < 0) err(taglia[0].riga, 'Compensazione dal lato sbagliato: G' + el[0].comp, (sx > 0 ? 'All\'esterno' : 'Nei fori') + (va < 0 ? ' verso il mandrino' : ' verso la faccia') + ' serve G' + (el[0].comp === 41 ? 42 : 41) + '.', 'avv');
     const orig = el.map(m => Object.assign({}, m));
     const verso = lato * -1;
     for (const m of orig) if (m.t === 'a') { m.ro = m.r + (m.cw ? 1 : -1) * lato * r; if (m.ro < 1e-4) { err(m.riga, 'Raccordo R' + (+m.r.toFixed(3)) + ' più piccolo del raggio di punta ' + r, 'Con la compensazione attiva l\'utensile non ci entra: usa un inserto con raggio minore.'); m.ro = 1e-3; } }
@@ -622,7 +636,8 @@
       if (L.internoTipo(u.tipo)) { const q = punto(m, s1), i0 = Math.max(0, Math.ceil(cella(mat, q.z + e.z + 0.2) - 1)); if (q.z + e.z < 0 && i0 < mat.n) { const lib = q.x + e.x - (u.dmin || 10); for (let i = i0; i >= 0; i -= 10) if (mat.est[i] > 0 && lib < -mat.int[i] - 0.01) { al(m, 'Il bareno non entra nel foro', 'Il gambo vuole un foro di almeno Ø' + u.dmin + ': prima fora più grande.'); break; } } }
       S.taglio = max;
       if (max > 0.02 && !fil) {
-        if (m.t === 'r') al(m, 'Collisione: rapido G00 dentro il materiale', 'Con G00 ci si muove solo in aria. Per tagliare usa G01 con F.');
+        if (asse && max >= 99 && m.t !== 'r') al(m, 'La punta lavora fuori dal centro', 'Sul tornio punte e maschi stanno a X0.: qui la punta si spezza.');
+        else if (m.t === 'r') al(m, 'Collisione: rapido G00 dentro il materiale', 'Con G00 ci si muove solo in aria. Per tagliare usa G01 con F.');
         else if (!m.st.sp) al(m, 'Taglio con il mandrino fermo', 'Accendi il mandrino prima: G97 S1000 M03.');
         else if ((u.tipo === 'est' || u.tipo === 'int') && spessi * h > 1.5 && Math.abs(m.x1 - m.x0) < 1e-6) al(m, 'Passata troppo profonda: ' + max.toFixed(1) + ' mm', 'Questo inserto regge circa ' + (u.r <= 0.4 ? '2,5' : '5') + ' mm di profondità. Dividi in più passate.');
       }

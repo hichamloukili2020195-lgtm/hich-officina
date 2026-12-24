@@ -507,8 +507,10 @@
   const ascii = s => String(s === undefined || s === null ? '' : s).replace(/[Øø⌀]/g, 'D').replace(/[×✕]/g, 'x').replace(/°/g, 'gr').replace(/[–—]/g, '-').replace(/[’‘]/g, ' ').replace(/€/g, 'E')
     .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss').replace(/[^\x20-\x7e]/g, '');
 
+  /** Un commento del programma ISO, in maiuscolo e senza lettere accentate, nella lingua scelta (O.traduci lo mette l'interfaccia). */
+  const com = s => { const O = (typeof self !== 'undefined' ? self : globalThis).Officina, f = Officina.traduci || (O && O.traduci); return ascii(f ? f(String(s)) : s).toUpperCase().replace(/[()']/g, ' '); };
   const Officina = {
-    ascii, giriArrot, altriDati, CAMPI_ALTRI,
+    com, ascii, giriArrot, altriDati, CAMPI_ALTRI,
     leggiTolleranza, campoNonValido, TROPPO_LUNGO, MAX_MOVIMENTI, MAX_PASSATE, basta, conLimite, num, MATERIALI, UTENSILI, datiTaglio, leggiMateriali, peso, triangolo, giri, vcDaGiri, fzPerDiametro, fresatura, tornitura, foratura,
     FILETTI_GROSSI, FILETTI_FINI, filetto, passateFiletto, MAX_PAS_FIL,
     tolleranza, CAMPI_FORI, CAMPI_ALBERI, LIMITI, IT, GRADI_IT, barraSeno, ingranaggio, divisore, DILATAZIONE, dilatazione, kcMateriale, potenzaTaglio, tempoTaglio,

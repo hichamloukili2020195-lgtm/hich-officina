@@ -1,0 +1,21 @@
+/* Lathely - palestra, esame, assistenti dei cicli, ricerca, benvenuto */
+body[data-pieno=si] #barra{display:none}
+.occhio{color:var(--inch2);font-size:14px!important;font-weight:500}
+.scheda.sola{display:flex;flex-direction:column;justify-content:center}
+.prog i.sbagliato{background:var(--ko)}.prog.fitta{gap:2px}.prog.fitta i{border-radius:1px}
+.opz[aria-pressed=true]{border-color:var(--caldo);box-shadow:inset 0 0 0 1px var(--caldo)}
+/* risposta con il tastierino */
+.risposta{display:flex;align-items:baseline;justify-content:center;gap:8px;margin:18px auto 12px;padding:8px 16px;max-width:320px;background:var(--carta);border:1.5px solid var(--linea);border-radius:var(--r)}
+.risposta:focus-within{border-color:var(--caldo)}.risposta.ok{border-color:var(--ok);background:var(--ok-f)}.risposta.ko{border-color:var(--ko);background:var(--ko-f)}
+.risposta input{width:100%;min-width:0;border:0;background:none;outline:none;font:700 32px/1.3 var(--mono);text-align:center}.risposta b{font:700 32px/1.3 var(--mono);color:var(--caldo-testo)}.risposta em{font-style:normal;color:var(--inch2);white-space:nowrap}
+.tastierino{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:360px;margin:0 auto}.tastierino .tk{height:50px;border:0;border-radius:6px;font:600 21px Barlow;background:var(--carta);box-shadow:0 1px 0 var(--linea),0 0 0 1px var(--linea)}.tastierino .tk.fz{background:var(--carta2);color:var(--verde)}.tastierino .tk:last-child{grid-column:span 4}.tastierino .tk:active{background:var(--verde-chiaro)}
+/* temi */
+.temi{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}.tema{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;background:var(--carta);border-radius:var(--r);padding:12px 14px}.tema b{display:block;font:700 20px/1.1 var(--tit)}.tema small{color:var(--inch2);font-size:14px}.tema .voto{font:700 20px var(--tit);color:var(--inch2);font-variant-numeric:tabular-nums}.tema.ok .voto{color:var(--ok)}
+.tema .barra{grid-column:1/3;height:5px;border-radius:3px;background:var(--carta2);overflow:hidden}.tema .barra i{display:block;height:100%;background:var(--caldo)}.tema.ok .barra i{background:var(--ok)}
+/* esame */
+.regole{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.regole div{background:var(--carta);border-radius:var(--r);padding:14px 8px;text-align:center}.regole b{display:block;font:700 40px/1 var(--tit);font-variant-numeric:tabular-nums}.regole small{color:var(--inch2)}
+.v-esame .verdetto{margin-bottom:14px}p.lunga{max-width:62ch;margin:14px 0}.v-esame.v-lezione .esame-box{max-width:none;display:contents}.v-esame.v-lezione .testalez,.v-esame.v-lezione .scheda,.v-esame.v-lezione .piedelez{width:100%;max-width:680px;margin-inline:auto}
+.orologio{font:700 18px var(--mono);font-variant-numeric:tabular-nums;padding:4px 8px;border-radius:6px;background:var(--carta)}.orologio.poco{background:var(--ko-f);color:var(--ko)}
+.attestato{display:block;width:100%;height:auto;border-radius:6px;box-shadow:var(--ombra);margin:12px 0}
+/* testo grande */
+html.grande .scheda>p{font-size:21px}html.grande .opz,html.grande .esito p,html.grande .voce b,html.grande .cod p,html.grande .glo p,html.grande .guida p{font-size:20px}html.grande .nota,html.grande small,html.grande .testata p,html.grande .sp,html.grande .allarme span{font-size:16.5px!important}html.grande .tab{font-size:18px}html.grande .camp>span{font-size:16.5px}

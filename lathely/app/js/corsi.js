@@ -1,11 +1,11 @@
 // Lathely - il corso: moduli, lezioni, schede.
 // Schede: testo {t,h,p,fig} | prova {t:'prova',h,p,cod,g} | quiz {t:'quiz',d,cod,o:[giusta, sbagliate..],s}
-//         tocca {t:'tocca',d,x,z,s} | scrivi {t:'scrivi',d,sol,s} | ordina {t:'ordina',d,r,s} | vai {t:'vai',h,p,a,b}
+//         numero {t:'numero',d,sol,u,s,toll,cal|mic (misura da leggere sullo strumento)} | tocca {t:'tocca',d,x,z,s} | scrivi {t:'scrivi',d,sol,s} | ordina {t:'ordina',d,r,s} | vai {t:'vai',h,p,a,b}
 (function (radice) {
   'use strict';
   const nodo = typeof module !== 'undefined' && module.exports;
   const L = nodo ? require('./dati.js') : radice.L;
-  const T = (h, p, fig) => ({ t: 'testo', h, p, fig }), P = (h, p, cod, g, u) => ({ t: 'prova', h, p, cod, g: Object.assign({ d: 50, sovr: 1, sporg: 60 }, g), u }), Q = (d, o, s, cod) => ({ t: 'quiz', d, o, s, cod }), C = (d, x, z, s) => ({ t: 'tocca', d, x, z, s }), W = (d, sol, s) => ({ t: 'scrivi', d, sol: [].concat(sol), s }), O = (d, r, s) => ({ t: 'ordina', d, r, s }), V = (h, p, a, b) => ({ t: 'vai', h, p, a, b });
+  const T = (h, p, fig) => ({ t: 'testo', h, p, fig }), P = (h, p, cod, g, u) => ({ t: 'prova', h, p, cod, g: Object.assign({ d: 50, sovr: 1, sporg: 60 }, g), u }), Q = (d, o, s, cod) => ({ t: 'quiz', d, o, s, cod }), C = (d, x, z, s) => ({ t: 'tocca', d, x, z, s }), W = (d, sol, s) => ({ t: 'scrivi', d, sol: [].concat(sol), s }), O = (d, r, s) => ({ t: 'ordina', d, r, s }), V = (h, p, a, b) => ({ t: 'vai', h, p, a, b }), Nu = (d, sol, u, s, o) => Object.assign({ t: 'numero', d, sol, u, s }, o);
 
   L.CORSO = [
     { id: 'm1', nome: 'La macchina', sotto: 'Parti, assi e sicurezza', lez: [
@@ -19,7 +19,7 @@
         T('Z è l\'asse del pezzo', '<b>Z</b> corre lungo il pezzo. <b>Z−</b> va verso il mandrino, <b>Z+</b> se ne allontana.<br><b>X</b> è la distanza dal centro. <b>X+</b> si allontana dal pezzo, <b>X−</b> va verso il centro.', 'assi'),
         Q('L\'utensile deve andare verso il mandrino. Quale direzione è?', ['Z−', 'Z+', 'X−', 'X+'], 'Verso il mandrino è sempre Z meno. Se sbagli il segno, urti.'),
         Q('Vuoi allontanarti in sicurezza dal pezzo. Quale asse muovi per primo?', ['X+, poi Z+', 'Z−, poi X+', 'X−, poi Z+', 'È uguale'], 'Prima esci dal diametro (X+), poi ti allontani dalla faccia (Z+). Nei fori è il contrario: prima Z+, poi X.'),
-        T('Se la torretta sta sotto o davanti', 'Su alcuni torni l\'utensile sta dalla parte dell\'operatore. I programmi restano uguali: X+ è sempre <b>via dal centro</b>.', 'assi')
+        T('Se la torretta sta sotto o davanti', 'Su alcuni torni l\'utensile sta dalla parte dell\'operatore. I programmi restano uguali: X+ è sempre <b>via dal centro</b>, e anche G02, G03, G41 e G42 non cambiano. Cambia solo da che parte guardi.', 'assi')
       ] },
       { id: 'l3', nome: 'Sicurezza prima di tutto', c: [
         T('Le regole che salvano le mani', '<b>1.</b> Mai aprire la porta col mandrino in moto.<br><b>2.</b> Mai lasciare la chiave nell\'autocentrante.<br><b>3.</b> Niente guanti, maniche larghe o anelli vicino a ciò che gira.<br><b>4.</b> I trucioli si tolgono con il gancio, mai con le mani.<br><b>5.</b> Occhiali sempre.', 'sicurezza'),
@@ -52,6 +52,29 @@
         T('X50 oppure X50. ?', 'Su molte macchine un numero <b>senza punto</b> è in millesimi: X50 diventa 0,050 mm. L\'utensile va dritto al centro del pezzo.<br>La regola: <b>scrivi sempre il punto</b>.', 'punto'),
         Q('Quale riga è scritta bene?', ['G00 X52. Z2.', 'G00 X52 Z2', 'G00 X52, Z2,', 'G00 52X 2Z'], 'La lettera, poi il numero con il punto. La virgola non è valida.'),
         Q('E i valori P e Q dei cicli G74, G75 e G76?', ['In micron, senza punto', 'In millimetri, con il punto', 'In pollici', 'In gradi'], 'Eccezione importante: P2000 vuol dire 2 mm.')
+      ] }
+    ] },
+    { id: 'm12', nome: 'Leggere il disegno', sotto: 'Quote, tolleranze, simboli', lez: [
+      { id: 'l36', nome: 'Viste e quote', c: [
+        T('Di solito basta una vista', 'Un pezzo tornito è rotondo: il segno <b>Ø</b> lo dice già. La linea a tratto e punto è l\'<b>asse</b>.<br>La parte rigata è in <b>sezione</b>: il pezzo è come tagliato, e si vede l\'interno.', 'vista'),
+        T('Da dove parte la quota', 'Se le lunghezze partono tutte dalla faccia, sono già le tue Z.<br>Se sono <b>in catena</b>, una dopo l\'altra, vanno sommate: 20 + 12 = <b>Z-32.</b>', 'quotecat'),
+        Nu('Dalla faccia ci sono tre tratti in catena: 18, 12 e 25 mm. A quale Z finisce il terzo?', -55, 'Z', '18 + 12 + 25 = 55, col segno meno perché si va verso il mandrino.'),
+        Q('Sul disegno c\'è scritto 2×45°. Che cosa vuol dire?', ['Smusso: 2 mm in Z e 2 mm per lato in X', 'Due smussi da 45 mm', 'Cono lungo 45 mm', 'Raggio 2'], 'Con lo smusso 2×45° il diametro sulla faccia è 4 mm più piccolo.'),
+        Q('Dentro uno spallamento trovi R2. Che cosa è?', ['Un raccordo di raggio 2 mm', 'La rugosità', 'Una ripetizione', 'Un foro da 2'], 'Nell\'angolo interno si fa con G02, oppure con ,R2.')
+      ] },
+      { id: 'l37', nome: 'Le tolleranze', c: [
+        T('Nessun pezzo è perfetto', '<b>Ø30 ±0,05</b>: il pezzo è buono da 29,95 a 30,05. La tolleranza dice quanto puoi sbagliare.', 'toll'),
+        T('Lettera e numero', '<b>Maiuscola</b>: foro (H7). <b>Minuscola</b>: albero (g6).<br>La lettera dice <b>dove</b> sta la fascia, il numero quanto è <b>larga</b>: più è piccolo, più la quota è stretta.', 'lettere'),
+        T('Mira al centro', 'Ø40 con <b>0 / −0,05</b>: se programmi X40. basta un centesimo per fare uno scarto.<br>Programma il centro della fascia: <b>X39.975</b>.', 'centrotoll'),
+        Nu('Ø25 con −0,02 / −0,06. Quale diametro programmi?', 24.96, 'X', 'Massimo 24,98, minimo 24,94: il centro è 24,96.', { toll: 0.0005 }),
+        Q('Foro Ø30 H7: da 30,000 a 30,021. Misuri 30,030. Che cosa hai?', ['Uno scarto: il foro è troppo grande', 'Un pezzo buono', 'Un pezzo da ripassare', 'Un errore di Z'], 'Un foro piccolo si può ancora allargare. Uno grande no: per questo ci si avvicina poco per volta.'),
+        V('Calcola le tolleranze', 'Scrivi il diametro e scegli la lettera: hai massimo, minimo e quota da programmare.', '#strumenti/tolleranze', 'Apri la tabella')
+      ] },
+      { id: 'l38', nome: 'Rugosità e riquadri', c: [
+        T('Quanto liscio, quanto dritto', 'Il segno a <b>V</b> con <b>Ra</b> dice quanto deve essere liscia la superficie.<br>Il <b>riquadro</b> dice quanto deve essere precisa la forma, rispetto a una superficie di riferimento (A).', 'simboli'),
+        Q('Quale superficie è più liscia?', ['Ra 0,8', 'Ra 1,6', 'Ra 3,2', 'Ra 6,3'], 'Il numero più piccolo. Con Ra 0,8 servono F bassa, inserto buono e Vc giusta.'),
+        Q('Oscillazione 0,02 rispetto ad A: come la ottieni più facilmente?', ['Finendo i due diametri nella stessa presa', 'Girando il pezzo fra i due', 'Con una F più alta', 'Con più refrigerante'], 'Se il pezzo non esce dalle ganasce, i due diametri girano sullo stesso centro.'),
+        Q('Il disegno chiede Ra 1,6 e hai raggio di punta 0,8. Quale F scegli per finire?', ['F0.12', 'F0.35', 'F0.5', 'F0.02'], 'F0.12 dà circa 0,6 µm in teoria: in pratica si sta sotto 1,6. Con F0.35 si arriva a circa 5.')
       ] }
     ] },
     { id: 'm3', nome: 'Il primo programma', sotto: 'G00, G01, F, S, T, M', lez: [
@@ -91,7 +114,7 @@
       { id: 'l13', nome: 'Avanzamento e rugosità', c: [
         T('F decide la superficie', 'L\'inserto lascia un piccolo solco a ogni giro. <b>F più bassa</b> o <b>raggio più grande</b>: superficie più liscia.<br>Sgrossatura: F0.2 – 0.35. Finitura: F0.08 – 0.15.', 'rugosita'),
         Q('Vuoi una superficie più liscia. Che cosa fai?', ['Abbasso F', 'Alzo F', 'Uso un raggio di punta più piccolo', 'Spengo l\'acqua'], 'Con F a metà, la rugosità teorica diventa un quarto.'),
-        Q('Perché non usare una F bassissima?', ['L\'inserto struscia, vibra e si consuma', 'Il pezzo si raffredda', 'La macchina va in allarme', 'Si allarga il diametro'], 'Sotto un certo spessore il truciolo non si forma. Regola: almeno un quarto del raggio di punta per passata.')
+        Q('Perché non usare una F bassissima?', ['L\'inserto struscia, vibra e si consuma', 'Il pezzo si raffredda', 'La macchina va in allarme', 'Si allarga il diametro'], 'Sotto un certo spessore il truciolo non si forma: l\'inserto schiaccia il materiale, si scalda e vibra. Vale anche per passate troppo sottili.')
       ] }
     ] },
     { id: 'm5', nome: 'Gli utensili', sotto: 'Inserti, correttori, G41 e G42', lez: [
@@ -104,7 +127,7 @@
       { id: 'l15', nome: 'Il raggio di punta sbaglia i coni', c: [
         T('La punta non è a punta', 'L\'inserto è arrotondato. Sui cilindri e sulle facce non si nota. Su <b>coni, smussi e raggi</b> resta materiale in più, perché il punto che taglia si sposta.', 'nose'),
         T('G42 fuori, G41 dentro', '<b>G42</b>: utensile a destra del profilo. Esterno, verso il mandrino.<br><b>G41</b>: utensile a sinistra. Interno, verso il mandrino.<br><b>G40</b>: spegne. Si accende in rapido, prima di toccare il pezzo.', 'g42'),
-        Q('Finitura esterna verso il mandrino: quale usi?', ['G42', 'G41', 'G40', 'G43'], 'Guarda nel verso di avanzamento: l\'utensile sta a destra del pezzo.'),
+        Q('Finitura esterna verso il mandrino: quale usi?', ['G42', 'G41', 'G40', 'G43'], 'Guarda nel verso di avanzamento: l\'utensile sta a destra del profilo.'),
         Q('Senza compensazione, uno smusso 2×45° esce...', ['più piccolo', 'più grande', 'giusto', 'rotondo'], 'Con raggio 0,8 mancano quasi 5 decimi sullo smusso.'),
         P('Con G42 lo smusso è giusto', 'Togli G42 nell\'editor e rifai il collaudo: vedrai la differenza.', 'T0202\nG97 S1500 M03\nG00 X32. Z2.\nG00 G42 X26.\nG01 Z0. F0.1\nX30. Z-2.\nZ-25.\nX36.\nG40 G00 X60. Z20.', { d: 31, sovr: 0 })
       ] },
@@ -114,6 +137,28 @@
         Q('Volevi Ø40,00 e misuri Ø39,94. Che cosa scrivi nell\'usura X?', ['+0.06', '−0.06', '+0.03', '−0.03'], '40,00 − 39,94 = +0,06. La X è in diametro.'),
         Q('Dopo un inserto nuovo che cosa controlli?', ['L\'usura e la quota del primo pezzo', 'Solo i giri', 'Niente', 'Il refrigerante'], 'L\'inserto nuovo non è consumato: di solito l\'usura torna a zero.'),
         V('Fallo sulla macchina', 'Correggi un diametro fuori quota dal pannello.', '#macchina/usura', 'Vai alla macchina')
+      ] }
+    ] },
+    { id: 'm13', nome: 'Misurare', sotto: 'Calibro, micrometro, comparatore', lez: [
+      { id: 'l39', nome: 'Il calibro', c: [
+        Object.assign(T('Leggere il nonio', '<b>1.</b> I millimetri interi: l\'ultima tacca prima dello <b>zero</b> del nonio.<br><b>2.</b> La tacca del nonio che <b>coincide</b> con una sopra: sono i decimi e i mezzi decimi.<br><b>3.</b> Somma. Qui 24 + 0,35 = <b>24,35</b>.'), { cal: 24.35 }),
+        Nu('Quanto misura?', 37.6, 'mm', 'Lo zero ha passato il 37. Coincide la tacca 6: sei decimi.', { cal: 37.6, toll: 0.026 }),
+        Nu('E adesso?', 12.85, 'mm', '12 interi. Coincide la tacca fra 8 e 9: 0,85.', { cal: 12.85, toll: 0.026 }),
+        Q('Puoi controllare una tolleranza di 0,02 con il calibro?', ['No, serve il micrometro', 'Sì, sempre', 'Sì, se è pulito', 'Solo sui fori'], 'Il calibro legge 0,05 e dipende da quanto stringi. Per i centesimi serve il micrometro.')
+      ] },
+      { id: 'l40', nome: 'Il micrometro', c: [
+        Object.assign(T('Millimetri, mezzi, centesimi', '<b>Sopra</b> la linea i millimetri, <b>sotto</b> i mezzi millimetri, sul <b>tamburo</b> i centesimi.<br>Qui 12 + 0,5 + 0,28 = <b>12,78</b>.'), { mic: 12.78 }),
+        Nu('Quanto misura?', 19.98, 'mm', '19, poi si vede il mezzo millimetro: 19,5. Il tamburo segna 48: 19,98.', { mic: 19.98, toll: 0.0101 }),
+        Nu('E adesso?', 8.22, 'mm', '8 interi, il mezzo non si vede ancora. Il tamburo segna 22.', { mic: 8.22, toll: 0.0101 }),
+        T('Frizione, zero, temperatura', 'Stringi solo con la <b>frizione</b>. Controlla lo <b>zero</b> a inizio turno, con le punte pulite.<br>Il pezzo caldo è più grande: un Ø50 di acciaio con 20 gradi in più cresce di circa <b>0,012 mm</b>.'),
+        Q('Appena tornito e ancora caldo misura Ø50,01. Da freddo sarà...', ['più piccolo', 'più grande', 'uguale', 'ovale'], 'Raffreddandosi si ritira. Sulle tolleranze strette misura a temperatura ambiente.')
+      ] },
+      { id: 'l41', nome: 'Fori e centratura', c: [
+        T('Passa e non passa', 'Per i fori di serie si usa il <b>tampone</b>: il lato P deve entrare, il lato NP no.<br>Per sapere la misura vera serve l\'<b>alesametro</b> o il micrometro per interni.', 'tampone'),
+        Q('Nel foro entra anche il lato NP. Che cosa vuol dire?', ['Il foro è troppo grande', 'Il foro è giusto', 'Il foro è troppo piccolo', 'Il tampone è sporco'], 'Il lato NP è il limite massimo. Se entra, il pezzo è scarto.'),
+        T('Il comparatore', 'Non dice quanto misura il pezzo: dice quanto <b>cambia</b>. Si appoggia al diametro e si gira il mandrino a mano.<br>Lo scarto totale è <b>il doppio</b> del fuori centro.', 'comparatore'),
+        Nu('In un giro la lancetta passa da 0 a 0,10. Di quanto è fuori centro il pezzo?', 0.05, 'mm', 'Metà dello scarto totale: 0,10 ÷ 2 = 0,05.', { toll: 0.001 }),
+        Q('Quando si misura un pezzo in macchina?', ['A mandrino fermo, con l\'utensile lontano', 'A bassi giri', 'Appena si apre l\'acqua', 'In FEED HOLD, col mandrino in moto'], 'FEED HOLD ferma gli assi, non il mandrino. Prima di avvicinare le mani il mandrino deve essere fermo.')
       ] }
     ] },
     { id: 'm6', nome: 'Profili', sotto: 'Coni, smussi e raggi', lez: [
@@ -204,6 +249,28 @@
         Q('G76 per una madrevite M30×2: quale X?', ['X30.', 'X28.', 'X27.546', 'X32.'], 'Dentro si scava verso l\'esterno: il fondo è il diametro nominale.')
       ] }
     ] },
+    { id: 'm14', nome: 'Attrezzare', sotto: 'Presa, utensili, ordine dei lavori', lez: [
+      { id: 'l42', nome: 'Stringere il pezzo', c: [
+        T('Dure o tenere', '<b>Ganasce dure</b>: per il grezzo, tengono molto ma segnano.<br><b>Ganasce tenere</b>: si torniscono sulla macchina al diametro del pezzo. Non segnano e il pezzo gira in centro.', 'ganasce'),
+        T('Quanto può sporgere', 'Prendi più materiale che puoi. Oltre <b>3 volte il diametro</b> serve la contropunta: se no il pezzo si piega e viene conico.', 'sporgenza'),
+        Q('Più aumentano i giri, più la presa delle ganasce...', ['diminuisce', 'aumenta', 'resta uguale', 'si raddoppia'], 'La forza centrifuga tira le ganasce verso l\'esterno. Anche per questo si mette G50.'),
+        Q('Una bussola sottile è tonda in macchina e ovale appena la togli. Perché?', ['Troppa pressione di serraggio', 'Giri troppo bassi', 'F troppo bassa', 'Correttore sbagliato'], 'Le ganasce la deformano, tu la lavori tonda, poi torna indietro. Meno pressione e ganasce tenere avvolgenti.'),
+        Q('Seconda presa su un diametro già finito: che cosa usi?', ['Ganasce tenere tornite a misura', 'Ganasce dure', 'La contropunta', 'Le ganasce strette al massimo'], 'Non lasciano il segno e tengono i due lati sullo stesso centro.')
+      ] },
+      { id: 'l43', nome: 'Montare gli utensili', c: [
+        T('La punta sull\'asse', 'La punta dell\'inserto deve stare all\'<b>altezza del centro</b>. Se è bassa, sfacciando resta il testimone; se è alta, il fianco struscia.', 'altezza'),
+        T('Corto è rigido', 'Con il <b>doppio</b> della sporgenza l\'utensile si piega <b>otto volte</b> di più. Bareno in acciaio: al massimo 3 o 4 volte il suo diametro.', 'bareno'),
+        O('Cambio dell\'inserto, in ordine', ['Fermare la macchina', 'Allentare la vite', 'Pulire la sede', 'Montare l\'inserto nuovo', 'Stringere con la chiave giusta', 'Controllare la quota del pezzo'], 'Un truciolo sotto l\'inserto lo fa rompere al primo contatto.'),
+        Q('Sfacciando resta un codolino al centro, ma il programma arriva a X-1.6. Che cosa controlli?', ['L\'altezza della punta', 'I giri', 'Il refrigerante', 'Lo zero in Z'], 'Se X passa il centro e il codolino resta, la punta non è all\'altezza dell\'asse.'),
+        Q('Il bareno vibra. La prima cosa da provare?', ['Farlo sporgere meno', 'Aumentare i giri', 'Togliere il refrigerante', 'Un raggio di punta più grande'], 'La sporgenza conta più di tutto. Dopo: raggio più piccolo, meno giri, un poco più di F.')
+      ] },
+      { id: 'l44', nome: 'Che cosa si fa prima', c: [
+        T('L\'ordine normale', 'Prima si toglie il grosso, dentro e fuori. Poi si finisce. Gole e filetti alla fine, quando i diametri sono in quota.', 'ordine'),
+        O('Metti in ordine', ['Sfacciare', 'Sgrossare fuori', 'Forare', 'Sgrossare dentro', 'Finire', 'Filettare', 'Troncare'], 'Il filetto si fa sul diametro già finito; la troncatura è sempre l\'ultima.'),
+        Q('Perché si sgrossa tutto prima di finire?', ['La sgrossatura scalda e muove il pezzo', 'Per consumare meno acqua', 'Perché lo chiede G70', 'Per usare un solo utensile'], 'Se finisci subito e poi togli altro materiale, il diametro finito può spostarsi.'),
+        Q('Filetto con gola di scarico: che cosa fai prima?', ['La gola', 'Il filetto', 'È uguale', 'La troncatura'], 'L\'utensile per filettare deve uscire nella gola: la gola deve già esserci.')
+      ] }
+    ] },
     { id: 'm10', nome: 'A bordo macchina', sotto: 'Pannello, azzeramenti, primo pezzo', lez: [
       { id: 'l29', nome: 'Il pannello e i modi', c: [
         T('Un modo alla volta', '<b>EDIT</b>: scrivi e correggi.<br><b>MEM</b>: esegui il programma.<br><b>MDI</b>: una riga al volo.<br><b>JOG</b>: muovi con i tasti.<br><b>HANDLE</b>: muovi col volantino.<br><b>REF</b>: vai allo zero macchina.', 'pannello'),
@@ -231,6 +298,29 @@
         V('Caccia all\'errore', 'Dieci programmi sbagliati: trova la riga che fa danni.', '#caccia', 'Comincia')
       ] }
     ] },
+    { id: 'm15', nome: 'Officina di ogni giorno', sotto: 'Materiali, truciolo, manutenzione', lez: [
+      { id: 'l45', nome: 'Materiali e truciolo', c: [
+        T('Sei famiglie, sei colori', 'Sulla scatola degli inserti trovi una lettera e un colore: dicono per quale <b>materiale</b> sono fatti. Con l\'inserto della famiglia giusta metà dei problemi sparisce.', 'gruppi'),
+        T('Il truciolo parla', 'Corto, a <b>virgola</b>: va bene. Lungo, a <b>matassa</b>: si avvolge al pezzo, rovina la superficie ed è pericoloso.<br>Di solito basta più <b>F</b> o più <b>profondità</b>.', 'truciolo'),
+        Q('Devi tornire inox 304. Quale colore cerchi sulla scatola?', ['Giallo, M', 'Blu, P', 'Rosso, K', 'Verde, N'], 'M è la famiglia degli inox. Si incrudiscono: mai strusciare, F non troppo bassa.'),
+        Q('In finitura il truciolo è una lunga matassa. Che cosa provi per prima?', ['Alzo un poco F', 'Abbasso F', 'Tolgo il refrigerante', 'Abbasso la profondità'], 'Un truciolo più spesso si spezza. Se non basta, serve un rompitruciolo da finitura.'),
+        V('Velocità per materiale', 'I valori di partenza per ogni famiglia.', '#strumenti/materiali', 'Apri la tabella')
+      ] },
+      { id: 'l46', nome: 'Trovare il problema', c: [
+        T('Una cosa per volta', 'Cambia <b>un solo valore</b>, fai un pezzo, guarda. Se ne cambi tre insieme non saprai mai quale ha funzionato.<br>L\'ordine: presa e sporgenza, inserto, poi giri e avanzamento.', 'allarme'),
+        Q('La superficie è strappata e sulla punta c\'è materiale incollato. Che cosa fai?', ['Alzo la Vc', 'Abbasso la Vc', 'Alzo la profondità', 'Allungo l\'utensile'], 'È il tagliente di riporto: si forma quando la velocità è bassa.'),
+        Q('Un albero lungo viene conico: più grande lontano dalle ganasce. Perché?', ['Flette: manca la contropunta', 'Il mandrino è lento', 'Il correttore è positivo', 'Il pezzo è freddo'], 'Il pezzo scappa dall\'utensile dove è meno sostenuto.'),
+        Q('Le quote crescono di un centesimo ogni venti pezzi. Che cosa succede?', ['L\'inserto si consuma', 'Lo zero macchina è perso', 'Il programma è sbagliato', 'Le ganasce sono allentate'], 'È normale: si corregge con l\'usura X, in negativo, prima di uscire dalla tolleranza.'),
+        V('Problemi e rimedi', 'L\'elenco da tenere in tasca.', '#strumenti/rimedi', 'Apri i rimedi')
+      ] },
+      { id: 'l47', nome: 'La cura della macchina', c: [
+        T('Prima di cominciare', '<b>Livelli</b>: olio delle guide e dell\'idraulica, refrigerante.<br><b>Pressioni</b>: aria e autocentrante.<br><b>Riscaldamento</b>: 10–15 minuti a giri crescenti. Una macchina fredda cambia le quote.', 'pannello'),
+        T('Il refrigerante', 'Si misura con il <b>rifrattometro</b>: lettura × fattore del prodotto = concentrazione. Di solito fra 6 e 8 %, ma vale la scheda del prodotto.<br>Troppo magro: ruggine. Troppo grasso: schiuma e pelle irritata.', 'emulsione'),
+        Nu('Il rifrattometro segna 4 e il fattore del prodotto è 1,5. Quanto è la concentrazione?', 6, '%', '4 × 1,5 = 6 %.', { toll: 0.01 }),
+        O('Fine turno, in ordine', ['Allontanare gli assi', 'Fermare il mandrino', 'Togliere i trucioli con il gancio', 'Pulire vetro e ganasce', 'Segnare quello che non va'], 'Chi arriva dopo di te deve sapere come sta la macchina.'),
+        Q('Perché non soffiare i trucioli con l\'aria verso le guide?', ['Entrano sotto i raschiatori e rovinano le guide', 'L\'aria scalda la macchina', 'Si consuma l\'olio', 'Il programma si cancella'], 'E volano negli occhi. Si usano gancio, scopa e refrigerante.')
+      ] }
+    ] },
     { id: 'm11', nome: 'Livello maestro', sotto: 'Sottoprogrammi, macro, serie', lez: [
       { id: 'l33', nome: 'Sottoprogrammi', c: [
         T('Scrivi una volta, usa molte', '<b>M98 P100 L3</b> esegue tre volte il programma O0100. <b>M99</b> lo chiude.<br>Con le quote incrementali <b>W</b> lo stesso pezzo di programma lavora in punti diversi.', 'sotto'),
@@ -246,7 +336,8 @@
         T('Dove si perde tempo', 'Tempo di passata = <b>lunghezza ÷ (F × giri)</b>.<br>In una serie contano: meno passate, meno cambi utensile, avvicinamenti corti ma sicuri.', 'tempo'),
         Q('Passata di 100 mm, F0.25, 800 giri. Quanto dura?', ['30 secondi', '2 minuti', '5 secondi', '80 secondi'], '100 ÷ (0,25 × 800) = 0,5 minuti.'),
         T('Tenere la serie in quota', 'Misura il primo pezzo, poi uno ogni 5 o 10. Quando la quota si avvicina al limite, correggi l\'usura di pochi centesimi: <b>prima</b> di fare scarti.', 'correttore'),
-        V('Esame finale', 'Albero completo: filetto, cono, raccordo e gola. Se passa il collaudo, sei un programmatore.', '#editor/s13', 'Comincia l\'esame')
+        V('Il pezzo difficile', 'Albero completo: filetto, cono, raccordo e gola. Se passa il collaudo, sei un programmatore.', '#editor/s13', 'Apri la sfida'),
+        V('Esame finale', 'Trenta domande, trenta minuti. Chi passa riceve l\'attestato.', '#esame', 'Vai all\'esame')
       ] }
     ] }
   ];
