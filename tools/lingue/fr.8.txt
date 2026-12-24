@@ -1667,3 +1667,12 @@ Foret Ø{} pour {*} ({} trous) T{}
 {} trou avec {*}, plan R{}, retour au plan initial (G98).
 fond {*}
 tour complet : l'arrivée de l'arc est égale au départ. Si tu voulais ici un petit congé, la machine fait tout le tour et entre dans la pièce
+Chaîne YouTube
+Vidéos sur l'app et l'usinage, en anglais. S'ouvre hors de l'app.
+Sur la chaîne YouTube tu trouves des vidéos sur l'app et l'usinage, en anglais.
+#472
+Ouvrir la chaîne
+Non, merci
+Voir la vidéo
+Voir la vidéo sur YouTube (en anglais)
+Les liens vers les vidéos ouvrent YouTube hors de l'app : là, les règles de ce service s'appliquent.

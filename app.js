@@ -17,6 +17,7 @@
     utensile: '<path d="M10 2h4v5l-1 1v13h-2V8l-1-1z"/><path d="M10 11l4-2M10 14l4-2M10 17l4-2"/>',
     tolleranza: '<path d="M4 7h16M4 17h16"/><path d="M8 4v6M16 14v6"/><path d="M12 9v6"/>',
     codice: '<path d="M9 8l-4 4 4 4M15 8l4 4-4 4"/>',
+    video: '<rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 11l6-4v10l-6-4z"/>',
     galleria: '<path d="M3 8l9-5 9 5-9 5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/>',
     tabella: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v16"/>',
     salvati: '<path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/>',
@@ -514,6 +515,22 @@
     return 'mailto:' + a + '?subject=' + encodeURIComponent('Hich-Officina ' + App.VERSIONE + ': segnalazione') + '&body=' + encodeURIComponent(corpo);
   }
 
+  // ----- canale e video (contatto.js, da sito.json): senza indirizzo non si vede niente. Si aprono sempre fuori dall'app -----
+  const canale = () => (window.CANALE && window.CANALE.url) || '';
+  const videoDi = (...id) => { const v = (window.CANALE && window.CANALE.video) || {}; return id.map(k => (Object.prototype.hasOwnProperty.call(v, k) ? v[k] : '')).find(Boolean) || ''; };
+  /** Un link che apre l'indirizzo fuori (nell'APK lo apre il telefono). */
+  const linkFuori = (url, attr, figli) => el('a', Object.assign({ href: url, target: '_blank', rel: 'noopener' }, attr), figli);
+  /** L'invito al canale nella home: una volta sola, dopo tre giorni di uso; all'avvio dopo non torna piu. */
+  let invitoOra = false;
+  function invitoCanale() {
+    if (!canale() || !mem.benvenuto || (mem.invitoCanale && !invitoOra) || !mem.primoUso || Date.now() - new Date(mem.primoUso + 'T12:00:00').getTime() < 3 * 86400000) return null;
+    if (!mem.invitoCanale) { mem.invitoCanale = true; salva(); } invitoOra = true;
+    const via = () => { invitoOra = false; box.remove(); };
+    const box = el('div', { class: 'info', id: 'h-canale' }, [el('div', { html: icona('video') }), el('div', {}, [el('div', { testo: 'Sul canale YouTube trovi i video dell\'app e della meccanica, in inglese.' }),
+      el('div', { class: 'pulsanti', style: 'margin:8px 0 0' }, [linkFuori(canale(), { class: 'pul', style: 'padding:9px', testo: 'Apri il canale', onclick: () => setTimeout(via, 0) }), el('button', { class: 'pul sec', style: 'padding:9px', testo: 'No, grazie', onclick: via })])])]);
+    return box;
+  }
+
   // ----- schermate -----
   /** Passo della griglia di un disegno: 0.5, 1, 2, 5, 10... il primo che lascia almeno px pixel tra le righe. Non ha un massimo: con un punto lontanissimo le righe restano poche. */
   const passoRighe = (sc, px, minimo) => {
@@ -525,7 +542,7 @@
     persPost: i => ({ cambio: i.ppCambio, m8: i.ppM8, m9: i.ppM9, fine: i.ppFine, g43: i.ppG43 !== false, percento: i.ppPercento !== false, commenti: i.ppCommenti, decimali: i.ppDec, passoN: i.ppPasso, iniziali: i.ppIni, finali: i.ppFin }),
     condividiBin,
     O, $, el, esc, tx, fmt, arrot, icona, mem, salva, sezione, imp, IMPOSTAZIONI_SERIE, applicaTema, materiali, materiale, sceltaMateriali,
-    avviso, modulo, passoRighe, numeri, ANDROID, misuratore, griglia, info, vuoto, copia, scarica, scaricaBin, condividi, condividiFile, salvaIn, stampa, scegliTesto, Foto, riduciFoto, pulsantiFoto, schermoPieno, ruotaSchermo, campoNum, chiudiTastierino, mailSegnalazione,
+    avviso, modulo, passoRighe, numeri, ANDROID, misuratore, griglia, info, vuoto, copia, scarica, scaricaBin, condividi, condividiFile, salvaIn, stampa, scegliTesto, Foto, riduciFoto, pulsantiFoto, schermoPieno, ruotaSchermo, campoNum, chiudiTastierino, mailSegnalazione, canale, videoDi, linkFuori,
     guasto, schermi: {}, param: {}, VERSIONE: '2.77.0'
   };
   window.App = App;
@@ -579,6 +596,7 @@
       azioni.appendChild(el('button', { class: 'icona-pul' + (pref ? ' attiva' : ''), 'aria-label': pref ? 'Togli dai preferiti' : 'Aggiungi ai preferiti',
         html: icona('stella'), onclick: () => preferito(id) }));
     }
+    if (videoDi(id)) azioni.appendChild(linkFuori(videoDi(id), { class: 'icona-pul', id: 'b-video', 'aria-label': 'Guarda il video su YouTube (in inglese)', html: icona('video') }));
     (s.azioni ? s.azioni() : []).forEach(a => azioni.appendChild(a));
     schermoAcceso(id === 'simula');
     const voce = voceBarra(id);
@@ -734,7 +752,7 @@
         el('div', { class: 'pulsanti', style: 'margin:8px 0 0' }, [el('button', { class: 'pul', style: 'padding:9px', testo: 'Fai la copia', onclick: () => App.copiaSicurezza && App.copiaSicurezza() }),
           el('button', { class: 'pul sec', style: 'padding:9px', testo: 'Tra 3 giorni', onclick: () => { mem.promemoriaFino = new Date(Date.now() + 3 * 86400000).toISOString(); salva(); promemoria.remove(); } })])])]) : null;
       const recBox = rec.length ? el('div', { class: 'recenti' }, [el('div', { class: 'sez', style: 'margin:0 2px 6px', testo: 'Usati di recente' }), el('div', { class: 'chips' }, rec.map(v => el('button', { class: 'chip', testo: v[2], onclick: () => App.vai(v[0]) })))]) : null;
-      m.append(...[el('div', { class: 'ctrl cerca-home' }, [el('span', { html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>' }), cerca]), App.avvisoGuasto ? App.avvisoGuasto() : null, promemoria, recBox, risultati, menu].filter(Boolean));   // senza i null: append(null) scrive la parola "null"
+      m.append(...[el('div', { class: 'ctrl cerca-home' }, [el('span', { html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>' }), cerca]), App.avvisoGuasto ? App.avvisoGuasto() : null, promemoria || invitoCanale(), recBox, risultati, menu].filter(Boolean));   // senza i null: append(null) scrive la parola "null"
       cerca.addEventListener('input', () => {
         const q = cerca.value.trim();
         const L = App.cerca ? App.cerca(q) : [];

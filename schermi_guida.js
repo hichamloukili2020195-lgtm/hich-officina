@@ -27,7 +27,8 @@
         d.appendChild(el('ol', { class: 'guida-passi' }, g.passi.map(p => el('li', { testo: p }))));
         if (g.esempio) d.appendChild(el('div', { class: 'info' }, [el('div', { html: A.icona('info') }), el('div', { html: '<b>Esempio:</b> ' + esc(g.esempio) })]));
         if (g.attenzione) d.appendChild(A.info('<b>Attenzione:</b> ' + esc(g.attenzione), 'avviso'));
-        d.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul sec', html: A.icona('avanti') + 'Apri', onclick: () => A.vai(g.vai) })]));
+        d.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul sec', html: A.icona('avanti') + 'Apri', onclick: () => A.vai(g.vai) }),
+          A.videoDi(g.id, g.vai) ? A.linkFuori(A.videoDi(g.id, g.vai), { class: 'pul sec', html: A.icona('video') + 'Guarda il video', 'aria-label': 'Guarda il video su YouTube (in inglese)' }) : null]));
         m.appendChild(d);
       });
     }
@@ -43,9 +44,9 @@
         'La responsabilità di quello che si lavora, dei danni a macchine, utensili e pezzi e della sicurezza delle persone è di chi usa il programma.']);
       blocco('Privacy', [
         '<b>I tuoi dati restano su questo telefono</b>: programmi, macro, pezzi, foto, utensili e materiali non vengono inviati a nessun server dell\'app. Non c\'è un account e non c\'è pubblicità.',
-        'I tuoi dati usano la rete solo quando lo chiedi: l\'invio alla macchina (verso l\'indirizzo che scrivi tu) e la condivisione (verso l\'app che scegli).',
+        'I tuoi dati usano la rete solo quando lo chiedi: l\'invio alla macchina (verso l\'indirizzo che scrivi tu) e la condivisione (verso l\'app che scegli).'].concat(A.canale() ? ['I link ai video aprono YouTube fuori dall\'app: lì valgono le regole di quel servizio.'] : [], [
         'Le foto di programmi, disegni e pezzi si leggono sul telefono e non vengono inviate. Il componente che legge il testo può inviare al suo fornitore solo dati tecnici di diagnostica (modello del telefono, versioni, prestazioni, errori). Le copie di sicurezza le crei e le conservi tu; non contengono la password della macchina.',
-        'Cancellando i dati dell\'app o disinstallandola, i dati sul telefono si perdono: fai la copia di sicurezza.']);
+        'Cancellando i dati dell\'app o disinstallandola, i dati sul telefono si perdono: fai la copia di sicurezza.']));
       blocco('Marchi e componenti', [
         'I nomi dei controlli citati nei linguaggi macchina servono solo a indicare la compatibilità e appartengono ai rispettivi proprietari. L\'app non è prodotta, approvata o legata a quelle aziende.',
         'Nell\'app Android il riconoscimento del testo delle foto usa un componente di terzi, installato con l\'app, che lavora sul telefono.']);

@@ -4716,5 +4716,13 @@ Lingua.registraLista('tr', [
 "(R düzlemi {*})",
 "{} delik, {*} ile, R{} düzlemi, başlangıç düzlemine dönüş (G98).",
 "dip {*}",
-"tam tur: yayın bitişi başlangıcıyla aynı. Burada küçük bir radyus istediysen makine tüm çevreyi döner ve parçaya girer"
+"tam tur: yayın bitişi başlangıcıyla aynı. Burada küçük bir radyus istediysen makine tüm çevreyi döner ve parçaya girer",
+"YouTube kanalı",
+"Uygulama ve talaşlı imalat videoları, İngilizce. Uygulamanın dışında açılır.",
+"YouTube kanalında uygulama ve talaşlı imalat videoları var, İngilizce.",
+"Kanalı aç",
+"Hayır, teşekkürler",
+"Videoyu izle",
+"Videoyu YouTube'da izle (İngilizce)",
+"Video bağlantıları YouTube'u uygulamanın dışında açar: orada o hizmetin kuralları geçerlidir."
 ]);

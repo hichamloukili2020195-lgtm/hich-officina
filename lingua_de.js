@@ -4716,5 +4716,13 @@ Lingua.registraLista('de', [
 "(Ebene R {*})",
 "{} Bohrung mit {*}, Ebene R{}, Rückzug auf die Ausgangsebene (G98).",
 "Grund {*}",
-"voller Kreis: der Bogen endet, wo er anfängt. Falls hier ein kleiner Radius gemeint war, fährt die Maschine ganz herum und schneidet ins Teil"
+"voller Kreis: der Bogen endet, wo er anfängt. Falls hier ein kleiner Radius gemeint war, fährt die Maschine ganz herum und schneidet ins Teil",
+"YouTube-Kanal",
+"Videos zur App und zur Zerspanung, auf Englisch. Öffnet sich außerhalb der App.",
+"Auf dem YouTube-Kanal findest du Videos zur App und zur Zerspanung, auf Englisch.",
+"Kanal öffnen",
+"Nein, danke",
+"Video ansehen",
+"Video auf YouTube ansehen (auf Englisch)",
+"Die Video-Links öffnen YouTube außerhalb der App: Dort gelten die Regeln dieses Dienstes."
 ]);

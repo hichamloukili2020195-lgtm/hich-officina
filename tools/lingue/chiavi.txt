@@ -4715,3 +4715,11 @@ Punta Ø{} per {*} ({} fori) T{}
 {} foro con {*}, piano R{}, ritorno al piano iniziale (G98).
 fondo {*}
 giro completo: l'arrivo dell'arco è uguale alla partenza. Se qui volevi un piccolo raccordo, la macchina gira tutto intorno ed entra nel pezzo
+Canale YouTube
+Video dell'app e della meccanica, in inglese. Si apre fuori dall'app.
+Sul canale YouTube trovi i video dell'app e della meccanica, in inglese.
+Apri il canale
+No, grazie
+Guarda il video
+Guarda il video su YouTube (in inglese)
+I link ai video aprono YouTube fuori dall'app: lì valgono le regole di quel servizio.

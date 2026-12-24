@@ -4716,5 +4716,13 @@ Lingua.registraLista('es', [
 "(plano R {*})",
 "{} agujero con {*}, plano R{}, retorno al plano inicial (G98).",
 "fondo {*}",
-"vuelta completa: el final del arco es igual al inicio. Si aquí querías un radio pequeño, la máquina da toda la vuelta y entra en la pieza"
+"vuelta completa: el final del arco es igual al inicio. Si aquí querías un radio pequeño, la máquina da toda la vuelta y entra en la pieza",
+"Canal de YouTube",
+"Vídeos de la app y de mecanizado, en inglés. Se abre fuera de la app.",
+"En el canal de YouTube encuentras vídeos de la app y de mecanizado, en inglés.",
+"Abrir el canal",
+"No, gracias",
+"Ver el vídeo",
+"Ver el vídeo en YouTube (en inglés)",
+"Los enlaces a los vídeos abren YouTube fuera de la app: allí valen las reglas de ese servicio."
 ]);

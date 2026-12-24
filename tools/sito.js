@@ -5,9 +5,12 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const radice = path.join(__dirname, '..');
-const cfg = Object.assign({ nome: '', email: '', data: '', apkUrl: '', dominio: '' }, JSON.parse(fs.readFileSync(path.join(radice, 'sito.json'), 'utf8')));
+const cfg = Object.assign({ nome: '', email: '', data: '', apkUrl: '', dominio: '', youtube: '', video: {} }, JSON.parse(fs.readFileSync(path.join(radice, 'sito.json'), 'utf8')));
 const GUIDA = require('../guida_dati.js');
 const versione = JSON.parse(fs.readFileSync(path.join(radice, 'package.json'), 'utf8')).version;
+// canale e video (sito.json: "youtube" = indirizzo del canale, "video" = {schermata dell'app: indirizzo del video}); vuoti = nessun link da nessuna parte
+const eVideo = u => /^https:\/\/((www|m)\.)?(youtube\.com|youtu\.be)\/[^\s"'<>]+$/.test(u);
+for (const u of [cfg.youtube].concat(Object.values(cfg.video)).filter(Boolean)) if (!eVideo(u)) { console.error('sito.json: non e un indirizzo di YouTube: ' + u); process.exit(1); }
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const base = cfg.dominio ? 'https://' + cfg.dominio.replace(/^https?:\/\//, '').replace(/\/$/, '') + '/' : '';
 
@@ -43,7 +46,7 @@ ${corpo}
 <footer class="piede"><div class="largo">
   <p><b>Hich-Officina</b> ${esc(versione)}${cfg.nome ? ' · ' + esc(cfg.nome) : ''}</p>
   <p class="piccolo">I valori di taglio e i programmi sono di partenza e indicativi: vanno sempre controllati e provati a vuoto prima di lavorare. I nomi dei controlli citati nell'app indicano solo la compatibilità e appartengono ai rispettivi proprietari.</p>
-  <p class="piccolo"><a href="privacy.html">Privacy</a> · <a href="guida.html">Guida</a> · <a href="novita.html">Novità</a>${cfg.email ? ' · <a href="mailto:' + esc(cfg.email) + '">' + esc(cfg.email) + '</a>' : ''}</p>
+  <p class="piccolo"><a href="privacy.html">Privacy</a> · <a href="guida.html">Guida</a> · <a href="novita.html">Novità</a>${cfg.email ? ' · <a href="mailto:' + esc(cfg.email) + '">' + esc(cfg.email) + '</a>' : ''}${cfg.youtube ? ' · <a href="' + esc(cfg.youtube) + '" rel="noopener">Canale YouTube</a>' : ''}</p>
 </div></footer>
 </body>
 </html>
@@ -158,7 +161,7 @@ function privacyHtml() {
 <li><b>Copie di sicurezza e file:</b> li crei tu e scegli tu dove mandarli (per esempio un servizio di archiviazione o la posta). L'app non li invia da sola. La password della macchina non viene inclusa nelle copie.</li>
 </ul>
 <h2>Uso della rete</h2>
-<p>L'app non contatta server dell'autore. Usa la rete solo quando lo chiedi tu: per inviare un programma alla macchina all'indirizzo che scrivi nelle impostazioni (invio FTP, non cifrato: usalo solo in una rete di cui ti fidi) e quando condividi un file con un'altra app. Il componente di lettura del testo usa la rete per i dati tecnici descritti sopra e il negozio di app per l'acquisto. Non c'è pubblicità.</p>
+<p>L'app non contatta server dell'autore. Usa la rete solo quando lo chiedi tu: per inviare un programma alla macchina all'indirizzo che scrivi nelle impostazioni (invio FTP, non cifrato: usalo solo in una rete di cui ti fidi) e quando condividi un file con un'altra app. ${cfg.youtube ? 'I link ai video aprono YouTube fuori dall\'app: lì valgono le regole di quel servizio. ' : ''}Il componente di lettura del testo usa la rete per i dati tecnici descritti sopra e il negozio di app per l'acquisto. Non c'è pubblicità.</p>
 <h2>Autorizzazioni</h2>
 <ul>
 <li><b>Rete:</b> per l'invio alla macchina, l'acquisto e i dati tecnici descritti sopra.</li>
@@ -187,7 +190,7 @@ function nonTrovata() {
 
 const robots = 'User-agent: *\nAllow: /\n' + (base ? 'Sitemap: ' + base + 'sitemap.xml\n' : '');
 // l'indirizzo di contatto per "Segnala un problema" nell'app: copiato da sito.json, mai scritto a mano nel codice
-const contatto = '// Generato da tools/sito.js da sito.json: non modificare.\nwindow.CONTATTO = ' + JSON.stringify(cfg.email || '') + ';\n';
+const contatto = '// Generato da tools/sito.js da sito.json: non modificare.\nwindow.CONTATTO = ' + JSON.stringify(cfg.email || '') + ';\nwindow.CANALE = ' + JSON.stringify({ url: cfg.youtube || '', video: cfg.video || {} }) + ';\n';
 const PAGINE = { 'contatto.js': contatto, 'index.html': indexHtml(), 'guida.html': guidaHtml(), 'novita.html': novitaHtml(), 'privacy.html': privacyHtml(), '404.html': nonTrovata(), 'robots.txt': robots };
 if (base) PAGINE['sitemap.xml'] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ['', 'guida.html', 'novita.html', 'privacy.html'].map(p => '  <url><loc>' + base + p + '</loc></url>').join('\n') + '\n</urlset>\n';
 

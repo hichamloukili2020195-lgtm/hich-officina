@@ -5,9 +5,10 @@ pezzi e attrezzaggio. Sito (pagine statiche) + APK Android (WebView). Lavora in 
 manuale. Rispondi in modo breve.
 
 ## Regole che non si cambiano
-- **Nomi di aziende, marchi e controlli**: mai, da nessuna parte (codice, interfaccia, README, commit). **Unica eccezione**
-  (decisa dall'utente): i post-processor possono dire con quali controlli sono compatibili, solo come indicazione di
-  compatibilita, senza loghi e senza versioni del linguaggio.
+- **Nomi di aziende, marchi e controlli**: mai, da nessuna parte (codice, interfaccia, README, commit). **Eccezioni**
+  (decise dall'utente): i post-processor possono dire con quali controlli sono compatibili, solo come indicazione di
+  compatibilita, senza loghi e senza versioni del linguaggio. E "YouTube" per il canale
+  dell'autore: solo come testo, senza logo.
 - **Mai programmi dei clienti** nelle prove o nel materiale pubblico.
 - **Niente librerie nuove senza chiedere.** Gia presenti: three.js (`three.min.js`, vista 3D), CodeMirror 6 (`editor.min.js`, editor dei
   programmi: si ricostruisce con `node tools/editor.js`), nell'APK il riconoscimento del testo del telefono e Google Play Billing. Licenze in `docs/LICENZE_TERZI.md`.
@@ -30,6 +31,8 @@ manuale. Rispondi in modo breve.
   il blocco c'e solo con `window.Android.proStato` (APK con `Acquisti.java`), mai sul sito, e solo se la costruzione ha
   `PRO_BLOCCO=1` (variabile del repository: senza, tutto aperto per i tester). `lingua.js` + `lingua_en.js` cambio lingua (dizionario italiano -> inglese: ogni testo nuovo va aggiunto; `LINGUA_MANCA=1 node prove/lingua.js` elenca i mancanti). Le altre 10 lingue: `lingua_chiavi.js` e `lingua_xx.js` si GENERANO con `node tools/lingue.js` da `tools/lingue/` (`chiavi.txt`: una chiave italiana per riga, si aggiunge solo in fondo; `xx.N.txt`: blocchi `#n` da 10 righe, `=` = in inglese); `lingua_carica.js` carica solo quella scelta, `sw.js` tiene senza rete solo quelle usate. `verifiche.js` + `schermi_fiducia.js`: pronto per la macchina, controllo dell'app, copie automatiche, valori insoliti. `stile.css`. Ogni script nuovo va in `app.html` e nella lista di `sw.js`.
 - `contatto.js` si GENERA con `node tools/sito.js` da `sito.json` (l'indirizzo di contatto non va scritto a mano nel codice).
+  Li stanno anche il canale (`youtube`) e i video delle singole schermate (`video`: nome della schermata o della voce della guida -> indirizzo): vuoti = nessun link.
+  I video si aprono fuori dall'app, mai dentro, e mai premi in cambio di iscrizioni o visualizzazioni.
 - Sito: `index.html`, `guida.html`, `novita.html`, `privacy.html`, `404.html`, `sito.css` si GENERANO con `node tools/sito.js` (dati personali in `sito.json`): non si modificano a mano. L'app e `app.html`.
 - `sw.js` funzionamento senza rete (cambia VERSIONE a ogni rilascio). `manifest.webmanifest`. `android/` progetto Android.
 - La forma dei dati salvati e in `FORMA` (`app.js`): una sezione o lista nuova va aggiunta li, cosi una copia rovinata non rompe la schermata.
@@ -43,7 +46,7 @@ manuale. Rispondi in modo breve.
   (`prove/tappeto.js`: migliaia di combinazioni, senza NaN e senza segnalazioni), pezzi a caso (`prove/pezzi.js [quanti] [seme]`:
   programma simulato e confrontato col disegno), disegni del CAD a caso (`prove/disegni.js`), programmi scritti a mano a caso
   (`prove/mano.js`), programmi rovinati (`prove/rovinati.js`), file DXF a caso
-  (`prove/dxf.js`), curve e blocchi dei DXF (`prove/curve.js`), entrate nei profili chiusi (`prove/entrate.js`), fresa contro pareti e isole (`prove/affondi.js`), tabelle e formule contro valori noti (`prove/riferimenti.js`), copie, annulla e controlli (`prove/fiducia.js`), numeri impossibili in ogni campo (`prove/estremi.js`), formule di "Come si calcola" rifatte da un lettore indipendente (`prove/formule.js`), testi composti in tutte le lingue (`prove/testi.js [seme]`), lingua senza rete (`prove/senza_rete.js`), memoria del telefono rovinata (`prove/memoria.js [seme] [secondi]`), interfaccia toccata a caso (`prove/scimmia.js [seme] [secondi]`), interfaccia (`prove/ui.js`, serve il
+  (`prove/dxf.js`), curve e blocchi dei DXF (`prove/curve.js`), entrate nei profili chiusi (`prove/entrate.js`), fresa contro pareti e isole (`prove/affondi.js`), tabelle e formule contro valori noti (`prove/riferimenti.js`), copie, annulla e controlli (`prove/fiducia.js`), link al canale e ai video (`prove/canale.js`), numeri impossibili in ogni campo (`prove/estremi.js`), formule di "Come si calcola" rifatte da un lettore indipendente (`prove/formule.js`), testi composti in tutte le lingue (`prove/testi.js [seme]`), lingua senza rete (`prove/senza_rete.js`), memoria del telefono rovinata (`prove/memoria.js [seme] [secondi]`), interfaccia toccata a caso (`prove/scimmia.js [seme] [secondi]`), interfaccia (`prove/ui.js`, serve il
   browser di prova gia installato: se manca viene saltata).
 - `prove/ritraduci.js` rilegge i linguaggi delle macchine e confronta ogni movimento con l'ISO (lo usano pezzi, disegni, mano e prove).
 - Il lavoro automatico dell'APK lancia tutte le prove: se una fallisce non si costruisce l'APK.

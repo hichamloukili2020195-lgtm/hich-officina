@@ -71,6 +71,10 @@ passo('fiducia: copie, annulla, controlli', () => {
   try { require.resolve('playwright'); } catch (e) { return { ok: true, nota: 'saltata: manca il browser di prova' }; }
   return esegui(['prove/fiducia.js'], { timeout: 300000 });
 });
+passo('canale e video', () => {
+  try { require.resolve('playwright'); } catch (e) { return { ok: true, nota: 'saltata: manca il browser di prova' }; }
+  return esegui(['prove/canale.js'], { timeout: 120000 });
+});
 passo('numeri impossibili in ogni campo', () => {
   try { require.resolve('playwright'); } catch (e) { return { ok: true, nota: 'saltata: manca il browser di prova' }; }
   return esegui(['prove/estremi.js'], { timeout: 600000 });

@@ -929,6 +929,15 @@
   "fondo {*}": "bottom {*}",
   // testi rari: errori, finestre del CAD, righe dei codici
   "giro completo: l'arrivo dell'arco è uguale alla partenza. Se qui volevi un piccolo raccordo, la macchina gira tutto intorno ed entra nel pezzo": "full circle: the arc ends where it starts. If you wanted a small fillet here, the machine goes all the way around and cuts into the part",
+  // testi rari: errori, finestre del CAD, righe dei codici
+  "Canale YouTube": "YouTube channel",
+  "Video dell'app e della meccanica, in inglese. Si apre fuori dall'app.": "Videos about the app and machining, in English. Opens outside the app.",
+  "Sul canale YouTube trovi i video dell'app e della meccanica, in inglese.": "On the YouTube channel you'll find videos about the app and machining, in English.",
+  "Apri il canale": "Open the channel",
+  "No, grazie": "No, thanks",
+  "Guarda il video": "Watch the video",
+  "Guarda il video su YouTube (in inglese)": "Watch the video on YouTube (in English)",
+  "I link ai video aprono YouTube fuori dall'app: lì valgono le regole di quel servizio.": "Video links open YouTube outside the app: that service's rules apply there.",
   // commenti dei programmi
   "Controllare il programma prima di lavorare": "Check the program before machining",
   "Controllare a vuoto prima di lavorare": "Dry-run before machining",
