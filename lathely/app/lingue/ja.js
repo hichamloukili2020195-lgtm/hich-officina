@@ -384,7 +384,7 @@ L.dizionario('ja',{
 "Geometria":"形状",
 "Usura":"摩耗",
 "BLOCCO SINGOLO":"シングル",
-"STOP OPZ.":"M01 停止",
+"STOP OPZ.":"任意停止",
 "SALTA BARRA":"ブロック飛ばし",
 "AVANZAMENTO":"送り",
 "RAPIDO":"早送り",

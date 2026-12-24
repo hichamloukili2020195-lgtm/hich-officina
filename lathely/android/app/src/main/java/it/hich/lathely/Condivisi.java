@@ -22,7 +22,7 @@ public class Condivisi extends ContentProvider {
     }
 
     @Override public boolean onCreate() { return true; }
-    @Override public String getType(Uri u) { return "text/plain"; }
+    @Override public String getType(Uri u) { return String.valueOf(u.getLastPathSegment()).endsWith(".png") ? "image/png" : "text/plain"; }
 
     @Override
     public ParcelFileDescriptor openFile(Uri u, String modo) throws FileNotFoundException {

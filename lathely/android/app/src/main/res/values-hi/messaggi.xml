@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="salvato">फ़ाइल सेव हुई</string>
+    <string name="non_salvato">फ़ाइल सेव नहीं हुई</string>
+    <string name="nessuna_app">फ़ाइल सेव करने के लिए कोई ऐप नहीं</string>
+    <string name="condividi">शेयर करो</string>
+    <string name="non_condiviso">शेयर नहीं हुआ</string>
+</resources>

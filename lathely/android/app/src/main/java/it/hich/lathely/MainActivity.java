@@ -4,13 +4,16 @@ import android.app.Activity;
 import android.content.ClipData;
 import android.content.Context;
 import android.content.Intent;
+import android.content.res.Configuration;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
+import android.util.Base64;
 import android.view.View;
 import android.view.WindowInsetsController;
+import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.ValueCallback;
@@ -25,6 +28,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.Locale;
 
 /** Apre Lathely (assets/www) in una WebView e le da vibrazione, salvataggio, condivisione, scelta dei file e tasto Indietro. */
 public class MainActivity extends Activity {
@@ -32,7 +36,8 @@ public class MainActivity extends Activity {
     private static final int SALVA = 2;
     private WebView web;
     private ValueCallback<Uri[]> attesa;            // <input type=file> della pagina
-    private String daSalvare;                       // testo in attesa della cartella scelta
+    private byte[] daSalvare;                       // file in attesa della cartella scelta
+    private Context parole;                         // testi dei messaggi nella lingua scelta nell'app
 
     @Override
     protected void onCreate(Bundle stato) {
@@ -159,13 +164,16 @@ public class MainActivity extends Activity {
         } else if (richiesta == SALVA) {
             if (u != null && daSalvare != null) {
                 try (OutputStream o = getContentResolver().openOutputStream(u, "wt")) {
-                    o.write(daSalvare.getBytes(StandardCharsets.UTF_8));
-                    avviso("File salvato");
-                } catch (Exception e) { avviso("Non salvato: " + e.getMessage()); }
+                    o.write(daSalvare);
+                    avviso(testo(R.string.salvato));
+                } catch (Exception e) { avviso(testo(R.string.non_salvato)); }
             }
             daSalvare = null;
         }
     }
+
+    /** I messaggi seguono la lingua dell'app, non quella del telefono. */
+    private String testo(int id) { return (parole == null ? this : parole).getString(id); }
 
     private void avviso(String t) { Toast.makeText(this, t, Toast.LENGTH_SHORT).show(); }
 
@@ -183,18 +191,54 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void tema(boolean scuro) { runOnUiThread(() -> barre(scuro)); }
 
+        /** Lingua scelta nell'app: serve ai messaggi del telefono. */
         @JavascriptInterface
-        public void salva(String nome, String testo) {
+        public void lingua(String k) {
+            if (k == null || !k.matches("[a-z]{2}")) return;
             runOnUiThread(() -> {
-                daSalvare = testo;
-                Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
-                        .setType("application/octet-stream").putExtra(Intent.EXTRA_TITLE, pulito(nome));
-                try { startActivityForResult(i, SALVA); } catch (Exception e) { daSalvare = null; avviso("Nessuna app per salvare i file"); }
+                Configuration c = new Configuration(getResources().getConfiguration());
+                c.setLocale(new Locale(k));
+                parole = createConfigurationContext(c);
+            });
+        }
+
+        /** Tiene acceso lo schermo mentre l'app e aperta. */
+        @JavascriptInterface
+        public void sveglio(boolean si) {
+            runOnUiThread(() -> {
+                if (si) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
             });
         }
 
         @JavascriptInterface
-        public void condividi(String nome, String testo) {
+        public void salva(String nome, String testo) { scrivi(nome, "application/octet-stream", testo.getBytes(StandardCharsets.UTF_8)); }
+
+        @JavascriptInterface
+        public void condividi(String nome, String testo) { manda(nome, "text/plain", testo.getBytes(StandardCharsets.UTF_8)); }
+
+        /** Immagini PNG in base64: attestato e disegni. */
+        @JavascriptInterface
+        public void salvaImmagine(String nome, String dati) { byte[] b = immagine(dati); if (b != null) scrivi(nome, "image/png", b); }
+
+        @JavascriptInterface
+        public void condividiImmagine(String nome, String dati) { byte[] b = immagine(dati); if (b != null) manda(nome, "image/png", b); }
+
+        private byte[] immagine(String dati) {
+            try { return Base64.decode(dati, Base64.DEFAULT); }
+            catch (Exception e) { runOnUiThread(() -> avviso(testo(R.string.non_salvato))); return null; }
+        }
+
+        private void scrivi(String nome, String tipo, byte[] dati) {
+            runOnUiThread(() -> {
+                daSalvare = dati;
+                Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
+                        .setType(tipo).putExtra(Intent.EXTRA_TITLE, pulito(nome));
+                try { startActivityForResult(i, SALVA); } catch (Exception e) { daSalvare = null; avviso(testo(R.string.nessuna_app)); }
+            });
+        }
+
+        private void manda(String nome, String tipo, byte[] dati) {
             runOnUiThread(() -> {
                 try {
                     File d = new File(getCacheDir(), "condivisi");
@@ -202,13 +246,13 @@ public class MainActivity extends Activity {
                     File[] vecchi = d.listFiles();
                     if (vecchi != null) for (File f : vecchi) f.delete();
                     File f = new File(d, pulito(nome));
-                    try (FileOutputStream o = new FileOutputStream(f)) { o.write(testo.getBytes(StandardCharsets.UTF_8)); }
+                    try (FileOutputStream o = new FileOutputStream(f)) { o.write(dati); }
                     Uri u = new Uri.Builder().scheme("content").authority("it.hich.lathely.condivisi").appendPath(f.getName()).build();
-                    Intent i = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_STREAM, u)
+                    Intent i = new Intent(Intent.ACTION_SEND).setType(tipo).putExtra(Intent.EXTRA_STREAM, u)
                             .putExtra(Intent.EXTRA_SUBJECT, f.getName()).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
                     i.setClipData(ClipData.newRawUri(f.getName(), u));
-                    startActivity(Intent.createChooser(i, "Condividi"));
-                } catch (Exception e) { avviso("Non condiviso: " + e.getMessage()); }
+                    startActivity(Intent.createChooser(i, testo(R.string.condividi)));
+                } catch (Exception e) { avviso(testo(R.string.non_condiviso)); }
             });
         }
 

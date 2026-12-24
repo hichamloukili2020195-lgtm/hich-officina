@@ -48,3 +48,5 @@ b,small,h1,h2,h3,p,button,a,label,td,th,li{overflow-wrap:break-word;-webkit-hyph
 :lang(ja) *{word-break:auto-phrase}
 :lang(ko) *{word-break:keep-all;overflow-wrap:anywhere}
 [dir=rtl] svg text{unicode-bidi:plaintext}
+
+.tk .ico{width:20px;height:20px;display:block;margin:auto}.tastierino .tk .ico{width:25px;height:25px}

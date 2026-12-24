@@ -2319,5 +2319,6 @@ L.dizionario('en',{
 "più":"more",
 "(grezzo Ø{})":"(stock Ø{})",
 "coordinate":"coordinates",
-"Codice":"Code"
+"Codice":"Code",
+"passate":"passes"
 });

@@ -199,3 +199,4 @@ pezzoNuovo
 calibroOk
 mandrinoT5
 rigaT2
+ico verso {}

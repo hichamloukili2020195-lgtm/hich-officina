@@ -2319,5 +2319,6 @@ L.dizionario('de',{
 "più":"mehr",
 "(grezzo Ø{})":"(Rohteil Ø{})",
 "coordinate":"Koordinaten",
-"Codice":"Code"
+"Codice":"Code",
+"passate":"Schnitte"
 });

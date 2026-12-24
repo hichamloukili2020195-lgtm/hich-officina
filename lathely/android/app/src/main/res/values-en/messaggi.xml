@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="salvato">File saved</string>
+    <string name="non_salvato">File not saved</string>
+    <string name="nessuna_app">No app to save files</string>
+    <string name="condividi">Share</string>
+    <string name="non_condiviso">Sharing failed</string>
+</resources>

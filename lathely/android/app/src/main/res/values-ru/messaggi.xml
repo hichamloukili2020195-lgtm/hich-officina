@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="salvato">Файл сохранён</string>
+    <string name="non_salvato">Файл не сохранён</string>
+    <string name="nessuna_app">Нет приложения для сохранения файлов</string>
+    <string name="condividi">Поделиться</string>
+    <string name="non_condiviso">Не удалось поделиться</string>
+</resources>

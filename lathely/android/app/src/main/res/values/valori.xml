@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="nome">Lathely</string>
+    <string name="nome" translatable="false">Lathely</string>
     <color name="smalto">#1d5c4d</color>
     <style name="Lathely" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/smalto</item>
