@@ -97,7 +97,7 @@
     const r = { n, vf, limitato, vcReale: vcDaGiri(n, p.d) };
     if (p.r > 0) r.ra = p.f * p.f / (32 * p.r) * 1000;   // Ra teorica [um], approssimazione f^2/(32 r)
     if (p.l > 0) r.tempo = p.l / vf;                      // minuti
-    if (p.ap > 0) r.q = p.vc * p.ap * p.f;                // cm3/min
+    if (p.ap > 0) r.q = r.vcReale * p.ap * p.f;          // cm3/min, con la Vc vera (giri limitati)
     return r;
   }
 
