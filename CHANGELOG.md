@@ -2,6 +2,10 @@
 
 CNC Toolbox (fino alla 2.81 "Hich-Officina"): una voce per versione, la piu recente in alto.
 
+## 2.82.1 - Icona nuova
+- Icona nuova scelta dall'autore: la cassetta degli attrezzi con fresa, calibro, calcolatrice e programma. È la stessa sul telefono, nell'app, sul sito e nelle immagini dello Store.
+- Non provato: telefono vero.
+
 ## 2.82.0 - Nome nuovo: CNC Toolbox
 - L'app ora si chiama **CNC Toolbox**. È la stessa app: si aggiorna sopra quella vecchia e programmi, pezzi, utensili e impostazioni restano.
 - Le copie di sicurezza fatte con il nome vecchio si aprono come prima.
