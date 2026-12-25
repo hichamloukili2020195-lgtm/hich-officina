@@ -979,7 +979,7 @@
         if (S.quote) { g.font = '600 22px monospace'; g.fillStyle = '#1d3fbf'; g.textAlign = 'center'; O.quoteCAD(L).forEach(d => { const mx0 = d.tipo === 'lin' ? (d.x0 + d.x1) / 2 : d.x0, my0 = d.tipo === 'lin' ? (d.y0 + d.y1) / 2 : d.y0; g.fillText(d.testo, px(mx0) + (d.lato === 'destra' ? 34 : 0), py(my0) + (d.lato === 'sotto' ? 28 : -10)); }); }
         g.font = '600 24px sans-serif'; g.fillStyle = '#333'; g.textAlign = 'left';
         const tr = t => (window.Lingua ? window.Lingua.t(t) : t);
-        g.fillText('Hich-Officina - ' + tr(intestazione().righe[0]) + ' - ' + tr('spessore ' + (S.fz || '-') + ' mm') + ' - ' + tr('quote in mm, da controllare'), marg, H - 24);
+        g.fillText('CNC Toolbox - ' + tr(intestazione().righe[0]) + ' - ' + tr('spessore ' + (S.fz || '-') + ' mm') + ' - ' + tr('quote in mm, da controllare'), marg, H - 24);
         if (cond === true) A.condividiBin('disegno.png', c.toDataURL('image/png').split(',')[1], 'image/png'); else A.scaricaBin('disegno.png', c.toDataURL('image/png').split(',')[1], 'image/png');
       };
       let qrBox = null;

@@ -275,7 +275,7 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 3000);
     avviso('Salvato ' + nome);
   }
-  /** Salva un file binario dato in base64 (immagini): nell'APK in Download/Hich-Officina, nel browser come scaricamento. */
+  /** Salva un file binario dato in base64 (immagini): nell'APK in Download/CNC Toolbox, nel browser come scaricamento. */
   function scaricaBin(nome, b64, tipo) {
     if (ANDROID && ANDROID.salvaBase64) { try { avviso(ANDROID.salvaBase64(nome, b64, tipo || 'application/octet-stream')); return; } catch (e) { /* sotto */ } }
     const bin = atob(b64), dati = new Uint8Array(bin.length);
@@ -512,7 +512,7 @@
     const a = window.CONTATTO || '';
     const sch = schermata || (typeof attuale !== 'undefined' && attuale) || 'home';
     const corpo = ('Cosa non va (scrivi qui sotto):\n\n\n\n--- non cancellare ---\nVersione: ' + App.VERSIONE + '\nSchermata: ' + sch + '\nTelefono: ' + (navigator.userAgent || '').replace(/\s+/g, ' ').slice(0, 160) + '\nSchermo: ' + window.innerWidth + 'x' + window.innerHeight).split('\n').map(r => tx(r)).join('\n');
-    return 'mailto:' + a + '?subject=' + encodeURIComponent('Hich-Officina ' + App.VERSIONE + ': segnalazione') + '&body=' + encodeURIComponent(corpo);
+    return 'mailto:' + a + '?subject=' + encodeURIComponent('CNC Toolbox ' + App.VERSIONE + ': segnalazione') + '&body=' + encodeURIComponent(corpo);
   }
 
   // ----- canale e video (contatto.js, da sito.json): senza indirizzo non si vede niente. Si aprono sempre fuori dall'app -----
@@ -544,7 +544,7 @@
     condividiBin,
     O, $, el, esc, tx, fmt, arrot, icona, mem, salva, sezione, imp, IMPOSTAZIONI_SERIE, applicaTema, materiali, materiale, sceltaMateriali,
     avviso, modulo, passoRighe, numeri, ANDROID, misuratore, griglia, info, vuoto, copia, scarica, scaricaBin, condividi, condividiFile, salvaIn, stampa, scegliTesto, Foto, riduciFoto, pulsantiFoto, schermoPieno, ruotaSchermo, campoNum, chiudiTastierino, mailSegnalazione, canale, videoDi, linkFuori, LOGO_CANALE,
-    guasto, schermi: {}, param: {}, VERSIONE: '2.81.1'
+    guasto, schermi: {}, param: {}, VERSIONE: '2.82.0'
   };
   window.App = App;
 
@@ -588,7 +588,7 @@
     const s = App.schermi[id];
     attuale = id;
     document.body.classList.toggle('home', id === 'home');
-    $('titolo').textContent = s.titolo || 'Hich-Officina'; requestAnimationFrame(adattaTitolo);   // dopo la traduzione
+    $('titolo').textContent = s.titolo || 'CNC Toolbox'; requestAnimationFrame(adattaTitolo);   // dopo la traduzione
     const ind = $('b-indietro');
     ind.hidden = id === 'home';
     const azioni = $('azioni'); azioni.innerHTML = '';
@@ -718,9 +718,9 @@
   }
   App.MENU = MENU; App.voceMenu = voceMenu;
   App.schermi.home = {
-    titolo: 'Hich-Officina', preferibile: false,
+    titolo: 'CNC Toolbox', preferibile: false,
     render(m) {
-      const eroe = el('div', { class: 'eroe', html: SCENA + '<div class="marchio">' + MARCHIO + '<div><b>Hich-Officina</b><small>Calcoli e programmi CNC</small></div></div>' });
+      const eroe = el('div', { class: 'eroe', html: SCENA + '<div class="marchio">' + MARCHIO + '<div><b>CNC Toolbox</b><small>Calcoli e programmi CNC</small></div></div>' });
       eroe.appendChild(el('button', { class: 'icona-pul home-imp', 'aria-label': 'Impostazioni', html: icona('ingranaggio'), onclick: () => { vibra(8); App.vai('impostazioni'); } }));
       m.appendChild(eroe);
       const cerca = el('input', { id: 'f-cerca-home', type: 'search', placeholder: 'Cerca: M10, H7 25, 316, G83, T5...', autocomplete: 'off', spellcheck: 'false', enterkeyhint: 'search' });

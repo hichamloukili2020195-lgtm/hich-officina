@@ -1,6 +1,13 @@
 # Cronologia delle versioni
 
-Hich-Officina: una voce per versione, la piu recente in alto.
+CNC Toolbox (fino alla 2.81 "Hich-Officina"): una voce per versione, la piu recente in alto.
+
+## 2.82.0 - Nome nuovo: CNC Toolbox
+- L'app ora si chiama **CNC Toolbox**. È la stessa app: si aggiorna sopra quella vecchia e programmi, pezzi, utensili e impostazioni restano.
+- Le copie di sicurezza fatte con il nome vecchio si aprono come prima.
+- I file nuovi vanno in Download/CNC Toolbox; quelli già salvati restano nella cartella Hich-Officina.
+- L'app è gratuita: tolto dall'app Android il sistema di pagamento, che non era usato.
+- Non provato: telefono vero.
 
 ## 2.81.1 - Traduzioni a posto
 **Errori corretti**

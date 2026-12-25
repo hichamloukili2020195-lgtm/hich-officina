@@ -143,7 +143,7 @@ Pulsa otra vez Eliminar para confirmar
 Buscar: nombre, cliente, pedido, código, material, notas
 #205
 Buscar una pieza
-Guardado hich-officina-copia{}{}{}.json
+Guardado cnc-toolbox-copia{}{}{}.json
 ¿Restaurar la copia?
 Los datos actuales de este teléfono se sustituyen.
 Abajo

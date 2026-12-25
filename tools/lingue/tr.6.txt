@@ -143,7 +143,7 @@ Onaylamak için Sil e yeniden bas
 Ara: ad, müşteri, sipariş, kod, malzeme, notlar
 #205
 Parça ara
-Kaydedildi hich-officina-copia{}{}{}.json
+Kaydedildi cnc-toolbox-copia{}{}{}.json
 Kopya geri yüklensin mi?
 Bu telefondaki mevcut veriler değiştirilir.
 Aşağı

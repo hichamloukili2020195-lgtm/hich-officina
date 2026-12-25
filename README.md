@@ -1,4 +1,4 @@
-# Hich-Officina
+# CNC Toolbox
 
 App per telefono Android (e per qualsiasi browser) per fresatori e tornitori. Funziona anche senza rete e non usa
 librerie esterne: sono solo file HTML, CSS e JavaScript.
@@ -109,14 +109,14 @@ Dopo la prima apertura funziona anche senza rete.
 
 ## APK per Android
 A ogni aggiornamento di `main` il lavoro automatico "APK Android" del repository costruisce l'APK e lo mette nella
-pagina di download del repository (versione "apk", file `Hich-Officina.apk`).
+pagina di download del repository (versione "apk", file `CNC-Toolbox.apk`).
 
 Sul telefono: scarica il file, aprilo e consenti l'installazione da questa fonte quando Android lo chiede. Per
 aggiornare si installa sopra quello vecchio: macro, programmi e materiali restano (la chiave di firma e sempre la
 stessa, in `android/firma`; serve solo a questa app).
 
 Il progetto Android (`android/`) e una WebView che apre le stesse pagine del sito, copiate negli asset; salva i file
-in Download/Hich-Officina, condivide, copia negli appunti e sceglie i file.
+in Download/CNC Toolbox, condivide, copia negli appunti e sceglie i file.
 
 ### Chiave di firma dai segreti (consigliato)
 La chiave di serie sta nel repository (`android/firma`): serve solo a far funzionare gli aggiornamenti, ma chi vede il

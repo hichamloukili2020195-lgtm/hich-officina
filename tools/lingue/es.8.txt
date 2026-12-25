@@ -1138,7 +1138,7 @@ ISO 7, cónica 1:16: R es el macho (exterior), Rc la hembra, Rp la hembra cilín
 ISO 2904, husillos de maniobra. El juego en el fondo cambia con el paso. Se mecaniza con herramienta trapecial.
 T D M6, G17 G90 G71 G40, G96 con LIMS, G33 K, MCALL CYCLE81-85 con parámetros, comentarios con ;
 torno, G41/G42 (RL/RR), arcos, macros, perfiles con redondeos
-Hich-Officina {*} · funciona también sin red. Los datos quedan en este teléfono. Los valores de corte son de partida: comprueba siempre los programas antes de trabajar.
+CNC Toolbox {*} · funciona también sin red. Los datos quedan en este teléfono. Los valores de corte son de partida: comprueba siempre los programas antes de trabajar.
 {*} · diferencia {}°: mide mejor o hace falta una herramienta especial
 El control encuentra {} errores: míralos en el listado.
 G54: esquina inferior izquierda, Z0 encima del acabado
@@ -1155,8 +1155,8 @@ Ningún programa guardado que enlazar: genera un programa y pulsa Conservar.
 Los ciclos fijos del torno (G70-G76) quedan escritos como en el programa ISO: con este lenguaje elige el programa por pasadas.
 #425
 Texto demasiado largo para el código QR ({} bytes, máximo {}).
-El archivo no es una copia de Hich-Officina (JSON no válido).
-El archivo no es una copia de Hich-Officina.
+El archivo no es una copia de CNC Toolbox (JSON no válido).
+El archivo no es una copia de CNC Toolbox.
 Esta copia no tiene el control de integridad (es de una versión antigua): comprueba los números de abajo.
 Se escribe antes del cambio de herramienta, antes de una parada para medir y al final del trabajo.
 avance (normalmente mm/min en la fresa, mm/rev en el torno)
@@ -1536,7 +1536,7 @@ Indeterminado
 {} macros añadidas
 {} macros añadidas, {} renumeradas
 {*} · descartada: {*}
-Hich-Officina: cómo se hace
+CNC Toolbox: cómo se hace
 (ninguno)
 #460
 Cambios guardados

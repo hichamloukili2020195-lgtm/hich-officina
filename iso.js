@@ -479,7 +479,7 @@
     // senza Pro (solo nell'APK con il pagamento) i cicli del tornio non si simulano: la riga si segnala e basta
     const cicloBloccato = (gg, riga) => {
       if (!O.proLimiti || !O.proLimiti.cicliTornio) return false;
-      avvisa('ciclo G' + gg + ': la simulazione dei cicli del tornio fa parte di Hich-Officina Pro', riga);
+      avvisa('ciclo G' + gg + ': la simulazione dei cicli del tornio fa parte di CNC Toolbox Pro', riga);
       return true;
     };
     function cicloTornio(gg, w, riga) {

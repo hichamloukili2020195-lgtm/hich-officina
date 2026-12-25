@@ -1138,7 +1138,7 @@ ISO 7, conique 1:16 : R est le mâle (extérieur), Rc la femelle, Rp la femelle 
 ISO 2904, vis de manœuvre. Le jeu au fond change avec le pas. S'usine avec un outil trapézoïdal.
 T D M6, G17 G90 G71 G40, G96 avec LIMS, G33 K, MCALL CYCLE81-85 avec paramètres, commentaires avec ;
 tour, G41/G42 (RL/RR), arcs, macros, profils avec congés
-Hich-Officina {*} · fonctionne aussi sans réseau. Les données restent sur ce téléphone. Les valeurs de coupe sont de départ : vérifie toujours les programmes avant d'usiner.
+CNC Toolbox {*} · fonctionne aussi sans réseau. Les données restent sur ce téléphone. Les valeurs de coupe sont de départ : vérifie toujours les programmes avant d'usiner.
 {*} · différence {}° : mesure mieux ou il faut un outil spécial
 Le contrôle trouve {} erreurs : regarde-les dans le listing.
 G54 : angle en bas à gauche, Z0 au-dessus du fini
@@ -1155,8 +1155,8 @@ Aucun programme enregistré à relier : génère un programme et appuie sur Gard
 Les cycles fixes du tour (G70-G76) restent écrits comme dans le programme ISO : avec ce langage choisis le programme par passes.
 #425
 Texte trop long pour le code QR ({} octets, maximum {}).
-Le fichier n'est pas une copie de Hich-Officina (JSON non valide).
-Le fichier n'est pas une copie de Hich-Officina.
+Le fichier n'est pas une copie de CNC Toolbox (JSON non valide).
+Le fichier n'est pas une copie de CNC Toolbox.
 Cette copie n'a pas le contrôle d'intégrité (elle vient d'une ancienne version) : vérifie les nombres ci-dessous.
 S'écrit avant le changement d'outil, avant un arrêt pour mesurer et à la fin du travail.
 avance (en général mm/min en fraisage, mm/tr en tournage)
@@ -1536,7 +1536,7 @@ Incertain
 {} macros ajoutées
 {} macros ajoutées, {} renumérotées
 {*} · écartée : {*}
-Hich-Officina : comment faire
+CNC Toolbox : comment faire
 (aucun)
 #460
 Modifications enregistrées

@@ -1,4 +1,7 @@
-# Hich-Officina: regole per Claude Code
+# CNC Toolbox: regole per Claude Code
+
+Fino alla 2.81 si chiamava Hich-Officina. Restano col nome vecchio, e non si cambiano (si perderebbero dati e link): `it.hich.officina`, le chiavi
+`hich-officina-*` della memoria e delle copie, il repository e l'indirizzo del sito. Prova: `prove/nome.js`.
 
 App per officina (fresa e tornio) in italiano: calcoli di taglio, programmi ISO, macro, simulazione, controllo errori,
 pezzi e attrezzaggio. Sito (pagine statiche) + APK Android (WebView). Lavora in italiano: messaggi, commenti, CHANGELOG,
@@ -11,7 +14,7 @@ manuale. Rispondi in modo breve.
   dell'autore: solo come testo, senza logo (`icone/canale.png` e il logo del canale dell'autore, quello si puo usare).
 - **Mai programmi dei clienti** nelle prove o nel materiale pubblico.
 - **Niente librerie nuove senza chiedere.** Gia presenti: three.js (`three.min.js`, vista 3D), CodeMirror 6 (`editor.min.js`, editor dei
-  programmi: si ricostruisce con `node tools/editor.js`), nell'APK il riconoscimento del testo del telefono e Google Play Billing. Licenze in `docs/LICENZE_TERZI.md`.
+  programmi: si ricostruisce con `node tools/editor.js`), nell'APK il riconoscimento del testo del telefono. Licenze in `docs/LICENZE_TERZI.md`.
 - Fasi piccole: prima gli errori, poi i miglioramenti. Ogni bug: prima la prova che lo riproduce, poi la correzione.
   Ogni funzione nuova: una prova.
 - Le regole di officina (ordine delle lavorazioni, preforo, smussi, entrata e uscita perpendicolari al centro) non si
@@ -27,9 +30,8 @@ manuale. Rispondi in modo breve.
   listato e apertura, `schermi_simula.js` simulazione; `schermi_lavoro.js` lavoro guidato con `lavoro_disegno.js` e
   `lavoro_passi.js`; `schermi_pratica.js` correttore di usura, ripartenza, problemi e rimedi, contapezzi, con i conti in
   `officina.js`, più pezzi sulla tavola e modifica in blocco in `serie.js` e i testi in `rimedi.js`). `norme.js` sedi di viti, linguette e anelli elastici, posizione vera, blocchetti,
-  emulsione, sporgenza, fine della serie, con le schermate in `schermi_norme.js`. `codice_editor.js` editor dei programmi. `pro.js` cosa e a pagamento (Hich-Officina Pro) e la schermata di acquisto;
-  il blocco c'e solo con `window.Android.proStato` (APK con `Acquisti.java`), mai sul sito, e solo se la costruzione ha
-  `PRO_BLOCCO=1` (variabile del repository: senza, tutto aperto per i tester). `lingua.js` + `lingua_en.js` cambio lingua (dizionario italiano -> inglese: ogni testo nuovo va aggiunto; `LINGUA_MANCA=1 node prove/lingua.js` elenca i mancanti). Le altre 10 lingue: `lingua_chiavi.js` e `lingua_xx.js` si GENERANO con `node tools/lingue.js` da `tools/lingue/` (`chiavi.txt`: una chiave italiana per riga, si aggiunge solo in fondo; `xx.N.txt`: blocchi `#n` da 10 righe, `=` = in inglese); `lingua_carica.js` carica solo quella scelta, `sw.js` tiene senza rete solo quelle usate. `verifiche.js` + `schermi_fiducia.js`: pronto per la macchina, controllo dell'app, copie automatiche, valori insoliti. `stile.css`. Ogni script nuovo va in `app.html` e nella lista di `sw.js`.
+  emulsione, sporgenza, fine della serie, con le schermate in `schermi_norme.js`. `codice_editor.js` editor dei programmi. `pro.js` versione a pagamento, spenta: dalla 2.82 l'APK non ha
+  il sistema di pagamento e tutto e aperto (`Acquisti.java` e la libreria si ritrovano nella 2.81.1; il blocco c'e solo con `window.Android.proStato`). `lingua.js` + `lingua_en.js` cambio lingua (dizionario italiano -> inglese: ogni testo nuovo va aggiunto; `LINGUA_MANCA=1 node prove/lingua.js` elenca i mancanti). Le altre 10 lingue: `lingua_chiavi.js` e `lingua_xx.js` si GENERANO con `node tools/lingue.js` da `tools/lingue/` (`chiavi.txt`: una chiave italiana per riga, si aggiunge solo in fondo; `xx.N.txt`: blocchi `#n` da 10 righe, `=` = in inglese); `lingua_carica.js` carica solo quella scelta, `sw.js` tiene senza rete solo quelle usate. `verifiche.js` + `schermi_fiducia.js`: pronto per la macchina, controllo dell'app, copie automatiche, valori insoliti. `stile.css`. Ogni script nuovo va in `app.html` e nella lista di `sw.js`.
 - `lezioni.js` + `schermi_impara.js`: "Impara", le lezioni (codice V1, V2... lo stesso mostrato nei video) con esercizi e programmi con un errore da trovare; il controllo dei programmi
   rimanda alla lezione giusta. Il video di una lezione va in `sito.json`, `video`, con chiave `impara-` + nome della lezione.
 - `contatto.js` si GENERA con `node tools/sito.js` da `sito.json` (l'indirizzo di contatto non va scritto a mano nel codice).

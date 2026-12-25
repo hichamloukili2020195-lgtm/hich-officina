@@ -1138,7 +1138,7 @@ ISO 7, konisch 1:16: R ist das Außengewinde, Rc das Innengewinde, Rp das zylind
 ISO 2904, Bewegungsschrauben. Das Spiel am Grund ändert sich mit der Steigung. Bearbeitung mit Trapezgewinde-Werkzeug.
 T D M6, G17 G90 G71 G40, G96 mit LIMS, G33 K, MCALL CYCLE81-85 mit Parametern, Kommentare mit ;
 Drehen, G41/G42 (RL/RR), Bögen, Makros, Profile mit Rundungen
-Hich-Officina {*} · funktioniert auch ohne Netz. Die Daten bleiben auf diesem Telefon. Die Schnittwerte sind Startwerte: prüfe die Programme immer vor der Arbeit.
+CNC Toolbox {*} · funktioniert auch ohne Netz. Die Daten bleiben auf diesem Telefon. Die Schnittwerte sind Startwerte: prüfe die Programme immer vor der Arbeit.
 {*} · Abweichung {}°: genauer messen oder Sonderwerkzeug nötig
 Die Prüfung findet {} Fehler: sieh sie dir im Listing an.
 G54: Ecke unten links, Z0 oben am Fertigteil
@@ -1155,8 +1155,8 @@ Kein gespeichertes Programm zum Verknüpfen: erzeuge ein Programm und drücke Be
 Die Festzyklen der Drehmaschine (G70-G76) bleiben wie im ISO-Programm: wähle in dieser Sprache das Programm in Schnitten.
 #425
 Text zu lang für den QR-Code ({} Byte, höchstens {}).
-Die Datei ist keine Kopie von Hich-Officina (JSON ungültig).
-Die Datei ist keine Kopie von Hich-Officina.
+Die Datei ist keine Kopie von CNC Toolbox (JSON ungültig).
+Die Datei ist keine Kopie von CNC Toolbox.
 Diese Kopie hat keine Prüfsumme (sie stammt aus einer alten Version): prüfe die Zahlen unten.
 Steht vor dem Werkzeugwechsel, vor einem Halt zum Messen und am Ende der Arbeit.
 Vorschub (meist mm/min beim Fräsen, mm/U beim Drehen)
@@ -1536,7 +1536,7 @@ PDF gespeichert
 {} Makros hinzugefügt
 {} Makros hinzugefügt, {} neu nummeriert
 {*} · verworfen: {*}
-Hich-Officina: so geht's
+CNC Toolbox: so geht's
 (keiner)
 #460
 Änderungen gespeichert

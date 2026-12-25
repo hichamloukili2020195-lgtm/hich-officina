@@ -1996,7 +1996,7 @@ prova('Pro: senza Pro i cicli del tornio si segnalano e non si simulano (G70 e i
   try {
     const chiuso = O.eseguiISO(t, { modo: 'tornio' });
     assert.strictEqual(conta(chiuso), 0, 'nessuna passata dei cicli');
-    assert.ok(chiuso.segnalazioni.filter(x => /Hich-Officina Pro/.test(x.testo)).length >= 3, JSON.stringify(chiuso.segnalazioni));
+    assert.ok(chiuso.segnalazioni.filter(x => /CNC Toolbox Pro/.test(x.testo)).length >= 3, JSON.stringify(chiuso.segnalazioni));
     assert.ok(chiuso.segmenti.some(q => !q.rapido && q.f === 0.1 && Math.abs(q.x - 10) < 1e-6), 'le righe normali si simulano');
     assert.ok(!chiuso.segnalazioni.some(x => /non simulo|non simulato/.test(x.testo)), 'nessun doppio avviso');
   } finally { delete O.proLimiti; }

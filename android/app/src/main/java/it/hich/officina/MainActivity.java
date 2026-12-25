@@ -48,7 +48,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Apre Hich-Officina (assets/www) in una WebView e le da salvataggio, condivisione, appunti e scelta dei file. */
+/** Apre CNC Toolbox (assets/www) in una WebView e le da salvataggio, condivisione, appunti e scelta dei file. */
 public class MainActivity extends Activity {
     private static final int SCEGLI_FILE = 1;
     private static final int SALVA_IN = 2;
@@ -59,7 +59,6 @@ public class MainActivity extends Activity {
     private String daSalvare;                       // testo in attesa della cartella scelta con "Salva in..."
     private ValueCallback<Uri[]> attesaInput;       // <input type=file> della pagina (foto e file)
     private Uri fotoCamera;
-    private Acquisti acquisti;                      // Hich-Officina Pro (Google Play Billing)
 
     /** Android 15 e successivi disegnano sotto barra di stato e tasti: lascio i margini al sistema,
      *  cosi il contenuto non resta coperto (su Android piu vecchi non cambia nulla). */
@@ -105,7 +104,7 @@ public class MainActivity extends Activity {
                         ContentValues cv = new ContentValues();
                         cv.put(MediaStore.MediaColumns.DISPLAY_NAME, "pezzo_" + System.currentTimeMillis() + ".jpg");
                         cv.put(MediaStore.MediaColumns.MIME_TYPE, "image/jpeg");
-                        cv.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/Hich-Officina");
+                        cv.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/CNC Toolbox");
                         fotoCamera = getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, cv);
                         Intent foto = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
                         foto.putExtra(MediaStore.EXTRA_OUTPUT, fotoCamera);
@@ -118,7 +117,7 @@ public class MainActivity extends Activity {
                         ContentValues cv = new ContentValues();
                         cv.put(MediaStore.MediaColumns.DISPLAY_NAME, "pezzo_" + System.currentTimeMillis() + ".jpg");
                         cv.put(MediaStore.MediaColumns.MIME_TYPE, "image/jpeg");
-                        cv.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/Hich-Officina");
+                        cv.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/CNC Toolbox");
                         fotoCamera = getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, cv);
                         Intent foto = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
                         foto.putExtra(MediaStore.EXTRA_OUTPUT, fotoCamera);
@@ -146,13 +145,8 @@ public class MainActivity extends Activity {
                 return true;
             }
         });
-        acquisti = new Acquisti(this, (st, pr) -> {
-            final String js = "window.__proCambiato && window.__proCambiato(" + JSONObject.quote(st) + "," + JSONObject.quote(pr) + ")";
-            runOnUiThread(() -> { if (web != null) web.evaluateJavascript(js, null); });
-        });
         web.addJavascriptInterface(new Ponte(), "Android");
         setContentView(web);
-        acquisti.avvia();
         margini();
         tastoIndietro();
         if (stato != null) web.restoreState(stato);
@@ -205,7 +199,7 @@ public class MainActivity extends Activity {
     }
 
     /** Il posto per la foto si prepara prima di aprire la scelta: se poi si sceglie un'immagine gia fatta (o si annulla),
-     *  resterebbe un file vuoto nella galleria (Immagini/Hich-Officina). Si toglie se non e quello usato. */
+     *  resterebbe un file vuoto nella galleria (Immagini/CNC Toolbox). Si toglie se non e quello usato. */
     private void togliFotoVuota(Uri usata) {
         if (fotoCamera != null && !fotoCamera.equals(usata)) {
             try { getContentResolver().delete(fotoCamera, null, null); } catch (Exception e) { /* niente */ }
@@ -369,37 +363,8 @@ public class MainActivity extends Activity {
         });
     }
 
-    @Override
-    protected void onResume() {
-        super.onResume();
-        if (acquisti != null) acquisti.ripristina();   // dopo un pagamento o un rimborso fatto fuori dall'app
-    }
-
-    @Override
-    protected void onDestroy() {
-        if (acquisti != null) acquisti.chiudi();
-        super.onDestroy();
-    }
-
     /** Le funzioni che la pagina chiama con window.Android. */
     private class Ponte {
-        // ----- Hich-Officina Pro -----
-        /** Vero nella versione di prova (costruita senza PRO_BLOCCO): la pagina lascia tutto aperto, come sul sito. */
-        @JavascriptInterface
-        public boolean proLibero() { return !BuildConfig.PRO_BLOCCO; }
-
-        @JavascriptInterface
-        public String proStato() { return acquisti == null ? "incerto" : acquisti.stato(); }
-
-        @JavascriptInterface
-        public String proPrezzo() { return acquisti == null ? "" : acquisti.prezzo(); }
-
-        @JavascriptInterface
-        public void proAcquista() { if (acquisti != null) acquisti.acquista(); }
-
-        @JavascriptInterface
-        public void proRipristina() { if (acquisti != null) acquisti.ripristina(); }
-
         /** Legge il testo di una foto data dalla pagina (data URL), con la posizione di ogni riga; anche le scritte in verticale. */
         @JavascriptInterface
         public void leggiImmagine(String dati) {
@@ -473,11 +438,11 @@ public class MainActivity extends Activity {
                     ContentValues cv = new ContentValues();
                     cv.put(MediaStore.MediaColumns.DISPLAY_NAME, nome);
                     cv.put(MediaStore.MediaColumns.MIME_TYPE, nome.toLowerCase().endsWith(".pdf") ? "application/pdf" : "text/plain");
-                    cv.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/Hich-Officina");
+                    cv.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/CNC Toolbox");
                     Uri u = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, cv);
                     if (u == null) throw new Exception("cartella Download non disponibile");
                     try (OutputStream o = getContentResolver().openOutputStream(u)) { o.write(dati); }
-                    return "Salvato in Download/Hich-Officina/" + nome;
+                    return "Salvato in Download/CNC Toolbox/" + nome;
                 }
                 File cartella = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
                 File f = new File(cartella, nome);
@@ -488,7 +453,7 @@ public class MainActivity extends Activity {
             }
         }
 
-        /** Salva un file binario (immagine) dato in base64 in Download/Hich-Officina. */
+        /** Salva un file binario (immagine) dato in base64 in Download/CNC Toolbox. */
         @JavascriptInterface
         public String salvaBase64(String nome, String b64, String tipo) {
             try {
@@ -497,11 +462,11 @@ public class MainActivity extends Activity {
                     ContentValues cv = new ContentValues();
                     cv.put(MediaStore.MediaColumns.DISPLAY_NAME, nome);
                     cv.put(MediaStore.MediaColumns.MIME_TYPE, tipo == null || tipo.isEmpty() ? "application/octet-stream" : tipo);
-                    cv.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/Hich-Officina");
+                    cv.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/CNC Toolbox");
                     Uri u = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, cv);
                     if (u == null) throw new Exception("cartella Download non disponibile");
                     try (OutputStream o = getContentResolver().openOutputStream(u)) { o.write(dati); }
-                    return "Salvato in Download/Hich-Officina/" + nome;
+                    return "Salvato in Download/CNC Toolbox/" + nome;
                 }
                 File cartella = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
                 File f = new File(cartella, nome);
@@ -529,7 +494,7 @@ public class MainActivity extends Activity {
         public boolean copia(String testo) {
             ClipboardManager c = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
             if (c == null) return false;
-            c.setPrimaryClip(ClipData.newPlainText("Hich-Officina", testo));
+            c.setPrimaryClip(ClipData.newPlainText("CNC Toolbox", testo));
             return true;
         }
 
@@ -546,7 +511,7 @@ public class MainActivity extends Activity {
             });
         }
 
-        /** Condivide un file binario (immagine) dato in base64: lo salva in Download/Hich-Officina e apre il menu Condividi. */
+        /** Condivide un file binario (immagine) dato in base64: lo salva in Download/CNC Toolbox e apre il menu Condividi. */
         @JavascriptInterface
         public void condividiBase64(String nome, String b64, String tipo) {
             try {
@@ -556,7 +521,7 @@ public class MainActivity extends Activity {
                 ContentValues cv = new ContentValues();
                 cv.put(MediaStore.MediaColumns.DISPLAY_NAME, nome);
                 cv.put(MediaStore.MediaColumns.MIME_TYPE, mime);
-                cv.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/Hich-Officina");
+                cv.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/CNC Toolbox");
                 Uri u = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, cv);
                 if (u == null) throw new Exception("cartella Download non disponibile");
                 try (OutputStream o = getContentResolver().openOutputStream(u)) { o.write(dati); }
@@ -573,7 +538,7 @@ public class MainActivity extends Activity {
             }
         }
 
-        /** Condivide un file vero (salvato in Download/Hich-Officina), non solo il testo. */
+        /** Condivide un file vero (salvato in Download/CNC Toolbox), non solo il testo. */
         @JavascriptInterface
         public void condividiFile(String nome, String testo, String tipo) {
             if (Build.VERSION.SDK_INT < 29) { condividi(nome, testo); return; }
@@ -581,7 +546,7 @@ public class MainActivity extends Activity {
                 ContentValues cv = new ContentValues();
                 cv.put(MediaStore.MediaColumns.DISPLAY_NAME, nome);
                 cv.put(MediaStore.MediaColumns.MIME_TYPE, tipo == null || tipo.isEmpty() ? "text/plain" : tipo);
-                cv.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/Hich-Officina");
+                cv.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/CNC Toolbox");
                 Uri u = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, cv);
                 if (u == null) throw new Exception("cartella Download non disponibile");
                 try (OutputStream o = getContentResolver().openOutputStream(u)) { o.write(testo.getBytes(StandardCharsets.UTF_8)); }
@@ -646,7 +611,7 @@ public class MainActivity extends Activity {
                         ContentValues cv = new ContentValues();
                         cv.put(MediaStore.MediaColumns.DISPLAY_NAME, "programma_" + System.currentTimeMillis() + ".jpg");
                         cv.put(MediaStore.MediaColumns.MIME_TYPE, "image/jpeg");
-                        cv.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/Hich-Officina");
+                        cv.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/CNC Toolbox");
                         fotoCamera = getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, cv);
                         Intent foto = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
                         foto.putExtra(MediaStore.EXTRA_OUTPUT, fotoCamera);

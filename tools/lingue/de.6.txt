@@ -143,7 +143,7 @@ Zum Bestätigen nochmals Löschen drücken
 Suchen: Name, Kunde, Auftrag, Code, Werkstoff, Notizen
 #205
 Ein Teil suchen
-Gespeichert hich-officina-copia{}{}{}.json
+Gespeichert cnc-toolbox-copia{}{}{}.json
 Kopie wiederherstellen?
 Die jetzigen Daten auf diesem Handy werden ersetzt.
 Runter

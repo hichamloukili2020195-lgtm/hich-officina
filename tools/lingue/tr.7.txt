@@ -200,7 +200,7 @@ Z siz çevrim
 #{} sistem değişkeni yazıldı: simüle edilmedi
 {*} harfi değersiz
 {*} sonrası değer anlaşılmadı: {*}
-çevrim G{}: torna çevrimlerinin simülasyonu Hich-Officina Pro ya dahildir
+çevrim G{}: torna çevrimlerinin simülasyonu CNC Toolbox Pro ya dahildir
 kanallı G71 profili: G71 çevrimi (tip I) onları boşaltmaz ve simülasyon dolu bırakır; boşaltmak için pasolarla kaba almayı kullan
 düz olmayan profille G72: simülasyon yalnız en yüksek yüze kadar pasoları yapar
 G73: başlangıç noktasından (X{}) profile yarıçapta {} mm var, ama U kaydırması {} mm: ham parça çubuksa ilk paso yaklaşık {} mm girer. G73 önceden biçimli ham parçalar içindir (döküm, dövme); çubuktan U yu yaklaşık {} yap veya G71 ile kaba al

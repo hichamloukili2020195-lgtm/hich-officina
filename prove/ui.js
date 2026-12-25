@@ -763,7 +763,7 @@ const server = http.createServer((q, r) => {
       marchio: (() => { const i = document.querySelector('.eroe .marchio img'); return i ? [i.complete, i.naturalWidth] : null; })(), svgVecchia: !!document.querySelector('.eroe svg.scena') }));
     ok(imgs.testata && imgs.testata[0] && imgs.testata[1] === 1170 && imgs.testata[2] === 630 && imgs.testata[3] > 180 && imgs.testata[3] < 240, 'testata della home: ' + JSON.stringify(imgs.testata));
     ok(imgs.marchio && imgs.marchio[0] && imgs.marchio[1] === 192 && !imgs.svgVecchia, 'marchio con la nuova icona');
-    ok((await pg.textContent('.eroe .marchio')).includes('Hich-Officina'), 'titolo sopra la testata');
+    ok((await pg.textContent('.eroe .marchio')).includes('CNC Toolbox'), 'titolo sopra la testata');
     ok(await pg.evaluate(() => document.body.classList.contains('con-sfondo')), 'sfondo con immagine acceso di serie');
     const vis = () => pg.evaluate(() => { const s = getComputedStyle(document.body, '::after'); return [s.content !== 'none' && s.display !== 'none', s.backgroundImage.includes('sfondo.jpg'), s.position, s.zIndex]; });
     const v1 = await vis(); ok(v1[0] && v1[1] && v1[2] === 'fixed' && v1[3] === '-1', 'sfondo dietro i contenuti: ' + JSON.stringify(v1));
@@ -833,7 +833,7 @@ const server = http.createServer((q, r) => {
     const sito = JSON.parse(require('fs').readFileSync(path.join(radice, 'sito.json'), 'utf8'));
     const ver = await pg.evaluate(() => App.VERSIONE);
     ok(mail.startsWith('mailto:' + (sito.email || '') + '?subject='), 'la segnalazione va al contatto di sito.json');
-    ok(decodeURIComponent(mail).includes('Hich-Officina ' + ver) && decodeURIComponent(mail).includes('Schermata: lavoro') && decodeURIComponent(mail).includes('Versione: ' + ver) && decodeURIComponent(mail).includes('Schermo: '), 'versione, schermata e schermo nell\'email');
+    ok(decodeURIComponent(mail).includes('CNC Toolbox ' + ver) && decodeURIComponent(mail).includes('Schermata: lavoro') && decodeURIComponent(mail).includes('Versione: ' + ver) && decodeURIComponent(mail).includes('Schermo: '), 'versione, schermata e schermo nell\'email');
     ok(!/[\w.+-]+@[\w-]+\.[a-z]{2,}/i.test(require('fs').readFileSync(path.join(radice, 'app.js'), 'utf8') + require('fs').readFileSync(path.join(radice, 'schermi_altro.js'), 'utf8')), 'nessun indirizzo email scritto nel codice dell\'app');
     await vai('home');
   }
@@ -1206,7 +1206,7 @@ const server = http.createServer((q, r) => {
   await pg.click('#guida-profilo summary'); await pg.waitForTimeout(40);
   ok((await pg.textContent('#guida-profilo')).includes('29,994'), 'esempio nella guida');
   const htmlG = await pg.evaluate(() => App.htmlGuida());
-  ok(htmlG.includes('Hich-Officina: come si fa') && htmlG.includes('Attenzione') && htmlG.includes('Esempio'), 'guida stampabile');
+  ok(htmlG.includes('CNC Toolbox: come si fa') && htmlG.includes('Attenzione') && htmlG.includes('Esempio'), 'guida stampabile');
   // ogni "Apri" della guida porta a una schermata che esiste
   const vai2 = await pg.evaluate(() => App.GUIDA.map(g => !!App.schermi[g.vai]).every(Boolean));
   ok(vai2, 'i collegamenti della guida');
@@ -2465,7 +2465,7 @@ const server = http.createServer((q, r) => {
     ok(salvatoChiusura, 'dati salvati subito quando la pagina si chiude');
   }
 
-  // ===== 2.58.0: Hich-Officina Pro (blocco solo con il pagamento dell'APK) =====
+  // ===== 2.58.0: CNC Toolbox Pro (blocco solo con il pagamento dell'APK) =====
   {
     // senza pagamento (sito, APK vecchi) tutto e aperto: lo provano tutte le prove sopra. Qui un finto ponte Android con il pagamento.
     const pp = await ctx.newPage();

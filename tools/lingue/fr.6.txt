@@ -143,7 +143,7 @@ Appuie encore sur Supprimer pour confirmer
 Chercher : nom, client, commande, code, matériau, notes
 #205
 Chercher une pièce
-Enregistré hich-officina-copia{}{}{}.json
+Enregistré cnc-toolbox-copia{}{}{}.json
 Restaurer la copie ?
 Les données actuelles de ce téléphone sont remplacées.
 Bas

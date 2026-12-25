@@ -200,7 +200,7 @@ ciclo sin Z
 variable de sistema #{} escrita: no simulada
 letra {*} sin valor
 valor no entendido después de {*}: {*}
-ciclo G{}: la simulación de los ciclos de torno es parte de Hich-Officina Pro
+ciclo G{}: la simulación de los ciclos de torno es parte de CNC Toolbox Pro
 perfil del G71 con ranuras: el ciclo G71 (tipo I) no las vacía y la simulación las deja llenas; para vaciarlas usa el desbaste por pasadas
 G72 con un perfil no plano: la simulación hace solo las pasadas hasta la cara más alta
 G73: del punto de partida (X{}) al perfil hay {} mm en el radio, pero el desplazamiento U es {} mm: si el bruto es una barra la primera pasada entra unos {} mm. G73 es para brutos ya con forma (fundidos, forjados); de barra pon U de unos {} o desbasta con G71

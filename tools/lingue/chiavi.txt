@@ -506,7 +506,7 @@ Utensili, macro e materiali (anche per Hich-CAM)
 Uso, responsabilità e dati
 Scrivi cosa non va: l'email parte con versione e schermata
 Esporta i miei dati
-Hich-Officina {}.{} · funziona anche senza rete. I dati restano su questo telefono. I valori di taglio sono di partenza: controlla sempre i programmi prima di lavorare.
+CNC Toolbox {}.{} · funziona anche senza rete. I dati restano su questo telefono. I valori di taglio sono di partenza: controlla sempre i programmi prima di lavorare.
 Simula
 Modifica
 Pronto per la macchina?
@@ -2049,7 +2049,7 @@ Raggio punta / spigolo
 Premi ancora Elimina per confermare
 Cerca: nome, cliente, commessa, codice, materiale, note
 Cerca un pezzo
-Salvato hich-officina-copia{}{}{}.json
+Salvato cnc-toolbox-copia{}{}{}.json
 Ripristinare la copia?
 I dati di adesso su questo telefono vengono sostituiti.
 Giù
@@ -2861,7 +2861,7 @@ ciclo senza Z
 variabile di sistema #{} scritta: non simulata
 lettera {*} senza valore
 valore non capito dopo {*}: {*}
-ciclo G{}: la simulazione dei cicli del tornio fa parte di Hich-Officina Pro
+ciclo G{}: la simulazione dei cicli del tornio fa parte di CNC Toolbox Pro
 profilo del G71 con gole: il ciclo G71 (tipo I) non le scava e la simulazione le lascia piene; per scavarle usa la sgrossatura a passate
 G72 con un profilo non piano: la simulazione fa solo le passate fino alla faccia più alta
 G73: dal punto di partenza (X{}) al profilo ci sono {} mm sul raggio, ma lo spostamento U è {} mm: se il grezzo è una barra la prima passata entra di circa {} mm. G73 è per grezzi già sagomati (fusi, forgiati); da barra metti U circa {} o sgrossa con G71
@@ -4234,7 +4234,7 @@ ISO 7, conico 1:16: R è il maschio (esterno), Rc la femmina, Rp la femmina cili
 ISO 2904, viti di manovra. Il gioco sul fondo cambia col passo. Si lavora con utensile da trapezio.
 T D M6, G17 G90 G71 G40, G96 con LIMS, G33 K, MCALL CYCLE81-85 con parametri, commenti con ;
 tornio, G41/G42 (RL/RR), archi, macro, profili con raccordi
-Hich-Officina {*} · funziona anche senza rete. I dati restano su questo telefono. I valori di taglio sono di partenza: controlla sempre i programmi prima di lavorare.
+CNC Toolbox {*} · funziona anche senza rete. I dati restano su questo telefono. I valori di taglio sono di partenza: controlla sempre i programmi prima di lavorare.
 {*} · differenza {}°: misura meglio o serve un utensile speciale
 Il controllo trova {} errori: guardali nel listato.
 G54: spigolo in basso a sinistra, Z0 sopra il finito
@@ -4249,8 +4249,8 @@ Nessuna riga corretta · {} righe ripetute tolte
 Nessun programma salvato da collegare: genera un programma e premi Tieni.
 I cicli fissi del tornio (G70-G76) restano scritti come nel programma ISO: con questo linguaggio scegli il programma a passate.
 Testo troppo lungo per il codice QR ({} byte, massimo {}).
-Il file non è una copia di Hich-Officina (JSON non valido).
-Il file non è una copia di Hich-Officina.
+Il file non è una copia di CNC Toolbox (JSON non valido).
+Il file non è una copia di CNC Toolbox.
 Questa copia non ha il controllo di integrità (è di una versione vecchia): controlla i numeri qui sotto.
 Si scrive prima del cambio utensile, prima di uno stop per misurare e a fine lavoro.
 avanzamento (mm/min sulla fresa, mm/giro sul tornio di solito)
@@ -4596,7 +4596,7 @@ Incerto
 {} macro aggiunte
 {} macro aggiunte, {} rinumerate
 {*} · scartata: {*}
-Hich-Officina: come si fa
+CNC Toolbox: come si fa
 (nessuno)
 Modifiche salvate
 Dubbia, letto: {*}

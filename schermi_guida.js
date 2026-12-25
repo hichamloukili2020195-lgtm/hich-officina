@@ -7,7 +7,7 @@
 
   function htmlGuida() {
     const st = 'body{font:13px/1.5 system-ui,sans-serif;color:#111;margin:18px}h1{font-size:20px}h2{font-size:15px;margin:18px 0 4px;border-bottom:2px solid #1f7aff;padding-bottom:2px}ol{margin:4px 0 4px 20px;padding:0}li{margin:2px 0}.es{background:#eef2f8;padding:6px 8px;border-radius:6px;margin:6px 0}.at{color:#9a5b00;margin:4px 0}.p{color:#555;font-size:11px}@page{margin:14mm}';
-    let h = '<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Hich-Officina: come si fa</title><style>' + st + '</style></head><body><h1>Hich-Officina: come si fa</h1><div class="p">Versione ' + esc(A.VERSIONE) + '. I valori di taglio e i programmi sono di partenza: vanno sempre controllati prima di lavorare.</div>';
+    let h = '<!doctype html><html lang="it"><head><meta charset="utf-8"><title>CNC Toolbox: come si fa</title><style>' + st + '</style></head><body><h1>CNC Toolbox: come si fa</h1><div class="p">Versione ' + esc(A.VERSIONE) + '. I valori di taglio e i programmi sono di partenza: vanno sempre controllati prima di lavorare.</div>';
     GUIDA.forEach(g => {
       h += '<h2>' + esc(g.t) + '</h2><ol>' + g.passi.map(p => '<li>' + esc(p) + '</li>').join('') + '</ol>';
       if (g.esempio) h += '<div class="es"><b>Esempio:</b> ' + esc(g.esempio) + '</div>';
@@ -19,7 +19,7 @@
 
   A.schermi.guida = {
     titolo: 'Come si fa',
-    azioni() { return [el('button', { class: 'icona-pul', 'aria-label': 'Stampa o PDF', html: A.icona('salva'), onclick: () => A.stampa('Hich-Officina: come si fa', htmlGuida()) })]; },
+    azioni() { return [el('button', { class: 'icona-pul', 'aria-label': 'Stampa o PDF', html: A.icona('salva'), onclick: () => A.stampa('CNC Toolbox: come si fa', htmlGuida()) })]; },
     render(m) {
       m.appendChild(A.info('Ogni funzione in pochi passi, con un esempio. Il pulsante in alto stampa la guida o la salva in PDF.'));
       GUIDA.forEach(g => {

@@ -5,13 +5,13 @@ Compila prima i campi tra [parentesi quadre]. Non scrivere nomi di aziende o mar
 # ITALIANO (lingua predefinita)
 
 ## Titolo (massimo 30 caratteri)
-Hich-Officina: calcoli CNC
+CNC Toolbox: CAD CAM & G-code
 
 ## Descrizione breve (massimo 80 caratteri)
 Calcoli di taglio, programmi ISO, simulazione 3D e controllo errori in officina.
 
 ## Descrizione completa (massimo 4000 caratteri)
-Hich-Officina è lo strumento da tasca per chi lavora su fresa e tornio: dai giri e avanzamenti al programma ISO, già controllato e simulato.
+CNC Toolbox è lo strumento da tasca per chi lavora su fresa e tornio: dai giri e avanzamenti al programma ISO, già controllato e simulato.
 
 DATI DI TAGLIO IN UN ATTIMO
 - Giri, avanzamento, Vc, ap e ae appena apri l'app: scegli materiale, utensile e diametro.
@@ -56,13 +56,13 @@ Novità: app in 12 lingue (italiano, inglese, spagnolo, francese, tedesco, turco
 # ENGLISH (en-US)
 
 ## Title
-Hich-Officina: CNC calculator
+CNC Toolbox: CAD CAM & G-code
 
 ## Short description
 Cutting data, G-code programs, 3D simulation and error check for the workshop.
 
 ## Full description
-Hich-Officina is the pocket tool for people who work on mills and lathes: from speeds and feeds to the G-code program, already checked and simulated.
+CNC Toolbox is the pocket tool for people who work on mills and lathes: from speeds and feeds to the G-code program, already checked and simulated.
 
 CUTTING DATA IN A MOMENT
 - Spindle speed, feed, Vc, ap and ae as soon as you open the app: choose material, tool and diameter.
@@ -110,7 +110,7 @@ Le altre 10 lingue: `docs/SCHEDA_STORE_LINGUE.md`.
 
 ## Categoria e contatti
 - Categoria: Strumenti (oppure Produttività).
-- Sviluppatore: Hich Tools. App gratuita, con un acquisto facoltativo.
+- Sviluppatore: Hich Tools. App gratuita, senza acquisti.
 - Indirizzo web: [indirizzo della pagina principale del sito]
 - Email di contatto pubblica: quella di `sito.json`.
 - Informativa sulla privacy: [indirizzo di privacy.html del sito]
@@ -127,7 +127,7 @@ L'autore non riceve niente, ma il componente che legge il testo dalle foto manda
 
 ## Altre dichiarazioni
 - Contiene pubblicità: **No**.
-- Acquisti nell'app: **Sì** (Hich-Officina Pro, una volta sola) quando il prodotto è attivo.
+- Acquisti nell'app: **No** (dalla 2.82 il sistema di pagamento non c'è più).
 - Accesso all'app: **tutte le funzioni accessibili senza account**.
 - Pubblico di destinazione: **18 anni e oltre** (strumento di lavoro).
 - Classificazione dei contenuti: nessuna violenza, contenuti sessuali, linguaggio volgare, gioco d'azzardo: tutte risposte **No**.

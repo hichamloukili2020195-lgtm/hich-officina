@@ -200,7 +200,7 @@ cycle sans Z
 variable système #{} écrite : non simulée
 lettre {*} sans valeur
 valeur non comprise après {*} : {*}
-cycle G{} : la simulation des cycles de tour fait partie de Hich-Officina Pro
+cycle G{} : la simulation des cycles de tour fait partie de CNC Toolbox Pro
 profil du G71 avec gorges : le cycle G71 (type I) ne les vide pas et la simulation les laisse pleines ; pour les vider utilise l'ébauche par passes
 G72 avec un profil non plan : la simulation fait seulement les passes jusqu'à la face la plus haute
 G73 : du point de départ (X{}) au profil il y a {} mm au rayon, mais le déplacement U est {} mm : si le brut est une barre la première passe entre d'environ {} mm. G73 est pour des bruts déjà en forme (fonderie, forge) ; en barre mets U à environ {} ou ébauche avec G71

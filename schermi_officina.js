@@ -324,7 +324,7 @@
       '.dati td:first-child{width:28%;font-weight:600}.foto{display:flex;flex-wrap:wrap;gap:8px}.foto img{width:48%;max-height:260px;object-fit:contain;border:1px solid #ccc}' +
       '.piccolo{color:#555;font-size:11px}@page{margin:12mm}.schema{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:6px}figure.fg{margin:0;width:48%;break-inside:avoid}figure.fg img{width:100%;max-height:260px;object-fit:contain;border:1px solid #ccc}figcaption{font-size:11px;font-weight:600;margin-top:2px}.corto{color:#b00020;font-weight:700}.grup{break-inside:avoid}';
     let h = '<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Attrezzaggio ' + esc(p.nome || '') + '</title><style>' + st + '</style></head><body>';
-    h += '<h1>Foglio di attrezzaggio: ' + esc(p.nome || '') + '</h1><div class="piccolo">Hich-Officina · ' + esc(new Date().toLocaleDateString('it-IT')) + '</div>';
+    h += '<h1>Foglio di attrezzaggio: ' + esc(p.nome || '') + '</h1><div class="piccolo">CNC Toolbox · ' + esc(new Date().toLocaleDateString('it-IT')) + '</div>';
     h += '<h2>Pezzo</h2><table class="dati">' + [['Disegno / codice', p.disegno], ['Materiale', p.materiale], ['Grezzo', p.grezzo]]
       .map(([a, b]) => '<tr><td>' + a + '</td><td>' + esc(b || '') + '</td></tr>').join('') + '</table>';
     h += '<h2>Serraggio e origine</h2><table class="dati">' + [['Fissaggio', p.fissaggio], ['Sporgenza dal serraggio', p.sporg ? p.sporg + ' mm' : ''], ['Origine', p.origine]]
@@ -403,13 +403,13 @@
     const corpo = { mem, foto };
     const dati = { app: 'hich-officina', versione: A.VERSIONE, schema: A.SCHEMA, data: new Date().toISOString(), controllo: A.hash(JSON.stringify(corpo)), mem, foto };
     A.mem.ultimaCopia = oggi(); A.mem.promemoriaFino = null; A.salva();
-    A.condividiFile('hich-officina-copia-' + oggi() + '.json', JSON.stringify(dati), 'application/json');
+    A.condividiFile('cnc-toolbox-copia-' + oggi() + '.json', JSON.stringify(dati), 'application/json');
   };
   /** Controlla il file di copia e ritorna {mem, foto} o {errore}. */
   function leggiCopia(testo) {
     let d;
-    try { d = JSON.parse(String(testo || '').replace(/^﻿/, '')); } catch (e) { return { errore: 'Il file non è una copia di Hich-Officina (JSON non valido).' }; }
-    if (!d || d.app !== 'hich-officina' || !d.mem || typeof d.mem !== 'object') return { errore: 'Il file non è una copia di Hich-Officina.' };
+    try { d = JSON.parse(String(testo || '').replace(/^﻿/, '')); } catch (e) { return { errore: 'Il file non è una copia di CNC Toolbox (JSON non valido).' }; }
+    if (!d || d.app !== 'hich-officina' || !d.mem || typeof d.mem !== 'object') return { errore: 'Il file non è una copia di CNC Toolbox.' };
     const foto = d.foto && typeof d.foto === 'object' ? d.foto : {};
     // controllo: la copia non deve essere stata modificata, tagliata o rovinata
     let avvertenza = '';

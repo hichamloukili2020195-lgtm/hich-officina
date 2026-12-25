@@ -63,7 +63,7 @@ const server = http.createServer((q, r) => {
   if (!/index\.html$/.test(pgN.url())) errori.push('da browser normale la home non deve cambiare pagina: ' + pgN.url());
   // il link per scaricare l'APK: nascosto in locale (nessun indirizzo noto), con indirizzo scritto se c'e
   const apk = await pgN.$eval('#apk', a => ({ nascosto: a.hidden, href: a.getAttribute('href') }));
-  if (!apk.nascosto && !/Hich-Officina\.apk$/.test(apk.href)) errori.push('link APK: ' + JSON.stringify(apk));
+  if (!apk.nascosto && !/CNC-Toolbox\.apk$/.test(apk.href)) errori.push('link APK: ' + JSON.stringify(apk));
   await b.close(); server.close();
   if (errori.length) { console.error('ERRORI DEL SITO:\n' + errori.join('\n')); process.exit(1); }
   console.log('OK sito');

@@ -1,6 +1,6 @@
 {
-  "name": "Hich-Officina",
-  "short_name": "Officina",
+  "name": "CNC Toolbox",
+  "short_name": "CNC Toolbox",
   "description": "Calcoli di taglio, programmi ISO per fresa e tornio, macro e tabelle per l'officina meccanica.",
   "lang": "it",
   "start_url": "./app.html",

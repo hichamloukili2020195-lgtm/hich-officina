@@ -371,7 +371,7 @@
       };
       const blocco = (tit, campi) => { m.appendChild(el('div', { class: 'sez', testo: tit })); const p = el('div', { class: 'pannello' }); m.appendChild(p); A.modulo(p, campi, v, salva); };
       blocco('Lingua / Language', [{ id: 'lingua', et: 'Lingua', sub: 'La pagina si ricarica', tipo: 'scelta', scelte: () => window.Lingua ? window.Lingua.LINGUE : [['it', 'Italiano']] }]);
-      if (A.pro && A.pro.disponibile()) { m.appendChild(el('div', { class: 'sez', testo: 'Hich-Officina Pro' })); m.appendChild(el('div', { class: 'pannello' }, [A.pro.riquadro()])); }
+      if (A.pro && A.pro.disponibile()) { m.appendChild(el('div', { class: 'sez', testo: 'CNC Toolbox Pro' })); m.appendChild(el('div', { class: 'pannello' }, [A.pro.riquadro()])); }
       blocco('Aspetto', [{ id: 'tema', et: 'Tema', tipo: 'scelta', scelte: [['scuro', 'Scuro'], ['chiaro', 'Chiaro'], ['auto', 'Come il telefono']] }, { id: 'vibra', et: 'Vibrazione sui tasti e sugli avvisi', tipo: 'spunta' },
         { id: 'sfondo', et: 'Sfondo con immagine (solo tema scuro)', tipo: 'spunta' }, { id: 'guanti', et: 'Modalità guanti: testi e pulsanti più grandi', tipo: 'spunta' }, { id: 'contrasto', et: 'Contrasto alto (officine luminose)', tipo: 'spunta' }, { id: 'tastierino', et: 'Tastierino numerico grande dell\'app (invece della tastiera del telefono)', tipo: 'spunta' }]);
       blocco('Fresatrice', [{ id: 'nmaxFresa', et: 'Giri massimi mandrino', u: 'giri/min' }, { id: 'zSic', et: 'Z di sicurezza', u: 'mm' }, { id: 'zR', et: 'Piano R dei cicli', u: 'mm' },
@@ -407,8 +407,8 @@
       m.appendChild(el('div', { class: 'menu' }, [A.voceMenu(['materiali', 'materiale', 'Materiali', 'Modifica velocità di taglio e avanzamenti']), A.voceMenu(['scambio', 'salva', 'Esporta e importa', 'Utensili, macro e materiali (anche per Hich-CAM)']), A.voceMenu(['note', 'info', 'Note legali e privacy', 'Uso, responsabilità e dati']),
         el('button', { class: 'voce', id: 'segnala', onclick: () => { location.href = A.mailSegnalazione(); } }, [el('span', { class: 'ic', html: A.icona('avviso') }), el('span', { class: 't' }, [el('b', { testo: 'Segnala un problema' }), el('small', { testo: 'Scrivi cosa non va: l\'email parte con versione e schermata' })]), el('span', { html: A.icona('avanti', 'freccia') })]),
         A.canale() ? A.linkFuori(A.canale(), { class: 'voce', id: 'canale' }, [el('span', { class: 'ic logo-canale', html: A.LOGO_CANALE }), el('span', { class: 't' }, [el('b', { testo: 'Canale YouTube' }), el('small', { testo: 'Video dell\'app e della meccanica, in inglese. Si apre fuori dall\'app.' })]), el('span', { html: A.icona('avanti', 'freccia') })]) : null].filter(Boolean)));
-      m.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul sec', html: A.icona('salva') + 'Esporta i miei dati', onclick: () => A.condividi('hich-officina-dati.json', JSON.stringify(A.mem, null, 1)) })]));
-      m.appendChild(A.info('Hich-Officina ' + A.VERSIONE + ' · funziona anche senza rete. I dati restano su questo telefono. I valori di taglio sono di partenza: controlla sempre i programmi prima di lavorare.'));
+      m.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul sec', html: A.icona('salva') + 'Esporta i miei dati', onclick: () => A.condividi('cnc-toolbox-dati.json', JSON.stringify(A.mem, null, 1)) })]));
+      m.appendChild(A.info('CNC Toolbox ' + A.VERSIONE + ' · funziona anche senza rete. I dati restano su questo telefono. I valori di taglio sono di partenza: controlla sempre i programmi prima di lavorare.'));
     }
   };
   try { TAB.codici(); } catch (e) { /* niente */ }

@@ -7,7 +7,7 @@ Takımlar, makrolar ve malzemeler (Hich-CAM için de)
 Kullanım, sorumluluk ve veriler
 Neyin çalışmadığını yaz: e-posta sürüm ve ekran bilgisiyle gider
 Verilerimi dışa aktar
-Hich-Officina {}.{} · internetsiz de çalışır. Veriler bu telefonda kalır. Kesme değerleri başlangıç içindir: çalışmadan önce programları her zaman kontrol et.
+CNC Toolbox {}.{} · internetsiz de çalışır. Veriler bu telefonda kalır. Kesme değerleri başlangıç içindir: çalışmadan önce programları her zaman kontrol et.
 Simüle et
 #51
 Düzenle

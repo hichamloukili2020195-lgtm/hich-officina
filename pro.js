@@ -79,7 +79,7 @@
     const da = nome || A.param.proDa;
     A.param.proDa = null;
     m.appendChild(el('div', { class: 'pro-testa' }, [
-      el('div', { class: 'pro-titolo', testo: 'Hich-Officina Pro' }),
+      el('div', { class: 'pro-titolo', testo: 'CNC Toolbox Pro' }),
       el('div', { class: 'pro-sotto', testo: da ? '«' + da + '» fa parte di Pro.' : 'Un acquisto solo, per sempre, su tutti i tuoi telefoni.' })]));
     if (!disponibile()) {
       m.appendChild(A.info('Qui, sul sito, è già tutto aperto. Pro serve solo nell\'app Android dal Play Store.'));
@@ -88,7 +88,7 @@
     if (disponibile()) m.appendChild(riquadro());
     m.appendChild(el('p', { class: 'leggenda', testo: GRATIS }));
   }
-  A.schermi.pro = { titolo: 'Hich-Officina Pro', preferibile: false, render: m => schermataPro(m, null) };
+  A.schermi.pro = { titolo: 'CNC Toolbox Pro', preferibile: false, render: m => schermataPro(m, null) };
 
   // le schermate di Pro mostrano la schermata di acquisto finche non si sblocca
   Object.keys(BLOCCATE).forEach(id => {

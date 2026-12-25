@@ -28,6 +28,7 @@ passo('file per l\'uso senza rete', () => {
   return { ok: !mancano.length, nota: script.length + ' file', testo: 'Mancano in sw.js (o sul disco): ' + mancano.join(', ') };
 });
 passo('pagine del sito aggiornate', () => esegui(['tools/sito.js', '--controlla']));
+passo('nome dell\'app', () => esegui(['prove/nome.js']));
 passo('dizionari delle lingue', () => esegui(['tools/lingue.js', '--controlla']));
 passo('tabelle e formule di riferimento', () => esegui(['prove/riferimenti.js']));
 passo('calcoli e programmi', () => esegui(['prove/prove.js']));

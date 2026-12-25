@@ -107,7 +107,7 @@ async function serie(b, url, lingua, dir) {
   .tel{position:absolute;width:240px;height:470px;border-radius:30px;border:7px solid #0a1020;overflow:hidden;background:#000;box-shadow:0 18px 40px rgba(0,0,0,.5)}
   .tel img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
   .a{left:560px;top:36px;transform:rotate(-4deg)}.c{left:796px;top:84px;transform:rotate(4deg)}</style>
-  <div class="t"><img src="${dati(path.join(radice, 'icone', 'icona-192.png'))}"><h1>Hich-Officina</h1><div class="s">${T.pres[0]}</div><div class="p">${T.pres[1]}</div></div>
+  <div class="t"><img src="${dati(path.join(radice, 'icone', 'icona-192.png'))}"><h1>CNC Toolbox</h1><div class="s">${T.pres[0]}</div><div class="p">${T.pres[1]}</div></div>
   <div class="tel a"><img src="${scatto('3-simulazione-3d-fresa')}"></div><div class="tel c"><img src="${scatto('4-simulazione-3d-tornio')}"></div>`);
   await p2.waitForTimeout(300);
   await p2.screenshot({ path: path.join(dir, 'presentazione-1024x500.png') });

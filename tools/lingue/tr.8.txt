@@ -1138,7 +1138,7 @@ ISO 7, konik 1:16: R erkek (dış), Rc dişi, Rp silindirik dişi. Çap ölçüm
 ISO 2904, hareket vidaları. Dipteki boşluk hatveyle değişir. Trapez takımla işlenir.
 T D M6, G17 G90 G71 G40, LIMS ile G96, G33 K, parametreli MCALL CYCLE81-85, ; ile yorumlar
 torna, G41/G42 (RL/RR), yaylar, makrolar, yuvarlatmalı profiller
-Hich-Officina {*} · internetsiz de çalışır. Veriler bu telefonda kalır. Kesme değerleri başlangıç içindir: işlemeden önce programları her zaman kontrol et.
+CNC Toolbox {*} · internetsiz de çalışır. Veriler bu telefonda kalır. Kesme değerleri başlangıç içindir: işlemeden önce programları her zaman kontrol et.
 {*} · fark {}°: daha iyi ölç ya da özel takım gerekir
 Kontrol {} hata buldu: listede onlara bak.
 G54: sol alt köşe, Z0 bitmiş yüzün üstünde
@@ -1155,8 +1155,8 @@ Bağlanacak kayıtlı program yok: bir program oluştur ve Sakla'ya bas.
 Tornanın sabit çevrimleri (G70-G76) ISO programındaki gibi kalır: bu dilde pasolarla yazılan programı seç.
 #425
 Metin QR kodu için çok uzun ({} bayt, en fazla {}).
-Dosya bir Hich-Officina kopyası değil (JSON geçersiz).
-Dosya bir Hich-Officina kopyası değil.
+Dosya bir CNC Toolbox kopyası değil (JSON geçersiz).
+Dosya bir CNC Toolbox kopyası değil.
 Bu kopyada bütünlük denetimi yok (eski bir sürümden): aşağıdaki sayıları kontrol et.
 Takım değiştirmeden önce, ölçüm için duruştan önce ve işin sonunda yazılır.
 ilerleme (genelde frezede mm/dak, tornada mm/dev)
@@ -1536,7 +1536,7 @@ Belirsiz
 {} makro eklendi
 {} makro eklendi, {} yeniden numaralandı
 {*} · atıldı: {*}
-Hich-Officina: nasıl yapılır
+CNC Toolbox: nasıl yapılır
 (yok)
 #460
 Değişiklikler kaydedildi

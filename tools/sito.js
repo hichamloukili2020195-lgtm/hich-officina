@@ -17,7 +17,7 @@ const base = cfg.dominio ? 'https://' + cfg.dominio.replace(/^https?:\/\//, '').
 const NAV = [['index.html', 'Home'], ['index.html#funzioni', 'Funzioni'], ['index.html#installa', 'Installa'], ['guida.html', 'Guida'], ['novita.html', 'Novità'], ['privacy.html', 'Privacy']];
 
 function pagina({ file, titolo, descrizione, corpo, attiva, indicizza = true }) {
-  const t = titolo === 'Hich-Officina' ? 'Hich-Officina: calcoli e programmi CNC per fresa e tornio' : titolo + ' · Hich-Officina';
+  const t = titolo === 'CNC Toolbox' ? 'CNC Toolbox: calcoli e programmi CNC per fresa e tornio' : titolo + ' · CNC Toolbox';
   return `<!doctype html>
 <html lang="it">
 <head>
@@ -36,7 +36,7 @@ ${base ? '<meta property="og:image" content="' + base + 'icone/icona-512.png">\n
 <body>
 <a class="salta" href="#contenuto">Vai al contenuto</a>
 <header class="testata"><div class="largo">
-  <a class="marchio" href="index.html"><img src="icone/icona-192.png" alt="" width="32" height="32"><span>Hich-Officina</span></a>
+  <a class="marchio" href="index.html"><img src="icone/icona-192.png" alt="" width="32" height="32"><span>CNC Toolbox</span></a>
   <nav aria-label="Principale"><ul>${NAV.map(([h, n]) => `<li><a href="${h}"${attiva === h ? ' aria-current="page"' : ''}>${n}</a></li>`).join('')}</ul></nav>
   <a class="pul corto" href="app.html">Apri l'app</a>
 </div></header>
@@ -44,7 +44,7 @@ ${base ? '<meta property="og:image" content="' + base + 'icone/icona-512.png">\n
 ${corpo}
 </main>
 <footer class="piede"><div class="largo">
-  <p><b>Hich-Officina</b> ${esc(versione)}${cfg.nome ? ' · ' + esc(cfg.nome) : ''}</p>
+  <p><b>CNC Toolbox</b> ${esc(versione)}${cfg.nome ? ' · ' + esc(cfg.nome) : ''}</p>
   <p class="piccolo">I valori di taglio e i programmi sono di partenza e indicativi: vanno sempre controllati e provati a vuoto prima di lavorare. I nomi dei controlli citati nell'app indicano solo la compatibilità e appartengono ai rispettivi proprietari.</p>
   <p class="piccolo"><a href="privacy.html">Privacy</a> · <a href="guida.html">Guida</a> · <a href="novita.html">Novità</a>${cfg.email ? ' · <a href="mailto:' + esc(cfg.email) + '">' + esc(cfg.email) + '</a>' : ''}${cfg.youtube ? ' · <a href="' + esc(cfg.youtube) + '" rel="noopener"><img src="icone/canale.png" alt="" width="22" height="22" style="vertical-align:middle;border-radius:5px"> Canale YouTube</a>' : ''}</p>
 </div></footer>
@@ -79,7 +79,7 @@ const DOMANDE = [
 
 function indexHtml() {
   const apk = cfg.apkUrl;
-  return pagina({ file: 'index.html', titolo: 'Hich-Officina', attiva: 'index.html',
+  return pagina({ file: 'index.html', titolo: 'CNC Toolbox', attiva: 'index.html',
     descrizione: 'Calcoli di taglio, programmi ISO, macro, simulazione e controllo degli errori per fresatori e tornitori. Sul telefono, anche senza rete.',
     corpo: `<script>if (matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches || navigator.standalone) location.replace('app.html' + location.hash);</script>
 <section class="eroe"><div class="largo eroe-griglia">
@@ -113,11 +113,11 @@ function indexHtml() {
   ${DOMANDE.map(([d, r]) => `<details class="dom"><summary>${esc(d)}</summary><p>${esc(r)}</p></details>`).join('\n  ')}
 </div></section>
 <section class="sezione"><div class="largo"><p class="avviso"><b>Da sapere:</b> i valori di taglio e i programmi sono di partenza e indicativi. La responsabilità di quello che si lavora è di chi usa il programma. Leggi anche la <a href="guida.html">guida</a> e l'<a href="privacy.html">informativa sulla privacy</a>.</p></div></section>
-<script>(function () { var a = document.getElementById('apk'); if (!a) return; var u = a.getAttribute('data-apk'); if (!u) { var h = location.hostname.split('.'), r = location.pathname.split('/')[1]; if (h.length >= 3 && r && h[1] === 'github') u = 'https://github.com/' + h[0] + '/' + r + '/releases/download/apk/Hich-Officina.apk'; } if (u) a.href = u; else a.hidden = true; })();</script>` });
+<script>(function () { var a = document.getElementById('apk'); if (!a) return; var u = a.getAttribute('data-apk'); if (!u) { var h = location.hostname.split('.'), r = location.pathname.split('/')[1]; if (h.length >= 3 && r && h[1] === 'github') u = 'https://github.com/' + h[0] + '/' + r + '/releases/download/apk/CNC-Toolbox.apk'; } if (u) a.href = u; else a.hidden = true; })();</script>` });
 }
 
 function guidaHtml() {
-  return pagina({ file: 'guida.html', titolo: 'Guida', attiva: 'guida.html', descrizione: 'Come si fa: ogni funzione di Hich-Officina in pochi passi, con un esempio.',
+  return pagina({ file: 'guida.html', titolo: 'Guida', attiva: 'guida.html', descrizione: 'Come si fa: ogni funzione di CNC Toolbox in pochi passi, con un esempio.',
     corpo: `<section class="sezione"><div class="largo stretto">
   <h1>Come si fa</h1>
   <p class="sotto">Ogni funzione in pochi passi, con un esempio. La stessa guida è nell'app, con il pulsante per stampare o salvare in PDF.</p>
@@ -134,7 +134,7 @@ function novitaHtml() {
     if (!m) return;
     voci.push({ v: m[1], t: m[2], punti: righe.slice(1).filter(r => /^- /.test(r)).map(r => r.slice(2)) });
   });
-  return pagina({ file: 'novita.html', titolo: 'Novità', attiva: 'novita.html', descrizione: 'Cronologia delle versioni di Hich-Officina.',
+  return pagina({ file: 'novita.html', titolo: 'Novità', attiva: 'novita.html', descrizione: 'Cronologia delle versioni di CNC Toolbox.',
     corpo: `<section class="sezione"><div class="largo stretto">
   <h1>Novità</h1>
   <p class="sotto">Cosa è cambiato in ogni versione, dalla più recente.</p>
@@ -146,10 +146,10 @@ function privacyHtml() {
   const nome = cfg.nome ? esc(cfg.nome) : '<mark>[NOME SVILUPPATORE: da compilare in sito.json]</mark>';
   const email = cfg.email ? '<a href="mailto:' + esc(cfg.email) + '">' + esc(cfg.email) + '</a>' : '<mark>[EMAIL DI CONTATTO: da compilare in sito.json]</mark>';
   const data = cfg.data ? esc(cfg.data) : '<mark>[DATA]</mark>';
-  return pagina({ file: 'privacy.html', titolo: 'Informativa sulla privacy', attiva: 'privacy.html', descrizione: 'I tuoi pezzi, programmi e foto restano sul tuo telefono. Quali dati tecnici usa Hich-Officina e perché.',
+  return pagina({ file: 'privacy.html', titolo: 'Informativa sulla privacy', attiva: 'privacy.html', descrizione: 'I tuoi pezzi, programmi e foto restano sul tuo telefono. Quali dati tecnici usa CNC Toolbox e perché.',
     corpo: `<section class="sezione"><div class="largo stretto">
 <h1>Informativa sulla privacy</h1>
-<p class="piccolo">App: Hich-Officina · Ultimo aggiornamento: ${data}</p>
+<p class="piccolo">App: CNC Toolbox · Ultimo aggiornamento: ${data}</p>
 <p class="riquadro"><b>In breve:</b> tutto quello che scrivi, fotografi o crei resta sul tuo telefono: l'autore dell'app non lo riceve. Non c'è un account e non c'è pubblicità. Nell'app Android il componente che legge il testo dalle foto invia al suo fornitore solo dati tecnici di diagnostica.</p>
 <h2>Chi siamo</h2>
 <p>L'app è pubblicata da <b>${nome}</b>. Contatto per qualsiasi domanda sulla privacy: <b>${email}</b>.</p>
@@ -158,17 +158,16 @@ function privacyHtml() {
 <li><b>Dati che inserisci:</b> misure, programmi, macro, pezzi, utensili, materiali, note e impostazioni. Sono salvati solo sul tuo telefono, nella memoria dell'app.</li>
 <li><b>Foto:</b> le foto di programmi, disegni e pezzi si scattano o si scelgono tu; sono lette e salvate sul telefono. Il riconoscimento del testo avviene sul telefono: le foto e il testo letto non vengono inviati.</li>
 <li><b>Dati tecnici (solo app Android):</b> Il componente che legge il testo, fornito da terzi, può inviare al suo fornitore dati tecnici di diagnostica (modello del telefono, versione di Android e dell'app, prestazioni, errori e un identificativo dell'installazione), cifrati. Non invia le foto né il testo letto.</li>
-<li><b>Acquisto di Hich-Officina Pro:</b> lo gestisce il negozio di app. L'app sa solo se l'acquisto c'è, non vede i dati di pagamento.</li>
 <li><b>Copie di sicurezza e file:</b> li crei tu e scegli tu dove mandarli (per esempio un servizio di archiviazione o la posta). L'app non li invia da sola. La password della macchina non viene inclusa nelle copie.</li>
 </ul>
 <h2>Uso della rete</h2>
-<p>L'app non contatta server dell'autore. Usa la rete solo quando lo chiedi tu: per inviare un programma alla macchina all'indirizzo che scrivi nelle impostazioni (invio FTP, non cifrato: usalo solo in una rete di cui ti fidi) e quando condividi un file con un'altra app. ${cfg.youtube ? 'I link ai video aprono YouTube fuori dall\'app: lì valgono le regole di quel servizio. ' : ''}Il componente di lettura del testo usa la rete per i dati tecnici descritti sopra e il negozio di app per l'acquisto. Non c'è pubblicità.</p>
+<p>L'app non contatta server dell'autore. Usa la rete solo quando lo chiedi tu: per inviare un programma alla macchina all'indirizzo che scrivi nelle impostazioni (invio FTP, non cifrato: usalo solo in una rete di cui ti fidi) e quando condividi un file con un'altra app. ${cfg.youtube ? 'I link ai video aprono YouTube fuori dall\'app: lì valgono le regole di quel servizio. ' : ''}Il componente di lettura del testo usa la rete per i dati tecnici descritti sopra. Non c'è pubblicità.</p>
 <h2>Autorizzazioni</h2>
 <ul>
-<li><b>Rete:</b> per l'invio alla macchina, l'acquisto e i dati tecnici descritti sopra.</li>
+<li><b>Rete:</b> per l'invio alla macchina e i dati tecnici descritti sopra.</li>
 <li><b>Vibrazione:</b> per i tasti e gli avvisi (si spegne nelle impostazioni).</li>
 <li><b>Fotocamera e foto:</b> si usano tramite il selettore di sistema, solo quando premi i pulsanti per aggiungere una foto.</li>
-<li><b>Salvataggio file:</b> i programmi esportati vanno nella cartella Download/Hich-Officina o dove scegli tu.</li>
+<li><b>Salvataggio file:</b> i programmi esportati vanno nella cartella Download/CNC Toolbox o dove scegli tu.</li>
 </ul>
 <h2>Condivisione con terzi</h2>
 <p>L'app non cede e non vende i tuoi dati. L'unico terzo che riceve qualcosa è il fornitore del componente di lettura del testo, con i dati tecnici descritti sopra.</p>

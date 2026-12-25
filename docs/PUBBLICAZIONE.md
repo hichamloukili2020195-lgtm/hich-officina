@@ -1,10 +1,10 @@
-# Pubblicare Hich-Officina su uno store di app (passi proposti, da non fare senza decidere)
+# Pubblicare CNC Toolbox su uno store di app (passi proposti, da non fare senza decidere)
 
 Oggi l'app si distribuisce come sito installabile e come APK. Per un negozio di app per Android servono questi passi.
 
 ## Prima di tutto: decisioni
 1. **Chi pubblica**: un account sviluppatore (a nome tuo o di una ditta; costo una tantum, e per le ditte serve verificare l'identità).
-2. **Nome e marchio**: "Hich-Officina" va controllato (non già usato) prima di pubblicare.
+2. **Nome e marchio**: "CNC Toolbox" va controllato (non già usato) prima di pubblicare.
 3. **Licenza e uso**: oggi il codice è riservato (nessuna licenza aperta). Decidi se l'app è gratuita, a pagamento o per clienti.
 4. **Chiave di firma**: usa una chiave tua, fuori dal repository (README, "Chiave di firma dai segreti"). Con lo store la chiave si affida al negozio: va conservata in un posto sicuro, perderla blocca gli aggiornamenti.
 
@@ -24,7 +24,7 @@ Oggi l'app si distribuisce come sito installabile e come APK. Per un negozio di 
 - Il riconoscimento del testo usa un componente di terzi: elencarlo nelle note.
 
 ## Passi con l'account confermato (Play Console)
-1. **Crea l'app**: Tutte le app, Crea app. Nome "Hich-Officina" (se è già preso, un nome in più dopo il trattino), italiano, App, Gratuita o A pagamento (il prezzo gratuito non si può cambiare in a pagamento: decidilo prima), categoria Strumenti.
+1. **Crea l'app**: Tutte le app, Crea app. Nome "CNC Toolbox" (se è già preso, un nome in più dopo il trattino), italiano, App, Gratuita o A pagamento (il prezzo gratuito non si può cambiare in a pagamento: decidilo prima), categoria Strumenti.
 2. **Contenuti dell'app** (menu Criteri e programmi): privacy (indirizzo di `privacy.html`, da compilare con nome, email e data in `sito.json`), annunci: no, accesso all'app: tutto accessibile senza account, pubblico: adulti, sicurezza dei dati (risposte in `docs/SCHEDA_STORE.md`), classificazione dei contenuti (questionario), app governativa: no.
 3. **Scheda**: testi da `docs/SCHEDA_STORE.md`; icona `icone/icona-512.png`; immagine di presentazione `docs/store/presentazione-1024x500.png`; schermate da telefono `docs/store/1-...8-*.png` (1080x1920); per l'inglese la cartella `docs/store/en`.
 4. **Chiave di caricamento e pacchetto AAB**: crea la chiave (fuori dal repository), mettila nei tre segreti di GitHub (`FIRMA_KEYSTORE_B64`, `FIRMA_PASSWORD`, `FIRMA_ALIAS`); alla prossima costruzione il lavoro automatico produce anche l'AAB (release `apk`). Alla prima pubblicazione attiva "Firma dell'app di Play": la chiave vera la custodisce il negozio, la tua serve solo per caricare.

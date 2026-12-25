@@ -200,7 +200,7 @@ Zyklus ohne Z
 Systemvariable #{} geschrieben: nicht simuliert
 Buchstabe {*} ohne Wert
 Wert nach {*} nicht verstanden: {*}
-Zyklus G{}: die Simulation der Drehzyklen gehört zu Hich-Officina Pro
+Zyklus G{}: die Simulation der Drehzyklen gehört zu CNC Toolbox Pro
 G71-Profil mit Einstichen: der Zyklus G71 (Typ I) räumt sie nicht aus und die Simulation lässt sie voll; zum Ausräumen das Schruppen in Schnitten nehmen
 G72 mit nicht ebenem Profil: die Simulation macht nur die Schnitte bis zur höchsten Fläche
 G73: vom Startpunkt (X{}) zum Profil sind es {} mm im Radius, die Verschiebung U ist aber {} mm: ist das Rohteil eine Stange, greift der erste Schnitt etwa {} mm tief ein. G73 ist für vorgeformte Rohteile (Guss, Schmiede); aus der Stange U etwa {} setzen oder mit G71 schruppen

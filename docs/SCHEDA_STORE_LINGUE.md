@@ -5,13 +5,13 @@ Testi da incollare nella Play Console, una lingua per volta. Non riviste da pers
 # Español (es-ES)
 
 ## Titolo
-Hich-Officina: cálculos CNC
+CNC Toolbox: CAD CAM & G-code
 
 ## Descrizione breve
 Datos de corte, programas ISO, simulación 3D y control de errores en el taller.
 
 ## Descrizione completa
-Hich-Officina es la herramienta de bolsillo para quien trabaja con fresadora y torno: de las revoluciones y avances al programa ISO, ya controlado y simulado.
+CNC Toolbox es la herramienta de bolsillo para quien trabaja con fresadora y torno: de las revoluciones y avances al programa ISO, ya controlado y simulado.
 
 DATOS DE CORTE EN UN MOMENTO
 - Revoluciones, avance, Vc, ap y ae nada más abrir la app: elige material, herramienta y diámetro.
@@ -56,13 +56,13 @@ Novedad: app en 12 idiomas, también en español. Aprende: 6 lecciones con ejerc
 # Français (fr-FR)
 
 ## Titolo
-Hich-Officina : calculs CNC
+CNC Toolbox: CAD CAM & G-code
 
 ## Descrizione breve
 Données de coupe, programmes ISO, simulation 3D et contrôle des erreurs.
 
 ## Descrizione completa
-Hich-Officina est l'outil de poche pour ceux qui travaillent en fraisage et en tournage : des vitesses et avances au programme ISO, déjà contrôlé et simulé.
+CNC Toolbox est l'outil de poche pour ceux qui travaillent en fraisage et en tournage : des vitesses et avances au programme ISO, déjà contrôlé et simulé.
 
 DONNÉES DE COUPE EN UN INSTANT
 - Vitesse de broche, avance, Vc, ap et ae dès l'ouverture : choisis la matière, l'outil et le diamètre.
@@ -107,13 +107,13 @@ Nouveau : app en 12 langues, dont le français. Apprendre : 6 leçons avec exerc
 # Deutsch (de-DE)
 
 ## Titolo
-Hich-Officina: CNC-Rechner
+CNC Toolbox: CAD CAM & G-code
 
 ## Descrizione breve
 Schnittdaten, ISO-Programme, 3D-Simulation und Fehlerprüfung für die Werkstatt.
 
 ## Descrizione completa
-Hich-Officina ist das Werkzeug für die Hosentasche für alle, die fräsen und drehen: von Drehzahl und Vorschub bis zum ISO-Programm, schon geprüft und simuliert.
+CNC Toolbox ist das Werkzeug für die Hosentasche für alle, die fräsen und drehen: von Drehzahl und Vorschub bis zum ISO-Programm, schon geprüft und simuliert.
 
 SCHNITTDATEN IM HANDUMDREHEN
 - Drehzahl, Vorschub, Vc, ap und ae direkt nach dem Öffnen: Werkstoff, Werkzeug und Durchmesser wählen.
@@ -158,13 +158,13 @@ Neu: App in 12 Sprachen, auch auf Deutsch. Lernen: 6 Lektionen mit Übungen. Str
 # Türkçe (tr-TR)
 
 ## Titolo
-Hich-Officina: CNC hesaplama
+CNC Toolbox: CAD CAM & G-code
 
 ## Descrizione breve
 Kesme verileri, ISO programları, 3D simülasyon ve atölyede hata kontrolü.
 
 ## Descrizione completa
-Hich-Officina, freze ve tornada çalışanlar için cep aracıdır: devir ve ilerlemeden, kontrol edilmiş ve simüle edilmiş ISO programına kadar.
+CNC Toolbox, freze ve tornada çalışanlar için cep aracıdır: devir ve ilerlemeden, kontrol edilmiş ve simüle edilmiş ISO programına kadar.
 
 KESME VERİLERİ BİR ANDA
 - Uygulamayı açar açmaz devir, ilerleme, Vc, ap ve ae: malzeme, takım ve çapı seç.
@@ -209,13 +209,13 @@ Yeni: uygulama 12 dilde, Türkçe de var. Öğren: alıştırmalı 6 ders. Daha 
 # Русский (ru-RU)
 
 ## Titolo
-Hich-Officina: расчёты ЧПУ
+CNC Toolbox: CAD CAM & G-code
 
 ## Descrizione breve
 Режимы резания, программы ISO, 3D-симуляция и проверка ошибок в цеху.
 
 ## Descrizione completa
-Hich-Officina — карманный инструмент для тех, кто работает на фрезерных и токарных станках: от оборотов и подачи до программы ISO, уже проверенной и показанной в симуляции.
+CNC Toolbox — карманный инструмент для тех, кто работает на фрезерных и токарных станках: от оборотов и подачи до программы ISO, уже проверенной и показанной в симуляции.
 
 РЕЖИМЫ РЕЗАНИЯ СРАЗУ
 - Обороты, подача, Vc, ap и ae сразу после запуска: выбери материал, инструмент и диаметр.
@@ -260,13 +260,13 @@ Hich-Officina — карманный инструмент для тех, кто 
 # العربية (ar)
 
 ## Titolo
-Hich-Officina: حسابات CNC
+CNC Toolbox: CAD CAM & G-code
 
 ## Descrizione breve
 بيانات القطع وبرامج ISO ومحاكاة ثلاثية الأبعاد وفحص الأخطاء في الورشة.
 
 ## Descrizione completa
-Hich-Officina أداة الجيب لمن يعمل على الفريزة والمخرطة: من الدورات والتغذية إلى برنامج ISO مفحوص ومُحاكى.
+CNC Toolbox أداة الجيب لمن يعمل على الفريزة والمخرطة: من الدورات والتغذية إلى برنامج ISO مفحوص ومُحاكى.
 
 بيانات القطع في لحظة
 - الدورات والتغذية و Vc و ap و ae فور فتح التطبيق: اختر المادة والأداة والقطر.
@@ -311,13 +311,13 @@ Hich-Officina أداة الجيب لمن يعمل على الفريزة والم
 # हिन्दी (hi-IN)
 
 ## Titolo
-Hich-Officina: CNC कैलकुलेटर
+CNC Toolbox: CAD CAM & G-code
 
 ## Descrizione breve
 कटिंग डेटा, ISO प्रोग्राम, 3D सिमुलेशन और वर्कशॉप में गलती की जाँच।
 
 ## Descrizione completa
-Hich-Officina मिलिंग और लेथ पर काम करने वालों का जेब का औज़ार है: RPM और फीड से लेकर जाँचे और सिमुलेट किए गए ISO प्रोग्राम तक।
+CNC Toolbox मिलिंग और लेथ पर काम करने वालों का जेब का औज़ार है: RPM और फीड से लेकर जाँचे और सिमुलेट किए गए ISO प्रोग्राम तक।
 
 कटिंग डेटा तुरंत
 - ऐप खोलते ही RPM, फीड, Vc, ap और ae: मटीरियल, टूल और व्यास चुनें।
@@ -362,13 +362,13 @@ ISO प्रोग्राम
 # 中文（简体） (zh-CN)
 
 ## Titolo
-Hich-Officina：CNC 计算
+CNC Toolbox: CAD CAM & G-code
 
 ## Descrizione breve
 切削参数、ISO 程序、3D 模拟和程序检查，车间随身工具。
 
 ## Descrizione completa
-Hich-Officina 是铣床和车床操作者的口袋工具：从转速、进给到已经检查和模拟过的 ISO 程序。
+CNC Toolbox 是铣床和车床操作者的口袋工具：从转速、进给到已经检查和模拟过的 ISO 程序。
 
 切削参数一看就有
 - 打开应用就能看到转速、进给、Vc、ap 和 ae：选择材料、刀具和直径。
@@ -413,13 +413,13 @@ ISO 程序
 # 日本語 (ja-JP)
 
 ## Titolo
-Hich-Officina：CNC計算
+CNC Toolbox: CAD CAM & G-code
 
 ## Descrizione breve
 切削条件、ISOプログラム、3Dシミュレーション、プログラムのエラーチェック。
 
 ## Descrizione completa
-Hich-Officina は、フライス盤と旋盤で働く人のためのポケットツールです。回転数と送りから、チェックとシミュレーション済みの ISO プログラムまで作れます。
+CNC Toolbox は、フライス盤と旋盤で働く人のためのポケットツールです。回転数と送りから、チェックとシミュレーション済みの ISO プログラムまで作れます。
 
 切削条件をすぐに
 - アプリを開くとすぐに回転数、送り、Vc、ap、ae：材料、工具、直径を選ぶだけ。
@@ -464,13 +464,13 @@ ISO プログラム
 # 한국어 (ko-KR)
 
 ## Titolo
-Hich-Officina: CNC 계산기
+CNC Toolbox: CAD CAM & G-code
 
 ## Descrizione breve
 절삭 조건, ISO 프로그램, 3D 시뮬레이션, 프로그램 오류 검사.
 
 ## Descrizione completa
-Hich-Officina는 밀링과 선반에서 일하는 사람을 위한 주머니 속 도구입니다. 회전수와 이송부터 검사와 시뮬레이션을 마친 ISO 프로그램까지 만들 수 있습니다.
+CNC Toolbox는 밀링과 선반에서 일하는 사람을 위한 주머니 속 도구입니다. 회전수와 이송부터 검사와 시뮬레이션을 마친 ISO 프로그램까지 만들 수 있습니다.
 
 절삭 조건을 바로
 - 앱을 열면 바로 회전수, 이송, Vc, ap, ae: 소재, 공구, 지름만 고르세요.

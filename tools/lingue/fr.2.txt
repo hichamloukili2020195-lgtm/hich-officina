@@ -7,7 +7,7 @@ Outils, macros et matériaux (aussi pour Hich-CAM)
 Utilisation, responsabilité et données
 Écris ce qui ne va pas : l'e-mail part avec la version et l'écran
 Exporter mes données
-Hich-Officina {}.{} · fonctionne aussi hors ligne. Les données restent sur ce téléphone. Les valeurs de coupe sont des valeurs de départ : vérifie toujours les programmes avant d'usiner.
+CNC Toolbox {}.{} · fonctionne aussi hors ligne. Les données restent sur ce téléphone. Les valeurs de coupe sont des valeurs de départ : vérifie toujours les programmes avant d'usiner.
 Simuler
 #51
 Modifier

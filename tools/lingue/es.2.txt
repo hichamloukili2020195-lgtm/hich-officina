@@ -7,7 +7,7 @@ Herramientas, macros y materiales (también para Hich-CAM)
 Uso, responsabilidad y datos
 Escribe qué falla: el correo sale con versión y pantalla
 Exportar mis datos
-Hich-Officina {}.{} · funciona también sin conexión. Los datos quedan en este teléfono. Los valores de corte son de partida: comprueba siempre los programas antes de trabajar.
+CNC Toolbox {}.{} · funciona también sin conexión. Los datos quedan en este teléfono. Los valores de corte son de partida: comprueba siempre los programas antes de trabajar.
 Simular
 #51
 Modificar

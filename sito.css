@@ -1,4 +1,4 @@
-/* Sito di Hich-Officina: scuro come l'app, chiaro se il telefono e chiaro */
+/* Sito di CNC Toolbox: scuro come l'app, chiaro se il telefono e chiaro */
 :root{--fondo:#0b1220;--pannello:#111a2c;--riga:#16213a;--bordo:#22314f;--testo:#e8eef8;--tenue:#9aa8c0;--accento:#1f7aff;--accento2:#4c96ff;--su-accento:#fff;--avviso:#f2b54a;color-scheme:dark}
 @media (prefers-color-scheme: light){:root{--fondo:#eef2f8;--pannello:#fff;--riga:#f3f6fb;--bordo:#d4dcea;--testo:#132033;--tenue:#516078;--accento:#1567e0;--accento2:#1f7aff;--avviso:#8a4f00;color-scheme:light}}
 *{box-sizing:border-box}

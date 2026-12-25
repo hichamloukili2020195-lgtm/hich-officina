@@ -805,7 +805,7 @@
   "{} macro aggiunte": "{} macros added",
   "{} macro aggiunte, {} rinumerate": "{} macros added, {} renumbered",
   "{*} · scartata: {*}": "{*} · rejected: {*}",
-  "Hich-Officina: come si fa": "Hich-Officina: how to",
+  "CNC Toolbox: come si fa": "CNC Toolbox: how to",
   "(nessuno)": "(none)",
   "Modifiche salvate": "Changes saved",
   "Dubbia, letto: {*}": "Doubtful, read: {*}",

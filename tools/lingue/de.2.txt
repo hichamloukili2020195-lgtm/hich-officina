@@ -7,7 +7,7 @@ Werkzeuge, Makros und Werkstoffe (auch für Hich-CAM)
 Nutzung, Haftung und Daten
 Schreib, was nicht geht: die E-Mail enthält Version und Bildschirm
 Meine Daten exportieren
-Hich-Officina {}.{} · funktioniert auch ohne Netz. Die Daten bleiben auf diesem Handy. Die Schnittwerte sind Startwerte: Programme vor der Arbeit immer prüfen.
+CNC Toolbox {}.{} · funktioniert auch ohne Netz. Die Daten bleiben auf diesem Handy. Die Schnittwerte sind Startwerte: Programme vor der Arbeit immer prüfen.
 Simulieren
 #51
 Ändern

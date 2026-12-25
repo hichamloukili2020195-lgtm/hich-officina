@@ -1,4 +1,4 @@
-/* Hich-Officina: blu acciaio su fondo notte, schermate a pila con testata e barra in basso. */
+/* CNC Toolbox: blu acciaio su fondo notte, schermate a pila con testata e barra in basso. */
 :root{
   --fondo:#070d1a; --pannello:#0f1b33; --riga:#13223f; --campo:#0a1429; --bordo:#1f3359;
   --testo:#e8eef8; --tenue:#9aaac6; --accento:#1f66f0; --accento2:#6aa8ff; --su-accento:#ffffff;
@@ -838,7 +838,7 @@ body.guanti .sim-barra .icona-pul{height:54px}
 .sim-barra .sim-riga-pul svg{width:22px;height:22px}
 .sim-barra .sim-riga-pul small{font-size:10px;line-height:1;font-weight:600;letter-spacing:.3px}
 
-/* ===== 2.58: Hich-Officina Pro ===== */
+/* ===== 2.58: CNC Toolbox Pro ===== */
 .pro-badge{position:absolute;top:8px;right:8px;font-size:10px;font-weight:800;letter-spacing:.6px;padding:2px 7px;border-radius:99px;background:linear-gradient(135deg,#ffb020,#ff8a1f);color:#2a1700}
 .pro-badge.in-riga{position:static;display:inline-block;margin-left:8px;vertical-align:middle}
 .pro-testa{margin:6px 0 12px;padding:18px 16px;border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--accento) 35%,var(--pannello)),var(--pannello));border:1px solid var(--bordo)}
