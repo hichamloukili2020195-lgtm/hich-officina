@@ -8,7 +8,8 @@ const senzaCommenti = t => t.replace(/\/\*[\s\S]*?\*\//g, '').split('\n').filter
 const JAVA = 'android/app/src/main/java/it/hich/officina/';
 [].concat(fs.readdirSync(R).filter(f => /\.(js|html|css|webmanifest)$/.test(f) && !/^(novita\.html|editor\.min\.js|three\.min\.js)$/.test(f)),
   fs.readdirSync(path.join(R, JAVA)).map(f => JAVA + f), ['android/app/src/main/AndroidManifest.xml', 'docs/SCHEDA_STORE.md', 'docs/SCHEDA_STORE_LINGUE.md', 'tools/negozio.js'])
-  .forEach(f => senzaCommenti(leggi(f)).split('\n').forEach(r => { if (VECCHIO.test(r)) errori.push('nome vecchio in ' + f + ': ' + r.trim().slice(0, 110)); }));
+  // (le note di rilascio della 2.82 dicono una volta il nome di prima)
+  .forEach(f => senzaCommenti(leggi(f)).split('\n').forEach(r => { if (VECCHIO.test(/^docs/.test(f) ? r.replace(/^(.{0,20}CNC Toolbox.{0,20})Hich-Officina/, '$1') : r)) errori.push('nome vecchio in ' + f + ': ' + r.trim().slice(0, 110)); }));
 const man = JSON.parse(leggi('manifest.webmanifest'));
 if (man.name !== NOME || man.short_name !== CORTO) errori.push('manifest: ' + man.name + ' / ' + man.short_name);
 if (!leggi('android/app/src/main/AndroidManifest.xml').includes('android:label="' + CORTO + '"')) errori.push('nome sotto l\'icona');

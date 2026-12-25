@@ -51,7 +51,7 @@ I tuoi pezzi e i tuoi programmi restano sul telefono. Nessun account, nessuna pu
 IMPORTANTE: i valori di taglio e i programmi sono indicativi. Controllali sempre e provali a vuoto prima di lavorare.
 
 ## Novità della versione (massimo 500 caratteri)
-Novità: app in 12 lingue (italiano, inglese, spagnolo, francese, tedesco, turco, russo, arabo, hindi, cinese, giapponese, coreano). Impara: 6 lezioni con esercizi. Controllo dei programmi più severo: G43, G90 e G40 dimenticati, punto decimale mancante, passo del maschio sbagliato. Simulazione più completa: G52, G68, G16, smussi e raccordi. Controlla sempre il programma prima di lavorare.
+Nome nuovo: CNC Toolbox (prima Hich-Officina). Stessa app, i tuoi dati restano. Novità: app in 12 lingue (italiano, inglese, spagnolo, francese, tedesco, turco, russo, arabo, hindi, cinese, giapponese, coreano). Impara: 6 lezioni con esercizi. Controllo dei programmi più severo: G43, G90 e G40 dimenticati, punto decimale mancante, passo del maschio sbagliato. Simulazione più completa: G52, G68, G16, smussi e raccordi. Controlla sempre il programma prima di lavorare.
 
 # ENGLISH (en-US)
 
@@ -102,7 +102,7 @@ Your parts and programs stay on your phone. No account, no ads.
 IMPORTANT: cutting values and programs are indicative. Always check them and dry run before machining.
 
 ## Release notes
-New: app in 12 languages (Italian, English, Spanish, French, German, Turkish, Russian, Arabic, Hindi, Chinese, Japanese, Korean). Learn: 6 lessons with exercises. Stricter program check: missing G43, G90 and G40, missing decimal points, wrong tapping pitch. More complete simulation: G52, G68, G16, chamfers and radii. Always check the program before machining.
+New name: CNC Toolbox (was Hich-Officina). Same app, your data stays. New: app in 12 languages (Italian, English, Spanish, French, German, Turkish, Russian, Arabic, Hindi, Chinese, Japanese, Korean). Learn: 6 lessons with exercises. Stricter program check: missing G43, G90 and G40, missing decimal points, wrong tapping pitch. More complete simulation: G52, G68, G16, chamfers and radii. Always check the program before machining.
 
 Le altre 10 lingue: `docs/SCHEDA_STORE_LINGUE.md`.
 

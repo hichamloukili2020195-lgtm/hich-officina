@@ -51,7 +51,7 @@ Tus piezas y tus programas se quedan en el teléfono. Sin cuenta y sin publicida
 IMPORTANTE: los valores de corte y los programas son orientativos. Contrólalos siempre y pruébalos en vacío antes de mecanizar.
 
 ## Novità della versione
-Novedad: app en 12 idiomas, también en español. Aprende: 6 lecciones con ejercicios. Control de programas más estricto: G43, G90 y G40 olvidados, punto decimal que falta, paso del macho equivocado. Simulación más completa: G52, G68, G16, chaflanes y radios. Controla siempre el programa antes de mecanizar.
+Nuevo nombre: CNC Toolbox (antes Hich-Officina). La misma app, tus datos se conservan. Novedad: app en 12 idiomas, también en español. Aprende: 6 lecciones con ejercicios. Control de programas más estricto: G43, G90 y G40 olvidados, punto decimal que falta, paso del macho equivocado. Simulación más completa: G52, G68, G16, chaflanes y radios. Controla siempre el programa antes de mecanizar.
 
 # Français (fr-FR)
 
@@ -102,7 +102,7 @@ Tes pièces et tes programmes restent sur le téléphone. Pas de compte, pas de 
 IMPORTANT : les valeurs de coupe et les programmes sont indicatifs. Contrôle-les toujours et fais un essai à vide avant d'usiner.
 
 ## Novità della versione
-Nouveau : app en 12 langues, dont le français. Apprendre : 6 leçons avec exercices. Contrôle des programmes plus strict : G43, G90 et G40 oubliés, point décimal manquant, mauvais pas de taraudage. Simulation plus complète : G52, G68, G16, chanfreins et rayons. Contrôle toujours le programme avant d'usiner.
+Nouveau nom : CNC Toolbox (avant Hich-Officina). Même app, tes données restent. Nouveau : app en 12 langues, dont le français. Apprendre : 6 leçons avec exercices. Contrôle des programmes plus strict : G43, G90 et G40 oubliés, point décimal manquant, mauvais pas de taraudage. Simulation plus complète : G52, G68, G16, chanfreins et rayons. Contrôle toujours le programme avant d'usiner.
 
 # Deutsch (de-DE)
 
@@ -153,7 +153,7 @@ Deine Teile und Programme bleiben auf dem Handy. Kein Konto, keine Werbung.
 WICHTIG: Schnittwerte und Programme sind Richtwerte. Immer prüfen und vor der Bearbeitung einen Trockenlauf machen.
 
 ## Novità della versione
-Neu: App in 12 Sprachen, auch auf Deutsch. Lernen: 6 Lektionen mit Übungen. Strengere Programmprüfung: vergessenes G43, G90 und G40, fehlender Dezimalpunkt, falsche Gewindesteigung. Vollständigere Simulation: G52, G68, G16, Fasen und Radien. Programm vor der Bearbeitung immer prüfen.
+Neuer Name: CNC Toolbox (früher Hich-Officina). Gleiche App, deine Daten bleiben. Neu: App in 12 Sprachen, auch auf Deutsch. Lernen: 6 Lektionen mit Übungen. Strengere Programmprüfung: vergessenes G43, G90 und G40, fehlender Dezimalpunkt, falsche Gewindesteigung. Vollständigere Simulation: G52, G68, G16, Fasen und Radien. Programm vor der Bearbeitung immer prüfen.
 
 # Türkçe (tr-TR)
 
@@ -204,7 +204,7 @@ Parçaların ve programların telefonda kalır. Hesap yok, reklam yok.
 ÖNEMLİ: kesme değerleri ve programlar yol gösterme amaçlıdır. İşlemeden önce her zaman kontrol et ve boşta dene.
 
 ## Novità della versione
-Yeni: uygulama 12 dilde, Türkçe de var. Öğren: alıştırmalı 6 ders. Daha sıkı program kontrolü: unutulan G43, G90 ve G40, eksik ondalık nokta, yanlış kılavuz hatvesi. Daha eksiksiz simülasyon: G52, G68, G16, pahlar ve radyüsler. İşlemeden önce programı her zaman kontrol et.
+Yeni ad: CNC Toolbox (eski adı Hich-Officina). Aynı uygulama, verilerin kalır. Yeni: uygulama 12 dilde, Türkçe de var. Öğren: alıştırmalı 6 ders. Daha sıkı program kontrolü: unutulan G43, G90 ve G40, eksik ondalık nokta, yanlış kılavuz hatvesi. Daha eksiksiz simülasyon: G52, G68, G16, pahlar ve radyüsler. İşlemeden önce programı her zaman kontrol et.
 
 # Русский (ru-RU)
 
@@ -255,7 +255,7 @@ CNC Toolbox — карманный инструмент для тех, кто р
 ВАЖНО: режимы резания и программы ориентировочные. Всегда проверяй их и делай пробный прогон без резания.
 
 ## Novità della versione
-Новое: приложение на 12 языках, в том числе на русском. Обучение: 6 уроков с упражнениями. Более строгая проверка программ: забытые G43, G90 и G40, пропущенная десятичная точка, неверный шаг метчика. Полнее симуляция: G52, G68, G16, фаски и скругления. Всегда проверяй программу перед обработкой.
+Новое имя: CNC Toolbox (раньше Hich-Officina). То же приложение, данные сохраняются. Новое: приложение на 12 языках, в том числе на русском. Обучение: 6 уроков с упражнениями. Более строгая проверка программ: забытые G43, G90 и G40, пропущенная десятичная точка, неверный шаг метчика. Полнее симуляция: G52, G68, G16, фаски и скругления. Всегда проверяй программу перед обработкой.
 
 # العربية (ar)
 
@@ -306,7 +306,7 @@ CNC Toolbox أداة الجيب لمن يعمل على الفريزة والمخ
 مهم: قيم القطع والبرامج إرشادية. افحصها دائمًا وجرّبها بدون قطع قبل التشغيل.
 
 ## Novità della versione
-جديد: التطبيق بـ 12 لغة، منها العربية. تعلّم: 6 دروس مع تمارين. فحص أدق للبرامج: نسيان G43 و G90 و G40، نقطة عشرية ناقصة، خطوة قلوظة خاطئة. محاكاة أكمل: G52 و G68 و G16 والشطف والتدوير. افحص البرنامج دائمًا قبل التشغيل.
+اسم جديد: CNC Toolbox (سابقا Hich-Officina). التطبيق نفسه وبياناتك تبقى. جديد: التطبيق بـ 12 لغة، منها العربية. تعلّم: 6 دروس مع تمارين. فحص أدق للبرامج: نسيان G43 و G90 و G40، نقطة عشرية ناقصة، خطوة قلوظة خاطئة. محاكاة أكمل: G52 و G68 و G16 والشطف والتدوير. افحص البرنامج دائمًا قبل التشغيل.
 
 # हिन्दी (hi-IN)
 
@@ -357,7 +357,7 @@ ISO प्रोग्राम
 ज़रूरी: कटिंग मान और प्रोग्राम सिर्फ मार्गदर्शन के लिए हैं। काम से पहले हमेशा जाँचें और ड्राई रन करें।
 
 ## Novità della versione
-नया: ऐप 12 भाषाओं में, हिन्दी भी। सीखें: अभ्यास के साथ 6 पाठ। प्रोग्राम की सख्त जाँच: भूले हुए G43, G90 और G40, छूटा हुआ दशमलव पॉइंट, गलत टैप पिच। ज़्यादा पूरा सिमुलेशन: G52, G68, G16, चैम्फर और रेडियस। काम से पहले हमेशा प्रोग्राम जाँचें।
+नया नाम: CNC Toolbox (पहले Hich-Officina)। वही ऐप, आपका डेटा बना रहता है। नया: ऐप 12 भाषाओं में, हिन्दी भी। सीखें: अभ्यास के साथ 6 पाठ। प्रोग्राम की सख्त जाँच: भूले हुए G43, G90 और G40, छूटा हुआ दशमलव पॉइंट, गलत टैप पिच। ज़्यादा पूरा सिमुलेशन: G52, G68, G16, चैम्फर और रेडियस। काम से पहले हमेशा प्रोग्राम जाँचें।
 
 # 中文（简体） (zh-CN)
 
@@ -408,7 +408,7 @@ ISO 程序
 重要：切削参数和程序仅供参考。加工前务必检查并空运行。
 
 ## Novità della versione
-新功能：应用支持 12 种语言，包括中文。学习：6 节课程和练习。程序检查更严格：忘记 G43、G90 和 G40、漏掉小数点、攻丝螺距错误。模拟更完整：G52、G68、G16、倒角和圆角。加工前务必检查程序。
+新名称：CNC Toolbox（原名 Hich-Officina）。同一个应用，数据保留。新功能：应用支持 12 种语言，包括中文。学习：6 节课程和练习。程序检查更严格：忘记 G43、G90 和 G40、漏掉小数点、攻丝螺距错误。模拟更完整：G52、G68、G16、倒角和圆角。加工前务必检查程序。
 
 # 日本語 (ja-JP)
 
@@ -459,7 +459,7 @@ ISO プログラム
 重要：切削条件とプログラムは目安です。加工前に必ず確認し、空運転をしてください。
 
 ## Novità della versione
-新機能：日本語を含む 12 言語に対応。学ぶ：練習問題付きのレッスン 6 本。プログラムチェックを強化：G43、G90、G40 の忘れ、小数点の抜け、タップのピッチ違い。シミュレーションも充実：G52、G68、G16、面取りと丸み。加工前に必ずプログラムを確認してください。
+新しい名前：CNC Toolbox（旧 Hich-Officina）。同じアプリで、データはそのまま残ります。新機能：日本語を含む 12 言語に対応。学ぶ：練習問題付きのレッスン 6 本。プログラムチェックを強化：G43、G90、G40 の忘れ、小数点の抜け、タップのピッチ違い。シミュレーションも充実：G52、G68、G16、面取りと丸み。加工前に必ずプログラムを確認してください。
 
 # 한국어 (ko-KR)
 
@@ -510,4 +510,4 @@ ISO 프로그램
 중요: 절삭 조건과 프로그램은 참고용입니다. 가공 전에 항상 확인하고 공운전을 하세요.
 
 ## Novità della versione
-새 기능: 한국어를 포함한 12개 언어 지원. 배우기: 연습 문제가 있는 수업 6개. 더 엄격한 프로그램 검사: 빠뜨린 G43, G90, G40, 빠진 소수점, 잘못된 탭 피치. 더 완전한 시뮬레이션: G52, G68, G16, 모따기와 라운드. 가공 전에 항상 프로그램을 확인하세요.
+새 이름: CNC Toolbox(이전 이름 Hich-Officina). 같은 앱이며 데이터는 그대로 유지됩니다. 새 기능: 한국어를 포함한 12개 언어 지원. 배우기: 연습 문제가 있는 수업 6개. 더 엄격한 프로그램 검사: 빠뜨린 G43, G90, G40, 빠진 소수점, 잘못된 탭 피치. 더 완전한 시뮬레이션: G52, G68, G16, 모따기와 라운드. 가공 전에 항상 프로그램을 확인하세요.
