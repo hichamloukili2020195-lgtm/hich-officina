@@ -110,7 +110,7 @@ Le altre 10 lingue: `docs/SCHEDA_STORE_LINGUE.md`.
 
 ## Categoria e contatti
 - Categoria: Strumenti (oppure Produttività).
-- Sviluppatore: Hich Tools. App gratuita, senza acquisti.
+- Sviluppatore: Hich Digital. App gratuita, senza acquisti.
 - Indirizzo web: [indirizzo della pagina principale del sito]
 - Email di contatto pubblica: quella di `sito.json`.
 - Informativa sulla privacy: [indirizzo di privacy.html del sito]

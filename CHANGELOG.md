@@ -7,6 +7,7 @@ CNC Toolbox (fino alla 2.81 "Hich-Officina"): una voce per versione, la piu rece
 - Le copie di sicurezza fatte con il nome vecchio si aprono come prima.
 - I file nuovi vanno in Download/CNC Toolbox; quelli già salvati restano nella cartella Hich-Officina.
 - L'app è gratuita: tolto dall'app Android il sistema di pagamento, che non era usato.
+- Sito e informativa sulla privacy: lo sviluppatore è **Hich Digital**, come sul Play Store.
 - Non provato: telefono vero.
 
 ## 2.81.1 - Traduzioni a posto
