@@ -29,15 +29,24 @@
     return comp[lingua];
   };
 
+  // Quello che scrive l'utente (nomi di pezzi, clienti, utensili, macro, materiali suoi...) resta com'e in ogni lingua: viaggia fra due segni invisibili
+  // e in qualunque frase si trovi la traduzione lo tratta come un pezzo chiuso, poi toglie i segni. In italiano non si aggiunge niente.
+  const SEGNO = '\u2063', POSTO = '\u2064';
+  const scritto = s => (L.corrente === 'it' || s === undefined || s === null || s === '' ? s : SEGNO + String(s).split(SEGNO).join('') + SEGNO);
+
   /** Il testo tradotto (o lo stesso testo se non c'e traduzione). Tiene gli spazi ai bordi. */
   function t(s, lingua) {
     lingua = lingua || L.corrente;
+    if (typeof s === 'string' && s.indexOf(SEGNO) >= 0) {
+      const suoi = [], x = t(s.replace(/\u2063([^\u2063]*)\u2063/g, (m, n) => POSTO + (suoi.push(n) - 1) + POSTO).split(SEGNO).join(''), lingua);
+      return x.replace(/\u2064(\d+)\u2064/g, (m, i) => suoi[i]);
+    }
     if (typeof s !== 'string' || lingua === 'it' || !s) return s;
     const c = comp[lingua] || compila(lingua);
     const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(s), core = m[2];
     if (!core || !/[A-Za-zÀ-ÿ]{2}/.test(core)) return s;
     const r = trR(core, c, 0);
-    if (r === null) { if (L.mancanti) L.mancanti.add(core); return s; }
+    if (r === null) { if (L.mancanti) L.mancanti.add(core.replace(/\u2064\d+\u2064/g, '{*}')); return s; }
     return m[1] + r + m[3];
   }
   /** Nella lingua scelta; quello che manca, in inglese (L.inglesi, solo per le prove: quali testi). */
@@ -177,7 +186,7 @@
   let chiavi = [];
   L.chiavi = k => { chiavi = k; };
   L.registraLista = (lingua, v) => { const d = {}; v.forEach((x, i) => { if (x && chiavi[i]) d[chiavi[i]] = x; }); L.registra(lingua, d); };
-  L.t = t; L.tx = tx; L.html = html; L.imposta = imposta; L.locale = () => LOCALE[L.corrente] || 'it-IT';
+  L.t = t; L.tx = tx; L.html = html; L.scritto = scritto; L.imposta = imposta; L.locale = () => LOCALE[L.corrente] || 'it-IT';
   /** Registra un dizionario (chiamato da lingua_xx.js). */
   L.registra = (lingua, d) => { L.dizionari[lingua] = Object.assign(L.dizionari[lingua] || {}, d); delete comp[lingua]; };
   L.compila = compila;

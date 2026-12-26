@@ -133,7 +133,7 @@ textarea.codice-in{font-family:var(--mono);font-size:13.5px;min-height:180px;res
 .risultati{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--bordo);border:1px solid var(--bordo);border-radius:14px;overflow:hidden;margin-top:10px}
 .ris{background:var(--riga);padding:11px 12px;min-width:0}
 .ris small{color:var(--tenue);font-size:12.5px;display:block;overflow-wrap:break-word;hyphens:auto}
-.ris b{font-size:21px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ris b{font-size:21px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;hyphens:auto}
 .ris i{font-style:normal;color:var(--tenue);font-size:12.5px;margin-left:4px}
 .risultati .ris:last-child:nth-child(odd){grid-column:1/-1}
 .info{display:flex;gap:10px;align-items:flex-start;background:var(--riga);border:1px solid var(--bordo);border-radius:12px;padding:12px;margin-top:10px;font-size:13.5px;color:var(--tenue)}
@@ -247,7 +247,7 @@ canvas.disegno-tela{height:330px;touch-action:none}
 .barra-vista{display:flex;align-items:center;gap:6px;margin:-6px 0 8px}
 .barra-vista .icona-pul{background:var(--riga);border:1px solid var(--bordo)}
 .barra-vista .lettura{margin-left:auto;font:600 13px var(--mono);color:var(--tenue)}
-.tipi-linea{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:10px 0 4px}
+.tipi-linea{display:grid;grid-template-columns:repeat(5,minmax(min-content,1fr));gap:6px;margin:10px 0 4px}
 .tipo-linea{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--riga);border:1px solid var(--bordo);border-radius:12px;padding:10px 2px;cursor:pointer;color:var(--testo);font-size:12px}
 .tipo-linea svg{width:26px;height:26px}
 .tipo-linea.attiva{background:var(--accento);border-color:var(--accento);color:var(--su-accento)}
@@ -1098,3 +1098,7 @@ html[dir="rtl"] .conto-riga code,html[dir="rtl"] .conto-num{text-align:left}
 .imp-riga small{color:var(--tenue);min-width:18px}.imp-riga code,.imp-scelta code,.imp-giusta code{font-family:ui-monospace,monospace;font-size:14px;direction:ltr;unicode-bidi:isolate}
 .imp-scelta.si,.imp-riga.si{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}.imp-scelta.no,.imp-riga.no{border-color:var(--errore);box-shadow:inset 0 0 0 1px var(--errore)}
 .imp-esito:not(:empty){margin-top:10px}.imp-esito p{margin:8px 0 0}.imp-giusta code{display:block}.imp-aiuto{margin-top:10px}
+
+/* ===== 2.82.2: niente parole tagliate a meta sui telefoni stretti (i titoli tedeschi sono i piu lunghi) ===== */
+@media (max-width:375px){:lang(de) header h1{font-size:15.5px}}
+@media (max-width:345px){:lang(de) body.guanti header h1{font-size:16.5px}.tessera b{font-size:13.5px}}

@@ -4871,5 +4871,8 @@ Lingua.registraLista('es', [
 "G76, G87 y G88 de la fresadora simulados como agujeros simples, ciclos de taladrado del torno excepto G83, escala G51; palpado G31 solo simulado",
 "G0-G3, G17-G19, G28, G40-G43, G52, G54, G65, G68, G16, G73, G80-G89 con repeticiones, chaflanes y radios ,C ,R, G32/G33, G50, G70-G76, G90, G92, G94 (torno), M3-M9, M30, macros con variables",
 "{} error y {} avisos",
-"{*} = {} rpm"
+"{*} = {} rpm",
+"Dibujo: {*}",
+"Elementos",
+"capas ocultas"
 ]);

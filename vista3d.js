@@ -103,6 +103,8 @@
       cam.position.set(o.t.x + o.r * Math.sin(o.ph) * Math.cos(o.th), o.t.y + o.r * Math.sin(o.ph) * Math.sin(o.th), o.t.z + o.r * Math.cos(o.ph));
       cam.lookAt(o.t); renderer.render(scena, cam);
     };
+    // il telefono toglie la scheda grafica alle app in sottofondo: quando la rida si ridisegna, senno la vista resta vuota fino al primo tocco
+    canvas.addEventListener('webglcontextrestored', disegna);
     // dita: uno gira, due ingrandiscono e spostano
     const dita = new Map(); let prec = null;
     const stato2 = () => { const p = [...dita.values()]; return p.length === 2 ? { d: Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y), x: (p[0].x + p[1].x) / 2, y: (p[0].y + p[1].y) / 2 } : null; };

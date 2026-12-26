@@ -24,6 +24,19 @@ const server = http.createServer((q, r) => {
     pg.on('console', m => { if (m.type() === 'error') errori.push('console: ' + m.text()); });
     return pg;
   };
+  // 2.82.2: parole tagliate a meta senza trattino, in ogni schermata a 360 px. I telefoni non sanno dividere le parole in italiano, turco, russo e arabo: li la regola "hyphens" non conta
+  const spezzate = (q, schermi) => q.setViewportSize({ width: 360, height: 740 }).then(() => q.evaluate(async schermi => {
+    const st = document.createElement('style'), out = new Set(); if (/^(it|tr|ru|ar)$/.test(Lingua.corrente)) st.textContent = '*{hyphens:manual !important}'; document.head.appendChild(st);
+    for (const s of schermi) {
+      location.hash = s; await new Promise(r => setTimeout(r, 70)); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));   // il titolo si rimpicciolisce al fotogramma dopo
+      const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
+      while ((n = w.nextNode())) {
+        const e = n.parentElement; if (!n.data.trim() || e.closest('svg,script,style,pre,textarea,select,code') || !e.checkVisibility() || getComputedStyle(e).hyphens === 'auto') continue;
+        for (const m of n.data.matchAll(/[\p{L}\p{M}]{4,}/gu)) { const g = document.createRange(); g.setStart(n, m.index); g.setEnd(n, m.index + m[0].length); if (new Set([...g.getClientRects()].filter(x => x.width > 0.5).map(x => Math.round(x.top / 4))).size > 1) out.add(s + ': ' + m[0]); }
+      }
+    }
+    st.remove(); return [...out];
+  }, schermi));
   // 1) telefono in inglese, lingua "automatica": la pagina nasce in inglese
   let pg = await nuova('en-US');
   await pg.goto(url); await pg.waitForTimeout(400);
@@ -117,6 +130,7 @@ const server = http.createServer((q, r) => {
   await pg.goto(url); await pg.waitForTimeout(400);
   ok(await pg.evaluate(() => Lingua.corrente === 'it'), 'telefono italiano: deve restare italiano');
   ok((await pg.$$eval('#barra button', x => x.map(e => e.textContent.trim()))).join() === 'Home,Disegna,Controlla,Calcoli,Archivio', 'barra italiana');
+  { const s = await spezzate(pg, schermi); ok(!s.length, 'it, parole spezzate: ' + s.join(' | ')); }
   await pg.context().close();
   // 4) telefono in una lingua che non c'e: inglese
   pg = await nuova('sv-SE');
@@ -147,6 +161,15 @@ const server = http.createServer((q, r) => {
         esce.push(...await q.evaluate(s => [...document.querySelectorAll('#schermo button')].filter(e => { const b = e.getBoundingClientRect(); if (!b.width || getComputedStyle(e).overflowX === 'auto') return false; const g = document.createRange(); g.selectNodeContents(e); return [...g.getClientRects()].some(a => a.width && (a.right > b.right + 1.5 || a.left < b.left - 1.5)); }).map(e => s + ': ' + e.textContent.trim().slice(0, 30)), s));
       }
       ok(!esce.length, l + ', parole fuori dal pulsante: ' + esce.join(' | ')); await q.setViewportSize(largo); }
+    if (!/zh|ja|ko/.test(l)) { const largo = q.viewportSize(), s = await spezzate(q, schermi); ok(!s.length, l + ', parole spezzate: ' + s.join(' | ')); await q.setViewportSize(largo); }
+    // 2.82.2: il PDF del disegno: cartiglio nella lingua scelta (in inglese dove le lettere non sono latine), mai "?" al posto delle lettere
+    { const pdf = await q.evaluate(async () => {
+        const at = ms => new Promise(r => setTimeout(r, ms)), prima = App.mem.cad; App.mem.cad = { fz: 20, mat: '8', entita: [{ id: 1, tipo: 'rett', x0: 0, y0: 0, x1: 80, y1: 50, r: 0, lav: [{ op: 'contorno', prof: 5, lato: 'esterno' }] }, { id: 2, tipo: 'cerchio', cx: 20, cy: 20, r: 5, layer: 'QUOTE', lav: [] }], nascosti: ['QUOTE'] };
+        location.hash = 'home'; await at(40); location.hash = 'cad'; await at(90); const vero = App.condividiFile; let t = ''; App.condividiFile = (n, x) => { t = x; }; document.querySelector('#cad-condividi').click(); await at(40); document.querySelector('#cad-cond-pdf').click(); await at(60); App.condividiFile = vero; App.mem.cad = prima;
+        return [...String(t).matchAll(/ Td \(((?:[^()\\]|\\[\s\S])*)\) Tj/g)].map(m => m[1].replace(/\\(\d{3})/g, (_, o) => String.fromCharCode(parseInt(o, 8))).replace(/\\(.)/g, '$1')).filter(x => /[A-Za-z?]{3}/.test(x));
+      }), testo = pdf.join(' | ');
+      ok(pdf.length >= 5 && !testo.includes('?'), l + ', PDF del disegno: lettere perse: ' + testo); ok(!/Disegno|Materiale|Spessore|Elementi|nascost|Scala|quote in/.test(testo) && testo.includes('QUOTE'), l + ', PDF del disegno in italiano: ' + testo);
+      if (process.env.LINGUA_PDF) console.log(l, testo); }
     // 2.76.0: ogni calcolatore, con "Come si calcola" aperto: niente testo tagliato nelle caselle dei risultati e nelle formule
     { const largo = q.viewportSize(); await q.setViewportSize({ width: 340, height: 700 });
       const tagli = await q.evaluate(async () => {

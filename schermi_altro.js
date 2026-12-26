@@ -57,8 +57,8 @@
         const riga = el('div', { style: 'display:flex;gap:6px;align-items:center' }, [
           el('button', { class: 'elem', style: 'flex:1;min-width:0', onclick: () => { A.param.listato = { righe: p.righe, nome: p.nome, tipo: p.tipo, idSalvato: p.id, iso: p.iso || null, ling: p.ling || 'iso', modificato: !p.iso && p.ling && p.ling !== 'iso' }; A.vai('listato'); } }, [
             el('span', { class: 'ic', testo: p.tipo === 'tornio' ? 'T' : 'F' }),
-            el('span', { class: 't' }, [el('b', { testo: p.titolo || p.nome }), el('small', { testo: p.nome + ' · ' + p.data + ' · ' + p.righe.length + ' righe' })])]),
-          el('button', { class: 'icona-pul', 'aria-label': 'Elimina ' + (p.titolo || p.nome), html: A.icona('cestino'), onclick: e => {
+            el('span', { class: 't' }, [el('b', { testo: A.scritto(p.titolo || p.nome) }), el('small', { testo: A.scritto(p.nome) + ' · ' + p.data + ' · ' + p.righe.length + ' righe' })])]),
+          el('button', { class: 'icona-pul', 'aria-label': 'Elimina ' + A.scritto(p.titolo || p.nome), html: A.icona('cestino'), onclick: e => {
             const b = e.currentTarget;
             if (b.dataset.conf) { A.eliminaVoce('salvati', p, 'Programma eliminato'); A.ridisegna(); }
             else { b.dataset.conf = '1'; b.style.color = 'var(--errore)'; A.avviso('Premi ancora per eliminare'); }
@@ -246,17 +246,17 @@
       m.appendChild(el('p', { class: 'leggenda', style: 'margin:6px 2px 0', testo: 'Velocità di taglio in m/min. Tocca un materiale per vedere e cambiare tutti i valori.' }));
       L.forEach((x, i) => (gruppi[x.g] = gruppi[x.g] || []).push([x, i]));
       for (const g in gruppi) {
-        m.appendChild(el('div', { class: 'sez', testo: g }));
+        m.appendChild(el('div', { class: 'sez', testo: A.scrittoMat({ g }, 'g') }));
         const lista = el('div', { class: 'elenco' });
         gruppi[g].forEach(([x, i]) => lista.appendChild(el('button', { class: 'elem', onclick: () => { A.param.materiale = i; A.vai('materiale'); } }, [
-          el('span', { class: 't' }, [el('b', { testo: x.n }), el('small', { testo: 'Fresa ' + x.vc + ' · Punta ' + x.dvc + ' · Maschio ' + x.tvc + ' · Tornio ' + (x.lvc || '—') })]),
+          el('span', { class: 't' }, [el('b', { testo: A.scrittoMat(x) }), el('small', { testo: 'Fresa ' + x.vc + ' · Punta ' + x.dvc + ' · Maschio ' + x.tvc + ' · Tornio ' + (x.lvc || '—') })]),
           el('span', { class: 'fine', html: A.icona('modifica') })])));
         m.appendChild(lista);
       }
       m.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul', html: A.icona('salva') + 'Importa la mia tabella materiali', onclick: () => A.vai('materialiImporta') })]));
       m.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul sec', html: A.icona('materiale') + 'Aggiungi materiale', onclick: () => {
         const nuovi = JSON.parse(JSON.stringify(A.materiali()));
-        nuovi.push(Object.assign({}, nuovi[3] || nuovi[0], { n: 'Nuovo materiale', g: 'Miei materiali', note: '' }));
+        nuovi.push(Object.assign({}, nuovi[3] || nuovi[0], { n: A.trad('Nuovo materiale'), g: A.trad('Miei materiali'), note: '' }));
         A.mem.materiali = nuovi; A.salva(); A.param.materiale = nuovi.length - 1; A.vai('materiale');
       } })]));
       if (Array.isArray(A.mem.materiali)) m.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul peric', testo: 'Rimetti i materiali di serie', onclick: e => {
@@ -284,8 +284,8 @@
         const r = O.leggiMateriali(v.testo);
         if (r.errore) { esito.appendChild(el('p', { class: 'errore', testo: r.errore })); return; }
         letti = r.materiali;
-        esito.appendChild(A.info('<b>' + letti.length + ' materiali</b>: ' + letti.map(x => A.esc(x.n)).join(', ') + '.'));
-        const ese = letti.slice(0, 6).map(x => '<tr><td>' + A.esc(x.n) + '</td><td>' + x.vc + '</td><td>' + x.dvc + '</td><td>' + (x.ivc || '—') + '</td><td>' + x.tvc + '</td></tr>').join('');
+        esito.appendChild(A.info('<b>' + letti.length + ' materiali</b>: ' + letti.map(x => A.esc(A.scrittoMat(x))).join(', ') + '.'));
+        const ese = letti.slice(0, 6).map(x => '<tr><td>' + A.esc(A.scrittoMat(x)) + '</td><td>' + x.vc + '</td><td>' + x.dvc + '</td><td>' + (x.ivc || '—') + '</td><td>' + x.tvc + '</td></tr>').join('');
         esito.appendChild(el('div', { class: 'pannello', style: 'padding:4px 8px;margin-top:10px', html: '<div class="scorri"><table><tr><th>Materiale</th><th>Fresa</th><th>Punta</th><th>Inserti</th><th>Maschio</th></tr>' + ese + '</table></div>' }));
         esito.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul', html: A.icona('materiale') + 'Usa questi materiali', onclick: () => {
           A.mem.materiali = letti; A.salva(); A.avviso(letti.length + ' materiali presi'); A.vai('materiali');
@@ -314,7 +314,7 @@
       m.append(pan, msg);
       A.modulo(pan, CAMPI_MAT.map(([k, et, u, sub]) => ({ id: k, et, u, sub, tipo: TESTO.includes(k) ? 'testo' : undefined, largo: k === 'note' })), v, () => { msg.innerHTML = ''; });
       m.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul', html: A.icona('salvati') + 'Salva', onclick: () => {
-        const nuovo = { n: String(v.n).trim(), g: String(v.g).trim() || 'Miei materiali', note: String(v.note || '') };
+        const nuovo = { n: String(v.n).trim(), g: String(v.g).trim() || A.trad('Miei materiali'), note: String(v.note || '') };
         if (!nuovo.n) { msg.innerHTML = '<p class="errore">Il nome non può essere vuoto.</p>'; return; }
         for (const [k, et] of CAMPI_MAT) {
           if (TESTO.includes(k)) continue;

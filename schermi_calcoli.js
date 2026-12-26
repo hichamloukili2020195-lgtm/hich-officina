@@ -392,7 +392,7 @@
       f.aggiorna();
       const mt = valori.mat !== undefined && valori.mat !== '' ? A.materiale(valori.mat) : null;
       notaMat.innerHTML = '';
-      if (mt) notaMat.appendChild(A.info('<b>' + A.esc(mt.n) + '</b>: ' + A.esc(mt.note || '')));
+      if (mt) notaMat.appendChild(A.info('<b>' + A.esc(A.scrittoMat(mt)) + '</b>: ' + A.esc(A.scrittoMat(mt, 'note'))));
       const n = A.numeri(valori), r = c.calc(n, valori);
       if (r) r.insoliti = O.insolito(c.id, n, A.imp());
       mostraRisultato(uscita, r);
@@ -461,13 +461,13 @@
             r.fz !== undefined ? ['Avanzamento al dente', fmt(r.fz, 3), 'mm/dente'] : ['Avanzamento al giro', fmt(r.fn, 3), 'mm/giro'],
             ['Avanzamento', fmt(r.f, 0), 'mm/min'], r.ap !== undefined ? ['Profondità ap', fmt(r.ap, 1), 'mm'] : null,
             r.ae !== undefined ? ['Passo laterale ae', fmt(r.ae, 1), 'mm'] : null]));
-          uscita.appendChild(A.info('<b>' + A.esc(mt.n) + '</b>: ' + A.esc(r.testo) + '. ' + A.esc(mt.note || '') +
+          uscita.appendChild(A.info('<b>' + A.esc(A.scrittoMat(mt)) + '</b>: ' + A.esc(r.testo) + '. ' + A.esc(A.scrittoMat(mt, 'note')) +
             (r.n >= nmax ? ' <b>Giri limitati al massimo delle impostazioni (' + nmax + ').</b>' : '')));
           A.mostraConto(uscita, 'utensile', campi, n, v, r);
         }
         // tutti gli utensili per questo materiale e diametro
         if (mt && n.d > 0) {
-          let h = '<div class="sez">Tutti gli utensili, D' + fmt(n.d) + ' in ' + A.esc(mt.n) + '</div><div class="pannello" style="padding:4px 8px"><div class="scorri"><table><tr><th>Utensile</th><th>Vc</th><th>Giri</th><th>Avanz.</th></tr>';
+          let h = '<div class="sez">Tutti gli utensili, D' + fmt(n.d) + ' in ' + A.esc(A.scrittoMat(mt)) + '</div><div class="pannello" style="padding:4px 8px"><div class="scorri"><table><tr><th>Utensile</th><th>Vc</th><th>Giri</th><th>Avanz.</th></tr>';
           for (const [t, nome] of O.UTENSILI) {
             const x = O.datiTaglio(mt, { tipo: t, d: n.d, z: n.z > 0 ? n.z : 3, passo: n.passo > 0 ? n.passo : 1, nmax: /^(inserto|lamaGole)/.test(t) ? A.imp().nmaxTornio : A.imp().nmaxFresa });
             if (!x) continue;

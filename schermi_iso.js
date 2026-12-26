@@ -325,7 +325,7 @@
   A.mostraAnalisi = mostraAnalisi;
   function descrUt(u) {
     const it = (O.UTENSILI.find(x => x[0] === u.tipo) || [0, u.tipo || ''])[1], tipo = window.Lingua ? window.Lingua.t(it) : it;
-    return (u.nome ? u.nome + ' · ' : '') + tipo + (u.d ? ' D' + fmt(O.num(u.d)) : '') + (u.l ? ' L' + fmt(O.num(u.l)) : '') + (u.z ? ' z' + u.z : '');
+    return (u.nome ? A.scritto(u.nome) + ' · ' : '') + tipo + (u.d ? ' D' + fmt(O.num(u.d)) : '') + (u.l ? ' L' + fmt(O.num(u.l)) : '') + (u.z ? ' z' + u.z : '');
   }
   A.descrUt = descrUt;
 

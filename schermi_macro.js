@@ -6,10 +6,12 @@
   const mie = () => (A.mem.macro = A.mem.macro || []);
   const copiaProfonda = x => JSON.parse(JSON.stringify(x));
 
+  // nomi e descrizioni dei modelli si traducono, quelli scritti dall'utente no
+  const nomeMc = mc => A.scritto(mc.nome, O.MACRO_MODELLI.map(x => x.nome)), descMc = mc => A.scritto(mc.desc || '', O.MACRO_MODELLI.map(x => x.desc));
   function elemento(mc, sotto, apri) {
     return el('button', { class: 'elem', onclick: apri }, [
       el('span', { class: 'ic', html: A.icona('codice') }),
-      el('span', { class: 't' }, [el('b', { testo: mc.nome }), el('small', { testo: sotto })]),
+      el('span', { class: 't' }, [el('b', { testo: nomeMc(mc) }), el('small', { testo: sotto })]),
       el('span', { class: 'fine', html: A.icona('avanti') })
     ]);
   }
@@ -27,7 +29,7 @@
         const lista = el('div', { class: 'elenco' });
         if ((S.tab || 'mie') === 'mie') {
           if (!mie().length) lista.appendChild(A.vuoto('Nessuna macro personale.<br>Crea la tua oppure parti da un modello.', 'codice'));
-          mie().forEach((mc, i) => lista.appendChild(elemento(mc, 'O' + String(mc.num).padStart(4, '0') + ' · ' + (mc.desc || ''), () => { A.param.macro = { i }; A.vai('macroModifica'); })));
+          mie().forEach((mc, i) => lista.appendChild(elemento(mc, 'O' + String(mc.num).padStart(4, '0') + ' · ' + descMc(mc), () => { A.param.macro = { i }; A.vai('macroModifica'); })));
         } else {
           O.MACRO_MODELLI.forEach(mc => lista.appendChild(elemento(mc, 'O' + mc.num + ' · ' + mc.desc, () => { A.param.macro = { modello: mc.id }; A.vai('macroModifica'); })));
         }
@@ -85,7 +87,7 @@
           if (r.errori.length) { A.avviso('Correggi prima gli errori'); return; }
           const L = mie();
           const altra = L.findIndex((x, i) => Number(x.num) === mc.num && i !== P.i);
-          if (altra >= 0) { A.avviso('Il numero O' + mc.num + ' è già usato da "' + L[altra].nome + '"'); return; }
+          if (altra >= 0) { A.avviso('Il numero O' + mc.num + ' è già usato da "' + nomeMc(L[altra]) + '"'); return; }
           const copia = copiaProfonda(mc);
           if (P.i !== undefined && L[P.i]) L[P.i] = copia; else { L.push(copia); P.i = L.length - 1; delete P.modello; delete P.nuova; }
           A.salva(); A.avviso('Macro salvata');

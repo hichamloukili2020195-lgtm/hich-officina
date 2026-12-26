@@ -76,6 +76,10 @@
       const tr = g.tratti, p0 = tr[0].p, zIn = p0.a + 2, ff = pos(o.ff) ? o.ff : c.f / 2;
       const ultimo = tr[tr.length - 1].q;
       if (ultimo.b * 2 > o.dg + 1e-6) return 'Il profilo esce dal grezzo (D' + gc(ultimo.b * 2) + ' oltre D' + gc(o.dg) + ').';
+      // l'ultimo pezzo in X verso il grezzo, se e piu corto di 1 mm, si unisce all'uscita: la strada e la stessa, ma un tratto piu corto del
+      // raggio della punta dentro la compensazione G42 manderebbe la macchina in allarme
+      const uscita = tr[tr.length - 1], corto = tr.length > 1 && uscita.tipo === 'L' && Math.abs(uscita.q.a - uscita.p.a) < 1e-9 && uscita.q.b > uscita.p.b && uscita.q.b - uscita.p.b < 1;
+      const trF = corto ? tr.slice(0, -1) : tr;
       const poli = O.polilineaProfilo(tr, 0.3);
       const sg = O.sgrossaTornio(poli, o.dg, o.ap, o.sx || 0, o.sz || 0, zIn, p0.a + (o.sz || 0));
       const aCiclo = o.metodo === 'ciclo';
@@ -119,7 +123,7 @@
         va(p0.b * 2, zIn, true);
         va(null, p0.a, false, 'F' + gc(ff));
         R[R.length - 1] = R[R.length - 1].replace(/^G1/, 'G1 G42');
-        tr.forEach(t => tratto(t));
+        trF.forEach(t => tratto(t));
         if (ultimo.b * 2 < o.dg + 2) va(o.dg + 2, null, false);
         R.push('G40'); va(null, zIn, true);
       };
@@ -129,7 +133,7 @@
         R.push('G71 P100 Q200 U' + gc(o.sx || 0) + ' W' + gc(o.sz || 0) + ' F' + gc(c.f));
         R.push('N100 G0 G42 X' + gc(p0.b * 2));
         R.push('G1 Z' + gc(p0.a) + ' F' + gc(ff));
-        tr.forEach(t => R.push(t.tipo === 'L' ? 'G1 X' + gc(t.q.b * 2) + ' Z' + gc(t.q.a) : (t.cw ? 'G2' : 'G3') + ' X' + gc(t.q.b * 2) + ' Z' + gc(t.q.a) + ' R' + gc(t.r)));
+        trF.forEach(t => R.push(t.tipo === 'L' ? 'G1 X' + gc(t.q.b * 2) + ' Z' + gc(t.q.a) : (t.cw ? 'G2' : 'G3') + ' X' + gc(t.q.b * 2) + ' Z' + gc(t.q.a) + ' R' + gc(t.r)));
         R.push('N200 G1 X' + gc(o.dg + 2));
         if (o.finitura) R.push('G70 P100 Q200');
         R.push('G40');

@@ -4871,5 +4871,8 @@ Lingua.chiavi([
 "G76, G87 e G88 della fresa simulati come fori semplici, cicli di foratura del tornio tranne G83, scala G51; tastatura G31 solo simulata",
 "G0-G3, G17-G19, G28, G40-G43, G52, G54, G65, G68, G16, G73, G80-G89 con ripetizioni, smussi e raccordi ,C ,R, G32/G33, G50, G70-G76, G90, G92, G94 (tornio), M3-M9, M30, macro con variabili",
 "{} errore e {} avvisi",
-"{*} = {} giri/min"
+"{*} = {} giri/min",
+"Disegno: {*}",
+"Elementi",
+"layer nascosti"
 ]);

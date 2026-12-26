@@ -1633,6 +1633,12 @@ const server = http.createServer((q, r) => {
   await pg.click('[aria-label="Alla fine"]'); await pg.waitForTimeout(150);
   if (dirFoto) await pg.screenshot({ path: path.join(dirFoto, '32-materiale-3d.png') });
   const con3d = await pg.evaluate(() => !!window.App.webgl3d);
+  const graficaTolta = async chi => {
+    const tela = await pg.$('.sim-box canvas.sim-tela >> nth=1'), prima = await tela.screenshot();
+    await pg.evaluate(() => { window.PERDI = document.querySelectorAll('.sim-box canvas.sim-tela')[1].getContext('webgl2').getExtension('WEBGL_lose_context'); window.PERDI.loseContext(); }); await pg.waitForTimeout(150);
+    const senza = await tela.screenshot(); await pg.evaluate(() => window.PERDI.restoreContext()); await pg.waitForTimeout(400); const dopo = await tela.screenshot();
+    ok(!senza.equals(prima) && !dopo.equals(senza), chi + ': la vista 3D resta vuota dopo che il telefono ha tolto la grafica'); ok(Math.abs(dopo.length - prima.length) < prima.length * 0.05, chi + ': la vista 3D torna diversa da prima (' + prima.length + ' e ' + dopo.length + ')');
+  };
   if (con3d) {
     await pg.waitForFunction(() => !!window.THREE, null, { timeout: 5000 }).catch(() => {}); await pg.waitForTimeout(150);
     ok((await pg.$$eval('canvas.sim-tela', x => x.filter(c => c.style.display !== 'none').length)) === 1 && !!(await pg.$('.sim-box canvas.sim-tela >> nth=1')), 'vista 3D vera (three.js) nella simulazione');
@@ -1642,6 +1648,8 @@ const server = http.createServer((q, r) => {
     const bb = await (await pg.$('.sim-box canvas.sim-tela >> nth=1')).boundingBox();
     await pg.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2); await pg.mouse.down(); await pg.mouse.move(bb.x + bb.width / 2 + 60, bb.y + bb.height / 2 - 30, { steps: 5 }); await pg.mouse.up();
     await pg.dblclick('.sim-box canvas.sim-tela >> nth=1'); await pg.waitForTimeout(80);
+    // il telefono toglie la grafica alle app in sottofondo e poi la ridà: il 3D deve ricomparire da solo, senza aspettare un tocco
+    await graficaTolta('fresa');
     // 2.53.0: superficie unica (facce sopra e pareti), percorso dell'utensile con il suo pulsante
     const sup = await pg.evaluate(() => {
       const m = { nx: 2, ny: 1, h: new Float32Array([0, -5]), x0: 0, y0: 0, lz: 10, cella: 1 };
@@ -1678,6 +1686,7 @@ const server = http.createServer((q, r) => {
     await pg.click('.schede button[data-id="iso"]'); await pg.waitForTimeout(250);
     if (dirFoto) await pg.screenshot({ path: path.join(dirFoto, '36-tornio-3d.png') });
     ok((await pg.$$eval('.sim-box canvas.sim-tela', x => x.length)) === 2, 'vista 3D del tornio');
+    await graficaTolta('tornio');
   }
 
   // ===== 2.33.0: tutti i filetti al tornio, cicli fissi, lavori in asse, gole, smussi alla fresa =====

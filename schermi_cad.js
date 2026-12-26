@@ -608,7 +608,7 @@
             extra.append(el('button', { class: 'chip' + (!grande ? ' attiva' : ''), testo: 'Arco piccolo', onclick: () => { grande = false; aggiornaDg(); } }), el('button', { class: 'chip' + (grande ? ' attiva' : ''), testo: 'Arco grande', onclick: () => { grande = true; aggiornaDg(); } }),
               el('button', { class: 'chip', testo: S.arcoOrario ? 'Orario' : 'Antiorario', onclick: () => { S.arcoOrario = !S.arcoOrario; A.salva(); aggiornaDg(); } }));
           }
-          (S.parametri || []).filter(q => O.nomeParametroValido(q.n)).forEach(q => extra.append(el('button', { class: 'chip', type: 'button', 'aria-label': 'Parametro ' + q.n, testo: q.n, onclick: () => { testo += String(q.n).trim().toLowerCase(); aggiornaDg(); } })));
+          (S.parametri || []).filter(q => O.nomeParametroValido(q.n)).forEach(q => extra.append(el('button', { class: 'chip', type: 'button', 'aria-label': 'Parametro ' + A.scritto(q.n), testo: A.scritto(q.n), onclick: () => { testo += String(q.n).trim().toLowerCase(); aggiornaDg(); } })));
           // anteprima del punto
           prev.classList.remove('errore');
           if (!testo.trim()) { prev.textContent = ''; mirino = null; disegna(); return; }
@@ -894,7 +894,7 @@
         const nomi = [...new Set(S.entita.map(e => e.layer || '0'))];
         if (nomi.length < 2 && !(S.nascosti || []).length) { barraLayer.hidden = true; return; }
         S.nascosti = (S.nascosti || []).filter(n => nomi.includes(n));
-        nomi.forEach(n => { const nasc = S.nascosti.includes(n); barraLayer.appendChild(el('button', { class: 'chip' + (nasc ? '' : ' attiva'), 'data-layer': n, 'aria-pressed': String(!nasc), 'aria-label': 'Layer ' + n + (nasc ? ' nascosto' : ' visibile'), testo: (nasc ? '○ ' : '● ') + n, onclick: () => { S.nascosti = nasc ? S.nascosti.filter(x => x !== n) : S.nascosti.concat([n]); if (trovaE(sel) && nascosta(trovaE(sel))) { sel = null; selV = null; } multi = multi.filter(i => !nascosta(trovaE(i) || {})); A.salva(); aggiorna(); } })); });
+        nomi.forEach(n => { const nasc = S.nascosti.includes(n); barraLayer.appendChild(el('button', { class: 'chip' + (nasc ? '' : ' attiva'), 'data-layer': n, 'aria-pressed': String(!nasc), 'aria-label': 'Layer ' + A.scritto(n) + (nasc ? ' nascosto' : ' visibile'), testo: (nasc ? '○ ' : '● ') + A.scritto(n), onclick: () => { S.nascosti = nasc ? S.nascosti.filter(x => x !== n) : S.nascosti.concat([n]); if (trovaE(sel) && nascosta(trovaE(sel))) { sel = null; selV = null; } multi = multi.filter(i => !nascosta(trovaE(i) || {})); A.salva(); aggiorna(); } })); });
         barraLayer.hidden = false;
       };
       // DXF: il messaggio passa in fretta, quello che c'e da sapere resta scritto sopra il pannello
@@ -953,12 +953,12 @@
         if (r.errore) return { errore: r.errore };
         return { testo: r.righe.join('\n') + '\n', righe: r.righe.length };
       };
-      const intestazione = () => { const m = A.materiale(S.mat || 0); return { titolo: S.titolo || 'Disegno', righe: ['Materiale: ' + (m ? m.n : '-'), 'Spessore del pezzo: ' + (S.fz || '-') + ' mm', 'Elementi: ' + vis().length + (S.nascosti && S.nascosti.length ? ' (layer nascosti: ' + S.nascosti.join(', ') + ')' : '')], data: new Date().toISOString().slice(0, 10) }; };
+      const intestazione = T => { const m = A.materiale(S.mat || 0); return { titolo: S.titolo || T('Disegno'), righe: [T('Materiale: ' + (m ? A.scrittoMat(m) : '-')), T('Spessore del pezzo') + ': ' + (S.fz || '-') + ' mm', T('Elementi') + ': ' + vis().length + (S.nascosti && S.nascosti.length ? ' (' + T('layer nascosti') + ': ' + S.nascosti.join(', ') + ')' : '')], data: new Date().toISOString().slice(0, 10) }; };
       const esportaPDF = cond => {
         if (!vis().length) { A.avviso('Il disegno è vuoto.'); return; }
         const pr = testoProgramma(); let qr = null;
         if (!pr.errore) { const q = O.qrMatrice(pr.testo); if (!q.errore) qr = q; }
-        const t = O.scriviPDF(vis(), Object.assign(intestazione(), { quote: !!S.quote, qr }));
+        const t = O.scriviPDF(vis(), Object.assign(intestazione(x => (O.traduci ? O.traduci(x) : x)), { quote: !!S.quote, qr }));
         if (cond === true) { A.condividiFile('disegno.pdf', t, 'application/pdf'); return; }
         A.scarica('disegno.pdf', t);
         if (!qr) A.avviso('PDF salvato' + (pr.errore ? ' (senza QR: ' + pr.errore + ')' : ' (senza QR: programma troppo lungo)'));
@@ -978,8 +978,8 @@
         });
         if (S.quote) { g.font = '600 22px monospace'; g.fillStyle = '#1d3fbf'; g.textAlign = 'center'; O.quoteCAD(L).forEach(d => { const mx0 = d.tipo === 'lin' ? (d.x0 + d.x1) / 2 : d.x0, my0 = d.tipo === 'lin' ? (d.y0 + d.y1) / 2 : d.y0; g.fillText(d.testo, px(mx0) + (d.lato === 'destra' ? 34 : 0), py(my0) + (d.lato === 'sotto' ? 28 : -10)); }); }
         g.font = '600 24px sans-serif'; g.fillStyle = '#333'; g.textAlign = 'left';
-        const tr = t => (window.Lingua ? window.Lingua.t(t) : t);
-        g.fillText('CNC Toolbox - ' + tr(intestazione().righe[0]) + ' - ' + tr('spessore ' + (S.fz || '-') + ' mm') + ' - ' + tr('quote in mm, da controllare'), marg, H - 24);
+        const tr = A.trad;
+        g.fillText('CNC Toolbox - ' + intestazione(tr).righe[0] + ' - ' + tr('spessore ' + (S.fz || '-') + ' mm') + ' - ' + tr('quote in mm, da controllare'), marg, H - 24);
         if (cond === true) A.condividiBin('disegno.png', c.toDataURL('image/png').split(',')[1], 'image/png'); else A.scaricaBin('disegno.png', c.toDataURL('image/png').split(',')[1], 'image/png');
       };
       let qrBox = null;

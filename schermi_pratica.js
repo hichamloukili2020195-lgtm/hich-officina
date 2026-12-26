@@ -72,7 +72,7 @@
       el('button', { class: 'pul sec', html: A.icona('salvati') + 'Scegli un file', onclick: () => A.scegliTesto(x => { f.metti('testo', x); t.testo = x; usa(x); }) })]));
     if (!salvati.length) return;
     m.appendChild(el('div', { class: 'sez', testo: 'Programmi salvati' }));
-    m.appendChild(el('div', { class: 'elenco' }, salvati.map(p => el('button', { class: 'elem', onclick: () => usa((p.iso || p.righe).join('\n'), p.nome, p.tipo) }, [el('span', { class: 't' }, [el('b', { testo: p.nome }), el('small', { testo: p.titolo || p.data || '' })])]))));
+    m.appendChild(el('div', { class: 'elenco' }, salvati.map(p => el('button', { class: 'elem', onclick: () => usa((p.iso || p.righe).join('\n'), p.nome, p.tipo) }, [el('span', { class: 't' }, [el('b', { testo: p.nome }), el('small', { testo: p.titolo ? A.scritto(p.titolo) : p.data || '' })])]))));
   }
   A.schermi.riparti = {
     titolo: 'Riparti da metà',
@@ -217,7 +217,7 @@
       F.push(A.modulo(pan, [{ id: 'pezzi', et: 'Pezzi', v: 10 }, { id: 'ciclo', et: 'Tempo per pezzo', sub: 'col carico e lo scarico', u: 'min', v: 5 }, { id: 'attrezz', et: 'Attrezzaggio', sub: 'una volta per tutto il lotto', u: 'min', v: 60 }, { id: 'oraria', et: 'Costo orario', u: '€/h' }], v, cambia));
       const salvati = (A.mem.salvati || []).slice(0, 30);
       if (salvati.length) {
-        const sel = el('select', { id: 'cos-prog', 'aria-label': 'Prendi il tempo da un programma salvato' }, [el('option', { value: '', testo: 'Prendi il tempo da un programma salvato' })].concat(salvati.map((p, i) => el('option', { value: String(i), testo: p.nome + (p.titolo ? ' · ' + p.titolo : '') }))));
+        const sel = el('select', { id: 'cos-prog', 'aria-label': 'Prendi il tempo da un programma salvato' }, [el('option', { value: '', testo: 'Prendi il tempo da un programma salvato' })].concat(salvati.map((p, i) => el('option', { value: String(i), testo: p.nome + (p.titolo ? ' · ' + A.scritto(p.titolo) : '') }))));
         sel.addEventListener('change', () => { const p = salvati[Number(sel.value)]; if (sel.value !== '' && p) usa((p.iso || p.righe).join('\n'), p.tipo); sel.value = ''; });
         pan.after(el('div', { class: 'pannello' }, [el('div', { class: 'riga-campo' }, [sel])]));
       }
@@ -282,14 +282,14 @@
         if (s.mancano >= 0 || rit > 0) conto.appendChild(A.griglia([s.mancano >= 0 ? ['Mancano', String(s.mancano), 'pezzi'] : null, s.minuti >= 0 ? ['Tempo che manca', durata(s.minuti), ''] : null, fi ? ['Fine prevista', quando(fi), ''] : null, rit > 0 ? ['Ritmo vero', fmt(rit, 1), 'min a pezzo'] : null].filter(Boolean)));
         if (tu && tu.errore) conto.appendChild(el('p', { class: 'errore', testo: tu.errore }));
         const t = O.num(v.tempo); usa.hidden = !(rit > 0 && !(Math.abs(rit - t) <= Math.max(0.1, t * 0.05)));
-        if (s.daCambiare.length) conto.appendChild(el('div', { class: 'esito grande fuori', role: 'alert', testo: 'Cambia il tagliente: ' + s.daCambiare.map(u => u.nome).join(', ') }));
+        if (s.daCambiare.length) conto.appendChild(el('div', { class: 'esito grande fuori', role: 'alert', testo: 'Cambia il tagliente: ' + s.daCambiare.map(u => A.scritto(u.nome)).join(', ') }));
         else if (fine) conto.appendChild(el('div', { class: 'esito grande buona', testo: 'Serie finita.' }));
         lista.innerHTML = '';
         s.utensili.forEach((u, i) => lista.appendChild(el('div', { class: 'elem', style: 'cursor:default' }, [
-          el('span', { class: 't' }, [el('b', { testo: u.nome }), el('small', { style: 'white-space:normal', testo: u.fatti + ' di ' + u.vita + ' pezzi' }),
+          el('span', { class: 't' }, [el('b', { testo: A.scritto(u.nome) }), el('small', { style: 'white-space:normal', testo: u.fatti + ' di ' + u.vita + ' pezzi' }),
             el('span', { class: 'esito ' + (u.stato === 'ok' ? 'buona' : 'fuori'), testo: u.stato === 'cambia' ? 'Da cambiare' : u.stato === 'presto' ? 'Quasi finito: restano ' + u.restano : 'Restano ' + u.restano })]),
           el('button', { class: 'pul sec', style: 'flex:0 0 auto;width:auto;padding:9px 12px', testo: 'Cambiato', onclick: () => { v.utensili[i].fatti = 0; A.salva(); disegna(); } }),
-          el('button', { class: 'icona-pul', 'aria-label': 'Togli ' + u.nome, html: A.icona('cestino'), onclick: () => { v.utensili.splice(i, 1); A.salva(); disegna(); } })])));
+          el('button', { class: 'icona-pul', 'aria-label': 'Togli ' + A.scritto(u.nome), html: A.icona('cestino'), onclick: () => { v.utensili.splice(i, 1); A.salva(); disegna(); } })])));
         if (!s.utensili.length) lista.appendChild(el('div', { class: 'vuoto', testo: 'Nessun utensile: aggiungi quelli che si consumano prima.' }));
       };
       m.append(conto, el('div', { class: 'pulsanti' }, [el('button', { class: 'pul', id: 'cp-piu', style: 'flex:3;padding:22px;font-size:20px', testo: '+1 pezzo', onclick: () => piu(1) }),

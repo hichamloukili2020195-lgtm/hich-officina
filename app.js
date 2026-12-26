@@ -54,6 +54,12 @@
   };
   /** Traduzione scelta dal codice: testo sul canvas, o parola con piu significati (senso). */
   const tx = (s, senso) => (window.Lingua ? window.Lingua.tx(s, senso) : s);
+  /** Un testo dell'app che entra nei dati dell'utente (nome del pezzo nuovo, origine...): nasce nella lingua scelta. */
+  const trad = s => (window.Lingua ? window.Lingua.t(s) : s);
+  /** Un testo scritto dall'utente (nome di un pezzo, di un cliente, di un utensile...): sullo schermo non si traduce. "serie": i testi dell'app che possono stare allo stesso posto, che si traducono. */
+  const scritto = (s, serie) => (window.Lingua && !(serie && serie.includes(s)) ? window.Lingua.scritto(s) : s);
+  /** Nome, gruppo ('g') o nota ('note') di un materiale: quelli di serie si traducono, quelli dell'utente no. */
+  const scrittoMat = (m, k) => scritto(m[k || 'n'] || '', O.MATERIALI.map(x => x[k || 'n']).concat('Miei materiali', 'Nuovo materiale'));
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   /** Numero da leggere: virgola della lingua, senza il punto delle migliaia (in officina 22.932 si legge 22,932). */
   function fmt(x, dec) {
@@ -167,7 +173,7 @@
     return O.MATERIALI;
   }
   const materiale = i => materiali()[Number(i)] || null;
-  const sceltaMateriali = (vuota) => (vuota ? [['', vuota]] : []).concat(materiali().map((m, i) => [String(i), m.n]));
+  const sceltaMateriali = (vuota) => (vuota ? [['', vuota]] : []).concat(materiali().map((m, i) => [String(i), scrittoMat(m)]));
 
   // ----- avvisi brevi -----
   function avviso(t) {
@@ -542,9 +548,9 @@
     migra, hash, chiedi, conferma, SCHEMA,
     persPost: i => ({ cambio: i.ppCambio, m8: i.ppM8, m9: i.ppM9, fine: i.ppFine, g43: i.ppG43 !== false, percento: i.ppPercento !== false, commenti: i.ppCommenti, decimali: i.ppDec, passoN: i.ppPasso, iniziali: i.ppIni, finali: i.ppFin }),
     condividiBin,
-    O, $, el, esc, tx, fmt, arrot, icona, mem, salva, sezione, imp, IMPOSTAZIONI_SERIE, applicaTema, materiali, materiale, sceltaMateriali,
+    O, $, el, esc, tx, trad, scritto, scrittoMat, fmt, arrot, icona, mem, salva, sezione, imp, IMPOSTAZIONI_SERIE, applicaTema, materiali, materiale, sceltaMateriali,
     avviso, modulo, passoRighe, numeri, ANDROID, misuratore, griglia, info, vuoto, copia, scarica, scaricaBin, condividi, condividiFile, salvaIn, stampa, scegliTesto, Foto, riduciFoto, pulsantiFoto, schermoPieno, ruotaSchermo, campoNum, chiudiTastierino, mailSegnalazione, canale, videoDi, linkFuori, LOGO_CANALE,
-    guasto, schermi: {}, param: {}, VERSIONE: '2.82.1'
+    guasto, schermi: {}, param: {}, VERSIONE: '2.82.2'
   };
   window.App = App;
 

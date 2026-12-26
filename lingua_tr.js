@@ -4871,5 +4871,8 @@ Lingua.registraLista('tr', [
 "frezede G76, G87 ve G88 basit delik olarak simüle edilir, G83 dışındaki torna delme çevrimleri, G51 ölçekleme; G31 ölçme yalnızca simüle",
 "G0-G3, G17-G19, G28, G40-G43, G52, G54, G65, G68, G16, G73, tekrarlı G80-G89, ,C ,R pah ve radyüsler, G32/G33, G50, G70-G76, G90, G92, G94 (torna), M3-M9, M30, değişkenli makrolar",
 "{} hata ve {} uyarı",
-"{*} = {} dev/dak"
+"{*} = {} dev/dak",
+"Çizim: {*}",
+"Öğeler",
+"gizli katmanlar"
 ]);

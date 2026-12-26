@@ -4871,5 +4871,8 @@ Lingua.registraLista('de', [
 "G76, G87 und G88 der Fräse als einfache Bohrungen simuliert, Bohrzyklen der Drehmaschine außer G83, Skalierung G51; Antasten G31 nur simuliert",
 "G0-G3, G17-G19, G28, G40-G43, G52, G54, G65, G68, G16, G73, G80-G89 mit Wiederholungen, Fasen und Radien ,C ,R, G32/G33, G50, G70-G76, G90, G92, G94 (Drehen), M3-M9, M30, Makros mit Variablen",
 "{} Fehler und {} Warnungen",
-"{*} = {} U/min"
+"{*} = {} U/min",
+"Zeichnung: {*}",
+"Elemente",
+"ausgeblendete Layer"
 ]);

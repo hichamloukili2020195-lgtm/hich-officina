@@ -71,7 +71,7 @@
         if (r.errore) { esito.appendChild(el('p', { class: 'errore', testo: r.errore })); return; }
         if (r.tipo === 'copia') { const c = O.leggiCopia(testo); A.param.copia = c; A.vai('ripristino'); return; }
         const t = r.tipo, n = r.dati.length;
-        esito.appendChild(A.info('<b>' + n + (t === 'utensili' ? ' utensili' : t === 'macro' ? ' macro' : ' materiali') + '</b>: ' + r.dati.slice(0, 8).map(x => esc(t === 'utensili' ? 'T' + x.t + ' ' + (O.UTENSILI.find(u => u[0] === x.tipo) || [0, x.tipo])[1] : t === 'macro' ? x.nome : x.n)).join(', ') + (n > 8 ? '...' : '') + '.'));
+        esito.appendChild(A.info('<b>' + n + (t === 'utensili' ? ' utensili' : t === 'macro' ? ' macro' : ' materiali') + '</b>: ' + r.dati.slice(0, 8).map(x => esc(t === 'utensili' ? 'T' + x.t + ' ' + (O.UTENSILI.find(u => u[0] === x.tipo) || [0, x.tipo])[1] : t === 'macro' ? A.scritto(x.nome, O.MACRO_MODELLI.map(q => q.nome)) : A.scrittoMat(x))).join(', ') + (n > 8 ? '...' : '') + '.'));
         const avviso = t === 'materiali' ? 'I materiali di adesso vengono sostituiti.' : t === 'utensili' ? 'Lo stesso numero T sostituisce l\'utensile che c\'è; gli altri restano.' : 'Un numero di macro già usato prende il primo libero.';
         esito.appendChild(A.info(avviso, 'avviso'));
         esito.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul', html: A.icona('salvati') + 'Importa', onclick: () => {

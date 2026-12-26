@@ -15,6 +15,8 @@
   A.tabellaUt = utensili;
   const pezzi = () => (A.mem.pezzi = A.mem.pezzi || []);
   const oggi = () => new Date().toISOString().slice(0, 10);
+  // l'origine con cui nasce un pezzo: scritta in italiano dalle versioni prima della 2.82.2, si traduce ancora
+  const ORIGINE_NUOVA = 'G54: spigolo in basso a sinistra, Z0 sulla faccia sopra', ORIGINI_APP = [ORIGINE_NUOVA, 'Z0 sulla faccia in testa', 'G54: spigolo in basso a sinistra, Z0 sopra il finito'];
   let conferme = {};
   const conferma = (chiave, testo) => {
     if (conferme[chiave]) { delete conferme[chiave]; return true; }
@@ -29,7 +31,7 @@
       if (!L.length) m.appendChild(A.vuoto('Nessun utensile.<br>Aggiungi i tuoi: poi in Nuovo programma ISO li scegli e si riempiono numero T, diametro e taglienti.', 'utensile'));
       const lista = el('div', { class: 'elenco' });
       L.forEach(u => lista.appendChild(el('button', { class: 'elem', onclick: () => { A.param.utensile = u.id; A.vai('utensile'); } }, [
-        el('span', { class: 'ic', testo: 'T' + u.t }), el('span', { class: 't' }, [el('b', { testo: A.descrUt(u) }), el('small', { testo: u.note || '' })]),
+        el('span', { class: 'ic', testo: 'T' + u.t }), el('span', { class: 't' }, [el('b', { testo: A.descrUt(u) }), el('small', { testo: A.scritto(u.note || '') })]),
         el('span', { class: 'fine', html: A.icona('modifica') })])));
       m.appendChild(lista);
       m.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul', html: A.icona('piu') + 'Aggiungi utensile', onclick: () => {
@@ -39,8 +41,8 @@
         utensili().push(u); A.salva(); A.param.utensile = u.id; A.vai('utensile');
       } })]));
       if (L.length) m.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul sec', html: A.icona('condividi') + 'Condividi la tabella', onclick: () => {
-        const testo = 'T;Tipo;Nome;Diametro;Lunghezza;Taglienti;Raggio punta;Passo;Note\n' + L.map(u => [u.t, (O.UTENSILI.find(x => x[0] === u.tipo) || [0, u.tipo])[1], u.nome, u.d, u.l, u.z, u.r, u.passo, u.note].map(x => String(x === undefined ? '' : x).replace(/;/g, ',')).join(';')).join('\n');
-        A.condividiFile('tabella-utensili.csv', testo, 'text/csv');
+        const testo = 'T;' + ['Tipo', 'Nome', 'Diametro', 'Lunghezza', 'Taglienti', 'Raggio punta', 'Passo', 'Note'].map(A.trad).join(';') + '\n' + L.map(u => [u.t, A.trad((O.UTENSILI.find(x => x[0] === u.tipo) || [0, u.tipo])[1]), u.nome, u.d, u.l, u.z, u.r, u.passo, u.note].map(x => String(x === undefined ? '' : x).replace(/;/g, ',')).join(';')).join('\n');
+        A.condividiFile('tabella-utensili.csv', (/[^\x00-\x7F]/.test(testo) ? '\uFEFF' : '') + testo, 'text/csv');   // il segno iniziale dice ai fogli di calcolo che le lettere accentate e non latine sono in UTF-8
       } })]));
     }
   };
@@ -107,8 +109,8 @@
         lista.innerHTML = '';
         const F = L.filter(p => (!V.stato || (p.stato || 'dafare') === V.stato) && (!q || [p.nome, p.disegno, p.materiale, p.cliente, p.commessa, p.note, p.grezzo].join(' ').toLowerCase().includes(q)));
         F.forEach(p => lista.appendChild(el('button', { class: 'elem', onclick: () => { A.param.pezzo = p.id; A.vai('pezzo'); } }, [
-          el('span', { class: 'ic', html: A.icona('galleria') }), el('span', { class: 't' }, [el('b', { testo: p.nome || 'Pezzo' }),
-            el('small', { testo: [p.cliente, p.commessa ? 'comm. ' + p.commessa : '', p.disegno, p.materiale, (STATI.find(x => x[0] === (p.stato || 'dafare')) || [])[1], ((p.programmi || []).length === 1 ? '1 programma' : (p.programmi || []).length + ' programmi'), (p.foto || []).length + ' foto'].filter(Boolean).join(' · ') })]),
+          el('span', { class: 'ic', html: A.icona('galleria') }), el('span', { class: 't' }, [el('b', { testo: p.nome ? A.scritto(p.nome) : 'Pezzo' }),
+            el('small', { testo: [A.scritto(p.cliente), p.commessa ? 'comm. ' + A.scritto(p.commessa) : '', A.scritto(p.disegno), A.scrittoMat({ n: p.materiale }), (STATI.find(x => x[0] === (p.stato || 'dafare')) || [])[1], ((p.programmi || []).length === 1 ? '1 programma' : (p.programmi || []).length + ' programmi'), (p.foto || []).length + ' foto'].filter(Boolean).join(' · ') })]),
           el('span', { class: 'fine', html: A.icona('avanti') })])));
         if (L.length && !F.length) lista.appendChild(el('div', { class: 'vuoto', testo: 'Nessun pezzo corrisponde.' }));
       };
@@ -118,14 +120,14 @@
       disegnaL();
       m.appendChild(lista);
       m.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul', html: A.icona('piu') + 'Nuovo pezzo', onclick: () => {
-        const p = { id: 'p' + Date.now(), nome: 'Pezzo ' + (L.length + 1), disegno: '', materiale: '', grezzo: '', origine: 'G54: spigolo in basso a sinistra, Z0 sulla faccia sopra', fissaggio: '', note: '', programmi: [], foto: [], misure: [], controlli: [], data: oggi() };
+        const p = { id: 'p' + Date.now(), nome: A.trad('Pezzo ' + (L.length + 1)), disegno: '', materiale: '', grezzo: '', origine: A.trad(ORIGINE_NUOVA), fissaggio: '', note: '', programmi: [], foto: [], misure: [], controlli: [], data: oggi() };
         pezzi().unshift(p); A.salva(); A.param.pezzo = p.id; A.vai('pezzo');
       } })]));
     }
   };
   /** Etichetta da stampare o salvare: il codice QR con nome, cliente, commessa e codice del pezzo (si legge con qualsiasi lettore). */
   function etichettaQR(p) {
-    const righe = [p.nome || 'Pezzo', p.cliente ? 'Cliente: ' + p.cliente : '', p.commessa ? 'Commessa: ' + p.commessa : '', p.disegno ? 'Disegno: ' + p.disegno : '', p.materiale ? 'Materiale: ' + p.materiale : '', p.quantita ? 'Quantità: ' + p.quantita : ''].filter(Boolean);
+    const s = A.scritto, righe = [p.nome ? s(p.nome) : 'Pezzo', p.cliente ? 'Cliente: ' + s(p.cliente) : '', p.commessa ? 'Commessa: ' + s(p.commessa) : '', p.disegno ? 'Disegno: ' + s(p.disegno) : '', p.materiale ? 'Materiale: ' + A.scrittoMat({ n: p.materiale }) : '', p.quantita ? 'Quantità: ' + p.quantita : ''].filter(Boolean).map(A.trad);
     const q = O.qrMatrice(righe.join('\n'));
     document.querySelectorAll('.etichetta-qr').forEach(x => x.remove());
     const box = el('div', { class: 'etichetta-qr', role: 'dialog', 'aria-label': 'Etichetta con codice QR', style: 'position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px' });
@@ -160,8 +162,8 @@
         { id: 'note', et: 'Note', tipo: 'area', righe: 4 }], p, () => {});
       m.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul sec', id: 'pezzo-qr', html: A.icona('galleria') + 'Etichetta con codice QR', onclick: () => etichettaQR(p) }),
         el('button', { class: 'pul sec', id: 'pezzo-condividi', html: A.icona('condividi') + 'Condividi la scheda', onclick: () => {
-          const righe = [p.nome || 'Pezzo', p.cliente ? 'Cliente: ' + p.cliente : '', p.commessa ? 'Commessa: ' + p.commessa : '', p.stato ? 'Stato: ' + ((STATI.find(x => x[0] === p.stato) || [])[1] || p.stato) : '', p.quantita ? 'Quantità: ' + p.quantita : '', p.disegno ? 'Disegno / codice: ' + p.disegno : '', p.materiale ? 'Materiale: ' + p.materiale : '', p.grezzo ? 'Grezzo: ' + p.grezzo : '', p.origine ? 'Origine: ' + p.origine : '', p.fissaggio ? 'Fissaggio: ' + p.fissaggio : '', p.note ? 'Note: ' + p.note : '', 'Programmi: ' + (p.programmi || []).map(id => ((A.mem.salvati || []).find(x => x.id === id) || {}).nome).filter(Boolean).join(', ')].filter(Boolean);
-          A.condividi('scheda-' + String(p.nome || 'pezzo').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.txt', righe.concat('', '(Dati indicativi: controllali prima di lavorare)').map(r => (window.Lingua ? window.Lingua.t(r) : r)).join('\n'));
+          const s = A.scritto, righe = [p.nome ? s(p.nome) : 'Pezzo', p.cliente ? 'Cliente: ' + s(p.cliente) : '', p.commessa ? 'Commessa: ' + s(p.commessa) : '', p.stato ? 'Stato: ' + ((STATI.find(x => x[0] === p.stato) || [])[1] || p.stato) : '', p.quantita ? 'Quantità: ' + p.quantita : '', p.disegno ? 'Disegno / codice: ' + s(p.disegno) : '', p.materiale ? 'Materiale: ' + A.scrittoMat({ n: p.materiale }) : '', p.grezzo ? 'Grezzo: ' + s(p.grezzo) : '', p.origine ? 'Origine: ' + s(p.origine, ORIGINI_APP) : '', p.fissaggio ? 'Fissaggio: ' + s(p.fissaggio) : '', p.note ? 'Note: ' + s(p.note) : '', 'Programmi: ' + (p.programmi || []).map(id => ((A.mem.salvati || []).find(x => x.id === id) || {}).nome).filter(Boolean).join(', ')].filter(Boolean);
+          A.condividi('scheda-' + String(p.nome || 'pezzo').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.txt', righe.concat('', '(Dati indicativi: controllali prima di lavorare)').map(A.trad).join('\n'));
         } })]));
       // programmi collegati
       m.appendChild(el('div', { class: 'sez', testo: 'Programmi' }));
@@ -175,12 +177,12 @@
           if (!s) return;
           progBox.appendChild(el('div', { style: 'display:flex;gap:6px;align-items:center' }, [
             el('button', { class: 'elem', style: 'flex:1;min-width:0', onclick: () => { A.param.listato = { righe: s.righe, nome: s.nome, tipo: s.tipo, idSalvato: s.id, iso: s.iso || null, ling: s.ling || 'iso', modificato: !s.iso && s.ling && s.ling !== 'iso' }; A.vai('listato'); } }, [
-              el('span', { class: 'ic', testo: s.tipo === 'tornio' ? 'T' : 'F' }), el('span', { class: 't' }, [el('b', { testo: s.titolo || s.nome }), el('small', { testo: s.nome + ' · ' + s.righe.length + ' righe' })])]),
+              el('span', { class: 'ic', testo: s.tipo === 'tornio' ? 'T' : 'F' }), el('span', { class: 't' }, [el('b', { testo: A.scritto(s.titolo || s.nome) }), el('small', { testo: s.nome + ' · ' + s.righe.length + ' righe' })])]),
             el('button', { class: 'icona-pul', 'aria-label': 'Togli dal pezzo', html: A.icona('cestino'), onclick: () => { p.programmi = p.programmi.filter(x => x !== id); A.salva(); disegnaProg(); } })]));
         });
         const liberi = salvati.filter(s => !(p.programmi || []).includes(s.id));
         if (liberi.length) {
-          const sel = el('select', { id: 'f-aggiungiProg' }, [el('option', { value: '', testo: '+ Collega un programma salvato' })].concat(liberi.map(s => el('option', { value: String(s.id), testo: s.nome + ' ' + (s.titolo || '') }))));
+          const sel = el('select', { id: 'f-aggiungiProg' }, [el('option', { value: '', testo: '+ Collega un programma salvato' })].concat(liberi.map(s => el('option', { value: String(s.id), testo: s.nome + ' ' + A.scritto(s.titolo || '') }))));
           sel.addEventListener('change', () => { if (!sel.value) return; p.programmi = (p.programmi || []).concat(Number(sel.value)); A.salva(); disegnaProg(); });
           progBox.appendChild(el('div', { class: 'ctrl' }, [sel]));
         } else if (!(p.programmi || []).length) progBox.appendChild(A.info('Nessun programma salvato da collegare: genera un programma e premi Tieni.'));
@@ -233,13 +235,13 @@
           misBox.appendChild(el('div', { class: 'par-riga mis' }, [N, V, T, el('button', { class: 'icona-pul', 'aria-label': 'Togli quota', html: A.icona('cestino'), onclick: () => { p.misure.splice(i, 1); A.salva(); disegnaMisure(); A.avvisoAnnulla('Quota tolta', () => { p.misure.splice(i, 0, q); }); } })]));
         });
         misBox.appendChild(el('button', { class: 'pul sec', style: 'margin-top:6px', html: A.icona('piu') + 'Aggiungi quota', onclick: () => {
-          p.misure = (p.misure || []).concat({ nome: 'Quota ' + ((p.misure || []).length + 1), nominale: '', toll: '' }); A.salva(); disegnaMisure();
+          p.misure = (p.misure || []).concat({ nome: A.trad('Quota ' + ((p.misure || []).length + 1)), nominale: '', toll: '' }); A.salva(); disegnaMisure();
         } }));
         misBox.appendChild(el('p', { class: 'leggenda', style: 'margin:8px 0 0', testo: 'Tolleranza: H7, g6, ±0,05 oppure +0,1 -0,05.' }));
       };
       disegnaMisure();
       m.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul', html: A.icona('tolleranza') + 'Controlla le misure', onclick: () => { A.vai('misure'); } })]));
-      m.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul', html: A.icona('tabella') + 'Foglio di attrezzaggio', onclick: () => foglio(p) })]));
+      m.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul', id: 'pezzo-foglio', html: A.icona('tabella') + 'Foglio di attrezzaggio', onclick: () => foglio(p) })]));
       m.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul peric', html: A.icona('cestino') + 'Elimina il pezzo', onclick: () => {
         if (!conferma('pezzo' + p.id, 'Premi ancora per eliminare il pezzo')) return;
         A.eliminaVoce('pezzi', pezzi().find(x => x.id === p.id), 'Pezzo eliminato'); A.vai('pezzi');   // le foto si tolgono piu tardi, quando non servono piu (schermi_fiducia.js)
@@ -255,7 +257,7 @@
       if (!p) { A.vai('pezzi'); return; }
       const Q = (p.misure || []).filter(q => O.num(q.nominale) > 0 || O.num(q.nominale) === 0 && String(q.nominale).trim() !== '');
       if (!Q.length) { m.appendChild(el('div', { class: 'vuoto', html: 'Nessuna quota.<br>Aggiungile nel pezzo: nome, nominale e tolleranza.' })); return; }
-      m.appendChild(el('div', { class: 'sez', testo: p.nome }));
+      m.appendChild(el('div', { class: 'sez', testo: A.scritto(p.nome) }));
       const valori = {};
       const righe = [];
       const pan = el('div', { class: 'pannello' });
@@ -265,7 +267,7 @@
         const ing = el('input', { id: 'f-mis' + i, inputmode: 'decimal', autocomplete: 'off', placeholder: 'misurata' });
         const esito = el('div', { class: 'esito' });
         const limiti = tol.errore ? tol.errore : fmt(nom + tol.inf, 3) + ' … ' + fmt(nom + tol.sup, 3);
-        pan.appendChild(el('div', { class: 'riga-campo' }, [el('label', { for: 'f-mis' + i }, [q.nome || ('Quota ' + (i + 1)), el('small', { testo: fmt(nom, 3) + ' ' + (q.toll || '') + ' → ' + limiti })]),
+        pan.appendChild(el('div', { class: 'riga-campo' }, [el('label', { for: 'f-mis' + i }, [q.nome ? A.scritto(q.nome) : 'Quota ' + (i + 1), el('small', { testo: fmt(nom, 3) + ' ' + (q.toll || '') + ' → ' + limiti })]),
           el('div', { style: 'flex:0 1 52%;min-width:120px;display:flex;flex-direction:column;gap:4px' }, [el('div', { class: 'ctrl' }, [ing, el('span', { class: 'u', testo: 'mm' })]), esito])]));
         ing.addEventListener('input', () => {
           valori[i] = O.num(ing.value);
@@ -284,7 +286,7 @@
       } })]));
       if ((p.controlli || []).length) {
         m.appendChild(el('div', { class: 'sez', testo: 'Controlli fatti' }));
-        m.appendChild(el('div', { class: 'pannello', style: 'padding:4px 8px', html: '<div class="scorri"><table><tr><th>Data</th>' + Q.map(q => '<th>' + esc(q.nome || '') + '</th>').join('') + '</tr>' +
+        m.appendChild(el('div', { class: 'pannello', style: 'padding:4px 8px', html: '<div class="scorri"><table><tr><th>Data</th>' + Q.map(q => '<th>' + esc(A.scritto(q.nome || '')) + '</th>').join('') + '</tr>' +
           p.controlli.map(c => '<tr><td>' + esc(c.data) + '</td>' + Q.map(q => { const v = c.valori.find(x => x.nome === q.nome); return '<td class="' + (v && v.ok === false ? 'fuori' : '') + '">' + (v && v.misurato !== null ? fmt(v.misurato, 3) : '') + '</td>'; }).join('') + '</tr>').join('') + '</table></div>' }));
       }
     }
@@ -369,8 +371,11 @@
     const programmi = (p.programmi || []).map(id => salvati.find(x => x.id === id)).filter(Boolean);
     const foto = [];
     for (const id of (p.foto || [])) { const d = await A.Foto.prendi(id); if (d) foto.push({ src: d, dida: (p.dida || {})[id] || '' }); }
-    const html = htmlFoglio(Object.assign({ modo: /^\s*D\s*\d/i.test(p.grezzo || '') || /^\s*(barra|Ø)/i.test(p.grezzo || '') ? 'tornio' : 'fresa' }, p), programmi, foto);
-    A.param.foglio = { titolo: 'Attrezzaggio ' + (p.nome || ''), html, nome: 'attrezzaggio-' + String(p.nome || 'pezzo').replace(/[^A-Za-z0-9_-]+/g, '_') + '.html' };
+    const s = A.scritto, suoi = { nome: s(p.nome), disegno: s(p.disegno), materiale: A.scrittoMat({ n: p.materiale }), grezzo: s(p.grezzo), origine: s(p.origine, ORIGINI_APP), fissaggio: s(p.fissaggio),
+      note: String(p.note || '').split('\n').map(r => (r.length < 30 ? s(r) : r)).join('\n'),   // le righe lunghe possono essere le note del ciclo di lavoro proposto, che sono dell'app
+      misure: (p.misure || []).map(q => Object.assign({}, q, { nome: s(q.nome) })) };
+    const html = htmlFoglio(Object.assign({ modo: /^\s*D\s*\d/i.test(p.grezzo || '') || /^\s*(barra|Ø)/i.test(p.grezzo || '') ? 'tornio' : 'fresa' }, p, suoi), programmi.map(q => Object.assign({}, q, { titolo: s(q.titolo) })), foto);
+    A.param.foglio = { titolo: A.trad('Attrezzaggio ' + s(p.nome || '')), html, nome: 'attrezzaggio-' + String(p.nome || 'pezzo').replace(/[^A-Za-z0-9_-]+/g, '_') + '.html' };
     A.vai('foglio');
   }
   A.foglioDaProgramma = L => {
@@ -508,20 +513,20 @@
     const qq = t.toLowerCase();
     // materiali
     A.materiali().forEach((x, i) => {
-      if (x.n.toLowerCase().includes(qq) || String(x.g).toLowerCase().includes(qq)) metti(x.n, 'Fresa ' + x.vc + ' · Punta ' + x.dvc + ' · Maschio ' + x.tvc + (x.lvc ? ' · Tornio ' + x.lvc : '') + ' m/min', () => { A.param.materiale = i; A.vai('materiale'); });
+      if (x.n.toLowerCase().includes(qq) || String(x.g).toLowerCase().includes(qq)) metti(A.scrittoMat(x), 'Fresa ' + x.vc + ' · Punta ' + x.dvc + ' · Maschio ' + x.tvc + (x.lvc ? ' · Tornio ' + x.lvc : '') + ' m/min', () => { A.param.materiale = i; A.vai('materiale'); });
     });
     // utensili della tabella: T5 oppure il nome
     utensili().forEach(u => {
-      if (T === 'T' + u.t || A.descrUt(u).toLowerCase().includes(qq)) metti('T' + u.t + ' ' + A.descrUt(u), u.note || 'Tabella utensili', () => { A.param.utensile = u.id; A.vai('utensile'); });
+      if (T === 'T' + u.t || A.descrUt(u).toLowerCase().includes(qq)) metti('T' + u.t + ' ' + A.descrUt(u), u.note ? A.scritto(u.note) : 'Tabella utensili', () => { A.param.utensile = u.id; A.vai('utensile'); });
     });
     // schermate e calcolatori; problemi di lavorazione
     if (qq.length > 2) O.cercaRimedi('', qq).filter(x => x.t.toLowerCase().includes(qq) || x.parole.includes(qq)).slice(0, 4).forEach(x => metti(x.t, 'Problemi e rimedi', () => { A.param.rimedi = x.t; A.vai('rimedi'); }));
     A.MENU.forEach(([id, , tt, sotto]) => { if ((tt + ' ' + sotto).toLowerCase().includes(qq)) metti(tt, sotto, () => A.vai(id)); });
     (A.CALC || []).forEach(c => { if (c.t.toLowerCase().includes(qq)) metti('Calcolatrice: ' + c.t, 'Calcolatrice di taglio', () => { A.mem.calc = c.id; A.salva(); A.vai('calcoli'); }); });
     // programmi, pezzi, macro
-    (A.mem.salvati || []).forEach(p => { if ((p.nome + ' ' + (p.titolo || '')).toLowerCase().includes(qq)) metti(p.nome + ' ' + (p.titolo || ''), 'Programma salvato · ' + p.data, () => { A.param.listato = { righe: p.righe, nome: p.nome, tipo: p.tipo, idSalvato: p.id, iso: p.iso || null, ling: p.ling || 'iso' }; A.vai('listato'); }); });
-    pezzi().forEach(p => { if ((p.nome + ' ' + (p.disegno || '') + ' ' + (p.materiale || '') + ' ' + (p.cliente || '') + ' ' + (p.commessa || '') + ' ' + (p.note || '')).toLowerCase().includes(qq)) metti(p.nome, 'Pezzo' + (p.disegno ? ' · ' + p.disegno : '') + (p.cliente ? ' · ' + p.cliente : '') + (p.commessa ? ' · comm. ' + p.commessa : ''), () => { A.param.pezzo = p.id; A.vai('pezzo'); }); });
-    (A.mem.macro || []).forEach((mc, i) => { if ((mc.nome + ' ' + mc.num).toLowerCase().includes(qq)) metti(mc.nome, 'Macro O' + mc.num, () => { A.param.macro = { i }; A.vai('macroModifica'); }); });
+    (A.mem.salvati || []).forEach(p => { if ((p.nome + ' ' + (p.titolo || '')).toLowerCase().includes(qq)) metti(p.nome + ' ' + A.scritto(p.titolo || ''), 'Programma salvato · ' + p.data, () => { A.param.listato = { righe: p.righe, nome: p.nome, tipo: p.tipo, idSalvato: p.id, iso: p.iso || null, ling: p.ling || 'iso' }; A.vai('listato'); }); });
+    pezzi().forEach(p => { if ((p.nome + ' ' + (p.disegno || '') + ' ' + (p.materiale || '') + ' ' + (p.cliente || '') + ' ' + (p.commessa || '') + ' ' + (p.note || '')).toLowerCase().includes(qq)) metti(A.scritto(p.nome), 'Pezzo' + (p.disegno ? ' · ' + A.scritto(p.disegno) : '') + (p.cliente ? ' · ' + A.scritto(p.cliente) : '') + (p.commessa ? ' · comm. ' + A.scritto(p.commessa) : ''), () => { A.param.pezzo = p.id; A.vai('pezzo'); }); });
+    (A.mem.macro || []).forEach((mc, i) => { if ((mc.nome + ' ' + mc.num).toLowerCase().includes(qq)) metti(A.scritto(mc.nome, O.MACRO_MODELLI.map(x => x.nome)), 'Macro O' + mc.num, () => { A.param.macro = { i }; A.vai('macroModifica'); }); });
     O.MACRO_MODELLI.forEach(mc => { if ((mc.nome + ' ' + mc.num).toLowerCase().includes(qq)) metti(mc.nome, 'Modello di macro O' + mc.num, () => { A.param.macro = { modello: mc.id }; A.vai('macroModifica'); }); });
     return out.slice(0, 20);
   };

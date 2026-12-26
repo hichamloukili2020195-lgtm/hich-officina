@@ -2733,4 +2733,15 @@ prova('spiegazione: smussi e raccordi sullo spigolo, ripetizioni', () => {
   assert.ok(/fino a X 50 .*Smusso di 2 mm sullo spigolo/.test(f('G1 X50. ,C2. F200')) && !/C 2/.test(f('G1 X50. ,C2. F200'))); assert.ok(/Raccordo di raggio 5 mm/.test(f('G1 Y30. ,R5.'))); assert.ok(/Smusso di 1 mm/.test(f('G1 X40. C1.', 'tornio')) && /Raccordo di raggio 3 mm/.test(f('G1 Z-20. R3.', 'tornio')));
   assert.ok(/Ripete il foro 5 volte/.test(f('G91 G81 X10. Z-5. R-2. K5 F90')) && /qui non fora/.test(f('G81 Z-5. R2. L0 F90'))); assert.ok(!/Ripete|Smusso|Raccordo/.test(f('G2 X50. Z-25. R5.', 'tornio')) && !/Ripete/.test(f('G83 X1. Z-5. R2. I3. J1. K1. F90')));
 });
+prova('tornio: un ultimo pezzetto in X più corto del raggio di punta non finisce dentro la compensazione', () => {
+  // spallamento di 1 mm con lo smusso C1 al piede: restavano 6 millesimi fra lo smusso e il grezzo, e con G42 la macchina va in allarme
+  const c = { nmax: 3000, t: 1, dg: 25, punti: [{ x: 0, z: 0 }, { x: 13.007, z: 0, smusso: 1 }, { x: 13.007, z: -11 }, { x: 22.987, z: -11 }, { x: 22.987, z: -20, smusso: 1 }, { x: 25, z: -20 }], ap: 2, sx: 0.4, sz: 0.1, ff: 0.1, finitura: true, vc: 170, f: 0.2 };
+  ['passate', 'ciclo'].forEach(metodo => {
+    const r = O.gcodeTornio('profilo', Object.assign({ metodo }, c)); assert.ok(!r.errore, r.errore); const R = r.righe, a = R.findIndex(x => /G42/.test(x)), b = R.findIndex((x, i) => i > a && /G40/.test(x)); let x = null, z = null; const corti = [];
+    R.slice(a, b).forEach(q => { const X = /X(-?[\d.]+)/.exec(q), Z = /Z(-?[\d.]+)/.exec(q), nx = X ? +X[1] : x, nz = Z ? +Z[1] : z; if (x !== null && z !== null && /G[123]/.test(q) && Math.hypot((nx - x) / 2, nz - z) < 0.4) corti.push(q); x = nx; z = nz; });
+    assert.deepStrictEqual(corti, [], metodo + ': ' + corti.join(' | ')); assert.ok(R.slice(a, b).some(q => /X27/.test(q)), metodo + ': manca l\'uscita dal pezzo');
+  });
+  // con lo spallamento alto il programma resta come prima
+  const n = O.gcodeTornio('profilo', Object.assign({}, c, { metodo: 'passate', dg: 40, punti: c.punti.slice(0, 5).concat({ x: 40, z: -20 }) })).righe; assert.ok(n.includes('G1 X40.') && n.includes('G1 X42.'));
+});
 console.log(process.exitCode ? 'PROVE FALLITE' : 'OK ' + n + ' prove');

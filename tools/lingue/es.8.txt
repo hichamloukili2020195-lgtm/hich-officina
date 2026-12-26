@@ -1838,3 +1838,6 @@ G0-G3, G17-G19, G28, G40-G43, G52, G54, G65, G68, G16, G73, G80-G89 con repetici
 #487
 {} error y {} avisos
 {*} = {} rpm
+Dibujo: {*}
+Elementos
+capas ocultas

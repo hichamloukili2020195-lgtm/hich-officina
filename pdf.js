@@ -10,10 +10,13 @@
   const num = v => { const n = Number(String(v === undefined || v === null ? '' : v).replace(',', '.')); return v === '' || v === null || v === undefined ? NaN : n; };
   const SCALE = [100, 50, 20, 10, 5, 2, 1, 0.5, 0.2, 0.1, 0.05, 0.02, 0.01];   // 100 = 100:1 ... 0.01 = 1:100
 
+  // Il PDF usa i caratteri di serie, che hanno solo le lettere dell'Europa occidentale: le altre lettere latine (turco, polacco...) perdono il segno, non diventano "?"
+  const SIMILI = { 'ı': 'i', 'İ': 'I', 'ł': 'l', 'Ł': 'L', 'đ': 'd', 'Đ': 'D', 'œ': 'oe', 'Œ': 'OE', '‘': "'", '’': "'", '“': '"', '”': '"', '„': '"', '–': '-', '—': '-', '−': '-', '…': '...', '≤': '<=', '≥': '>=', '⌀': 'Ø' };
+  const semplice = t => Array.from(t).map(ch => (ch.codePointAt(0) < 256 || ch === '€' ? ch : SIMILI[ch] || (/^[A-Za-z]/.test(ch.normalize('NFD')) ? ch.normalize('NFD')[0] : ch))).join('');
   /** Testo per PDF: tra parentesi, con i caratteri speciali e gli accenti in ottale (codifica WinAnsi). */
   function testoPdf(t) {
     let o = '';
-    for (const ch of String(t === undefined || t === null ? '' : t)) {
+    for (const ch of semplice(String(t === undefined || t === null ? '' : t))) {
       const c = ch.codePointAt(0);
       if (ch === '(' || ch === ')' || ch === '\\') o += '\\' + ch;
       else if (c >= 32 && c < 127) o += ch;
@@ -80,11 +83,11 @@
       c.push('0 g 0 G');
     }
     // cartiglio
-    const titolo = opz.titolo || 'Disegno';
+    const T = s => (O.traduci ? O.traduci(s) : s), titolo = opz.titolo || T('Disegno');   // nella lingua scelta; in inglese dove le lettere non sono latine
     testo((M + 4) * PT, (M + CART - 9) * PT, titolo, 14, true);
     const righe = (opz.righe || []).slice(0, 5);
     righe.forEach((r, i) => testo((M + 4) * PT, (M + CART - 18 - i * 6) * PT, r, 9));
-    testo((M + 4) * PT, (M + 3) * PT, 'Scala ' + (scala >= 1 ? scala + ':1' : '1:' + Math.round(1 / scala)) + '  -  CNC Toolbox' + (opz.data ? '  -  ' + opz.data : '') + '  -  ' + (typeof self !== 'undefined' && self.Lingua ? self.Lingua.t('quote in mm, da controllare') : 'quote in mm, da controllare'), 7);
+    testo((M + 4) * PT, (M + 3) * PT, T('Scala') + ' ' + (scala >= 1 ? scala + ':1' : '1:' + Math.round(1 / scala)) + '  -  CNC Toolbox' + (opz.data ? '  -  ' + opz.data : '') + '  -  ' + T('quote in mm, da controllare'), 7);
     if (opz.qr && opz.qr.m) {
       const n = opz.qr.n, mod = Math.min(1.1, (CART - 4) / (n + 2)), lato = mod * n;
       const qx = PW - M - 3 - lato, qy = M + 2;

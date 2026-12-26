@@ -2,6 +2,16 @@
 
 CNC Toolbox (fino alla 2.81 "Hich-Officina"): una voce per versione, la piu recente in alto.
 
+## 2.82.2 - Nomi come li scrivi tu
+**Errori corretti**
+- Con l'app in un'altra lingua i nomi scritti da te cambiavano da soli ("Albero di trasmissione" diventava "Welle di trasmissione"). Ora pezzi, clienti, disegni, quote, utensili, macro, lavori, materiali tuoi e layer restano come li scrivi, in ogni schermata, nel foglio di attrezzaggio e nella scheda condivisa.
+- Sempre in un'altra lingua, il pezzo nuovo, le quote, il materiale nuovo e il lavoro duplicato nascevano con testi in italiano, e l'etichetta con il codice QR e la tabella utensili condivisa avevano le parole in italiano. Ora sono nella lingua scelta.
+- PDF del disegno: il cartiglio restava in italiano, e con l'app in russo, arabo, hindi, cinese, giapponese o coreano l'ultima riga diventava "?????". Ora è nella lingua scelta (in inglese dove le lettere non sono latine).
+- Tornio, profilo con G42: quando il diametro finito era quasi uguale al grezzo, il programma finiva con un tratto di pochi millesimi, più corto del raggio della punta, e la macchina poteva fermarsi con un allarme. Ora il tratto si unisce all'uscita: il pezzo è lo stesso.
+- La vista 3D restava vuota tornando nell'app, se intanto il telefono si era ripreso la memoria della grafica. Ora si ridisegna da sola.
+- Parole lunghe tagliate a metà senza trattino su schermi stretti o con i guanti (soprattutto in tedesco e russo).
+- Non provato: telefono vero, macchina vera.
+
 ## 2.82.1 - Icona nuova
 - Icona nuova scelta dall'autore: la cassetta degli attrezzi con fresa, calibro, calcolatrice e programma. È la stessa sul telefono, nell'app, sul sito e nelle immagini dello Store.
 - Non provato: telefono vero.
