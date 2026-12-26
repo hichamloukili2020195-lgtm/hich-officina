@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generato da tools/lingue.js: non si modifica a mano. -->
+<resources>
+    <string name="sc_cad_l">Чертёж и программа</string>
+    <string name="sc_calcoli">Расчёты</string>
+    <string name="sc_calcoli_l">Калькулятор резания</string>
+    <string name="sc_programma">Новая программа</string>
+    <string name="sc_programma_l">Новая программа ISO</string>
+    <string name="sc_apri">Проверка</string>
+    <string name="sc_apri_l">Проверить и смоделировать программу</string>
+    <string name="condividi">Поделиться</string>
+    <string name="foto_programma">Фото программы</string>
+    <string name="scegli">Выбрать</string>
+</resources>

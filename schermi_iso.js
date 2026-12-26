@@ -13,7 +13,7 @@
   function salvaInArchivio(L) {
     const arch = A.mem.salvati = A.mem.salvati || [];
     const titolo = ((L.righe[1] || '').match(/\(([^)]*)\)/) || [])[1] || L.nome;
-    const voce = { id: Date.now(), nome: L.nome, titolo, tipo: L.tipo, data: new Date().toISOString().slice(0, 10), righe: L.righe.slice(),
+    const voce = { id: Date.now(), nome: L.nome, titolo, tipo: L.tipo, data: A.oggi(), righe: L.righe.slice(),
       iso: L.iso && !L.modificato ? L.iso.slice() : null, ling: L.ling || 'iso' };
     arch.unshift(voce);   // nessun limite di numero: i piu vecchi non si buttano mai senza dirlo; se la memoria e piena lo dice il salvataggio
     L.idSalvato = voce.id;

@@ -19,6 +19,9 @@ const lista = (testa, chiama, L) => testa + '\n' + chiama + '[\n' + L.map(x => J
 // un testo di piu righe occupa piu righe del file: qui si riunisce [prima riga, quante]
 const UNITE = [[39, 3]], unisci = L => { const r = L.slice(); for (const [i, n] of UNITE) { r[i] = L.slice(i, i + n).every(Boolean) ? L.slice(i, i + n).join('\n') : ''; for (let k = 1; k < n; k++) r[i + k] = ''; } return r; };
 scrivi('lingua_chiavi.js', lista('// Generato da tools/lingue.js: testi italiani delle altre lingue. Non si modifica a mano.', 'Lingua.chiavi(', unisci(K)));
+// i pochi testi della parte Android (scorciatoie dell'icona, "Condividi"): dalle stesse traduzioni a values-xx (l'inglese e scritto a mano)
+const RES = 'android/app/src/main/res/', testiAndroid = [...fs.readFileSync(path.join(rad, RES, 'values/shortcuts.xml'), 'utf8').matchAll(/<string name="(\w+)">([^<]*)<\/string>/g)].map(m => [m[1], m[2]]);
+const xml = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/(['"])/g, '\\$1');
 for (const l of LINGUE) {
   const v = new Array(K.length).fill('');
   for (const f of fs.readdirSync(dir).filter(f => new RegExp('^' + l + '\\.\\d+\\.txt$').test(f))) {
@@ -35,6 +38,9 @@ for (const l of LINGUE) {
     chiudi();
   }
   scrivi('lingua_' + l + '.js', lista('// Generato da tools/lingue.js. Le traduzioni si correggono in tools/lingue/' + l + '.N.txt.', "Lingua.registraLista('" + l + "', ", unisci(v)));
+  const android = testiAndroid.filter(([, it]) => /[a-z]{3}/.test(it)).map(([n, it]) => { const x = v[K.indexOf(it)]; if (!x) err('values-' + l + ': manca "' + it + '"'); return '    <string name="' + n + '">' + xml(x || it) + '</string>'; });
+  if (!controlla) fs.mkdirSync(path.join(rad, RES, 'values-' + l), { recursive: true });
+  scrivi(RES + 'values-' + l + '/shortcuts.xml', '<?xml version="1.0" encoding="utf-8"?>\n<!-- Generato da tools/lingue.js: non si modifica a mano. -->\n<resources>\n' + android.join('\n') + '\n</resources>\n');
   console.log(l + ': ' + v.filter(Boolean).length + ' testi su ' + K.length);
 }
 console.log(guasti ? 'FALLITA lingue' : 'OK lingue'); process.exitCode = guasti ? 1 : 0;

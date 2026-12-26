@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const A = window.App, O = A.O, el = A.el, esc = A.esc, fmt = A.fmt;
-  const oggi = () => new Date().toISOString().slice(0, 10);
+  const oggi = A.oggi;
   const haDati = m => ['salvati', 'pezzi', 'macro', 'tabellaUt', 'lavori'].some(k => (m[k] || []).length) || Array.isArray(m.materiali);
 
   // ----- annulla: il messaggio in basso resta 8 secondi con un tasto che rimette tutto come prima -----

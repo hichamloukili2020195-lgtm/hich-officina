@@ -149,14 +149,14 @@
         corpo.appendChild(el('button', { class: 'pul sec', id: 'lav-salva', html: A.icona('salva') + 'Salva questo lavoro con un nome', onclick: async () => {
           const nome = await A.chiedi('Nome del lavoro', { nota: 'Per esempio il codice del disegno.' });
           if (nome === null || !String(nome).trim()) return;
-          salvati.unshift({ id: 'l' + Date.now(), nome: String(nome).trim(), data: new Date().toISOString().slice(0, 10), stato: JSON.parse(JSON.stringify({ modo: S.modo, mat: S.mat, fresa: S.fresa, tornio: S.tornio })) });
+          salvati.unshift({ id: 'l' + Date.now(), nome: String(nome).trim(), data: A.oggi(), stato: JSON.parse(JSON.stringify({ modo: S.modo, mat: S.mat, fresa: S.fresa, tornio: S.tornio })) });
           A.salva(); tutto(); A.avviso('Lavoro salvato');
         } }));
         if (!salvati.length) corpo.appendChild(el('p', { class: 'leggenda', testo: 'Nessun lavoro salvato: salva il primo e lo ritrovi qui.' }));
         salvati.forEach(w => corpo.appendChild(el('div', { class: 'lav-salvato', 'data-lavoro': w.id }, [
           el('div', { class: 't' }, [el('b', { testo: A.scritto(w.nome) }), el('small', { testo: (w.stato.modo === 'tornio' ? 'Tornio' : 'Fresa') + ' · ' + w.data })]),
           el('button', { class: 'pul sec', testo: 'Apri', 'aria-label': 'Apri ' + A.scritto(w.nome), onclick: () => { const st = JSON.parse(JSON.stringify(w.stato)); S.modo = st.modo; S.mat = st.mat; S.fresa = st.fresa; S.tornio = st.tornio; scelta = null; S.aperta = null; S.passo = 1; A.salva(); tutto(); } }),
-          el('button', { class: 'icona-pul', 'aria-label': 'Duplica ' + A.scritto(w.nome), html: A.icona('copia'), onclick: () => { salvati.unshift({ id: 'l' + Date.now(), nome: A.trad(A.scritto(w.nome) + ' (copia)'), data: new Date().toISOString().slice(0, 10), stato: JSON.parse(JSON.stringify(w.stato)) }); A.salva(); tutto(); } }),
+          el('button', { class: 'icona-pul', 'aria-label': 'Duplica ' + A.scritto(w.nome), html: A.icona('copia'), onclick: () => { salvati.unshift({ id: 'l' + Date.now(), nome: A.trad(A.scritto(w.nome) + ' (copia)'), data: A.oggi(), stato: JSON.parse(JSON.stringify(w.stato)) }); A.salva(); tutto(); } }),
           el('button', { class: 'icona-pul', 'aria-label': 'Elimina ' + A.scritto(w.nome), html: A.icona('cestino'), onclick: async () => { if (!(await A.conferma('Eliminare il lavoro?', '"' + A.scritto(w.nome) + '" viene tolto dall\'elenco.', 'Elimina', true))) return; A.eliminaVoce('lavori', w, 'Lavoro eliminato'); tutto(); } })])));
       };
       const interruttore = (testo, on, cambia, id) => el('button', { class: 'lav-int' + (on ? ' on' : ''), role: 'switch', 'aria-checked': on ? 'true' : 'false', id, onclick: () => cambia(!on) }, [el('span', { class: 't', testo }), el('span', { class: 'sw', 'aria-hidden': 'true' })]);

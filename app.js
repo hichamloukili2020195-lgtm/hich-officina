@@ -120,6 +120,8 @@
     for (let i = 0; i < testo.length; i++) { h ^= testo.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
     return h.toString(16).padStart(8, '0');
   }
+  /** Il giorno di oggi secondo il telefono, AAAA-MM-GG (toISOString da quello di Greenwich: la mattina in Asia o la sera in America era il giorno sbagliato). */
+  const oggi = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
   let mem = {}, guasto = null;   // guasto: 'rovinati' = i dati non si leggono; 'persi' = spariti ma c'e una copia automatica (schermi_fiducia.js)
   try { mem = JSON.parse(localStorage.getItem(CHIAVE) || '{}') || {}; } catch (e) {
     mem = {}; guasto = 'rovinati';
@@ -128,7 +130,7 @@
   // valori della versione 1 (calcolatori): si tengono
   try { const v1 = JSON.parse(localStorage.getItem('hich-officina-v1') || 'null'); if (v1 && !mem.valori && v1.valori) mem.valori = v1.valori; } catch (e) { /* niente */ }
   mem = migra(mem);
-  if (!mem.primoUso) mem.primoUso = new Date().toISOString().slice(0, 10);
+  if (!mem.primoUso) mem.primoUso = oggi();
   let salvaTimer = null, salvaFallito = false;
   function scrivi() {
     salvaTimer = null;
@@ -176,10 +178,11 @@
   const sceltaMateriali = (vuota) => (vuota ? [['', vuota]] : []).concat(materiali().map((m, i) => [String(i), scrittoMat(m)]));
 
   // ----- avvisi brevi -----
+  /** Messaggio in basso: due secondi se e breve, se e lungo il tempo di leggerlo (il motivo di un invio non riuscito e di due righe). */
   function avviso(t) {
     const x = $('toast'); x.textContent = t; x.classList.add('vedi');
     vibra(10);
-    clearTimeout(avviso._t); avviso._t = setTimeout(() => x.classList.remove('vedi'), 2000);
+    clearTimeout(avviso._t); avviso._t = setTimeout(() => x.classList.remove('vedi'), Math.max(2000, Math.min(9000, String(t).length * 65)));
   }
 
   // ----- moduli: una riga per campo, etichetta a sinistra e valore a destra -----
@@ -273,8 +276,15 @@
       t.remove(); avviso(ok ? (cosa || 'Testo') + ' copiato' : 'Non riesco a copiare: tieni premuto sul testo'); return ok;
     }
   }
-  function scarica(nome, testo) {
-    if (ANDROID) { try { avviso(ANDROID.salvaFile(nome, testo)); return; } catch (e) { /* sotto */ } }
+  /** Nell'APK: in Download/CNC Toolbox c'e gia un file con questo nome? Uguale: va bene quello (true). Diverso: si chiede se sostituirlo (true) o tenerli tutti e due (false); null = annullato. */
+  async function alPosto(nome, testo) {
+    const s = ANDROID.statoFile ? ANDROID.statoFile(nome, testo) : 'no';
+    if (s !== 'diverso') return s === 'uguale';
+    return dialogo('Il file c\'è già', () => [el('p', { testo: scritto(nome) + ' è già in Download/CNC Toolbox. Sostituiscilo con quello nuovo, oppure tienili tutti e due: il nuovo prende un altro nome.' })],
+      chiudi => [el('button', { class: 'pul sec', testo: 'Annulla', onclick: () => chiudi(null) }), el('button', { class: 'pul sec', id: 'file-tieni', testo: 'Tieni tutti e due', onclick: () => chiudi(false) }), el('button', { class: 'pul', id: 'file-sostituisci', testo: 'Sostituisci', onclick: () => chiudi(true) })]);
+  }
+  async function scarica(nome, testo) {
+    if (ANDROID) { try { const si = await alPosto(nome, testo); if (si !== null) avviso(si ? ANDROID.sostituisciFile(nome, testo) : ANDROID.salvaFile(nome, testo)); return; } catch (e) { /* sotto */ } }
     const blob = new Blob([testo], { type: /\.pdf$/i.test(nome) ? 'application/pdf' : 'text/plain' });
     const a = el('a', { href: URL.createObjectURL(blob), download: nome });
     document.body.appendChild(a); a.click(); a.remove();
@@ -314,7 +324,7 @@
 
   /** Condivide un file vero (archivio in rete, posta...). */
   async function condividiFile(nome, testo, tipo) {
-    if (ANDROID && ANDROID.condividiFile) { try { ANDROID.condividiFile(nome, testo, tipo || 'text/plain'); return; } catch (e) { /* sotto */ } }
+    if (ANDROID && ANDROID.condividiFile) { try { const si = await alPosto(nome, testo); if (si !== null) ANDROID.condividiFile(nome, testo, tipo || 'text/plain', si); return; } catch (e) { /* sotto */ } }
     try {
       const file = new File([testo], nome, { type: tipo || 'text/plain' });
       if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: nome }); return; }
@@ -545,12 +555,12 @@
     for (let d = 0.1; ; d *= 10) for (const k of [1, 2, 5]) { const p = Number((k * d).toPrecision(3)); if (p >= minimo && p * sc >= px) return p; }
   };
   const App = {
-    migra, hash, chiedi, conferma, SCHEMA,
+    migra, hash, oggi, chiedi, conferma, SCHEMA,
     persPost: i => ({ cambio: i.ppCambio, m8: i.ppM8, m9: i.ppM9, fine: i.ppFine, g43: i.ppG43 !== false, percento: i.ppPercento !== false, commenti: i.ppCommenti, decimali: i.ppDec, passoN: i.ppPasso, iniziali: i.ppIni, finali: i.ppFin }),
     condividiBin,
     O, $, el, esc, tx, trad, scritto, scrittoMat, fmt, arrot, icona, mem, salva, sezione, imp, IMPOSTAZIONI_SERIE, applicaTema, materiali, materiale, sceltaMateriali,
     avviso, modulo, passoRighe, numeri, ANDROID, misuratore, griglia, info, vuoto, copia, scarica, scaricaBin, condividi, condividiFile, salvaIn, stampa, scegliTesto, Foto, riduciFoto, pulsantiFoto, schermoPieno, ruotaSchermo, campoNum, chiudiTastierino, mailSegnalazione, canale, videoDi, linkFuori, LOGO_CANALE,
-    guasto, schermi: {}, param: {}, VERSIONE: '2.82.2'
+    guasto, schermi: {}, param: {}, VERSIONE: '2.82.3'
   };
   window.App = App;
 
@@ -768,14 +778,16 @@
         const q = cerca.value.trim();
         const L = App.cerca ? App.cerca(q) : [];
         risultati.innerHTML = '';
-        risultati.hidden = q.length < 2; menu.hidden = q.length >= 2; if (recBox) recBox.hidden = q.length >= 2;
-        if (q.length < 2) return;
+        const poco = App.cercaPoco(q); risultati.hidden = poco; menu.hidden = !poco; if (recBox) recBox.hidden = !poco;
+        if (poco) return;
         if (!L.length) risultati.appendChild(el('div', { class: 'vuoto', testo: 'Niente per "' + q + '". Prova M10, H7 25, 316, G83, T5 o il nome di un pezzo.' }));
         L.forEach(r => risultati.appendChild(el('button', { class: 'voce', onclick: r.vai }, [el('span', { class: 't' }, [el('b', { testo: r.titolo }), el('small', { testo: r.sotto })]), el('span', { html: icona('avanti', 'freccia') })])));
       });
     }
   };
 
+  /** Troppo poco per cercare: meno di due lettere (in cinese, giapponese e coreano basta un segno: 孔 = foro). */
+  App.cercaPoco = q => q.length < 2 && !/[\u3040-\uffdc]/.test(q);
   /** Ricerca in tutta l'app: lente in testata, finestra sopra qualunque schermata. */
   App.apriCerca = () => {
     document.querySelectorAll('.cerca-globale').forEach(x => x.remove());
@@ -787,7 +799,7 @@
       el('div', { class: 'cerca-globale-testa' }, [campo, el('button', { class: 'pul sec', id: 'cerca-globale-x', type: 'button', testo: 'Chiudi', onclick: chiudi })]), ris]);
     const mostra2 = () => {
       const q = campo.value.trim(); ris.innerHTML = '';
-      if (q.length < 2) { ris.appendChild(el('div', { class: 'vuoto', testo: 'Scrivi almeno due lettere: programmi, pezzi, materiali, filetti, tolleranze, codici G e M, utensili, durezze, schermate.' })); return; }
+      if (App.cercaPoco(q)) { ris.appendChild(el('div', { class: 'vuoto', testo: 'Scrivi almeno due lettere: programmi, pezzi, materiali, filetti, tolleranze, codici G e M, utensili, durezze, schermate.' })); return; }
       const L = App.cerca ? App.cerca(q) : [];
       if (!L.length) ris.appendChild(el('div', { class: 'vuoto', testo: 'Niente per "' + q + '".' }));
       L.forEach(r => ris.appendChild(el('button', { class: 'voce', onclick: () => { chiudi(); r.vai(); } }, [el('span', { class: 't' }, [el('b', { testo: r.titolo }), el('small', { testo: r.sotto })]), el('span', { html: icona('avanti') })])));

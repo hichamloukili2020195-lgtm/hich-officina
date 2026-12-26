@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generato da tools/lingue.js: non si modifica a mano. -->
+<resources>
+    <string name="sc_cad_l">绘图与编程</string>
+    <string name="sc_calcoli">计算</string>
+    <string name="sc_calcoli_l">切削计算器</string>
+    <string name="sc_programma">新建程序</string>
+    <string name="sc_programma_l">新建 ISO 程序</string>
+    <string name="sc_apri">检查</string>
+    <string name="sc_apri_l">检查并仿真程序</string>
+    <string name="condividi">分享</string>
+    <string name="foto_programma">程序照片</string>
+    <string name="scegli">选择</string>
+</resources>

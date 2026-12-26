@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generato da tools/lingue.js: non si modifica a mano. -->
+<resources>
+    <string name="sc_cad_l">बनाएँ और प्रोग्राम करें</string>
+    <string name="sc_calcoli">गणना</string>
+    <string name="sc_calcoli_l">कटिंग कैलकुलेटर</string>
+    <string name="sc_programma">नया प्रोग्राम</string>
+    <string name="sc_programma_l">नया ISO प्रोग्राम</string>
+    <string name="sc_apri">जाँच</string>
+    <string name="sc_apri_l">प्रोग्राम जाँचें और सिमुलेट करें</string>
+    <string name="condividi">साझा करें</string>
+    <string name="foto_programma">प्रोग्राम की फ़ोटो</string>
+    <string name="scegli">चुनें</string>
+</resources>

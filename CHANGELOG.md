@@ -2,6 +2,19 @@
 
 CNC Toolbox (fino alla 2.81 "Hich-Officina"): una voce per versione, la piu recente in alto.
 
+## 2.82.3 - File con il nome giusto, ricerca in ogni lingua
+**Errori corretti**
+- Importante, solo app Android: il pulsante "File .nc" scriveva "Salvato: O0001.nc" ma creava "O0001.nc.txt", e la volta dopo un altro file ("O0001.nc (1).txt"): in macchina si poteva portare il programma vecchio. Ora il nome è quello giusto. Se il file c'è già ed è diverso, l'app chiede se sostituirlo o tenerli tutti e due, e il messaggio dice il nome vero. **Guarda nella cartella Download/CNC Toolbox (e Hich-Officina) se hai file ".txt" doppi.**
+- App Android: se il telefono restava senza memoria con l'app aperta, lo schermo diventava nero finché non la chiudevi. Ora si riapre da sola.
+- Invio alla macchina: se non riusciva, il motivo era in inglese e parlava di porte e tempi ("failed to connect..."). Ora dice in parole semplici se la macchina non risponde, se l'indirizzo è sbagliato o se ha smesso di rispondere. Se all'indirizzo risponde un altro servizio lo dice subito.
+- I messaggi lunghi in basso sparivano dopo due secondi: ora restano il tempo di leggerli.
+- Con l'app in un'altra lingua la ricerca capiva solo le parole italiane. Ora trova schermate, calcolatrici, materiali, macro, problemi e codici con le parole della lingua scelta, anche senza accenti, e in cinese, giapponese e coreano basta un segno.
+- Sempre in un'altra lingua, restavano in italiano i messaggi del telefono (salvataggio, foto, condivisione, invio), le scorciatoie dell'icona, e nome, gruppo e nota dei materiali di serie nella loro scheda.
+- Arabo: i numeri con il segno, le tolleranze e le misure si leggevano girati ("0.5-", "25 x 60 x 100"). Ora sono dritti, anche nel foglio di attrezzaggio stampato.
+- Arabo, hindi, cinese, giapponese e coreano: 22 testi avevano la virgola al posto del punto nei decimali.
+- La data di programmi, pezzi e copie era quella di Greenwich: di notte in Italia, la mattina in Asia o la sera in America era il giorno sbagliato. Ora è quella del telefono, scritta come nella lingua scelta.
+- Provato su un Android 14 simulato (salvataggio, file doppi, condivisione, invio non riuscito). Non provato: telefono vero, macchina vera.
+
 ## 2.82.2 - Nomi come li scrivi tu
 **Errori corretti**
 - Con l'app in un'altra lingua i nomi scritti da te cambiavano da soli ("Albero di trasmissione" diventava "Welle di trasmissione"). Ora pezzi, clienti, disegni, quote, utensili, macro, lavori, materiali tuoi e layer restano come li scrivi, in ogni schermata, nel foglio di attrezzaggio e nella scheda condivisa.

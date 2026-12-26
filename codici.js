@@ -7,6 +7,7 @@
 (function (radice) {
   'use strict';
   const O = typeof module !== 'undefined' && module.exports ? require('./calcoli.js') : radice.Officina;
+  const Ling = typeof module !== 'undefined' && module.exports ? require('./lingua.js') : radice.Lingua;
 
   const GRUPPI_CODICI = [
     ['movimento', 'Movimenti'], ['piani', 'Piani e unità'], ['compensazione', 'Compensazioni'], ['origini', 'Origini e riferimenti'],
@@ -142,9 +143,8 @@
       const n = Number(m[2]);
       return L.filter(k => k.c === c || (m[1] === 'G' && k.c === 'G54' && n >= 54 && n <= 59));
     }
-    const p = String(q).trim().toLowerCase();
-    const peso = k => (k.c.toLowerCase().startsWith(p) ? 0 : k.t.toLowerCase().includes(p) ? 1 : (k.s + ' ' + (k.nota || '')).toLowerCase().includes(p) ? 2 : 9);
-    return L.filter(k => peso(k) < 9).sort((a, b) => peso(a) - peso(b));
+    const p = String(q).trim().toLowerCase(), pesi = new Map(L.map(k => [k, k.c.toLowerCase().startsWith(p) ? 0 : Ling.trova(p, [k.t]) ? 1 : Ling.trova(p, [k.t, k.s, k.nota]) ? 2 : 9]));
+    return L.filter(k => pesi.get(k) < 9).sort((a, b) => pesi.get(a) - pesi.get(b));
   }
 
   const Codici = { CODICI_GM: C, GRUPPI_CODICI, LETTERE_ISO: LETTERE, MACCHINE_CODICI: MACCHINE, cercaCodici, programmaEsempio };

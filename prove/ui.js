@@ -1253,7 +1253,7 @@ const server = http.createServer((q, r) => {
   const copia3 = fs.readFileSync(await dlc.path(), 'utf8');
   const dc3 = JSON.parse(copia3);
   ok(dc3.controllo && !copia3.includes('segreta') && dc3.schema === 2, 'copia con controllo e senza password');
-  ok((await pg3.evaluate(() => App.mem.ultimaCopia)) === new Date().toISOString().slice(0, 10), 'data dell\'ultima copia');
+  ok(await pg3.evaluate(() => App.mem.ultimaCopia === App.oggi()), 'data dell\'ultima copia');
   const rovinata = JSON.stringify(Object.assign({}, dc3, { mem: Object.assign({}, dc3.mem, { salvati: [] }) }));
   await vai3('scambio');
   await pg3.evaluate(t => App.scambioAnalizza(t), rovinata); await pg3.waitForTimeout(100);

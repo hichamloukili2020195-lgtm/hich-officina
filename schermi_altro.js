@@ -309,12 +309,13 @@
       const x = A.materiali()[i];
       if (!x) { A.vai('materiali'); return; }
       const v = {};
-      CAMPI_MAT.forEach(([k]) => { v[k] = x[k] === undefined || x[k] === null ? '' : String(x[k]); });
+      CAMPI_MAT.forEach(([k]) => { v[k] = x[k] === undefined || x[k] === null ? '' : TESTO.includes(k) ? A.trad(A.scrittoMat(x, k)) : String(x[k]); });
+      const visti = Object.assign({}, v), testo = k => (v[k] === visti[k] ? String(x[k] === undefined || x[k] === null ? '' : x[k]) : String(v[k]).trim());   // un nome di serie non toccato resta quello di serie: cambiando lingua si traduce ancora
       const pan = el('div', { class: 'pannello' }), msg = el('div');
       m.append(pan, msg);
       A.modulo(pan, CAMPI_MAT.map(([k, et, u, sub]) => ({ id: k, et, u, sub, tipo: TESTO.includes(k) ? 'testo' : undefined, largo: k === 'note' })), v, () => { msg.innerHTML = ''; });
       m.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul', html: A.icona('salvati') + 'Salva', onclick: () => {
-        const nuovo = { n: String(v.n).trim(), g: String(v.g).trim() || A.trad('Miei materiali'), note: String(v.note || '') };
+        const nuovo = { n: testo('n'), g: testo('g') || A.trad('Miei materiali'), note: testo('note') };
         if (!nuovo.n) { msg.innerHTML = '<p class="errore">Il nome non può essere vuoto.</p>'; return; }
         for (const [k, et] of CAMPI_MAT) {
           if (TESTO.includes(k)) continue;
@@ -326,7 +327,7 @@
         }
         if (x.nohss) nuovo.nohss = true;
         const tutti = JSON.parse(JSON.stringify(A.materiali()));
-        if (tutti.some((y, j) => j !== i && y.n === nuovo.n)) { msg.innerHTML = '<p class="errore">Esiste già un materiale con questo nome.</p>'; return; }
+        if (tutti.some((y, j) => j !== i && (y.n === nuovo.n || A.trad(A.scrittoMat(y)) === A.trad(A.scrittoMat(nuovo))))) { msg.innerHTML = '<p class="errore">Esiste già un materiale con questo nome.</p>'; return; }
         tutti[i] = nuovo; A.mem.materiali = tutti; A.salva(); A.avviso('Materiale salvato'); A.vai('materiali');
       } })]));
       m.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul peric', html: A.icona('cestino') + 'Elimina materiale', onclick: e => {

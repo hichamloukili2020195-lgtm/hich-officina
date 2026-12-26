@@ -29,6 +29,7 @@ passo('file per l\'uso senza rete', () => {
 });
 passo('pagine del sito aggiornate', () => esegui(['tools/sito.js', '--controlla']));
 passo('nome dell\'app', () => esegui(['prove/nome.js']));
+passo('parte Android: frasi, invio, salvataggio', () => esegui(['prove/telefono.js'], { timeout: 120000 }));
 passo('dizionari delle lingue', () => esegui(['tools/lingue.js', '--controlla']));
 passo('tabelle e formule di riferimento', () => esegui(['prove/riferimenti.js']));
 passo('calcoli e programmi', () => esegui(['prove/prove.js']));

@@ -137,6 +137,9 @@ const server = http.createServer((q, r) => {
   await pg.goto(url); await pg.waitForTimeout(300);
   ok(await pg.evaluate(() => Lingua.corrente === 'en'), 'telefono in svedese: inglese');
   await pg.context().close();
+  // 2.82.3: nelle lingue che scrivono i decimali col punto nessuna voce ha la virgola (Ra 0,9) e nelle altre nessuna ha il punto
+  { const L = require('../lingua.js'), carica = f => (0, eval)(fs.readFileSync(path.join(radice, f), 'utf8')); global.self = global.window = global; global.Lingua = L; global.Officina = require('../rimedi.js'); ['lingua_en.js', 'lingua_en_messaggi.js', 'lingua_en_pratica.js', 'lingua_chiavi.js'].forEach(carica);
+    for (const l of ['en', 'ar', 'hi', 'zh', 'ja', 'ko']) { if (l !== 'en') carica('lingua_' + l + '.js'); const v = Object.values(L.dizionari[l]).filter(x => /\d,\d/.test(x)); ok(!v.length, l + ', decimali con la virgola: ' + v.slice(0, 5).join(' | ')); } }
   // 5) 2.74.0: ogni altra lingua: si carica da sola, barra tradotta, schermate senza errori e senza scorrere di lato, numeri e commenti giusti
   const LOC = { es: 'es-ES', fr: 'fr-FR', de: 'de-DE', tr: 'tr-TR', ru: 'ru-RU', ar: 'ar-EG', hi: 'hi-IN', zh: 'zh-CN', ja: 'ja-JP', ko: 'ko-KR' };
   await Promise.all(Object.keys(LOC).map(async l => {
@@ -162,6 +165,46 @@ const server = http.createServer((q, r) => {
       }
       ok(!esce.length, l + ', parole fuori dal pulsante: ' + esce.join(' | ')); await q.setViewportSize(largo); }
     if (!/zh|ja|ko/.test(l)) { const largo = q.viewportSize(), s = await spezzate(q, schermi); ok(!s.length, l + ', parole spezzate: ' + s.join(' | ')); await q.setViewportSize(largo); }
+    // 2.82.3: la ricerca trova ogni voce con una parola del suo titolo nella lingua scelta (prima capiva solo l'italiano), anche senza accenti
+    { const no = await q.evaluate(() => {
+        const O = App.O, T = s => Lingua.t(s), no = [], liscia = s => s.normalize('NFD').replace(/[\u0300-\u036f\u064b-\u065f]/g, '').normalize('NFC').toUpperCase(), parola = s => T(s).split(/[\s,:;()/]+/).sort((a, b) => b.length - a.length)[0];
+        const prova = (dove, voci, cerca) => voci.forEach(v => { for (const w of [parola(v), liscia(parola(v))]) if (!cerca(w, v)) { no.push(dove + ': ' + w); break; } }), tutto = (w, v) => App.cerca(w).some(x => T(x.titolo).includes(T(v)));
+        prova('schermate', App.MENU.map(x => x[2]), tutto); prova('calcolatrici', App.CALC.map(x => x.t), tutto); prova('materiali', O.MATERIALI.map(x => x.n), tutto); prova('macro', O.MACRO_MODELLI.map(x => x.nome), tutto);
+        prova('rimedi', O.RIMEDI.map(x => x.t), (w, v) => tutto(w, v) && O.cercaRimedi('', w).some(x => x.t === v)); prova('codici', O.CODICI_GM.map(x => x.t), (w, v) => O.cercaCodici(w).some(x => x.t === v));
+        for (const [w, t] of [['Albero', 'Linguetta 8 x 7'], ['Linguetta', 'Linguetta 8 x 7'], ['Foro', 'Anello elastico 30']]) T(w).split(/[\s()]+/).filter(Boolean).forEach(x => { if (!App.cerca(x + ' 30').some(y => y.titolo === t)) no.push('norme: ' + x + ' 30'); });   // in hindi 'की (Key)': va bene l'una o l'altra parola
+        // le parole suggerite nei campi di ricerca (Cerca: vibra, bava, maschio...) devono trovare qualcosa
+        const esempi = s => T(s).replace(/^[^:：]*[:：]/, '').replace(/(\.\.\.|…).*$/, '').split(/[,،、，]/).map(x => x.trim()).filter(Boolean);
+        esempi('Cerca: vibra, bava, maschio...').forEach(w => { if (!O.cercaRimedi('', w).length) no.push('esempio nei rimedi: ' + w); }); esempi('Codice o parola: G83, M6, foratura, raggio...').forEach(w => { if (!O.cercaCodici(w).length) no.push('esempio nei codici: ' + w); });
+        return no;
+      });
+      ok(!no.length, l + ', la ricerca non trova (' + no.length + '): ' + no.slice(0, 12).join(' | ')); }
+    // 2.82.3: la scheda di un materiale di serie: nome, gruppo e nota nella lingua scelta; se non si toccano restano di serie (cambiando lingua si traducono ancora)
+    { const no = await q.evaluate(async () => {
+        const at = ms => new Promise(r => setTimeout(r, ms)), O = App.O, no = [], prima = App.mem.materiali, i = App.materiali().findIndex(x => x.note && Lingua.t(x.note) !== x.note), x = O.MATERIALI[i], campo = k => document.querySelector('#f-' + k), salva = () => [...document.querySelectorAll('#schermo .pulsanti .pul')][0].click();
+        const apri = async () => { App.param.materiale = i; location.hash = 'home'; await at(30); location.hash = 'materiale'; await at(60); };
+        await apri(); for (const k of ['n', 'g', 'note']) if (campo(k).value !== Lingua.t(x[k])) no.push(k + ': ' + campo(k).value);
+        campo('vc').value = '123'; campo('vc').dispatchEvent(new Event('input', { bubbles: true })); campo('vc').dispatchEvent(new Event('change', { bubbles: true })); salva(); await at(50);
+        const y = App.materiali()[i]; if (y.n !== x.n || y.g !== x.g || y.note !== x.note || Number(y.vc) !== 123) no.push('salvato: ' + JSON.stringify(y));
+        await apri(); campo('n').value = Lingua.t(O.MATERIALI[i + 1].n); campo('n').dispatchEvent(new Event('input', { bubbles: true })); campo('n').dispatchEvent(new Event('change', { bubbles: true })); salva(); await at(50); if (App.materiali()[i].n !== x.n) no.push('due materiali con lo stesso nome: ' + App.materiali()[i].n);
+        App.mem.materiali = prima; App.salva(); return no;
+      });
+      ok(!no.length, l + ', scheda del materiale: ' + no.join(' | ')); }
+    // 2.82.3: in arabo un numero col segno, una tolleranza e una misura si leggono da sinistra (il segno prima del numero, il punto dopo Z50): si guarda dove cade ogni lettera sullo schermo
+    if (l === 'ar') { const no = await q.evaluate(async () => {
+        const at = ms => new Promise(r => setTimeout(r, ms)), no = [], casa = document.querySelector('#schermo'), T = s => Lingua.t(s);
+        const gira = (e, pezzi) => { const n = document.createTreeWalker(e, NodeFilter.SHOW_TEXT).nextNode(); for (const p of pezzi) { const i = n.data.indexOf(p); if (i < 0) { no.push('manca ' + p + ' in ' + n.data); continue; } const x = [...p].map((c, k) => { const g = document.createRange(); g.setStart(n, i + k); g.setEnd(n, i + k + 1); return g.getBoundingClientRect().left; }); if (x.some((v, k) => k && v < x[k - 1] - 0.5)) no.push('girato: ' + p + ' in ' + n.data); } };
+        location.hash = 'home'; await at(60); const box = document.createElement('div'); box.style.whiteSpace = 'nowrap'; casa.appendChild(box);
+        const casi = [['-0.026', ['-0.026']], ['±0.02 mm', ['±0.02 mm']], ['+0.1 -0.05', ['+0.1 -0.05']], ['20 h6 → 19.987 … 20', ['20 h6', '19.987 … 20']], [T('Grezzo') + ' 100 x 60 x 25 mm', ['100 x 60 x 25']], [T('Grezzo') + ' -0.5 mm', ['-0.5']], [T('Programma') + ' +0.1 / -0.05', ['+0.1 / -0.05']], [T('Programma') + ': G0 Z50.', ['G0 Z50.']], [T('Fatto') + ' 10-20 ' + T('Foro'), ['10', '20']]];
+        const righe = casi.map(([t]) => { const e = document.createElement('p'); e.textContent = t; box.appendChild(e); return e; }); await at(60); casi.forEach(([, p], i) => gira(righe[i], p)); if (!righe.some(e => /\u2066/.test(e.textContent))) no.push('nessun numero chiuso');
+        const ch = document.createElement('div'); ch.className = 'chiamata'; ch.textContent = 'G65 P9101 X-10. Z50.'; box.appendChild(ch); await at(40); gira(ch, ['G65 P9101 X-10. Z50.']); if (/[\u2066-\u2069]/.test(ch.textContent)) no.push('segni invisibili in un codice'); box.remove();
+        // il foglio di attrezzaggio stampato: numeri dritti anche li, celle allineate a destra; nei testi che escono (copia, condividi) nessun segno invisibile
+        const F = App.O.htmlFoglio({ nome: 'P1', grezzo: '100 x 60 x 25', misure: [{ nome: T('Foro'), nominale: '20', toll: '+0.1 -0.05' }], modo: 'fresa' }, [{ righe: ['%', 'O1', 'G21 G90', 'T1 M6', 'S1000 M3', 'G0 X-10 Y0', 'G0 Z2', 'G1 Z-5 F100', 'G1 X50', 'G0 Z50', 'M30', '%'], nome: 'O0001', tipo: 'fresa' }], []), f = document.createElement('iframe'); f.style.width = '700px'; document.body.appendChild(f); f.contentDocument.open(); f.contentDocument.write(F); f.contentDocument.close(); await at(80);
+        const cella = t => [...f.contentDocument.querySelectorAll('td')].find(x => x.textContent.replace(/[\u2066-\u2069]/g, '') === t); for (const t of ['100 x 60 x 25', '+0.1 -0.05', '-10 / 50']) { const c = cella(t); if (!c) no.push('foglio: manca ' + t); else gira(c, [t]); }
+        [...f.contentDocument.querySelectorAll('td')].filter(x => !x.querySelector('*') && /^[\u2066]?[-+]\d/.test(x.textContent)).forEach(x => gira(x, [x.textContent.replace(/[\u2066-\u2069]/g, '')])); if (getComputedStyle(cella('+0.1 -0.05')).direction !== 'rtl' || !/start|right/.test(getComputedStyle(cella('+0.1 -0.05')).textAlign)) no.push('foglio: allineamento'); f.remove();
+        if (/[\u2066-\u2069]/.test(T('Riga 12: manca Z-5') + T('Tolleranza non capita: scrivi H7, ±0,05 oppure +0,1 -0,05'))) no.push('segni invisibili nei testi che escono');
+        return no;
+      });
+      ok(!no.length, 'ar, numeri girati: ' + no.join(' | ')); }
     // 2.82.2: il PDF del disegno: cartiglio nella lingua scelta (in inglese dove le lettere non sono latine), mai "?" al posto delle lettere
     { const pdf = await q.evaluate(async () => {
         const at = ms => new Promise(r => setTimeout(r, ms)), prima = App.mem.cad; App.mem.cad = { fz: 20, mat: '8', entita: [{ id: 1, tipo: 'rett', x0: 0, y0: 0, x1: 80, y1: 50, r: 0, lav: [{ op: 'contorno', prof: 5, lato: 'esterno' }] }, { id: 2, tipo: 'cerchio', cx: 20, cy: 20, r: 5, layer: 'QUOTE', lav: [] }], nascosti: ['QUOTE'] };

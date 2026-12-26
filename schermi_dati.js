@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   const A = window.App, O = A.O, el = A.el, esc = A.esc;
-  const oggi = () => new Date().toISOString().slice(0, 10);
+  const oggi = A.oggi;
 
   /** Cosa c'e in un file di dati: {tipo, dati, errore}. */
   function leggiFile(testo) {

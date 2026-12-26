@@ -1841,3 +1841,38 @@ G0-G3, G17-G19, G28, G40-G43, G52, G54, G65, G68, G16, G73, G80-G89 avec répét
 Dessin : {*}
 Éléments
 calques masqués
+Enregistré dans {*}
+Non partagé : {*}
+Non envoyé : {*}
+Fichier illisible : {*}
+Lecture échouée : {*}
+#488
+Photo illisible : {*}
+Aucune photo
+Aucune application pour choisir le dossier
+Aucune application pour les photos
+Aucune application pour choisir les fichiers
+dossier Download indisponible
+le serveur ne répond pas comme un FTP ({*})
+utilisateur ou mot de passe refusé ({*})
+le serveur n'accepte pas le mode binaire ({*})
+le serveur n'accepte pas le mode passif ({*})
+#489
+le dossier {*} n'existe pas sur la machine ({*})
+la machine n'accepte pas le fichier {*} ({*})
+le fichier n'est pas arrivé en entier ({*})
+réponse PASV non comprise : {*}
+le serveur a fermé la connexion
+la machine ne répond pas à l'adresse {*} : contrôle qu'elle est allumée et sur le même réseau que le téléphone
+l'adresse {*} est introuvable : contrôle-la dans les réglages
+la machine ne répond plus
+{*} envoyé à {*}
+{*} envoyé à {*} dans {*}
+#490
+Photo du programme
+Dessiner et programmer
+Confidentialité
+Le fichier existe déjà
+{*} est déjà dans Download/CNC Toolbox. Remplace-le par le nouveau, ou garde les deux : le nouveau prend un autre nom.
+Garder les deux
+Choisir

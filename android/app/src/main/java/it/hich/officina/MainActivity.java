@@ -11,6 +11,7 @@ import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ActivityInfo;
+import android.database.Cursor;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -20,6 +21,7 @@ import android.print.PrintManager;
 import android.provider.MediaStore;
 import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
+import android.webkit.MimeTypeMap;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
@@ -41,12 +43,15 @@ import com.google.mlkit.vision.text.latin.TextRecognizerOptions;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
 
 /** Apre CNC Toolbox (assets/www) in una WebView e le da salvataggio, condivisione, appunti e scelta dei file. */
 public class MainActivity extends Activity {
@@ -94,7 +99,7 @@ public class MainActivity extends Activity {
                 if (attesaInput != null) attesaInput.onReceiveValue(null);
                 attesaInput = cb;
                 Intent scegli = p.createIntent();
-                Intent chooser = Intent.createChooser(scegli, "Scegli");
+                Intent chooser = Intent.createChooser(scegli, getString(R.string.scegli));
                 boolean immagini = false;
                 for (String t : p.getAcceptTypes()) if (t != null && t.startsWith("image")) immagini = true;
                 fotoCamera = null;
@@ -149,8 +154,8 @@ public class MainActivity extends Activity {
         setContentView(web);
         margini();
         tastoIndietro();
-        if (stato != null) web.restoreState(stato);
-        else web.loadUrl("file:///android_asset/www/index.html" + destinazione(getIntent()));
+        // niente da ripristinare (il motore si era fermato: la pagina di prima non c'e piu) = si riapre dalla home, altrimenti lo schermo resterebbe nero
+        if (stato == null || web.restoreState(stato) == null) web.loadUrl("file:///android_asset/www/index.html" + destinazione(getIntent()));
     }
 
     /** Le scorciatoie dell'icona (hich://vai/cad) aprono direttamente quella schermata. */
@@ -246,11 +251,7 @@ public class MainActivity extends Activity {
         }
         if (richiesta != SCEGLI_FILE || esito != RESULT_OK || dati == null || dati.getData() == null) return;
         try (InputStream in = getContentResolver().openInputStream(dati.getData())) {
-            ByteArrayOutputStream b = new ByteArrayOutputStream();
-            byte[] buf = new byte[8192];
-            int n;
-            while ((n = in.read(buf)) > 0) b.write(buf, 0, n);
-            String testo = new String(b.toByteArray(), StandardCharsets.UTF_8);
+            String testo = new String(tutto(in), StandardCharsets.UTF_8);
             web.evaluateJavascript("window.__fileScelto && window.__fileScelto(" + JSONObject.quote(testo) + ")", null);
         } catch (Exception e) {
             avviso("Il file non si legge: " + e.getMessage());
@@ -336,6 +337,65 @@ public class MainActivity extends Activity {
             JSONObject o = new JSONObject();
             o.put("t", testo); o.put("x", x0); o.put("y", y0); o.put("w", x1 - x0); o.put("h", y1 - y0); o.put("r", rot);
             out.put(o);
+        }
+    }
+
+    /** Il tipo che va con l'estensione del nome: con un tipo diverso Android aggiunge la sua (O0001.nc salvato come testo diventa O0001.nc.txt). */
+    private static String tipoDi(String nome) {
+        int p = nome.lastIndexOf('.');
+        String t = p < 0 ? null : MimeTypeMap.getSingleton().getMimeTypeFromExtension(nome.substring(p + 1).toLowerCase(Locale.ROOT));
+        return t == null ? "application/octet-stream" : t;
+    }
+
+    private static byte[] tutto(InputStream in) throws java.io.IOException {
+        ByteArrayOutputStream b = new ByteArrayOutputStream();
+        byte[] buf = new byte[8192];
+        int n;
+        while ((n = in.read(buf)) > 0) b.write(buf, 0, n);
+        return b.toByteArray();
+    }
+
+    /** Il file salvato da qui con questo nome in Download/CNC Toolbox (Android 10 e successivi), oppure null. */
+    private Uri cercaInDownload(String nome) {
+        if (Build.VERSION.SDK_INT < 29) return null;
+        try (Cursor c = getContentResolver().query(MediaStore.Downloads.EXTERNAL_CONTENT_URI, new String[]{MediaStore.MediaColumns._ID},
+                MediaStore.MediaColumns.DISPLAY_NAME + "=? AND " + MediaStore.MediaColumns.RELATIVE_PATH + "=?",
+                new String[]{nome, Environment.DIRECTORY_DOWNLOADS + "/CNC Toolbox/"}, null)) {
+            return c != null && c.moveToFirst() ? android.content.ContentUris.withAppendedId(MediaStore.Downloads.EXTERNAL_CONTENT_URI, c.getLong(0)) : null;
+        } catch (Exception e) { return null; }
+    }
+
+    /** Scrive un file nuovo in Download/CNC Toolbox (Android 10 e successivi); se non riesce non lascia un file vuoto. */
+    private Uri inDownload(String nome, byte[] dati) throws Exception {
+        if (Build.VERSION.SDK_INT < 29) throw new Exception("cartella Download non disponibile");
+        ContentValues cv = new ContentValues();
+        cv.put(MediaStore.MediaColumns.DISPLAY_NAME, nome);
+        cv.put(MediaStore.MediaColumns.MIME_TYPE, tipoDi(nome));
+        cv.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/CNC Toolbox");
+        Uri u = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, cv);
+        if (u == null) throw new Exception("cartella Download non disponibile");
+        try (OutputStream o = getContentResolver().openOutputStream(u)) { o.write(dati); }
+        catch (Exception e) { getContentResolver().delete(u, null, null); throw e; }
+        return u;
+    }
+
+    /** Salva e dice dove: il nome e quello vero, perche se c'era gia Android ne da un altro (O0001 (1).nc). */
+    private String salva(String nome, byte[] dati, boolean sostituisci) {
+        try {
+            if (Build.VERSION.SDK_INT >= 29) {
+                Uri u = sostituisci ? cercaInDownload(nome) : null;
+                if (u != null) { try (OutputStream o = getContentResolver().openOutputStream(u, "wt")) { o.write(dati); } } else u = inDownload(nome, dati);
+                String vero = nome;
+                try (Cursor c = getContentResolver().query(u, new String[]{MediaStore.MediaColumns.DISPLAY_NAME}, null, null, null)) { if (c != null && c.moveToFirst() && c.getString(0) != null) vero = c.getString(0); }
+                return "Salvato in Download/CNC Toolbox/" + vero;
+            }
+            File cartella = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), f = new File(cartella, nome);
+            int p = nome.lastIndexOf('.') < 0 ? nome.length() : nome.lastIndexOf('.');
+            for (int n = 1; !sostituisci && f.exists(); n++) f = new File(cartella, nome.substring(0, p) + " (" + n + ")" + nome.substring(p));
+            try (OutputStream o = new FileOutputStream(f)) { o.write(dati); }
+            return "Salvato in " + f.getAbsolutePath();
+        } catch (Exception e) {
+            return "Non salvato: " + e.getMessage();
         }
     }
 
@@ -430,63 +490,40 @@ public class MainActivity extends Activity {
             });
         }
 
+        /** Un file con questo nome salvato da qui: "no", "uguale" (stesso testo) o "diverso" (la pagina chiede se sostituirlo). */
         @JavascriptInterface
-        public String salvaFile(String nome, String testo) {
-            byte[] dati = testo.getBytes(StandardCharsets.UTF_8);
-            try {
-                if (Build.VERSION.SDK_INT >= 29) {
-                    ContentValues cv = new ContentValues();
-                    cv.put(MediaStore.MediaColumns.DISPLAY_NAME, nome);
-                    cv.put(MediaStore.MediaColumns.MIME_TYPE, nome.toLowerCase().endsWith(".pdf") ? "application/pdf" : "text/plain");
-                    cv.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/CNC Toolbox");
-                    Uri u = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, cv);
-                    if (u == null) throw new Exception("cartella Download non disponibile");
-                    try (OutputStream o = getContentResolver().openOutputStream(u)) { o.write(dati); }
-                    return "Salvato in Download/CNC Toolbox/" + nome;
-                }
-                File cartella = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
-                File f = new File(cartella, nome);
-                try (OutputStream o = new FileOutputStream(f)) { o.write(dati); }
-                return "Salvato in " + f.getAbsolutePath();
-            } catch (Exception e) {
-                return "Non salvato: " + e.getMessage();
-            }
+        public String statoFile(String nome, String testo) {
+            Uri u = cercaInDownload(nome);
+            File f = Build.VERSION.SDK_INT >= 29 ? null : new File(getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), nome);
+            if (u == null && (f == null || !f.exists())) return "no";
+            try (InputStream in = u != null ? getContentResolver().openInputStream(u) : new FileInputStream(f)) {
+                return Arrays.equals(tutto(in), testo.getBytes(StandardCharsets.UTF_8)) ? "uguale" : "diverso";
+            } catch (Exception e) { return "no"; }   // il file non c'e piu: se ne fa uno nuovo
         }
+
+        @JavascriptInterface
+        public String salvaFile(String nome, String testo) { return salva(nome, testo.getBytes(StandardCharsets.UTF_8), false); }
+
+        /** Come salvaFile, al posto del file che ha gia quel nome. */
+        @JavascriptInterface
+        public String sostituisciFile(String nome, String testo) { return salva(nome, testo.getBytes(StandardCharsets.UTF_8), true); }
 
         /** Salva un file binario (immagine) dato in base64 in Download/CNC Toolbox. */
         @JavascriptInterface
         public String salvaBase64(String nome, String b64, String tipo) {
-            try {
-                byte[] dati = android.util.Base64.decode(b64, android.util.Base64.DEFAULT);
-                if (Build.VERSION.SDK_INT >= 29) {
-                    ContentValues cv = new ContentValues();
-                    cv.put(MediaStore.MediaColumns.DISPLAY_NAME, nome);
-                    cv.put(MediaStore.MediaColumns.MIME_TYPE, tipo == null || tipo.isEmpty() ? "application/octet-stream" : tipo);
-                    cv.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/CNC Toolbox");
-                    Uri u = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, cv);
-                    if (u == null) throw new Exception("cartella Download non disponibile");
-                    try (OutputStream o = getContentResolver().openOutputStream(u)) { o.write(dati); }
-                    return "Salvato in Download/CNC Toolbox/" + nome;
-                }
-                File cartella = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
-                File f = new File(cartella, nome);
-                try (OutputStream o = new FileOutputStream(f)) { o.write(dati); }
-                return "Salvato in " + f.getAbsolutePath();
-            } catch (Exception e) {
-                return "Non salvato: " + e.getMessage();
-            }
+            try { return salva(nome, android.util.Base64.decode(b64, android.util.Base64.DEFAULT), false); } catch (Exception e) { return "Non salvato: " + e.getMessage(); }
         }
 
         @JavascriptInterface
         public void condividi(String nome, String testo) {
             // un testo molto lungo non passa da un'app all'altra (limite di Android): si condivide come file
-            if (testo.length() > 200000 && Build.VERSION.SDK_INT >= 29) { condividiFile(nome, testo, "text/plain"); return; }
+            if (testo.length() > 200000 && Build.VERSION.SDK_INT >= 29) { condividiFile(nome, testo, "text/plain", false); return; }
             runOnUiThread(() -> {
                 Intent i = new Intent(Intent.ACTION_SEND);
                 i.setType("text/plain");
                 i.putExtra(Intent.EXTRA_SUBJECT, nome);
                 i.putExtra(Intent.EXTRA_TEXT, testo);
-                try { startActivity(Intent.createChooser(i, "Condividi " + nome)); } catch (Exception e) { avviso("Non condiviso: " + e.getMessage()); }
+                try { startActivity(Intent.createChooser(i, getString(R.string.condividi) + " " + nome)); } catch (Exception e) { avviso("Non condiviso: " + e.getMessage()); }
             });
         }
 
@@ -505,7 +542,7 @@ public class MainActivity extends Activity {
                 daSalvare = testo;
                 Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT);
                 i.addCategory(Intent.CATEGORY_OPENABLE);
-                i.setType("text/plain");
+                i.setType(tipoDi(nome));
                 i.putExtra(Intent.EXTRA_TITLE, nome);
                 try { startActivityForResult(i, SALVA_IN); } catch (Exception e) { avviso("Nessuna app per scegliere la cartella"); }
             });
@@ -518,45 +555,36 @@ public class MainActivity extends Activity {
                 byte[] dati = android.util.Base64.decode(b64, android.util.Base64.DEFAULT);
                 String mime = tipo == null || tipo.isEmpty() ? "application/octet-stream" : tipo;
                 if (Build.VERSION.SDK_INT < 29) { avviso(salvaBase64(nome, b64, tipo)); return; }
-                ContentValues cv = new ContentValues();
-                cv.put(MediaStore.MediaColumns.DISPLAY_NAME, nome);
-                cv.put(MediaStore.MediaColumns.MIME_TYPE, mime);
-                cv.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/CNC Toolbox");
-                Uri u = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, cv);
-                if (u == null) throw new Exception("cartella Download non disponibile");
-                try (OutputStream o = getContentResolver().openOutputStream(u)) { o.write(dati); }
+                Uri u = inDownload(nome, dati);
                 runOnUiThread(() -> {
                     Intent i = new Intent(Intent.ACTION_SEND);
                     i.setType(mime);
                     i.putExtra(Intent.EXTRA_STREAM, u);
                     i.putExtra(Intent.EXTRA_SUBJECT, nome);
                     i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-                    startActivity(Intent.createChooser(i, "Condividi " + nome));
+                    startActivity(Intent.createChooser(i, getString(R.string.condividi) + " " + nome));
                 });
             } catch (Exception e) {
                 avviso("Non condiviso: " + e.getMessage());
             }
         }
 
-        /** Condivide un file vero (salvato in Download/CNC Toolbox), non solo il testo. */
+        /** Condivide un file vero (salvato in Download/CNC Toolbox), non solo il testo. "sostituisci": al posto di quello che ha gia quel nome, cosi chi lo riceve legge il nome giusto. */
         @JavascriptInterface
-        public void condividiFile(String nome, String testo, String tipo) {
+        public void condividiFile(String nome, String testo, String tipo, boolean sostituisci) {
             if (Build.VERSION.SDK_INT < 29) { condividi(nome, testo); return; }
             try {
-                ContentValues cv = new ContentValues();
-                cv.put(MediaStore.MediaColumns.DISPLAY_NAME, nome);
-                cv.put(MediaStore.MediaColumns.MIME_TYPE, tipo == null || tipo.isEmpty() ? "text/plain" : tipo);
-                cv.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/CNC Toolbox");
-                Uri u = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, cv);
-                if (u == null) throw new Exception("cartella Download non disponibile");
-                try (OutputStream o = getContentResolver().openOutputStream(u)) { o.write(testo.getBytes(StandardCharsets.UTF_8)); }
+                byte[] dati = testo.getBytes(StandardCharsets.UTF_8);
+                Uri vecchio = sostituisci ? cercaInDownload(nome) : null;
+                if (vecchio != null) { try (OutputStream o = getContentResolver().openOutputStream(vecchio, "wt")) { o.write(dati); } }
+                Uri u = vecchio != null ? vecchio : inDownload(nome, dati);
                 runOnUiThread(() -> {
                     Intent i = new Intent(Intent.ACTION_SEND);
                     i.setType(tipo == null || tipo.isEmpty() ? "text/plain" : tipo);
                     i.putExtra(Intent.EXTRA_STREAM, u);
                     i.putExtra(Intent.EXTRA_SUBJECT, nome);
                     i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-                    startActivity(Intent.createChooser(i, "Condividi " + nome));
+                    startActivity(Intent.createChooser(i, getString(R.string.condividi) + " " + nome));
                 });
             } catch (Exception e) {
                 avviso("Non condiviso: " + e.getMessage());
@@ -604,7 +632,7 @@ public class MainActivity extends Activity {
                 Intent galleria = new Intent(Intent.ACTION_GET_CONTENT);
                 galleria.setType("image/*");
                 galleria.addCategory(Intent.CATEGORY_OPENABLE);
-                Intent chooser = Intent.createChooser(galleria, "Foto del programma");
+                Intent chooser = Intent.createChooser(galleria, getString(R.string.foto_programma));
                 fotoCamera = null;
                 if (Build.VERSION.SDK_INT >= 29) {
                     try {

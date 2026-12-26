@@ -38,7 +38,7 @@
       const f = A.modulo(pan, [
         { id: 'caso', et: 'Cosa hai misurato', tipo: 'scelta', scelte, v: 'tornioEst', largo: true },
         { id: 'nominale', et: 'Quota del disegno', u: 'mm' },
-        { id: 'toll', et: 'Tolleranza', sub: 'h6, H7, ±0,05, +0,1 -0,05', tipo: 'testo' },
+        { id: 'toll', et: 'Tolleranza', sub: 'h7, ±0,05 oppure +0,1 -0,05', tipo: 'testo' },
         { id: 'misurata', et: 'Misura trovata', u: 'mm' },
         { id: 'usura', et: 'Usura di adesso', sub: 'il valore scritto in macchina', u: 'mm', v: 0 },
         { id: 'lati', et: 'La fresa lavora', tipo: 'scelta', scelte: [['2', 'Tutti e due i lati'], ['1', 'Un lato solo']], v: '2', se: raggio },
@@ -242,7 +242,7 @@
     render(m) {
       const v = A.sezione('rimediVista'), chips = el('div', { class: 'chips' }), lista = el('div', { class: 'elenco', id: 'rim-lista' });
       const cerca = el('input', { id: 'f-rimedi', type: 'search', placeholder: 'Cerca: vibra, bava, maschio...', autocomplete: 'off', spellcheck: 'false' });
-      cerca.value = A.param.rimedi || ''; A.param.rimedi = null;
+      cerca.value = A.trad(A.param.rimedi || ''); A.param.rimedi = null;
       const disegna = () => {
         chips.querySelectorAll('.chip').forEach(b => b.classList.toggle('attiva', b.dataset.op === (v.op || '')));
         const L = O.cercaRimedi(cerca.value.trim() ? '' : v.op || '', cerca.value);

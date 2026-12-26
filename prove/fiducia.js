@@ -26,6 +26,14 @@ const server = http.createServer((q, r) => { const f = path.join(radice, decodeU
     await finche(async () => (await App.copie.chiavi()).length === 1, 'copia del giorno');
     const t = await p.evaluate(async () => App.copie.prendi((await App.copie.chiavi())[0])); assert.ok(t.includes('PRIMO')); assert.ok(!t.includes('segreta')); assert.ok(!(await p.evaluate(t => App.O.leggiCopia(t).avvertenza, t)));
   });
+  // 2.82.3: il giorno e quello del telefono, non quello di Greenwich (in Giappone la mattina era ancora ieri, in America la sera era gia domani)
+  await prova('la data e quella del telefono, in ogni parte del mondo', async () => {
+    for (const [zona, ora, giorno, scritta, locale] of [['Asia/Tokyo', '2026-03-10T23:30:00Z', '2026-03-11', '2026/03/11', 'ja-JP'], ['America/Los_Angeles', '2026-03-11T02:30:00Z', '2026-03-10', '10/03/2026', 'en-US'], ['Europe/Rome', '2026-06-30T22:30:00Z', '2026-07-01', '01/07/2026', 'it-IT'], ['Europe/Berlin', '2026-06-30T22:30:00Z', '2026-07-01', '01.07.2026', 'de-DE']]) {
+      const c2 = await b.newContext({ timezoneId: zona, locale, serviceWorkers: 'block' }), q = await c2.newPage(); await q.clock.setFixedTime(new Date(ora)); await q.goto(url); await q.waitForTimeout(250);
+      const r = await q.evaluate(() => { App.salvaInArchivio({ nome: 'O0009', righe: ['%', 'O0009', 'M30', '%'], iso: ['%', 'O0009', 'M30', '%'], tipo: 'fresa' }); return [App.oggi(), App.mem.primoUso, App.mem.salvati[0].data, Lingua.data()]; });
+      assert.deepStrictEqual(r, [giorno, giorno, giorno, scritta], zona); await c2.close();
+    }
+  });
   await prova('le foto che non usa piu nessuno si tolgono, le altre no', async () => { await finche(async () => { const L = await App.Foto.chiavi(); return L.length === 1 && L[0] === 'f1'; }, 'foto orfana tolta'); });
   await prova('restano 7 copie dei giorni e 3 di prima di un ripristino', async () => {
     const K = await p.evaluate(async () => { for (let i = 1; i <= 9; i++) await App.copie.metti('2026-01-0' + i, '{}'); for (let i = 1; i <= 5; i++) await App.copie.metti('prima-2026-02-0' + i + 'T10:00:00', '{}'); await App.copiaAutomatica(); return App.copie.chiavi(); });

@@ -953,7 +953,7 @@
         if (r.errore) return { errore: r.errore };
         return { testo: r.righe.join('\n') + '\n', righe: r.righe.length };
       };
-      const intestazione = T => { const m = A.materiale(S.mat || 0); return { titolo: S.titolo || T('Disegno'), righe: [T('Materiale: ' + (m ? A.scrittoMat(m) : '-')), T('Spessore del pezzo') + ': ' + (S.fz || '-') + ' mm', T('Elementi') + ': ' + vis().length + (S.nascosti && S.nascosti.length ? ' (' + T('layer nascosti') + ': ' + S.nascosti.join(', ') + ')' : '')], data: new Date().toISOString().slice(0, 10) }; };
+      const intestazione = T => { const m = A.materiale(S.mat || 0); return { titolo: S.titolo || T('Disegno'), righe: [T('Materiale: ' + (m ? A.scrittoMat(m) : '-')), T('Spessore del pezzo') + ': ' + (S.fz || '-') + ' mm', T('Elementi') + ': ' + vis().length + (S.nascosti && S.nascosti.length ? ' (' + T('layer nascosti') + ': ' + S.nascosti.join(', ') + ')' : '')], data: A.oggi() }; };
       const esportaPDF = cond => {
         if (!vis().length) { A.avviso('Il disegno è vuoto.'); return; }
         const pr = testoProgramma(); let qr = null;

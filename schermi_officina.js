@@ -14,7 +14,7 @@
   };
   A.tabellaUt = utensili;
   const pezzi = () => (A.mem.pezzi = A.mem.pezzi || []);
-  const oggi = () => new Date().toISOString().slice(0, 10);
+  const oggi = A.oggi;
   // l'origine con cui nasce un pezzo: scritta in italiano dalle versioni prima della 2.82.2, si traduce ancora
   const ORIGINE_NUOVA = 'G54: spigolo in basso a sinistra, Z0 sulla faccia sopra', ORIGINI_APP = [ORIGINE_NUOVA, 'Z0 sulla faccia in testa', 'G54: spigolo in basso a sinistra, Z0 sopra il finito'];
   let conferme = {};
@@ -107,7 +107,7 @@
         const q = (V.q || '').trim().toLowerCase();
         chipStato.querySelectorAll('.chip').forEach(b => b.classList.toggle('attiva', b.dataset.id === V.stato));
         lista.innerHTML = '';
-        const F = L.filter(p => (!V.stato || (p.stato || 'dafare') === V.stato) && (!q || [p.nome, p.disegno, p.materiale, p.cliente, p.commessa, p.note, p.grezzo].join(' ').toLowerCase().includes(q)));
+        const F = L.filter(p => (!V.stato || (p.stato || 'dafare') === V.stato) && (!q || Lingua.trova(q, [A.scrittoMat({ n: p.materiale })], [p.nome, p.disegno, p.cliente, p.commessa, p.note, p.grezzo])));
         F.forEach(p => lista.appendChild(el('button', { class: 'elem', onclick: () => { A.param.pezzo = p.id; A.vai('pezzo'); } }, [
           el('span', { class: 'ic', html: A.icona('galleria') }), el('span', { class: 't' }, [el('b', { testo: p.nome ? A.scritto(p.nome) : 'Pezzo' }),
             el('small', { testo: [A.scritto(p.cliente), p.commessa ? 'comm. ' + A.scritto(p.commessa) : '', A.scritto(p.disegno), A.scrittoMat({ n: p.materiale }), (STATI.find(x => x[0] === (p.stato || 'dafare')) || [])[1], ((p.programmi || []).length === 1 ? '1 programma' : (p.programmi || []).length + ' programmi'), (p.foto || []).length + ' foto'].filter(Boolean).join(' · ') })]),
@@ -281,7 +281,7 @@
         righe.push({ q, nom, tol });
       });
       m.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul', html: A.icona('salvati') + 'Salva il controllo', onclick: () => {
-        const voce = { data: new Date().toLocaleString('it-IT'), valori: righe.map((r, i) => ({ nome: r.q.nome, misurato: isFinite(valori[i]) ? valori[i] : null, ok: isFinite(valori[i]) && !r.tol.errore ? esitoMisura(r.nom, r.tol, valori[i]).ok : null })) };
+        const voce = { data: window.Lingua.data(null, true), valori: righe.map((r, i) => ({ nome: r.q.nome, misurato: isFinite(valori[i]) ? valori[i] : null, ok: isFinite(valori[i]) && !r.tol.errore ? esitoMisura(r.nom, r.tol, valori[i]).ok : null })) };
         p.controlli = [voce].concat(p.controlli || []).slice(0, 30); A.salva(); A.avviso('Controllo salvato'); A.ridisegna();
       } })]));
       if ((p.controlli || []).length) {
@@ -322,11 +322,11 @@
   function htmlFoglio(p, programmi, foto) {
     const tab = utensili();
     const st = 'body{font:12px/1.4 system-ui,sans-serif;color:#111;margin:16px}h1{font-size:18px;margin:0 0 4px}h2{font-size:14px;margin:16px 0 6px;border-bottom:2px solid #1f7aff;padding-bottom:2px}' +
-      'table{border-collapse:collapse;width:100%}th,td{border:1px solid #bbb;padding:4px 6px;text-align:left;vertical-align:top}th{background:#eef2f8;font-size:11px}' +
+      'table{border-collapse:collapse;width:100%}th,td{border:1px solid #bbb;padding:4px 6px;text-align:start;vertical-align:top}th{background:#eef2f8;font-size:11px}' +
       '.dati td:first-child{width:28%;font-weight:600}.foto{display:flex;flex-wrap:wrap;gap:8px}.foto img{width:48%;max-height:260px;object-fit:contain;border:1px solid #ccc}' +
       '.piccolo{color:#555;font-size:11px}@page{margin:12mm}.schema{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:6px}figure.fg{margin:0;width:48%;break-inside:avoid}figure.fg img{width:100%;max-height:260px;object-fit:contain;border:1px solid #ccc}figcaption{font-size:11px;font-weight:600;margin-top:2px}.corto{color:#b00020;font-weight:700}.grup{break-inside:avoid}';
     let h = '<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Attrezzaggio ' + esc(p.nome || '') + '</title><style>' + st + '</style></head><body>';
-    h += '<h1>Foglio di attrezzaggio: ' + esc(p.nome || '') + '</h1><div class="piccolo">CNC Toolbox · ' + esc(new Date().toLocaleDateString('it-IT')) + '</div>';
+    h += '<h1>Foglio di attrezzaggio: ' + esc(p.nome || '') + '</h1><div class="piccolo">CNC Toolbox · ' + esc(window.Lingua.data()) + '</div>';
     h += '<h2>Pezzo</h2><table class="dati">' + [['Disegno / codice', p.disegno], ['Materiale', p.materiale], ['Grezzo', p.grezzo]]
       .map(([a, b]) => '<tr><td>' + a + '</td><td>' + esc(b || '') + '</td></tr>').join('') + '</table>';
     h += '<h2>Serraggio e origine</h2><table class="dati">' + [['Fissaggio', p.fissaggio], ['Sporgenza dal serraggio', p.sporg ? p.sporg + ' mm' : ''], ['Origine', p.origine]]
@@ -461,7 +461,7 @@
   /** Risultati per un testo: [{titolo, sotto, vai()}]. */
   A.cerca = function (q) {
     const t = String(q || '').trim();
-    if (t.length < 2) return [];
+    if (A.cercaPoco(t)) return [];
     const T = t.toUpperCase().replace(',', '.'), out = [];
     const metti = (titolo, sotto, fn) => out.push({ titolo, sotto, vai: fn });
     const lz = window.Lezioni && window.Lezioni.lezioneDaCodice(t);   // il codice che si vede nel video: V3
@@ -496,9 +496,10 @@
     const tabNorma = (k, dati) => () => { const V = A.sezione('tabelleVista'); V.tab = k; Object.assign(V, dati); A.salva(); A.vai('tabelle'); };
     m = /^M\s*(\d+)$/.exec(T); const sv = m && O.sedeVite(Number(m[1]));
     if (sv) metti('Sede della vite M' + sv.d, 'Passante ' + fmt(sv.medio) + ' · lamatura Ø' + fmt(sv.lam) + ' prof. ' + fmt(sv.lamProf) + (sv.svas ? ' · svasatura Ø' + fmt(sv.svas) : ''), tabNorma('viti', { vite: sv.d }));
-    m = /^(ALBERO|LINGUETTA|ANELLO|FORO|SHAFT|KEY|RING|BORE)\s+(\d+(?:\.\d+)?)$/.exec(T);
-    if (m) {
-      const D = Number(m[2]), foro = /FORO|BORE/.test(m[1]), li = !foro && !/ANELLO|RING/.test(m[1]) && O.linguetta(D), an = !/LINGUETTA|KEY/.test(m[1]) && O.anello(foro ? 'foro' : 'albero', D);
+    m = /^(\D+?)\s*(\d+(?:\.\d+)?)$/.exec(T);
+    const cosa = m && [['albero', 'Albero', 'shaft'], ['linguetta', 'Linguetta', 'key'], ['anello', 'Anello', 'ring'], ['foro', 'Foro', 'bore']].find(([, it, en]) => [it, en, A.trad(it)].some(x => Lingua.piana(x).split(/[\s()]+/).includes(Lingua.piana(m[1]))));
+    if (cosa) {
+      const D = Number(m[2]), foro = cosa[0] === 'foro', li = !foro && cosa[0] !== 'anello' && O.linguetta(D), an = cosa[0] !== 'linguetta' && O.anello(foro ? 'foro' : 'albero', D);
       if (li && !li.errore) metti('Linguetta ' + li.b + ' x ' + li.h, 'Albero ' + fmt(D) + ' · t1 ' + fmt(li.t1) + ' · t2 ' + fmt(li.t2), tabNorma('linguette', { albero: String(D) }));
       if (an && !an.errore) metti('Anello elastico ' + fmt(D), 'Cava Ø' + fmt(an.cava) + ' · larga ' + fmt(an.m), tabNorma('anelli', { anelloTipo: foro ? 'foro' : 'albero', anelloD: String(D) }));
     }
@@ -510,24 +511,25 @@
     }
     // equivalenze dei materiali: C45, 1.4301, 304
     if (O.equivalenze && t.length >= 2) O.equivalenze(t).slice(0, 4).forEach(r => metti(r.en + ' · ' + r.numero + ' · ' + r.usa, 'Equivalenza indicativa · ' + r.famiglia, () => { const V = A.sezione('tabelleVista'); V.tab = 'equivalenze'; V.cercaEq = t; A.salva(); A.vai('tabelle'); }));
-    const qq = t.toLowerCase();
+    const trova = (testi, suoi) => Lingua.trova(t, testi, suoi), corta = t.length < 3 && !/[\u3040-\uffdc]/.test(t);   // si trova in italiano e nella lingua scelta, senza badare agli accenti
     // materiali
     A.materiali().forEach((x, i) => {
-      if (x.n.toLowerCase().includes(qq) || String(x.g).toLowerCase().includes(qq)) metti(A.scrittoMat(x), 'Fresa ' + x.vc + ' · Punta ' + x.dvc + ' · Maschio ' + x.tvc + (x.lvc ? ' · Tornio ' + x.lvc : '') + ' m/min', () => { A.param.materiale = i; A.vai('materiale'); });
+      if (trova([A.scrittoMat(x), A.scrittoMat(x, 'g')])) metti(A.scrittoMat(x), 'Fresa ' + x.vc + ' · Punta ' + x.dvc + ' · Maschio ' + x.tvc + (x.lvc ? ' · Tornio ' + x.lvc : '') + ' m/min', () => { A.param.materiale = i; A.vai('materiale'); });
     });
     // utensili della tabella: T5 oppure il nome
     utensili().forEach(u => {
-      if (T === 'T' + u.t || A.descrUt(u).toLowerCase().includes(qq)) metti('T' + u.t + ' ' + A.descrUt(u), u.note ? A.scritto(u.note) : 'Tabella utensili', () => { A.param.utensile = u.id; A.vai('utensile'); });
+      if (T === 'T' + u.t || trova([A.descrUt(u)])) metti('T' + u.t + ' ' + A.descrUt(u), u.note ? A.scritto(u.note) : 'Tabella utensili', () => { A.param.utensile = u.id; A.vai('utensile'); });
     });
     // schermate e calcolatori; problemi di lavorazione
-    if (qq.length > 2) O.cercaRimedi('', qq).filter(x => x.t.toLowerCase().includes(qq) || x.parole.includes(qq)).slice(0, 4).forEach(x => metti(x.t, 'Problemi e rimedi', () => { A.param.rimedi = x.t; A.vai('rimedi'); }));
-    A.MENU.forEach(([id, , tt, sotto]) => { if ((tt + ' ' + sotto).toLowerCase().includes(qq)) metti(tt, sotto, () => A.vai(id)); });
-    (A.CALC || []).forEach(c => { if (c.t.toLowerCase().includes(qq)) metti('Calcolatrice: ' + c.t, 'Calcolatrice di taglio', () => { A.mem.calc = c.id; A.salva(); A.vai('calcoli'); }); });
+    if (!corta) O.cercaRimedi('', t).filter(x => trova([x.t], [x.parole])).slice(0, 4).forEach(x => metti(x.t, 'Problemi e rimedi', () => { A.param.rimedi = x.t; A.vai('rimedi'); }));
+    A.MENU.forEach(([id, , tt, sotto]) => { if (trova([tt])) metti(tt, sotto, () => A.vai(id)); });
+    (A.CALC || []).forEach(c => { if (trova([c.t])) metti(c.t, 'Calcolatrice di taglio', () => { A.mem.calc = c.id; A.salva(); A.vai('calcoli'); }); });
+    A.MENU.forEach(([id, , tt, sotto]) => { if (!trova([tt]) && trova([tt, sotto])) metti(tt, sotto, () => A.vai(id)); });   // la parola sta solo nella spiegazione: dopo
     // programmi, pezzi, macro
-    (A.mem.salvati || []).forEach(p => { if ((p.nome + ' ' + (p.titolo || '')).toLowerCase().includes(qq)) metti(p.nome + ' ' + A.scritto(p.titolo || ''), 'Programma salvato · ' + p.data, () => { A.param.listato = { righe: p.righe, nome: p.nome, tipo: p.tipo, idSalvato: p.id, iso: p.iso || null, ling: p.ling || 'iso' }; A.vai('listato'); }); });
-    pezzi().forEach(p => { if ((p.nome + ' ' + (p.disegno || '') + ' ' + (p.materiale || '') + ' ' + (p.cliente || '') + ' ' + (p.commessa || '') + ' ' + (p.note || '')).toLowerCase().includes(qq)) metti(A.scritto(p.nome), 'Pezzo' + (p.disegno ? ' · ' + A.scritto(p.disegno) : '') + (p.cliente ? ' · ' + A.scritto(p.cliente) : '') + (p.commessa ? ' · comm. ' + A.scritto(p.commessa) : ''), () => { A.param.pezzo = p.id; A.vai('pezzo'); }); });
-    (A.mem.macro || []).forEach((mc, i) => { if ((mc.nome + ' ' + mc.num).toLowerCase().includes(qq)) metti(A.scritto(mc.nome, O.MACRO_MODELLI.map(x => x.nome)), 'Macro O' + mc.num, () => { A.param.macro = { i }; A.vai('macroModifica'); }); });
-    O.MACRO_MODELLI.forEach(mc => { if ((mc.nome + ' ' + mc.num).toLowerCase().includes(qq)) metti(mc.nome, 'Modello di macro O' + mc.num, () => { A.param.macro = { modello: mc.id }; A.vai('macroModifica'); }); });
+    (A.mem.salvati || []).forEach(p => { if (trova([], [p.nome, p.titolo])) metti(p.nome + ' ' + A.scritto(p.titolo || ''), 'Programma salvato · ' + p.data, () => { A.param.listato = { righe: p.righe, nome: p.nome, tipo: p.tipo, idSalvato: p.id, iso: p.iso || null, ling: p.ling || 'iso' }; A.vai('listato'); }); });
+    pezzi().forEach(p => { if (trova([A.scrittoMat({ n: p.materiale })], [p.nome, p.disegno, p.cliente, p.commessa, p.note])) metti(A.scritto(p.nome), 'Pezzo' + (p.disegno ? ' · ' + A.scritto(p.disegno) : '') + (p.cliente ? ' · ' + A.scritto(p.cliente) : '') + (p.commessa ? ' · comm. ' + A.scritto(p.commessa) : ''), () => { A.param.pezzo = p.id; A.vai('pezzo'); }); });
+    (A.mem.macro || []).forEach((mc, i) => { if (trova([A.scritto(mc.nome, O.MACRO_MODELLI.map(x => x.nome))], [mc.num])) metti(A.scritto(mc.nome, O.MACRO_MODELLI.map(x => x.nome)), 'Macro O' + mc.num, () => { A.param.macro = { i }; A.vai('macroModifica'); }); });
+    O.MACRO_MODELLI.forEach(mc => { if (trova([mc.nome], [mc.num])) metti(mc.nome, 'Modello di macro O' + mc.num, () => { A.param.macro = { modello: mc.id }; A.vai('macroModifica'); }); });
     return out.slice(0, 20);
   };
 })();

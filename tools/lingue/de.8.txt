@@ -1841,3 +1841,38 @@ G0-G3, G17-G19, G28, G40-G43, G52, G54, G65, G68, G16, G73, G80-G89 mit Wiederho
 Zeichnung: {*}
 Elemente
 ausgeblendete Layer
+Gespeichert in {*}
+Nicht geteilt: {*}
+Nicht gesendet: {*}
+Datei nicht lesbar: {*}
+Lesen fehlgeschlagen: {*}
+#488
+Foto nicht lesbar: {*}
+Kein Foto
+Keine App zum Auswählen des Ordners
+Keine App für Fotos
+Keine App zum Auswählen von Dateien
+Download-Ordner nicht verfügbar
+der Server antwortet nicht wie ein FTP-Server ({*})
+Benutzer oder Passwort nicht angenommen ({*})
+der Server nimmt den Binärmodus nicht an ({*})
+der Server nimmt den passiven Modus nicht an ({*})
+#489
+der Ordner {*} existiert auf der Maschine nicht ({*})
+die Maschine nimmt die Datei {*} nicht an ({*})
+die Datei ist nicht vollständig angekommen ({*})
+PASV-Antwort nicht verstanden: {*}
+der Server hat die Verbindung geschlossen
+die Maschine antwortet unter der Adresse {*} nicht: prüfen, ob sie eingeschaltet ist und im selben Netz wie das Telefon
+die Adresse {*} wurde nicht gefunden: in den Einstellungen prüfen
+die Maschine antwortet nicht mehr
+{*} an {*} gesendet
+{*} an {*} in {*} gesendet
+#490
+Foto des Programms
+Zeichnen und programmieren
+Datenschutz
+Die Datei gibt es schon
+{*} liegt schon in Download/CNC Toolbox. Ersetze sie durch die neue Datei oder behalte beide: Die neue bekommt einen anderen Namen.
+Beide behalten
+Auswählen

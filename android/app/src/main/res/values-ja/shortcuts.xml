@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generato da tools/lingue.js: non si modifica a mano. -->
+<resources>
+    <string name="sc_cad_l">描いてプログラム</string>
+    <string name="sc_calcoli">計算</string>
+    <string name="sc_calcoli_l">切削計算</string>
+    <string name="sc_programma">新しいプログラム</string>
+    <string name="sc_programma_l">新規 ISO プログラム</string>
+    <string name="sc_apri">チェック</string>
+    <string name="sc_apri_l">プログラムのチェックとシミュレーション</string>
+    <string name="condividi">共有</string>
+    <string name="foto_programma">プログラムの写真</string>
+    <string name="scegli">選択</string>
+</resources>

@@ -334,7 +334,7 @@ Erwarteter Ausschuss
 Aufschlag
 Gewinn und Gemeinkosten
 Schätzung zum Prüfen: Materialpreis und Stundensatz sind deine.
-Suche: vibriert, Grat, Gewindebohrer...
+Suche: Vibration, Grat, Gewindebohrer...
 Einstiche
 Die Ursachen stehen in Reihenfolge: probiere die erste, ändere immer nur eine Sache.
 Vibrationen beim Drehen

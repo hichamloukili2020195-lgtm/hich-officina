@@ -8,4 +8,7 @@
     <string name="sc_programma_l">Nuovo programma ISO</string>
     <string name="sc_apri">Controlla</string>
     <string name="sc_apri_l">Controlla e simula un programma</string>
+    <string name="condividi">Condividi</string>
+    <string name="foto_programma">Foto del programma</string>
+    <string name="scegli">Scegli</string>
 </resources>

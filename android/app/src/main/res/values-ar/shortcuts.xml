@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generato da tools/lingue.js: non si modifica a mano. -->
+<resources>
+    <string name="sc_cad_l">ارسم وبرمج</string>
+    <string name="sc_calcoli">الحسابات</string>
+    <string name="sc_calcoli_l">حاسبة القطع</string>
+    <string name="sc_programma">برنامج جديد</string>
+    <string name="sc_programma_l">برنامج ISO جديد</string>
+    <string name="sc_apri">فحص</string>
+    <string name="sc_apri_l">افحص برنامجًا وحاكِه</string>
+    <string name="condividi">مشاركة</string>
+    <string name="foto_programma">صورة البرنامج</string>
+    <string name="scegli">اختر</string>
+</resources>

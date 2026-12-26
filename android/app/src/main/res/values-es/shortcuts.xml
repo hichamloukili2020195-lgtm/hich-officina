@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generato da tools/lingue.js: non si modifica a mano. -->
+<resources>
+    <string name="sc_cad_l">Dibujar y programar</string>
+    <string name="sc_calcoli">Cálculos</string>
+    <string name="sc_calcoli_l">Calculadora de corte</string>
+    <string name="sc_programma">Nuevo programa</string>
+    <string name="sc_programma_l">Nuevo programa ISO</string>
+    <string name="sc_apri">Comprobar</string>
+    <string name="sc_apri_l">Controlar y simular un programa</string>
+    <string name="condividi">Compartir</string>
+    <string name="foto_programma">Foto del programa</string>
+    <string name="scegli">Elegir</string>
+</resources>

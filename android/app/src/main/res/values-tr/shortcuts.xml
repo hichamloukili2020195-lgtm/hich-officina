@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generato da tools/lingue.js: non si modifica a mano. -->
+<resources>
+    <string name="sc_cad_l">Çiz ve programla</string>
+    <string name="sc_calcoli">Hesaplar</string>
+    <string name="sc_calcoli_l">Kesme hesaplayıcısı</string>
+    <string name="sc_programma">Yeni program</string>
+    <string name="sc_programma_l">Yeni ISO programı</string>
+    <string name="sc_apri">Kontrol</string>
+    <string name="sc_apri_l">Programı kontrol et ve simüle et</string>
+    <string name="condividi">Paylaş</string>
+    <string name="foto_programma">Program fotoğrafı</string>
+    <string name="scegli">Seç</string>
+</resources>

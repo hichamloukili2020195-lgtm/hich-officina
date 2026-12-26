@@ -158,9 +158,9 @@
         esito.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul sec', html: A.icona('galleria') + 'Crea il pezzo con le misure da controllare', onclick: () => {
           const L2 = { righe: r.righe, nome: (r.righe[1] || 'O0001').split(' ')[0], tipo: pr.modo, iso: r.righe.slice() };
           A.salvaInArchivio(L2);
-          const pz = { id: 'p' + Date.now(), nome: A.trad(S.tab === 'albero' ? 'Albero' : 'Piastra') + ' ' + new Date().toLocaleDateString('it-IT'), disegno: '', materiale: mt ? A.trad(A.scrittoMat(mt)) : '',
+          const pz = { id: 'p' + Date.now(), nome: A.trad(S.tab === 'albero' ? 'Albero' : 'Piastra') + ' ' + window.Lingua.data(), disegno: '', materiale: mt ? A.trad(A.scrittoMat(mt)) : '',
             grezzo: S.tab === 'albero' ? 'D' + P.dg + ' x ' + P.lg : P.gx + ' x ' + P.gy + ' x ' + P.gz, origine: A.trad(S.tab === 'albero' ? 'Z0 sulla faccia in testa' : 'G54: spigolo in basso a sinistra, Z0 sopra il finito'),
-            fissaggio: '', note: pr.note.map(A.trad).join('\n'), programmi: [L2.idSalvato], foto: [], misure: pr.misure.map(q => Object.assign({}, q, { nome: A.trad(q.nome) })), controlli: [], data: new Date().toISOString().slice(0, 10) };
+            fissaggio: '', note: pr.note.map(A.trad).join('\n'), programmi: [L2.idSalvato], foto: [], misure: pr.misure.map(q => Object.assign({}, q, { nome: A.trad(q.nome) })), controlli: [], data: A.oggi() };
           (A.mem.pezzi = A.mem.pezzi || []).unshift(pz); A.salva(); A.param.pezzo = pz.id; A.vai('pezzo');
         } })]));
       });

@@ -1057,7 +1057,7 @@ nav#barra{background:linear-gradient(180deg,color-mix(in srgb,var(--pannello) 88
 .pr-spunta input{width:24px;height:24px;flex:0 0 auto;accent-color:var(--accento)}
 #pr-conta.buona{color:var(--ok)}
 /* arabo: la pagina va da destra a sinistra; programmi, numeri, disegni e campi delle misure restano da sinistra a destra */
-[dir=rtl] .listato,[dir=rtl] .sim-righe,[dir=rtl] .cm-editor,[dir=rtl] .codice-in,[dir=rtl] canvas,[dir=rtl] svg,[dir=rtl] code,[dir=rtl] input[inputmode=decimal],[dir=rtl] textarea.mono,[dir=rtl] .tastierino{direction:ltr}
+[dir=rtl] .listato,[dir=rtl] .sim-righe,[dir=rtl] .chiamata,[dir=rtl] .cm-editor,[dir=rtl] .codice-in,[dir=rtl] canvas,[dir=rtl] svg,[dir=rtl] code,[dir=rtl] input[inputmode=decimal],[dir=rtl] textarea.mono,[dir=rtl] .tastierino{direction:ltr}
 [dir=rtl] .elem,[dir=rtl] .voce,[dir=rtl] .tessera,[dir=rtl] .ingresso,[dir=rtl] th,[dir=rtl] td{text-align:right}
 [dir=rtl] .freccia,[dir=rtl] #b-indietro svg{transform:scaleX(-1)}
 /* i numeri si leggono da sinistra (25 / 25.021, +7 … +41), le parole da destra; l'unita non tocca ne il numero ne il bordo */

@@ -110,13 +110,20 @@
     return null;
   }
 
+  // ----- le ricerche: maiuscole e accenti non contano, e un testo dell'app si trova sia con le parole italiane sia con quelle della lingua scelta -----
+  const piana = s => String(s === undefined || s === null ? '' : s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u0640\u064b-\u065f\u0670\u2063]/g, '').replace(/ı/g, 'i').replace(/ß/g, 'ss');
+  const daCercare = new Map();
+  const doppio = s => { if (!s) return ''; let r = daCercare.get(s); if (r === undefined) { const a = piana(s), b = L.corrente === 'it' ? a : piana(t(s)); r = a === b ? a : a + '\n' + b; if (daCercare.size > 4000) daCercare.clear(); daCercare.set(s, r); } return r; };
+  /** Le parole cercate ci sono tutte? "testi": quelli dell'app (e i nomi passati da L.scritto); "suoi": scritti dall'utente, codici, numeri. */
+  const trova = (cercato, testi, suoi) => { const in_ = testi.map(doppio).concat((suoi || []).map(piana)).join('\n'), p = piana(cercato).split(/\s+/).filter(Boolean); return p.length > 0 && p.every(w => in_.includes(w)); };
+
   /** Una pagina HTML da stampare (foglio di attrezzaggio): si traducono i testi tra i tag, non lo stile. */
   function html(s) {
     if (L.corrente === 'it') return s;
     let stile = false;
     return String(s).split(/(<[^>]*>)/).map(p => {
       if (p[0] === '<') { if (/^<style/i.test(p)) stile = true; else if (/^<\/style/i.test(p)) stile = false; return p.replace('<html lang="it"', '<html lang="' + L.corrente + '"' + (L.corrente === 'ar' ? ' dir="rtl"' : '')); }
-      return stile || !p ? p : t(p.replace(/&#39;/g, "'")).replace(/'/g, '&#39;');
+      return stile || !p ? p : verso(t(p.replace(/&#39;/g, "'"))).replace(/'/g, '&#39;');   // in arabo anche sulla carta il segno resta davanti al numero
     }).join('');
   }
 
@@ -124,6 +131,11 @@
   const ATTR = ['placeholder', 'title', 'aria-label'];
   const SALTA = 'script,style,textarea,.listato,.sim-righe,.cm-editor,.codice-in,[translate="no"]';
   let osserva = null;
+  // In arabo la riga corre da destra a sinistra: un numero col segno (-0.5), una tolleranza (+0.1 -0.05), una misura (100 x 60 x 25) e una riga di soli numeri e codici si chiudono
+  // nel loro verso fra due segni invisibili, altrimenti il segno e il punto finiscono dall'altra parte. Solo per l'occhio: mai nei testi che escono (copia, condividi) e mai dove c'e un programma
+  const ARABO = /[\u0600-\u06ff]/, N_ = '\\d+(?:[.,]\\d+)*', S_ = '[-+\u2212\u00b1]' + N_ + '%?', GIRATI = new RegExp('(?<![\\d%A-Za-z.,)])' + S_ + '(?: ?/? ?' + S_ + ')*|' + N_ + '(?: ?[x\u00d7] ?' + N_ + ')+', 'g'), DRITTI = '.chiamata,code,svg,[dir=ltr]';
+  const chiuso = s => s.replace(/^(\s*)([\s\S]*?)(\s*)$/, (m, a, b, c) => (/\d/.test(b) ? a + '\u2066' + b + '\u2069' + c : m));
+  const verso = s => (L.corrente !== 'ar' || !/\d/.test(s) ? s : s.split('\n').map(r => { if (!ARABO.test(r)) return chiuso(r); const m = /^([\s\S]*: +)([^\u0600-\u06ff]+)$/.exec(r); return m && /[A-Z]-?\d/.test(m[2]) ? m[1].replace(GIRATI, '\u2066$&\u2069') + chiuso(m[2]) : r.replace(GIRATI, '\u2066$&\u2069'); }).join('\n'));
   // raccolta (solo per le prove): tutti i testi che compaiono sullo schermo, per sapere cosa tradurre
   const raccogli = s => { const c = String(s || '').trim(); if (c && /[A-Za-zÀ-ÿ]{2}/.test(c)) L.raccolta.add(c); };
   const fatti = new WeakMap(), fattiAttr = new WeakMap();
@@ -131,7 +143,7 @@
     const x = e.getAttribute(a), mem = fattiAttr.get(e) || {};
     if (mem[a] === x) return;
     if (L.raccolta) raccogli(x);
-    const y = t(x);
+    const y = a === 'placeholder' ? verso(t(x)) : t(x);
     if (y !== x) { e.setAttribute(a, y); mem[a] = y; fattiAttr.set(e, mem); }
   }
   function nodo(n) {
@@ -140,7 +152,7 @@
       if (p && p.closest && p.closest(SALTA)) return;
       if (fatti.get(n) === n.nodeValue) return;   // testo che abbiamo scritto noi: gia tradotto
       if (L.raccolta) raccogli(n.nodeValue);
-      const v = t(n.nodeValue);
+      const v = L.corrente === 'ar' && !(p && p.closest(DRITTI)) ? verso(t(n.nodeValue)) : t(n.nodeValue);
       if (v !== n.nodeValue) { n.nodeValue = v; fatti.set(n, v); }
     } else if (n.nodeType === 1) {
       if (n.matches && n.matches(SALTA)) return;
@@ -170,7 +182,7 @@
   function imposta(scelta) {
     let l = quale(scelta);
     if (l !== 'it' && !L.dizionari[l]) l = L.dizionari.en ? 'en' : 'it';   // file della lingua non caricato
-    L.corrente = l;
+    L.corrente = l; daCercare.clear();
     if (radice.document) {
       radice.document.documentElement.lang = l; radice.document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
       if (l !== 'it' || L.raccolta) { avviaOsservatore(); nodo(radice.document.documentElement); }
@@ -183,13 +195,16 @@
   /** Un commento dentro il programma: i controlli leggono solo lettere latine, quindi per le altre scritture si usa l'inglese. */
   L.commento = s => t(s, L.corrente === 'it' || LATINE.includes(L.corrente) ? L.corrente : 'en');
   L.quale = quale; L.CON_FILE = CON_FILE;
+  /** Data (e ora) scritta come nella lingua scelta, sempre con le cifre normali: 05/12/2026, 05.12.2026, 2026/12/05. */
+  const DATE = { de: 'de-DE', tr: 'tr-TR', ru: 'ru-RU', zh: 'zh-CN', ja: 'ja-JP', ko: 'ko-KR' };
+  L.data = (d, ora) => (d || new Date()).toLocaleString(DATE[L.corrente] || 'it-IT', Object.assign({ day: '2-digit', month: '2-digit', year: 'numeric' }, ora ? { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false } : {}));
   let chiavi = [];
   L.chiavi = k => { chiavi = k; };
   L.registraLista = (lingua, v) => { const d = {}; v.forEach((x, i) => { if (x && chiavi[i]) d[chiavi[i]] = x; }); L.registra(lingua, d); };
-  L.t = t; L.tx = tx; L.html = html; L.scritto = scritto; L.imposta = imposta; L.locale = () => LOCALE[L.corrente] || 'it-IT';
+  L.t = t; L.tx = tx; L.html = html; L.scritto = scritto; L.piana = piana; L.doppio = doppio; L.trova = trova; L.imposta = imposta; L.locale = () => LOCALE[L.corrente] || 'it-IT';
   /** Registra un dizionario (chiamato da lingua_xx.js). */
   L.registra = (lingua, d) => { L.dizionari[lingua] = Object.assign(L.dizionari[lingua] || {}, d); delete comp[lingua]; };
   L.compila = compila;
   radice.Lingua = L;
   if (typeof module !== 'undefined' && module.exports) module.exports = L;
-})(typeof self !== 'undefined' ? self : this);
+})(typeof self !== 'undefined' ? self : typeof global !== 'undefined' ? global : this);   // in Node (le prove) i dizionari cercano Lingua fra i nomi globali

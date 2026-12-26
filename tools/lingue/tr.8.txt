@@ -1841,3 +1841,38 @@ G0-G3, G17-G19, G28, G40-G43, G52, G54, G65, G68, G16, G73, tekrarlı G80-G89, ,
 Çizim: {*}
 Öğeler
 gizli katmanlar
+Kaydedildi: {*}
+Paylaşılmadı: {*}
+Gönderilmedi: {*}
+Dosya okunamıyor: {*}
+Okuma başarısız: {*}
+#488
+Fotoğraf okunamıyor: {*}
+Fotoğraf yok
+Klasör seçecek uygulama yok
+Fotoğraf uygulaması yok
+Dosya seçecek uygulama yok
+Download klasörü kullanılamıyor
+sunucu FTP gibi yanıt vermiyor ({*})
+kullanıcı veya parola kabul edilmedi ({*})
+sunucu ikili modu kabul etmiyor ({*})
+sunucu pasif modu kabul etmiyor ({*})
+#489
+{*} klasörü tezgâhta yok ({*})
+tezgâh {*} dosyasını kabul etmiyor ({*})
+dosya eksik ulaştı ({*})
+PASV yanıtı anlaşılamadı: {*}
+sunucu bağlantıyı kapattı
+tezgâh {*} adresinde yanıt vermiyor: açık ve telefonla aynı ağda olduğunu kontrol et
+{*} adresi bulunamadı: ayarlardan kontrol et
+tezgâh yanıt vermeyi bıraktı
+{*} gönderildi: {*}
+{*} gönderildi: {*}, klasör {*}
+#490
+Program fotoğrafı
+Çiz ve programla
+Gizlilik
+Dosya zaten var
+{*} zaten Download/CNC Toolbox klasöründe. Yenisiyle değiştir ya da ikisini de tut: yeni dosya başka bir ad alır.
+İkisini de tut
+Seç

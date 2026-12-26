@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generato da tools/lingue.js: non si modifica a mano. -->
+<resources>
+    <string name="sc_cad_l">그리고 프로그램하기</string>
+    <string name="sc_calcoli">계산</string>
+    <string name="sc_calcoli_l">절삭 계산기</string>
+    <string name="sc_programma">새 프로그램</string>
+    <string name="sc_programma_l">새 ISO 프로그램</string>
+    <string name="sc_apri">점검</string>
+    <string name="sc_apri_l">프로그램 점검과 시뮬레이션</string>
+    <string name="condividi">공유</string>
+    <string name="foto_programma">프로그램 사진</string>
+    <string name="scegli">선택</string>
+</resources>

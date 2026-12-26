@@ -115,13 +115,13 @@
   ];
   const OP_RIMEDI = [['', 'Tutti'], ['t', 'Tornitura'], ['f', 'Fresatura'], ['d', 'Foratura'], ['m', 'Maschiatura'], ['l', 'Filetti'], ['g', 'Gole']];
   const O = typeof module !== 'undefined' && module.exports ? require('./calcoli.js') : radice.Officina;
-  /** Cerca per lavorazione e parole (senza accenti): prima il titolo, poi cause e rimedi. */
-  const piana = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const { piana, doppio } = typeof module !== 'undefined' && module.exports ? require('./lingua.js') : radice.Lingua;
+  /** Cerca per lavorazione e parole (senza accenti, in italiano o nella lingua scelta): prima il titolo, poi cause e rimedi. */
   function cercaRimedi(op, testo) {
-    const Q = piana(testo || '').split(/\s+/).filter(x => x.length > 1);
+    const Q = piana(testo || '').split(/\s+/).filter(x => x.length > 1 || /[\u3040-\uffdc]/.test(x));   // in cinese, giapponese e coreano anche un segno solo e una parola
     return RIMEDI.filter(p => !op || p.op.includes(op)).map(p => {
-      const tit = piana(p.t + ' ' + p.parole), tutto = tit + ' ' + piana((p.en || '') + ' ' + p.r.map(x => x.join(' ')).join(' '));
-      const intera = (t, q) => t.split(/[^a-z0-9]+/).includes(q), en = piana(p.enT || '');
+      const tit = doppio(p.t) + ' ' + piana(p.parole), tutto = tit + ' ' + piana(p.en || '') + ' ' + p.r.map(x => x.map(doppio).join(' ')).join(' ');
+      const intera = (t, q) => t.split(/[^\p{L}\p{N}]+/u).includes(q), en = piana(p.enT || '');
       // vince la parola intera nel titolo ("tap" = maschio, non "taper" = cono), poi un pezzo di parola nel titolo, poi il resto del testo
       const punti = q => (intera(tit, q) || intera(en, q) ? 4 : tit.includes(q) ? 2 : intera(tutto, q) ? 1 : 0);
       return { p, v: Q.length ? (Q.every(q => tutto.includes(q)) ? 1 + Q.reduce((s, q) => s + punti(q), 0) : 0) : 1 };
