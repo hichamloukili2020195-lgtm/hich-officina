@@ -906,13 +906,14 @@
         ricorda(); S.entita = q.entita; sel = null; selV = null; multi = []; anteprima = null; A.salva(); aggiorna(); disegna();
         A.avviso('Unite ' + q.uniti + ' estremità, distanza massima ' + fmt(q.salto) + ' mm');
       };
-      const importaDXF = () => {
-        A.scegliTesto(testo => {
+      const importaDXF = () => A.scegliTesto(testo => mettiDXF(testo), '.dxf,.DXF,text/plain,application/dxf,image/vnd.dxf');
+      /** Mette nel disegno quello che c'e in un DXF; nuovo = al posto del disegno di adesso (si torna indietro con Annulla). */
+      const mettiDXF = (testo, nuovo) => {
           const r = O.leggiDXF(testo);
           if (r.errore) { A.avviso(r.errore); return; }
           ricorda();
           // il disegno di prova, se nessuno l'ha toccato, lascia il posto al file
-          if (JSON.stringify(S.entita) === JSON.stringify(ESEMPIO())) { S.entita = []; S.prossimo = 1; S.nascosti = []; }
+          if (nuovo || !A.cadOccupato()) { S.entita = []; S.prossimo = 1; S.nascosti = []; }
           anteprima = null;
           const ids = r.entita.map(e => { if (!e.lav || !e.lav.length) e.lav = e.tipo === 'poli' ? [] : e.tipo === 'cerchio' ? [{ op: 'foro', passante: true }] : e.tipo === 'punto' ? [{ op: 'foro', passante: true, d: 6.8 }] : []; if (e.layer === '0') delete e.layer; return aggiungiE(e); });
           if (r.spenti.length) S.nascosti = [...new Set((S.nascosti || []).concat(r.spenti))];   // i layer spenti nel file restano nascosti
@@ -922,7 +923,6 @@
           notaDxf.hidden = !r.avvisi.length;
           if (r.avvisi.length) notaDxf.append(A.info(r.avvisi.map(t => '<span>' + A.esc(t) + '</span>').join('<br>'), 'avviso'), el('div', { class: 'pulsanti' }, (qc.uniti ? [el('button', { class: 'pul', id: 'cad-dxf-chiudi', testo: 'Chiudi i profili', onclick: () => { chiudiAperti(); notaDxf.hidden = true; } })] : []).concat([el('button', { class: 'pul sec', testo: 'Ho letto', onclick: () => { notaDxf.hidden = true; } })])));
           A.avviso(ids.length + ' elementi letti dal DXF. Controlla le quote.');
-        }, '.dxf,.DXF,text/plain,application/dxf,image/vnd.dxf');
       };
       const esportaDXF = cond => {
         if (!S.entita.length) { A.avviso('Il disegno è vuoto.'); return; }
@@ -1220,9 +1220,12 @@
       A.cadRidisegna = () => { adatta(); disegna(); };
       A.cadStato = { S, vista, get multi() { return multi; }, set multi(v) { multi = v; }, apriModifica, get sel() { return sel; }, set sel(v) { sel = v; }, aggiorna, adatta, disegna, nuovaE, X, Y, mondo: mx, calcola: () => { const t = el('div'); calcola(false, t); return t; } };
       aggiorna();
+      if (A.param.dxf) { const t = A.param.dxf; A.param.dxf = null; mettiDXF(t, true); }   // un disegno arrivato da fuori (ricevi.js)
       requestAnimationFrame(() => { adatta(); disegna(); });
     }
   };
+  /** Vero se nel CAD c'e un disegno dell'utente (non vuoto e non quello di prova). */
+  A.cadOccupato = () => { const E = (A.mem.cad || {}).entita; return Array.isArray(E) && E.length > 0 && JSON.stringify(E) !== JSON.stringify(ESEMPIO()); };
   window.addEventListener('resize', () => { if (A.attuale && A.attuale() === 'cad' && A.cadRidisegna) A.cadRidisegna(); });
   window.addEventListener('orientationchange', () => { if (A.attuale && A.attuale() === 'cad' && A.cadRidisegna) setTimeout(A.cadRidisegna, 250); });
 })();

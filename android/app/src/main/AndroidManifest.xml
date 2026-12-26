@@ -24,6 +24,42 @@
             </intent-filter>
             <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
         </activity>
+        <!-- un programma, un disegno, una foto o una copia mandati da un'altra app (posta, messaggi, archivio): "Condividi" e "Apri con" -->
+        <activity
+            android:name=".Ricevi"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density|fontScale|keyboard|keyboardHidden|navigation|uiMode|locale|layoutDirection"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/*" />
+                <data android:mimeType="image/*" />
+                <data android:mimeType="application/octet-stream" />
+                <data android:mimeType="application/json" />
+                <data android:mimeType="application/dxf" />
+                <data android:mimeType="application/x-dxf" />
+                <data android:mimeType="application/x-netcdf" />
+                <data android:mimeType="application/x-iso9660-image" />
+            </intent-filter>
+            <!-- le foto no: ogni immagine toccata nella galleria proporrebbe questa app -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:mimeType="text/*" />
+                <data android:mimeType="application/octet-stream" />
+                <data android:mimeType="application/json" />
+                <data android:mimeType="application/dxf" />
+                <data android:mimeType="application/x-dxf" />
+                <data android:mimeType="image/vnd.dxf" />
+                <data android:mimeType="image/x-dxf" />
+                <data android:mimeType="application/x-netcdf" />
+                <data android:mimeType="application/x-iso9660-image" />
+            </intent-filter>
+        </activity>
         <!-- la libreria che legge il testo dalle foto funziona sul telefono; questo servizio serve solo a spedire
              statistiche d'uso: si toglie, cosi l'app non manda dati (gli eventi restano senza destinazione e si scartano) -->
         <service

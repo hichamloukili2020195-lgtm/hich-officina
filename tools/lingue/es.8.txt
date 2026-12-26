@@ -1885,3 +1885,28 @@ El trabajo abierto es demasiado grande para quedarse en memoria: al cerrar la ap
 El archivo es demasiado grande (máximo 20 MB)
 Leo el archivo…
 No hay espacio para guardar este programa en la app: guárdalo con "Archivo .nc" o "Compartir".
+Los dibujos se abren en DXF: exporta este a DXF desde el programa que lo hizo.
+Un PDF no se abre aquí: exporta el dibujo a DXF o hazle una foto.
+Este archivo no se abre aquí: hace falta un programa, un dibujo DXF, una foto o una copia de la app.
+¿Qué hay en la foto?
+Un plano: leo las cotas
+#492
+Un programa: leo las líneas
+¿Sustituir el dibujo?
+En "Del plano a la pieza" ya hay una foto con sus cotas: al abrir esta se pierden.
+En el CAD ya hay un dibujo: al abrir el archivo se pierde.
+No parece un programa
+En el archivo no encuentro líneas de programa ni un dibujo DXF.
+Abrir igualmente
+En "Controlar un programa" ya hay un texto: al abrir el archivo se pierde.
+Suelta aquí el archivo: programa, dibujo DXF, foto o copia
+Pega un programa o elige un archivo. Si está en un mensaje o en el correo: pulsa Compartir y elige CNC Toolbox.
+#493
+Pega un programa, elige un archivo o arrástralo aquí.
+Abrir un archivo recibido por correo o en un mensaje
+En el teléfono, con la app Android: en el correo, los mensajes o los archivos elige el archivo, pulsa Compartir y luego CNC Toolbox. O bien Abrir con.
+En el PC: arrastra el archivo sobre la página, desde cualquier pantalla.
+La app mira lo que hay dentro y abre la pantalla correcta: programa, dibujo DXF, copia de los datos, herramientas, macros, materiales. Con una foto pregunta si es un plano o un programa.
+Si en esa pantalla ya hay un trabajo tuyo, pregunta antes de sustituirlo.
+Un compañero te manda O0012.NC en un mensaje: lo compartes con la app, lo compruebas, lo simulas y lo guardas con el mismo nombre.
+Los dibujos se abren en DXF: los PDF y otros formatos no.

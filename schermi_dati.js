@@ -82,6 +82,7 @@
         } })]));
       }
       A.scambioAnalizza = analizza;
+      if (A.param.scambio) { const t = A.param.scambio; A.param.scambio = null; analizza(t); }   // un file arrivato da fuori (ricevi.js)
     }
   };
 })();

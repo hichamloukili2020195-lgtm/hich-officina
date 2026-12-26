@@ -55,7 +55,7 @@
       const lista = el('div', { class: 'elenco' });
       L.forEach((p, i) => {
         const riga = el('div', { style: 'display:flex;gap:6px;align-items:center' }, [
-          el('button', { class: 'elem', style: 'flex:1;min-width:0', onclick: () => { A.param.listato = { righe: p.righe, nome: p.nome, tipo: p.tipo, idSalvato: p.id, tabella: p.tabella, iso: p.iso || null, ling: p.ling || 'iso', modificato: !p.iso && p.ling && p.ling !== 'iso' }; A.vai('listato'); } }, [
+          el('button', { class: 'elem', style: 'flex:1;min-width:0', onclick: () => { A.param.listato = A.daArchivio(p); A.vai('listato'); } }, [
             el('span', { class: 'ic', testo: p.tipo === 'tornio' ? 'T' : 'F' }),
             el('span', { class: 't' }, [el('b', { testo: A.scritto(p.titolo || p.nome) }), el('small', { testo: A.scritto(p.nome) + ' · ' + p.data + ' · ' + p.righe.length + ' righe' })])]),
           el('button', { class: 'icona-pul', 'aria-label': 'Elimina ' + A.scritto(p.titolo || p.nome), html: A.icona('cestino'), onclick: e => {

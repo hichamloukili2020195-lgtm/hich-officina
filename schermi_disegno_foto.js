@@ -10,11 +10,11 @@
   const svg = d => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
 
   /** Rimpicciolisce una foto (data URL) per la lettura: al massimo 2000 pixel sul lato lungo. */
-  function perLettura(dato) {
+  function perLettura(dato, massimo) {
     return new Promise(ok => {
       const im = new Image();
       im.onload = () => {
-        const k = Math.min(1, 2000 / Math.max(im.width, im.height));
+        const k = Math.min(1, (massimo || 2000) / Math.max(im.width, im.height));
         const c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
         c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
         ok(c.toDataURL('image/jpeg', 0.9));
@@ -23,6 +23,7 @@
       im.src = dato;
     });
   }
+  A.perLettura = perLettura;
 
   A.schermi.dalDisegno = {
     titolo: 'Dal disegno al pezzo',
@@ -238,7 +239,7 @@
         requestAnimationFrame(disegna);
       };
       A.ddStato = { S, tutto, leggi };
-      mostraFoto();
+      if (A.param.fotoDisegno) { const f = A.param.fotoDisegno; A.param.fotoDisegno = null; carica(f); } else mostraFoto();   // una foto mandata da un'altra app
     }
   };
   window.addEventListener('resize', () => { if (A.attuale && A.attuale() === 'dalDisegno' && A.ddStato) A.ddStato.tutto(); });

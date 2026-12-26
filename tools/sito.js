@@ -159,6 +159,7 @@ function privacyHtml() {
 <li><b>Foto:</b> le foto di programmi, disegni e pezzi si scattano o si scelgono tu; sono lette e salvate sul telefono. Il riconoscimento del testo avviene sul telefono: le foto e il testo letto non vengono inviati.</li>
 <li><b>Dati tecnici (solo app Android):</b> Il componente che legge il testo, fornito da terzi, può inviare al suo fornitore dati tecnici di diagnostica (modello del telefono, versione di Android e dell'app, prestazioni, errori e un identificativo dell'installazione), cifrati. Non invia le foto né il testo letto.</li>
 <li><b>Copie di sicurezza e file:</b> li crei tu e scegli tu dove mandarli (per esempio un servizio di archiviazione o la posta). L'app non li invia da sola. La password della macchina non viene inclusa nelle copie.</li>
+<li><b>File aperti da un'altra app:</b> quando mandi un file all'app (Condividi, Apri con), o lo trascini sulla pagina, viene letto solo sul tuo telefono o sul tuo PC. La copia provvisoria fatta dall'app Android si cancella dopo la lettura.</li>
 </ul>
 <h2>Uso della rete</h2>
 <p>L'app non contatta server dell'autore. Usa la rete solo quando lo chiedi tu: per inviare un programma alla macchina all'indirizzo che scrivi nelle impostazioni (invio FTP, non cifrato: usalo solo in una rete di cui ti fidi) e quando condividi un file con un'altra app. ${cfg.youtube ? 'I link ai video aprono YouTube fuori dall\'app: lì valgono le regole di quel servizio. ' : ''}Il componente di lettura del testo usa la rete per i dati tecnici descritti sopra. Non c'è pubblicità.</p>

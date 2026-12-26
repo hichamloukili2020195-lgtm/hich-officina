@@ -165,7 +165,7 @@
    */
   function leggiDXF(testo) {
     testo = String(testo || '').replace(/\\U\+([0-9a-f]{4})/gi, (x, h) => String.fromCharCode(parseInt(h, 16)));   // lettere scritte con il loro numero (\U+00D8)
-    if (/^AutoCAD Binary DXF/.test(testo) || !/\bENTITIES\b/.test(testo)) return { errore: 'Non sembra un file DXF di testo (manca la sezione ENTITIES). I DXF binari non si leggono.' };
+    if (/^\w+ Binary DXF/.test(testo) || !/\bENTITIES\b/.test(testo)) return { errore: 'Non sembra un file DXF di testo (manca la sezione ENTITIES). I DXF binari non si leggono.' };
     const C = coppie(testo), avvisi = [], saltati = {};
     let fattore = 1, unita = 'mm';
     for (let i = 0; i < C.length; i++) if (C[i][0] === 9 && C[i][1] === '$INSUNITS' && C[i + 1] && C[i + 1][0] === 70) { const u = UNITA[Number(C[i + 1][1])]; if (u) { fattore = u[0]; unita = u[1]; } break; }

@@ -425,25 +425,47 @@
     const d = f.contentWindow.document; d.open(); d.write(html); d.close();
     setTimeout(() => { try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) { avviso('Stampa non disponibile qui: usa Condividi'); } setTimeout(() => f.remove(), 60000); }, 300);
   }
+  // ----- file scelti -----
+  const daBase64 = b64 => { const s = atob(String(b64 || '')), b = new Uint8Array(s.length); for (let k = 0; k < s.length; k++) b[k] = s.charCodeAt(k); return b; };
+  /** I byte di un file del browser, o null se non si apre (e lo dice). 20 MB al massimo: oltre non e un programma ne un disegno, e un video scelto per sbaglio; 300 per una copia dei dati, che ha dentro le foto. */
+  const byteDiFile = x => new Promise(ok => {
+    const no = t => { avviso(t); ok(null); }, leggi = (p, poi) => { const r = new FileReader(); r.onerror = () => no('Il file non si legge: ' + x.name); r.onload = () => poi(new Uint8Array(r.result)); r.readAsArrayBuffer(p); };
+    leggi(x.slice(0, 64), b => { if (x.size > (O.testoDaByte(b).testo.trim()[0] === '{' ? 300 : 20) * 1048576) no('Il file è troppo grande (massimo 20 MB)'); else leggi(x, ok); });
+  });
+  let attesaFile = null;   // chi ha premuto "Scegli un file"
   /**
-   * Sceglie un file di testo: nell'APK con Android (che manda i byte in base64), nel browser con un input nascosto. cb(testo, tabella): il testo e giusto qualunque sia la codifica del file.
-   * Senza "accetta" si vedono tutti i file: molte macchine li chiamano senza estensione (O0001).
+   * Nell'APK un file scelto, o mandato da un'altra app, aspetta sul telefono (Arrivo.java) e si prende a pezzi: Android chiama questa quando arriva, la pagina appena pronta (ricevi.js,
+   * che solo allora la fa trovare ad Android come __ricevuto: un file preso con la pagina a meta andrebbe perso).
+   * Se intanto il telefono aveva chiuso l'app nessuno lo aspetta piu: va nella schermata giusta come uno arrivato da fuori.
    */
-  const FILE_MASSIMO = 20 * 1048576;   // oltre, il telefono resta senza memoria (e non e un programma: un video scelto per sbaglio)
-  function scegliTesto(cb, accetta) {
-    const letto = b => {
-      const vai = () => { const r = O.testoDaByte(b, window.Lingua ? window.Lingua.corrente : 'it'); cb(r.testo, r.tabella); };
-      if (b.length > 1e6) { avviso('Leggo il file…'); setTimeout(vai, 60); } else vai();   // un file grande vuole qualche secondo: prima si vede il messaggio
+  const ricevuto = () => {
+    if (!ANDROID || !ANDROID.inAttesa) return;
+    let r = null; try { r = JSON.parse(ANDROID.inAttesa() || 'null'); } catch (e) { /* niente */ }
+    if (!r) return;
+    const cb = r.scelto ? attesaFile : null; if (r.scelto) attesaFile = null;
+    if (r.errore) { avviso(r.errore); return; }
+    if (r.foto) { App.param.fotoLetta = r.foto; App.vai('apri'); return; }
+    const prendi = () => {
+      const b = new Uint8Array(r.misura);
+      for (let da = 0; da < r.misura;) { const p = daBase64(ANDROID.pezzoFile(da)); if (!p.length) { avviso('Il file non si legge: ' + r.nome); return; } b.set(p, da); da += p.length; }
+      if (cb) cb(b, r.nome); else App.apriFile(r.nome, b);
     };
-    if (ANDROID && ANDROID.scegliFile) { window.__fileScelto = b64 => { const s = atob(String(b64 || '')), b = new Uint8Array(s.length); for (let k = 0; k < s.length; k++) b[k] = s.charCodeAt(k); letto(b); }; ANDROID.scegliFile(); return; }
+    if (r.misura > 1e6) { avviso('Leggo il file…'); setTimeout(prendi, 60); } else prendi();
+  };
+  /** Fa scegliere un file e ne da i byte e il nome. Senza "accetta" si vedono tutti: molte macchine li chiamano senza estensione (O0001). */
+  function scegliByte(letto, accetta) {
+    if (ANDROID && ANDROID.scegliFile) { attesaFile = letto; ANDROID.scegliFile(); return; }
     const i = el('input', { type: 'file', accept: accetta || '', style: 'display:none' });
     document.body.appendChild(i);
-    i.addEventListener('change', () => {
-      const x = i.files && i.files[0]; i.remove(); if (!x) return;
-      if (x.size > FILE_MASSIMO) { avviso('Il file è troppo grande (massimo 20 MB)'); return; }
-      const r = new FileReader(); r.onload = () => letto(new Uint8Array(r.result)); r.readAsArrayBuffer(x);
-    });
+    i.addEventListener('change', () => { const x = i.files && i.files[0]; i.remove(); if (x) byteDiFile(x).then(b => { if (b) letto(b, x.name); }); });
     i.click();
+  }
+  /** Lo stesso per un file di testo. cb(testo, tabella): il testo e giusto qualunque sia la codifica del file. */
+  function scegliTesto(cb, accetta) {
+    scegliByte(b => {
+      const vai = () => { const r = O.testoDaByte(b, window.Lingua ? window.Lingua.corrente : 'it'); cb(r.testo, r.tabella); };
+      if (b.length > 1e6) { avviso('Leggo il file…'); setTimeout(vai, 60); } else vai();   // un file grande vuole qualche secondo: prima si vede il messaggio
+    }, accetta);
   }
 
   // ----- foto: IndexedDB, e se manca localStorage -----
@@ -607,6 +629,11 @@
     return p;
   }
 
+  /** Fa scegliere tra poche cose [[valore, testo], ...]: ritorna il valore, o null se si annulla. */
+  function scegli(titolo, voci) {
+    return dialogo(titolo, chiudi => voci.map(([v, t]) => el('div', { class: 'pulsanti' }, [el('button', { class: 'pul', testo: t, onclick: () => chiudi(v) })])), chiudi => [el('button', { class: 'pul sec', testo: 'Annulla', onclick: () => chiudi(null) })]);
+  }
+
   /** Indirizzo mailto per segnalare un problema: versione, schermata e telefono gia scritti. Il contatto viene da contatto.js (da sito.json). */
   function mailSegnalazione(schermata) {
     const a = window.CONTATTO || '';
@@ -639,12 +666,12 @@
     for (let d = 0.1; ; d *= 10) for (const k of [1, 2, 5]) { const p = Number((k * d).toPrecision(3)); if (p >= minimo && p * sc >= px) return p; }
   };
   const App = {
-    migra, hash, oggi, chiedi, conferma, SCHEMA,
+    migra, hash, oggi, chiedi, conferma, scegli, SCHEMA,
     persPost: i => ({ cambio: i.ppCambio, m8: i.ppM8, m9: i.ppM9, fine: i.ppFine, g43: i.ppG43 !== false, percento: i.ppPercento !== false, commenti: i.ppCommenti, decimali: i.ppDec, passoN: i.ppPasso, iniziali: i.ppIni, finali: i.ppFin }),
     condividiBin,
     O, $, el, esc, tx, trad, scritto, scrittoMat, fmt, arrot, icona, mem, salva, sezione, imp, IMPOSTAZIONI_SERIE, applicaTema, materiali, materiale, sceltaMateriali,
-    avviso, modulo, passoRighe, numeri, ANDROID, misuratore, griglia, info, vuoto, copia, scarica, scaricaBin, condividi, condividiFile, salvaIn, salvaOra: scrivi, scriviTutto, tabellaDi, stampa, scegliTesto, Foto, riduciFoto, pulsantiFoto, schermoPieno, ruotaSchermo, campoNum, chiudiTastierino, mailSegnalazione, canale, videoDi, linkFuori, LOGO_CANALE,
-    guasto, schermi: {}, param: {}, VERSIONE: '2.82.5'
+    avviso, modulo, passoRighe, numeri, ANDROID, misuratore, griglia, info, vuoto, copia, scarica, scaricaBin, condividi, condividiFile, salvaIn, salvaOra: scrivi, scriviTutto, tabellaDi, stampa, scegliTesto, scegliByte, byteDiFile, ricevuto, Foto, riduciFoto, pulsantiFoto, schermoPieno, ruotaSchermo, campoNum, chiudiTastierino, mailSegnalazione, canale, videoDi, linkFuori, LOGO_CANALE,
+    guasto, schermi: {}, param: {}, VERSIONE: '2.83.0'
   };
   window.App = App;
 

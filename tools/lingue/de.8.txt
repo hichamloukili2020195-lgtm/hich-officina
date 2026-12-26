@@ -1885,3 +1885,28 @@ Die geöffnete Arbeit ist zu groß für den Speicher: Wenn du die App schließt,
 Die Datei ist zu groß (höchstens 20 MB)
 Ich lese die Datei…
 Kein Platz, um dieses Programm in der App zu behalten: Speichere es mit "Datei .nc" oder "Teilen".
+Zeichnungen werden als DXF geöffnet: Exportiere diese als DXF aus dem Programm, mit dem sie erstellt wurde.
+Eine PDF-Datei lässt sich hier nicht öffnen: Exportiere die Zeichnung als DXF oder mach ein Foto davon.
+Diese Datei lässt sich hier nicht öffnen: Es geht nur mit einem Programm, einer DXF-Zeichnung, einem Foto oder einer Sicherung der App.
+Was ist auf dem Foto?
+Eine Zeichnung: Maße lesen
+#492
+Ein Programm: Zeilen lesen
+Zeichnung ersetzen?
+In „Von der Zeichnung zum Teil“ gibt es schon ein Foto mit seinen Maßen: Beim Öffnen dieses Fotos gehen sie verloren.
+Im CAD gibt es schon eine Zeichnung: Beim Öffnen der Datei geht sie verloren.
+Das sieht nicht nach einem Programm aus
+In der Datei finde ich weder Programmzeilen noch eine DXF-Zeichnung.
+Trotzdem öffnen
+In „Programm prüfen“ steht schon ein Text: Beim Öffnen der Datei geht er verloren.
+Datei hier ablegen: Programm, DXF-Zeichnung, Foto oder Sicherung
+Programm einfügen oder Datei wählen. Wenn sie in einer Nachricht oder E-Mail steckt: Teilen antippen und CNC Toolbox wählen.
+#493
+Programm einfügen, Datei wählen oder hierher ziehen.
+Eine Datei aus einer E-Mail oder Nachricht öffnen
+Auf dem Handy mit der Android-App: In E-Mail, Nachrichten oder Dateien die Datei wählen, Teilen antippen und dann CNC Toolbox. Oder Öffnen mit.
+Am PC: Die Datei auf die Seite ziehen, egal auf welchem Bildschirm.
+Die App sieht nach, was drin ist, und öffnet den passenden Bildschirm: Programm, DXF-Zeichnung, Datensicherung, Werkzeuge, Makros, Werkstoffe. Bei einem Foto fragt sie, ob es eine Zeichnung oder ein Programm ist.
+Liegt dort schon eine Arbeit von dir, fragt die App, bevor sie sie ersetzt.
+Ein Kollege schickt dir O0012.NC in einer Nachricht: Du teilst die Datei mit der App, prüfst und simulierst sie und speicherst sie unter demselben Namen.
+Zeichnungen öffnet die App als DXF: PDF und andere Formate nicht.

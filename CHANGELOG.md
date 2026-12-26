@@ -2,12 +2,28 @@
 
 CNC Toolbox (fino alla 2.81 "Hich-Officina"): una voce per versione, la piu recente in alto.
 
+## 2.83.0 - Aprire un file da un'altra app
+**Novità**
+- App Android: un file ricevuto per posta, in un messaggio o nell'archivio si apre con "Condividi" o "Apri con" e poi CNC Toolbox. Va da solo nella schermata giusta: programma, disegno DXF, copia dei dati, utensili, macro, materiali.
+- Una foto mandata all'app: chiede se è un disegno (legge le quote) o un programma (legge le righe).
+- Sul PC il file si trascina sulla pagina, da qualunque schermata. Con l'app installata dal browser funziona anche "Apri con".
+- Se in quella schermata c'è già un lavoro, prima di sostituirlo lo chiede. Un PDF, un disegno di un altro formato o un file che non c'entra non si aprono, e l'app dice che cosa fare.
+- "Scegli un file" in "Controlla un programma" riconosce anche i disegni DXF e le copie dei dati e li apre nella loro schermata.
+- Un programma aperto da un file si salva con lo stesso nome (PEZZO 12.MPF), anche dopo averlo corretto o tenuto in "Programmi salvati". Alla macchina il nome del file va solo se la sua estensione dice il tipo di programma.
+- Guida: come aprire un file arrivato per posta o in un messaggio.
+
+**Errori corretti**
+- Se Android chiudeva l'app mentre si sceglieva un file o si faceva la foto a un programma, il file o la lettura andavano persi. Ora l'app li ritrova appena si riapre.
+- Un file trascinato per sbaglio sulla pagina faceva uscire dall'app.
+- Tedesco: nell'editor "Annulla" era scritto minuscolo e il numero di righe usciva dal bordo sui telefoni stretti. Turco: tre scritte con la minuscola all'inizio.
+- Non provato: telefono vero, macchina vera.
+
 ## 2.82.5 - Dati al sicuro con due schede aperte o un programma enorme
 **Errori corretti**
 - Con il sito aperto in due schede (o l'app installata e una scheda) la prima rimetteva i suoi dati vecchi: i programmi tenuti nella seconda sparivano e quelli eliminati tornavano. Ora le due si aggiornano da sole: programmi, pezzi, utensili, macro, materiali e impostazioni si uniscono voce per voce; il lavoro aperto resta quello della sua scheda.
 - Con un programma molto grande aperto in "Controlla un programma" (circa 5 MB) l'app non salvava più niente: programmi e pezzi nuovi sparivano alla chiusura. Ora resta fuori solo il lavoro troppo grande, e lo dice.
 - "Tieni" diceva "Salvato" anche quando nella memoria non c'era più posto: ora lo dice e non lo tiene per finta.
-- App Android: un file enorme scelto per sbaglio (un video) chiudeva l'app. Ora c'è un limite di 20 MB.
+- App Android: un file enorme scelto per sbaglio (un video) chiudeva l'app. Ora c'è un limite: 20 MB, 300 per le copie dei dati, che hanno dentro le foto.
 - Utensili importati da un altro telefono: con lo stesso utensile già in tabella con un altro numero T, toccandone uno si apriva l'altro.
 - Creazione macro: con l'elenco cambiato nel frattempo si poteva salvare sopra a un'altra macro.
 - Non provato: telefono vero, macchina vera.

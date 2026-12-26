@@ -10,10 +10,8 @@
 
   /** Mette un programma in "Controlla e simula"; se li c'e gia un testo dell'utente chiede prima. */
   async function apriControllo(righe, modo) {
-    const v = A.sezione('apri'), nuovo = righe.join('\n'), ora = String(v.testo || '').trim();
-    const nostro = L.lezione('errori').esercizi.some(e => e.righe.join('\n') === ora || L.programmaCorretto(e).join('\n') === ora);
-    if (ora && ora !== nuovo && !nostro && !await A.conferma('Sostituire il programma?', 'In "Controlla e simula" c\'è già un testo: aprendo l\'esempio si perde.', 'Sostituisci', true)) return;
-    v.testo = nuovo; v.modo = modo; A.salva(); A.vai('apri');
+    const nostro = ora => L.lezione('errori').esercizi.some(e => e.righe.join('\n') === ora || L.programmaCorretto(e).join('\n') === ora);
+    await A.apriTesto({ testo: righe.join('\n'), modo, nostro, chiede: 'In "Controlla e simula" c\'è già un testo: aprendo l\'esempio si perde.' });
   }
   const PROVA = {
     giri() { const s = A.sezione('utensili'); s.tipo = 'fresa'; s.d = '10'; s.mat = String(Math.max(0, A.materiali().findIndex(m => m.n === 'C40'))); A.mem.calc = 'utensile'; A.salva(); A.vai('calcoli'); },

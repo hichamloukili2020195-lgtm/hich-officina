@@ -202,7 +202,7 @@ Z siz çevrim
 {*} sonrası değer anlaşılmadı: {*}
 çevrim G{}: torna çevrimlerinin simülasyonu CNC Toolbox Pro ya dahildir
 kanallı G71 profili: G71 çevrimi (tip I) onları boşaltmaz ve simülasyon dolu bırakır; boşaltmak için pasolarla kaba almayı kullan
-düz olmayan profille G72: simülasyon yalnız en yüksek yüze kadar pasoları yapar
+Düz olmayan profille G72: simülasyon yalnız en yüksek yüze kadar pasoları yapar
 G73: başlangıç noktasından (X{}) profile yarıçapta {} mm var, ama U kaydırması {} mm: ham parça çubuksa ilk paso yaklaşık {} mm girer. G73 önceden biçimli ham parçalar içindir (döküm, dövme); çubuktan U yu yaklaşık {} yap veya G71 ile kaba al
 sonsuz döngü: her turda değişkenler aynı kalıyor ve hiç çıkılmıyor. Duruyorum.
 çok fazla satır çalıştı: belki sonsuz döngü. Duruyorum.
@@ -213,7 +213,7 @@ IF THEN de atama olmayan bir komut
 END{2} siz WHILE DO{1}
 {*} (satır {})
 sabit çevrim G{} G80 siz kapandı
-devir sınırı G50 S... veya G92 S... olmadan G96 (sabit Vc): merkeze yakın iş mili en yükseğe çıkar
+Devir sınırı G50 S... veya G92 S... olmadan G96 (sabit Vc): merkeze yakın iş mili en yükseğe çıkar
 G{}: sıfır kaydırma simüle edilmedi
 çevrim G{} basit delme olarak simüle edildi
 çevrim G{} simüle etmediğim biçimde yazılmış: yol eksik

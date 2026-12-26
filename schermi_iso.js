@@ -3,19 +3,25 @@
   'use strict';
   const A = window.App, O = A.O, el = A.el, esc = A.esc, fmt = A.fmt;
 
-  const nomeFile = L => {
+  // nomeFile = quello che vuole il linguaggio della macchina (PEZZO.MPF); nomeAperto = il file aperto da fuori: si risalva col suo nome. Alla macchina va il nome scelto
+  // in Impostazioni, a meno che il file aperto abbia un'estensione che dice il tipo di programma (principale, sottoprogramma, a frasi)
+  const nomeFile = (L, macchina) => {
     if (L.nomeFile) return L.nomeFile;
+    const aperto = typeof L.nomeAperto === 'string' && L.nomeAperto;
+    if (aperto && (!macchina || /\.(mpf|spf|h|i|min|eia|sub)$/i.test(aperto))) return macchina ? aperto.replace(/[^A-Za-z0-9_.-]/g, '_') : aperto;
     const f = A.imp().nomeFtp || 'O0001.nc';
     const base = (L.nome || 'O0001').replace(/[^A-Za-z0-9_-]/g, '') || 'O0001';
     return f === 'O0001' ? base : base + (f === 'O0001.NC' ? '.NC' : '.nc');
   };
   A.nomeFile = nomeFile;
+  /** Un programma salvato, come lo vuole il listato. */
+  A.daArchivio = p => ({ righe: p.righe, nome: p.nome, nomeAperto: p.nomeAperto, tipo: p.tipo, idSalvato: p.id, tabella: p.tabella, iso: p.iso || null, ling: p.ling || 'iso', modificato: !p.iso && p.ling && p.ling !== 'iso' });
   function salvaInArchivio(L) {
     const arch = A.mem.salvati = A.mem.salvati || [];
     const titolo = ((L.righe[1] || '').match(/\(([^)]*)\)/) || [])[1] || L.nome;
     const voce = { id: Date.now(), nome: L.nome, titolo, tipo: L.tipo, data: A.oggi(), righe: L.righe.slice(),
       iso: L.iso && !L.modificato ? L.iso.slice() : null, ling: L.ling || 'iso' };
-    if (L.tabella) voce.tabella = L.tabella;
+    if (L.tabella) voce.tabella = L.tabella; if (L.nomeAperto) voce.nomeAperto = L.nomeAperto;
     arch.unshift(voce);   // nessun limite di numero: i piu vecchi non si buttano mai senza dirlo; se la memoria e piena lo dice il salvataggio
     if (!A.salvaOra()) { arch.shift(); A.salvaOra(); A.avviso('Non c\'è spazio per tenere questo programma nell\'app: salvalo con "File .nc" o "Condividi".'); return false; }   // non si tiene per finta: alla chiusura sparirebbe
     L.idSalvato = voce.id; A.avviso('Salvato in Programmi salvati'); return true;
@@ -36,7 +42,7 @@
     }
     window.__ftpEsito = (ok, msg) => A.avviso(msg);
     A.avviso('Invio a ' + I.ftpHost + '...');
-    A.ANDROID.inviaFtp(String(I.ftpHost), Number(I.ftpPorta) || 21, String(I.ftpUtente || ''), password, String(I.ftpCartella || ''), nomeFile(L), L.righe.join('\r\n') + '\r\n', A.tabellaDi(L));
+    A.ANDROID.inviaFtp(String(I.ftpHost), Number(I.ftpPorta) || 21, String(I.ftpUtente || ''), password, String(I.ftpCartella || ''), nomeFile(L, true), L.righe.join('\r\n') + '\r\n', A.tabellaDi(L));
   }
   A.inviaMacchina = inviaMacchina;
 
@@ -159,6 +165,29 @@
   };
 
   // ----- apri un programma -----
+  /** Di che programma si tratta: il numero O, o la prima riga che dice qualcosa. Cosi il nome del file non resta a un altro programma incollato dopo. */
+  const firma = t => { const r = O.pulisciTesto(String(t).slice(0, 5000)).split('\n').map(x => x.trim()).filter(x => x && x !== '%'); return (r.find(x => /^[O:]\s*\d+/i.test(x)) || r[0] || '').replace(/\(.*$/, '').trim().toUpperCase(); };
+  const pulisciNome = n => String(n || '').replace(/^.*[\\/]/, '').replace(/[\x00-\x1f:*?"<>|]/g, '_').trim().slice(0, 120);
+  /** Il nome del file aperto, se il testo e ancora quel programma. */
+  const nomeAperto = (v, testo) => (v && v.file && typeof v.file.nome === 'string' && v.file.nome && v.file.firma === firma(testo) ? v.file.nome : undefined);
+  /**
+   * Il testo che sta in "Controlla un programma" si puo sostituire? Se e scritto, letto da una foto o cambiato a mano lo chiede (chiede: che cosa si perde);
+   * un file solo aperto, o un esempio dell'app (nostro: testo => vero), si sostituisce e basta.
+   */
+  A.lasciaTesto = async function (nuovo, nostro, chiede) {
+    const v = A.sezione('apri'), ora = String(v.testo || '');
+    return !ora.trim() || ora === nuovo || A.hash(ora) === v.impronta || !!(nostro && nostro(ora.trim())) ||
+      !!await A.conferma('Sostituire il programma?', chiede || 'In "Controlla un programma" c\'è già un testo: aprendo il file si perde.', 'Sostituisci', true);
+  };
+  /** Mette un programma in "Controlla un programma" e lo mostra. p = {testo, tabella, nome del file, modo, senza: non chiede, nostro, chiede}. Falso: si e tenuto quello di prima. */
+  A.apriTesto = async function (p) {
+    if (!p.senza && !await A.lasciaTesto(p.testo, p.nostro, p.chiede)) return false;
+    Object.assign(A.sezione('apri'), { testo: p.testo, tabella: p.tabella || '', modo: p.modo || 'auto', impronta: A.hash(p.testo), file: p.nome ? { nome: pulisciNome(p.nome), firma: firma(p.testo) } : null });
+    A.salva(); A.vai('apri'); return true;
+  };
+  /** Come si apre un programma: il telefono li riceve dalle altre app, sul PC si trascinano. */
+  const COME = A.ANDROID && A.ANDROID.inAttesa ? 'Incolla un programma o scegli un file. Se è in un messaggio o nella posta: premi Condividi e scegli CNC Toolbox.'
+    : window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches ? 'Incolla un programma, scegli un file o trascinalo qui.' : 'Incolla un programma o scegli un file.';
   A.schermi.apri = {
     titolo: 'Controlla un programma',
     render(m) {
@@ -204,32 +233,34 @@
         notaFoto.appendChild(box);
         notaFoto.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul sec', id: 'foto-agg', html: A.icona('fotocamera') + 'Aggiungi un\'altra foto (il seguito)', onclick: () => leggi(true) })]));
       };
+      /** Quello che si fa del testo letto da una foto; seguito = e il resto del programma della foto di prima. */
+      const prendiFoto = seguito => (testo, errore) => {
+        if (errore || !testo) { A.avviso(errore || 'Nella foto non ho trovato testo'); return; }
+        const p = O.pulisciLettura(testo);
+        const nuove = p.righe.map(x => ({ prima: x.prima, dopo: x.dopo, dubbia: x.dubbia, stato: null, riga: x.riga }));
+        if (seguito && lettura) {
+          // le righe ripetute si cercano nel testo come era stato letto, cosi le correzioni fatte a mano non contano
+          const u = O.uniscLetture(lettura.letto, p.testo);
+          const resto = p.testo.split('\n').slice(u.ripetute);
+          const prima = righeProgramma().filter(x => x.trim());
+          f.metti('testo', prima.concat(resto).join('\n'));
+          lettura.letto = u.testo; lettura.ripetute += u.ripetute; lettura.tolte += p.tolte;
+          lettura.righe = lettura.righe.concat(nuove.filter(x => x.riga >= u.ripetute));
+        } else {
+          f.metti('modo', 'auto'); f.metti('testo', p.testo);
+          lettura = { letto: p.testo, righe: nuove, ripetute: 0, tolte: p.tolte };
+        }
+        mostraLettura();
+        analizza();
+      };
       const leggi = seguito => {
         if (A.pro && !A.pro.chiedi('Lettura da foto')) return;
         if (!A.ANDROID || !A.ANDROID.leggiFoto) { A.avviso('La lettura delle foto funziona nell\'app Android (APK). Qui incolla il testo o scegli un file.'); return; }
-        window.__fotoLetta = (testo, errore) => {
-          if (errore || !testo) { A.avviso(errore || 'Nella foto non ho trovato testo'); return; }
-          const p = O.pulisciLettura(testo);
-          const nuove = p.righe.map(x => ({ prima: x.prima, dopo: x.dopo, dubbia: x.dubbia, stato: null, riga: x.riga }));
-          if (seguito && lettura) {
-            // le righe ripetute si cercano nel testo come era stato letto, cosi le correzioni fatte a mano non contano
-            const u = O.uniscLetture(lettura.letto, p.testo);
-            const resto = p.testo.split('\n').slice(u.ripetute);
-            const prima = righeProgramma().filter(x => x.trim());
-            f.metti('testo', prima.concat(resto).join('\n'));
-            lettura.letto = u.testo; lettura.ripetute += u.ripetute; lettura.tolte += p.tolte;
-            lettura.righe = lettura.righe.concat(nuove.filter(x => x.riga >= u.ripetute));
-          } else {
-            f.metti('modo', 'auto'); f.metti('testo', p.testo);
-            lettura = { letto: p.testo, righe: nuove, ripetute: 0, tolte: p.tolte };
-          }
-          mostraLettura();
-          analizza();
-        };
-        A.ANDROID.leggiFoto();
+        window.__fotoLetta = prendiFoto(seguito); A.ANDROID.leggiFoto();
       };
+      const daFoto = A.param.fotoLetta; A.param.fotoLetta = null;   // le righe lette da una foto mandata da un'altra app
       const foto = el('button', { class: 'pul', html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Leggi da una foto', onclick: () => leggi(false) });
-      m.append(el('div', { class: 'pulsanti' }, [foto, el('button', { class: 'pul sec', html: A.icona('salvati') + 'Scegli un file', onclick: () => A.scegliTesto((t, tabella) => { v.tabella = tabella; f.metti('testo', t); analizza(); }) })]), notaFoto, pan,
+      m.append(el('div', { class: 'pulsanti' }, [foto, el('button', { class: 'pul sec', html: A.icona('salvati') + 'Scegli un file', onclick: () => A.scegliByte((b, nome) => A.apriFile(nome, b, true)) })]), notaFoto, pan,
         el('div', { class: 'pulsanti' }, [el('button', { class: 'pul', html: A.icona('codice') + 'Controlla e simula', onclick: () => analizza() })]), esito);
       const f = A.modulo(pan, [{ id: 'modo', et: 'Macchina', tipo: 'scelta', scelte: [['auto', 'La riconosce da sola'], ['fresa', 'Fresa'], ['tornio', 'Tornio']] },
         { id: 'testo', et: 'Programma (incollalo qui)', tipo: 'area', mono: true, righe: 10 }], v, () => {});
@@ -247,7 +278,7 @@
         { id: 'raggioDef', et: 'Raggio fresa se non è in tabella', u: 'mm', sub: 'serve alla compensazione G41/G42 e agli urti' }], v, () => {});
       const analizza = () => {
         esito.innerHTML = '';
-        if (!String(v.testo || '').trim()) { v.tabella = ''; esito.appendChild(A.info('Incolla un programma o scegli un file.')); return; }
+        if (!String(v.testo || '').trim()) { v.tabella = ''; esito.appendChild(A.info(COME)); return; }
         const r = O.controllaISO(v.testo, { modo: v.modo });
         const ing = ingombriDa(v);
         if (r.modo === 'fresa' && ing) {
@@ -258,7 +289,7 @@
         if (A.modelloMateriale) A.modelloMateriale(r, v.testo, v);
         mostraAnalisi(esito, r, v.testo, 'Programma aperto', true, { ingombri: v, correggi: t => { f.metti('testo', t); analizza(); } });
       };
-      if (String(v.testo || '').trim()) analizza();
+      if (daFoto) { window.__fotoLetta = null; prendiFoto(false)(daFoto); } else if (String(v.testo || '').trim()) analizza();
     }
   };
   /** Riassunto di un programma letto: quote, utensili, tempo, avvisi, pulsanti. */
@@ -318,8 +349,8 @@
       el('button', { class: 'pul sec', html: A.icona('codice') + 'Listato', onclick: () => {
         const righe = O.pulisciTesto(testo).split('\n');
         while (righe.length > 1 && righe[righe.length - 1] === '') righe.pop();   // le righe vuote in fondo al file
-        const nome = (righe.find(x => /^\s*O\d+/i.test(x)) || 'O0001').trim().split(/\s|\(/)[0];
-        A.param.listato = { righe, nome, tipo: r.modo, tabella: extra && extra.ingombri && extra.ingombri.tabella }; A.vai('listato');
+        const aperto = nomeAperto(extra && extra.ingombri, testo), nome = (righe.find(x => /^\s*O\d+/i.test(x)) || (aperto || 'O0001').replace(/\.\w{1,4}$/, '')).trim().split(/\s|\(/)[0];
+        A.param.listato = { righe, nome, nomeAperto: aperto, tipo: r.modo, tabella: extra && extra.ingombri && extra.ingombri.tabella }; A.vai('listato');
       } })]));
     if (A.mostraSpiegazione && !(extra && extra.senzaSpiegazione)) A.mostraSpiegazione(m, r, testo);
     m.appendChild(A.info('Senza origini, correttori e cicli fissi del tornio: il percorso è quello scritto nel programma, a centro utensile.'));

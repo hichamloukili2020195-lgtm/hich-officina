@@ -41,7 +41,6 @@ import com.google.mlkit.vision.text.Text;
 import com.google.mlkit.vision.text.TextRecognition;
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions;
 
-import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -50,7 +49,6 @@ import java.io.OutputStream;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 
@@ -151,10 +149,12 @@ public class MainActivity extends Activity {
             }
         });
         web.addJavascriptInterface(new Ponte(), "Android");
+        Arrivo.avvisa = arrivato;
         setContentView(web);
         margini();
         tastoIndietro();
         // niente da ripristinare (il motore si era fermato: la pagina di prima non c'e piu) = si riapre dalla home, altrimenti lo schermo resterebbe nero
+        if (stato != null && stato.getString("fotoCamera") != null) fotoCamera = Uri.parse(stato.getString("fotoCamera"));   // il telefono aveva chiuso l'app mentre si faceva la foto
         if (stato == null || web.restoreState(stato) == null) web.loadUrl("file:///android_asset/www/index.html" + destinazione(getIntent()));
     }
 
@@ -182,6 +182,16 @@ public class MainActivity extends Activity {
     protected void onSaveInstanceState(Bundle stato) {
         super.onSaveInstanceState(stato);
         if (web != null) web.saveState(stato);
+        if (fotoCamera != null) stato.putString("fotoCamera", fotoCamera.toString());
+    }
+
+    /** C'e un file per la pagina (scelto, o mandato da un'altra app). Se la pagina non e ancora pronta lo chiede lei appena aperta. */
+    private final Runnable arrivato = () -> js("window.__ricevuto && window.__ricevuto()");
+
+    @Override
+    protected void onDestroy() {
+        if (Arrivo.avvisa == arrivato) Arrivo.avvisa = null;
+        super.onDestroy();
     }
 
     /** Android 13 e successivi: il gesto Indietro arriva da qui (da Android 16 onBackPressed non viene piu chiamato). */
@@ -244,7 +254,7 @@ public class MainActivity extends Activity {
             if (esito == RESULT_OK && dati != null && dati.getData() != null) {
                 if (!f.exists()) avviso("Non salvato: riprova");
                 else try (InputStream in = new FileInputStream(f); OutputStream o = getContentResolver().openOutputStream(dati.getData(), "wt")) {
-                    o.write(tutto(in));
+                    versa(in, o);
                     avviso("File salvato");
                 } catch (Exception e) { avviso("Non salvato: " + e.getMessage()); }
             }
@@ -253,16 +263,7 @@ public class MainActivity extends Activity {
         }
         if (richiesta != SCEGLI_FILE || esito != RESULT_OK || dati == null || dati.getData() == null) return;
         final Uri scelto = dati.getData();
-        new Thread(() -> {   // fuori dal filo principale: un file in rete puo farsi aspettare
-            try (InputStream in = getContentResolver().openInputStream(scelto)) {
-                byte[] b = tutto(in, FILE_MASSIMO);
-                if (b == null) { avviso("Il file è troppo grande (massimo 20 MB)"); return; }
-                // i byte come sono: la codifica (ANSI, UTF-8, Unicode...) la riconosce la pagina
-                js("window.__fileScelto && window.__fileScelto('" + android.util.Base64.encodeToString(b, android.util.Base64.NO_WRAP) + "')");
-            } catch (Exception e) {
-                avviso("Il file non si legge: " + e.getMessage());
-            }
-        }).start();
+        new Thread(() -> Ricevi.leggi(this, scelto, true)).start();   // fuori dal filo principale: un file in rete puo farsi aspettare
     }
 
     /** Legge il testo della foto sul telefono e lo manda alla pagina, riga per riga dall'alto. */
@@ -347,6 +348,13 @@ public class MainActivity extends Activity {
         }
     }
 
+    /** La finestra Condividi di Android, senza questa app fra le scelte (dalla 2.83 riceve i file anche lei: Ricevi). */
+    private void apriCondividi(Intent i, String nome) {
+        Intent scelta = Intent.createChooser(i, getString(R.string.condividi) + " " + nome);
+        scelta.putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS, new android.content.ComponentName[]{new android.content.ComponentName(this, Ricevi.class)});
+        startActivity(scelta);
+    }
+
     /** Il tipo che va con l'estensione del nome: con un tipo diverso Android aggiunge la sua (O0001.nc salvato come testo diventa O0001.nc.txt). */
     private static String tipoDi(String nome) {
         int p = nome.lastIndexOf('.');
@@ -366,17 +374,19 @@ public class MainActivity extends Activity {
     /** Il file che aspetta la cartella scelta con "Salva in...": sta su disco perche, se al telefono manca memoria, l'app si chiude mentre si sceglie e poi riparte da capo. */
     private File daSalvare() { return new File(getCacheDir(), "da_salvare"); }
 
-    private static final int FILE_MASSIMO = 20 * 1048576;
-
-    private static byte[] tutto(InputStream in) throws java.io.IOException { return tutto(in, Integer.MAX_VALUE); }
-
-    /** Tutti i byte del file, o null se sono piu di massimo (un video scelto per sbaglio riempiva la memoria e l'app si chiudeva). */
-    private static byte[] tutto(InputStream in, int massimo) throws java.io.IOException {
-        ByteArrayOutputStream b = new ByteArrayOutputStream();
-        byte[] buf = new byte[65536];
+    /** Copia un file, senza tenerlo in memoria. */
+    private static void versa(InputStream in, OutputStream o) throws java.io.IOException {
+        byte[] b = new byte[65536];
         int n;
-        while ((n = in.read(buf)) > 0) { if (b.size() > massimo - n) return null; b.write(buf, 0, n); }
-        return b.toByteArray();
+        while ((n = in.read(b)) > 0) o.write(b, 0, n);
+    }
+
+    /** Nel file ci sono proprio questi byte? */
+    private static boolean uguali(InputStream in, byte[] dati) throws java.io.IOException {
+        byte[] b = new byte[65536];
+        int da = 0, n;
+        while ((n = in.read(b)) > 0) for (int i = 0; i < n; i++, da++) if (da >= dati.length || dati[da] != b[i]) return false;
+        return da == dati.length;
     }
 
     /** Il file salvato da qui con questo nome in Download/CNC Toolbox (Android 10 e successivi), oppure null. */
@@ -433,8 +443,10 @@ public class MainActivity extends Activity {
     }
 
     private void rispostaFoto(String testo, String errore) {
-        final String js = "window.__fotoLetta && window.__fotoLetta(" + (testo == null ? "null" : JSONObject.quote(testo)) + "," + (errore == null ? "null" : JSONObject.quote(errore)) + ")";
-        js(js);
+        final String js = "window.__fotoLetta ? (window.__fotoLetta(" + (testo == null ? "null" : JSONObject.quote(testo)) + "," + (errore == null ? "null" : JSONObject.quote(errore)) + "), 'si') : 'no'";
+        runOnUiThread(() -> {
+            if (web != null) web.evaluateJavascript(js, v -> { if (testo != null && (v == null || !v.contains("si"))) Arrivo.foto(testo); });   // la pagina di prima non c'e piu: il testo aspetta la nuova
+        });
     }
 
     private void avviso(String t) {
@@ -482,7 +494,7 @@ public class MainActivity extends Activity {
                     JSONObject o = new JSONObject();
                     o.put("w", W); o.put("h", H); o.put("righe", righe);
                     rispostaRighe(o.toString(), null);
-                } catch (Exception e) {
+                } catch (Exception | OutOfMemoryError e) {
                     rispostaRighe(null, "Lettura non riuscita: " + e.getMessage());
                 }
             }).start();
@@ -521,7 +533,7 @@ public class MainActivity extends Activity {
             File f = Build.VERSION.SDK_INT >= 29 ? null : new File(getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), nome);
             if (u == null && (f == null || !f.exists())) return "no";
             try (InputStream in = u != null ? getContentResolver().openInputStream(u) : new FileInputStream(f)) {
-                return Arrays.equals(tutto(in), byteDi(testo, tabella)) ? "uguale" : "diverso";
+                return uguali(in, byteDi(testo, tabella)) ? "uguale" : "diverso";
             } catch (Exception e) { return "no"; }   // il file non c'e piu: se ne fa uno nuovo
         }
 
@@ -547,7 +559,7 @@ public class MainActivity extends Activity {
                 i.setType("text/plain");
                 i.putExtra(Intent.EXTRA_SUBJECT, nome);
                 i.putExtra(Intent.EXTRA_TEXT, testo);
-                try { startActivity(Intent.createChooser(i, getString(R.string.condividi) + " " + nome)); } catch (Exception e) { avviso("Non condiviso: " + e.getMessage()); }
+                try { apriCondividi(i, nome); } catch (Exception e) { avviso("Non condiviso: " + e.getMessage()); }
             });
         }
 
@@ -586,7 +598,7 @@ public class MainActivity extends Activity {
                     i.putExtra(Intent.EXTRA_STREAM, u);
                     i.putExtra(Intent.EXTRA_SUBJECT, nome);
                     i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-                    startActivity(Intent.createChooser(i, getString(R.string.condividi) + " " + nome));
+                    apriCondividi(i, nome);
                 });
             } catch (Exception e) {
                 avviso("Non condiviso: " + e.getMessage());
@@ -608,7 +620,7 @@ public class MainActivity extends Activity {
                     i.putExtra(Intent.EXTRA_STREAM, u);
                     i.putExtra(Intent.EXTRA_SUBJECT, nome);
                     i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-                    startActivity(Intent.createChooser(i, getString(R.string.condividi) + " " + nome));
+                    apriCondividi(i, nome);
                 });
             } catch (Exception e) {
                 avviso("Non condiviso: " + e.getMessage());
@@ -674,6 +686,15 @@ public class MainActivity extends Activity {
             });
         }
 
+        /** Il file che aspetta la pagina, in JSON: {nome, misura, scelto}, {errore} o {foto: testo letto}. Vuoto = niente. Il file si prende con pezzoFile. */
+        @JavascriptInterface
+        public String inAttesa() { return Arrivo.prendi(); }
+
+        /** Un pezzo del file, dal byte "da", in base64: i byte come sono, la codifica (ANSI, UTF-8, Unicode...) la riconosce la pagina. */
+        @JavascriptInterface
+        public String pezzoFile(int da) { return Arrivo.pezzo(da); }
+
+        /** Fa scegliere un file: poi la pagina lo trova in attesa (window.__ricevuto). */
         @JavascriptInterface
         public void scegliFile() {
             runOnUiThread(() -> {

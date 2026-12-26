@@ -12,6 +12,8 @@ const torna = (k, r) => { const a = pezzi(k), b = pezzi(r); return b.some(x => /
 const segni = s => { const o = [], re = /\{([*\d]?)\}/g; let i = 0, m; while ((m = re.exec(s))) { i++; const p = (/([A-Za-zØ@#±]+ ?)$/.exec(s.slice(0, m.index)) || ['', ''])[1].trim(), d = (/^(°| ?mm³?\b|\. ?mm| HB| HRC| MPa|%)/.exec(s.slice(m.index + m[0].length)) || [''])[0].replace(/[ .]/g, ''); o[/\d/.test(m[1]) ? m[1] - 1 : i - 1] = [/^(?:[A-Z]{1,3}|Ø|Rm|Vc|@|#|z|h|x)$/.test(p) ? p : '', d]; } return o; };
 const scambiati = (k, r) => { const a = segni(k), b = segni(r), un = L => L.map(y => y[1]).sort().join(); if (a.length < 2) return false;
   return a.some((x, j) => b[j] && ((x[0] && b[j][0] && x[0] !== b[j][0] && !/^[AE]$/.test(x[0]) && b[j][0].length < 3) || (x[1] !== b[j][1] && un(a) === un(b)))); };
+// una scritta che in italiano comincia con una parola maiuscola (un pulsante, un titolo) comincia maiuscola anche nelle lingue che hanno le maiuscole; "ae", "ap", "a" sono sigle
+const minuscola = (l, k, r) => /^(es|fr|de|tr|ru)$/.test(l) && /^\p{Lu}\p{Ll}/u.test(k) && /^\p{Ll}{3}/u.test(r);
 let guasti = 0; const err = t => { console.log(t); guasti++; };
 if (new Set(K).size !== K.length) err('chiavi.txt: testi ripetuti');
 const scrivi = (nome, testo) => { const f = path.join(rad, nome); if (controlla) { if (!fs.existsSync(f) || fs.readFileSync(f, 'utf8') !== testo) err(nome + ' da rifare: node tools/lingue.js'); } else fs.writeFileSync(f, testo); };
@@ -33,6 +35,7 @@ for (const l of LINGUE) {
       if (r === '=' || i >= K.length) continue;
       if (!torna(K[i], r)) err(f + ' #' + b + ': segnaposto diversi: ' + K[i] + ' => ' + r);
       if (scambiati(K[i], r)) err(f + ' #' + b + ': numeri scambiati: ' + K[i] + ' => ' + r);
+      if (minuscola(l, K[i], r)) err(f + ' #' + b + ': comincia minuscola: ' + K[i] + ' => ' + r);
       v[i] = r;
     }
     chiudi();

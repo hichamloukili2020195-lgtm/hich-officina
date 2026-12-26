@@ -365,7 +365,7 @@ Segman
 Tol. Ø
 Bildiğin ölçek
 Sertlik değeri
-yaklaşık MPa
+Yaklaşık MPa
 Dönüşümler
 çelikler için yaklaşık
 ({} ile {} HRC arası); HB yalnız {} HRC'ye kadar; dayanım yaklaşık {} x HB. Alüminyum, pirinç, döküm veya sertleştirilmiş paslanmaz için geçerli değildir: orada malzeme sertifikası gerekir.

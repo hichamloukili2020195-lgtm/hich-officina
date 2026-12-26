@@ -176,7 +176,7 @@
           const s = salvati.find(x => x.id === id);
           if (!s) return;
           progBox.appendChild(el('div', { style: 'display:flex;gap:6px;align-items:center' }, [
-            el('button', { class: 'elem', style: 'flex:1;min-width:0', onclick: () => { A.param.listato = { righe: s.righe, nome: s.nome, tipo: s.tipo, idSalvato: s.id, tabella: s.tabella, iso: s.iso || null, ling: s.ling || 'iso', modificato: !s.iso && s.ling && s.ling !== 'iso' }; A.vai('listato'); } }, [
+            el('button', { class: 'elem', style: 'flex:1;min-width:0', onclick: () => { A.param.listato = A.daArchivio(s); A.vai('listato'); } }, [
               el('span', { class: 'ic', testo: s.tipo === 'tornio' ? 'T' : 'F' }), el('span', { class: 't' }, [el('b', { testo: A.scritto(s.titolo || s.nome) }), el('small', { testo: s.nome + ' · ' + s.righe.length + ' righe' })])]),
             el('button', { class: 'icona-pul', 'aria-label': 'Togli dal pezzo', html: A.icona('cestino'), onclick: () => { p.programmi = p.programmi.filter(x => x !== id); A.salva(); disegnaProg(); } })]));
         });
@@ -526,7 +526,7 @@
     (A.CALC || []).forEach(c => { if (trova([c.t])) metti(c.t, 'Calcolatrice di taglio', () => { A.mem.calc = c.id; A.salva(); A.vai('calcoli'); }); });
     A.MENU.forEach(([id, , tt, sotto]) => { if (!trova([tt]) && trova([tt, sotto])) metti(tt, sotto, () => A.vai(id)); });   // la parola sta solo nella spiegazione: dopo
     // programmi, pezzi, macro
-    (A.mem.salvati || []).forEach(p => { if (trova([], [p.nome, p.titolo])) metti(p.nome + ' ' + A.scritto(p.titolo || ''), 'Programma salvato · ' + p.data, () => { A.param.listato = { righe: p.righe, nome: p.nome, tipo: p.tipo, idSalvato: p.id, tabella: p.tabella, iso: p.iso || null, ling: p.ling || 'iso' }; A.vai('listato'); }); });
+    (A.mem.salvati || []).forEach(p => { if (trova([], [p.nome, p.titolo])) metti(p.nome + ' ' + A.scritto(p.titolo || ''), 'Programma salvato · ' + p.data, () => { A.param.listato = A.daArchivio(p); A.vai('listato'); }); });
     pezzi().forEach(p => { if (trova([A.scrittoMat({ n: p.materiale })], [p.nome, p.disegno, p.cliente, p.commessa, p.note])) metti(A.scritto(p.nome), 'Pezzo' + (p.disegno ? ' · ' + A.scritto(p.disegno) : '') + (p.cliente ? ' · ' + A.scritto(p.cliente) : '') + (p.commessa ? ' · comm. ' + A.scritto(p.commessa) : ''), () => { A.param.pezzo = p.id; A.vai('pezzo'); }); });
     (A.mem.macro || []).forEach((mc, i) => { if (trova([A.scritto(mc.nome, O.MACRO_MODELLI.map(x => x.nome))], [mc.num])) metti(A.scritto(mc.nome, O.MACRO_MODELLI.map(x => x.nome)), 'Macro O' + mc.num, () => { A.param.macro = { i }; A.vai('macroModifica'); }); });
     O.MACRO_MODELLI.forEach(mc => { if (trova([mc.nome], [mc.num])) metti(mc.nome, 'Modello di macro O' + mc.num, () => { A.param.macro = { modello: mc.id }; A.vai('macroModifica'); }); });

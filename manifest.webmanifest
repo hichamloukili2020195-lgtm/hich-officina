@@ -27,6 +27,19 @@
       "purpose": "maskable"
     }
   ],
+  "file_handlers": [
+    {
+      "action": "./app.html",
+      "accept": {
+        "text/plain": [".nc", ".cnc", ".ncc", ".ngc", ".gcode", ".tap", ".eia", ".min", ".mpf", ".spf", ".sub", ".h", ".i", ".prg", ".ptp", ".pim", ".arc", ".txt"],
+        "application/dxf": [".dxf"],
+        "application/json": [".json"]
+      }
+    }
+  ],
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  },
   "shortcuts": [
     {
       "name": "CAD",
