@@ -189,6 +189,9 @@ const server = http.createServer((q, r) => {
         App.mem.materiali = prima; App.salva(); return no;
       });
       ok(!no.length, l + ', scheda del materiale: ' + no.join(' | ')); }
+    // 2.82.4: in arabo i testi partono da destra in ogni schermata (i titoli dell'elenco dei codici, le lavorazioni, la guida stavano a sinistra)
+    if (l === 'ar') { const storti = await q.evaluate(async () => { const out = []; for (const s of Object.keys(App.schermi).filter(k => !/^(foglio|ripristino)$/.test(k))) { location.hash = s; await new Promise(r => setTimeout(r, 60));
+        document.querySelectorAll('#schermo *').forEach(e => { const st = getComputedStyle(e); if (st.direction === 'rtl' && /left/.test(st.textAlign) && [...e.childNodes].some(n => n.nodeType === 3 && /[\u0600-\u06ff]/.test(n.data))) out.push(s + ': ' + e.textContent.slice(0, 30)); }); } return out; }); ok(!storti.length, 'ar, testi allineati a sinistra ' + storti.length + ': ' + storti.slice(0, 3).join(' | ')); }
     // 2.82.3: in arabo un numero col segno, una tolleranza e una misura si leggono da sinistra (il segno prima del numero, il punto dopo Z50): si guarda dove cade ogni lettera sullo schermo
     if (l === 'ar') { const no = await q.evaluate(async () => {
         const at = ms => new Promise(r => setTimeout(r, ms)), no = [], casa = document.querySelector('#schermo'), T = s => Lingua.t(s);

@@ -46,7 +46,7 @@
     const sic = c.dg + 2;             // diametro di sicurezza
     const zSic = 2;
     R.push('%');
-    R.push('O' + String(Math.max(1, Math.round(c.num || 1))).padStart(4, '0') + ' (' + O.ascii(c.nome || op).toUpperCase().replace(/[()]/g, '') + ')');
+    R.push('O' + String(Math.max(1, Math.round(c.num || 1))).padStart(4, '0') + ' (' + (O.ascii(c.nome).trim() || O.ascii(op)).toUpperCase().replace(/[()]/g, '') + ')');
     R.push('(' + O.com('Controllare il programma prima di lavorare') + ')');
     R.push('G21 G18 G40 G99');
     R.push('T' + pad2(c.t || 1) + pad2(c.t || 1));

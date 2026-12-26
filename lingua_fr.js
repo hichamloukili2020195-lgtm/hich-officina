@@ -4906,5 +4906,9 @@ Lingua.registraLista('fr', [
 "Le fichier existe déjà",
 "{*} est déjà dans Download/CNC Toolbox. Remplace-le par le nouveau, ou garde les deux : le nouveau prend un autre nom.",
 "Garder les deux",
-"Choisir"
+"Choisir",
+"lettres spéciales dans le programme : {*}. Beaucoup de commandes ne les lisent pas ou s'arrêtent : mieux vaut des lettres simples",
+"la lettre {*} n'est pas la lettre latine : elle a le même aspect, mais la machine ne la lit pas",
+"Mets des lettres simples",
+"Non enregistré : réessaie"
 ]);

@@ -301,11 +301,15 @@
   // ----- correzioni con un tocco -----
   /** Le correzioni che l'app sa fare da sola per le segnalazioni di controllaISO: [{riga, etichetta, op}]. */
   function correzioniISO(testo, r) {
-    const righe = String(testo || '').replace(/\r/g, '').split('\n');
+    const righe = O.pulisciTesto(testo).split('\n');
     const out = [];
     (r.segnalazioni || []).forEach(sg => {
       const i = sg.riga, l = i >= 0 ? righe[i] : '';
-      if (/^parentesi del commento non chiuse/.test(sg.testo) && i >= 0) {
+      if (/^(lettere speciali nel programma|carattere non capito|mi aspettavo una lettera|la lettera . non è quella latina)/.test(sg.testo)) {
+        // la nota le cambia in tutto il programma, l'errore nella sua riga
+        const ops = (sg.livello === 'nota' ? righe.map((x, k) => k) : [i]).filter(k => k >= 0 && O.rigaSemplice(righe[k]) !== righe[k]).map(k => ({ riga: k, tipo: 'lettere' }));
+        if (ops.length) out.push({ riga: i, testo: sg.testo, etichetta: 'Metti lettere semplici', ops });
+      } else if (/^parentesi del commento non chiuse/.test(sg.testo) && i >= 0) {
         const senza = l.replace(/;.*$/, '');
         const mancano = (senza.match(/\(/g) || []).length - (senza.match(/\)/g) || []).length;
         if (mancano > 0) { const k = l.indexOf(';'); const nuova = k >= 0 ? l.slice(0, k).replace(/\s+$/, '') + ')'.repeat(mancano) + ' ' + l.slice(k) : l + ')'.repeat(mancano); out.push({ riga: i, testo: sg.testo, etichetta: 'Chiudi la parentesi', op: { riga: i, tipo: 'sostituisci', testo: nuova } }); }
@@ -325,12 +329,15 @@
   }
   /** Applica una o piu correzioni al testo e ritorna il testo nuovo (dal fondo, cosi i numeri di riga restano giusti). */
   function applicaCorrezioni(testo, correzioni) {
-    const righe = String(testo || '').replace(/\r/g, '').split('\n');
-    const ops = correzioni.map(c => c.op || c).sort((a, b) => b.riga - a.riga);
+    const righe = O.pulisciTesto(testo).split('\n');
+    // nella stessa riga prima si cambia il testo, poi le lettere, per ultima la riga da mettere davanti
+    const ORDINE = { sostituisci: 0, lettere: 1, prima: 2, fine: 3 }, ops = [];
+    correzioni.forEach(c => (c.ops || [c.op || c]).forEach(o => ops.push(o))); ops.sort((a, b) => (a.riga === b.riga ? 0 : b.riga - a.riga) || ORDINE[a.tipo] - ORDINE[b.tipo]);
     const fatte = new Set();
     ops.forEach(o => {
       const chiave = o.tipo + ':' + o.riga + ':' + o.testo; if (fatte.has(chiave)) return; fatte.add(chiave);
       if (o.tipo === 'sostituisci') righe[o.riga] = o.testo;
+      else if (o.tipo === 'lettere') righe[o.riga] = O.rigaSemplice(righe[o.riga]);
       else if (o.tipo === 'prima') righe.splice(o.riga, 0, o.testo);
       else if (o.tipo === 'fine') {
         let k = righe.length; while (k > 0 && !righe[k - 1].trim()) k--;

@@ -15,6 +15,7 @@
     const titolo = ((L.righe[1] || '').match(/\(([^)]*)\)/) || [])[1] || L.nome;
     const voce = { id: Date.now(), nome: L.nome, titolo, tipo: L.tipo, data: A.oggi(), righe: L.righe.slice(),
       iso: L.iso && !L.modificato ? L.iso.slice() : null, ling: L.ling || 'iso' };
+    if (L.tabella) voce.tabella = L.tabella;
     arch.unshift(voce);   // nessun limite di numero: i piu vecchi non si buttano mai senza dirlo; se la memoria e piena lo dice il salvataggio
     L.idSalvato = voce.id;
     A.salva(); A.avviso('Salvato in Programmi salvati');
@@ -35,7 +36,7 @@
     }
     window.__ftpEsito = (ok, msg) => A.avviso(msg);
     A.avviso('Invio a ' + I.ftpHost + '...');
-    A.ANDROID.inviaFtp(String(I.ftpHost), Number(I.ftpPorta) || 21, String(I.ftpUtente || ''), password, String(I.ftpCartella || ''), nomeFile(L), L.righe.join('\r\n') + '\r\n');
+    A.ANDROID.inviaFtp(String(I.ftpHost), Number(I.ftpPorta) || 21, String(I.ftpUtente || ''), password, String(I.ftpCartella || ''), nomeFile(L), L.righe.join('\r\n') + '\r\n', A.tabellaDi(L));
   }
   A.inviaMacchina = inviaMacchina;
 
@@ -46,7 +47,7 @@
       const L = A.param.listato;
       if (!L) return [];
       return [el('button', { class: 'icona-pul', 'aria-label': 'Copia', html: A.icona('copia'), onclick: () => A.copia(L.righe.join('\n'), 'Programma') }),
-        el('button', { class: 'icona-pul', 'aria-label': 'Condividi', html: A.icona('condividi'), onclick: () => A.condividiFile(nomeFile(L), L.righe.join('\r\n') + '\r\n', 'text/plain') })];
+        el('button', { class: 'icona-pul', 'aria-label': 'Condividi', html: A.icona('condividi'), onclick: () => A.condividiFile(nomeFile(L), L.righe.join('\r\n') + '\r\n', 'text/plain', A.tabellaDi(L)) })];
     },
     render(m) {
       const L = A.param.listato;
@@ -126,11 +127,11 @@
       m.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul sec', id: 'l-pronto', html: A.icona('tolleranza') + 'Pronto per la macchina?', onclick: () => {
         const iso = L.iso && !L.modificato ? L.iso : (!L.ling || L.ling === 'iso' ? L.righe : null);
         if (!iso) { A.avviso('Il controllo legge solo il programma ISO'); return; }
-        const testo = iso.join('\n'); A.param.pronto = { testo, modo: L.tipo === 'tornio' ? 'tornio' : L.tipo ? 'fresa' : 'auto', fatti: A.param.pronto && A.param.pronto.testo === testo ? A.param.pronto.fatti : {} }; A.vai('pronto');
+        const testo = iso.join('\n'); A.param.pronto = { testo, tabella: L.tabella, modo: L.tipo === 'tornio' ? 'tornio' : L.tipo ? 'fresa' : 'auto', fatti: A.param.pronto && A.param.pronto.testo === testo ? A.param.pronto.fatti : {} }; A.vai('pronto');
       } })]));
       m.appendChild(el('div', { class: 'pulsanti' }, [
-        el('button', { class: 'pul sec', html: A.icona('salva') + 'File .nc', onclick: () => A.scarica(nomeFile(L), L.righe.join('\r\n') + '\r\n') }),
-        el('button', { class: 'pul sec', html: A.icona('salvati') + 'Salva in...', onclick: () => A.salvaIn(nomeFile(L), L.righe.join('\r\n') + '\r\n') })]));
+        el('button', { class: 'pul sec', html: A.icona('salva') + 'File .nc', onclick: () => A.scarica(nomeFile(L), L.righe.join('\r\n') + '\r\n', A.tabellaDi(L)) }),
+        el('button', { class: 'pul sec', html: A.icona('salvati') + 'Salva in...', onclick: () => A.salvaIn(nomeFile(L), L.righe.join('\r\n') + '\r\n', A.tabellaDi(L)) })]));
       m.appendChild(el('div', { class: 'pulsanti' }, [
         el('button', { class: 'pul sec', html: A.icona('condividi') + 'Invia alla macchina', onclick: () => inviaMacchina(L) }),
         el('button', { class: 'pul sec', html: A.icona('salvati') + 'Tieni', onclick: () => salvaInArchivio(L) })]));
@@ -228,7 +229,7 @@
         A.ANDROID.leggiFoto();
       };
       const foto = el('button', { class: 'pul', html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Leggi da una foto', onclick: () => leggi(false) });
-      m.append(el('div', { class: 'pulsanti' }, [foto, el('button', { class: 'pul sec', html: A.icona('salvati') + 'Scegli un file', onclick: () => A.scegliTesto(t => { f.metti('testo', t); analizza(); }) })]), notaFoto, pan,
+      m.append(el('div', { class: 'pulsanti' }, [foto, el('button', { class: 'pul sec', html: A.icona('salvati') + 'Scegli un file', onclick: () => A.scegliTesto((t, tabella) => { v.tabella = tabella; f.metti('testo', t); analizza(); }) })]), notaFoto, pan,
         el('div', { class: 'pulsanti' }, [el('button', { class: 'pul', html: A.icona('codice') + 'Controlla e simula', onclick: () => analizza() })]), esito);
       const f = A.modulo(pan, [{ id: 'modo', et: 'Macchina', tipo: 'scelta', scelte: [['auto', 'La riconosce da sola'], ['fresa', 'Fresa'], ['tornio', 'Tornio']] },
         { id: 'testo', et: 'Programma (incollalo qui)', tipo: 'area', mono: true, righe: 10 }], v, () => {});
@@ -246,7 +247,7 @@
         { id: 'raggioDef', et: 'Raggio fresa se non è in tabella', u: 'mm', sub: 'serve alla compensazione G41/G42 e agli urti' }], v, () => {});
       const analizza = () => {
         esito.innerHTML = '';
-        if (!String(v.testo || '').trim()) { esito.appendChild(A.info('Incolla un programma o scegli un file.')); return; }
+        if (!String(v.testo || '').trim()) { v.tabella = ''; esito.appendChild(A.info('Incolla un programma o scegli un file.')); return; }
         const r = O.controllaISO(v.testo, { modo: v.modo });
         const ing = ingombriDa(v);
         if (r.modo === 'fresa' && ing) {
@@ -315,9 +316,10 @@
     m.appendChild(el('div', { class: 'pulsanti' }, [
       el('button', { class: 'pul', html: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Simula', onclick: () => { A.param.sim = { testo, modo: r.modo, titolo, ingombri: extra && extra.ingombri }; A.vai('simula'); } }),
       el('button', { class: 'pul sec', html: A.icona('codice') + 'Listato', onclick: () => {
-        const righe = String(testo).replace(/\r/g, '').split('\n');
+        const righe = O.pulisciTesto(testo).split('\n');
+        while (righe.length > 1 && righe[righe.length - 1] === '') righe.pop();   // le righe vuote in fondo al file
         const nome = (righe.find(x => /^\s*O\d+/i.test(x)) || 'O0001').trim().split(/\s|\(/)[0];
-        A.param.listato = { righe, nome, tipo: r.modo }; A.vai('listato');
+        A.param.listato = { righe, nome, tipo: r.modo, tabella: extra && extra.ingombri && extra.ingombri.tabella }; A.vai('listato');
       } })]));
     if (A.mostraSpiegazione && !(extra && extra.senzaSpiegazione)) A.mostraSpiegazione(m, r, testo);
     m.appendChild(A.info('Senza origini, correttori e cicli fissi del tornio: il percorso è quello scritto nel programma, a centro utensile.'));

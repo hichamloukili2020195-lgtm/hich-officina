@@ -113,7 +113,7 @@
         scegli(p);
       };
       A.modulo(pan, [{ id: 'riga', et: 'Dove ti sei fermato', sub: 'numero di riga, oppure N120', tipo: 'testo' }], v, mostra);
-      Q.punti.forEach(p => lista.appendChild(el('button', { class: 'elem', 'data-riga': p.riga, style: p.tipo === 'rapido' ? 'margin-left:18px;width:calc(100% - 18px)' : '', onclick: () => { scegli(p); esito.scrollIntoView({ block: 'start' }); } }, [
+      Q.punti.forEach(p => lista.appendChild(el('button', { class: 'elem', 'data-riga': p.riga, style: p.tipo === 'rapido' ? 'margin-inline-start:18px;width:calc(100% - 18px)' : '', onclick: () => { scegli(p); esito.scrollIntoView({ block: 'start' }); } }, [
         el('span', { class: 't' }, [el('b', { testo: p.tipo === 'utensile' ? titoloDi(p) : righe[p.riga].trim() }), el('small', { testo: (p.tipo === 'utensile' ? 'Inizio utensile' : 'Dentro l\'utensile') + ' · riga ' + (p.riga + 1) })])])));
       mostra();
     }
@@ -250,7 +250,7 @@
         if (!L.length) lista.appendChild(el('div', { class: 'vuoto', testo: 'Niente con queste parole. Prova con una parola sola.' }));
         L.forEach(p => lista.appendChild(el('details', { class: 'pannello', 'data-id': p.id, open: L.length === 1 ? '' : null }, [
           el('summary', { style: 'padding:8px 0;font-weight:600;cursor:pointer', testo: p.t }),
-          el('ol', { style: 'padding-left:20px;margin:4px 0 10px' }, p.r.map(([c, r]) => el('li', { style: 'margin-bottom:8px' }, [el('b', { testo: c }), el('div', { style: 'color:var(--tenue)', testo: r })]))),
+          el('ol', { style: 'padding-inline-start:20px;margin:4px 0 10px' }, p.r.map(([c, r]) => el('li', { style: 'margin-bottom:8px' }, [el('b', { testo: c }), el('div', { style: 'color:var(--tenue)', testo: r })]))),
           p.vai ? el('div', { class: 'pulsanti' }, [el('button', { class: 'pul sec', testo: 'Correttore di usura', onclick: () => A.vai(p.vai) })]) : null])));
       };
       O.OP_RIMEDI.forEach(([k, t]) => chips.appendChild(el('button', { class: 'chip', 'data-op': k, testo: t, onclick: () => { v.op = k; cerca.value = ''; A.salva(); disegna(); } })));

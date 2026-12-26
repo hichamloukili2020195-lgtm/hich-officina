@@ -2,6 +2,22 @@
 
 CNC Toolbox (fino alla 2.81 "Hich-Officina"): una voce per versione, la piu recente in alto.
 
+## 2.82.4 - Programmi e disegni aperti dalla macchina
+**Errori corretti**
+- I file salvati dalle macchine e dai PC di officina con lettere accentate o segni come Ø e ° si aprivano con dei quadratini al loro posto, e salvandoli i segni erano persi. Ora l'app riconosce da sola come è scritto il file (una lettera = un byte, UTF-8, Unicode, tabelle russe, turche, arabe, cinesi, giapponesi e coreane) e lo riscrive com'era.
+- Non si leggevano per niente, o davano un errore falso alla prima riga: i file con l'a capo di una volta (solo CR), quelli in Unicode, quelli con i segni di inizio e fine nastro e quelli scaricati dalla seriale con il bit di parità.
+- I programmi con lettere accentate uscivano con due segni strani al posto di ogni lettera sullo schermo della macchina ("File .nc", "Salva in...", Condividi). Ora escono come quando li mandi alla macchina.
+- "Scegli un file" sul sito nascondeva i file senza estensione (O0001) e con estensioni insolite.
+- App Android, "Salva in...": se il telefono restava senza memoria mentre sceglievi la cartella, restava un file vuoto senza dirlo. Ora il programma si salva lo stesso.
+- Turco e francese: nei commenti dei programmi sparivano la ı e la œ. I nomi in russo ora si scrivono con le lettere latine (prima sparivano).
+- Disegni DXF: i nomi dei layer accentati passano giusti da un programma all'altro.
+- Arabo: titoli ed elenchi allineati dalla parte sbagliata in otto schermate. Cinese: punteggiatura giusta in circa mille testi.
+
+**Novità**
+- "Controlla un programma" avvisa se ci sono lettere che molti controlli non leggono (Ø, à, °...) e le cambia con un tocco: Ø10 diventa D10, à diventa a.
+- Se nel codice c'è una lettera russa o greca che si vede uguale a quella latina (Х al posto di X), un meno copiato da un documento o una cifra larga delle tastiere asiatiche, lo dice e lo corregge con un tocco.
+- Non provato: telefono vero, macchina vera.
+
 ## 2.82.3 - File con il nome giusto, ricerca in ogni lingua
 **Errori corretti**
 - Importante, solo app Android: il pulsante "File .nc" scriveva "Salvato: O0001.nc" ma creava "O0001.nc.txt", e la volta dopo un altro file ("O0001.nc (1).txt"): in macchina si poteva portare il programma vecchio. Ora il nome è quello giusto. Se il file c'è già ed è diverso, l'app chiede se sostituirlo o tenerli tutti e due, e il messaggio dice il nome vero. **Guarda nella cartella Download/CNC Toolbox (e Hich-Officina) se hai file ".txt" doppi.**

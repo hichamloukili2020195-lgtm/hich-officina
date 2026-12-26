@@ -926,7 +926,7 @@
       };
       const esportaDXF = cond => {
         if (!S.entita.length) { A.avviso('Il disegno è vuoto.'); return; }
-        if (cond === true) A.condividiFile('disegno.dxf', O.scriviDXF(vis()), 'application/dxf'); else A.scarica('disegno.dxf', O.scriviDXF(vis()));
+        if (cond === true) A.condividiFile('disegno.dxf', O.scriviDXF(vis()), 'application/dxf', 'windows-1252'); else A.scarica('disegno.dxf', O.scriviDXF(vis()), 'windows-1252');
       };
       // condividere con un tocco: un menu con le quattro cose che si mandano a un collega
       let condBox = null;
@@ -934,7 +934,7 @@
         if (condBox) { condBox.remove(); condBox = null; }
         const box = condBox = el('div', { class: 'cad-digita cad-mod cad-cond', role: 'dialog', 'aria-label': 'Condividi' });
         const chiudi = () => { box.remove(); condBox = null; };
-        const voce = (id, t, sub, fn) => el('button', { class: 'pul sec', id, type: 'button', html: '<b>' + t + '</b><br><small>' + sub + '</small>', style: 'text-align:left;margin:4px 0', onclick: () => { chiudi(); fn(); } });
+        const voce = (id, t, sub, fn) => el('button', { class: 'pul sec', id, type: 'button', html: '<b>' + t + '</b><br><small>' + sub + '</small>', style: 'text-align:start;margin:4px 0', onclick: () => { chiudi(); fn(); } });
         box.append(el('div', { class: 'cad-dg-testa' }, [el('b', { class: 'cad-dg-tit', testo: 'Condividi il disegno' }), el('button', { class: 'cad-dg-x', id: 'cad-cond-x', type: 'button', 'aria-label': 'Chiudi', testo: '\u2715', onclick: chiudi })]),
           voce('cad-cond-pdf', 'PDF del disegno', 'in scala, con cartiglio e quote', () => esportaPDF(true)),
           voce('cad-cond-png', 'Immagine PNG', 'da guardare sul telefono', () => esportaPNG(true)),

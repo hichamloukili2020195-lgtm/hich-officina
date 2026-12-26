@@ -36,7 +36,7 @@
   function scriviDXF(entita) {
     const o = [];
     const g = (c, v) => { o.push(String(c), String(v)); };
-    g(0, 'SECTION'); g(2, 'HEADER'); g(9, '$ACADVER'); g(1, 'AC1009'); g(9, '$INSUNITS'); g(70, 4); g(0, 'ENDSEC');
+    g(0, 'SECTION'); g(2, 'HEADER'); g(9, '$ACADVER'); g(1, 'AC1009'); g(9, '$DWGCODEPAGE'); g(3, 'ANSI_1252'); g(9, '$INSUNITS'); g(70, 4); g(0, 'ENDSEC');
     const layer = [...new Set((entita || []).map(e => pulisciLayer(e.layer)).concat(['0']))];
     g(0, 'SECTION'); g(2, 'TABLES'); g(0, 'TABLE'); g(2, 'LAYER'); g(70, layer.length);
     layer.forEach(l => { g(0, 'LAYER'); g(2, l); g(70, 0); g(62, 7); g(6, 'CONTINUOUS'); });
@@ -164,7 +164,7 @@
    * un giro chiuso di archi con lo stesso centro diventa cerchio.
    */
   function leggiDXF(testo) {
-    testo = String(testo || '');
+    testo = String(testo || '').replace(/\\U\+([0-9a-f]{4})/gi, (x, h) => String.fromCharCode(parseInt(h, 16)));   // lettere scritte con il loro numero (\U+00D8)
     if (/^AutoCAD Binary DXF/.test(testo) || !/\bENTITIES\b/.test(testo)) return { errore: 'Non sembra un file DXF di testo (manca la sezione ENTITIES). I DXF binari non si leggono.' };
     const C = coppie(testo), avvisi = [], saltati = {};
     let fattore = 1, unita = 'mm';

@@ -55,7 +55,7 @@
       const lista = el('div', { class: 'elenco' });
       L.forEach((p, i) => {
         const riga = el('div', { style: 'display:flex;gap:6px;align-items:center' }, [
-          el('button', { class: 'elem', style: 'flex:1;min-width:0', onclick: () => { A.param.listato = { righe: p.righe, nome: p.nome, tipo: p.tipo, idSalvato: p.id, iso: p.iso || null, ling: p.ling || 'iso', modificato: !p.iso && p.ling && p.ling !== 'iso' }; A.vai('listato'); } }, [
+          el('button', { class: 'elem', style: 'flex:1;min-width:0', onclick: () => { A.param.listato = { righe: p.righe, nome: p.nome, tipo: p.tipo, idSalvato: p.id, tabella: p.tabella, iso: p.iso || null, ling: p.ling || 'iso', modificato: !p.iso && p.ling && p.ling !== 'iso' }; A.vai('listato'); } }, [
             el('span', { class: 'ic', testo: p.tipo === 'tornio' ? 'T' : 'F' }),
             el('span', { class: 't' }, [el('b', { testo: A.scritto(p.titolo || p.nome) }), el('small', { testo: A.scritto(p.nome) + ' · ' + p.data + ' · ' + p.righe.length + ' righe' })])]),
           el('button', { class: 'icona-pul', 'aria-label': 'Elimina ' + A.scritto(p.titolo || p.nome), html: A.icona('cestino'), onclick: e => {
@@ -274,9 +274,8 @@
       m.appendChild(A.info('<b>Come si fa:</b> in Hich-CAM apri la <b>Libreria materiali</b> e premi <b>JSON</b>: copia tutto il testo. ' +
         'Portalo sul telefono (per esempio mandandotelo per posta o salvandolo in un file .json o .txt), poi incollalo qui sotto o scegli il file. ' +
         'Sono gli stessi valori che usa il programma parametrico quando prendi i materiali da Hich-CAM.'));
-      const file = el('input', { type: 'file', accept: '.json,.txt,application/json,text/plain', id: 'f-file', style: 'display:none' });
       const pan = el('div', { class: 'pannello' }), esito = el('div');
-      m.append(file, el('div', { class: 'pulsanti' }, [el('button', { class: 'pul sec', html: A.icona('salvati') + 'Scegli un file', onclick: () => { if (A.ANDROID && A.ANDROID.scegliFile) A.ANDROID.scegliFile(); else file.click(); } })]), pan, esito);
+      m.append(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul sec', html: A.icona('salvati') + 'Scegli un file', onclick: () => A.scegliTesto(t => { f.metti('testo', t); prova(); }, '.json,.txt,application/json,text/plain') })]), pan, esito);
       let letti = null;
       const prova = () => {
         esito.innerHTML = ''; letti = null;
@@ -293,13 +292,6 @@
         esito.appendChild(A.info('I materiali di adesso vengono sostituiti. Tornitura e densità, se mancano, restano quelle di serie.'));
       };
       const f = A.modulo(pan, [{ id: 'testo', et: 'Testo JSON dei materiali', tipo: 'area', mono: true, righe: 8 }], v, prova);
-      window.__fileScelto = testo => { f.metti('testo', String(testo || '')); prova(); };
-      file.addEventListener('change', () => {
-        const x = file.files && file.files[0]; if (!x) return;
-        const rd = new FileReader();
-        rd.onload = () => { f.metti('testo', String(rd.result || '')); prova(); };
-        rd.readAsText(x);
-      });
     }
   };
   A.schermi.materiale = {

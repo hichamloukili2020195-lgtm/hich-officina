@@ -47,6 +47,7 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -61,7 +62,6 @@ public class MainActivity extends Activity {
     private static final int LEGGI_FOTO = 4;
     private WebView web;
     private WebView stampa;                         // la pagina da stampare resta viva finche la stampa parte
-    private String daSalvare;                       // testo in attesa della cartella scelta con "Salva in..."
     private ValueCallback<Uri[]> attesaInput;       // <input type=file> della pagina (foto e file)
     private Uri fotoCamera;
 
@@ -240,19 +240,21 @@ public class MainActivity extends Activity {
             return;
         }
         if (richiesta == SALVA_IN) {
-            if (esito == RESULT_OK && dati != null && dati.getData() != null && daSalvare != null) {
-                try (OutputStream o = getContentResolver().openOutputStream(dati.getData(), "wt")) {
-                    o.write(daSalvare.getBytes(StandardCharsets.UTF_8));
+            File f = daSalvare();
+            if (esito == RESULT_OK && dati != null && dati.getData() != null) {
+                if (!f.exists()) avviso("Non salvato: riprova");
+                else try (InputStream in = new FileInputStream(f); OutputStream o = getContentResolver().openOutputStream(dati.getData(), "wt")) {
+                    o.write(tutto(in));
                     avviso("File salvato");
                 } catch (Exception e) { avviso("Non salvato: " + e.getMessage()); }
             }
-            daSalvare = null;
+            f.delete();
             return;
         }
         if (richiesta != SCEGLI_FILE || esito != RESULT_OK || dati == null || dati.getData() == null) return;
         try (InputStream in = getContentResolver().openInputStream(dati.getData())) {
-            String testo = new String(tutto(in), StandardCharsets.UTF_8);
-            web.evaluateJavascript("window.__fileScelto && window.__fileScelto(" + JSONObject.quote(testo) + ")", null);
+            // i byte come sono: la codifica (ANSI, UTF-8, Unicode...) la riconosce la pagina
+            web.evaluateJavascript("window.__fileScelto && window.__fileScelto('" + android.util.Base64.encodeToString(tutto(in), android.util.Base64.NO_WRAP) + "')", null);
         } catch (Exception e) {
             avviso("Il file non si legge: " + e.getMessage());
         }
@@ -346,6 +348,18 @@ public class MainActivity extends Activity {
         String t = p < 0 ? null : MimeTypeMap.getSingleton().getMimeTypeFromExtension(nome.substring(p + 1).toLowerCase(Locale.ROOT));
         return t == null ? "application/octet-stream" : t;
     }
+
+    /** I byte del testo nella tabella detta dalla pagina (i programmi: una lettera = un byte, come nelle macchine); se una lettera non c'e, in UTF-8. */
+    private static byte[] byteDi(String testo, String tabella) {
+        try {
+            Charset c = Charset.forName(tabella);
+            if (c.newEncoder().canEncode(testo)) return testo.getBytes(c);
+        } catch (Exception e) { /* tabella che il telefono non conosce */ }
+        return testo.getBytes(StandardCharsets.UTF_8);
+    }
+
+    /** Il file che aspetta la cartella scelta con "Salva in...": sta su disco perche, se al telefono manca memoria, l'app si chiude mentre si sceglie e poi riparte da capo. */
+    private File daSalvare() { return new File(getCacheDir(), "da_salvare"); }
 
     private static byte[] tutto(InputStream in) throws java.io.IOException {
         ByteArrayOutputStream b = new ByteArrayOutputStream();
@@ -492,21 +506,21 @@ public class MainActivity extends Activity {
 
         /** Un file con questo nome salvato da qui: "no", "uguale" (stesso testo) o "diverso" (la pagina chiede se sostituirlo). */
         @JavascriptInterface
-        public String statoFile(String nome, String testo) {
+        public String statoFile(String nome, String testo, String tabella) {
             Uri u = cercaInDownload(nome);
             File f = Build.VERSION.SDK_INT >= 29 ? null : new File(getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), nome);
             if (u == null && (f == null || !f.exists())) return "no";
             try (InputStream in = u != null ? getContentResolver().openInputStream(u) : new FileInputStream(f)) {
-                return Arrays.equals(tutto(in), testo.getBytes(StandardCharsets.UTF_8)) ? "uguale" : "diverso";
+                return Arrays.equals(tutto(in), byteDi(testo, tabella)) ? "uguale" : "diverso";
             } catch (Exception e) { return "no"; }   // il file non c'e piu: se ne fa uno nuovo
         }
 
         @JavascriptInterface
-        public String salvaFile(String nome, String testo) { return salva(nome, testo.getBytes(StandardCharsets.UTF_8), false); }
+        public String salvaFile(String nome, String testo, String tabella) { return salva(nome, byteDi(testo, tabella), false); }
 
         /** Come salvaFile, al posto del file che ha gia quel nome. */
         @JavascriptInterface
-        public String sostituisciFile(String nome, String testo) { return salva(nome, testo.getBytes(StandardCharsets.UTF_8), true); }
+        public String sostituisciFile(String nome, String testo, String tabella) { return salva(nome, byteDi(testo, tabella), true); }
 
         /** Salva un file binario (immagine) dato in base64 in Download/CNC Toolbox. */
         @JavascriptInterface
@@ -517,7 +531,7 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void condividi(String nome, String testo) {
             // un testo molto lungo non passa da un'app all'altra (limite di Android): si condivide come file
-            if (testo.length() > 200000 && Build.VERSION.SDK_INT >= 29) { condividiFile(nome, testo, "text/plain", false); return; }
+            if (testo.length() > 200000 && Build.VERSION.SDK_INT >= 29) { condividiFile(nome, testo, "text/plain", false, "UTF-8"); return; }
             runOnUiThread(() -> {
                 Intent i = new Intent(Intent.ACTION_SEND);
                 i.setType("text/plain");
@@ -537,9 +551,9 @@ public class MainActivity extends Activity {
 
         /** "Salva in...": Android fa scegliere la cartella (anche di rete, se un'app la offre). */
         @JavascriptInterface
-        public void salvaIn(String nome, String testo) {
+        public void salvaIn(String nome, String testo, String tabella) {
             runOnUiThread(() -> {
-                daSalvare = testo;
+                try (OutputStream o = new FileOutputStream(daSalvare())) { o.write(byteDi(testo, tabella)); } catch (Exception e) { avviso("Non salvato: " + e.getMessage()); return; }
                 Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT);
                 i.addCategory(Intent.CATEGORY_OPENABLE);
                 i.setType(tipoDi(nome));
@@ -571,10 +585,10 @@ public class MainActivity extends Activity {
 
         /** Condivide un file vero (salvato in Download/CNC Toolbox), non solo il testo. "sostituisci": al posto di quello che ha gia quel nome, cosi chi lo riceve legge il nome giusto. */
         @JavascriptInterface
-        public void condividiFile(String nome, String testo, String tipo, boolean sostituisci) {
+        public void condividiFile(String nome, String testo, String tipo, boolean sostituisci, String tabella) {
             if (Build.VERSION.SDK_INT < 29) { condividi(nome, testo); return; }
             try {
-                byte[] dati = testo.getBytes(StandardCharsets.UTF_8);
+                byte[] dati = byteDi(testo, tabella);
                 Uri vecchio = sostituisci ? cercaInDownload(nome) : null;
                 if (vecchio != null) { try (OutputStream o = getContentResolver().openOutputStream(vecchio, "wt")) { o.write(dati); } }
                 Uri u = vecchio != null ? vecchio : inDownload(nome, dati);
@@ -593,12 +607,12 @@ public class MainActivity extends Activity {
 
         /** Manda il programma alla macchina via FTP; la risposta arriva a window.__ftpEsito(ok, messaggio). */
         @JavascriptInterface
-        public void inviaFtp(String host, int porta, String utente, String password, String cartella, String nome, String testo) {
+        public void inviaFtp(String host, int porta, String utente, String password, String cartella, String nome, String testo, String tabella) {
             new Thread(() -> {
                 boolean ok;
                 String msg;
                 try {
-                    msg = Ftp.invia(host, porta, utente, password, cartella, nome, testo.getBytes(StandardCharsets.ISO_8859_1), 8000);
+                    msg = Ftp.invia(host, porta, utente, password, cartella, nome, byteDi(testo, tabella), 8000);
                     ok = true;
                 } catch (Exception e) {
                     msg = "Non inviato: " + e.getMessage();

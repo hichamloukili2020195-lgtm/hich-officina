@@ -4906,5 +4906,9 @@ Lingua.chiavi([
 "Il file c'è già",
 "{*} è già in Download/CNC Toolbox. Sostituiscilo con quello nuovo, oppure tienili tutti e due: il nuovo prende un altro nome.",
 "Tieni tutti e due",
-"Scegli"
+"Scegli",
+"lettere speciali nel programma: {*}. Molti controlli non le leggono o si fermano: meglio solo lettere semplici",
+"la lettera {*} non è quella latina: si vede uguale, ma la macchina non la legge",
+"Metti lettere semplici",
+"Non salvato: riprova"
 ]);

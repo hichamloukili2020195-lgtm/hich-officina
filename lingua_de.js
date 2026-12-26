@@ -4906,5 +4906,9 @@ Lingua.registraLista('de', [
 "Die Datei gibt es schon",
 "{*} liegt schon in Download/CNC Toolbox. Ersetze sie durch die neue Datei oder behalte beide: Die neue bekommt einen anderen Namen.",
 "Beide behalten",
-"Auswählen"
+"Auswählen",
+"Sonderzeichen im Programm: {*}. Viele Steuerungen lesen sie nicht oder bleiben stehen: besser nur einfache Buchstaben",
+"der Buchstabe {*} ist nicht der lateinische: Er sieht gleich aus, aber die Maschine liest ihn nicht",
+"Einfache Buchstaben einsetzen",
+"Nicht gespeichert: versuch es noch einmal"
 ]);

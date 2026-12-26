@@ -4906,5 +4906,9 @@ Lingua.registraLista('tr', [
 "Dosya zaten var",
 "{*} zaten Download/CNC Toolbox klasöründe. Yenisiyle değiştir ya da ikisini de tut: yeni dosya başka bir ad alır.",
 "İkisini de tut",
-"Seç"
+"Seç",
+"programda özel harfler: {*}. Birçok kontrol bunları okumaz veya durur: yalnızca basit harfler daha güvenli",
+"{*} harfi Latin harfi değil: aynı görünür ama makine onu okumaz",
+"Basit harfler koy",
+"Kaydedilmedi: tekrar dene"
 ]);

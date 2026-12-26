@@ -12,9 +12,51 @@
   const HA_M6 = /(^|[^A-Z])M0*6(?!\d)/;   // anche attaccato: T1M06
   const RAPIDO = 10000;   // mm/min per la stima del tempo dei rapidi
 
+  // ----- i file scritti dalle macchine e dai PC di officina: codifica, segni invisibili, lettere che una macchina non legge -----
+  const TABELLE = { ru: 'windows-1251', tr: 'windows-1254', ar: 'windows-1256', zh: 'gb18030', ja: 'shift_jis', ko: 'euc-kr' }, ANSI = 'windows-1252';
+  const PAGINE = { 874: 'windows-874', 932: 'shift_jis', 936: 'gb18030', 949: 'euc-kr', 950: 'big5' };
+  const DI_OFFICINA = [0xb0, 0xb1, 0xb2, 0xb3, 0xb5, 0xb7, 0xd7, 0xd8, 0xf8];   // ° ± ² ³ µ · × Ø ø
+  /** A capo tutti uguali e via i segni che non si vedono: nastro e seriale (NUL, DC1-DC4, EOT), fine file del DOS, segno iniziale dell'Unicode. */
+  const pulisciTesto = t => String(t === undefined || t === null ? '' : t).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\ufeff]/g, '').replace(/[\r\n]+/g, x => '\n'.repeat(x.split('\n').length - 1 || x.length));
+  /**
+   * Il testo di un file (Uint8Array): la codifica non e scritta da nessuna parte e si riconosce. UTF-8, Unicode a 16 bit, scarico dalla seriale con il bit di parita,
+   * oppure la tabella ANSI del paese (una lettera = un byte), quella detta dal disegno DXF o quella della lingua. Ritorna {testo, tabella}: la tabella serve a riscrivere il file com'era ('' = solo lettere semplici).
+   */
+  function testoDaByte(b, lingua) {
+    const leggi = (tab, x) => new TextDecoder(tab).decode(x || b), n = Math.min(b.length, 4000), zeri = [0, 0];
+    for (let i = 0; i < n; i++) if (!b[i]) zeri[i % 2]++;
+    if (b[0] === 0xff && b[1] === 0xfe || zeri[1] > n * 0.3 && zeri[0] < n * 0.05) return { testo: pulisciTesto(leggi('utf-16le')), tabella: '' };
+    if (b[0] === 0xfe && b[1] === 0xff || zeri[0] > n * 0.3 && zeri[1] < n * 0.05) return { testo: pulisciTesto(leggi('utf-16be')), tabella: '' };
+    if (b.every(x => x < 128)) return { testo: pulisciTesto(leggi('utf-8')), tabella: '' };
+    try { return { testo: pulisciTesto(new TextDecoder('utf-8', { fatal: true }).decode(b)), tabella: 'utf-8' }; } catch (e) { /* non e UTF-8 */ }
+    if (b.length > 20 && b.every(x => { x ^= x >> 4; x ^= x >> 2; x ^= x >> 1; return !(x & 1); })) return { testo: pulisciTesto(leggi('utf-8', b.map(x => x & 127))), tabella: '' };   // bit di parita: ogni byte ha un numero pari di 1
+    const dxf = /\$DWGCODEPAGE\s+3\s+ANSI_(\d+)/.exec(leggi(ANSI, b.subarray(0, 4000)));
+    let tabella = dxf ? PAGINE[dxf[1]] || (/^125\d$/.test(dxf[1]) ? 'windows-' + dxf[1] : ANSI) : TABELLE[lingua] || ANSI;
+    // solo Ø, °, ± e simili, ognuno da solo: sono i segni di officina, uguali in ogni paese (in russo diventavano lettere, in giapponese sparivano)
+    if (!dxf && b.every((x, i) => x < 128 || DI_OFFICINA.includes(x) && !(b[i + 1] > 63))) tabella = ANSI;
+    return { testo: pulisciTesto(leggi(tabella)), tabella };
+  }
+  /** I byte di un testo nella tabella data: una lettera = un byte, come scrivono macchine e PC di officina. Se una lettera nella tabella non c'e (o la tabella non e di questo tipo), in UTF-8. */
+  function byteDaTesto(testo, tabella) {
+    const t = String(testo), tab = tabella || ANSI;
+    if (/^windows-/.test(tab)) {
+      const segni = new TextDecoder(tab).decode(Uint8Array.from({ length: 256 }, (_, i) => i)), out = new Uint8Array(t.length);
+      let i = 0; for (; i < t.length; i++) { const c = t.charCodeAt(i), k = c < 128 ? c : segni.indexOf(t[i], 128); if (k < 0) break; out[i] = k; }
+      if (i === t.length) return out;
+    }
+    return new TextEncoder().encode(t);
+  }
+  // Lettere russe e greche che si vedono uguali a quelle latine: chi scrive non trova l'errore, la macchina si ferma.
+  const SOSIA = {}; 'АAВBЕEКKМMНHОOРPСCТTУYХXІIЅSЈJΑAΒBΕEΖZΗHΙIΚKΜMΝNΟOΡPΤTΥYΧX'.replace(/(.)(.)/g, (m, a, b) => { SOSIA[a] = b; return ''; });
+  /** Una riga con le sole lettere semplici: nei commenti tutto quello che si puo (Ø -> D, à -> a), nel codice solo i segni di cui si e sicuri (− -> -, cifre larghe, lettere sosia). Il resto non si tocca mai di nascosto. */
+  const rigaSemplice = l => String(l).replace(/（/g, '(').replace(/）/g, ')').replace(/\([^)]*\)?|;.*$|[^\x00-\x7e]/g, x => {
+    if (x[0] === '(' || x[0] === ';') return O.semplifica(x, true);
+    const y = SOSIA[x.toUpperCase()] || (/[–—−]/.test(x) ? '-' : x.normalize('NFKC')); return /^[\x20-\x7e]+$/.test(y) ? y : x;
+  });
+
   /** Il programma diviso in righe e in sottoprogrammi (righe O....). */
   function prepara(testo) {
-    const righe = String(testo || '').replace(/\r/g, '').split('\n');
+    const righe = pulisciTesto(testo).split('\n');
     const prog = {};   // numero -> indice della prima riga
     righe.forEach((r, i) => {
       const m = /^\s*[O:](\d+)/i.exec(r);
@@ -40,6 +82,7 @@
 
   // ----- espressioni -----
   function errore(msg) { const e = new Error(msg); e.iso = true; return e; }
+  const sconosciuto = (msg, c) => (SOSIA[c] ? 'la lettera ' + c + ' non è quella latina: si vede uguale, ma la macchina non la legge' : msg + c);
   /** Divide un'espressione in pezzi. */
   function pezzi(s) {
     const T = [];
@@ -52,7 +95,7 @@
       const parola = /^[A-Z]+/.exec(s.slice(i));
       if (parola) { T.push({ t: 'w', v: parola[0] }); i += parola[0].length; continue; }
       if ('#[]+-*/,='.includes(c)) { T.push({ t: c }); i++; continue; }
-      throw errore('carattere non capito: ' + c);
+      throw errore(sconosciuto('carattere non capito: ', c));
     }
     return T;
   }
@@ -346,7 +389,7 @@
         const c = testo[i];
         if (c === ' ' || c === '\t') { i++; continue; }
         if (c === ',' && /^,\s*[CRA]\s*-?[\d.#[]/.test(testo.slice(i))) { spig = true; i++; continue; }   // ,C2. ,R5.: smusso o raccordo sullo spigolo
-        if (!/[A-Z]/.test(c)) throw errore('mi aspettavo una lettera, trovo ' + c);
+        if (!/[A-Z]/.test(c)) throw errore(sconosciuto('mi aspettavo una lettera, trovo ', c));
         i++;
         // il valore arriva fino alla prossima lettera fuori dalle parentesi
         let j = i, prof = 0;
@@ -1102,8 +1145,10 @@
     const S = r.segnalazioni, righe = r.righe;
     const metti = (riga, livello, t) => { if (!S.some(x => x.riga === riga && x.testo === t)) S.push({ riga, livello, testo: t }); };
     let fine = false, T1 = null;
-    righe.forEach((l, i) => {
-      const senza = l.replace(/;.*$/, '');
+    const speciali = [];   // le righe con lettere che molti controlli non leggono
+    righe.forEach((riga, i) => {
+      const l = /[^\x00-\x7e]/.test(riga) ? rigaSemplice(riga) : riga, senza = l.replace(/;.*$/, '');
+      if (l !== riga || /[^\x00-\x7e]/.test(l)) speciali.push(i);
       const ap = (senza.match(/\(/g) || []).length, ch = (senza.match(/\)/g) || []).length;
       if (ap !== ch) metti(i, 'errore', 'parentesi del commento non chiuse');
       const t = pulisci(l).testo;
@@ -1117,6 +1162,10 @@
       }
       if (mt && T1 === null) T1 = mt[2];
     });
+    if (speciali.length) {
+      const segni = [...new Set(speciali.map(i => righe[i].replace(/[\x00-\x7e]/g, '')).join(''))];
+      metti(speciali[0], 'nota', 'lettere speciali nel programma: ' + segni.slice(0, 12).join(' ') + (segni.length > 12 ? ' …' : '') + '. Molti controlli non le leggono o si fermano: meglio solo lettere semplici');
+    }
     puntiMancanti(righe, r.modo === 'tornio').forEach(x => metti(x.riga, 'avviso', x.parola + ' senza punto: su molti controlli vale ' + x.vale + ' mm. Qui gli altri numeri interi hanno il punto'));
     if (!fine && righe.some(l => pulisci(l).testo)) metti(righe.length - 1, 'avviso', 'manca la fine del programma (M30 o M2)');
     giriSospetti(r.segmenti).forEach(i => metti(i, 'avviso', 'giro completo: l\'arrivo dell\'arco è uguale alla partenza. Se qui volevi un piccolo raccordo, la macchina gira tutto intorno ed entra nel pezzo'));
@@ -1208,7 +1257,7 @@
     return { testo: A.concat(B.slice(k)).join('\n'), ripetute: k };
   }
 
-  const Iso = { centroFresa, controllaIngombri, eseguiISO: esegui, controllaISO: controlla, pulisciLettura, uniscLetture, indovinaModo, pulisciRiga: pulisci, puntiMancanti };
+  const Iso = { testoDaByte, byteDaTesto, pulisciTesto, rigaSemplice, centroFresa, controllaIngombri, eseguiISO: esegui, controllaISO: controlla, pulisciLettura, uniscLetture, indovinaModo, pulisciRiga: pulisci, puntiMancanti };
   Object.assign(O, Iso);
   if (typeof module !== 'undefined' && module.exports) module.exports = O;
 })(typeof self !== 'undefined' ? self : this);

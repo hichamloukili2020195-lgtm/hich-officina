@@ -277,15 +277,20 @@
     }
   }
   /** Nell'APK: in Download/CNC Toolbox c'e gia un file con questo nome? Uguale: va bene quello (true). Diverso: si chiede se sostituirlo (true) o tenerli tutti e due (false); null = annullato. */
-  async function alPosto(nome, testo) {
-    const s = ANDROID.statoFile ? ANDROID.statoFile(nome, testo) : 'no';
+  async function alPosto(nome, testo, tabella) {
+    const s = ANDROID.statoFile ? ANDROID.statoFile(nome, testo, tabella) : 'no';
     if (s !== 'diverso') return s === 'uguale';
     return dialogo('Il file c\'è già', () => [el('p', { testo: scritto(nome) + ' è già in Download/CNC Toolbox. Sostituiscilo con quello nuovo, oppure tienili tutti e due: il nuovo prende un altro nome.' })],
       chiudi => [el('button', { class: 'pul sec', testo: 'Annulla', onclick: () => chiudi(null) }), el('button', { class: 'pul sec', id: 'file-tieni', testo: 'Tieni tutti e due', onclick: () => chiudi(false) }), el('button', { class: 'pul', id: 'file-sostituisci', testo: 'Sostituisci', onclick: () => chiudi(true) })]);
   }
-  async function scarica(nome, testo) {
-    if (ANDROID) { try { const si = await alPosto(nome, testo); if (si !== null) avviso(si ? ANDROID.sostituisciFile(nome, testo) : ANDROID.salvaFile(nome, testo)); return; } catch (e) { /* sotto */ } }
-    const blob = new Blob([testo], { type: /\.pdf$/i.test(nome) ? 'application/pdf' : 'text/plain' });
+  // "tabella": come si scrivono le lettere accentate (O.byteDaTesto). Vuota = UTF-8; i programmi e i disegni usano quella del file da cui vengono (tabellaDi).
+  const contenuto = (testo, tabella) => (tabella ? O.byteDaTesto(testo, tabella) : testo);
+  /** La tabella con cui esce un programma: quella del file aperto, altrimenti una lettera = un byte, come fanno macchine e PC di officina. */
+  const tabellaDi = L => (L && L.tabella) || 'windows-1252';
+  async function scarica(nome, testo, tabella) {
+    const tab = tabella || 'utf-8';
+    if (ANDROID) { try { const si = await alPosto(nome, testo, tab); if (si !== null) avviso(si ? ANDROID.sostituisciFile(nome, testo, tab) : ANDROID.salvaFile(nome, testo, tab)); return; } catch (e) { /* sotto */ } }
+    const blob = new Blob([contenuto(testo, tabella)], { type: /\.pdf$/i.test(nome) ? 'application/pdf' : 'text/plain' });
     const a = el('a', { href: URL.createObjectURL(blob), download: nome });
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 3000);
@@ -323,24 +328,25 @@
   }
 
   /** Condivide un file vero (archivio in rete, posta...). */
-  async function condividiFile(nome, testo, tipo) {
-    if (ANDROID && ANDROID.condividiFile) { try { const si = await alPosto(nome, testo); if (si !== null) ANDROID.condividiFile(nome, testo, tipo || 'text/plain', si); return; } catch (e) { /* sotto */ } }
+  async function condividiFile(nome, testo, tipo, tabella) {
+    const tab = tabella || 'utf-8';
+    if (ANDROID && ANDROID.condividiFile) { try { const si = await alPosto(nome, testo, tab); if (si !== null) ANDROID.condividiFile(nome, testo, tipo || 'text/plain', si, tab); return; } catch (e) { /* sotto */ } }
     try {
-      const file = new File([testo], nome, { type: tipo || 'text/plain' });
+      const file = new File([contenuto(testo, tabella)], nome, { type: tipo || 'text/plain' });
       if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: nome }); return; }
     } catch (e) { if (e && e.name === 'AbortError') return; }
-    scarica(nome, testo);
+    scarica(nome, testo, tabella);
   }
   /** "Salva in...": si sceglie la cartella (nell'APK anche le cartelle offerte dalle altre app). */
-  async function salvaIn(nome, testo) {
-    if (ANDROID && ANDROID.salvaIn) { try { ANDROID.salvaIn(nome, testo); return; } catch (e) { /* sotto */ } }
+  async function salvaIn(nome, testo, tabella) {
+    if (ANDROID && ANDROID.salvaIn) { try { ANDROID.salvaIn(nome, testo, tabella || 'utf-8'); return; } catch (e) { /* sotto */ } }
     if (window.showSaveFilePicker) {
       try {
         const h = await window.showSaveFilePicker({ suggestedName: nome });
-        const w = await h.createWritable(); await w.write(testo); await w.close(); avviso('File salvato'); return;
+        const w = await h.createWritable(); await w.write(contenuto(testo, tabella)); await w.close(); avviso('File salvato'); return;
       } catch (e) { if (e && e.name === 'AbortError') return; }
     }
-    scarica(nome, testo);
+    scarica(nome, testo, tabella);
   }
   /** Stampa (o PDF) di una pagina HTML intera. */
   function stampa(titolo, html) {
@@ -350,14 +356,18 @@
     const d = f.contentWindow.document; d.open(); d.write(html); d.close();
     setTimeout(() => { try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) { avviso('Stampa non disponibile qui: usa Condividi'); } setTimeout(() => f.remove(), 60000); }, 300);
   }
-  /** Sceglie un file di testo: nell'APK con Android, nel browser con un input nascosto. */
+  /**
+   * Sceglie un file di testo: nell'APK con Android (che manda i byte in base64), nel browser con un input nascosto. cb(testo, tabella): il testo e giusto qualunque sia la codifica del file.
+   * Senza "accetta" si vedono tutti i file: molte macchine li chiamano senza estensione (O0001).
+   */
   function scegliTesto(cb, accetta) {
-    if (ANDROID && ANDROID.scegliFile) { window.__fileScelto = t => cb(String(t || '')); ANDROID.scegliFile(); return; }
-    const i = el('input', { type: 'file', accept: accetta || '.nc,.txt,.json,.iso,.tap,.min,.mpf,text/plain,application/json', style: 'display:none' });
+    const letto = b => { const r = O.testoDaByte(b, window.Lingua ? window.Lingua.corrente : 'it'); cb(r.testo, r.tabella); };
+    if (ANDROID && ANDROID.scegliFile) { window.__fileScelto = b64 => { const s = atob(String(b64 || '')), b = new Uint8Array(s.length); for (let k = 0; k < s.length; k++) b[k] = s.charCodeAt(k); letto(b); }; ANDROID.scegliFile(); return; }
+    const i = el('input', { type: 'file', accept: accetta || '', style: 'display:none' });
     document.body.appendChild(i);
     i.addEventListener('change', () => {
       const x = i.files && i.files[0]; i.remove(); if (!x) return;
-      const r = new FileReader(); r.onload = () => cb(String(r.result || '')); r.readAsText(x);
+      const r = new FileReader(); r.onload = () => letto(new Uint8Array(r.result)); r.readAsArrayBuffer(x);
     });
     i.click();
   }
@@ -559,8 +569,8 @@
     persPost: i => ({ cambio: i.ppCambio, m8: i.ppM8, m9: i.ppM9, fine: i.ppFine, g43: i.ppG43 !== false, percento: i.ppPercento !== false, commenti: i.ppCommenti, decimali: i.ppDec, passoN: i.ppPasso, iniziali: i.ppIni, finali: i.ppFin }),
     condividiBin,
     O, $, el, esc, tx, trad, scritto, scrittoMat, fmt, arrot, icona, mem, salva, sezione, imp, IMPOSTAZIONI_SERIE, applicaTema, materiali, materiale, sceltaMateriali,
-    avviso, modulo, passoRighe, numeri, ANDROID, misuratore, griglia, info, vuoto, copia, scarica, scaricaBin, condividi, condividiFile, salvaIn, stampa, scegliTesto, Foto, riduciFoto, pulsantiFoto, schermoPieno, ruotaSchermo, campoNum, chiudiTastierino, mailSegnalazione, canale, videoDi, linkFuori, LOGO_CANALE,
-    guasto, schermi: {}, param: {}, VERSIONE: '2.82.3'
+    avviso, modulo, passoRighe, numeri, ANDROID, misuratore, griglia, info, vuoto, copia, scarica, scaricaBin, condividi, condividiFile, salvaIn, tabellaDi, stampa, scegliTesto, Foto, riduciFoto, pulsantiFoto, schermoPieno, ruotaSchermo, campoNum, chiudiTastierino, mailSegnalazione, canale, videoDi, linkFuori, LOGO_CANALE,
+    guasto, schermi: {}, param: {}, VERSIONE: '2.82.4'
   };
   window.App = App;
 

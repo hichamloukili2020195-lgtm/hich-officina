@@ -505,14 +505,23 @@
   /** La stessa funzione, che restituisce l'errore "troppo lungo" invece di fermarsi. Un programma con un numero mancante dentro non esce mai. */
   const conLimite = fn => function () { try { const r = fn.apply(this, arguments); return r && r.righe && r.righe.some(l => /NaN|undefined|Infinity/.test(l)) ? Object.assign(r, { errore: 'Manca una misura in questa lavorazione: riempi i campi vuoti.', righe: [], percorso: [] }) : r; } catch (e) { if (e && e.troppoLungo) return { errore: e.message, righe: [], percorso: [], avvisi: [] }; throw e; } };
 
-  /** Testo per i programmi della macchina: solo caratteri semplici (molti controlli non leggono accenti e simboli). Città Ø20 -> Citta D20 */
-  const ascii = s => String(s === undefined || s === null ? '' : s).replace(/[Øø⌀]/g, 'D').replace(/[×✕]/g, 'x').replace(/°/g, 'gr').replace(/[–—]/g, '-').replace(/[’‘]/g, ' ').replace(/€/g, 'E')
-    .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss').replace(/[^\x20-\x7e]/g, '');
+  // Lettere e segni che molti controlli non leggono, scritti con quelli semplici. Il russo con le lettere latine, come nei programmi fatti a mano (СВЕРЛО -> SVERLO).
+  const SEMPLICI = { 'Ø': 'D', 'ø': 'D', '⌀': 'D', '∅': 'D', 'Φ': 'D', 'φ': 'D', 'ϕ': 'D', '×': 'x', '✕': 'x', '°': 'gr', '–': '-', '—': '-', '−': '-', '±': '+-', '’': ' ', '‘': ' ', '“': '', '”': '', '„': '', '«': '', '»': '', '·': '', '…': '', '€': 'E',
+    'ß': 'ss', 'ı': 'i', 'œ': 'oe', 'Œ': 'OE', 'æ': 'ae', 'Æ': 'AE', 'ł': 'l', 'Ł': 'L', 'đ': 'd', 'Đ': 'D', 'µ': 'u', 'μ': 'u', '½': '1/2', '¼': '1/4', '¾': '3/4' };
+  'АA БB ВV ГG ДD ЕE ЁE ЖZH ЗZ ИI ЙY КK ЛL МM НN ОO ПP РR СS ТT УU ФF ХKH ЦTS ЧCH ШSH ЩSHCH Ъ ЫY Ь ЭE ЮYU ЯYA'.split(' ').forEach(x => { SEMPLICI[x[0]] = x.slice(1); SEMPLICI[x[0].toLowerCase()] = x.slice(1).toLowerCase(); });
+  /** Il testo con le sole lettere semplici: Città Ø20 -> Citta D20. Quello che non si puo scrivere cosi (孔) si toglie, oppure resta (resta = true). */
+  const semplifica = (s, resta) => String(s === undefined || s === null ? '' : s).replace(/Ф(?=\s?\d)/g, 'D').replace(/[^\x20-\x7e]/gu, c => {
+    if (SEMPLICI[c] !== undefined) return SEMPLICI[c];
+    const x = c.normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
+    return /^[\x20-\x7e]*$/.test(x) ? x : resta ? c : '';
+  });
+  /** Testo per i programmi della macchina: solo caratteri semplici (molti controlli non leggono accenti e simboli). */
+  const ascii = s => semplifica(s, false);
 
   /** Un commento del programma ISO, in maiuscolo e senza lettere accentate, nella lingua scelta (O.traduci lo mette l'interfaccia). */
   const com = s => { const O = (typeof self !== 'undefined' ? self : globalThis).Officina, f = Officina.traduci || (O && O.traduci); return ascii(f ? f(String(s)) : s).toUpperCase().replace(/[()']/g, ' '); };
   const Officina = {
-    com, ascii, giriArrot, altriDati, CAMPI_ALTRI,
+    com, ascii, semplifica, giriArrot, altriDati, CAMPI_ALTRI,
     leggiTolleranza, campoNonValido, TROPPO_LUNGO, MAX_MOVIMENTI, MAX_PASSATE, basta, conLimite, num, MATERIALI, UTENSILI, datiTaglio, leggiMateriali, peso, triangolo, giri, vcDaGiri, fzPerDiametro, fresatura, tornitura, foratura,
     FILETTI_GROSSI, FILETTI_FINI, filetto, passateFiletto, MAX_PAS_FIL,
     tolleranza, CAMPI_FORI, CAMPI_ALBERI, LIMITI, IT, GRADI_IT, barraSeno, ingranaggio, divisore, DILATAZIONE, dilatazione, kcMateriale, potenzaTaglio, tempoTaglio,

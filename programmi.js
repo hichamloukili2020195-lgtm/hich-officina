@@ -47,7 +47,7 @@
     const t = Math.max(1, Math.round(c.t || 1));
     const testa = () => {
       R.push('%');
-      R.push('O' + String(Math.max(1, Math.round(c.num || 1))).padStart(4, '0') + ' (' + O.ascii(c.nome || op).toUpperCase().replace(/[()]/g, '') + ')');
+      R.push('O' + String(Math.max(1, Math.round(c.num || 1))).padStart(4, '0') + ' (' + (O.ascii(c.nome).trim() || O.ascii(op)).toUpperCase().replace(/[()]/g, '') + ')');
       R.push('(' + O.com('Controllare il programma prima di lavorare') + ')');
       R.push('G21 G17 G40 G49 G80 G90');
       R.push('T' + t + ' M6');
@@ -938,7 +938,7 @@
     const chiamata = 'G65 P' + String(num).padStart(4, '0') + (arg.length ? ' ' + arg.join(' ') : '');
     const legenda = (m.par || []).filter(p => LETTERE_VAR[String(p[0]).toUpperCase()])
       .map(p => '(' + String(p[0]).toUpperCase() + ' = #' + LETTERE_VAR[String(p[0]).toUpperCase()] + ' ' + O.ascii(p[1]).toUpperCase().replace(/[()]/g, '') + ')');
-    const sotto = ['O' + String(num).padStart(4, '0') + ' (' + O.ascii(m.nome || 'MACRO').toUpperCase().replace(/[()]/g, '') + ')']
+    const sotto = ['O' + String(num).padStart(4, '0') + ' (' + (O.ascii(m.nome).trim() || 'MACRO').toUpperCase().replace(/[()]/g, '') + ')']
       .concat(legenda, String(Array.isArray(m.corpo) ? m.corpo.join('\n') : m.corpo || '').split('\n').map(r => r.trimEnd()).filter(r => r !== ''));
     if (!sotto.some(r => /M99\b/.test(r))) sotto.push('M99');
     return { errori, chiamata, sotto };
