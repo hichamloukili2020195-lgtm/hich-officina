@@ -4910,5 +4910,9 @@ Lingua.registraLista('es', [
 "letras especiales en el programa: {*}. Muchos controles no las leen o se paran: mejor solo letras simples",
 "la letra {*} no es la latina: se ve igual, pero la máquina no la lee",
 "Pon letras simples",
-"No guardado: inténtalo de nuevo"
+"No guardado: inténtalo de nuevo",
+"El trabajo abierto es demasiado grande para quedarse en memoria: al cerrar la app se pierde. Programas, piezas y herramientas están guardados.",
+"El archivo es demasiado grande (máximo 20 MB)",
+"Leo el archivo…",
+"No hay espacio para guardar este programa en la app: guárdalo con \"Archivo .nc\" o \"Compartir\"."
 ]);

@@ -49,7 +49,9 @@
     render(m) {
       const P = A.param.macro || { nuova: true };
       let mc;
-      if (P.i !== undefined && mie()[P.i]) mc = copiaProfonda(mie()[P.i]);
+      if (P.i !== undefined) { P.voce = mie()[P.i]; delete P.i; }   // si tiene la macro, non il suo posto: l'elenco puo cambiare (altra finestra, Annulla)
+      const dove = () => (P.voce ? mie().indexOf(P.voce) : -1);
+      if (dove() >= 0) mc = copiaProfonda(P.voce);
       else if (P.modello) { const md = O.MACRO_MODELLI.find(x => x.id === P.modello); mc = O.macroDaModello(md); }
       else {
         const usati = mie().map(x => Number(x.num));
@@ -86,21 +88,22 @@
         const azioni = el('div', { class: 'pulsanti' }, [el('button', { class: 'pul', html: A.icona('salvati') + 'Salva macro', onclick: () => {
           if (r.errori.length) { A.avviso('Correggi prima gli errori'); return; }
           const L = mie();
-          const altra = L.findIndex((x, i) => Number(x.num) === mc.num && i !== P.i);
+          const i = dove(), altra = L.findIndex(x => Number(x.num) === mc.num && x !== P.voce);
           if (altra >= 0) { A.avviso('Il numero O' + mc.num + ' è già usato da "' + nomeMc(L[altra]) + '"'); return; }
           const copia = copiaProfonda(mc);
-          if (P.i !== undefined && L[P.i]) L[P.i] = copia; else { L.push(copia); P.i = L.length - 1; delete P.modello; delete P.nuova; }
+          if (i >= 0) L[i] = copia; else { L.push(copia); delete P.modello; delete P.nuova; }
+          P.voce = copia;
           A.salva(); A.avviso('Macro salvata');
         } })]);
         uscita.appendChild(azioni);
         uscita.appendChild(el('div', { class: 'pulsanti' }, [
           el('button', { class: 'pul sec', html: A.icona('condividi') + 'Condividi', onclick: () => A.condividi('O' + String(mc.num).padStart(4, '0') + '.nc', ['%'].concat(r.sotto, ['%']).join('\r\n') + '\r\n') }),
-          P.i !== undefined && mie()[P.i] ? el('button', { class: 'pul peric', html: A.icona('cestino') + 'Elimina', onclick: () => elimina() }) : null]));
+          dove() >= 0 ? el('button', { class: 'pul peric', html: A.icona('cestino') + 'Elimina', onclick: () => elimina() }) : null]));
       };
       let conferma = false;
       const elimina = () => {
         if (!conferma) { conferma = true; A.avviso('Premi ancora Elimina per confermare'); setTimeout(() => { conferma = false; }, 3000); return; }
-        A.eliminaVoce('macro', mie()[P.i], 'Macro eliminata'); A.vai('macro');
+        A.eliminaVoce('macro', P.voce, 'Macro eliminata'); A.vai('macro');
       };
       A.modulo(pan, [{ id: 'nome', et: 'Nome macro', tipo: 'testo' }, { id: 'num', et: 'Numero sottoprogramma', sub: 'O e P della chiamata', v: 9101 },
         { id: 'desc', et: 'Descrizione', tipo: 'testo', largo: true }], v, aggiorna);

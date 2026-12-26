@@ -252,12 +252,17 @@ public class MainActivity extends Activity {
             return;
         }
         if (richiesta != SCEGLI_FILE || esito != RESULT_OK || dati == null || dati.getData() == null) return;
-        try (InputStream in = getContentResolver().openInputStream(dati.getData())) {
-            // i byte come sono: la codifica (ANSI, UTF-8, Unicode...) la riconosce la pagina
-            web.evaluateJavascript("window.__fileScelto && window.__fileScelto('" + android.util.Base64.encodeToString(tutto(in), android.util.Base64.NO_WRAP) + "')", null);
-        } catch (Exception e) {
-            avviso("Il file non si legge: " + e.getMessage());
-        }
+        final Uri scelto = dati.getData();
+        new Thread(() -> {   // fuori dal filo principale: un file in rete puo farsi aspettare
+            try (InputStream in = getContentResolver().openInputStream(scelto)) {
+                byte[] b = tutto(in, FILE_MASSIMO);
+                if (b == null) { avviso("Il file è troppo grande (massimo 20 MB)"); return; }
+                // i byte come sono: la codifica (ANSI, UTF-8, Unicode...) la riconosce la pagina
+                js("window.__fileScelto && window.__fileScelto('" + android.util.Base64.encodeToString(b, android.util.Base64.NO_WRAP) + "')");
+            } catch (Exception e) {
+                avviso("Il file non si legge: " + e.getMessage());
+            }
+        }).start();
     }
 
     /** Legge il testo della foto sul telefono e lo manda alla pagina, riga per riga dall'alto. */
@@ -361,11 +366,16 @@ public class MainActivity extends Activity {
     /** Il file che aspetta la cartella scelta con "Salva in...": sta su disco perche, se al telefono manca memoria, l'app si chiude mentre si sceglie e poi riparte da capo. */
     private File daSalvare() { return new File(getCacheDir(), "da_salvare"); }
 
-    private static byte[] tutto(InputStream in) throws java.io.IOException {
+    private static final int FILE_MASSIMO = 20 * 1048576;
+
+    private static byte[] tutto(InputStream in) throws java.io.IOException { return tutto(in, Integer.MAX_VALUE); }
+
+    /** Tutti i byte del file, o null se sono piu di massimo (un video scelto per sbaglio riempiva la memoria e l'app si chiudeva). */
+    private static byte[] tutto(InputStream in, int massimo) throws java.io.IOException {
         ByteArrayOutputStream b = new ByteArrayOutputStream();
-        byte[] buf = new byte[8192];
+        byte[] buf = new byte[65536];
         int n;
-        while ((n = in.read(buf)) > 0) b.write(buf, 0, n);
+        while ((n = in.read(buf)) > 0) { if (b.size() > massimo - n) return null; b.write(buf, 0, n); }
         return b.toByteArray();
     }
 

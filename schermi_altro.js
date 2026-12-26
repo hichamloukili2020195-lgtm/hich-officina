@@ -297,8 +297,8 @@
   A.schermi.materiale = {
     titolo: 'Materiale', preferibile: false,
     render(m) {
-      const i = A.param.materiale || 0;
-      const x = A.materiali()[i];
+      const qui = A.param.materiale || 0;
+      const x = A.materiali()[qui], posto = () => { const j = A.materiali().indexOf(x); return j < 0 ? qui : j; };   // l'elenco puo cambiare sotto (altra finestra aperta)
       if (!x) { A.vai('materiali'); return; }
       const v = {};
       CAMPI_MAT.forEach(([k]) => { v[k] = x[k] === undefined || x[k] === null ? '' : TESTO.includes(k) ? A.trad(A.scrittoMat(x, k)) : String(x[k]); });
@@ -318,14 +318,14 @@
           nuovo[k] = n;
         }
         if (x.nohss) nuovo.nohss = true;
-        const tutti = JSON.parse(JSON.stringify(A.materiali()));
+        const i = posto(), tutti = JSON.parse(JSON.stringify(A.materiali()));
         if (tutti.some((y, j) => j !== i && (y.n === nuovo.n || A.trad(A.scrittoMat(y)) === A.trad(A.scrittoMat(nuovo))))) { msg.innerHTML = '<p class="errore">Esiste già un materiale con questo nome.</p>'; return; }
         tutti[i] = nuovo; A.mem.materiali = tutti; A.salva(); A.avviso('Materiale salvato'); A.vai('materiali');
       } })]));
       m.appendChild(el('div', { class: 'pulsanti' }, [el('button', { class: 'pul peric', html: A.icona('cestino') + 'Elimina materiale', onclick: e => {
         const b = e.currentTarget;
         if (!b.dataset.conf) { b.dataset.conf = '1'; b.lastChild.textContent = 'Premi ancora per eliminare'; return; }
-        const tutti = JSON.parse(JSON.stringify(A.materiali()));
+        const i = posto(), tutti = JSON.parse(JSON.stringify(A.materiali()));
         if (tutti.length < 2) { A.avviso('Deve restare almeno un materiale'); return; }
         const prima = A.mem.materiali; tutti.splice(i, 1); A.mem.materiali = tutti; A.salva(); A.avvisoAnnulla('Materiale eliminato', () => { if (prima) A.mem.materiali = prima; else delete A.mem.materiali; }); A.vai('materiali');
       } })]));

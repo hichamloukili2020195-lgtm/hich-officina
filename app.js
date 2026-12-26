@@ -122,8 +122,8 @@
   }
   /** Il giorno di oggi secondo il telefono, AAAA-MM-GG (toISOString da quello di Greenwich: la mattina in Asia o la sera in America era il giorno sbagliato). */
   const oggi = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
-  let mem = {}, guasto = null;   // guasto: 'rovinati' = i dati non si leggono; 'persi' = spariti ma c'e una copia automatica (schermi_fiducia.js)
-  try { mem = JSON.parse(localStorage.getItem(CHIAVE) || '{}') || {}; } catch (e) {
+  let mem = {}, guasto = null, letto = null;   // letto: il testo che questa finestra ha letto o scritto per ultimo. guasto: 'rovinati' = i dati non si leggono; 'persi' = spariti ma c'e una copia automatica (schermi_fiducia.js)
+  try { letto = localStorage.getItem(CHIAVE); mem = JSON.parse(letto || '{}') || {}; } catch (e) {
     mem = {}; guasto = 'rovinati';
     try { localStorage.setItem(CHIAVE + '-rovinati', localStorage.getItem(CHIAVE)); } catch (x) { /* senza spazio: resta la copia automatica */ }   // non si butta: si potrebbe ancora recuperare
   }
@@ -131,14 +131,83 @@
   try { const v1 = JSON.parse(localStorage.getItem('hich-officina-v1') || 'null'); if (v1 && !mem.valori && v1.valori) mem.valori = v1.valori; } catch (e) { /* niente */ }
   mem = migra(mem);
   if (!mem.primoUso) mem.primoUso = oggi();
-  let salvaTimer = null, salvaFallito = false;
+
+  // ----- due finestre aperte insieme (due schede del sito, o l'app installata e una scheda): la memoria e una sola -----
+  // Prima chi salvava per ultimo rimetteva anche i suoi dati vecchi, e il programma tenuto nell'altra finestra spariva. Ora ognuna scrive solo quello che ha cambiato lei:
+  // elenchi dell'archivio e impostazioni si uniscono voce per voce (la stessa voce cambiata da tutte e due: vale chi salva per ultimo); un lavoro in corso (campi, disegno,
+  // programma) resta quello della sua finestra e si prende dall'altra solo se qui non e mai stato toccato, quando la schermata si ridisegna: non cambia sotto le dita.
+  const ELENCHI = { salvati: 'id', pezzi: 'id', tabellaUt: 'id', lavori: 'id', macro: 'num', materiali: 'n', preferiti: '', codiciPref: '' };
+  /** Uguali una volta scritti: non conta l'ordine dei campi, un campo che manca vale come vuoto. */
+  const uguali = (a, b) => {
+    const s = x => (x === undefined || (typeof x === 'number' && !isFinite(x)) ? null : x); a = s(a); b = s(b);
+    if (a === b) return true; if (!a || !b || typeof a !== 'object' || typeof b !== 'object' || Array.isArray(a) !== Array.isArray(b)) return false;
+    return Array.isArray(a) ? a.length === b.length && a.every((x, i) => uguali(x, b[i])) : Object.keys(Object.assign({}, a, b)).every(k => uguali(a[k], b[k]));
+  };
+  const dalTesto = t => { let m = null; try { m = JSON.parse(t || '{}'); } catch (e) { /* rovinati: base vuota */ } return migra(m); };
+  const allAvvio = letto;
+  let sospese = {};   // sezioni cambiate nell'altra finestra: qui = com'e la nostra (testo), la = com'e la sua, mia = la nostra e un lavoro fatto qui
+  /** Porta nell'elenco q (sul posto: chi ha la voce aperta la tiene) quello che l'altra finestra ha cambiato tra b e l. n = q come si rilegge dalla memoria (coi campi che mancano).
+   *  Falso: le voci non si riconoscono (doppie o senza nome). */
+  function unisciElenco(b, q, n, l, k) {
+    const id = x => (k ? x[k] : x), mappa = L => { const m = new Map(); for (const x of L || []) { if (id(x) === undefined || m.has(id(x))) return null; m.set(id(x), x); } return m; };
+    const B = mappa(b), Q = mappa(q), N = mappa(n), L = mappa(l); if (!B || !Q || !N || !L) return false;
+    const fermo = uguali(b || [], n), nuova = y => !Q.has(id(y)) && !(B.has(id(y)) && uguali(y, B.get(id(y))));   // tolta qui, ma cambiata di la dopo: torna
+    if (k) l.forEach(y => { const x = Q.get(id(y)), z = B.get(id(y)); if (x && z && !uguali(y, z) && uguali(N.get(id(y)), z)) { Object.keys(x).forEach(f => { if (!(f in y)) delete x[f]; }); Object.assign(x, y); } });
+    let R = q.filter(x => L.has(id(x)) || !B.has(id(x)) || !uguali(N.get(id(x)), B.get(id(x))));
+    l.forEach((y, i) => { if (nuova(y)) R.splice(i ? R.findIndex(x => id(x) === id(l[i - 1])) + 1 : 0, 0, y); });
+    if (fermo) R = l.map(y => Q.get(id(y)) || y);   // qui non e cambiato niente: anche l'ordine e quello di la
+    q.length = 0; R.forEach(x => q.push(x)); return true;
+  }
+  /** Legge quello che un'altra finestra ha scritto. Vero se qualcosa e cambiato. */
+  function ascolta() {
+    let t = null; try { t = localStorage.getItem(CHIAVE); } catch (e) { /* memoria bloccata */ }
+    if (t === null || t === letto) return false;
+    let L; try { L = JSON.parse(t); } catch (e) { return false; }   // rovinati: vale quello che c'e qui
+    const B = dalTesto(letto), P = dalTesto(allAvvio), M = dalTesto(JSON.stringify(mem)), tutte = (a, b) => new Set(Object.keys(a).concat(Object.keys(b))); L = migra(L); letto = t; let cambiato = false;
+    tutte(B, L).forEach(k => {
+      if (uguali(B[k], L[k])) return;
+      cambiato = true;
+      if (k in ELENCHI && Array.isArray(mem[k]) && Array.isArray(L[k]) && unisciElenco(B[k], mem[k], M[k], L[k], ELENCHI[k])) return;
+      if (k === 'imp') { tutte(B.imp, L.imp).forEach(f => { if (uguali(B.imp[f], L.imp[f]) || !uguali(B.imp[f], mem.imp[f])) return; if (L.imp[f] === undefined) delete mem.imp[f]; else mem.imp[f] = L.imp[f]; }); return; }
+      const qui = JSON.stringify(mem[k]); if (sospese[k] ? sospese[k].qui !== qui : !uguali(B[k], M[k])) { delete sospese[k]; return; }   // cambiata anche qui e non ancora scritta: vale questa
+      sospese[k] = { qui, la: L[k], mia: gruppo(mem[k]) && !/^(contapezzi|impara)$/.test(k) && !uguali(P[k], M[k]) };
+    });
+    return cambiato;
+  }
+  /** Le sezioni cambiate nell'altra finestra e mai toccate qui: si prendono quando la schermata si ridisegna. */
+  function prendiSospese() {
+    Object.keys(sospese).forEach(k => { const s = sospese[k]; if (JSON.stringify(mem[k]) !== s.qui) delete sospese[k]; else if (!s.mia) { if (s.la === undefined) delete mem[k]; else mem[k] = s.la; delete sospese[k]; } });
+  }
+  /** L'altra finestra ha salvato, o si torna in questa: aspetto e elenchi si aggiornano (senza ridisegnare sotto le dita). */
+  function riguarda(tornata) {
+    if (!document.body || !ascolta()) return;
+    App.guasto = null; applicaTema();
+    if ((tornata === true || !document.hasFocus()) && /^(home|salvati|pezzi|pezzo|tabellaUtensili|materiali|macro|preferiti|impostazioni|contapezzi|impara|g-archivio)$/.test(attuale) && !document.querySelector('.velo, .cerca-globale')) { const y = window.scrollY; mostra(); window.scrollTo(0, y); }
+  }
+  window.addEventListener('storage', e => { if (e.key === CHIAVE) riguarda(); });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') riguarda(true); });
+  /** Tutti i dati sostituiti (ripristino di una copia): si scrive cosi com'e, senza unire. Se non c'e spazio l'errore passa a chi chiama. */
+  function scriviTutto() { const t = JSON.stringify(mem); localStorage.setItem(CHIAVE, t); letto = t; sospese = {}; }
+
+  // Il browser tiene circa 5 milioni di lettere. Se un lavoro aperto e enorme (un programma da CAM in "Controlla un programma", un DXF pesante) non ci sta, si lascia fuori quello:
+  // prima da li in poi non si salvava piu niente, e i programmi e i pezzi nuovi sparivano alla chiusura. Programmi, pezzi, macro e utensili non si lasciano mai fuori.
+  const LAVORI = ['apri', 'cad', 'lavoro', 'programma', 'disegno', 'dalDisegno', 'ciclo'];
+  let salvaTimer = null, salvaFallito = '';   // '' = tutto salvato, 'lavoro' = manca un lavoro aperto troppo grande, 'tutto' = non si salva: si dice una volta sola
+  /** Scrive adesso. Falso: non ci sta o la memoria e bloccata. */
   function scrivi() {
-    salvaTimer = null;
-    try { localStorage.setItem(CHIAVE, JSON.stringify(mem)); salvaFallito = false; }
-    catch (e) {
-      // memoria piena o bloccata: si dice una volta sola, perche non si perda il lavoro senza saperlo
-      if (!salvaFallito) { salvaFallito = true; try { avviso('Non riesco a salvare i dati su questo telefono: fai la copia di sicurezza (Impostazioni)'); } catch (x) { /* niente */ } }
+    clearTimeout(salvaTimer); salvaTimer = null; ascolta();
+    const fuori = Object.assign({}, mem), peso = k => (fuori[k] ? JSON.stringify(fuori[k]).length : 0); let esito = '';
+    Object.keys(sospese).forEach(k => { const s = sospese[k]; if (JSON.stringify(mem[k]) !== s.qui) delete sospese[k]; else if (s.la === undefined) delete fuori[k]; else fuori[k] = s.la; });
+    for (;;) {
+      try { const t = JSON.stringify(fuori); localStorage.setItem(CHIAVE, t); letto = t; break; } catch (e) {
+        const k = LAVORI.reduce((a, x) => (peso(x) > peso(a) ? x : a));
+        if (peso(k) < 100000) { esito = 'tutto'; break; }
+        delete fuori[k]; esito = 'lavoro';
+      }
     }
+    // si dice una volta sola, perche non si perda il lavoro senza saperlo
+    if (esito && esito !== salvaFallito) { try { avviso(esito === 'lavoro' ? 'Il lavoro aperto è troppo grande per restare in memoria: quando chiudi l\'app si perde. Programmi, pezzi e utensili sono salvati.' : 'Non riesco a salvare i dati su questo telefono: fai la copia di sicurezza (Impostazioni)'); } catch (x) { /* niente */ } }
+    salvaFallito = esito; return esito !== 'tutto';
   }
   function salva() {
     clearTimeout(salvaTimer);
@@ -360,13 +429,18 @@
    * Sceglie un file di testo: nell'APK con Android (che manda i byte in base64), nel browser con un input nascosto. cb(testo, tabella): il testo e giusto qualunque sia la codifica del file.
    * Senza "accetta" si vedono tutti i file: molte macchine li chiamano senza estensione (O0001).
    */
+  const FILE_MASSIMO = 20 * 1048576;   // oltre, il telefono resta senza memoria (e non e un programma: un video scelto per sbaglio)
   function scegliTesto(cb, accetta) {
-    const letto = b => { const r = O.testoDaByte(b, window.Lingua ? window.Lingua.corrente : 'it'); cb(r.testo, r.tabella); };
+    const letto = b => {
+      const vai = () => { const r = O.testoDaByte(b, window.Lingua ? window.Lingua.corrente : 'it'); cb(r.testo, r.tabella); };
+      if (b.length > 1e6) { avviso('Leggo il file…'); setTimeout(vai, 60); } else vai();   // un file grande vuole qualche secondo: prima si vede il messaggio
+    };
     if (ANDROID && ANDROID.scegliFile) { window.__fileScelto = b64 => { const s = atob(String(b64 || '')), b = new Uint8Array(s.length); for (let k = 0; k < s.length; k++) b[k] = s.charCodeAt(k); letto(b); }; ANDROID.scegliFile(); return; }
     const i = el('input', { type: 'file', accept: accetta || '', style: 'display:none' });
     document.body.appendChild(i);
     i.addEventListener('change', () => {
       const x = i.files && i.files[0]; i.remove(); if (!x) return;
+      if (x.size > FILE_MASSIMO) { avviso('Il file è troppo grande (massimo 20 MB)'); return; }
       const r = new FileReader(); r.onload = () => letto(new Uint8Array(r.result)); r.readAsArrayBuffer(x);
     });
     i.click();
@@ -569,8 +643,8 @@
     persPost: i => ({ cambio: i.ppCambio, m8: i.ppM8, m9: i.ppM9, fine: i.ppFine, g43: i.ppG43 !== false, percento: i.ppPercento !== false, commenti: i.ppCommenti, decimali: i.ppDec, passoN: i.ppPasso, iniziali: i.ppIni, finali: i.ppFin }),
     condividiBin,
     O, $, el, esc, tx, trad, scritto, scrittoMat, fmt, arrot, icona, mem, salva, sezione, imp, IMPOSTAZIONI_SERIE, applicaTema, materiali, materiale, sceltaMateriali,
-    avviso, modulo, passoRighe, numeri, ANDROID, misuratore, griglia, info, vuoto, copia, scarica, scaricaBin, condividi, condividiFile, salvaIn, tabellaDi, stampa, scegliTesto, Foto, riduciFoto, pulsantiFoto, schermoPieno, ruotaSchermo, campoNum, chiudiTastierino, mailSegnalazione, canale, videoDi, linkFuori, LOGO_CANALE,
-    guasto, schermi: {}, param: {}, VERSIONE: '2.82.4'
+    avviso, modulo, passoRighe, numeri, ANDROID, misuratore, griglia, info, vuoto, copia, scarica, scaricaBin, condividi, condividiFile, salvaIn, salvaOra: scrivi, scriviTutto, tabellaDi, stampa, scegliTesto, Foto, riduciFoto, pulsantiFoto, schermoPieno, ruotaSchermo, campoNum, chiudiTastierino, mailSegnalazione, canale, videoDi, linkFuori, LOGO_CANALE,
+    guasto, schermi: {}, param: {}, VERSIONE: '2.82.5'
   };
   window.App = App;
 
@@ -606,7 +680,7 @@
   }
   window.addEventListener('resize', adattaTitolo);
   function mostra() {
-    chiudiTastierino();
+    chiudiTastierino(); prendiSospese();
     document.querySelectorAll('.velo, .cerca-globale').forEach(v => { if (v._annulla) v._annulla(); else v.remove(); });   // niente finestre rimaste sopra un'altra schermata
     if (document.body.classList.contains('cad-pieno')) { document.body.classList.remove('cad-pieno'); $('schermo').classList.remove('pieno'); App.esciPieno = null; App.orientaPieno = 0; if (window.Android && window.Android.orientamento) window.Android.orientamento('libero'); }
     const h = (location.hash || '').replace(/^#/, '');

@@ -4910,5 +4910,9 @@ Lingua.registraLista('fr', [
 "lettres spéciales dans le programme : {*}. Beaucoup de commandes ne les lisent pas ou s'arrêtent : mieux vaut des lettres simples",
 "la lettre {*} n'est pas la lettre latine : elle a le même aspect, mais la machine ne la lit pas",
 "Mets des lettres simples",
-"Non enregistré : réessaie"
+"Non enregistré : réessaie",
+"Le travail ouvert est trop gros pour rester en mémoire : il est perdu quand tu fermes l'application. Programmes, pièces et outils sont enregistrés.",
+"Le fichier est trop gros (20 Mo au maximum)",
+"Je lis le fichier…",
+"Pas assez de place pour garder ce programme dans l'application : enregistre-le avec \"Fichier .nc\" ou \"Partager\"."
 ]);

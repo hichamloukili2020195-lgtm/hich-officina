@@ -4910,5 +4910,9 @@ Lingua.registraLista('de', [
 "Sonderzeichen im Programm: {*}. Viele Steuerungen lesen sie nicht oder bleiben stehen: besser nur einfache Buchstaben",
 "der Buchstabe {*} ist nicht der lateinische: Er sieht gleich aus, aber die Maschine liest ihn nicht",
 "Einfache Buchstaben einsetzen",
-"Nicht gespeichert: versuch es noch einmal"
+"Nicht gespeichert: versuch es noch einmal",
+"Die geöffnete Arbeit ist zu groß für den Speicher: Wenn du die App schließt, geht sie verloren. Programme, Teile und Werkzeuge sind gespeichert.",
+"Die Datei ist zu groß (höchstens 20 MB)",
+"Ich lese die Datei…",
+"Kein Platz, um dieses Programm in der App zu behalten: Speichere es mit \"Datei .nc\" oder \"Teilen\"."
 ]);

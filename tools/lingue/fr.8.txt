@@ -1881,3 +1881,7 @@ la lettre {*} n'est pas la lettre latine : elle a le même aspect, mais la machi
 Mets des lettres simples
 #491
 Non enregistré : réessaie
+Le travail ouvert est trop gros pour rester en mémoire : il est perdu quand tu fermes l'application. Programmes, pièces et outils sont enregistrés.
+Le fichier est trop gros (20 Mo au maximum)
+Je lis le fichier…
+Pas assez de place pour garder ce programme dans l'application : enregistre-le avec "Fichier .nc" ou "Partager".

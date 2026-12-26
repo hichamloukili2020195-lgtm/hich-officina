@@ -26,7 +26,7 @@
   function unisciUtensili(tab, nuovi) {
     let agg = 0, sost = 0;
     nuovi.forEach(u => {
-      const x = Object.assign({}, u, { id: u.id || 'u' + Date.now() + Math.floor(Math.random() * 1e6), t: Number(u.t) });
+      const x = Object.assign({}, u, { id: u.id && !tab.some(y => y.id === u.id) ? u.id : 'u' + Date.now() + Math.floor(Math.random() * 1e6), t: Number(u.t) });   // stesso utensile gia in tabella con un altro numero T: e un'altra voce
       const i = tab.findIndex(y => Number(y.t) === x.t);
       if (i >= 0) { x.id = tab[i].id; tab[i] = x; sost++; } else { tab.push(x); agg++; }
     });

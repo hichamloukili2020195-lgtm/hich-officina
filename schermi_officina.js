@@ -451,7 +451,7 @@
         Object.assign(A.mem, c.mem);
         A.mem.versione = A.VERSIONE;
         if (pw) { A.mem.imp = A.mem.imp || {}; A.mem.imp.ftpPassword = pw; }
-        try { localStorage.setItem('hich-officina-v2', JSON.stringify(A.mem)); } catch (e) { A.avviso('Non salvato: ' + e.message); return; }
+        try { A.scriviTutto(); } catch (e) { A.avviso('Non salvato: ' + e.message); return; }
         A.param.copia = null; A.guasto = null; try { localStorage.removeItem('hich-officina-v2-rovinati'); } catch (e) { /* niente */ } A.applicaTema(); A.avviso('Copia ripristinata'); A.vai('home');
       } })]));
     }

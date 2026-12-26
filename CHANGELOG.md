@@ -2,6 +2,16 @@
 
 CNC Toolbox (fino alla 2.81 "Hich-Officina"): una voce per versione, la piu recente in alto.
 
+## 2.82.5 - Dati al sicuro con due schede aperte o un programma enorme
+**Errori corretti**
+- Con il sito aperto in due schede (o l'app installata e una scheda) la prima rimetteva i suoi dati vecchi: i programmi tenuti nella seconda sparivano e quelli eliminati tornavano. Ora le due si aggiornano da sole: programmi, pezzi, utensili, macro, materiali e impostazioni si uniscono voce per voce; il lavoro aperto resta quello della sua scheda.
+- Con un programma molto grande aperto in "Controlla un programma" (circa 5 MB) l'app non salvava più niente: programmi e pezzi nuovi sparivano alla chiusura. Ora resta fuori solo il lavoro troppo grande, e lo dice.
+- "Tieni" diceva "Salvato" anche quando nella memoria non c'era più posto: ora lo dice e non lo tiene per finta.
+- App Android: un file enorme scelto per sbaglio (un video) chiudeva l'app. Ora c'è un limite di 20 MB.
+- Utensili importati da un altro telefono: con lo stesso utensile già in tabella con un altro numero T, toccandone uno si apriva l'altro.
+- Creazione macro: con l'elenco cambiato nel frattempo si poteva salvare sopra a un'altra macro.
+- Non provato: telefono vero, macchina vera.
+
 ## 2.82.4 - Programmi e disegni aperti dalla macchina
 **Errori corretti**
 - I file salvati dalle macchine e dai PC di officina con lettere accentate o segni come Ø e ° si aprivano con dei quadratini al loro posto, e salvandoli i segni erano persi. Ora l'app riconosce da sola come è scritto il file (una lettera = un byte, UTF-8, Unicode, tabelle russe, turche, arabe, cinesi, giapponesi e coreane) e lo riscrive com'era.

@@ -17,8 +17,8 @@
       iso: L.iso && !L.modificato ? L.iso.slice() : null, ling: L.ling || 'iso' };
     if (L.tabella) voce.tabella = L.tabella;
     arch.unshift(voce);   // nessun limite di numero: i piu vecchi non si buttano mai senza dirlo; se la memoria e piena lo dice il salvataggio
-    L.idSalvato = voce.id;
-    A.salva(); A.avviso('Salvato in Programmi salvati');
+    if (!A.salvaOra()) { arch.shift(); A.salvaOra(); A.avviso('Non c\'è spazio per tenere questo programma nell\'app: salvalo con "File .nc" o "Condividi".'); return false; }   // non si tiene per finta: alla chiusura sparirebbe
+    L.idSalvato = voce.id; A.avviso('Salvato in Programmi salvati'); return true;
   }
   A.salvaInArchivio = salvaInArchivio;
 

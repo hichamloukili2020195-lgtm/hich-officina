@@ -4910,5 +4910,9 @@ Lingua.registraLista('tr', [
 "programda özel harfler: {*}. Birçok kontrol bunları okumaz veya durur: yalnızca basit harfler daha güvenli",
 "{*} harfi Latin harfi değil: aynı görünür ama makine onu okumaz",
 "Basit harfler koy",
-"Kaydedilmedi: tekrar dene"
+"Kaydedilmedi: tekrar dene",
+"Açık olan iş bellekte kalamayacak kadar büyük: uygulamayı kapatınca kaybolur. Programlar, parçalar ve takımlar kayıtlı.",
+"Dosya çok büyük (en fazla 20 MB)",
+"Dosya okunuyor…",
+"Bu programı uygulamada tutacak yer yok: \".nc dosyası\" veya \"Paylaş\" ile kaydet."
 ]);
